@@ -80,6 +80,30 @@
       },
       "revId": "6ad79675a7922750b105873de81a9c2c44138400",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b18f5ff_eba898a7",
+        "filename": "linux.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-12T13:55:53Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/build/+/1457076",
+      "parentUuid": "15be677a_39acf20a",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 55
+      },
+      "revId": "6ad79675a7922750b105873de81a9c2c44138400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
