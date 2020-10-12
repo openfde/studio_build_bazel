@@ -1,0 +1,3 @@
+import %workspace%/build/bazel/common.bazelrc
+
+startup --server_javabase=prebuilts/jdk/jdk11/linux-x86
