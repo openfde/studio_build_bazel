@@ -16,6 +16,23 @@
       "message": "Launch launch launch. I can\u0027t +2 for some reason, though.",
       "revId": "6ad79675a7922750b105873de81a9c2c44138400",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d112ce_8726d34b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-12T12:52:43Z",
+      "side": 1,
+      "message": "LGTM\n\nThe prebuilts CLs are:\n\nhttps://android-review.googlesource.com/c/platform/prebuilts/bazel/linux-x86_64/+/1457075\n\nhttps://android-review.googlesource.com/c/platform/prebuilts/bazel/darwin-x86_64/+/1456077",
+      "revId": "6ad79675a7922750b105873de81a9c2c44138400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
