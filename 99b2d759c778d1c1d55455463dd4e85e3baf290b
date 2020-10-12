@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005470500",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1456330?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e499889f_2ae09906",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-12T10:44:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "99b2d759c778d1c1d55455463dd4e85e3baf290b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005470500",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1456330?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "08c742ea_ef9280d3",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-12T10:44:27Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "99b2d759c778d1c1d55455463dd4e85e3baf290b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
