@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fa30e6_459e3971",
+        "filename": "bazel.BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-12T17:31:24Z",
+      "side": 1,
+      "message": "These are incorrect even after removing the TARGET_PRODUCT hardcoding -- the values come from the build wrapper: https://cs.android.com/android/platform/superproject/+/master:build/soong/ui/build/kati.go;drc\u003d9f43597ff7349c4facd9e338e5b4b277e625e518;l\u003d36\n\n(Plus, this is continuing to hardcode \"out\")",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a178f22_b6f82873",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-12T17:31:24Z",
+      "side": 1,
+      "message": "Which is incorrect for an Android build",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 72
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
