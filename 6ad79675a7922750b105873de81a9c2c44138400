@@ -56,6 +56,30 @@
       },
       "revId": "6ad79675a7922750b105873de81a9c2c44138400",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab445fe0_117d0d28",
+        "filename": "linux.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-12T13:53:14Z",
+      "side": 1,
+      "message": "Removed. Keeping the host specific bazelrc files, which will be useful down the road.",
+      "parentUuid": "15be677a_39acf20a",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 55
+      },
+      "revId": "6ad79675a7922750b105873de81a9c2c44138400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
