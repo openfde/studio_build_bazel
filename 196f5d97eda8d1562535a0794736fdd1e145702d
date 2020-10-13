@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35f6cdb_17dc3e95",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ca3dd8_f0d86681",
+      "range": {
+        "startLine": 3,
+        "startChar": 44,
+        "endLine": 3,
+        "endChar": 58
+      },
+      "revId": "196f5d97eda8d1562535a0794736fdd1e145702d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "384fbf62_e04d7dd0",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-13T04:21:32Z",
       "side": 1,
       "message": "Maybe add a way for people to contact us?\n\n\"If you have any questions or feedback about using Bazel in AOSP, please reach out to mailinglist@google.com. Thank you.\"",
+      "range": {
+        "startLine": 4,
+        "startChar": 62,
+        "endLine": 4,
+        "endChar": 63
+      },
+      "revId": "196f5d97eda8d1562535a0794736fdd1e145702d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5953b3cf_44bdcac3",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T04:28:27Z",
+      "side": 1,
+      "message": "Let\u0027s discuss the proper support channel with the other folks before adding a mailing list here. I think we can do without one for this brief time period.",
+      "parentUuid": "384fbf62_e04d7dd0",
       "range": {
         "startLine": 4,
         "startChar": 62,
