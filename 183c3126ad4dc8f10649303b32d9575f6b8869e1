@@ -140,6 +140,30 @@
       },
       "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ebd86b_9c9d697d",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-13T03:24:58Z",
+      "side": 1,
+      "message": "Yes, to be clear, we aren\u0027t making any announcements just yet. After this CL and a number of others to come, we hope to get the Bazel-related code in AOSP to a state where it starts becoming useful to users, and then we will make an announcement.",
+      "parentUuid": "e7304919_f125c913",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 72
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
