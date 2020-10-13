@@ -164,6 +164,30 @@
       },
       "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddcbd3d8_41d96be4",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-13T03:29:07Z",
+      "side": 1,
+      "message": "Maybe we should update the description here and/or some of the files here to mention that this is all experimental and not supported yet, as we did for the envsetup.sh changes in https://android-review.googlesource.com/c/platform/build/+/1457076 ?",
+      "parentUuid": "88ebd86b_9c9d697d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 72
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
