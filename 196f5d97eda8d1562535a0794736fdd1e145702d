@@ -93,6 +93,30 @@
       },
       "revId": "196f5d97eda8d1562535a0794736fdd1e145702d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdf6b1c_97db67bc",
+        "filename": "README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-13T04:30:12Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "5953b3cf_44bdcac3",
+      "range": {
+        "startLine": 4,
+        "startChar": 62,
+        "endLine": 4,
+        "endChar": 63
+      },
+      "revId": "196f5d97eda8d1562535a0794736fdd1e145702d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
