@@ -188,6 +188,30 @@
       },
       "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d9e224_1c016fdb",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T04:12:36Z",
+      "side": 1,
+      "message": "Added a brief README. PTAL.",
+      "parentUuid": "ddcbd3d8_41d96be4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 72
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
