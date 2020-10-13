@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07f7a57_5f3d78a3",
+        "filename": "bazel.BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T03:20:27Z",
+      "side": 1,
+      "message": "Turns out that this variable isn\u0027t even needed, since we\u0027re not hardcoding symlink outputs anymore. Removed.",
+      "parentUuid": "b1938794_f11a5ad8",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39fa30e6_459e3971",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6363d4a8_9cf8c63d",
+        "filename": "bazel.BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T03:20:27Z",
+      "side": 1,
+      "message": "Thanks for the pointer. Adding a follow up note. These files alone aren\u0027t usable in its current state either (needs symlink outputs updates, WORKSPACE symlinks, bazelrc changes, etc)",
+      "parentUuid": "39fa30e6_459e3971",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a178f22_b6f82873",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-12T17:31:24Z",
       "side": 1,
       "message": "Which is incorrect for an Android build",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 72
+      },
+      "revId": "183c3126ad4dc8f10649303b32d9575f6b8869e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7304919_f125c913",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-13T03:20:27Z",
+      "side": 1,
+      "message": "This will prevent spurious rebuilds to changes in Bazel\u0027s action env. \n\nI understand that Soong has a different environment lockdown setup with nsjail and an allowlist of variables, but we\u0027ll get there in future work, not this CL.",
+      "parentUuid": "5a178f22_b6f82873",
       "range": {
         "startLine": 1,
         "startChar": 0,
