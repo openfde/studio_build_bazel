@@ -1,1 +1,1 @@
-toplevel_output_directories(paths = ["out"])
+toplevel_output_directories(paths = [])
