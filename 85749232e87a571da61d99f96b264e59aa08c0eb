@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cb70a4_a8c2e67b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-25T00:15:16Z",
+      "side": 1,
+      "message": "Re: Test: No impact on `m` or `USE_BAZEL\u003d1 m` at HEAD.\n\nUSE_BAZEL\u003d1 m isn\u0027t implemented in soong_ui in AOSP yet, so you wouldn\u0027t have been able to test this in AOSP. Once USE_BAZEL\u003d1 is implemented in AOSP (hopefully in the next few days) then we could test your change in this CL again - my assumption is that this CL would break USE_BAZEL\u003d1 m but I don\u0027t know for sure.",
+      "revId": "85749232e87a571da61d99f96b264e59aa08c0eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
