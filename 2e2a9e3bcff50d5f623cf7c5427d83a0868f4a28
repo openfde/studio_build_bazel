@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0af1eb_0a44b66a",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-25T05:10:36Z",
+      "side": 1,
+      "message": "Besides wanting to import just gettop() instead of all of envsetup.sh, another problem is that I\u0027m not even sure how to safely refer to e.g. a hypothetical gettop.sh file in the build/make folder, without first having access to the TOP variable that it provides. It seems like a chicken and egg problem.\n\nIMO we should revisit this later and just copy the function for now, unless I am misunderstanding something or missing something...",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
