@@ -22,6 +22,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a2b859_7b9157e5",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-25T05:24:02Z",
+      "side": 1,
+      "message": "Also, the new envsetup.sh is in https://android-review.googlesource.com/c/platform/build/+/1473018",
+      "parentUuid": "4d0af1eb_0a44b66a",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
