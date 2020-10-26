@@ -46,6 +46,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235dba03_6886ac59",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-26T07:42:49Z",
+      "side": 1,
+      "message": "Why do you need gettop? You know that this file is called build/bazel/bazel.sh, so you can just say $(dirname $(dirname $(dirname \"$0\")))",
+      "parentUuid": "86a2b859_7b9157e5",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
