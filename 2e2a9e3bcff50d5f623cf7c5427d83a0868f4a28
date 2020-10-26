@@ -70,6 +70,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5231308f_9ac8bbf2",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-26T07:58:26Z",
+      "side": 1,
+      "message": "Would be nice if we don\u0027t need it, but FWIW this script could be invoked from a symlink (e.g. tools/bazel -\u003e build/bazel/bazel.sh) or from a function (bazel() -\u003e build/bazel/bazel.sh), and the current directory could be anything in either case, so I wasn\u0027t sure. \n\nI will try testing every case and see what happens...\n\n(I\u0027m also not 100% sure why build/envsetup.sh needs such a complicated gettop.sh though)",
+      "parentUuid": "235dba03_6886ac59",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
