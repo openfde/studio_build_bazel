@@ -142,6 +142,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ceaba14_f1fa448d",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-26T08:34:29Z",
+      "side": 1,
+      "message": "readlink -f doesn\u0027t work on Macs... (unless you install coreutils and change the PATH)\n\nStack Overflow suggests:\n\nDIR\u003d\"$( cd \"$( dirname \"${BASH_SOURCE[0]}\" )\" \u003e/dev/null 2\u003e\u00261 \u0026\u0026 pwd )\"\n\nThat mostly worked, but didn\u0027t work for when I created a symlink from tools/bazel to ../build/bazel/bazel.sh and then tried to execute tools/bazel. But gettop() works for that case. \n\nSo keeping gettop() for now...",
+      "parentUuid": "90e5bb2f_21e0af96",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
