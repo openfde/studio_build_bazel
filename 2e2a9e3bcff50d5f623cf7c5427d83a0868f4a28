@@ -94,6 +94,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef73b4c0_31bf1c74",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-26T08:13:08Z",
+      "side": 1,
+      "message": "Update: $0 is ./bazel.sh if you execute bazel.sh from within build/bazel. So dirname(...) won\u0027t work (the dirname will just be \".\")",
+      "parentUuid": "5231308f_9ac8bbf2",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
