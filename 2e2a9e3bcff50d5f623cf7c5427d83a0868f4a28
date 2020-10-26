@@ -118,6 +118,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e5bb2f_21e0af96",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-26T08:20:14Z",
+      "side": 1,
+      "message": "$(dirname $(readlink -f )) then? It\u0027s still simpler than this logic...",
+      "parentUuid": "ef73b4c0_31bf1c74",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
