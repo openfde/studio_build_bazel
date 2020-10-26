@@ -166,6 +166,30 @@
       },
       "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270ec457_569f0278",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-26T08:48:40Z",
+      "side": 1,
+      "message": "argh. well that\u0027s unfortunate :(",
+      "parentUuid": "8ceaba14_f1fa448d",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 76
+      },
+      "revId": "2e2a9e3bcff50d5f623cf7c5427d83a0868f4a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
