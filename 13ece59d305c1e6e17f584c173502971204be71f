@@ -46,6 +46,30 @@
       },
       "revId": "13ece59d305c1e6e17f584c173502971204be71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396619c5_7f14108e",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-27T04:19:46Z",
+      "side": 1,
+      "message": "OUT_DIR/OUT_DIR_COMMON_BASE is never set by envsetup.sh, it\u0027s a configuration option set by the user. The default value is \"out\", and it\u0027s computed in only a few places now:\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/scripts/microfactory.bash;drc\u003db82471ad6dfec4790b2d86e49525dadc3fc06416;l\u003d34\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/ui/build/config.go;drc\u003dd9052d177c3a851e96db516fe3fe3ad51b69a1fa;l\u003d110",
+      "parentUuid": "dd060436_82353192",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
