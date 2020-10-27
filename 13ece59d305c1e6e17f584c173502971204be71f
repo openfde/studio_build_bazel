@@ -118,6 +118,30 @@
       },
       "revId": "13ece59d305c1e6e17f584c173502971204be71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debb675d_7bb798f5",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-27T04:42:31Z",
+      "side": 1,
+      "message": "Hmm..\n\nWe do plan to add more tests (e.g. a USE_BAZEL\u003d1 m test that will integrate with Soong) but for starters we just want a very simple test that Bazel can actually startup.\n\n(We also want people to be able to execute Bazel from outside of \"m\" builds e.g. to run Bazel queries, or otherwise)\n\nI will copy getoutdir() into bazel.sh for now... one sec...",
+      "parentUuid": "3f062b17_c5fe3e2f",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
