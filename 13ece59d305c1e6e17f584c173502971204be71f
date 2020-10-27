@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45a90bb_411b36af",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-27T04:10:48Z",
+      "side": 1,
+      "message": "I was a little late in commenting on the other change. This should be calculating the out directory, which is configured through OUT_DIR and OUT_DIR_COMMON_BASE, not assuming that it\u0027s \"out/\".\n\nAnd I assume this is workspace-relative? (which should work fine, anything else could get weird)",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
