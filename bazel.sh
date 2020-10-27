@@ -77,4 +77,8 @@ echo "WARNING: Bazel support for the Android Platform is experimental and is und
 echo "WARNING: Currently, build stability is not guaranteed. Thank you."
 echo
 
-"${ANDROID_BAZEL_PATH}" --server_javabase="${ANDROID_BAZEL_JDK_PATH}" --bazelrc="${ANDROID_BAZELRC_PATH}" "$@"
+"${ANDROID_BAZEL_PATH}" \
+  --server_javabase="${ANDROID_BAZEL_JDK_PATH}" \
+  --output_user_root="${T}/out/bazel/output_user_root" \
+  --bazelrc="${ANDROID_BAZELRC_PATH}" \
+  "$@"
