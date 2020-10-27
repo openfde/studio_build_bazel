@@ -70,6 +70,30 @@
       },
       "revId": "13ece59d305c1e6e17f584c173502971204be71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb5e2d6_75f908bd",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-27T04:26:30Z",
+      "side": 1,
+      "message": "So should we use some special cases here? \n\n  If (OUT_DIR is set)\n    use it\n  Elif (OUT_DIR_COMMON_BASE is set)\n    use it\n  Else\n    use TOP/out/... \n\nSomething like that?",
+      "parentUuid": "396619c5_7f14108e",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
