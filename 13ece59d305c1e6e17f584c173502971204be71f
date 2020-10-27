@@ -94,6 +94,30 @@
       },
       "revId": "13ece59d305c1e6e17f584c173502971204be71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f062b17_c5fe3e2f",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-27T04:31:44Z",
+      "side": 1,
+      "message": "IMO this should all jump into the existing build wrapper(soong_ui) under a bazel mode, which knows what the out directory is and can pass that into the bazel binary (that\u0027s also the only place to find correct ninja file name, among other things).\n\nBut if that\u0027s not going to happen, you should be using/copying the implementation from https://cs.android.com/android/platform/superproject/+/master:build/soong/scripts/microfactory.bash;drc\u003db82471ad6dfec4790b2d86e49525dadc3fc06416;l\u003d34 which provides an absolute output directory using the correct logic.",
+      "parentUuid": "0cb5e2d6_75f908bd",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
