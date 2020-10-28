@@ -34,6 +34,24 @@
       "parentUuid": "72cb70a4_a8c2e67b",
       "revId": "85749232e87a571da61d99f96b264e59aa08c0eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea29bf6f_96953efe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-28T11:35:04Z",
+      "side": 1,
+      "message": "Revisiting this because a whole lot of USE_BAZEL\u003d1 things were submitted to AOSP recently...\n\nDo you still need this change? Does it break USE_BAZEL\u003d1 m? (pure Bazel-in-Ninja-mode builds?)",
+      "parentUuid": "c4024933_a8bb1aba",
+      "revId": "85749232e87a571da61d99f96b264e59aa08c0eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
