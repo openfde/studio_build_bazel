@@ -190,6 +190,30 @@
       },
       "revId": "13ece59d305c1e6e17f584c173502971204be71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c28493_e7814e45",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-10-28T11:08:00Z",
+      "side": 1,
+      "message": "Assuming this is okay to start with...",
+      "parentUuid": "87a4e2f6_966d18d5",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "13ece59d305c1e6e17f584c173502971204be71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
