@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f319367_c2c980e7",
+        "filename": "docs/concepts.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T09:22:51Z",
+      "side": 1,
+      "message": "nit: \"in Bazel\" is superfluous (due to the first row)",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "4ebfb68543c1b1099a15d99b7c13644a1a4a9dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
