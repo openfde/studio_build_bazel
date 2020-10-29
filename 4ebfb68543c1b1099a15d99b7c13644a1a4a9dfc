@@ -22,6 +22,30 @@
       },
       "revId": "4ebfb68543c1b1099a15d99b7c13644a1a4a9dfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4baf95_f9745ca4",
+        "filename": "docs/concepts.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-29T09:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f319367_c2c980e7",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "4ebfb68543c1b1099a15d99b7c13644a1a4a9dfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
