@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a528fcef_c33a8a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T08:57:23Z",
+      "side": 1,
+      "message": "I am somewhat confused by this (and I know a bit about both Android and Bazel!)\n\n",
+      "revId": "4e9790962ba2703628648a6252e969cb227ae537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659c9247_64d4b2d5",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T08:57:23Z",
+      "side": 1,
+      "message": "We don\u0027t have a \"loading phase\" anymore (maybe \"package loading?\")\n\nAlthough this is misleading, too, since Blueprint does define concepts (Module/Variations/etc...) that map well to Bazel\u0027s *analysis* phase but not loading phase",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "4e9790962ba2703628648a6252e969cb227ae537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766d4428_e1f41c9d",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T08:57:23Z",
+      "side": 1,
+      "message": "What\u0027s post-analysis phase? (I think it\u0027s safe not to mention this, since it\u0027s quite an obscure part of Bazel)",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "4e9790962ba2703628648a6252e969cb227ae537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f05e165_b0e469fd",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T08:57:23Z",
+      "side": 1,
+      "message": "nit: Why //... here but not in the Soong row?",
+      "range": {
+        "startLine": 45,
+        "startChar": 58,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "4e9790962ba2703628648a6252e969cb227ae537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030ec16f_1e658a71",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-10-29T08:57:23Z",
+      "side": 1,
+      "message": "not quite (bazel build does also loading + analysis, which Ninja doesn\u0027t)",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 67
+      },
+      "revId": "4e9790962ba2703628648a6252e969cb227ae537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
