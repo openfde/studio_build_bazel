@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84ab460_34e608b5",
+        "filename": "docs/concepts.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-10-29T09:11:34Z",
+      "side": 1,
+      "message": "I removed the \"Equivalent to\" phrase, since these are mapping of concepts, and not strictly equivalent.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "65a1c9f8de482ff522e65e44807662713213d880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
