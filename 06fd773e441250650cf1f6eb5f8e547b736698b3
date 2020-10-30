@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada3514c_6b7ea3ff",
+        "filename": "docs/concepts.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-10-30T21:41:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to work with gitiles: https://android.googlesource.com/platform/build/bazel/+/06fd773e441250650cf1f6eb5f8e547b736698b3/docs/concepts.md",
+      "revId": "06fd773e441250650cf1f6eb5f8e547b736698b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
