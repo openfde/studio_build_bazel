@@ -34,6 +34,76 @@
       "parentUuid": "ff0b1d70_f7c13179",
       "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12358de1_88aad2d9",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-02T17:55:03Z",
+      "side": 1,
+      "message": "\u003e Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.\n\nPlease fix.",
+      "parentUuid": "c407fe78_437e172d",
+      "range": {
+        "startLine": 21,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 77
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22552fa_2c2e7e49",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-02T17:55:03Z",
+      "side": 1,
+      "message": "That\u0027s an assumption that won\u0027t necessarily hold up.",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d888e3f_b699577b",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-02T17:55:03Z",
+      "side": 1,
+      "message": "What happens when only TARGET_PRODUCT and TARGET_BUILD_VARIANT are set? That\u0027s a minimal set of environment variables required to do a build.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
