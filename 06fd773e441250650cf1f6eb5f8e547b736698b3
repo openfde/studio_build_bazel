@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t seem to work with gitiles: https://android.googlesource.com/platform/build/bazel/+/06fd773e441250650cf1f6eb5f8e547b736698b3/docs/concepts.md",
       "revId": "06fd773e441250650cf1f6eb5f8e547b736698b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b218b3_82d2fb17",
+        "filename": "docs/concepts.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-02T06:41:23Z",
+      "side": 1,
+      "message": "Bah.. okay. Changing to a markdown table.\n\nhttps://android.googlesource.com/platform/build/bazel/+/ccc8a75fedfcdf0659c3d12aef0d0306c88a8f08/docs/concepts.md",
+      "parentUuid": "ada3514c_6b7ea3ff",
+      "revId": "06fd773e441250650cf1f6eb5f8e547b736698b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
