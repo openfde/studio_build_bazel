@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1ba8090_af8cd1b9",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-02T23:25:49Z",
+      "side": 1,
+      "message": "We can remove TARGET_DEVICE, since it\u0027s not needed right now.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "83f23c99f90e0464831f14435d016c541919c3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
