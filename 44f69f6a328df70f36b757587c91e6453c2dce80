@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0b1d70_f7c13179",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-11-02T13:29:44Z",
+      "side": 1,
+      "message": "The presubmit failures were because of queueing timeouts (!)\n\ngsi/mixed_flash/boot_test/gsi_triggered_qt_p3 on aosp_arm64-userdebug on aosp-master\nblocking\n?INFRA ERROR: \u003cgsi/mixed_flash/boot_test/gsi_triggered_qt_p3\u003e QUEUE_TIMEOUT; See https://atp.googleplex.com/test_runs/97353835\nTest\napct/device_boot_health_check_extra on crosshatch_hwasan-userdebug on git_master\nblocking\n?INFRA ERROR: \u003capct/device_boot_health_check_extra\u003e QUEUE_TIMEOUT; See https://atp.googleplex.com/test_runs/97354307\nTest\napct/net/networking_smoke_test on aosp_blueline_hwasan-userdebug on aosp-master-with-phones\nblocking\n?INFRA ERROR: \u003capct/net/networking_smoke_test\u003e QUEUE_TIMEOUT; See https://atp.googleplex.com/test_runs/97354060\n\nI will retry...",
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
