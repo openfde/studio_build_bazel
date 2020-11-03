@@ -380,6 +380,30 @@
       },
       "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac328be_dce5fa73",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-11-03T06:45:56Z",
+      "side": 1,
+      "message": "http://b/172302866",
+      "parentUuid": "3e31e5b9_b56f18d6",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
