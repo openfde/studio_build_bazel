@@ -290,6 +290,30 @@
       },
       "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77ce330_fd59d1cc",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-03T00:36:50Z",
+      "side": 1,
+      "message": "USE_BAZEL\u003d1 m already invokes Bazel through soong_ui, which sets these environment variables correctly, and Bazel will pick these variables up through this repository rule before parsing the BUIILD file to correctly parameterize the ninja_graph and ninja_build rules.",
+      "parentUuid": "0ee90a86_cfa58582",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
