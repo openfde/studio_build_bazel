@@ -314,6 +314,30 @@
       },
       "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f5d4ef_69466885",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-03T00:55:47Z",
+      "side": 1,
+      "message": "The checked in code does not appear to be passing through the kati suffix, only the TARGET_PRODUCT/TARGET_BUILD_VARIANT.",
+      "parentUuid": "e77ce330_fd59d1cc",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 73
+      },
+      "revId": "44f69f6a328df70f36b757587c91e6453c2dce80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
