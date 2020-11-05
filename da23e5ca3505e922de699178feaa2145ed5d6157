@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321184b9_8a9b7f04",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-05T09:26:07Z",
+      "side": 1,
+      "message": "out/ should not be hardcoded",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "da23e5ca3505e922de699178feaa2145ed5d6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
