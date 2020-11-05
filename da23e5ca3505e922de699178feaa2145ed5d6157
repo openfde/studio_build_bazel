@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5aad3a68_e5c25c13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-05T09:51:09Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t follow git commit message best practices (shorter title/subject, blank line, body of message -- https://git-scm.com/docs/git-commit#_discussion )",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "da23e5ca3505e922de699178feaa2145ed5d6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "321184b9_8a9b7f04",
         "filename": "common.bazelrc",
         "patchSetId": 1
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "Yes, I\u0027m aware. There\u0027s currently no straightforward way to use environment variables in bazelrcs, and I don\u0027t expect it to be implemented anytime soon.\n\nPlus, the QueryView feature is not something that I intend to widely publicize for usage yet, and will be working closely with the early adopters to test its feasibility and usefulness.",
       "parentUuid": "321184b9_8a9b7f04",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "da23e5ca3505e922de699178feaa2145ed5d6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9a1c38_76a928cb",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-05T09:51:09Z",
+      "side": 1,
+      "message": "That says to me that doing this in a bazelrc isn\u0027t the right option, but there should be a different command line wrapper that sets these options before passing it onto bazel.\n\nAnd IMO, this is something that really never should be publicized too widely -- it\u0027s a debugging view into just a piece of the build system internals which is both impossible to correctly understand without deep understanding of Soong implementation, and significantly incomplete when attempting to answer questions about a complete make+soong+ninja(+bazel) build. It\u0027s really nice at what it does, but it doesn\u0027t solve very many problems outside of the realm of build system engineers.",
+      "parentUuid": "f9aa024b_7d1aef2e",
       "range": {
         "startLine": 28,
         "startChar": 44,
