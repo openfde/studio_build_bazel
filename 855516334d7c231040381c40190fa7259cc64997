@@ -16,6 +16,29 @@
       "message": "I have the exactly same local patch :) Thanks!",
       "revId": "855516334d7c231040381c40190fa7259cc64997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99b4a73_755f9b1c",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-11-05T00:01:45Z",
+      "side": 1,
+      "message": "Could you also change the return statements to be exit statements?\n\nI don\u0027t think return actually works here (all of this logic used to be in a function)",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "855516334d7c231040381c40190fa7259cc64997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
