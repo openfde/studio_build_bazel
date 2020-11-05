@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3fcbe1_c96000a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-05T11:27:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5aad3a68_e5c25c13",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "da23e5ca3505e922de699178feaa2145ed5d6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "321184b9_8a9b7f04",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "That says to me that doing this in a bazelrc isn\u0027t the right option, but there should be a different command line wrapper that sets these options before passing it onto bazel.\n\nAnd IMO, this is something that really never should be publicized too widely -- it\u0027s a debugging view into just a piece of the build system internals which is both impossible to correctly understand without deep understanding of Soong implementation, and significantly incomplete when attempting to answer questions about a complete make+soong+ninja(+bazel) build. It\u0027s really nice at what it does, but it doesn\u0027t solve very many problems outside of the realm of build system engineers.",
       "parentUuid": "f9aa024b_7d1aef2e",
+      "range": {
+        "startLine": 28,
+        "startChar": 44,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "da23e5ca3505e922de699178feaa2145ed5d6157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558e1809_9563b3fc",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-05T11:27:45Z",
+      "side": 1,
+      "message": "Taking this discussion offline.",
+      "parentUuid": "af9a1c38_76a928cb",
       "range": {
         "startLine": 28,
         "startChar": 44,
