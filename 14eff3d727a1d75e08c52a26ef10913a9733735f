@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23995080_6a29c6be",
+        "filename": "bazel.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-06T14:39:02Z",
+      "side": 1,
+      "message": "This isn\u0027t quite right, OUT_DIR as provided by the user may be a relative path, while getoutdir will always return an absolute path (and in quite a few cases, absolute vs relative matters, I don\u0027t know about whether it does in here at the moment, but it certainly does with kati/soong/ninja)",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 24
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f039379e_0caef645",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-06T14:39:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t work when there\u0027s more than one set of ninja files in the output directory.\n\nIn a more general sense, the ninja files can depend on the goals specified on the command line. Attempting to execute a build without going through soong_ui and the kati/soong config/regeneration process can be dangerous and produce incorrect builds.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42493bc7_d4b12eef",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-06T14:39:02Z",
+      "side": 1,
+      "message": "kati suffixes are not required to start with TARGET_PRODUCT: https://cs.android.com/android/platform/superproject/+/master:build/soong/ui/build/kati.go;drc\u003dce679d29ec735058a0f655cd2dc5948dd521dd5c;l\u003d46\n\nAlso, the config.TargetProduct() in the above function is the post-make-product-vars TARGET_PRODUCT, which is not necessary equivalent to the TARGET_PRODUCT environment variable from a user (as it\u0027s not even required to be set)",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52e5689_20d17cee",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-11-06T14:39:02Z",
+      "side": 1,
+      "message": "Nothing in bazel should care about the cleanspec file",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
