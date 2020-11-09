@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a6bb11_95e6c452",
+        "filename": "examples/queryview/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-09T02:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd1105a_471f96a4",
+      "range": {
+        "startLine": 33,
+        "startChar": 52,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "972ff69e40bf8b3f2efa9cea37b762584b8e4527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc6fbc48_3445e701",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-09T00:40:48Z",
       "side": 1,
       "message": "FWIW, I would suggest the habit of always quoting vars, even for single letter vars e.g.\n\n\"${f}\"\n\nJust to be consistent and safe",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "972ff69e40bf8b3f2efa9cea37b762584b8e4527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919cf929_64e5bbbe",
+        "filename": "examples/queryview/run_all_queries.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-09T02:49:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6fbc48_3445e701",
       "range": {
         "startLine": 26,
         "startChar": 14,
