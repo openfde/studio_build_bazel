@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af98d9a7_028d30cc",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-10T13:25:31Z",
+      "side": 1,
+      "message": "Yup ok, please see the CLs to rework this to export/read Kati suffixes instead.",
+      "parentUuid": "6cbd7185_87a2eaa4",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42493bc7_d4b12eef",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "If this was always executed via soong_ui, why aren\u0027t we just passing the kati suffix directly? If it\u0027s not, then you shouldn\u0027t be using TARGET_PRODUCT.",
       "parentUuid": "e25c2da1_15e2da1a",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "14eff3d727a1d75e08c52a26ef10913a9733735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0cbc05_ec238f33",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-10T13:25:31Z",
+      "side": 1,
+      "message": "PTAL: aosp/1493566 aosp/1493287",
+      "parentUuid": "c258506c_970cc8df",
       "range": {
         "startLine": 44,
         "startChar": 33,
