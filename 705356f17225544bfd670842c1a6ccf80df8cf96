@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae0fc67_153c296f",
+        "filename": "bazel.BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-11-11T10:11:58Z",
+      "side": 1,
+      "message": "nit: is this the right TODO syntax around here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "705356f17225544bfd670842c1a6ccf80df8cf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452fd733_e994fef7",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2020-11-11T10:11:58Z",
+      "side": 1,
+      "message": "_lunch_impl() did not set this, is this intentional?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "705356f17225544bfd670842c1a6ccf80df8cf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
