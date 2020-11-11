@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03f1cf0_628538a5",
+        "filename": "bazel.BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-11T12:35:13Z",
+      "side": 1,
+      "message": "Seems like it. Added a bug number.\n\nhttps://cs.android.com/search?q\u003d(%5C%2F%5C%2F%7C%5C%23)%5C%20TODO.*:%20-f:external\u0026sq\u003d",
+      "parentUuid": "eae0fc67_153c296f",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "705356f17225544bfd670842c1a6ccf80df8cf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452fd733_e994fef7",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-11T10:11:58Z",
       "side": 1,
       "message": "_lunch_impl() did not set this, is this intentional?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 13
+      },
+      "revId": "705356f17225544bfd670842c1a6ccf80df8cf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ee4119_ea417cc9",
+        "filename": "rules/lunch.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-11-11T12:35:13Z",
+      "side": 1,
+      "message": "Yes, these are captured in rctx.os.environ, which in turn are validated and set in the env_vars dictionary, and written into env.bzl.",
+      "parentUuid": "452fd733_e994fef7",
       "range": {
         "startLine": 8,
         "startChar": 4,
