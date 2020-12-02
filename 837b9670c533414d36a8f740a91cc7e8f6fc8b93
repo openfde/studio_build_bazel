@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17815b51_bb75e684",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "There is also a fifo between ninja and soong_ui for the protobuf stream used for build status.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d094f5b8_0b08710f",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "Is there any better way to link to the line that won\u0027t take people to and old version of the code, which may be misleading?  Can you link to a symbol?  Should probably at least use a consistent sha for the links.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 170
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1b21e2_be92b8cc",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "Probably worth mentioning that soong_ui doesn\u0027t directly run minibp or soong_build, it runs ninja one one set of build.ninja files to build the next set of build.ninja files, which causes ninja to run minibp/soong_build.",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f4c52e_54539023",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "Running the tests is now skippable with the --skip-soong-tests argument.",
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6cafe2_1c8652e2",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "Kati-cleanspec?  And maybe mention in the list of Kati components above.",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908fdd6f_df125a80",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "I think this document makes more sense as the current state of the build system, in which case mentioning a change doesn\u0027t make much sense.  Wait for the change to be submitted and then mention the flag here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fb7375_2aed2f47",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "soong_env verifies that the environment hasn\u0027t changed, it doesn\u0027t modify the environment.  Cleaning up the environment is done directly in soong_ui.",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d2c6dd_2cd4c70a",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "define",
+      "range": {
+        "startLine": 145,
+        "startChar": 23,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86ecb47_1e3dd5eb",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-02T00:40:44Z",
+      "side": 1,
+      "message": "fifo",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 54
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
