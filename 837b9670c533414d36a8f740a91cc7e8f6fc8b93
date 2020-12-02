@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca0d050_078dbf5f",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17815b51_bb75e684",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 14
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d094f5b8_0b08710f",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-02T00:40:44Z",
       "side": 1,
       "message": "Is there any better way to link to the line that won\u0027t take people to and old version of the code, which may be misleading?  Can you link to a symbol?  Should probably at least use a consistent sha for the links.",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 170
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683f3ea4_d46b0434",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "I could link to a symbol (\"symbol:\" query), but without pinning the checksum it doesn\u0027t prevent code drifting over time. IMO it\u0027s ok to pin it to an old commit.\n\nThe SHAs are available at the file level, and logs.go and other files have different histories, so it\u0027s not possible to use the same SHA for all links.",
+      "parentUuid": "d094f5b8_0b08710f",
       "range": {
         "startLine": 42,
         "startChar": 19,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dbc011_993a3801",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done, also expanded this section based on an email from you a few months back explaining the bootstrapping phase.",
+      "parentUuid": "9e1b21e2_be92b8cc",
+      "range": {
+        "startLine": 53,
+        "startChar": 48,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f4c52e_54539023",
@@ -87,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3c8133_7beedd12",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f4c52e_54539023",
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a6cafe2_1c8652e2",
@@ -100,6 +190,30 @@
       "writtenOn": "2020-12-02T00:40:44Z",
       "side": 1,
       "message": "Kati-cleanspec?  And maybe mention in the list of Kati components above.",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba42f13_01240344",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a6cafe2_1c8652e2",
       "range": {
         "startLine": 57,
         "startChar": 18,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccffb46_8780a367",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908fdd6f_df125a80",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fb7375_2aed2f47",
@@ -146,6 +284,30 @@
       "writtenOn": "2020-12-02T00:40:44Z",
       "side": 1,
       "message": "soong_env verifies that the environment hasn\u0027t changed, it doesn\u0027t modify the environment.  Cleaning up the environment is done directly in soong_ui.",
+      "range": {
+        "startLine": 78,
+        "startChar": 22,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9540091c_c327fae3",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89fb7375_2aed2f47",
       "range": {
         "startLine": 78,
         "startChar": 22,
@@ -179,6 +341,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56aeba42_65d90434",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91d2c6dd_2cd4c70a",
+      "range": {
+        "startLine": 145,
+        "startChar": 23,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e86ecb47_1e3dd5eb",
@@ -192,6 +378,30 @@
       "writtenOn": "2020-12-02T00:40:44Z",
       "side": 1,
       "message": "fifo",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 54
+      },
+      "revId": "837b9670c533414d36a8f740a91cc7e8f6fc8b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6aa550_c16c56ec",
+        "filename": "docs/concepts.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-02T07:05:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e86ecb47_1e3dd5eb",
       "range": {
         "startLine": 173,
         "startChar": 49,
