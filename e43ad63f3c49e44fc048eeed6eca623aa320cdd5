@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d41bffa_4f6497f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2020-12-04T08:29:25Z",
+      "side": 1,
+      "message": "Liz\u0027s aosp/1513912 is actually a more principled solution than this, since BUILD file generation becomes part of a (Pre)Singleton step (no mutators), and the final results should look the same. This CL is a smaller step to unblock work on investigating the mutator work needed to convert genrules and filegroups, but we\u0027d need aosp/1513912 to enable Mixed Builds to generate BUILD files on the first pass.",
+      "revId": "e43ad63f3c49e44fc048eeed6eca623aa320cdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
