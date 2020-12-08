@@ -54,5 +54,6 @@ ninja_build(
     ninja_graph = ":combined_graph",
     output_groups = {
         "droid": ["droid"],
+	"_dist_dist_files": ["_dist_dist_files"],
     },
 )
