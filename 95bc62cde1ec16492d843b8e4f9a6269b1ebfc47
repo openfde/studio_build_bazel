@@ -93,6 +93,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22affe5b_b648200a",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T10:19:07Z",
+      "side": 1,
+      "message": "Re: \n\nbuild-aosp_flame.ninja:build dist_files: phony _dist_dist_files\n\nMaybe we could get away with \"dist_files\" instead of \"_dist_dist_files\"\n\nBut I don\u0027t think we can just use \"dist\" everywhere... ?",
+      "parentUuid": "8007ad5f_16724ea8",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
