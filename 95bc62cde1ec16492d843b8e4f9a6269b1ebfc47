@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d992553c_b0e64369",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-12-08T09:56:24Z",
+      "side": 1,
+      "message": "This is an internal implementation detail target, why isn\u0027t `dist` enough (as that should depend on this)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc97f2c0_a0b48346",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-12-08T09:56:24Z",
+      "side": 1,
+      "message": "tab vs spaces?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
