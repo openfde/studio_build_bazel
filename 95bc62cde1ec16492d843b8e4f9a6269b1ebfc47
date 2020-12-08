@@ -213,6 +213,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9dde81_4b045524",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-12-08T10:51:30Z",
+      "side": 1,
+      "message": "In a full platform build, droid depends on droid_targets, which depends on dist_files, so `m` \u003d\u003d `m droid` \u003d\u003d `m droid dist_files` and `m dist` \u003d\u003d `m droid dist` \u003d\u003d `m droid dist_files dist`. Something is fundamentally broken in bazel\u0027s ninja mode if that isn\u0027t happening, and I wouldn\u0027t be surprised if you\u0027re missing a lot more than just dist.\n\n\u003e So I think optionally adding a \"dist_files\" (etc) output group is okay for now, given that we already hardcode \"droid\". Unless I am missing something?\n\n`droid` does not always depend on `dist_files` (like when TARGET_BUILD_APPS or TARGET_BUILD_UNBUNDLED are set), so even though you\u0027re hardcoding `droid` today, there are builds that would be fine with that, but not with dist_files.\n\n\u003e Note that bazel.BUILD (confusingly) just has a map of the allowed output groups\n\nWe have ~2 million allowed outputs last I checked, having a hardcoded list isn\u0027t going to scale.",
+      "parentUuid": "73e6b300_129880a8",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
