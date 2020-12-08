@@ -45,6 +45,54 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "792439b6_de749e01",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T10:11:36Z",
+      "side": 1,
+      "message": "Thanks, fixed. I guess we need to setup a buildifier hook somewhere.",
+      "parentUuid": "bc97f2c0_a0b48346",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 1
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8007ad5f_16724ea8",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T10:11:36Z",
+      "side": 1,
+      "message": "See https://android-review.googlesource.com/c/platform/build/soong/+/1519820 for the other half of this. We debated passing dist there and having dist map to _dist_dist_files here, but decided it was fine like this.\n\nFrom the user perspective, they would still build via \"m dist\" (well, USE_BAZEL\u003d1 m dist), so they shouldn\u0027t care about this.\n\nOr do you mean we should be able to avoid any references to _dist_dist_files in either CL?",
+      "parentUuid": "d992553c_b0e64369",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
