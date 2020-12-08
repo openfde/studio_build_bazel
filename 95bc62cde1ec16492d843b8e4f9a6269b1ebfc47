@@ -237,6 +237,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9dacb64_502102d9",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T10:58:14Z",
+      "side": 1,
+      "message": "Thanks. For the last point, that is http://b/160568333. At the moment we are just trying do whatever is critical to enable some simple CI on the build servers.\n\nWill double check outputs for dist_files/etc between Ninja and Bazel again tho",
+      "parentUuid": "0e9dde81_4b045524",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
