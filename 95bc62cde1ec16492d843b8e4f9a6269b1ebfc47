@@ -261,6 +261,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ff8c0a_28124fe4",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T12:27:44Z",
+      "side": 1,
+      "message": "Here\u0027s a diff for m dist (left) vs USE_BAZEL\u003d1 m dist (right)\n\nhttp://go/aosp-dist-diff\n\nI haven\u0027t opened the zips but superficially this looks pretty good to me. Something going very wrong with apilint but I don\u0027t think that is a blocker for this CL.",
+      "parentUuid": "d9dacb64_502102d9",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
