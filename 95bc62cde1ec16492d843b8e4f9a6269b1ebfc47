@@ -189,6 +189,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e6b300_129880a8",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-08T10:40:27Z",
+      "side": 1,
+      "message": "(I disabled autosubmit while I test whether we can use dist_files instead of _dist_dist_files)\n\nThanks for all the details. At the moment, USE_BAZEL\u003d1 m is equivalent to USE_BAZEL\u003d1 m droid. We hardcode \"droid\" in the output group in bazel.go. So I think optionally adding a \"dist_files\" (etc) output group is okay for now, given that we already hardcode \"droid\". Unless I am missing something?\n\nNote that bazel.BUILD (confusingly) just has a map of the allowed output groups. But these aren\u0027t enabled here - it is bazel.go that enables them, and \"dist_files\" (etc) is only optionally enabled.",
+      "parentUuid": "63484b65_d26966e4",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
