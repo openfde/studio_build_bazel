@@ -405,6 +405,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e128c0b6_8db0ab3e",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-09T04:19:03Z",
+      "side": 1,
+      "message": "Back to the diff, here\u0027s a new diff using find -L instead of find\n\nhttp://go/aosp-dist-diff-retry\n\nSo at least the dist files look okay. \n\nI\u0027ll (try to) submit now and work on another patch to fix the DIST_DIR symlink issue for the build servers",
+      "parentUuid": "0e1068fe_939509c9",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
