@@ -381,6 +381,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1068fe_939509c9",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-09T03:33:11Z",
+      "side": 1,
+      "message": "Haha awesome. Good to know. I will change the symlink logic then to use cp instead of ln for the dist paths. Or something...\n\njingwen@ cparsons@ FYI",
+      "parentUuid": "7d449bda_1bc062c4",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
