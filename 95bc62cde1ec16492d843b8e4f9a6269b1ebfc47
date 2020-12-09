@@ -309,6 +309,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593e7391_f23b66b6",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2020-12-09T02:59:20Z",
+      "side": 1,
+      "message": "`m dist` \u003d\u003d `m droid dist` (as I\u0027ve said earlier).\n\nIt looks like you\u0027re missing everything dist file written by the build graph that has a subdirectory (all of the subdirectories in the USE_BAZEL list are written by soong_ui outside of the graph execution)",
+      "parentUuid": "505230d6_0c9ff712",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
