@@ -333,6 +333,30 @@
       },
       "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaeb2cd_04eb2649",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-09T03:18:03Z",
+      "side": 1,
+      "message": "Thanks for confirming!\n\nI think the missing subdirectory bug is actually because find wasn\u0027t following symlinks when I calculated the diff. The real dist directory will be somewhere under out/bazel/.../dist/... and then we symlink that to out/dist/.... \n\nI\u0027ll do another USE_BAZEL build and double check",
+      "parentUuid": "593e7391_f23b66b6",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "95bc62cde1ec16492d843b8e4f9a6269b1ebfc47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
