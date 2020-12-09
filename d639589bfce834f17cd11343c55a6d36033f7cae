@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c60134_26e642c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2020-12-09T07:41:57Z",
+      "side": 1,
+      "message": "We don\u0027t actually need this for USE_BAZEL\u003d1 m dist builds to work, so I\u0027ll abandon this for now, although it might be useful later. Thanks for the reviews!",
+      "revId": "d639589bfce834f17cd11343c55a6d36033f7cae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
