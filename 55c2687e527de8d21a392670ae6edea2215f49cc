@@ -16,6 +16,24 @@
       "message": "You can set a Gerrit topic on this CL and aosp/1524778 to make sure they are submitted together atomically.",
       "revId": "55c2687e527de8d21a392670ae6edea2215f49cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2e8805_3aacc312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2020-12-14T23:46:28Z",
+      "side": 1,
+      "message": "Good to know, but there is no need -- this is no-op without aosp/1524778 :)",
+      "parentUuid": "9a4d7da6_1d415e49",
+      "revId": "55c2687e527de8d21a392670ae6edea2215f49cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
