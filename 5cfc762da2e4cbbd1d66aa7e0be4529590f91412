@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7763c84f_7f9bd823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-01-20T07:39:13Z",
+      "side": 1,
+      "message": "This looks reasonable, but maybe you want to add a \"remove all BUILD.bazel files from the source tree\" command?",
+      "revId": "5cfc762da2e4cbbd1d66aa7e0be4529590f91412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
