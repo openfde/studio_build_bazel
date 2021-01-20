@@ -16,6 +16,24 @@
       "message": "This looks reasonable, but maybe you want to add a \"remove all BUILD.bazel files from the source tree\" command?",
       "revId": "5cfc762da2e4cbbd1d66aa7e0be4529590f91412",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dab62d8_3595535e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-01-20T08:05:13Z",
+      "side": 1,
+      "message": "Done - instead of BUILD files over all of the source tree, I scoped it to the packages we care about, for now.",
+      "parentUuid": "7763c84f_7f9bd823",
+      "revId": "5cfc762da2e4cbbd1d66aa7e0be4529590f91412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
