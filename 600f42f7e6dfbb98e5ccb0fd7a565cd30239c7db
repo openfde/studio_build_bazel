@@ -22,6 +22,30 @@
       },
       "revId": "600f42f7e6dfbb98e5ccb0fd7a565cd30239c7db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743c00b6_d7165891",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-01-20T18:01:13Z",
+      "side": 0,
+      "message": "UGH. Good call.\n\nUSE_BAZEL\u003d1 m libc did indeed work, but not USE_BAZEL\u003d1 m.",
+      "parentUuid": "7937d44e_27bb7d84",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "600f42f7e6dfbb98e5ccb0fd7a565cd30239c7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
