@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df168d6c_ff4b8eab",
+        "filename": "scripts/bp2build-sync.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-01-20T08:07:43Z",
+      "side": 1,
+      "message": "nit: *) \u003csignal error\u003e ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 8
+      },
+      "revId": "6ca56607e7c7c91f60d42701e4ee836154f90ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
