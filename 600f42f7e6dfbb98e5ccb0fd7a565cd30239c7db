@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7937d44e_27bb7d84",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-01-20T08:11:22Z",
+      "side": 0,
+      "message": "Why are we dropping \u0027build_number.txt\u0027 and \u0027empty\u0027? Do USE_BAZEL\u003d1 builds still work?\n\n(I think we use \u0027build_number.txt\u0027, e.g. https://android-review.googlesource.com/c/platform/build/+/1520200, but not sure about \u0027empty\u0027)",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "600f42f7e6dfbb98e5ccb0fd7a565cd30239c7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
