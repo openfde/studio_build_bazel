@@ -63,6 +63,30 @@
       },
       "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d026410e_1aaf6020",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-03T16:22:04Z",
+      "side": 1,
+      "message": "Removed this line! The build is now fully running on the sandboxed spawn strategy. Uploaded a second round of changes across the CLs.",
+      "parentUuid": "43118327_a40ec932",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
