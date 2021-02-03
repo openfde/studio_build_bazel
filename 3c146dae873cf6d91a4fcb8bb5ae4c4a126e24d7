@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d397f07d_63db171f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-02-03T14:23:32Z",
+      "side": 1,
+      "message": "Looks good, but Chris may have other thoughts.",
+      "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10090db0_ce07a609",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-02-03T14:23:32Z",
+      "side": 1,
+      "message": "How come this is needed now, but not for Ninja execution?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
