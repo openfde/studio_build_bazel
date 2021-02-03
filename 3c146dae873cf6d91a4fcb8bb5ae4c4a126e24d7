@@ -39,6 +39,30 @@
       },
       "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43118327_a40ec932",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-03T14:49:49Z",
+      "side": 1,
+      "message": "IIRC the Ninja actions never ran in the process-wrapper sandbox that regular Bazel actions did, so it didn\u0027t apply?\n\nFor this case, it looks like the tool_paths in the cc_toolchain_config_impl aren\u0027t configured correctly, and linux-sandbox failing with a \"No such file or directory\" on the clang binary itself, hinting that the tools aren\u0027t properly declared as inputs to cc_* actions. Looking.",
+      "parentUuid": "10090db0_ce07a609",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "3c146dae873cf6d91a4fcb8bb5ae4c4a126e24d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
