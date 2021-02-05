@@ -16,6 +16,52 @@
       "message": "cc jpaupore@ because of the RC change",
       "revId": "0b36a7ccacc602d8f2ba1ea2e1aa1aab25685a2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae55cb1a_376ab4c9",
+        "filename": "common.bazelrc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-05T05:54:17Z",
+      "side": 1,
+      "message": "Double comment?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "0b36a7ccacc602d8f2ba1ea2e1aa1aab25685a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add2f9bc_9787f8f3",
+        "filename": "rules/static_libc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-05T05:54:17Z",
+      "side": 1,
+      "message": "This file seems to be missing some new lines/empty lines between sections?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "0b36a7ccacc602d8f2ba1ea2e1aa1aab25685a2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
