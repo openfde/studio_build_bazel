@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1ab87e_97af90ac",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-02-09T14:33:45Z",
+      "side": 1,
+      "message": "Are we considered about package boundaries differences here or do we want to use this and separately have a tool for detecting package boundary issues?",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
