@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67674842_fe14a7ab",
+        "filename": "rules/cc_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-02-09T22:59:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure that answers my question, let me try to be more specific 😊\n\nThe cc_object macro is designed to be called when we are mapping to Soong\u0027s cc_object functionality.\n\nI don\u0027t believe it\u0027s the case that the cc_library macro is designed to be called when we are mapping to Soong\u0027s cc_library functionality. Or is it?",
+      "parentUuid": "42a77a3f_f386d83a",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d325803f_6eda3d1d",
         "filename": "rules/cc_object.bzl",
         "patchSetId": 3
