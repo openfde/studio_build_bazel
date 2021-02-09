@@ -22,6 +22,30 @@
       },
       "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4151cf61_244530af",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-09T15:38:02Z",
+      "side": 1,
+      "message": "The package boundary problem would hit us regardless of whether they\u0027re expanded in Go or Starlark, so we need the tool and some analysis anyway.",
+      "parentUuid": "ed1ab87e_97af90ac",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
