@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a77a3f_f386d83a",
+        "filename": "rules/cc_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-09T22:48:41Z",
+      "side": 1,
+      "message": "There are some properties, like native_bridge_supported, that gets inlined down from defaults, even though they weren\u0027t explicitly created in the mutator. The macro is a simple way to filter these attributes and highlight them that we\u0027d need to support them later.",
+      "parentUuid": "d8f55142_d758fca5",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d325803f_6eda3d1d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-02-09T22:08:46Z",
       "side": 1,
       "message": "This means if two cc_object modules in the same directory have the same include dir, we will have two duplicate headers targets (though it\u0027s good they will have different names). There must be a better approach.\nCan we have bp2build generate header libraries as one-offs in this case, and have this macro not be responsible for multiple underlying targets?",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a63640d_ecaa0f2c",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-09T22:48:41Z",
+      "side": 1,
+      "message": "I was thinking about this too, since we\u0027d eventually run into similar problems with other local_include_dirs on cc_ modules, eventually incurring a target graph explosion.\n\nLet me take a look.. will leave this unresolved.",
+      "parentUuid": "d325803f_6eda3d1d",
       "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
