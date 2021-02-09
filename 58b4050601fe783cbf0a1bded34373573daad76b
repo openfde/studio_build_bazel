@@ -46,6 +46,30 @@
       },
       "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64ba88a_f9869b34",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-02-09T16:01:02Z",
+      "side": 1,
+      "message": "Right, but the problems look slightly different. This way we may be unknowingly missing headers, if we expand them in Soong first, we may get hit with a package boundary error.\n\nGoing to look today into a glob diffs tool.",
+      "parentUuid": "4151cf61_244530af",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
