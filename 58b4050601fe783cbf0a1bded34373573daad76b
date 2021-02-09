@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8f55142_d758fca5",
+        "filename": "rules/cc_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-02-09T22:08:46Z",
+      "side": 1,
+      "message": "What is this macro going to be used for?",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d325803f_6eda3d1d",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-02-09T22:08:46Z",
+      "side": 1,
+      "message": "This means if two cc_object modules in the same directory have the same include dir, we will have two duplicate headers targets (though it\u0027s good they will have different names). There must be a better approach.\nCan we have bp2build generate header libraries as one-offs in this case, and have this macro not be responsible for multiple underlying targets?",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed1ab87e_97af90ac",
         "filename": "rules/cc_object.bzl",
         "patchSetId": 3
