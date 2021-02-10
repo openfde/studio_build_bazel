@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f378b6_3d5ae5af",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-10T04:42:33Z",
+      "side": 1,
+      "message": "Is there a way to raise an error if someone sets this to True?",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "091a6666918555e5a50c1f8ccec967382fb3a1f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
