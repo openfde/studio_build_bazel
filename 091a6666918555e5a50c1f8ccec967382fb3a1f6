@@ -22,6 +22,30 @@
       },
       "revId": "091a6666918555e5a50c1f8ccec967382fb3a1f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18652d65_bb4b8023",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-10T04:48:35Z",
+      "side": 1,
+      "message": "It\u0027s actually set to True in some of the generated targets because of how cc_defaults propagation work, we just don\u0027t want analysis to fail here if we try to pass it into cc_library together with kwargs.",
+      "parentUuid": "59f378b6_3d5ae5af",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "091a6666918555e5a50c1f8ccec967382fb3a1f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
