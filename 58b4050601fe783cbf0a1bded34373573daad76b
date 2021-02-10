@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd13836_10760f4f",
+        "filename": "rules/cc_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-10T03:59:58Z",
+      "side": 1,
+      "message": "Oh, it\u0027s unused now. It was used with the previous approach of generating cc_library deps within Soong. Removing.",
+      "parentUuid": "67674842_fe14a7ab",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d325803f_6eda3d1d",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I was thinking about this too, since we\u0027d eventually run into similar problems with other local_include_dirs on cc_ modules, eventually incurring a target graph explosion.\n\nLet me take a look.. will leave this unresolved.",
       "parentUuid": "d325803f_6eda3d1d",
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed10657_881291e1",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-10T03:59:58Z",
+      "side": 1,
+      "message": "Rupert is working on creating mutators for cc_header_library, which is a dependency for cc_object. We can generate cc_library targets for each cc_object\u0027s local_include_dir directory, so while this is a hackish approach, we can refactor this later to take advantage of Rupert\u0027s cc_header_library BazelTargetModule generator as one-off-deps.\n\nI propose to use this approach for now, and relook later with progress for cc_library_headers in bp2build.",
+      "parentUuid": "1a63640d_ecaa0f2c",
       "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +186,30 @@
       "side": 1,
       "message": "Right, but the problems look slightly different. This way we may be unknowingly missing headers, if we expand them in Soong first, we may get hit with a package boundary error.\n\nGoing to look today into a glob diffs tool.",
       "parentUuid": "4151cf61_244530af",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "58b4050601fe783cbf0a1bded34373573daad76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b041069_34e6297b",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-10T03:59:58Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f64ba88a_f9869b34",
       "range": {
         "startLine": 21,
         "startChar": 12,
