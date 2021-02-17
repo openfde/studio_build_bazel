@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785cec8c_2b81c44a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-17T09:43:03Z",
+      "side": 1,
+      "message": "This looks fine but can you also verify that AOSP builds still work\n\ne.g.\n\ncd aosp\nsource build/envsetup.sh\nlunch aosp_flame\nUSE_BAZEL\u003d1 m\n(should take 30-60min and succeed)\n",
+      "revId": "7061b6b12bd10251685d6e37c5d29aa30b55381f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
