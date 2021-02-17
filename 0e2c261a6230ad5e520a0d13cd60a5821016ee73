@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dc5338_4a3138d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-17T10:48:05Z",
+      "side": 1,
+      "message": "It would be helpful to add some comments at the bottom of the script, where the action happens\n\n(maybe just copy paste some of the header comment into the relevant places)",
+      "revId": "0e2c261a6230ad5e520a0d13cd60a5821016ee73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
