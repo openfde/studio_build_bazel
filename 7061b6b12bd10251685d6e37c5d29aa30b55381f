@@ -16,6 +16,24 @@
       "message": "This looks fine but can you also verify that AOSP builds still work\n\ne.g.\n\ncd aosp\nsource build/envsetup.sh\nlunch aosp_flame\nUSE_BAZEL\u003d1 m\n(should take 30-60min and succeed)\n",
       "revId": "7061b6b12bd10251685d6e37c5d29aa30b55381f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb399f64_ea77efda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114244
+      },
+      "writtenOn": "2021-02-17T23:23:07Z",
+      "side": 1,
+      "message": "It succeeded. There was a lot of this warning message, but it didn\u0027t appear to affect the build at all.\n\nWARNING: /usr/local/google/home/jpaupore/android/aosp-master/BUILD:47:12: input \u0027prebuilts/jdk/jdk11/linux-x86\u0027 to //:aosp_flame-eng is a directory; dependency checking of directories is unsound",
+      "parentUuid": "785cec8c_2b81c44a",
+      "revId": "7061b6b12bd10251685d6e37c5d29aa30b55381f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
