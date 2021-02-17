@@ -16,6 +16,24 @@
       "message": "It would be helpful to add some comments at the bottom of the script, where the action happens\n\n(maybe just copy paste some of the header comment into the relevant places)",
       "revId": "0e2c261a6230ad5e520a0d13cd60a5821016ee73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c76a451_07de77ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-17T14:03:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "07dc5338_4a3138d3",
+      "revId": "0e2c261a6230ad5e520a0d13cd60a5821016ee73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
