@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8f4926_52ce07f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-18T07:48:00Z",
+      "side": 1,
+      "message": "I think the commit message needs updating now (references a cc_library macro?)",
+      "revId": "42b0eb9e932f7865e93dccd48df8461861885f6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501f8ec4_ff7510c8",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-02-18T07:48:00Z",
+      "side": 1,
+      "message": "Can we use cc_library_headers now?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 34
+      },
+      "revId": "42b0eb9e932f7865e93dccd48df8461861885f6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
