@@ -85,14 +85,14 @@ function cleanup() {
 
 # Run bazel query for the generated targets in the //bionic/libc package.
 function query-libc-package() {
-  log "Running bazel query //bionic/libc/..."
-  bazel query //bionic/libc/...
+  log "Running bazel query //bionic/..."
+  bazel query //bionic/...
 }
 
 # Use bazel to build the generated targets in the //bionic/libc package.
 function build-libc-package() {
-  log "Running bazel build //bionic/libc/..."
-  bazel build //bionic/libc/...
+  log "Running bazel build //bionic/..."
+  bazel build //bionic/...
 }
 
 function run() {
