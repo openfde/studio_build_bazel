@@ -122,6 +122,7 @@ function run() {
       sync
       query-libc-package
       build-libc-package
+      cleanup
       ;;
     *)
       error "Unknown action: $action"
