@@ -20,7 +20,8 @@ def converted_directories():
     '''A static list of directories for conversion.'''
     # TODO(jingwen): replace with an allowlist.
     return [
-        "bionic"
+        "bionic",
+        "external/gwp_asan"
     ]
 
 
