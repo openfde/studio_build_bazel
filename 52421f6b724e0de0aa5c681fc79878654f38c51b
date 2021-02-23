@@ -22,6 +22,30 @@
       },
       "revId": "52421f6b724e0de0aa5c681fc79878654f38c51b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c7e453_8207f2ee",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-02-23T22:05:12Z",
+      "side": 1,
+      "message": "I\u0027ve tested `bazel build //bionic/...` and the build is successful. Can you elaborate on how these things are related, and how I might exercise a failure given these concerns?",
+      "parentUuid": "e21edb06_b5cac81c",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "52421f6b724e0de0aa5c681fc79878654f38c51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
