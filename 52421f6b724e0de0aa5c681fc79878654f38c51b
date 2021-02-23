@@ -46,6 +46,30 @@
       },
       "revId": "52421f6b724e0de0aa5c681fc79878654f38c51b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180fb861_4d4ab54f",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-02-23T23:22:59Z",
+      "side": 1,
+      "message": "Agh, I was wrong. I was thinking about building a target in //:BUILD in a standalone manner. This CL works.",
+      "parentUuid": "65c7e453_8207f2ee",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "52421f6b724e0de0aa5c681fc79878654f38c51b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
