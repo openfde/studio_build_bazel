@@ -22,6 +22,30 @@
       },
       "revId": "6c70b3cba360f773be2f2cf37a0621ba61c5505b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65b47a4_830e255e",
+        "filename": "bazel_skylib/WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-02T14:49:28Z",
+      "side": 1,
+      "message": "Their removal is unnecessary to get things building, and thus I\u0027d prefer to keep them as in-sync as possible with upstream.\n\nThe other divergences are necessary for building.",
+      "parentUuid": "2171c5ee_13eb5175",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6c70b3cba360f773be2f2cf37a0621ba61c5505b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
