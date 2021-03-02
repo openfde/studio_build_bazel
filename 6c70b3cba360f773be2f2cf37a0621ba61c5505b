@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2171c5ee_13eb5175",
+        "filename": "bazel_skylib/WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-02T02:46:28Z",
+      "side": 1,
+      "message": "Can we delete the http_archive calls here and in rules_cc\u0027s WORKSPACE since these are reduced forks?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6c70b3cba360f773be2f2cf37a0621ba61c5505b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
