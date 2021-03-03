@@ -70,6 +70,24 @@
       "parentUuid": "d5d88982_dbe98527",
       "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eba6bcd_d9e8a56a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-03T08:32:47Z",
+      "side": 1,
+      "message": "It does! --incompatible_load_cc_rules_from_bzl is a no-op now because we\u0027ll go with Starlark rules embedded in the Bazel binary instead so that proper fix is to remove all these \"load cc_* rules from Starlark\" load() statements from Bazel. I\u0027m surprised that we haven\u0027t done that already.\n\nThat said, if this unblocks you, move ahead! Just don\u0027t forget to also fix this properly.",
+      "parentUuid": "92dcfee1_bd0ed253",
+      "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
