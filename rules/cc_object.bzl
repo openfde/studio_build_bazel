@@ -3,6 +3,14 @@ load("//build/bazel/rules:cc_library_headers.bzl", "cc_library_headers")
 # "cc_object" module copts, taken from build/soong/cc/object.go
 _CC_OBJECT_COPTS = ["-fno-addrsig"]
 
+# "cc_object" module link opts, taken from build/soong/cc/object.go
+_CC_OBJECT_LINKOPTS = [
+    "-fuse-ld=lld",
+    "-nostdlib",
+    "-no-pie",
+    "-Wl,-r" ,
+    ]
+
 def cc_object(
         name,
         copts = [],
@@ -47,6 +55,7 @@ def cc_object(
         name = name,
         hdrs = hdrs,
         copts = _CC_OBJECT_COPTS + copts,
+        linkopts = _CC_OBJECT_LINKOPTS,
         srcs = srcs,
         deps = all_deps,
         **kwargs
