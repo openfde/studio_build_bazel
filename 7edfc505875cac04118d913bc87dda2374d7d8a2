@@ -52,6 +52,24 @@
       "parentUuid": "74ca1ded_3ec2c36a",
       "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dcfee1_bd0ed253",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-03T07:50:40Z",
+      "side": 1,
+      "message": "plf@ added the load statement for --incompatible_load_cc_rules_from_bzl. Removing the load statement \nseems to go in the opposite direction of starlarkifying the cc rules. https://cs.opensource.google/bazel/bazel/+/9606887fde143abedd19787be5187d47cc7e06a7",
+      "parentUuid": "d5d88982_dbe98527",
+      "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
