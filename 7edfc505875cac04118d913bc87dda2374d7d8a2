@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bf1a8c_0cae572b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-03T07:33:57Z",
+      "side": 1,
+      "message": "Look good in theory, but why not remove the dependency on rules_cc in win_rules.bzl insted?",
+      "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
