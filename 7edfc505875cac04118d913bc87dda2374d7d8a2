@@ -16,6 +16,24 @@
       "message": "Look good in theory, but why not remove the dependency on rules_cc in win_rules.bzl insted?",
       "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ca1ded_3ec2c36a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-03T07:41:28Z",
+      "side": 1,
+      "message": "It\u0027s not clear if bazel_tools needs fixing (https://cs.opensource.google/bazel/bazel/+/master:src/tools/launcher/win_rules.bzl;l\u003d20;drc\u003dc60675a9bbe6131b0207a63926987a794e6294e2) - these are rules that enables the embedded native cc binaries for multiplatform in a simple BUILD file. \n\nThis bug is primarily caused by loading an incomplete rules_cc state, and not because bazel_tools depends on rules_cc (it can), since rules_cc was checked in partially.",
+      "parentUuid": "71bf1a8c_0cae572b",
+      "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
