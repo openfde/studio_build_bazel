@@ -34,6 +34,24 @@
       "parentUuid": "71bf1a8c_0cae572b",
       "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d88982_dbe98527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-03T07:44:04Z",
+      "side": 1,
+      "message": "Is it? I thought that the trick is in win_rules.bzl, but it could just as well forward to the native rules instead of rules_cc.",
+      "parentUuid": "74ca1ded_3ec2c36a",
+      "revId": "7edfc505875cac04118d913bc87dda2374d7d8a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
