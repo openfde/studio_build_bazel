@@ -16,6 +16,24 @@
       "message": "Note that this is currently missing the partial link action that the cc_object module type supports [1]\n\neakammer@ updated the cc_library version of cc_object to support partial linking in aosp/1615759, and it looks like it\u0027s needed for mixed builds. Leaving this unresolved.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/object.go;l\u003d227-260;drc\u003d8d6e433c1ec855488d493850cc795d229654f061",
       "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5918da1a_f12bdffd",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-04T14:55:01Z",
+      "side": 1,
+      "message": "Yeah, we were also considering whether it makes sense to refactor Soong to allow multiple object files now that providers \u0026 depsets are available. I started with partial linking as an option to unblock combining mixed builds and bp2build, but I may spend some time today looking into the feasibility of multiple output files for cc_object.",
+      "parentUuid": "c0aee12a_dc129315",
+      "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
