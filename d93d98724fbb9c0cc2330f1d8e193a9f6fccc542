@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0e508c_6e2e72c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-04T17:20:11Z",
+      "side": 1,
+      "message": "Hmm, are there any tangible differences between doing partial linking for single-object cc_object modules, which IIUC is what the effect is after your CL?\n\nTruth be told I don\u0027t know enough about partial linking; I\u0027m simply wary of introducing possible differences between Soong\u0027s cc_object behavior and Bazel\u0027s, especially if it involves extra actions.\n\nIf you\u0027ve done a little due diligence to make sure the output artifacts are approximately the same (or the action graphs are approximately the same), this sounds great. :) Thanks so much!",
+      "revId": "d93d98724fbb9c0cc2330f1d8e193a9f6fccc542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230bca1c_92c2c5ef",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-04T17:20:11Z",
+      "side": 1,
+      "message": "Nit: Bracket indentation",
+      "revId": "d93d98724fbb9c0cc2330f1d8e193a9f6fccc542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
