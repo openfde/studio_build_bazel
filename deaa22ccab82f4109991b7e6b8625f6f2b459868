@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0aee12a_dc129315",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-04T13:39:45Z",
+      "side": 1,
+      "message": "Note that this is currently missing the partial link action that the cc_object module type supports [1]\n\neakammer@ updated the cc_library version of cc_object to support partial linking in aosp/1615759, and it looks like it\u0027s needed for mixed builds. Leaving this unresolved.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/object.go;l\u003d227-260;drc\u003d8d6e433c1ec855488d493850cc795d229654f061",
+      "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
