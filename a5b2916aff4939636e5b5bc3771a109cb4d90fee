@@ -16,6 +16,57 @@
       "message": "Thanks for looking into this!",
       "revId": "a5b2916aff4939636e5b5bc3771a109cb4d90fee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc12e160_3591f90d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-04T17:55:18Z",
+      "side": 1,
+      "message": "I\u0027m",
+      "revId": "a5b2916aff4939636e5b5bc3771a109cb4d90fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f8ce17_8efa0b0a",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-04T17:55:18Z",
+      "side": 1,
+      "message": "I was really hoping we\u0027d be able to get by using native.cc_library here and wouldn\u0027t need to implement our own Starlark rule. Not that this is a problem, bu I\u0027d like to understand our reasons.\n\nIs it because cc_library doesn\u0027t support .S ? (i.e. https://github.com/bazelbuild/bazel/pull/13155) ?\n\nIs it that we are trying to avoid the link action?\nMy original thought was that, while native.cc_library does a link action, we need never depend on the on the linked artifact, so the action would not be run. This is indeed not true in the case the cc_object has multiple sources, but does Liz\u0027s partial linking approach not handle that?",
+      "revId": "a5b2916aff4939636e5b5bc3771a109cb4d90fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a06b51c_1150836b",
+        "filename": "rules/toolchain_utils.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-04T17:55:18Z",
+      "side": 1,
+      "message": "Can you not use https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules_cc/cc/find_cc_toolchain.bzl;l\u003d80?q\u003dfind_cpp_toolchain\n\ninstead?",
+      "revId": "a5b2916aff4939636e5b5bc3771a109cb4d90fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
