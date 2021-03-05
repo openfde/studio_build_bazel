@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fa38c0_e7f62a3b",
+        "filename": "scripts/milestone-2/demo.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-05T16:14:27Z",
+      "side": 1,
+      "message": "${AOSP_ROOT} is safer (in case someone defines $AOSP, which seems plausible)",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "4fa56059ffb71ab6975dd9b52306fd8216518692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
