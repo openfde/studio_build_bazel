@@ -41,6 +41,10 @@ EOF
 # We're in <root>/build/bazel/scripts/milestone-2
 AOSP_ROOT="$(dirname $0)/../../../.."
 
+# Ensure that this script uses the checked-in Bazel binary.
+function bazel() {
+  "$AOSP_ROOT/tools/bazel" "$@"
+}
 
 RED="\031[0;32m"
 GREEN="\033[0;32m"
