@@ -22,6 +22,30 @@
       },
       "revId": "4fa56059ffb71ab6975dd9b52306fd8216518692",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4aa3c6_942ccaea",
+        "filename": "scripts/milestone-2/demo.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-08T03:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6fa38c0_e7f62a3b",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "4fa56059ffb71ab6975dd9b52306fd8216518692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
