@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670504f7_18594fc6",
+        "filename": "scripts/milestone-2/demo.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-08T04:30:17Z",
+      "side": 1,
+      "message": "I think the convention is to put the end quote at the end of the path eg\n\n\"${AOSP_ROOT}/bionic\" \n\n(and in a few other places)",
+      "range": {
+        "startLine": 85,
+        "startChar": 17,
+        "endLine": 85,
+        "endChar": 38
+      },
+      "revId": "ab8e576ac8882fdf2cf3f1c0fe7de6e1377cbd02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
