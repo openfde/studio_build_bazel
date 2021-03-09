@@ -4,6 +4,18 @@ load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 # "cc_object" module copts, taken from build/soong/cc/object.go
 _CC_OBJECT_COPTS = ["-fno-addrsig"]
 
+# "cc_object" module link opts, taken from build/soong/cc/object.go
+_CC_OBJECT_LINKOPTS = [
+    "-fuse-ld=lld",
+    "-nostdlib",
+    "-no-pie",
+    "-Wl,-r",
+]
+
+CcObjectInfo = provider(fields = [
+    "objects",
+])
+
 def _cc_object_impl(ctx):
     cc_toolchain = find_cpp_toolchain(ctx)
 
@@ -13,6 +25,21 @@ def _cc_object_impl(ctx):
         requested_features = ctx.features,
         unsupported_features = ctx.disabled_features,
     )
+
+    compilation_contexts = []
+    linking_contexts = []
+    deps_linker_inputs = []
+    objects = []
+    for obj in ctx.attr.deps:
+        compilation_contexts.append(obj[CcInfo].compilation_context)
+        linking_contexts.append(obj[CcInfo].linking_context)
+        deps_linker_inputs.append(obj[CcInfo].linking_context.linker_inputs)
+        objects.append(obj[CcObjectInfo].objects)
+
+    for dep in ctx.attr.include_deps:
+        compilation_contexts.append(dep[CcInfo].compilation_context)
+        linking_contexts.append(dep[CcInfo].linking_context)
+        deps_linker_inputs.append(dep[CcInfo].linking_context.linker_inputs)
 
     (compilation_context, compilation_outputs) = cc_common.compile(
         name = ctx.label.name,
@@ -24,16 +51,42 @@ def _cc_object_impl(ctx):
         private_hdrs = ctx.files.private_hdrs,
         quote_includes = ctx.attr.includes,
         user_compile_flags = ctx.attr.copts,
-        compilation_contexts = [dep[CcInfo].compilation_context for dep in ctx.attr.deps],
+        compilation_contexts = compilation_contexts,
     )
 
-    object_files = compilation_outputs.pic_objects + compilation_outputs.objects
-    transitive_files = [dep[DefaultInfo].files for dep in ctx.attr.deps]
-    output_files = depset(object_files, transitive = transitive_files)
+    objects.append(compilation_outputs)
+    objects_to_link = cc_common.merge_compilation_outputs(compilation_outputs=objects)
+    linker_input = None
+
+    # partially link if there are multiple object files
+    if (len(objects_to_link.objects) + len(objects_to_link.pic_objects)) > 1:
+        linking_output = cc_common.link(
+            name = ctx.label.name + ".o",
+            actions = ctx.actions,
+            feature_configuration = feature_configuration,
+            cc_toolchain = cc_toolchain,
+            user_link_flags = _CC_OBJECT_LINKOPTS,
+            compilation_outputs = objects_to_link,
+            linking_contexts = linking_contexts,
+        )
+        files = depset([linking_output.executable])
+
+        linker_input = cc_common.create_linker_input(
+            owner = ctx.label,
+            libraries = None,
+            user_link_flags = depset(_CC_OBJECT_LINKOPTS),
+        )
+    else:
+        files = depset(objects_to_link.objects + objects_to_link.pic_objects)
+
+    linking_context = cc_common.create_linking_context(
+        linker_inputs = depset([linker_input], transitive = deps_linker_inputs)
+    )
 
     return [
-        DefaultInfo(files = output_files),
-        CcInfo(compilation_context = compilation_context)
+        DefaultInfo(files = files),
+        CcInfo(compilation_context = compilation_context, linking_context = linking_context),
+        CcObjectInfo(objects=objects_to_link),
     ]
 
 _cc_object = rule(
@@ -45,6 +98,7 @@ _cc_object = rule(
         "includes": attr.string_list(),
         "copts": attr.string_list(),
         "deps": attr.label_list(),
+        "include_deps": attr.label_list(),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
             providers = [cc_common.CcToolchainInfo],
@@ -99,6 +153,7 @@ def cc_object(
         private_hdrs = hdrs,
         copts = _CC_OBJECT_COPTS + copts,
         srcs = srcs,
-        deps = all_deps,
+        include_deps = include_deps,
+        deps = deps,
         **kwargs
     )
