@@ -8,26 +8,32 @@
 
 set -euo pipefail
 
-# Declare packages to be synced here.
-#
-# TODO: Should be parameterized, but let's hardcode the prioritized packages for
-# now.
-declare -a packages=(
-  "bionic"
-)
-
 # We're in <root>/build/bazel/scripts
 AOSP_ROOT="$(dirname $0)/../../.."
 
+function err() {
+    >&2 echo "$@"
+    exit 1
+}
+
+if ! command -v jq &> /dev/null; then
+  err "Error: This script requires jq. Install it and ensure it is on your PATH."
+fi
+soong_variables="${AOSP_ROOT}/out/soong/soong.variables"
+
+# Configure the list of packages in build/make/core/bp2build_config.mk
+packages="$(jq --raw-output '.Bp2BuildAllModules | @sh' "${soong_variables}" | tr -d \')"
+
+
 function write_build_files() {
-  for package in ${packages[@]}; do
-    echo "Syncing $(dirname $package)"
+  for package in $packages; do
+    echo "Syncing $(dirname "${package}")"
     rsync -av \
       --include="*/" \
       --include="BUILD" \
       --exclude="*" \
-      "$AOSP_ROOT/out/soong/bp2build/$package" \
-      "$AOSP_ROOT/$(dirname $package)"
+      "${AOSP_ROOT}/out/soong/bp2build/${package}" \
+      "${AOSP_ROOT}/$(dirname "${package}")"
   done
 }
 
