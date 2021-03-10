@@ -1,0 +1,62 @@
+#!/usr/bin/python3
+
+# This script rsyncs generated bp2build BUILD files from out/soong/bp2build to
+# the top level AOSP source tree. It can also delete these files from the source
+# tree.
+#
+# Write BUILD files in declared packages:  ./build/bazel/scripts/bp2build-sync.py write
+# Remove BUILD files in declared packages: ./build/bazel/scripts/bp2build-sync.py remove
+
+import argparse
+import os
+import json
+import subprocess
+import glob
+import sys
+
+AOSP_ROOT = os.path.abspath(os.path.dirname(__file__ +"/../../../../"))
+SOONG_VARIABLES = os.path.join(AOSP_ROOT, "out/soong/soong.variables")
+
+def converted_directories():
+    with open(SOONG_VARIABLES) as f:
+        data = json.load(f)
+        directories = data["Bp2BuildConvertSubtree"] + data["Bp2BuildConvertOptInModules"]
+        return directories
+
+def write_build_files(directories):
+    for d in directories:
+        cmd = [
+            'rsync',
+            '-av',
+            '--include="*/"',
+            '--include="BUILD"',
+            '--exclude="*"',
+            os.path.join(AOSP_ROOT, "out/soong/bp2build", d),
+            os.path.join(AOSP_ROOT, os.path.dirname(d))
+        ]
+        process = subprocess.run(cmd)
+
+def remove_build_files(directories):
+    for d in directories:
+        for f in glob.glob(os.path.join(AOSP_ROOT, d, "**", "BUILD")):
+            os.remove(f)
+
+def run(action):
+    directories = converted_directories()
+    if action == "write":
+        write_build_files(directories)
+    elif action =="remove":
+        remove_build_files(directories)
+    else:
+        # shouldn't happen, based on argparse's choices.
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "action",
+        choices=["write", "remove"],
+        help="write or remove generated BUILD files")
+    args = parser.parse_args()
+    run(args.action)
