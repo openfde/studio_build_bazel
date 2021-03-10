@@ -3,6 +3,8 @@ def cc_library_headers(
         deps = [],
         hdrs = [],
         includes = [],
+        compile_multilib = None, # TODO: not supported yet.
+        required = [], # TODO: not supported yet.
         native_bridge_supported = False, # TODO: not supported yet.
         **kwargs):
     "Bazel macro to correspond with the cc_library_headers Soong module."
