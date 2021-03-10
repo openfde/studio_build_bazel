@@ -70,6 +70,7 @@ function generate() {
 # Sync the generated BUILD files into the source tree.
 function sync() {
   log "Syncing the generated BUILD files to the source tree.."
+
   "${AOSP_ROOT}/build/bazel/scripts/bp2build-sync.py" write
 
   # Backup the checked-in files.
