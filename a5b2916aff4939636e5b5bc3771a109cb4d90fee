@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be257b2_88aee4b7",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-10T21:27:15Z",
+      "side": 1,
+      "message": "Yeah, unfortunately this is a special case that we need to handle differently. At least for things within Bionic, we may want to look for alternative solutions for migrating uses outside of Bionic.",
+      "parentUuid": "cbfc1b35_a83903b4",
+      "revId": "a5b2916aff4939636e5b5bc3771a109cb4d90fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a06b51c_1150836b",

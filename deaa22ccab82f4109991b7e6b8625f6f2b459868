@@ -52,6 +52,24 @@
       "parentUuid": "5918da1a_f12bdffd",
       "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9baed7_9b1eb167",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-10T21:27:15Z",
+      "side": 1,
+      "message": "The partial linking flags CL only partially worked. Now, I\u0027m building on top of this CL, let\u0027s proceed with this one.",
+      "parentUuid": "6059bf04_cee611b2",
+      "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
