@@ -14,6 +14,8 @@ set -euo pipefail
 # now.
 declare -a packages=(
   "bionic"
+  "system/core/libcutils"
+  "system/logging/liblog"
 )
 
 # We're in <root>/build/bazel/scripts
