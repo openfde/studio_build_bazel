@@ -88,6 +88,24 @@
       "parentUuid": "ff9baed7_9b1eb167",
       "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a4620d_7a0b1a33",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-11T04:24:37Z",
+      "side": 1,
+      "message": "Added binary-update-4928295b236ec8f590a7e9d863502bc2f50a77d9 to the topic.",
+      "parentUuid": "4cc81c7a_e221ee0c",
+      "revId": "deaa22ccab82f4109991b7e6b8625f6f2b459868",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
