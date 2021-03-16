@@ -31,6 +31,8 @@ function write_build_files() {
   done
 }
 
+# This is a comment.
+
 function remove_build_files() {
   pushd $AOSP_ROOT > /dev/null
   echo "Removing BUILD files.."
