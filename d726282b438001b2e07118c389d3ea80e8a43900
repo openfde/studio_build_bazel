@@ -22,6 +22,30 @@
       },
       "revId": "d726282b438001b2e07118c389d3ea80e8a43900",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e28850_ba67aa84",
+        "filename": "scripts/bp2build-sync.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-16T08:18:45Z",
+      "side": 1,
+      "message": "Guess not: \"Error: This script requires jq. Install it and ensure it is on your PATH.\" from a presubmit run.",
+      "parentUuid": "6c635612_5373a36e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "d726282b438001b2e07118c389d3ea80e8a43900",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
