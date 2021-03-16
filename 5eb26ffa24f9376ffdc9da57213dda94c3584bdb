@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8f98b1_bdc53658",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-16T03:58:39Z",
+      "side": 1,
+      "message": "Since you are returning a linking_context that contains the objects_to_link through CcInfo anyway, could you replace CcObjectInfo with directly using linking_context.linker_inputs from the CcInfo provider? Seems redundant to have the objects_to_link files in both CcInfo and CcObjectInfo.\n\nIt\u0027s also more efficient as a depset.\n\nhttps://docs.bazel.build/versions/master/skylark/lib/LinkingContext.html#linker_inputs",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "5eb26ffa24f9376ffdc9da57213dda94c3584bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed79375b_109f67f4",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-16T03:58:39Z",
+      "side": 1,
+      "message": "Should this require `providers \u003d [CcObjectInfo]` so it can only depend on targets with that provider (if you need that, see comment above)? Ditto for CcInfo.\n\nhttps://docs.bazel.build/versions/master/skylark/lib/attr.html#label_list",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 33
+      },
+      "revId": "5eb26ffa24f9376ffdc9da57213dda94c3584bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
