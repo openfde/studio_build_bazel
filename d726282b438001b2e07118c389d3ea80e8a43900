@@ -46,6 +46,30 @@
       },
       "revId": "d726282b438001b2e07118c389d3ea80e8a43900",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "addb13e0_0e110246",
+        "filename": "scripts/bp2build-sync.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-16T10:15:52Z",
+      "side": 1,
+      "message": "Ok, rewrote bp2build-sync.sh to python for `import json`. PTAL.",
+      "parentUuid": "34e28850_ba67aa84",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "d726282b438001b2e07118c389d3ea80e8a43900",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
