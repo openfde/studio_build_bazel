@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c635612_5373a36e",
+        "filename": "scripts/bp2build-sync.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-16T07:54:33Z",
+      "side": 1,
+      "message": "Not sure if buildbot has jq. Leaving unresolved.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "d726282b438001b2e07118c389d3ea80e8a43900",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
