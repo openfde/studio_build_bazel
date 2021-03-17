@@ -56,16 +56,35 @@ case $(uname -s) in
         ANDROID_BAZEL_PATH="${TOP}/prebuilts/bazel/darwin-x86_64/bazel"
         ANDROID_BAZELRC_NAME="darwin.bazelrc"
         ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jdk11/darwin-x86"
+
+        # Lock down PATH in action execution environment, thereby removing
+        # Bazel's default /bin, /usr/bin, /usr/local/bin and ensuring
+        # hermeticity from the system.
+        #
+        # The new PATH components are:
+        #
+        # - prebuilts/build-tools/path: contains checked-in tools that can be
+        #   used as executables in actions.
+        #
+        # - out/.path: a special directory created by path_interposer with
+        #   config from ui/build/paths/config.go for allowlisting specific
+        #   binaries not in prebuilts/build-tools/path, but on the host system.
+        #   If one runs Bazel without soong_ui, then this  directory wouldn't
+        #   exist, making standalone Bazel execution's PATH variable stricter than
+        #   Bazel execution within soong_ui.
+        RESTRICTED_PATH="${TOP}/prebuilts/build-tools/path/darwin-x86:${TOP}/out/.path"
         ;;
     Linux)
         ANDROID_BAZEL_PATH="${TOP}/prebuilts/bazel/linux-x86_64/bazel"
         ANDROID_BAZELRC_NAME="linux.bazelrc"
         ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jdk11/linux-x86"
+        RESTRICTED_PATH="${TOP}/prebuilts/build-tools/path/linux-x86:${TOP}/out/.path"
         ;;
     *)
         ANDROID_BAZEL_PATH=
         ANDROID_BAZELRC_NAME=
         ANDROID_BAZEL_JDK_PATH=
+        RESTRICTED_PATH=
         ;;
 esac
 
@@ -125,4 +144,5 @@ mkdir -p "${ABSOLUTE_OUT_DIR}/bazel/javatmp"
   --output_user_root="${ABSOLUTE_OUT_DIR}/bazel/output_user_root" \
   --host_jvm_args=-Djava.io.tmpdir="${ABSOLUTE_OUT_DIR}/bazel/javatmp" \
   --bazelrc="${ANDROID_BAZELRC_PATH}" \
-  "$@"
+  "$@" \
+  --action_env=PATH="${RESTRICTED_PATH}"

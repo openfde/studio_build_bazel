@@ -5,6 +5,7 @@ sh_test(
     data = [
         "//bionic/linker:ld-android",
         "//bionic/libdl:libdl_android",
+        "//prebuilts/clang/host/linux-x86:test_tools",
     ],
     deps = ["@bazel_tools//tools/bash/runfiles"],
 )
