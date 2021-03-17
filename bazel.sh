@@ -55,17 +55,22 @@ case $(uname -s) in
     Darwin)
         ANDROID_BAZEL_PATH="${TOP}/prebuilts/bazel/darwin-x86_64/bazel"
         ANDROID_BAZELRC_NAME="darwin.bazelrc"
-        ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jdk11/darwin-x86"
+        ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jd k11/darwin-x86"
+        # Replicates build/soong/ui/config/paths/config.go to lock down PATH for action environment
+        RESTRICTED_PATH="${TOP}/prebuilts/build-tools/path/darwin-x86:${TOP}/out/.path" # out/.path requires soong_ui to run at least once.
         ;;
     Linux)
         ANDROID_BAZEL_PATH="${TOP}/prebuilts/bazel/linux-x86_64/bazel"
         ANDROID_BAZELRC_NAME="linux.bazelrc"
         ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jdk11/linux-x86"
+        # Replicates build/soong/ui/config/paths/config.go to lock down PATH for action environment
+        RESTRICTED_PATH="${TOP}/prebuilts/build-tools/path/linux-x86:${TOP}/out/.path" # out/.path requires soong_ui to run at least once.
         ;;
     *)
         ANDROID_BAZEL_PATH=
         ANDROID_BAZELRC_NAME=
         ANDROID_BAZEL_JDK_PATH=
+        RESTRICTED_PATH=
         ;;
 esac
 
@@ -115,9 +120,11 @@ fi
 >&2 echo "WARNING: Currently, build stability is not guaranteed. Thank you."
 >&2 echo
 
+
 ABSOLUTE_OUT_DIR="$(getoutdir)" \
   "${ANDROID_BAZEL_PATH}" \
   --server_javabase="${ANDROID_BAZEL_JDK_PATH}" \
   --output_user_root="$(getoutdir)/bazel/output_user_root" \
   --bazelrc="${ANDROID_BAZELRC_PATH}" \
-  "$@"
+  "$@" \
+  --action_env=PATH="${RESTRICTED_PATH}"
