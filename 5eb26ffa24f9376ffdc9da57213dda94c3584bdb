@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc8e2fa_35e77771",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-17T23:51:52Z",
+      "side": 1,
+      "message": "Thanks for clarifying!",
+      "parentUuid": "cb9da369_36bc6f97",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "5eb26ffa24f9376ffdc9da57213dda94c3584bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed79375b_109f67f4",
