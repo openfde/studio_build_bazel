@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9da369_36bc6f97",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-17T17:34:18Z",
+      "side": 1,
+      "message": "I tried only relying on CcInfo, both via create_linking_context_from_compilation_outputs and create_library_to_link.\n\nUnfortunately, we\u0027re not _really_ building a library.\n\nSo for create_linking_context_from_compilation_outputs to not create excess actions that cause mixed build failures, the object files are not included in the linking_context.\n\nFor create_library_to_link, objects and pic_objects can only be added with an additional flag and still require specifying a library, which isn\u0027t precisely correct.\n\nAnd if I recall correctly, when I tried to include the output of another cc_object as a library in library_to_link, it was considered invalid as it has a suffix of .o.\n\nUnfortunately, compilation_outputs cannot be included in a depset as they\u0027re mutable.\n\nthe chains of cc_objects are fairly shallow and cc_objects are rarely used, so hopefully the inefficiency will be minimally felt, but if you have alternative suggestions, I\u0027d appreciate them.",
+      "parentUuid": "4d8f98b1_bdc53658",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 49
+      },
+      "revId": "5eb26ffa24f9376ffdc9da57213dda94c3584bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed79375b_109f67f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-16T03:58:39Z",
       "side": 1,
       "message": "Should this require `providers \u003d [CcObjectInfo]` so it can only depend on targets with that provider (if you need that, see comment above)? Ditto for CcInfo.\n\nhttps://docs.bazel.build/versions/master/skylark/lib/attr.html#label_list",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 33
+      },
+      "revId": "5eb26ffa24f9376ffdc9da57213dda94c3584bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f2b604_23c2558c",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-17T17:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed79375b_109f67f4",
       "range": {
         "startLine": 100,
         "startChar": 16,
