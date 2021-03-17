@@ -22,6 +22,30 @@
       },
       "revId": "c2823f970e421573f5e64788c77551f6780ecc22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd739dc_56e34822",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-17T04:22:28Z",
+      "side": 1,
+      "message": "Replaced subprocess.run with subprocess.call.",
+      "parentUuid": "86159d6f_3de57687",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "c2823f970e421573f5e64788c77551f6780ecc22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
