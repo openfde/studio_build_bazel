@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29eb626_c63537e1",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-18T17:18:07Z",
+      "side": 1,
+      "message": "blech, I was hoping that we don\u0027t need the almost-but-not-quite-deprecated bind() :(",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "a8d3f7c6b1edfce2931d5b2f84ca68b30aefc735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
