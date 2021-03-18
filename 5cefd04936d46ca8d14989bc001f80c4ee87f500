@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7955dc6_a5a14801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-18T02:02:27Z",
+      "side": 1,
+      "message": "Spinning out the Python rewrite into aosp/1643963 to decouple from the allowlist feature. ",
+      "revId": "5cefd04936d46ca8d14989bc001f80c4ee87f500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
