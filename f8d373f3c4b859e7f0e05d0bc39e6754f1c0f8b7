@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9084ac1_85d8868e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-18T17:17:02Z",
+      "side": 1,
+      "message": "The code looks good, but don\u0027t we need copyright blurbs on top of the files?",
+      "revId": "f8d373f3c4b859e7f0e05d0bc39e6754f1c0f8b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
