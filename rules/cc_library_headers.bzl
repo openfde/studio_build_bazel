@@ -7,6 +7,8 @@ def cc_library_headers(
         **kwargs):
     "Bazel macro to correspond with the cc_library_headers Soong module."
 
+    fail("Bazel is running on presubmit.")
+
     # Silently drop these attributes for now:
     # - native_bridge_supported
     native.cc_library(
