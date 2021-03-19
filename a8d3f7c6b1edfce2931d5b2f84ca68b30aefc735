@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2f4acb5c_011ba8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-03-19T01:07:11Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "591cb7e2_87f89938",
+      "revId": "a8d3f7c6b1edfce2931d5b2f84ca68b30aefc735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d29eb626_c63537e1",
         "filename": "bazel.WORKSPACE",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-18T17:18:07Z",
       "side": 1,
       "message": "blech, I was hoping that we don\u0027t need the almost-but-not-quite-deprecated bind() :(",
+      "range": {
+        "startLine": 36,
+        "startChar": 10,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "a8d3f7c6b1edfce2931d5b2f84ca68b30aefc735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2165c312_29b16645",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-03-19T01:07:11Z",
+      "side": 1,
+      "message": "Yeah it\u0027s unfortunate. However I don\u0027t believe there are any particularly difficult technical blockers for this. It\u0027s just a little tricky because, e.g., many of these binds end up getting used within @bazel_tools:\nhttps://cs.opensource.google/bazel/bazel/+/master:tools/android/BUILD.tools;l\u003d411;drc\u003d586de95cbd4ac0375eba539d295edcb5bb2819c6",
+      "parentUuid": "d29eb626_c63537e1",
       "range": {
         "startLine": 36,
         "startChar": 10,
