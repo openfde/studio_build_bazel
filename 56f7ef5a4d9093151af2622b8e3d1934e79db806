@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf00eec_a2cbf6c0",
+        "filename": "bazel.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114244
+      },
+      "writtenOn": "2021-03-19T02:04:18Z",
+      "side": 1,
+      "message": "Looks like I\u0027ll need to make sure prebuilts/build-tools/path is mapped into our manifest if this is going to work?",
+      "parentUuid": "b6b99998_a2d4a056",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "56f7ef5a4d9093151af2622b8e3d1934e79db806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6093ad32_b8b6ed71",
         "filename": "bazel.sh",
         "patchSetId": 4
