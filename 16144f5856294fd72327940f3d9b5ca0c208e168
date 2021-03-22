@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e8a2e8_552cb72e",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-22T18:16:16Z",
+      "side": 1,
+      "message": "Add a comment here mentioning include_build_dir ? \n\n(does the build fail without this check?)",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "16144f5856294fd72327940f3d9b5ca0c208e168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
