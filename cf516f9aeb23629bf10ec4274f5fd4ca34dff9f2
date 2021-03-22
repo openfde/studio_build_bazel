@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1059ffb_73fd594c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-22T18:08:53Z",
+      "side": 1,
+      "message": "My hesitation here is whether bp2build still works\n\nThe test line says\n\nbuild/bazel/scripts/milestone-2/demo.sh cleanup\n\nBut was that supposed to say\n\nbuild/bazel/scripts/milestone-2/demo.sh full\n\ni.e. it would be good to test this:\n\nGENERATE_BAZEL_FILES\u003dtrue m nothing\n\nbp2build-sync.py write\n\nbazel build //bionic/...\n",
+      "revId": "cf516f9aeb23629bf10ec4274f5fd4ca34dff9f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
