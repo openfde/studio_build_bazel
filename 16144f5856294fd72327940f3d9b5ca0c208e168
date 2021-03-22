@@ -22,6 +22,30 @@
       },
       "revId": "16144f5856294fd72327940f3d9b5ca0c208e168",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea07c50_a9e012f3",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-22T18:25:00Z",
+      "side": 1,
+      "message": "Added a comment, but didn\u0027t want to refer directly to a Soong property.\n\nYes, the build fails if this is omitted due to globbing syntax errors. I guess to be precise, we should glob the local directory -- though all cc_objects succeed without it.",
+      "parentUuid": "69e8a2e8_552cb72e",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "16144f5856294fd72327940f3d9b5ca0c208e168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
