@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdb684d_90b86dd1",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-23T16:39:49Z",
+      "side": 1,
+      "message": "More accurately this comes from builder.go with partialLdRE , no?",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2df8d83_65d4c1ea",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-23T16:39:49Z",
+      "side": 1,
+      "message": "nit: may be helpful to document provider fields, either using a docstring or a comment.",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a985b0_f0d20d0a",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-03-23T16:39:49Z",
+      "side": 1,
+      "message": "What useful information is in linking contexts and linker inputs, in the case of header libraries? I thought we only needed to depend on compilation context headers.",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
