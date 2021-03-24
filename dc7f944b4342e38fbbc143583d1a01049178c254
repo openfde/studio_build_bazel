@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a536e6ad_5da7d610",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T11:11:31Z",
+      "side": 1,
+      "message": "This is running on presubmit and postsubmits. The only os.remove call is also fairly well-guarded. If you have an idea on what testing needs to be done, do you mind if we follow up on a separate CL after submitting this topic?",
+      "parentUuid": "9d079997_c08c8f08",
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385b4ce4_4cd44cac",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-24T10:51:30Z",
       "side": 1,
       "message": "list_converted_build_files ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7184c2c_55fe3d47",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T11:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385b4ce4_4cd44cac",
       "range": {
         "startLine": 22,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecbf0b7b_532f9f1f",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T11:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4362310_c69503ca",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307b47e3_22bde4ca",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83eaecee_8032bbc4",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T11:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307b47e3_22bde4ca",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42660f1f_5d4398b1",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-03-24T10:51:30Z",
       "side": 1,
       "message": "Add an else branch saying that we are not deleting a file?",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348374b7_23038118",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T11:11:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42660f1f_5d4398b1",
       "range": {
         "startLine": 66,
         "startChar": 16,
