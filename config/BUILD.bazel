@@ -1,0 +1,8 @@
+# Hard-coded config until product config is available.
+load(":config.bzl", "config_providing_rule")
+
+package(default_visibility = ["//visibility:public"])
+
+config_providing_rule(
+    name = "android_config",
+)
