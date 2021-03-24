@@ -1,11 +1,11 @@
 load(
-  "@lunch//:env.bzl",
-  "TARGET_PRODUCT",
-  "TARGET_BUILD_VARIANT",
-  "COMBINED_NINJA",
-  "KATI_NINJA",
-  "PACKAGE_NINJA",
-  "SOONG_NINJA"
+    "@lunch//:env.bzl",
+    "COMBINED_NINJA",
+    "KATI_NINJA",
+    "PACKAGE_NINJA",
+    "SOONG_NINJA",
+    "TARGET_BUILD_VARIANT",
+    "TARGET_PRODUCT",
 )
 
 ninja_graph(
@@ -19,6 +19,13 @@ ninja_graph(
     ],
     # TODO(b/171012031): Stop hardcoding "out/".
     output_root = "out",
+    output_root_input_dirs = [
+        "bazel/output/execroot/sourceroot",
+        "bazel/output/execroot/bazel_tools",
+        ".module_paths",
+        "soong/.bootstrap",
+        "soong/.minibootstrap",
+    ],
     # These files are created externally of the Ninja action graph, for
     # example, when Kati parses the product configuration Make files to
     # create soong/soong.variables.
@@ -35,13 +42,6 @@ ninja_graph(
         "soong/dexpreopt.config",
         "soong/soong.variables",
     ],
-    output_root_input_dirs = [
-        "bazel/output/execroot/sourceroot",
-        "bazel/output/execroot/bazel_tools",
-        ".module_paths",
-        "soong/.bootstrap",
-        "soong/.minibootstrap",
-    ],
 )
 
 ninja_build(
@@ -53,4 +53,75 @@ ninja_build(
         # libc is declared here to support CI builds running USE_BAZEL=1 USE_BAZEL_ANALYSIS=1 m libc
         "libc": ["libc"],
     },
+)
+
+filegroup(
+    name = "external_golang-protobuf",
+    srcs = glob(["external/golang-protobuf/**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
+
+filegroup(
+    name = "prebuilts_go",
+    srcs = glob(["prebuilts/go/**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
+
+filegroup(
+    name = "prebuilts_build-tools",
+    srcs = glob(["prebuilts/build-tools/**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
+
+filegroup(
+    name = "prebuilts_bazel",
+    srcs = glob(["prebuilts/bazel/**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
+
+filegroup(
+    name = "prebuilts_jdk",
+    srcs = glob(["prebuilts/jdk/**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
+
+filegroup(
+    name = "bazel-test-deps",
+    srcs = [
+        "WORKSPACE",
+        "tools/bazel",
+    ],
+    visibility = ["//build/soong:__pkg__"],
+)
+
+
+platform(
+  name = "platform",
+  constraint_values = [
+    "@bazel_tools//platforms:linux",
+    "@bazel_tools//platforms:x86_64"],
+
+# The SHA-256 checksum is cribbed from Bazel's own tests
+  remote_execution_properties = """
+        properties: {
+          name: "container-image"
+          value:"docker://gcr.io/bazel-public/ubuntu1804-bazel-java11@sha256:378a599b562a25aa3aa1573d784e344b317365476e8cbc0c01c4d82046247e07"
+        }
+        properties {
+           name: "OSFamily"
+           value:  "Linux"
+        }
+        properties {
+           name: "gceMachineType"
+           value: "e2-highcpu-32"
+        }
+        properties {
+          name: "dockerNetwork",
+          value: "standard",
+        }
+        properties {
+          name: "dockerPrivileged",
+          value: "true",
+        }
+""",
 )
