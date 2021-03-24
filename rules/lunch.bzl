@@ -21,7 +21,9 @@ _ALLOWED_SPECIAL_CHARACTERS = [
 # and check that the remaining string is alphanumeric.
 def _validate_env_value(env_var, env_value):
     if env_value == None:
-        fail("The env var " + env_var + " is not defined.")
+        # Allow variables to not be defined so that command line Bazel invocations
+        # work.
+        return
 
     for allowed_char in _ALLOWED_SPECIAL_CHARACTERS:
         env_value = env_value.replace(allowed_char, "")
@@ -32,6 +34,12 @@ def _validate_env_value(env_var, env_value):
              str(_ALLOWED_SPECIAL_CHARACTERS) +
              " characters: " +
              str(env_value))
+
+def _stringify_envvar(name, value):
+    if value == None:
+        return "\"" + name + ".dummy\""
+    else:
+        return "\"" + str(value) + "\""
 
 def _lunch_impl(rctx):
     env_vars = {}
@@ -46,7 +54,7 @@ exports_files(["env.bzl"])
 
     # Re-export captured environment variables in a .bzl file.
     rctx.file("env.bzl", "\n".join([
-        item[0] + " = \"" + str(item[1]) + "\""
+        item[0] + " = " + _stringify_envvar(item[0], item[1])
         for item in env_vars.items()
     ]))
 
