@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d079997_c08c8f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T10:51:30Z",
+      "side": 1,
+      "message": "It would be great to have a test for this (because it is bad news if something is accidentally deleted, cc cparsons@...)",
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385b4ce4_4cd44cac",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T10:51:30Z",
+      "side": 1,
+      "message": "list_converted_build_files ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 25
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4362310_c69503ca",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T10:51:30Z",
+      "side": 1,
+      "message": "For consistency this should probably be write_converted_build_files",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307b47e3_22bde4ca",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T10:51:30Z",
+      "side": 1,
+      "message": "Writing ?\n\n(syncing would imply deleting if necessary, but that already happened)",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42660f1f_5d4398b1",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T10:51:30Z",
+      "side": 1,
+      "message": "Add an else branch saying that we are not deleting a file?",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 59
+      },
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
