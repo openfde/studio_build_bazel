@@ -1,1 +1,7 @@
 exports_files(["lunch.bzl"])
+
+filegroup(
+    name = "everything",
+    srcs = glob(["**"]),
+    visibility = ["//build/soong:__pkg__"],
+)
