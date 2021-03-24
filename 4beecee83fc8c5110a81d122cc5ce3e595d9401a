@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ac00dc_b55ad7e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-24T21:32:32Z",
+      "side": 1,
+      "message": "cts/framework/gce-presubmit-global-cloud-tf is flaky.",
+      "revId": "4beecee83fc8c5110a81d122cc5ce3e595d9401a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
