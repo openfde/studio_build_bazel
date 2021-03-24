@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3fe36d_797870ef",
+        "filename": "scripts/bp2build-sync.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T13:51:22Z",
+      "side": 1,
+      "message": "Note that bp2build needs to be disabled for most cc_library_static targets for now, see http://b/179952272 for reasons\n\nI have manually disabled it in https://android-review.googlesource.com/c/platform/bionic/+/1598193 -- but I don\u0027t plan to submit that. \n\nI am hoping there is a less intrusive way to disable it soon (e.g. after https://android-review.googlesource.com/c/platform/build/soong/+/1625820 is submitted?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 17
+      },
+      "revId": "b100a0347ddae857289369f0319b0f2efce83fee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
