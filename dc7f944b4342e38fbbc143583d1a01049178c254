@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9700977f_1698e420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-03-24T11:20:15Z",
+      "side": 1,
+      "message": "The presubmit/postsubmit only tells us that you can still execute b2build-sync.py and that it doesn\u0027t exit with an error, as I understand? \n\nBut the presubmit/postsubmit doesn\u0027t tell us that deleting/writing is doing the right thing?\n\nI mostly want to double check that if someone manually creates or edits a BUILD file, their changes won\u0027t be lost. \n\nRelated: it would be nice to add a \"sync\" command to bp2build-sync.py, that always did a remove followed by a write. I would default to using \"sync\" if that existed. At the moment my workflow is to manually remove and then write",
+      "parentUuid": "a536e6ad_5da7d610",
+      "revId": "dc7f944b4342e38fbbc143583d1a01049178c254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385b4ce4_4cd44cac",
