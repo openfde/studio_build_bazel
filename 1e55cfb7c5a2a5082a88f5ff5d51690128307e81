@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b7ca51_231a457a",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bdb684d_90b86dd1",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2df8d83_65d4c1ea",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18765e6d_4215b8db",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2df8d83_65d4c1ea",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a985b0_f0d20d0a",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-03-23T16:39:49Z",
       "side": 1,
       "message": "What useful information is in linking contexts and linker inputs, in the case of header libraries? I thought we only needed to depend on compilation context headers.",
+      "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38af48d6_7263f135",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-25T16:14:17Z",
+      "side": 1,
+      "message": "Good point, I think this was leftover from earlier iterations attempting to not use a new provider. Removed.",
+      "parentUuid": "67a985b0_f0d20d0a",
       "revId": "1e55cfb7c5a2a5082a88f5ff5d51690128307e81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
