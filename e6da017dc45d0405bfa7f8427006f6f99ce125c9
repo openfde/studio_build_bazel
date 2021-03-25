@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0938b8eb_fcf0a94b",
+        "filename": "config/config.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-03-25T16:12:58Z",
+      "side": 1,
+      "message": "Alternatively considered ctx.var + defines but figured something like this may be closer to where we end up and not require future cleanups of the bazelrc file, but I\u0027m open to alternate suggestions.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
