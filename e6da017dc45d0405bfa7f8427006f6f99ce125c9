@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a931a2_e70a97bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-03-29T06:52:15Z",
+      "side": 1,
+      "message": "I think this is a reasonable starting point for product config integration.",
+      "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0938b8eb_fcf0a94b",
