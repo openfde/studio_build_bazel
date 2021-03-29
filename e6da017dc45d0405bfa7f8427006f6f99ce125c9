@@ -39,6 +39,76 @@
       },
       "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bba318_eb95ed94",
+        "filename": "config/config.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-29T09:21:51Z",
+      "side": 1,
+      "message": "Consider renaming \"config\" since it\u0027s an overloaded expression.",
+      "range": {
+        "startLine": 3,
+        "startChar": 7,
+        "endLine": 3,
+        "endChar": 8
+      },
+      "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4981f100_ad17e6cc",
+        "filename": "config/config.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-29T09:21:51Z",
+      "side": 1,
+      "message": "No, I think this is the best alternative as long as you want to use Bazel\u0027s template variable mechanism.",
+      "parentUuid": "0938b8eb_fcf0a94b",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b734ef58_1934d10c",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-03-29T09:21:51Z",
+      "side": 1,
+      "message": "nit: \"config\" means something different in Bazel. Maybe \"product_variables?\"\n\nI think the main decision you are making here is representing product variables as a string, which looks like the wrong thing to do because soong.variables also has lists of strings and the weird bootstrap jar thing which is parsed into something else.\n\nThinking again, the best thing to do is to have two representations:\n\n1. A string-to-string map for templating purposes\n2. A Bazel provider for rules. \n\nOf course, the two need to be kept consistent but since they are created in one place, it doesn\u0027t look that risky. Also (2) can wait until it\u0027s necessary.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "e6da017dc45d0405bfa7f8427006f6f99ce125c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
