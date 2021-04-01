@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "150db53d_20523936",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-01T09:02:56Z",
+      "side": 1,
+      "message": "nit: linux_bionic ?",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "0669e3da284b7ebada318166090c99448c927c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c44ec5d_a0623945",
         "filename": "platforms/BUILD.bazel",
         "patchSetId": 6
