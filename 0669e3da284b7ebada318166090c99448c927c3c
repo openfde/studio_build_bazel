@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "009113b4_27e80416",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-01T10:55:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150db53d_20523936",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "0669e3da284b7ebada318166090c99448c927c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c44ec5d_a0623945",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e48da6a_751fb5c5",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-01T10:55:30Z",
+      "side": 1,
+      "message": "I think I will keep this as a delimiter between the platform definitions.",
+      "parentUuid": "3c44ec5d_a0623945",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 43
+      },
+      "revId": "0669e3da284b7ebada318166090c99448c927c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e831ad4_3038721f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-01T08:57:39Z",
       "side": 1,
       "message": "Add a comment for what this is?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "0669e3da284b7ebada318166090c99448c927c3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2548dbd_acfe6482",
+        "filename": "platforms/os/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-01T10:55:30Z",
+      "side": 1,
+      "message": "I removed it -- it\u0027s not clear if we need it now, and we can always add it later.",
+      "parentUuid": "7e831ad4_3038721f",
       "range": {
         "startLine": 34,
         "startChar": 4,
