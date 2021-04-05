@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7921a5e_4b6fb0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-05T11:53:33Z",
+      "side": 1,
+      "message": "I\u0027m going to rubberstamp these because I barely know jq, and it would be good to include some examples of real queries to show that these work.",
+      "revId": "38dc3db143a0451441c3977384ffea82ab285036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
