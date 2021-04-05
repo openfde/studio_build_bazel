@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4daf768d_56ba0915",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-05T11:38:04Z",
+      "side": 1,
+      "message": "This whole block is shared with cc_object right? https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc_object.bzl;l\u003d116-135;drc\u003d8cffda2551814b193e0b5a212faf4856d1aa9671\n\nDeduplicate?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
