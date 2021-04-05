@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e2396c_6adb0afc",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-05T17:10:54Z",
+      "side": 1,
+      "message": "I don\u0027t believe so - I believe only cc_library.hdrs are available to the things directly depending on the library.",
+      "parentUuid": "808487bd_451a81b2",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4daf768d_56ba0915",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93383dff_5b54c57a",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-05T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daf768d_56ba0915",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0b9f1c_7c83765f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-05T11:42:33Z",
       "side": 1,
       "message": "Move this to the start of the function.\n\n  if len(ctx.files.main_target) !\u003d 0:\n      # non-empty cc_library main target, return as-is.\n      return [ctx.attr.main_target[CcInfo], ctx.attr.main_target[DefaultInfo]]\n\n  .. rest of function body",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66ce5c3_b75379eb",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-05T17:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0b9f1c_7c83765f",
       "range": {
         "startLine": 133,
         "startChar": 1,
