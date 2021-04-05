@@ -22,6 +22,29 @@
       },
       "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0b9f1c_7c83765f",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-05T11:42:33Z",
+      "side": 1,
+      "message": "Move this to the start of the function.\n\n  if len(ctx.files.main_target) !\u003d 0:\n      # non-empty cc_library main target, return as-is.\n      return [ctx.attr.main_target[CcInfo], ctx.attr.main_target[DefaultInfo]]\n\n  .. rest of function body",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 78
+      },
+      "revId": "6fd00e66871659ccea86ee060b901bcf52d40c80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
