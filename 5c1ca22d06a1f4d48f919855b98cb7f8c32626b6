@@ -16,6 +16,29 @@
       "message": "My general comment here is that cc_library_static.bzl was added for use by the bp2build cc_library_static converter. \n\nIt is great if mixed builds can share the file, but it is also possible the file will need to be forked at some point. Hopefully we can just share it though.\n\nSince most of the cc_library_static targets in Bionic are manually disabled right now for other reasons (e.g. missing deps, and were blocked on https://android-review.googlesource.com/c/platform/build/soong/+/1652048), it is possible that this CL is already breaking the bp2build converter without anyone realizing.",
       "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f71b63_71a405a3",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-06T10:03:59Z",
+      "side": 1,
+      "message": "For the bp2build converters, my general approach has been to write logic in Go and only use Starlark when absolutely necessary (e.g. this Starlark file only existed in the first place as a temporary workaround for a Go bug)\n\nFor example, I probably would have written this include_deps / local_include_dirs logic in Go, as we added more features to the cc_library_static bp2build converter over time.\n\nSimilarly, I think the logic to avoid duplicate deps (above) is actually already implemented in Go, in https://android-review.googlesource.com/c/platform/build/soong/+/1633479.\n\nI\u0027m not sure what the right way to proceed is, but the appeal I can see of putting this sort of logic in Go instead of Starlark, is that it lets us generate BUILD files that don\u0027t contain a lot of magic. My impression is that the simpler we can keep the BUILD files, and the less custom rules / bzl magic are needed, the happier the Android Platform team will be. I think they wanted us to avoid custom rules as much as possible (cc ccross).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
