@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f24c01_49dfec60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-06T17:56:12Z",
+      "side": 1,
+      "message": "the denylist is being used both for identifying which targets should be generated with bp2build, and also with which targets should be used in mixed builds.\n\nI thought this was a feature that you added a couple of weeks ago (or maybe it was Jin?)\n\nRegardless, I spoke with Liz/Jin offline, and we would like for this denylist to be shared between these two features, when possible. WDYT?",
+      "parentUuid": "cac272fa_ce8a17c9",
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f71b63_71a405a3",
