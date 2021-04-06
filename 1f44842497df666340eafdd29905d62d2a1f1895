@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba4d9f1_a0998fe9",
+        "filename": "json_module_graph/fullTransitiveDeps.jq",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-06T10:43:23Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "0fd2bcee_7de44d03",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "1f44842497df666340eafdd29905d62d2a1f1895",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
