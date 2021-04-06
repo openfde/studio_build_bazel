@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65e4e92f_d6ed5653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-06T15:27:24Z",
+      "side": 1,
+      "message": "What does it mean for the starlark file to be used for bp2build and that \"it is great if mixed builds can share the file\". When bp2build generates a build graph, isn\u0027t the entire purpose that the build graph is compatible with mixed builds? My impression was that every starlark file used in bp2build was created with the sole purpose of being compatible with mixed builds.\n\n\nMy intention here was to focus on removing modules from the denylist that you\u0027re referring to, and ensuring we don\u0027t have any regressions for library modules that are currently enabled.\n\nThe fact that we\u0027re cautious to move forward at HEAD because of the extensive denylist is indicative of a problem; do we need a mode to ignore the denylist, just for the purposes of bp2build-without-mixed-builds, and then stick that on CI?",
+      "parentUuid": "25b571aa_5c76c810",
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10f71b63_71a405a3",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-06T10:03:59Z",
       "side": 1,
       "message": "For the bp2build converters, my general approach has been to write logic in Go and only use Starlark when absolutely necessary (e.g. this Starlark file only existed in the first place as a temporary workaround for a Go bug)\n\nFor example, I probably would have written this include_deps / local_include_dirs logic in Go, as we added more features to the cc_library_static bp2build converter over time.\n\nSimilarly, I think the logic to avoid duplicate deps (above) is actually already implemented in Go, in https://android-review.googlesource.com/c/platform/build/soong/+/1633479.\n\nI\u0027m not sure what the right way to proceed is, but the appeal I can see of putting this sort of logic in Go instead of Starlark, is that it lets us generate BUILD files that don\u0027t contain a lot of magic. My impression is that the simpler we can keep the BUILD files, and the less custom rules / bzl magic are needed, the happier the Android Platform team will be. I think they wanted us to avoid custom rules as much as possible (cc ccross).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf3391_c7179759",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-06T15:27:24Z",
+      "side": 1,
+      "message": "Regarding writing more code in Go as opposed to in Starlark: Sure, that sounds fine to me. In principle, it\u0027s best to keep our Starlark rules as close to canonical rules as possible. (that is, as close as possible to either native rules or bazelbuild starlark rules.)\n\nThat said, we already have adopted a solution for this in cc_object. I\u0027d like to continue reusing available code so that we may continue sprinting towards Bionic, for now. We can add \"too much is written in Starlark\" to the list of technical debt we may want to address before moving forward.\n\nThe CL you\u0027ve linked, as far as I understand, doesn\u0027t have logic that is being matched here. IIUC, the Go code prevents duplicate items in string lists (dep lists) in rule attributes. Here, we\u0027re creating header libraries based on include directories.\n\nThis starlark code protects against name collision when two libraries in the same package refer to the same local include directory -- they would both create identical header libraries, which we would like to avoid.",
+      "parentUuid": "10f71b63_71a405a3",
       "range": {
         "startLine": 14,
         "startChar": 0,
