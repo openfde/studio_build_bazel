@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac272fa_ce8a17c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-06T15:53:33Z",
+      "side": 1,
+      "message": "It sounds like we are using bzl files for different purposes, but for cc_library_static.bzl specifically, I added that in https://android-review.googlesource.com/c/platform/build/bazel/+/1594391 purely to drop native_bridge_supported from the cc_library_static converter. I wasn\u0027t thinking about mixed builds at the time, only on making progress on the converter.\n\nIt sounds like the deny list is also being used for different purposes? I am using it to allow incremental progress on bp2build converters, in particular to avoid bazel build //bionic/... build errors on targets that don\u0027t successfully build for various reasons like missing deps etc.\n\n(marking as resolved to avoid blocking this CL)",
+      "parentUuid": "65e4e92f_d6ed5653",
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10f71b63_71a405a3",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Regarding writing more code in Go as opposed to in Starlark: Sure, that sounds fine to me. In principle, it\u0027s best to keep our Starlark rules as close to canonical rules as possible. (that is, as close as possible to either native rules or bazelbuild starlark rules.)\n\nThat said, we already have adopted a solution for this in cc_object. I\u0027d like to continue reusing available code so that we may continue sprinting towards Bionic, for now. We can add \"too much is written in Starlark\" to the list of technical debt we may want to address before moving forward.\n\nThe CL you\u0027ve linked, as far as I understand, doesn\u0027t have logic that is being matched here. IIUC, the Go code prevents duplicate items in string lists (dep lists) in rule attributes. Here, we\u0027re creating header libraries based on include directories.\n\nThis starlark code protects against name collision when two libraries in the same package refer to the same local include directory -- they would both create identical header libraries, which we would like to avoid.",
       "parentUuid": "10f71b63_71a405a3",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 62
+      },
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a268a56_c7545269",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-06T15:53:33Z",
+      "side": 1,
+      "message": "Cool, sounds like we are on the same page then? I was just worried that we were slowly heading towards a state where we had reimplemented Soong in complex bzl files. I would prefer to put the complexity in the converter and use as little bzl as possible.\n\n(marking as resolved to avoid blocking this CL)",
+      "parentUuid": "3acf3391_c7179759",
       "range": {
         "startLine": 14,
         "startChar": 0,
