@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b571aa_5c76c810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-06T09:45:55Z",
+      "side": 1,
+      "message": "My general comment here is that cc_library_static.bzl was added for use by the bp2build cc_library_static converter. \n\nIt is great if mixed builds can share the file, but it is also possible the file will need to be forked at some point. Hopefully we can just share it though.\n\nSince most of the cc_library_static targets in Bionic are manually disabled right now for other reasons (e.g. missing deps, and were blocked on https://android-review.googlesource.com/c/platform/build/soong/+/1652048), it is possible that this CL is already breaking the bp2build converter without anyone realizing.",
+      "revId": "5c1ca22d06a1f4d48f919855b98cb7f8c32626b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
