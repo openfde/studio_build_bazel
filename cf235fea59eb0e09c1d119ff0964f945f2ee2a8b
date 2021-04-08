@@ -16,6 +16,24 @@
       "message": "2021 :)",
       "revId": "cf235fea59eb0e09c1d119ff0964f945f2ee2a8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c8b539_4bc0abee",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-08T00:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ac5f6b_9251df3e",
+      "revId": "cf235fea59eb0e09c1d119ff0964f945f2ee2a8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
