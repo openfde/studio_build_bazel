@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3fd16e_4165f43d",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-08T10:45:13Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "e8222100_2070d844",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "6c601d27b4ac1f7843b57d952870fb669f3bb428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b155a8e_c83bd44d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-08T07:49:48Z",
       "side": 1,
       "message": "nit: this runs \"nm\" multiple times. It\u0027s probably OK, but maybe something like \"nm \u003e $TEST_TMPDIR/symbols; assert_contains symbols __internal_linker_error\" is better?",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "6c601d27b4ac1f7843b57d952870fb669f3bb428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a897ee_981e65d9",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-08T10:45:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b155a8e_c83bd44d",
       "range": {
         "startLine": 45,
         "startChar": 9,
