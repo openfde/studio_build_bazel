@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8222100_2070d844",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-08T07:49:48Z",
+      "side": 1,
+      "message": "Mind simplifying this a bit? It looks like we don\u0027t need to care about all these cases (at least not the .exe. one...)\n\nwhy doesn\u0027t the simplest \u0027source \"$RUNFILES_DIR/bazel_tools/tools/basl/runfiles/runfiles.bash\"\u0027 work?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "6c601d27b4ac1f7843b57d952870fb669f3bb428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b155a8e_c83bd44d",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-08T07:49:48Z",
+      "side": 1,
+      "message": "nit: this runs \"nm\" multiple times. It\u0027s probably OK, but maybe something like \"nm \u003e $TEST_TMPDIR/symbols; assert_contains symbols __internal_linker_error\" is better?",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "6c601d27b4ac1f7843b57d952870fb669f3bb428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
