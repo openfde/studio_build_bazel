@@ -62,6 +62,21 @@ function bazel() {
 
 # Run the bp2build converter to generate BUILD files into out/soong/bp2build.
 function generate() {
+  (
+    cd "$AOSP_ROOT/bionic"
+    git log
+    git status
+  )
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD.bazel'`; do
+    rm -f "$f"
+  done
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD'`; do
+    rm -f "$f"
+  done
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD.bazel.bak'`; do
+    rm -f "$f"
+  done
+
   log "Running the bp2build converter.."
   GENERATE_BAZEL_FILES=true "${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode nothing --skip-soong-tests
   log "Successfully generated BUILD files in out/soong/bp2build."
@@ -69,8 +84,22 @@ function generate() {
 
 # Sync the generated BUILD files into the source tree.
 function sync() {
+  (
+    cd "$AOSP_ROOT/bionic"
+    git log
+    git status
+  )
+
   log "Syncing the generated BUILD files to the source tree.."
   "${AOSP_ROOT}/build/bazel/scripts/bp2build-sync.py" write
+
+  (
+    cd "$AOSP_ROOT/bionic"
+    git log
+    git status
+    cat libc/BUILD
+    cat linker/BUILD
+  )
 
   # Backup the checked-in files.
   find "${AOSP_ROOT}/bionic" -type f -name 'BUILD.bazel' -exec mv {} {}.bak \;
