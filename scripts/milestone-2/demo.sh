@@ -62,6 +62,16 @@ function bazel() {
 
 # Run the bp2build converter to generate BUILD files into out/soong/bp2build.
 function generate() {
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD.bazel'`; do
+    rm -f "$f"
+  done
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD'`; do
+    rm -f "$f"
+  done
+  for f in `find "${AOSP_ROOT}/bionic" -type f -name 'BUILD.bazel.bak'`; do
+    rm -f "$f"
+  done
+
   log "Running the bp2build converter.."
   GENERATE_BAZEL_FILES=true "${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode nothing --skip-soong-tests
   log "Successfully generated BUILD files in out/soong/bp2build."
