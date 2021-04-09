@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84bb9ba_63c7947b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2021-04-09T00:46:16Z",
+      "side": 1,
+      "message": "nit: Remove the \u0027.\u0027. See https://chris.beams.io/posts/git-commit/.",
+      "range": {
+        "startLine": 7,
+        "startChar": 68,
+        "endLine": 7,
+        "endChar": 69
+      },
+      "revId": "b6cae8e1785fcf03ceb97396ed0a87da2102b579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e3bc0d_156519b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2021-04-09T00:46:16Z",
+      "side": 1,
+      "message": "Avoid including internal references in AOSP.",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "b6cae8e1785fcf03ceb97396ed0a87da2102b579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ce5853_f77f09b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2021-04-09T00:46:16Z",
+      "side": 1,
+      "message": "Thanks Karl. You\u0027ll probably moving to a dedicated repo but I still added comments to save you some time by avoiding another round of reviews.",
+      "revId": "b6cae8e1785fcf03ceb97396ed0a87da2102b579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
