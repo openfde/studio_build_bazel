@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd9ef93_2609a99c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-12T06:15:42Z",
+      "side": 1,
+      "message": "P21658655 bp2build-incremental on aosp-master-bazel is passing on presubmit, submitting to fix the breakage and unblock everyone else who has this target on their presubmit.",
+      "revId": "55238da48d7ce32492f45e821bcd4a59ab90b11b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
