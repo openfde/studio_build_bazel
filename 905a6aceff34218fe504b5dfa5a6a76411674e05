@@ -22,6 +22,30 @@
       },
       "revId": "905a6aceff34218fe504b5dfa5a6a76411674e05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cc03c5_dc0b5d08",
+        "filename": "common.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-13T09:51:37Z",
+      "side": 1,
+      "message": "going with \"results\", should be enough for now.",
+      "parentUuid": "69214843_3d2f2c7d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "905a6aceff34218fe504b5dfa5a6a76411674e05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
