@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e806c18_bc298aba",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-13T08:28:05Z",
+      "side": 1,
+      "message": "nit: this looks weird. Either user \"Result Store\" or \"result storage\"?",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "a0c314609315a33d58e373cef757f949fc645470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
