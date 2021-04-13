@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69214843_3d2f2c7d",
+        "filename": "common.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-13T09:46:51Z",
+      "side": 1,
+      "message": "How about just \"results\"? Could also add a \"sponge\" alias?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "905a6aceff34218fe504b5dfa5a6a76411674e05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
