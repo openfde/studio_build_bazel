@@ -20,6 +20,13 @@ CcObjectInfo = provider(fields = [
     "objects",
 ])
 
+def exclude_hdrs(files):
+    non_headers = []
+    for f in files:
+        if f.extension != "h":
+            non_headers += [f]
+    return non_headers
+
 
 def _cc_object_impl(ctx):
     cc_toolchain = find_cpp_toolchain(ctx)
@@ -48,7 +55,7 @@ def _cc_object_impl(ctx):
         actions = ctx.actions,
         feature_configuration = feature_configuration,
         cc_toolchain = cc_toolchain,
-        srcs = ctx.files.srcs,
+        srcs = exclude_hdrs(ctx.files.srcs),
         includes = ctx.attr.includes,
         public_hdrs = ctx.files.hdrs,
         private_hdrs = ctx.files.private_hdrs,
@@ -81,7 +88,7 @@ def _cc_object_impl(ctx):
 _cc_object = rule(
     implementation = _cc_object_impl,
     attrs = {
-        "srcs": attr.label_list(allow_files = [".c", ".cc", ".cpp", ".S"]),
+        "srcs": attr.label_list(allow_files = [".c", ".cc", ".cpp", ".S", ".h"]),
         "hdrs": attr.label_list(allow_files = [".h"]),
         "private_hdrs": attr.label_list(allow_files = [".h"]),
         "includes": attr.string_list(),
