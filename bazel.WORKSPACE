@@ -9,6 +9,10 @@ register_toolchains(
 )
 
 local_repository(
+    name = "soong_injection",
+    path = "../soong_injection",
+)
+local_repository(
     name = "rules_cc",
     path = "build/bazel/rules_cc",
 )
