@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31820d51_f1ed02a1",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-16T22:20:28Z",
+      "side": 1,
+      "message": "Bah, I don\u0027t know why I was stubborn about that; I think I anticipated we\u0027d have more to these scripts that we\u0027d want to suppress commands in some cases, but lets cross that bridge when we come to it :)",
+      "parentUuid": "f8ad86d0_07d0f45e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d15a4901_dd263489",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-16T21:42:45Z",
       "side": 1,
       "message": "optional: after submitting these on ci, I realized -k might be helpful for these, but up to you",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd066d14_dc41e461",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-16T22:20:28Z",
+      "side": 1,
+      "message": "That\u0027s a good idea.",
+      "parentUuid": "d15a4901_dd263489",
       "range": {
         "startLine": 24,
         "startChar": 41,
@@ -89,6 +137,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "84eb51c2_9b3f059c",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-16T22:20:28Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "01abbd23_d1a1045e",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8e0d3970_77a7a93e",
         "filename": "ci/mixed_libc.sh",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2021-04-16T21:42:45Z",
       "side": 1,
       "message": "we should probably call this regardless of whether previous items fail, but we\u0027re not in a worse state than we were before, so fixing that later seems reasonable.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "489d5f3a_8cfb1bfb",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-16T22:20:28Z",
+      "side": 1,
+      "message": "Done, using trap.",
+      "parentUuid": "8e0d3970_77a7a93e",
       "range": {
         "startLine": 32,
         "startChar": 0,
