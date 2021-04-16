@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cf4f83_141dc29b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T21:42:45Z",
+      "side": 1,
+      "message": "Thanks for doing this!",
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ad86d0_07d0f45e",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T21:42:45Z",
+      "side": 1,
+      "message": "On both of these, what do you think of setting -eux instead of using runcommand throughout?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15a4901_dd263489",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T21:42:45Z",
+      "side": 1,
+      "message": "optional: after submitting these on ci, I realized -k might be helpful for these, but up to you",
+      "range": {
+        "startLine": 24,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 46
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01abbd23_d1a1045e",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T21:42:45Z",
+      "side": 1,
+      "message": "Similarly to below, it\u0027d be nice to run this regardless, but this is equivalent to the current state, so :shruggie:",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0d3970_77a7a93e",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T21:42:45Z",
+      "side": 1,
+      "message": "we should probably call this regardless of whether previous items fail, but we\u0027re not in a worse state than we were before, so fixing that later seems reasonable.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 58
+      },
+      "revId": "c9c4e44ea4132a7a866a2c83ae237984bc2d8d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
