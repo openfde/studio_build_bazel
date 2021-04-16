@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa498d7a_2571e008",
+        "filename": "rules/cc_library_static_no_header_suite.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-16T20:02:27Z",
+      "side": 1,
+      "message": "if there are better alternatives to share this implementation between cc_library_headers and cc_library_static, I\u0027m super open to other options",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "204aa953382939f2eeccc64e3887fc06e1b8a739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
