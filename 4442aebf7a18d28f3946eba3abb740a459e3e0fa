@@ -46,6 +46,30 @@
       },
       "revId": "4442aebf7a18d28f3946eba3abb740a459e3e0fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff3e06c_8b610ae1",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-20T23:25:30Z",
+      "side": 1,
+      "message": "I agree, we should follow up and make this default, but it\u0027s a nontrivial amount of extra work.\n\nWe should either:\n- Add a check to tools/bazel to verify that out/soong/workspace exists (otherwise, warn the user that they should run bp2build)\n- Add a hook to tools/bazel that, if out/soong/workspace doesn\u0027t exist, runs bp2build automatically.",
+      "parentUuid": "f865d044_01b34d3a",
+      "range": {
+        "startLine": 20,
+        "startChar": 136,
+        "endLine": 20,
+        "endChar": 183
+      },
+      "revId": "4442aebf7a18d28f3946eba3abb740a459e3e0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
