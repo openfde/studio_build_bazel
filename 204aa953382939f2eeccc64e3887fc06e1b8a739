@@ -22,6 +22,29 @@
       },
       "revId": "204aa953382939f2eeccc64e3887fc06e1b8a739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7efeaece_d528fc9a",
+        "filename": "rules/cc_library_static_no_header_suite.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-20T12:15:05Z",
+      "side": 1,
+      "message": "this looks reasonable to me, since cc_library_headers was already using cc_library. Mind getting Rupert\u0027s opinion?",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "204aa953382939f2eeccc64e3887fc06e1b8a739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
