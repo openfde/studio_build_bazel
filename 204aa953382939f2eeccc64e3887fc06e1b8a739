@@ -86,6 +86,30 @@
       },
       "revId": "204aa953382939f2eeccc64e3887fc06e1b8a739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fd9a44_beb922e5",
+        "filename": "rules/cc_library_static_no_header_suite.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-20T21:16:19Z",
+      "side": 1,
+      "message": "+1, maybe just call this soong_cc_library?",
+      "parentUuid": "7aab7368_f3188342",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 37
+      },
+      "revId": "204aa953382939f2eeccc64e3887fc06e1b8a739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
