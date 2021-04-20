@@ -22,6 +22,30 @@
       },
       "revId": "4442aebf7a18d28f3946eba3abb740a459e3e0fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f865d044_01b34d3a",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-20T21:22:07Z",
+      "side": 1,
+      "message": "Let\u0027s make this default, and give folks an escape hatch to undo this? Maybe --config\u003dstandalone or --config\u003dno_soong that resets --package_path.",
+      "parentUuid": "cc6b3b8c_af6f5e75",
+      "range": {
+        "startLine": 20,
+        "startChar": 136,
+        "endLine": 20,
+        "endChar": 183
+      },
+      "revId": "4442aebf7a18d28f3946eba3abb740a459e3e0fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
