@@ -16,6 +16,23 @@
       "message": "This topic is blocked on https://android-review.googlesource.com/c/platform/build/soong/+/1677620",
       "revId": "a373c6c00131d4f51405b9ff07df9efcdca718a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662c483b_0e78db5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-21T12:39:48Z",
+      "side": 1,
+      "message": "thanks! i started looking into whether we could do something like this yesterday evening after the comments on https://r.android.com/1676169 -- I\u0027ll update that after you submit this.",
+      "revId": "a373c6c00131d4f51405b9ff07df9efcdca718a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
