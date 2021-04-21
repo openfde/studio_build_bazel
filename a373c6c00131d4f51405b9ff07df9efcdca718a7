@@ -33,6 +33,24 @@
       "message": "thanks! i started looking into whether we could do something like this yesterday evening after the comments on https://r.android.com/1676169 -- I\u0027ll update that after you submit this.",
       "revId": "a373c6c00131d4f51405b9ff07df9efcdca718a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26835626_ef9a8fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-04-21T15:14:42Z",
+      "side": 1,
+      "message": "marking resolved",
+      "parentUuid": "70164c5c_fb6cee14",
+      "revId": "a373c6c00131d4f51405b9ff07df9efcdca718a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
