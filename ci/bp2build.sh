@@ -9,6 +9,10 @@ if [[ -z ${DIST_DIR+x} ]]; then
   DIST_DIR="out/dist"
 fi
 
+cat external/tensorflow/BUILD
+cat external/perfetto/BUILD
+cat external/rust/cxx/BUILD
+
 # Generate BUILD files into out/soong/bp2build
 build/bazel/scripts/milestone-2/demo.sh generate
 
