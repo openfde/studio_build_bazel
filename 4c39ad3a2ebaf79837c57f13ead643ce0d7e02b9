@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb5a7dd_8ba01717",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-04-22T19:31:19Z",
+      "side": 0,
+      "message": "will deleting this break bazel as ninja? we still have a bazel as ninja clean build running in CI...",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "4c39ad3a2ebaf79837c57f13ead643ce0d7e02b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
