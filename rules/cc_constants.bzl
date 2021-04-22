@@ -12,6 +12,20 @@ _HDR_EXTS_WITH_DOT = ["." + ext for ext in _HDR_EXTS]
 _SRC_EXTS_WITH_DOT = ["." + ext for ext in _SRC_EXTS]
 _ALL_EXTS_WITH_DOT = ["." + ext for ext in _ALL_EXTS]
 
+# Requires --strategy=CppCompile=standalone
+_GLOBAL_INCLUDE_DIRS_COPTS_ONLY_USED_FOR_SOONG_COMPATIBILITY_DO_NOT_ADD_MORE = [
+    "-Isystem/core/include",
+    "-Isystem/logging/liblog/include",
+    "-Isystem/media/audio/include",
+    "-Ihardware/libhardware/include",
+    "-Ihardware/libhardware_legacy/include",
+    "-Ihardware/ril/include",
+    "-Iframeworks/native/include",
+    "-Iframeworks/native/opengl/include",
+    "-Iframeworks/av/include",
+]
+
+
 constants = struct(
     hdr_exts = _HDR_EXTS,
     src_exts = _SRC_EXTS,
@@ -19,4 +33,5 @@ constants = struct(
     hdr_dot_exts = _HDR_EXTS_WITH_DOT,
     src_dot_exts = _SRC_EXTS_WITH_DOT,
     all_dot_exts = _ALL_EXTS_WITH_DOT,
+GLOBAL_INCLUDE_DIRS_COPTS_ONLY_USED_FOR_SOONG_COMPATIBILITY_DO_NOT_ADD_MORE = _GLOBAL_INCLUDE_DIRS_COPTS_ONLY_USED_FOR_SOONG_COMPATIBILITY_DO_NOT_ADD_MORE,
 )
