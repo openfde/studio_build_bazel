@@ -46,6 +46,30 @@
       },
       "revId": "4c39ad3a2ebaf79837c57f13ead643ce0d7e02b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac5ece3_4aa9a489",
+        "filename": "bazel.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-04-23T21:34:04Z",
+      "side": 0,
+      "message": "Done. CI is disabled.",
+      "parentUuid": "0f0d6aab_bbaaa4de",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "4c39ad3a2ebaf79837c57f13ead643ce0d7e02b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
