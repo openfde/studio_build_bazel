@@ -16,6 +16,24 @@
       "message": "This builds locally but fails on CI, which is a little confusing\n\nI am going to assume that CI is just behind my local checkout for now...",
       "revId": "4093bba65d0462305f1b478c21894f877c4ecb8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bfa964_27310235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-04-28T00:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53c3782_eec67b72",
+      "revId": "4093bba65d0462305f1b478c21894f877c4ecb8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
