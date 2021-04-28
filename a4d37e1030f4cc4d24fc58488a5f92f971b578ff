@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f66da0_eb7c6afd",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-28T09:31:21Z",
+      "side": 1,
+      "message": "Arrays in bash are arguably symptom that the code should be re-written in something that\u0027s not bash, but I prefer it this way (not-bash requires an interpreter, which is a dependency, etc...)",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 18
+      },
+      "revId": "a4d37e1030f4cc4d24fc58488a5f92f971b578ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
