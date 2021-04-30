@@ -22,6 +22,30 @@
       },
       "revId": "0ab566c793cbe7d1c6c6bcf8cbae08cf013467eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec704f0_d2934c10",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-04-30T14:45:54Z",
+      "side": 1,
+      "message": "I specifically did not want to have an opinion on that in this change 😊\n\nI thought that for now, it\u0027s best if there is as little logic in bp2build as possible, which automatically means that the logic should be in .bzl .  I could be convinced otherwise.",
+      "parentUuid": "4011f426_745f17f4",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 52
+      },
+      "revId": "0ab566c793cbe7d1c6c6bcf8cbae08cf013467eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
