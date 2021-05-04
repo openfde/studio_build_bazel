@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370d1776_a6d81830",
+        "filename": "rules_cc/examples/experimental_cc_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-05-04T16:05:06Z",
+      "side": 1,
+      "message": "When we diverge from cc_shared_library, can we add a comment with \"Divergence from rules_cc\" with a brief explanation or tracking bug?\n\n(This is something I suggested we do in rules_cc/README.md. Happy to discuss whether this is the most practical tracking method)",
+      "revId": "fde11f0dd15129844d53893b2ffe0b0fc9ce18bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
