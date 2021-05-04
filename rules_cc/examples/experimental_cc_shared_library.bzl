@@ -355,13 +355,23 @@ def _cc_shared_library_impl(ctx):
     for user_link_flag in ctx.attr.user_link_flags:
         user_link_flags.append(ctx.expand_location(user_link_flag, targets = ctx.attr.additional_linker_inputs))
 
+    link_flags = user_link_flags[:]
+    if ctx.attr.version_script != None:
+        version_script = ctx.files.version_script[0]
+        version_script_files = [version_script]
+        link_flags.append("-Wl,--version-script," + version_script.path)
+    else:
+        version_script_files = []
+
+    additional_linker_inputs = version_script_files + ctx.files.additional_linker_inputs
+
     linking_outputs = cc_common.link(
         actions = ctx.actions,
         feature_configuration = feature_configuration,
         cc_toolchain = cc_toolchain,
         linking_contexts = [linking_context],
-        user_link_flags = user_link_flags,
-        additional_inputs = ctx.files.additional_linker_inputs,
+        user_link_flags = link_flags,
+        additional_inputs = additional_linker_inputs,
         name = ctx.label.name,
         output_type = "dynamic_library",
     )
@@ -463,6 +473,7 @@ cc_shared_library = rule(
         "preloaded_deps": attr.label_list(providers = [CcInfo]),
         "roots": attr.label_list(providers = [CcInfo], aspects = [graph_structure_aspect]),
         "static_deps": attr.string_list(),
+        "version_script": attr.label(allow_single_file = True),
         "user_link_flags": attr.string_list(),
         "_cc_toolchain": attr.label(default = "@bazel_tools//tools/cpp:current_cc_toolchain"),
         "_enable_permissions_check": attr.label(default = "//examples:enable_permissions_check"),

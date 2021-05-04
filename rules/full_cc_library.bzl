@@ -33,20 +33,15 @@ def cc_library(
         deps = deps,
     )
 
-    additional_linker_inputs = []
-    if version_script != None:
-        user_link_flags = user_link_flags + ["-Wl,--version-script,$(location " + version_script + ")"]
-        additional_linker_inputs += [version_script]
-
     cc_shared_library(
         name = shared_name,
         user_link_flags = user_link_flags,
+        version_script = version_script,
         # b/184806113: Note this is a pretty a workaround so users don't have to
         # declare all transitive static deps used by this target.  It'd be great
         # if a shared library could declare a transitive exported static dep
         # instead of needing to declare each target transitively.
         static_deps = ["//:__subpackages__"] + static_deps_for_shared,
-        additional_linker_inputs = additional_linker_inputs,
         roots = [static_name + "_mainlib"],
     )
 
