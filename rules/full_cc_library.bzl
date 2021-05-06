@@ -3,7 +3,7 @@ load("@rules_cc//examples:experimental_cc_shared_library.bzl", "CcSharedLibraryI
 
 def cc_library(
         name,
-        # attributes for the static target
+        # attributes for both targets
         srcs = [],
         hdrs = [],
         deps = [],
@@ -11,26 +11,47 @@ def cc_library(
         includes = [],
         linkopts = [],
         # attributes for the shared target
+        shared_copts = [],
+        shared_srcs = [],
         static_deps_for_shared = [],
         user_link_flags = [],
         version_script = None,
+        # attributes for the static target
+        static_copts = [],
+        static_srcs = [],
+        static_deps_for_static = [],
         **kwargs):
     static_name = name + "_bp2build_cc_library_static"
     shared_name = name + "_bp2build_cc_library_shared"
+    shared_root_name = name + "_bp2build_cc_library_shared_root"
     _cc_library_proxy(
         name = name,
         static = static_name,
         shared = shared_name,
     )
 
+    # The static version of the library.
     cc_library_static(
         name = static_name,
         hdrs = hdrs,
-        srcs = srcs,
-        copts = copts,
+        srcs = srcs + static_srcs,
+        copts = copts + static_copts,
         includes = includes,
         linkopts = linkopts,
-        deps = deps,
+        deps = deps + static_deps_for_static,
+    )
+
+    # The static library at the root of the shared library.
+    # This may be distinct from the static library if, for example,
+    # the static-variant srcs are different than the shared-variant srcs.
+    cc_library_static(
+        name = shared_root_name,
+        hdrs = hdrs,
+        srcs = srcs + shared_srcs,
+        copts = copts + shared_copts,
+        includes = includes,
+        linkopts = linkopts,
+        deps = deps + static_deps_for_shared,
     )
 
     additional_linker_inputs = []
@@ -47,7 +68,7 @@ def cc_library(
         # instead of needing to declare each target transitively.
         static_deps = ["//:__subpackages__"] + static_deps_for_shared,
         additional_linker_inputs = additional_linker_inputs,
-        roots = [static_name + "_mainlib"],
+        roots = [shared_root_name + "_mainlib"],
     )
 
 def _cc_library_proxy_impl(ctx):
