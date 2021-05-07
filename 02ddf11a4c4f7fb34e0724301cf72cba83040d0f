@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49abde0_2aa80d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-07T08:35:12Z",
+      "side": 1,
+      "message": "Buildifier heavily reformatted the file but it looks the new way is the right one because the indentation level of cc_library static and _empty_library_safeguard_impl match this way.",
+      "revId": "02ddf11a4c4f7fb34e0724301cf72cba83040d0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
