@@ -37,12 +37,59 @@ _VARIABLE_PROPERTIES = {
     "Unbundled_build": True,
 }
 
+_ARCH_VARIANT_PROPERTIES = {
+    "Arc": True,
+    "Malloc_not_svelte": True,
+    "Malloc_pattern_fill_contents": True,
+    "Malloc_zero_contents": True,
+    "Native_coverage": True,
+    "Pdk": True,
+    "Safestack": True,
+    "Unbundled_build": True,
+}
+
+_ARCHES = [
+    "arm",
+    "arm64",
+    "x86",
+    "x86_64",
+]
+
+_OSES = [
+    "android",
+    "darwin",
+    "fuchsia",
+    "linux",
+    "linux_bionic",
+    "windows",
+]
+
 def product_variable_config(name, product_config_vars):
     for var in _VARIABLE_PROPERTIES:
         # TODO(b/183595873): handle arch-variant -- likely with a config
         # setting specifying a constraint_values with constraint + arch/target
         native.constraint_setting(name = var + "_constraint")
         native.constraint_value(name = var, constraint_setting = var + "_constraint")
+        if var not in _ARCH_VARIANT_PROPERTIES:
+          continue
+
+        for arch in _ARCHES:
+          native.config_setting(
+              name = var + "-" + arch,
+              constraint_values = [
+                  ":" + var,
+                  "//build/bazel/arch:" + arch,
+                  ],
+              )
+
+        for os in _OSES:
+          native.config_setting(
+              name = var + "-" + os,
+              constraint_values = [
+                  ":" + var,
+                  "//build/bazel/os:" + os,
+                  ],
+              )
 
     # Native_coverage is not set within soong.variables, but is hardcoded
     # within config.go NewConfig
