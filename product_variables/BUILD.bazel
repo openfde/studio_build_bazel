@@ -1,19 +1,37 @@
 # Hard-coded product_variables until product product_variables is available.
 load(":product_variables.bzl", "product_variable_config", "product_variables_providing_rule")
-load(":soong_vars.bzl", "variable_properties")
+load(":soong_vars.bzl", "arches", "oses", "variable_properties")
 
 package(default_visibility = ["//visibility:public"])
 
 # Handle this in bp2build instead?
 [
     (
-        # TODO(b/183595873): handle arch-variant -- likely with a config
-        # setting specifying a constraint_values with constraint + arch/target
         constraint_setting(name = var + "_constraint"),
         constraint_value(
             name = var,
             constraint_setting = var + "_constraint",
         ),
+        [
+            config_setting(
+                name = var + "-" + arch,
+                constraint_values = [
+                    ":" + var,
+                    "//build/bazel/arch:" + arch,
+                ],
+            )
+            for arch in arches
+        ],
+        [
+            config_setting(
+                name = var + "-" + os,
+                constraint_values = [
+                    ":" + var,
+                    "//build/bazel/os:" + os,
+                ],
+            )
+            for os in oses
+        ],
     )
     for var in variable_properties
 ]

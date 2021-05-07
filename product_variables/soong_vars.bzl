@@ -20,3 +20,30 @@ variable_properties = {
     "Uml": True,
     "Unbundled_build": True,
 }
+
+arch_variant_properties = {
+    "Arc": True,
+    "Malloc_not_svelte": True,
+    "Malloc_pattern_fill_contents": True,
+    "Malloc_zero_contents": True,
+    "Native_coverage": True,
+    "Pdk": True,
+    "Safestack": True,
+    "Unbundled_build": True,
+}
+
+arches = [
+    "arm",
+    "arm64",
+    "x86",
+    "x86_64",
+]
+
+oses = [
+    "android",
+    "darwin",
+    "fuchsia",
+    "linux",
+    "linux_bionic",
+    "windows",
+]
