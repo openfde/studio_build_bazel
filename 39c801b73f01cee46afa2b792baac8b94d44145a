@@ -34,6 +34,24 @@
       "parentUuid": "bc1c2432_e965c9c9",
       "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7b2d07_9cf090e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-07T07:31:08Z",
+      "side": 1,
+      "message": "Update: this is because _graph_structure_aspect_impl doesn\u0027t descend through the main_target attribute of _empty_library_safeguard.\n\nI hacked around it, will code up a proper fix once I find out what\u0027s up with the that blx error message.",
+      "parentUuid": "047c39af_ceb7323d",
+      "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
