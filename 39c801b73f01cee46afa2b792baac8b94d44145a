@@ -52,6 +52,23 @@
       "parentUuid": "047c39af_ceb7323d",
       "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dd0978_e8a7e0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-07T07:59:41Z",
+      "side": 1,
+      "message": "Update: what makes the linker invocation succeed is wrapping liblibdl_static_mainlib.a with -Wl,--whole-archive / -Wl,--no-whole-archive .\n\nI\u0027m not sure what that has to do with the blx error message (some superficial Googling didn\u0027t yield a lot of wisdom), but it\u0027s at least something that seems to work. I figured this out by the very scientific method of command line bisection.\n\nNext step is to figure out why Soong generates the --whole-archive clauses and Bazel doesn\u0027t.",
+      "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
