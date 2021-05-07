@@ -16,6 +16,24 @@
       "message": "Update: whatever the problem is, it looks like the generated linker command line is wrong: it looks like this:\n\nclang -shared -o liblibdl_cc_library_shared.so libc_headers.a and doesn\u0027t mention \n\nliblidl_static_mainlib.a anywhere, which is the archive that contains libdl.o and libdl_cfi.o .",
       "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c39af_ceb7323d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-07T07:08:16Z",
+      "side": 1,
+      "message": "Update: if I manually change the BUILD file to say\n\nstatic_deps_for_shared \u003d [\"libdl_static_mainlib\"] instead of if [\"libdl_static\"], liblibdl_static_mainlib.a does show up on the linker command line.",
+      "parentUuid": "bc1c2432_e965c9c9",
+      "revId": "39c801b73f01cee46afa2b792baac8b94d44145a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
