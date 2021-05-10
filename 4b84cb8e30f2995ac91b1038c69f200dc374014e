@@ -63,6 +63,30 @@
       },
       "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1442b816_9b8e4fb6",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-05-10T07:38:07Z",
+      "side": 1,
+      "message": "So should we submit this now and then Chris can update his unsubmitted CLs tomorrow?",
+      "parentUuid": "c073029b_4ba11475",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
