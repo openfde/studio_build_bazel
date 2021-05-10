@@ -135,6 +135,30 @@
       },
       "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d18d90_dd7b3186",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-10T08:49:08Z",
+      "side": 1,
+      "message": "SGTM too",
+      "parentUuid": "a0ba3701_25c4a71d",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
