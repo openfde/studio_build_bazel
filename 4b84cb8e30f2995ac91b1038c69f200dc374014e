@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c80cd6f_beda746a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-10T07:10:32Z",
+      "side": 1,
+      "message": "LGTM based on my understanding of the cc libraries document. Please also get a +2 from Chris.",
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ccae0d0_1eed96a9",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-10T07:10:32Z",
+      "side": 1,
+      "message": "This looks right, although I\u0027m not sure what we should do here with Chris\u0027 topic at https://android-review.googlesource.com/q/topic:bp2build-shared-static-properties that creates two static libraries: one to represent the static variant of this target, and the other to represent the root of this shared library. I think it\u0027s clear to forward the dynamic_deps list to latter, but is it as simple as adding the same list to the deps attr of the former (after Chris\u0027s CL?)",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
