@@ -39,6 +39,30 @@
       },
       "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c073029b_4ba11475",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-10T07:25:06Z",
+      "side": 1,
+      "message": "+1. For now, I think the \"submit and let\u0027s see what happens\" approach is reasonable?",
+      "parentUuid": "9ccae0d0_1eed96a9",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
