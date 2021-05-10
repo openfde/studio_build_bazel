@@ -16,6 +16,29 @@
       "message": "PTAL. Synced and merged.",
       "revId": "ac621b1b3b813f5457a7c6933f013ccc31f36a01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae1b6d6_90fa2de7",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-10T18:14:26Z",
+      "side": 1,
+      "message": "in https://r.android.com/1699029, you have dynamic_deps_for_shared and dynamic_deps_for_static -- are we ignoring those for now?",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "ac621b1b3b813f5457a7c6933f013ccc31f36a01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
