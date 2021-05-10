@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9b3e01bb_de298274",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-10T07:26:24Z",
+      "side": 1,
+      "message": "Please also see Rupert\u0027s CL on adding shared_libs/dynamic_deps support to full_cc_library.bzl here: https://android-review.googlesource.com/c/platform/build/bazel/+/1700765 - this looks like it\u0027ll benefit from some coordination work between Rupert and you.",
+      "revId": "2ae0584e25d4cf1d9ec2a4b01f4d29107d57cb37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "07ab74bf_e7fc98e8",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 4
