@@ -111,6 +111,30 @@
       },
       "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ba3701_25c4a71d",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-10T08:46:18Z",
+      "side": 1,
+      "message": "I vote for submitting this; one of us will have to rebase so not submitting this now is a zero-sum change, isn\u0027t it?",
+      "parentUuid": "8d857de0_0634b28f",
+      "range": {
+        "startLine": 50,
+        "startChar": 23,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "4b84cb8e30f2995ac91b1038c69f200dc374014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
