@@ -39,6 +39,30 @@
       },
       "revId": "ac621b1b3b813f5457a7c6933f013ccc31f36a01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002cde31_9b91b474",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-05-10T21:38:26Z",
+      "side": 1,
+      "message": "Not handling these was an oversight. Oops. Thanks for catching.\n\nStill, I\u0027ve left a TODO (and bug) for handling shared_deps for static variants, which tbf I have forgotten the exact behavior of.",
+      "parentUuid": "dae1b6d6_90fa2de7",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "ac621b1b3b813f5457a7c6933f013ccc31f36a01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
