@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26645bea_bd7aa324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-11T15:05:38Z",
+      "side": 1,
+      "message": "Jin had to work around the fact that the @soong_injection repository is not available in standalone mode, so I thought I\u0027d fix it. I hope this will also help Liz when she\u0027s done writing the product configuration .bzl file.",
+      "revId": "9d32400c35fc345bbcfe9b7520cd978fd53e7be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
