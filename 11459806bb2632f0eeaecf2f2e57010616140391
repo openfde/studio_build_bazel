@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f6f733_56777593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-12T14:22:33Z",
+      "side": 1,
+      "message": "Looking at the breakage, I think there is approximately 0% chance that this was the root cause, especially that the change being reverted came after we first heard about this bug.\n\nDo you have evidence that this fixes it? (if so, go ahead; I have seen stranger things before, but this is quite strange...)",
+      "revId": "11459806bb2632f0eeaecf2f2e57010616140391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
