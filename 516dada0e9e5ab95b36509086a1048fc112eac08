@@ -22,6 +22,30 @@
       },
       "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e84874_bd2661f2",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-12T05:24:25Z",
+      "side": 1,
+      "message": "That includes targets from checked-in BUILD files from other subpackages, which don\u0027t build.",
+      "parentUuid": "407eb950_667d49d4",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
