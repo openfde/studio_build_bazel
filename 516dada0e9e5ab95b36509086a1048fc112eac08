@@ -46,6 +46,30 @@
       },
       "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608a06d4_2feda5c5",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-05-12T05:33:01Z",
+      "side": 1,
+      "message": "We should be able to avoid the BUILD errors using the patch in https://android-review.googlesource.com/c/platform/build/soong/+/1693786. Since libziparchive still doesn\u0027t build, I will separate it into two CLs",
+      "parentUuid": "18e84874_bd2661f2",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
