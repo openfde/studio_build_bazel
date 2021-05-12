@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407eb950_667d49d4",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-05-12T05:20:30Z",
+      "side": 1,
+      "message": "Why not just //external/... ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
