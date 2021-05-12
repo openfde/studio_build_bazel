@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75949893_3678a481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-12T10:38:58Z",
+      "side": 1,
+      "message": "Whoops, I somehow lost the local git branch and this is a merge conflict anyway. I uploaded this again as aosp/1705370 .",
+      "revId": "fde11f0dd15129844d53893b2ffe0b0fc9ce18bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370d1776_a6d81830",
