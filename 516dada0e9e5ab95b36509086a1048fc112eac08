@@ -70,6 +70,30 @@
       },
       "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41c9f41_1ec2f46d",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-12T05:59:58Z",
+      "side": 1,
+      "message": "Ok, let\u0027s submit that first.",
+      "parentUuid": "608a06d4_2feda5c5",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "516dada0e9e5ab95b36509086a1048fc112eac08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
