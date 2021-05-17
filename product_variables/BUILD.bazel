@@ -1,8 +1,140 @@
-# Hard-coded product_variables until product product_variables is available.
-load(":product_variables.bzl", "product_variables_providing_rule")
+"""Constraints corresponding to product variables."""
+
+
+load(":constants.bzl", "constants")
 
 package(default_visibility = ["//visibility:public"])
 
-product_variables_providing_rule(
-    name = "android_product_variables",
+constraint_value(
+    name = "Arc",
+    constraint_setting = "Arc_constraint",
 )
+
+constraint_value(
+    name = "Binder32bit",
+    constraint_setting = "Binder32bit_constraint",
+)
+
+constraint_value(
+    name = "Debuggable",
+    constraint_setting = "Debuggable_constraint",
+)
+
+constraint_value(
+    name = "Enforce_vintf_manifest",
+    constraint_setting = "Enforce_vintf_manifest_constraint",
+)
+
+constraint_value(
+    name = "Eng",
+    constraint_setting = "Eng_constraint",
+)
+
+constraint_value(
+    name = "Flatten_apex",
+    constraint_setting = "Flatten_apex_constraint",
+)
+
+constraint_value(
+    name = "Malloc_not_svelte",
+    constraint_setting = "Malloc_not_svelte_constraint",
+)
+
+constraint_value(
+    name = "Malloc_pattern_fill_contents",
+    constraint_setting = "Malloc_pattern_fill_contents_constraint",
+)
+
+constraint_value(
+    name = "Malloc_zero_contents",
+    constraint_setting = "Malloc_zero_contents_constraint",
+)
+
+constraint_value(
+    name = "Native_coverage",
+    constraint_setting = "Native_coverage_constraint",
+)
+
+constraint_value(
+    name = "Override_rs_driver",
+    constraint_setting = "Override_rs_driver_constraint",
+)
+
+constraint_value(
+    name = "Pdk",
+    constraint_setting = "Pdk_constraint",
+)
+
+constraint_value(
+    name = "Platform_sdk_version",
+    constraint_setting = "Platform_sdk_version_constraint",
+)
+
+constraint_value(
+    name = "Safestack",
+    constraint_setting = "Safestack_constraint",
+)
+
+constraint_value(
+    name = "Treble_linker_namespace",
+    constraint_setting = "Treble_linker_namespace_constraint",
+)
+
+constraint_value(
+    name = "Uml",
+    constraint_setting = "Uml_constraint",
+)
+
+constraint_value(
+    name = "Unbundled_build",
+    constraint_setting = "Unbundled_build_constraint",
+)
+
+constraint_setting(name = "Arc_constraint")
+
+constraint_setting(name = "Binder32bit_constraint")
+
+constraint_setting(name = "Debuggable_constraint")
+
+constraint_setting(name = "Enforce_vintf_manifest_constraint")
+
+constraint_setting(name = "Eng_constraint")
+
+constraint_setting(name = "Flatten_apex_constraint")
+
+constraint_setting(name = "Malloc_not_svelte_constraint")
+
+constraint_setting(name = "Malloc_pattern_fill_contents_constraint")
+
+constraint_setting(name = "Malloc_zero_contents_constraint")
+
+constraint_setting(name = "Native_coverage_constraint")
+
+constraint_setting(name = "Override_rs_driver_constraint")
+
+constraint_setting(name = "Pdk_constraint")
+
+constraint_setting(name = "Platform_sdk_version_constraint")
+
+constraint_setting(name = "Safestack_constraint")
+
+constraint_setting(name = "Treble_linker_namespace_constraint")
+
+constraint_setting(name = "Uml_constraint")
+
+constraint_setting(name = "Unbundled_build_constraint")
+
+# Caution: do not use these arch-variant product variables directly.
+# If you have a complex combination of product variable and architecture/os/etc,
+# prefer instead to craft an appropriate configuration in your BUILD file.
+# See: https://docs.bazel.build/versions/master/configurable-attributes.html
+[
+    [config_setting(
+        name = productVariable + "-" + variant,
+        constraint_values = [
+            ":" + productVariable,
+            variantConstraint,
+        ],
+    ) for variant, variantConstraint in constants.ArchVariantToConstraints.items()]
+    for productVariable in constants.ArchVariantProductVariables
+]
