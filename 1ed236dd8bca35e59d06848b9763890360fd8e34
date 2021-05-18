@@ -33,6 +33,24 @@
       "message": "LGTM in principle",
       "revId": "1ed236dd8bca35e59d06848b9763890360fd8e34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1cbfbc_6b1eac0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-05-18T09:35:32Z",
+      "side": 1,
+      "message": "Maybe we need to create the directory first w/ appropriate permissions etc?",
+      "parentUuid": "8a0f12a1_3c7de71f",
+      "revId": "1ed236dd8bca35e59d06848b9763890360fd8e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
