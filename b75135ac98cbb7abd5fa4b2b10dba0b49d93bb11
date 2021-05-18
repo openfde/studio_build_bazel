@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0d7c32_afde6c8a",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d679278a_3a513bbe",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b9b032_4b998759",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-18T03:54:57Z",
       "side": 1,
       "message": "nit: Print a warning?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1882f95_1fd15365",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "There are 117 values in product_config_vars, we only care about 17 of them for now. I don\u0027t think 100 warnings are going to be very helpful.",
+      "parentUuid": "b4b9b032_4b998759",
       "range": {
         "startLine": 36,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ed9949_5f89daa2",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "done. couldn\u0027t they have pick something easier to spell???",
+      "parentUuid": "51dcb6e8_bf06d6dd",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b2cd33_962c23ca",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-18T13:12:08Z",
       "side": 1,
       "message": "What do these contraint_value rules mean?\n\nI half-expected to see a Starlark configuration flag for each product variable here because unlike constraints, they can have free-form values, but apparently that\u0027s not what you have in mind?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ae59e7_bd90ca33",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "In Soong, the subset used as product_variables are booleans (except for platform_sdk_version), if the value of a product variable is true (or in the case of platform_sdk_version, not None), then the properties for that product variable are merged into the module. That behavior seemed like a good fit for constraint_value.\n\nOnce we start looking at expanding this beyond what is covered within product_variables, I think we will want to use a Starlark configuration flag for many of those values.\n\nOr if we want remove some of the collapsing done in soong_config.mk that turns TARGET_BUILD_VARIANT into Debuggable for \"eng\" \n and \"userdebug\" builds: https://cs.android.com/android/platform/superproject/+/master:build/make/core/soong_config.mk;l\u003d43;drc\u003d106e11cfe79721deca70ec84e433ce02ca5392b9",
+      "parentUuid": "27b2cd33_962c23ca",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e45dbb_d7dac8e5",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "I\u0027d been thinking that these would be easier to use for hand-crafting if they\u0027re explicitly enumerated, but I don\u0027t know that anyone will be handcrafting with them anytime soon.",
+      "parentUuid": "a7d0ee8b_4cc4d675",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46dbb9f_a29f6d99",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-18T13:12:08Z",
       "side": 1,
       "message": "What does this attribute do? My understanding is that two items in constraint_values means that both of them must be true, and then this means that e.g. the config_setting \"Pdk-arm64\" means \"Arm64 and Pdk\"?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a357dbbd_25151414",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "exactly the goal -- commented for clarity.",
+      "parentUuid": "f46dbb9f_a29f6d99",
       "range": {
         "startLine": 133,
         "startChar": 8,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391e69a5_ee5707d6",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efde2859_32736e05",
+      "range": {
+        "startLine": 134,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fd279fa_45cef0b3",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-05-18T13:12:08Z",
       "side": 1,
       "message": "nit: maybe make this a map, too, so that it\u0027s consistent with _variable_properties?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f1b9ce_c7b0f182",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd279fa_45cef0b3",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "065f3977_79d9ae8e",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb64bb6_1edd33ad",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cc82298_842aceee",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-05-18T03:54:57Z",
       "side": 1,
       "message": "Also generate a product_config/BUILD file to make it a package (fixes Soong integration test)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c5fb0d6_db0044b7",
+        "filename": "rules/soong_injection.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-18T22:36:02Z",
+      "side": 1,
+      "message": "I\u0027m generating one in https://r.android.com/c/platform/build/+/1709392/2/core/soong_config.mk#278 -- will look into this further...",
+      "parentUuid": "5cc82298_842aceee",
       "range": {
         "startLine": 7,
         "startChar": 0,
