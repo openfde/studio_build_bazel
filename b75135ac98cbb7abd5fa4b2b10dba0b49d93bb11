@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57fae718_8b9019e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "Neat! \n\nMostly nits.",
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d679278a_3a513bbe",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "nit: \":android_target\", here and below.",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b9b032_4b998759",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "nit: Print a warning?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dcb6e8_bf06d6dd",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "Fuchsia",
+      "range": {
+        "startLine": 62,
+        "startChar": 30,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d0ee8b_4cc4d675",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "Can you generate these constraint_settings and constraint_values from constants.ProductVariables (like with the config_setting list comprehension) so that the constants.bzl file is the source of truth?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efde2859_32736e05",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "nit: snake_case for these identifiers.",
+      "range": {
+        "startLine": 134,
+        "startChar": 18,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc82298_842aceee",
+        "filename": "rules/soong_injection.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-05-18T03:54:57Z",
+      "side": 1,
+      "message": "Also generate a product_config/BUILD file to make it a package (fixes Soong integration test)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
