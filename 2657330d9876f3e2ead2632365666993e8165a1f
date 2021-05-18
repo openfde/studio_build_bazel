@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7e9b78_77fb281c",
+        "filename": "bazel.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-05-18T09:32:32Z",
+      "side": 0,
+      "message": "I wonder what this was originally doing? There don\u0027t seem to be any other references to ABSOLUTE_OUT_DIR in the codebase\n\nAhh, looks like we lost that functionality in https://android-review.googlesource.com/c/platform/build/bazel/+/1493566",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 33
+      },
+      "revId": "2657330d9876f3e2ead2632365666993e8165a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
