@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27b2cd33_962c23ca",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-18T13:12:08Z",
+      "side": 1,
+      "message": "What do these contraint_value rules mean?\n\nI half-expected to see a Starlark configuration flag for each product variable here because unlike constraints, they can have free-form values, but apparently that\u0027s not what you have in mind?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7d0ee8b_4cc4d675",
         "filename": "product_variables/BUILD.bazel",
         "patchSetId": 4
@@ -112,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f46dbb9f_a29f6d99",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-18T13:12:08Z",
+      "side": 1,
+      "message": "What does this attribute do? My understanding is that two items in constraint_values means that both of them must be true, and then this means that e.g. the config_setting \"Pdk-arm64\" means \"Arm64 and Pdk\"?",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efde2859_32736e05",
         "filename": "product_variables/BUILD.bazel",
         "patchSetId": 4
@@ -128,6 +174,52 @@
         "startChar": 18,
         "endLine": 134,
         "endChar": 33
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd279fa_45cef0b3",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-18T13:12:08Z",
+      "side": 1,
+      "message": "nit: maybe make this a map, too, so that it\u0027s consistent with _variable_properties?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eb64bb6_1edd33ad",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-18T13:12:08Z",
+      "side": 1,
+      "message": "nit: make the strings on the two sides of this assignment, more... similar? (from the other two, it looks like that\u0027s what you intended)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 44
       },
       "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
