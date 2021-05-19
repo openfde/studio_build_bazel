@@ -254,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee2b8460_b5ef06b7",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-19T21:42:07Z",
+      "side": 1,
+      "message": "Fair, since we\u0027re currently generating them all in a list concatenation, should be easy to change if we need to.",
+      "parentUuid": "b0d8507c_4d624667",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7d0ee8b_4cc4d675",
@@ -362,6 +386,30 @@
       "side": 1,
       "message": "Got it. I didn\u0027t realize that we have to handle the safestack-nested-inside-Android case right now.",
       "parentUuid": "a357dbbd_25151414",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 25
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfca4d83_7f219ccd",
+        "filename": "product_variables/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-19T21:42:07Z",
+      "side": 1,
+      "message": "unfortunately we do, thanks to libjemalloc5 (https://cs.android.com/android/platform/superproject/+/master:external/jemalloc_new/Android.bp;l\u003d131-134;drc\u003d33d62c57c130599b81d283ece15baabf0e7e42eb)",
+      "parentUuid": "249d66b9_6748651d",
       "range": {
         "startLine": 133,
         "startChar": 8,
@@ -550,6 +598,30 @@
       "side": 1,
       "message": "I\u0027m generating one in https://r.android.com/c/platform/build/+/1709392/2/core/soong_config.mk#278 -- will look into this further...",
       "parentUuid": "5cc82298_842aceee",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 75
+      },
+      "revId": "b75135ac98cbb7abd5fa4b2b10dba0b49d93bb11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74a0d4c_17fa28ce",
+        "filename": "rules/soong_injection.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-19T21:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c5fb0d6_db0044b7",
       "range": {
         "startLine": 7,
         "startChar": 0,
