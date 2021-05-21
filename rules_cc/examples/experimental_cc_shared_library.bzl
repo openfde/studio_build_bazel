@@ -239,8 +239,9 @@ def _filter_inputs(
     owners_seen = {}
     for linker_input in dependency_linker_inputs:
         owner = str(linker_input.owner)
-        if owner in owners_seen:
-            continue
+        # Divergence from rules_cc: Why does this exist? See https://github.com/bazelbuild/rules_cc/issues/104
+        # if owner in owners_seen:
+            # continue
         owners_seen[owner] = True
         if owner in link_dynamically_labels:
             dynamic_linker_input = transitive_exports[owner]
