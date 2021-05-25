@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bce6c32f_fb55f575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-05-25T18:44:25Z",
+      "side": 1,
+      "message": "I assume the breakages already exist at HEAD?",
+      "revId": "cebcbe2550d15ffb481143a0c0e661c6932b5d01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc439270_edbd9bda",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 1
