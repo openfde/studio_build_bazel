@@ -22,6 +22,30 @@
       },
       "revId": "a3da7f2c2e712e62f8897899363a08b435f2749f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53ae599_0d8ea56d",
+        "filename": "common.bazelrc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-05-25T14:58:09Z",
+      "side": 1,
+      "message": "It is not. This is required to use the \"objects\" parameter of cc_common.create_library_to_link",
+      "parentUuid": "6ccef36b_7a72ca03",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "a3da7f2c2e712e62f8897899363a08b435f2749f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
