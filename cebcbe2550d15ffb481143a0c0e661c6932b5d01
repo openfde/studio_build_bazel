@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc439270_edbd9bda",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-05-25T16:33:48Z",
+      "side": 1,
+      "message": "nit: one",
+      "range": {
+        "startLine": 166,
+        "startChar": 35,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "cebcbe2550d15ffb481143a0c0e661c6932b5d01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
