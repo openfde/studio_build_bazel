@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66211e7a_77725316",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T08:40:52Z",
+      "side": 1,
+      "message": "Agh, looks like the check for the two directories is incompatible with some presubmits:\n\nhttps://android-build.googleplex.com/builds/pending/P23251028/mixed_libc-incremental/latest/view/logs/build_error.log\nhttps://android-build.googleplex.com/builds/pending/P23251000/soong_integration-clean/latest/view/logs/build_error.log\n\nSince we\u0027re going with the generated bazelrc approach now, not having this check here shouldn\u0027t be a problem since build commands do already rely on the Soong workspace existing?",
+      "parentUuid": "4fdb7654_eb60f509",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
