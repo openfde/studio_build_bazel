@@ -218,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b9ef6f9_6e290944",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-01T10:31:31Z",
+      "side": 1,
+      "message": "\u003e Rupert: original behaviour \u003d\u003d run Bazel in a standalone manner, without reliance on files in out, like out/soong/workspace?\n\nYep\n\nIt would be nice if any extra behaviour could be behind a flag/config/ENV_VAR etc",
+      "parentUuid": "89ea9f47_6f606ea6",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
