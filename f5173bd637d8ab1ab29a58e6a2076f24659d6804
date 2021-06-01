@@ -22,6 +22,30 @@
       },
       "revId": "f5173bd637d8ab1ab29a58e6a2076f24659d6804",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbb3333_1817ed0e",
+        "filename": "rules/llvm_prebuilt_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T12:26:49Z",
+      "side": 0,
+      "message": "Restored the macro, but renamed it to prebuilt_library_static to share between llvm_ and libclang_rt.",
+      "parentUuid": "96ff55c8_0509cc45",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "f5173bd637d8ab1ab29a58e6a2076f24659d6804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
