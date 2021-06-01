@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de19711c_72a65c11",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-01T07:09:10Z",
+      "side": 1,
+      "message": "That, too :) (I actually overlooked that last line)\n\nYou could write a bazelrc under out/ and add --bazelrc\u003d\"${OUT}/bazel/that.bazelrc\" to the command line. Then adding \"build --action_env\u003d\u003cstuff\u003e\" would make all build-like commands inherit that command line argument.",
+      "parentUuid": "b9504bc8_3d364c64",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
