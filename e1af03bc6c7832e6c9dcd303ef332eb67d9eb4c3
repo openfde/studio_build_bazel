@@ -266,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "545f89b1_4b829ad2",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-01T11:07:52Z",
+      "side": 1,
+      "message": "Thanks! \n\nCould you also check that STANDALONE_BAZEL\u003d\u003d1/true/TRUE etc?\n\nAnd maybe add bazel_standalone.sh which runs STANDALONE_BAZEL\u003d1 bazel.sh etc?",
+      "parentUuid": "367cacea_23bef532",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
