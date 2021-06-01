@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdb7654_eb60f509",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T08:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de19711c_72a65c11",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b09e28_0eb5a57f",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T08:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ec4cd50_4b1d6d8c",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 6
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8da549b_e230d5d3",
@@ -108,6 +156,30 @@
       "writtenOn": "2021-06-01T06:46:08Z",
       "side": 1,
       "message": "nit: use capital letters",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04615e2a_f158d5c7",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T08:18:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8da549b_e230d5d3",
       "range": {
         "startLine": 21,
         "startChar": 0,
