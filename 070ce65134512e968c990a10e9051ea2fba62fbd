@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93cd9bda_80876e97",
+        "filename": "bazel.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-01T11:45:09Z",
+      "side": 1,
+      "message": "Maybe we should turn on strict mode as we do elsewhere?\n\ne.g. set -euo pipefail",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "070ce65134512e968c990a10e9051ea2fba62fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

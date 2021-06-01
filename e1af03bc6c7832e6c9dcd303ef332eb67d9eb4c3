@@ -338,6 +338,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aefb4e3_50590342",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-01T11:45:09Z",
+      "side": 1,
+      "message": "Sure, let\u0027s see what Justin thinks, I just want to double check that this is usable by him (e.g. he might not have an easy way to set an env var, so a separate script could help)",
+      "parentUuid": "383a01b7_5fdc6d33",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
