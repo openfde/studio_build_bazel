@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43ee6642_cbc0494c",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-01T09:11:38Z",
+      "side": 1,
+      "message": "The reliance of build commands is an argument for having this check, since it\u0027s better to have an error message \"please run soong_ui\" than \"random .bzl file does not exist, halp\", isn\u0027t it?\n\nOf the two failures:\n\n- I don\u0027t understand the mixed libc one: Bazel is called from Soong so it looks like it should work\n- soong_integration: I suppose it\u0027s the \"bazel info\" smoke test that fails? We can maybe just remove it?\n\nIf you insist, I\u0027m fine with just removing this check; the consequence of that is that we\u0027d have two different ways of invoking Bazel (with or without --action_env, the .bzl files), etc. I originally didn\u0027t want to go down that route because why have two ways if one suffices, but maybe it\u0027s not too bad?",
+      "parentUuid": "66211e7a_77725316",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7

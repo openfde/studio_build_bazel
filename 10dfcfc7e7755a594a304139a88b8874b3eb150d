@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb42ee1_75ef8aea",
+        "filename": "bazel.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-01T09:11:38Z",
+      "side": 1,
+      "message": "Is it OK to rewrite this on every invocation? (honest question, I really don\u0027t know)",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "10dfcfc7e7755a594a304139a88b8874b3eb150d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
