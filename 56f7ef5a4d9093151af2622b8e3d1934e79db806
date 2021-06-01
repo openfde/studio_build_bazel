@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5afc544_3142abab",
+        "filename": "bazel.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T04:41:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d46938e2_146994e6",
+      "range": {
+        "startLine": 58,
+        "startChar": 55,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "56f7ef5a4d9093151af2622b8e3d1934e79db806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6b99998_a2d4a056",
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73597196_9c933b66",
+        "filename": "bazel.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T04:41:20Z",
+      "side": 1,
+      "message": "Just `prebults/build-tools`. The path directory should be in there.",
+      "parentUuid": "3bf00eec_a2cbf6c0",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "56f7ef5a4d9093151af2622b8e3d1934e79db806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6093ad32_b8b6ed71",
@@ -101,6 +149,30 @@
       "writtenOn": "2021-03-19T01:42:48Z",
       "side": 1,
       "message": "Please test that RBE builds still work\n\ngo/aosp-bazel-rbe",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 86
+      },
+      "revId": "56f7ef5a4d9093151af2622b8e3d1934e79db806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caec2b62_137ed771",
+        "filename": "bazel.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T04:41:20Z",
+      "side": 1,
+      "message": "Let\u0027s follow up on this when we re-enable Nazel.",
+      "parentUuid": "6093ad32_b8b6ed71",
       "range": {
         "startLine": 81,
         "startChar": 8,
