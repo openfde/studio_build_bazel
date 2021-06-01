@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ff55c8_0509cc45",
+        "filename": "rules/llvm_prebuilt_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-01T12:17:06Z",
+      "side": 0,
+      "message": "I don\u0027t think we should remove this macro yet until we decide what to do about the TODO\n\nWhich comes from\n\n\tif name \u003d\u003d \"libFuzzer.a\" {\n\t\theaderDir :\u003d path.Join(getClangPrebuiltDir(ctx), \"prebuilt_include\", \"llvm\", \"lib\", \"Fuzzer\")\n\t\tp.Export_include_dirs \u003d []string{headerDir}\n\t}",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "f5173bd637d8ab1ab29a58e6a2076f24659d6804",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
