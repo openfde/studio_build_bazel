@@ -46,6 +46,30 @@
       },
       "revId": "10dfcfc7e7755a594a304139a88b8874b3eb150d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ceb766_1008f253",
+        "filename": "bazel.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-01T15:39:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81aa1f01_f1188964",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "10dfcfc7e7755a594a304139a88b8874b3eb150d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
