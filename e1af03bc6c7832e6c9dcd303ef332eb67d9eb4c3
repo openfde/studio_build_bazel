@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9504bc8_3d364c64",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T06:55:10Z",
+      "side": 1,
+      "message": "Ack, this also breaks if the command is not a build action because --action_env is a build/test flag. Will need to find another approach.",
+      "parentUuid": "740c6de9_3418ea58",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
