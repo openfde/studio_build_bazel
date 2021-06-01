@@ -46,6 +46,30 @@
       },
       "revId": "070ce65134512e968c990a10e9051ea2fba62fbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b531bea_76fba50f",
+        "filename": "bazel.sh",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T23:26:22Z",
+      "side": 1,
+      "message": "Added -eo pipefail. -u cannot be used because $TOP may be unbound.",
+      "parentUuid": "75de33ef_e13ef242",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "070ce65134512e968c990a10e9051ea2fba62fbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
