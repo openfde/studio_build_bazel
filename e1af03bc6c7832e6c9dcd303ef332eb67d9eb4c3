@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "187fc566_b8fee49e",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T09:35:27Z",
+      "side": 1,
+      "message": "We can consider removing the smoke test.\n\nFor the mixed libc one: `bazel` is being invoked in out/soong/workspace to query for the mixed builds deps, so it\u0027s looking for out/soong/workspace/out/soong/workspace, which doesn\u0027t exist. It didn\u0027t fail for out/soong/workspace/out/.path because create_bazelrc created it, and it\u0027s not a build command so it didn\u0027t trigger the invalid action_env\u003dPATH in the bazelrc.\n\nI think everything in bazel.sh is meant to support platform builds during the migration, and that includes --action_env and .bzl files. If one wants to use Bazel standalone, bazel.sh is probably not the script?",
+      "parentUuid": "43ee6642_cbc0494c",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7

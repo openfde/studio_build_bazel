@@ -22,6 +22,30 @@
       },
       "revId": "10dfcfc7e7755a594a304139a88b8874b3eb150d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81aa1f01_f1188964",
+        "filename": "bazel.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T09:35:27Z",
+      "side": 1,
+      "message": "I think so? The alternative is to introduce some kind of incrementality in the bootstrap phase and Ninja to create the file.",
+      "parentUuid": "4fb42ee1_75ef8aea",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 23
+      },
+      "revId": "10dfcfc7e7755a594a304139a88b8874b3eb150d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
