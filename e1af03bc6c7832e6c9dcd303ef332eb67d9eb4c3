@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89ea9f47_6f606ea6",
+        "filename": "bazel.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-01T10:23:53Z",
+      "side": 1,
+      "message": "Rupert: original behaviour \u003d\u003d run Bazel in a standalone manner, without reliance on files in out, like out/soong/workspace?\n\nI\u0027m leaning on agreement, which is why I don\u0027t really want to break the build with the check here, but it seems like we\u0027ve moved past the point where we are relying on out/soong/workspace for the supported use cases.",
+      "parentUuid": "6181eb95_aa645721",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 87
+      },
+      "revId": "e1af03bc6c7832e6c9dcd303ef332eb67d9eb4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ec4cd50_4b1d6d8c",
         "filename": "bazel.sh",
         "patchSetId": 7
