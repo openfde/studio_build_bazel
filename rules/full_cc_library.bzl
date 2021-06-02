@@ -5,27 +5,36 @@ def cc_library(
         name,
         # attributes for both targets
         srcs = [],
+        srcs_c = [],
+        srcs_as = [],
+        copts = [],
+        cppflags = [],
+        conlyflags = [],
+        asflags = [],
         hdrs = [],
         implementation_deps = [],
         deps = [],
         whole_archive_deps = [],
         dynamic_deps = [],
-        copts = [],
         includes = [],
         linkopts = [],
         rtti = False,
         # attributes for the shared target
         dynamic_deps_for_shared = [],
-        shared_copts = [],
         shared_srcs = [],
+        shared_srcs_c = [],
+        shared_srcs_as = [],
+        shared_copts = [],
         static_deps_for_shared = [],
         whole_archive_deps_for_shared = [],
         user_link_flags = [],
         version_script = None,
         # attributes for the static target
         dynamic_deps_for_static = [],
-        static_copts = [],
         static_srcs = [],
+        static_srcs_c = [],
+        static_srcs_as = [],
+        static_copts = [],
         static_deps_for_static = [],
         whole_archive_deps_for_static = [],
         **kwargs):
@@ -43,7 +52,12 @@ def cc_library(
         name = static_name,
         hdrs = hdrs,
         srcs = srcs + static_srcs,
+        srcs_c = srcs_c + static_srcs_c,
+        srcs_as = srcs_as + static_srcs_as,
         copts = copts + static_copts,
+        cppflags = cppflags,
+        conlyflags = conlyflags,
+        asflags = asflags,
         includes = includes,
         linkopts = linkopts,
         rtti = rtti,
@@ -53,6 +67,18 @@ def cc_library(
         # TODO(b/187746106): Handle dynamic_deps_for_static.
     )
 
+    hacked_static_deps_for_libc_shared_library_root = []
+    hacked_cflags_for_libc_shared_library = []
+
+    if name == "libc":
+        hacked_static_deps_for_libc_shared_library_root = [
+            "//bionic/libdl:libdl_static",
+            "//prebuilts/clang/host/linux-x86:libclang_rt",
+            "//external/scudo:libscudo",
+            "//bionic/libdl:libdl_android_bp2build_cc_library_static",
+            "//bionic/linker:ld-android_bp2build_cc_library_static",
+        ]
+
     # The static library at the root of the shared library.
     # This may be distinct from the static library if, for example,
     # the static-variant srcs are different than the shared-variant srcs.
@@ -60,12 +86,17 @@ def cc_library(
         name = shared_root_name,
         hdrs = hdrs,
         srcs = srcs + shared_srcs,
+        srcs_c = srcs_c + shared_srcs_c,
+        srcs_as = srcs_as + shared_srcs_as,
         copts = copts + shared_copts,
+        cppflags = cppflags,
+        conlyflags = conlyflags,
+        asflags = asflags,
         includes = includes,
         linkopts = linkopts,
         rtti = rtti,
         implementation_deps = implementation_deps + static_deps_for_shared,
-        deps = deps + whole_archive_deps + whole_archive_deps_for_shared,
+        deps = deps + whole_archive_deps + whole_archive_deps_for_shared + hacked_static_deps_for_libc_shared_library_root
     )
 
     cc_shared_library(
