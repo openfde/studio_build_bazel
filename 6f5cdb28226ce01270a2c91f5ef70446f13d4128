@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd398ca_e0fffb7f",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-02T14:55:52Z",
+      "side": 1,
+      "message": "nit: maybe a list comprehension is more readable,e.g.\n\nc \u003d [f in files if extension(f) in constants.c_src_exts)]\nas \u003d [f in files if extension(f) in constants.as_src_exts)]\n\n?",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "6f5cdb28226ce01270a2c91f5ef70446f13d4128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3ce0b8_0c163b5c",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-02T14:55:52Z",
+      "side": 1,
+      "message": "It looks like this should fixed (either in bp2build or in Bazel) but not now",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "6f5cdb28226ce01270a2c91f5ef70446f13d4128",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
