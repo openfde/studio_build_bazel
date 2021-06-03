@@ -67,6 +67,20 @@ def cc_library(
         # TODO(b/187746106): Handle dynamic_deps_for_static.
     )
 
+    hacked_extra_shared_root_deps = []
+
+    if name == "libc":
+        hacked_extra_shared_root_deps = [
+            "//external/scudo:libscudo", # b/188497994
+            "//bionic/libdl:libdl_static", # ???
+        ] + select({
+            # No_libcrt b/187928307
+            "//build/bazel/platforms/arch:arm64": ["//prebuilts/clang/host/linux-x86:libclang_rt.builtins-aarch64-android"],
+            "//build/bazel/platforms/arch:x86_64": ["//prebuilts/clang/host/linux-x86:libclang_rt.builtins-x86_64-android"],
+            "//conditions:default": [],
+        })
+
+
     # The static library at the root of the shared library.
     # This may be distinct from the static library if, for example,
     # the static-variant srcs are different than the shared-variant srcs.
@@ -83,8 +97,8 @@ def cc_library(
         includes = includes,
         linkopts = linkopts,
         rtti = rtti,
-        implementation_deps = implementation_deps + static_deps_for_shared,
-        deps = deps + whole_archive_deps + whole_archive_deps_for_shared,
+        implementation_deps = implementation_deps + static_deps_for_shared + dynamic_deps + dynamic_deps_for_shared,
+        deps = deps + whole_archive_deps + whole_archive_deps_for_shared + hacked_extra_shared_root_deps,
     )
 
     cc_shared_library(
