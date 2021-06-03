@@ -61,11 +61,25 @@ def cc_library(
         includes = includes,
         linkopts = linkopts,
         rtti = rtti,
-        # TODO(b/187533117): Handle whole_archive_deps differently than other deps.
+        whole_archive_deps = whole_archive_deps + whole_archive_deps_for_static,
         implementation_deps = implementation_deps + static_deps_for_static,
-        deps = deps + whole_archive_deps + whole_archive_deps_for_static,
-        # TODO(b/187746106): Handle dynamic_deps_for_static.
+        dynamic_deps = dynamic_deps + dynamic_deps_for_static,
+        deps = deps,
     )
+
+    hacked_extra_shared_root_deps = []
+    hacked_extra_shared_dynamic_deps = []
+
+    if name == "libc":
+        hacked_extra_shared_root_deps = [
+            "//external/scudo:libscudo", # b/188497994
+        ] + select({
+            # No_libcrt b/187928307
+            "//build/bazel/platforms/arch:arm64": ["//prebuilts/clang/host/linux-x86:libclang_rt.builtins-aarch64-android"],
+            "//build/bazel/platforms/arch:x86_64": ["//prebuilts/clang/host/linux-x86:libclang_rt.builtins-x86_64-android"],
+            "//conditions:default": [],
+        })
+
 
     # The static library at the root of the shared library.
     # This may be distinct from the static library if, for example,
@@ -83,8 +97,10 @@ def cc_library(
         includes = includes,
         linkopts = linkopts,
         rtti = rtti,
-        implementation_deps = implementation_deps + static_deps_for_shared,
-        deps = deps + whole_archive_deps + whole_archive_deps_for_shared,
+        whole_archive_deps = whole_archive_deps + whole_archive_deps_for_shared,
+        implementation_deps = implementation_deps + static_deps_for_shared + hacked_extra_shared_root_deps,
+        dynamic_deps = dynamic_deps + dynamic_deps_for_shared,
+        deps = deps,
     )
 
     cc_shared_library(
@@ -97,7 +113,7 @@ def cc_library(
         static_deps = ["//:__subpackages__"] + [shared_root_name],
         dynamic_deps = dynamic_deps + dynamic_deps_for_shared,
         version_script = version_script,
-        roots = [shared_root_name] + whole_archive_deps + whole_archive_deps_for_shared,
+        roots = [shared_root_name],
     )
 
 def _cc_library_proxy_impl(ctx):

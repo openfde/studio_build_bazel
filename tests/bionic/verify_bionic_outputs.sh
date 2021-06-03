@@ -123,5 +123,34 @@ function test_libdl_android() {
     test_shared_library_symbols "${shared_library}" "${symbols}"
 }
 
+function test_libc() {
+    local shared_library="$(rlocation __main__/bionic/libc/liblibc_bp2build_cc_library_shared.so)"
+    local static_library="$(rlocation __main__/bionic/libc/liblibc_bp2build_cc_library_static.a)"
+
+    test_is_shared_library "${shared_library}"
+    test_is_static_library "${static_library}"
+
+    symbols=(
+        T wctrans
+        T wctrans_l
+        T wctype
+        T wctype_l
+        T wcwidth
+        T wmemchr
+        T wmemcmp
+        T wmemcpy
+        T wmemmove
+        T wmempcpy
+        T wmemset
+        T wprintf
+        T write
+        T writev
+        T wscanf
+    )
+
+    test_shared_library_symbols "${shared_library}" "${symbols}"
+}
+
 test_ld-android
 test_libdl_android
+test_libc
