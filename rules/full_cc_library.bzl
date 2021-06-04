@@ -19,6 +19,7 @@ def cc_library(
         includes = [],
         linkopts = [],
         rtti = False,
+        use_libcrt = True,
         # attributes for the shared target
         dynamic_deps_for_shared = [],
         shared_srcs = [],
@@ -38,6 +39,10 @@ def cc_library(
         static_deps_for_static = [],
         whole_archive_deps_for_static = [],
         **kwargs):
+    features = []
+    if not use_libcrt:
+        features += ["-use_libcrt"]
+
     static_name = name + "_bp2build_cc_library_static"
     shared_name = name + "_bp2build_cc_library_shared"
     shared_root_name = name + "_bp2build_cc_library_shared_root"
@@ -65,6 +70,7 @@ def cc_library(
         implementation_deps = implementation_deps + static_deps_for_static,
         deps = deps + whole_archive_deps + whole_archive_deps_for_static,
         # TODO(b/187746106): Handle dynamic_deps_for_static.
+        features = features,
     )
 
     # The static library at the root of the shared library.
@@ -85,6 +91,7 @@ def cc_library(
         rtti = rtti,
         implementation_deps = implementation_deps + static_deps_for_shared,
         deps = deps + whole_archive_deps + whole_archive_deps_for_shared,
+        features = features,
     )
 
     cc_shared_library(
@@ -98,6 +105,7 @@ def cc_library(
         dynamic_deps = dynamic_deps + dynamic_deps_for_shared,
         version_script = version_script,
         roots = [shared_root_name] + whole_archive_deps + whole_archive_deps_for_shared,
+        features = features,
     )
 
 def _cc_library_proxy_impl(ctx):
