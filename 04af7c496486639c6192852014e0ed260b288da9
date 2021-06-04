@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c359080_3c73f956",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-04T11:23:38Z",
+      "side": 0,
+      "message": "dead code.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "04af7c496486639c6192852014e0ed260b288da9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
