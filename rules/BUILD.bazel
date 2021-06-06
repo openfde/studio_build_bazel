@@ -1,1 +1,18 @@
-exports_files(["lunch.bzl"])
+exports_files(["lunch.bzl", "tf_test_executable.sh.template"])
+
+package(default_visibility = ["//visibility:public"])
+
+sh_binary(
+    name = "java_tf_test_launcher",
+    srcs = ["java_tf_test_launcher.sh"]
+)
+
+sh_binary(
+    name = "cc_tf_test_launcher",
+    srcs = ["cc_tf_test_launcher.sh"]
+)
+
+sh_binary(
+    name = "android_tf_test_launcher",
+    srcs = ["android_tf_test_launcher.sh"]
+)
