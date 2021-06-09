@@ -22,6 +22,30 @@
       },
       "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe22201_eea497d9",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-09T07:51:15Z",
+      "side": 1,
+      "message": "What do you have in mind to single-source this logic? A bzl code generator in @soong_injection may work, but it\u0027s harder to maintain than plain old .bzl rules.",
+      "parentUuid": "503e8ae6_59a57184",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
