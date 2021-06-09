@@ -69,6 +69,30 @@
       },
       "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe7cb9c_104f3237",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-09T07:58:07Z",
+      "side": 1,
+      "message": "Both strip.go#strip and builder.go#transformStrip in a single function.",
+      "parentUuid": "e0f203f8_8f4961a4",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
