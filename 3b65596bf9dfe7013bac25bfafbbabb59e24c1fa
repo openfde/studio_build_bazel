@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503e8ae6_59a57184",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-09T07:45:43Z",
+      "side": 1,
+      "message": "It\u0027s a bit annoying that we need to duplicate this between the bzl file and the go file\n\nIs it possible to just do it in one place?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
