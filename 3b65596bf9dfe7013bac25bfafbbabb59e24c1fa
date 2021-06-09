@@ -46,6 +46,29 @@
       },
       "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f203f8_8f4961a4",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-09T07:56:30Z",
+      "side": 1,
+      "message": "nit: I suppose this is cc/builder.go#transformStrip()?",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
