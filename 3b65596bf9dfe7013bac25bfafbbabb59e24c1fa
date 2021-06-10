@@ -93,6 +93,30 @@
       },
       "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a440420_0168b6a4",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-06-10T03:53:33Z",
+      "side": 1,
+      "message": "I was wondering if we could just do this once (e.g. maybe just once in the bzl code, and delete the Soong/bp2build code, since the bzl code runs after the Soong/bp2build code?). But okay to duplicate if that wouldn\u0027t work.",
+      "parentUuid": "1fe22201_eea497d9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
