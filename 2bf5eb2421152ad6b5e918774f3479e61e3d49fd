@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7f02c4_206acb7f",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-10T13:14:48Z",
+      "side": 1,
+      "message": "😭\n\nThanks for the fix!",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "2bf5eb2421152ad6b5e918774f3479e61e3d49fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
