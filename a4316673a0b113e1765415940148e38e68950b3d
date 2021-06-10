@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd9eba2_889ba85e",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-06-10T22:26:21Z",
+      "side": 1,
+      "message": "only keeping the arch-independent ones",
+      "range": {
+        "startLine": 137,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "a4316673a0b113e1765415940148e38e68950b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
