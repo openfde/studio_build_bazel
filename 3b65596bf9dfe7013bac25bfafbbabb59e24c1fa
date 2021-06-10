@@ -117,6 +117,30 @@
       },
       "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f31cbc6_c92c7ea5",
+        "filename": "rules/stripped_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-10T05:28:29Z",
+      "side": 1,
+      "message": "The Soong code is needed for cc/*.go to generate Ninja actions, so we need both.",
+      "parentUuid": "2a440420_0168b6a4",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "3b65596bf9dfe7013bac25bfafbbabb59e24c1fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
