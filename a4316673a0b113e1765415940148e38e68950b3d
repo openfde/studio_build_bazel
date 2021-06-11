@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94630cbc_647b5fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-11T06:02:38Z",
+      "side": 1,
+      "message": "This approach does feel gross, but I could be convinced to submit this. The alternative is to turn cc_library into a Starlark rule which wraps its whole_archive_* dependencies in alwayslink by manipulating the LinkerInput representing the prebuilt:\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules_cc/examples/experimental_cc_shared_library.bzl;l\u003d131\n\nbut that requires turning cc_library into a Starlark rule. The more I think about it, the more inevitable I think it is...\n\n(+1ing due to the above grossness)",
+      "revId": "a4316673a0b113e1765415940148e38e68950b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b43f07_e5c1c155",
