@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f505bf92_3085dddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-06-11T12:11:46Z",
+      "side": 1,
+      "message": "agreed both on the grossness and that I think it is inevitable that we turn cc_library into a starlark rule -- I just thought I could accomplish the grossness in a shorter timeframe than the latter...",
+      "parentUuid": "94630cbc_647b5fb7",
+      "revId": "a4316673a0b113e1765415940148e38e68950b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b43f07_e5c1c155",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-10T23:39:30Z",
       "side": 1,
       "message": "Is this still relevant?",
+      "range": {
+        "startLine": 136,
+        "startChar": 7,
+        "endLine": 136,
+        "endChar": 71
+      },
+      "revId": "a4316673a0b113e1765415940148e38e68950b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10916169_739be21a",
+        "filename": "tests/bionic/verify_bionic_outputs.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-06-11T12:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b43f07_e5c1c155",
       "range": {
         "startLine": 136,
         "startChar": 7,
