@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bd05ce_0d4d102c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-11T12:17:07Z",
+      "side": 1,
+      "message": "I\u0027m all for fixing problems first, then refactoring later. We\u0027ll probably need to spend some time on paying down all the tech debt we accumulated and \"nice BUILD files\" sounds like a reasonable part of it.",
+      "parentUuid": "f505bf92_3085dddd",
+      "revId": "a4316673a0b113e1765415940148e38e68950b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b43f07_e5c1c155",
