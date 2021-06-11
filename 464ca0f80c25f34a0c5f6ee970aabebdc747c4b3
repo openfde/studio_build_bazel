@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbf9447_82057fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-06-11T14:32:33Z",
+      "side": 1,
+      "message": "seems fairly reasonable to me -- though depending how we approach making a rule for cc_libraries, if we expect to maintain a macro, this will still work. otherwise the fact that dict values contain both lists of labels/strings, could cause issues. But that\u0027s a bridge we can cross when we get there.",
+      "revId": "464ca0f80c25f34a0c5f6ee970aabebdc747c4b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db58603a_0547c147",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-06-11T14:32:33Z",
+      "side": 1,
+      "message": "should we do any validation on values we don\u0027t expect?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "464ca0f80c25f34a0c5f6ee970aabebdc747c4b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
