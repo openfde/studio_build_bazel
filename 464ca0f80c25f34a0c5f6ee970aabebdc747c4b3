@@ -39,6 +39,30 @@
       },
       "revId": "464ca0f80c25f34a0c5f6ee970aabebdc747c4b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa18c9d_03a10740",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-06-15T06:11:15Z",
+      "side": 1,
+      "message": "I think that would be useful, but not entirely necessary now because we have bp2build tests.",
+      "parentUuid": "db58603a_0547c147",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "464ca0f80c25f34a0c5f6ee970aabebdc747c4b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
