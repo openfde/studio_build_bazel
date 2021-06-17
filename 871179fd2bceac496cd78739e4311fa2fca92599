@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad91a14_d9a8ae6c",
+        "filename": "rules/soong_injection.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-06-17T06:40:57Z",
+      "side": 1,
+      "message": "Looks good, modulo that I don\u0027t understand yet what this directory is for. But I guess I will once I look at aosp/1736436 ?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 63
+      },
+      "revId": "871179fd2bceac496cd78739e4311fa2fca92599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
