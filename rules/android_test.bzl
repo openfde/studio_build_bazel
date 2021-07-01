@@ -54,8 +54,13 @@ def _android_test_impl(ctx):
             "{tradefed_dir}":
             paths.join(ctx.attr._tradefed_jars[0].label.workspace_root,
                        ctx.attr._tradefed_jars[0].label.package),
+
+            # In addition to tool dependencies, also add a PATH entry for the
+            # JDK so any users of the JDK will use the one included in the
+            # Bazel runfiles.
             "{path_additions}":
             ":".join([
+                ctx.attr._jdk[java_common.JavaRuntimeInfo].java_home_runfiles_path + "/bin",
                 paths.join(ctx.attr._adb.label.workspace_root,
                            ctx.attr._adb.label.package),
                 paths.join(ctx.attr._aapt.label.workspace_root,
@@ -75,12 +80,13 @@ def _android_test_impl(ctx):
     runfiles = ctx.runfiles(
         files=ctx.files._launcher,
         transitive_files=depset(transitive=[
-            depset(ctx.files.deps),
-            depset(ctx.files._adb),
-            depset(ctx.files._aapt),
-            depset(ctx.files._atest_tradefed_launcher),
-            depset(ctx.files._atest_deps),
-            depset(ctx.files._tradefed_jars),
+            depset(transitive=[dep.files for dep in ctx.attr.deps]),
+            ctx.attr._adb.files,
+            ctx.attr._aapt.files,
+            ctx.attr._atest_tradefed_launcher.files,
+            depset(transitive=[dep.files for dep in ctx.attr._atest_deps]),
+            depset(transitive=[jar.files for jar in ctx.attr._tradefed_jars]),
+            ctx.attr._jdk.files
         ], ),
     )
 
@@ -124,6 +130,10 @@ android_test = rule(
         attr.label(default=Label("//build/bazel/rules:android_tf_test_launcher")),
         "deps":
         attr.label_list(allow_files=True),
+        "_jdk": attr.label(
+            default = Label("@bazel_tools//tools/jdk:current_java_runtime"),
+            providers = [java_common.JavaRuntimeInfo],
+        ),
     },
     executable=True,
     test=True,

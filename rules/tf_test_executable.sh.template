@@ -32,10 +32,10 @@ then
 fi
 
 # Set the required variables for the environment.
-export PATH={path_additions}:$PATH
-export LD_LIBRARY_PATH="$TESTCASE_RELPATH/lib:$TESTCASE_RELPATH/lib64:"
-export TF_PATH="{tradefed_classpath}"
-export TF_JAR_DIR="{tradefed_dir}/"
+PATH={path_additions}:$PATH
+LD_LIBRARY_PATH="$TESTCASE_RELPATH/lib:$TESTCASE_RELPATH/lib64:"
+TF_PATH="{tradefed_classpath}"
+TF_JAR_DIR="{tradefed_dir}/"
 
 log "PATH: $PATH"
 log "LD_LIBRARY_PATH: $LD_LIBRARY_PATH"
@@ -47,4 +47,4 @@ log "Executing test launcher: {launcher_path} $ATEST_TRADEFED_LAUNCHER \"{module
 # and any additional arguments.
 
 log "==================== Script End ===================="
-exec {launcher_path} $ATEST_TRADEFED_LAUNCHER "{module_name}" "$TESTCASE_RELPATH" "$@"
+exec env - PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH TF_PATH=$TF_PATH TF_JAR_DIR=$TF_JAR_DIR {launcher_path} $ATEST_TRADEFED_LAUNCHER "{module_name}" "$TESTCASE_RELPATH" "$@"
