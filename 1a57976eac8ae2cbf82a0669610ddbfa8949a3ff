@@ -52,6 +52,24 @@
       "parentUuid": "6a1be268_bbcb58d6",
       "revId": "1a57976eac8ae2cbf82a0669610ddbfa8949a3ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543d1ea3_cfa1db07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-07-02T13:59:00Z",
+      "side": 1,
+      "message": "Solely for the purposes of personal postmortems, of course :)",
+      "parentUuid": "eb3eaf45_1dfb1e54",
+      "revId": "1a57976eac8ae2cbf82a0669610ddbfa8949a3ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
