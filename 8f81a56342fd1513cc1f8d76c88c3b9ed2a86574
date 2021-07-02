@@ -16,6 +16,24 @@
       "message": "This is the same as https://android-review.googlesource.com/c/platform/build/bazel/+/1753405 but with a lock added to soong/android.RegisterBp2BuildMutator in the other CL in this topic\n\n(because of https://android-build.googleplex.com/builds/submitted/7512065/sdk_x86_64-sdk/latest/view/logs/build_error.log)\n\nUnresolved for visibility",
       "revId": "8f81a56342fd1513cc1f8d76c88c3b9ed2a86574",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f62dc32_8ffa29d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-02T11:38:57Z",
+      "side": 1,
+      "message": "Copy paste fail, I mean it is the same as https://android-review.googlesource.com/c/platform/build/bazel/+/1733252",
+      "parentUuid": "14c0ed2a_566d7923",
+      "revId": "8f81a56342fd1513cc1f8d76c88c3b9ed2a86574",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
