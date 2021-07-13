@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cc9fa4_69ec63c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T09:38:59Z",
+      "side": 1,
+      "message": "Renamed to `copy_to_dist_dir`.",
+      "parentUuid": "f7135f5c_0864ae99",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a70e2ec_528a08d8",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5ca78d_8f17a12b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T09:38:59Z",
+      "side": 1,
+      "message": "Sure thing, added a test to ci/bp2build.sh.",
+      "parentUuid": "9a70e2ec_528a08d8",
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35c5d3ac_abfb2b6f",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-07-13T09:26:31Z",
       "side": 1,
       "message": "What is the expected use case of this rule? \n\nE.g. do we expect it to only be used for one target in a tree?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23bd1239_489d54c1",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T09:38:59Z",
+      "side": 1,
+      "message": "The primary use case is for Bazel to be able to copy specific output files to a user-defined dist dir directory. The dist dir contents are exposed as downloadable artifacts on ci.android.com, and are used for downstream consumption like testing.",
+      "parentUuid": "35c5d3ac_abfb2b6f",
       "range": {
         "startLine": 10,
         "startChar": 0,
