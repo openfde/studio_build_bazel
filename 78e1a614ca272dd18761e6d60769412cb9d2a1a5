@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7135f5c_0864ae99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T09:26:31Z",
+      "side": 1,
+      "message": "To avoid surprises or confusion later, maybe we shouldn\u0027t call this dist?\n\nbazel_dist? dist_files ? data_dist ? I\u0027m not sure",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 31
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a70e2ec_528a08d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T09:26:31Z",
+      "side": 1,
+      "message": "Would be good to add a test (if a test is even possible...)",
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c5d3ac_abfb2b6f",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T09:26:31Z",
+      "side": 1,
+      "message": "What is the expected use case of this rule? \n\nE.g. do we expect it to only be used for one target in a tree?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
