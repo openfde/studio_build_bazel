@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffa5131_ab4aaaa9",
+        "filename": "rules_cc/examples/experimental_cc_shared_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-07-13T18:08:42Z",
+      "side": 1,
+      "message": "optional: could update this to transitive_exports.values() to skip the dictionary access below.",
+      "range": {
+        "startLine": 293,
+        "startChar": 13,
+        "endLine": 293,
+        "endChar": 31
+      },
+      "revId": "b8bc42cea54b0d7348a4c2a1c8e95da4a48ddd62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
