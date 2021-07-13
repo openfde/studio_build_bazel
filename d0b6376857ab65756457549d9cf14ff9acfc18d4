@@ -22,6 +22,30 @@
       },
       "revId": "d0b6376857ab65756457549d9cf14ff9acfc18d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7440daad_761fe25c",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T12:24:50Z",
+      "side": 1,
+      "message": "Added a check.",
+      "parentUuid": "85f0cb20_dabb62c8",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 124
+      },
+      "revId": "d0b6376857ab65756457549d9cf14ff9acfc18d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

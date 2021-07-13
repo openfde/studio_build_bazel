@@ -152,6 +152,30 @@
       },
       "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc78e56_72eccf6d",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T12:24:50Z",
+      "side": 1,
+      "message": "There can be many copy_to_dist_dir targets all over the tree, and they don\u0027t need to be aware of each other -- it solely depends on what the dist target owner(s) wants to copy to the dist dir. \n\nThis works differently from the dist Soong property, where any module in the Soong graph can contribute its own outputs to a global Make goal like `droid` or `sdk`, such that `m droid dist` and `m sdk dist` would dist all of the modules that are tagged. Replicating that behavior (e.g. bazel build //droid:droid would somehow dist all targets in the tree tagged with \"droid\") would be good, but it\u0027s not the goal of this rule.",
+      "parentUuid": "035d2dd2_930feabb",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
