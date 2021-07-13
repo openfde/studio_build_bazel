@@ -200,6 +200,30 @@
       },
       "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e99209_71c7c4a9",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T12:31:50Z",
+      "side": 1,
+      "message": "Could add a TODO or FIXME somewhere if you think we can worry about this later tho",
+      "parentUuid": "015b0076_7d26550e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
