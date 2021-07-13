@@ -224,6 +224,30 @@
       },
       "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc52ab2_c03c5e16",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-13T12:45:45Z",
+      "side": 1,
+      "message": "The dist script (and actual copy) doesn\u0027t run with `bazel build ...`. You\u0027d have to explicitly `bazel run` each copy_to_dist_dir target individually. If you have multiple copy_to_dist_dir targets, bazel build ... would just build the target and its transitive dependencies, and not copy them.\n\nYou\u0027re right that running multiple dist targets sequentially on the same dist dir could potentially overwrite the directory. I wrote a note in the script, is that ok?",
+      "parentUuid": "a3e99209_71c7c4a9",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
