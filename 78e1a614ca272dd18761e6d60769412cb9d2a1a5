@@ -128,6 +128,30 @@
       },
       "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035d2dd2_930feabb",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T11:55:48Z",
+      "side": 1,
+      "message": "Sure, but I mean, in a source tree with many BUILD files etc, how many dist() targets do we expect there to be? \n\nE.g. just one dist() target with a heap of subtargets as its data? Or many dist() targets? \n\nIf many, do we have to get them to play nicely together somehow?",
+      "parentUuid": "23bd1239_489d54c1",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
