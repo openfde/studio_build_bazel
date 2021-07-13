@@ -176,6 +176,30 @@
       },
       "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015b0076_7d26550e",
+        "filename": "rules/dist/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-13T12:30:45Z",
+      "side": 1,
+      "message": "Sure, I understand this rule is different. But I am worried about cases like, say someone does bazel build ... where there are multiple dist targets that will be \"built\", and we have told all the dist targets to write to the same folder via a shared --dist_dir value. I\u0027m just wondering if something could go wrong in that case, if the targets could conflict with each other, e.g. by opening the same file for writing simultaneously, etc etc. It feels like we might want to use a lock somewhere, maybe in the Python script.",
+      "parentUuid": "2dc78e56_72eccf6d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "78e1a614ca272dd18761e6d60769412cb9d2a1a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
