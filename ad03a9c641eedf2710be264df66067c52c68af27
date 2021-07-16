@@ -22,6 +22,30 @@
       },
       "revId": "ad03a9c641eedf2710be264df66067c52c68af27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2726165e_aeebff64",
+        "filename": "examples/apex/minimal/build.bazel.examples.apex.minimal.pem",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-16T09:08:33Z",
+      "side": 1,
+      "message": "Dev / debug keys are usually checked-in (https://cs.android.com/search?q\u003df:.pem$%20f:apex). Release keys are handled by secure signing services.",
+      "parentUuid": "5b2100f9_8f47cf63",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 31
+      },
+      "revId": "ad03a9c641eedf2710be264df66067c52c68af27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
