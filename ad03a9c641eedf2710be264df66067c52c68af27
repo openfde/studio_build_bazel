@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2100f9_8f47cf63",
+        "filename": "examples/apex/minimal/build.bazel.examples.apex.minimal.pem",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-16T08:52:40Z",
+      "side": 1,
+      "message": "This is probably fine, but what would we normally do with private keys?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 31
+      },
+      "revId": "ad03a9c641eedf2710be264df66067c52c68af27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
