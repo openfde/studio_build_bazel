@@ -22,6 +22,30 @@
       },
       "revId": "48a3e3d52ea78ccb297ba198937260b91dbf6764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7762b58_26e791e7",
+        "filename": "bazel_skylib/lib/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-07-19T12:49:33Z",
+      "side": 1,
+      "message": "oof. that\u0027s what i get for just copy/pasting the file.",
+      "parentUuid": "8b52415e_bdbe7aaa",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 26
+      },
+      "revId": "48a3e3d52ea78ccb297ba198937260b91dbf6764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
