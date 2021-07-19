@@ -16,6 +16,24 @@
       "message": "For rules_cc we\u0027re using a WORKSPACE file so that we can reference that repository with @rules_cc. The aim is that, when we start actually syncing the repository into AOSP and using a different directory, we won\u0027t have to update all of our starlark files which depend on the repository.\n\nWDYT about doing similar with bazel_skylib?",
       "revId": "ae212e7d22db5663e16d199eb920100740fa385f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbcf0bd4_6f661995",
+        "filename": "bazel_skylib/lib/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-07-19T16:23:32Z",
+      "side": 1,
+      "message": "Looks like we already have https://cs.android.com/android/platform/superproject/+/master:build/bazel/bazel_skylib/WORKSPACE, we just haven\u0027t pulled in the BUILD files in bazel-skylib.",
+      "parentUuid": "34f3cc39_3c43233a",
+      "revId": "ae212e7d22db5663e16d199eb920100740fa385f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
