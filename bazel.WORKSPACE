@@ -44,3 +44,8 @@ bind(
   name = "android/dx_jar_import",
   actual = "//prebuilts/sdk:dx_jar_import",
 )
+
+bind(
+  name = "android/d8_jar_import",
+  actual = "//prebuilts/sdk/tools:d8_jar_import",
+)
