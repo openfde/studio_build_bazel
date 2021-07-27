@@ -1,6 +1,70 @@
+load(":apex_key.bzl", "ApexKeyInfo")
+
 def _apex_rule_impl(ctx):
-    # Create an empty target for now.
-    pass
+    # conv_apex_manifest
+    apex_manifest_json = ctx.file.manifest
+    apex_manifest_pb = ctx.actions.declare_file("apex_manifest.pb")
+
+    ctx.actions.run(
+        outputs = [apex_manifest_pb],
+        inputs = [ctx.file.manifest],
+        executable = ctx.executable._conv_apex_manifest,
+        arguments = ["proto", apex_manifest_json.path, "-o", apex_manifest_pb.path],
+        mnemonic = "ConvApexManifest"
+    )
+
+    # generate fs config
+    canned_fs_config = ctx.actions.declare_file("canned_fs_config")
+    ctx.actions.write(
+        canned_fs_config,
+        """/ 1000 1000 0755
+/apex_manifest.json 1000 1000 0644
+/apex_manifest.pb 1000 1000 0644
+/file-in-apex 1000 1000 0644"""
+    )
+
+    # apexer
+    file_contexts = ctx.file.file_contexts
+
+    apex_key_info = ctx.attr.key[ApexKeyInfo]
+    privkey = apex_key_info.private_key
+    pubkey = apex_key_info.public_key
+
+    apex_output = ctx.actions.declare_file(ctx.attr.name + ".apex")
+
+    args = ctx.actions.args()
+    args.add("--verbose")
+    args.add("--force")
+    args.add("--include_build_info")
+    args.add("--apexer_tool_path")
+    # TODO -- figure out how to handle host tools
+    args.add("/usr/local/google/home/jingwen/aosp/master/out/soong/host/linux-x86/bin:/usr/local/google/home/jingwen/aosp/master/prebuilts/sdk/tools/linux/bin")
+    args.add_all(["--manifest", apex_manifest_pb.path])
+    args.add_all(["--manifest_json", apex_manifest_json.path])
+    args.add_all(["--file_contexts", file_contexts.path])
+    args.add_all(["--canned_fs_config", canned_fs_config.path])
+    args.add_all(["--key", privkey.path])
+    args.add_all(["--pubkey", pubkey.path])
+    args.add_all(["--payload_type", "image"])
+    args.add_all(["--target_sdk_version", "10000"])
+    args.add_all(["--min_sdk_version", ctx.attr.min_sdk_version])
+    args.add_all(["--payload_fs_type", "ext4"])
+    args.add("/tmp/testapex")
+    args.add(apex_output.path)
+
+    ctx.actions.run(
+        inputs = [apex_manifest_json, apex_manifest_pb, file_contexts, canned_fs_config, privkey, pubkey, ctx.file._android_jar],
+        outputs = [apex_output],
+        executable = ctx.executable._apexer,
+        arguments = [args],
+        mnemonic = "Apexer",
+    )
+
+    files_to_build = depset([apex_output])
+
+    return [
+        DefaultInfo(files = files_to_build)
+    ]
 
 _apex = rule(
     implementation = _apex_rule_impl,
@@ -8,13 +72,30 @@ _apex = rule(
         "manifest": attr.label(allow_single_file = [".json"]),
         "android_manifest": attr.label(allow_single_file = [".xml"]),
         "file_contexts": attr.label(allow_single_file = True),
-        "key": attr.label(allow_single_file = True),
+        "key": attr.label(providers = [ApexKeyInfo]),
         "certificate": attr.label(allow_single_file = True),
         "min_sdk_version": attr.string(),
         "updatable": attr.bool(default = True),
         "installable": attr.bool(default = True),
         "native_shared_libs": attr.label_list(),
         "binaries": attr.label_list(),
+        "_apexer": attr.label(
+            allow_single_file = True,
+            cfg = "host",
+            executable = True,
+            default = "//build/bazel/rules/prebuilts:apexer"
+        ),
+        "_conv_apex_manifest": attr.label(
+            allow_single_file = True,
+            cfg = "host",
+            executable = True,
+            default = "//build/bazel/rules/prebuilts:conv_apex_manifest"
+        ),
+        "_android_jar": attr.label(
+            allow_single_file = True,
+            cfg = "host",
+            default = "//prebuilts/sdk/current:public/android.jar",
+        ),
     },
 )
 
