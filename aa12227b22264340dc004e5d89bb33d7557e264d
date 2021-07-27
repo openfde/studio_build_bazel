@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c243d2_49af6a07",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-27T10:56:38Z",
+      "side": 1,
+      "message": "What does this comment mean? Do you mean we need to run this first?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 42
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1896c41_086cffe1",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-27T10:56:38Z",
+      "side": 1,
+      "message": "Can you use $USER here or something, instead of jingwen?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
