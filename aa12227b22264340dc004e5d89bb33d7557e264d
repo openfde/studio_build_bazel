@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bc16a7_3aa0e614",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-27T23:49:57Z",
+      "side": 1,
+      "message": "Yes, because apexer\u0027s --apexer_tool_paths will rely on these tools. Moved it below.",
+      "parentUuid": "a9c243d2_49af6a07",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 42
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1896c41_086cffe1",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-27T10:56:38Z",
       "side": 1,
       "message": "Can you use $USER here or something, instead of jingwen?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327da1f4_ff00bb06",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-27T23:49:57Z",
+      "side": 1,
+      "message": "It\u0027s probably possible to pass --action_env\u003dUSER\u003d$USER into the action, but I think that\u0027s the incorrect approach. We should figure out a plan to automate this outside of the rule, maybe using a repo rule that calls Soong to build these prebuilts and expose them to Bazel?",
+      "parentUuid": "c1896c41_086cffe1",
       "range": {
         "startLine": 33,
         "startChar": 4,
