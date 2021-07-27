@@ -37,7 +37,8 @@ apex {
     // See https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l=265-267;drc=9d9960f2404afa76c6445f72e8a326c2b789c6bc
     //
     // More info: https://android.googlesource.com/platform/system/apex/+/master/docs/howto.md#building-an-apex
-    file_contexts: ":apex.test-file_contexts",
+    file_contexts: "file_contexts",
     key: "build.bazel.examples.apex.minimal.key",
     min_sdk_version: "30",
+    product_specific: true,
 }
