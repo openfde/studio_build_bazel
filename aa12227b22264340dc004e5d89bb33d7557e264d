@@ -93,6 +93,30 @@
       },
       "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2488b93_d2d81032",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-27T23:57:16Z",
+      "side": 1,
+      "message": "Agreed but if we are going to submit this version it would be slightly nicer to use $USER otherwise I need to fork that line and avoid submitting the forked line in code reviews etc. Not a big deal though.",
+      "parentUuid": "327da1f4_ff00bb06",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
