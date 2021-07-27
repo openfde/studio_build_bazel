@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f1f4bf2_a72322cb",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-27T05:43:00Z",
+      "side": 1,
+      "message": "Should this also be [\".json\"]?",
+      "range": {
+        "startLine": 8,
+        "startChar": 69,
+        "endLine": 8,
+        "endChar": 73
+      },
+      "revId": "2cf9fffdb9d4899a210c14dddc1cca38c3603e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
