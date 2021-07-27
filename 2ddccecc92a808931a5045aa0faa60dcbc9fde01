@@ -16,6 +16,29 @@
       "message": "Note: untested - could be wrong?",
       "revId": "2ddccecc92a808931a5045aa0faa60dcbc9fde01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e23748_4f26bcf7",
+        "filename": "rules/apex_key.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-27T21:34:57Z",
+      "side": 1,
+      "message": "_apex_key?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 9
+      },
+      "revId": "2ddccecc92a808931a5045aa0faa60dcbc9fde01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
