@@ -22,6 +22,30 @@
       },
       "revId": "2cf9fffdb9d4899a210c14dddc1cca38c3603e7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8680f6c4_e9ed67b4",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-07-27T06:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1f4bf2_a72322cb",
+      "range": {
+        "startLine": 8,
+        "startChar": 69,
+        "endLine": 8,
+        "endChar": 73
+      },
+      "revId": "2cf9fffdb9d4899a210c14dddc1cca38c3603e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
