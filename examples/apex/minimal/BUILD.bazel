@@ -1,0 +1,7 @@
+load("//build/bazel/rules:apex_key.bzl", "apex_key")
+
+apex_key(
+    name = "build.bazel.examples.apex.minimal.key",
+    public_key = "build.bazel.examples.apex.minimal.avbpubkey",
+    private_key = "build.bazel.examples.apex.minimal.pem",
+)
