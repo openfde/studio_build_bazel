@@ -22,6 +22,10 @@ apex_key {
     name: "build.bazel.examples.apex.minimal.key",
     public_key: "build.bazel.examples.apex.minimal.avbpubkey",
     private_key: "build.bazel.examples.apex.minimal.pem",
+
+    bazel_module: {
+        label: "//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal.key",
+    },
 }
 
 android_app_certificate {
