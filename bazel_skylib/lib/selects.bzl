@@ -25,17 +25,24 @@ def _with_or(input_dict, no_match_error = ""):
               "//conditions:default": [":default"]
           })
           ```
+
           Key labels may appear at most once anywhere in the input.
+
     Args:
       input_dict: The same dictionary `select()` takes, except keys may take
           either the usual form `"//foo:config1"` or
           `("//foo:config1", "//foo:config2", ...)` to signify
           `//foo:config1` OR `//foo:config2` OR `...`.
       no_match_error: Optional custom error to report if no condition matches.
+
+
     Returns:
       A native `select()` that expands
+
       `("//configs:two", "//configs:three"): [":dep2or3"]`
+
       to
+
       ```build
       "//configs:two": [":dep2or3"],
       "//configs:three": [":dep2or3"],
@@ -45,10 +52,18 @@ def _with_or(input_dict, no_match_error = ""):
 
 def _with_or_dict(input_dict):
     """Variation of `with_or` that returns the dict of the `select()`.
+
     Unlike `select()`, the contents of the dict can be inspected by Starlark
     macros.
     Args:
       input_dict: Same as `with_or`.
+
+    Unlike `select()`, the contents of the dict can be inspected by Starlark
+    macros.
+
+    Args:
+      input_dict: Same as `with_or`.
+
     Returns:
       A dictionary usable by a native `select()`.
     """
@@ -67,15 +82,14 @@ def _with_or_dict(input_dict):
 
 def _config_setting_group(name, match_any = [], match_all = [], visibility = None):
     """Matches if all or any of its member `config_setting`s match.
+
     Example:
+
       ```build
       config_setting(name = "one", define_values = {"foo": "true"})
       config_setting(name = "two", define_values = {"bar": "false"})
       config_setting(name = "three", define_values = {"baz": "more_false"})
-      config_setting_group(
-          name = "one_two_three",
-          match_all = [":one", ":two", ":three"]
-      )
+
       cc_binary(
           name = "myapp",
           srcs = ["myapp.cc"],
@@ -83,7 +97,7 @@ def _config_setting_group(name, match_any = [], match_all = [], visibility = Non
               ":one_two_three": [":special_deps"],
               "//conditions:default": [":default_deps"]
           })
-      ```
+
     Args:
       name: The group's name. This is how `select()`s reference it.
       match_any: A list of `config_settings`. This group matches if *any* member
@@ -128,6 +142,7 @@ def _remove_default_condition(settings):
 
 def _config_setting_or_group(name, settings, visibility):
     """ORs multiple config_settings together (inclusively).
+
     The core idea is to create a sequential chain of alias targets where each is
     select-resolved as follows: If alias n matches config_setting n, the chain
     is true so it resolves to config_setting n. Else it resolves to alias n+1
