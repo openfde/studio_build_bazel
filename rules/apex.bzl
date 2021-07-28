@@ -17,6 +17,7 @@ _apex = rule(
         "installable": attr.bool(default = True),
         "native_shared_libs": attr.label_list(),
         "binaries": attr.label_list(),
+        "prebuilts": attr.label_list(),
     },
 )
 
@@ -32,6 +33,7 @@ def apex(
     installable = True,
     native_shared_libs = [],
     binaries = [],
+    prebuilts = [],
     **kwargs):
     "Bazel macro to correspond with the APEX bundle Soong module."
 
@@ -47,5 +49,6 @@ def apex(
         installable = installable,
         native_shared_libs = native_shared_libs,
         binaries = binaries,
+        prebuilts = prebuilts,
         **kwargs,
     )
