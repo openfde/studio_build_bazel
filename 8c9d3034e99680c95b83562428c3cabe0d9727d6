@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000013929948",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1779565?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6724455_11745da0",
+        "filename": "rules/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-07-28T09:27:56Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "8c9d3034e99680c95b83562428c3cabe0d9727d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000013929948",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1779565?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "757b0e85_b8355efa",
+        "filename": "rules/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-07-28T09:27:56Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "8c9d3034e99680c95b83562428c3cabe0d9727d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000013929948",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1779565?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c579deb_6ca64e2c",
+        "filename": "rules/README.md",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-07-28T09:27:56Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 8
+      },
+      "revId": "8c9d3034e99680c95b83562428c3cabe0d9727d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
