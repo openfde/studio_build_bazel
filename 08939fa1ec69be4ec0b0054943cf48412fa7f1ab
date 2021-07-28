@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15f58ee_1707787a",
+        "filename": "rules/prebuilt_etc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-28T12:16:07Z",
+      "side": 1,
+      "message": "Also return these in the provider?",
+      "range": {
+        "startLine": 10,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "08939fa1ec69be4ec0b0054943cf48412fa7f1ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
