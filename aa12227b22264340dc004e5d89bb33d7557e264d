@@ -117,6 +117,30 @@
       },
       "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d250ccde_22ad9bbe",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-07-28T00:17:57Z",
+      "side": 1,
+      "message": "Found a workaround with APEXER_TOOL_PATH. Use --action_env\u003dAPEXER_TOOL_PATH\u003d`pwd`/out/soong/host/linux-x86/bin:`pwd`/prebuilts/sdk/tools/linux/bin as an arg to `b`.",
+      "parentUuid": "d2488b93_d2d81032",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "aa12227b22264340dc004e5d89bb33d7557e264d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
