@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d07ec72_0a8b18c9",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-08-03T01:05:10Z",
+      "side": 1,
+      "message": "maybe add a little comment saying that r8 actually has the d8 classes bazel needs here, since it\u0027s a little odd that the name and the target is \"d\" vs \"r\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "41d51ead10732d139caf41d0760f7ee8393e4333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
