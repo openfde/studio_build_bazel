@@ -1,5 +1,17 @@
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "CcSharedLibraryInfo")
+load(":isls.bzl", "iselect", "expand", "pure_values", "select_maps", "validate", "with_defaults")
+load("//build/bazel/product_variables:constants.bzl", "constants")
+
+def _defaulted_system_dynamic_deps(orig):
+    validate(orig)
+    bionic_targets = ["//bionic/libc", "//bionic/libdl", "//bionic/libm"]
+    defaults = {constants.ArchVariantToConstraints["linux_bionic"]: bionic_targets,
+                constants.ArchVariantToConstraints["android"]: bionic_targets,
+                "//conditions:default": []}
+    result = with_defaults(orig, defaults)
+    return expand(result)
+
 
 def cc_library_static(
         name,
@@ -8,6 +20,7 @@ def cc_library_static(
         deps = [],
         hdrs = [],
         includes = [],
+        system_dynamic_deps = None,
         native_bridge_supported = False,  # TODO: not supported yet.
         whole_archive_deps = [],
         use_libcrt = True,
@@ -38,6 +51,10 @@ def cc_library_static(
     if not use_libcrt:
         features += ["use_libcrt"]
 
+    print("@@@@@@@@@")
+    print(name)
+    print(system_dynamic_deps)
+    print(_defaulted_system_dynamic_deps(system_dynamic_deps))
     # Silently drop these attributes for now:
     # - native_bridge_supported
     common_attrs = dict(
@@ -45,7 +62,7 @@ def cc_library_static(
             ("hdrs", hdrs),
             # Add dynamic_deps to implementation_deps, as the include paths from the
             # dynamic_deps are also needed.
-            ("implementation_deps", implementation_deps + dynamic_deps),
+            ("implementation_deps", implementation_deps + dynamic_deps + _defaulted_system_dynamic_deps(system_dynamic_deps)),
             ("deps", deps + whole_archive_deps),
             ("includes", includes),
             ("features", features),

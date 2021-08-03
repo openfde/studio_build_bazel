@@ -18,6 +18,7 @@ def cc_library(
         deps = [],
         whole_archive_deps = [],
         dynamic_deps = [],
+        system_dynamic_deps = None,
         includes = [],
         linkopts = [],
         rtti = False,
@@ -53,6 +54,7 @@ def cc_library(
         whole_archive_deps = whole_archive_deps + static.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + static.get("static_deps", []),
         dynamic_deps = dynamic_deps + static.get("dynamic_deps", []),
+        system_dynamic_deps = system_dynamic_deps,
         deps = deps,
         features = features,
     )
@@ -76,6 +78,7 @@ def cc_library(
         whole_archive_deps = whole_archive_deps + shared.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + shared.get("static_deps", []),
         dynamic_deps = dynamic_deps + shared.get("dynamic_deps", []),
+        system_dynamic_deps = system_dynamic_deps,
         deps = deps,
         features = features,
     )
