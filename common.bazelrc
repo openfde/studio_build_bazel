@@ -72,6 +72,7 @@ build --experimental_android_databinding_v2
 build --define=android_incremental_dexing_tool=d8_dexbuilder
 build --define=android_dexmerger_tool=d8_dexmerger
 build --nouse_workers_with_dexbuilder
+build --fat_apk_cpu=k8
 
 # Developer instance for result storage. This only works if you have access
 # to the Bazel GCP project. Follow the GCP gcloud client's auth instructions to
@@ -84,3 +85,12 @@ build:results --test_summary=detailed
 build:results --bes_backend=buildeventservice.googleapis.com
 build:results --bes_results_url=https://source.cloud.google.com/results/invocations
 build:results --show_progress_rate_limit=5
+
+
+# Use JDK11 that's checked into AOSP for building
+build --java_toolchain=//prebuilts/jdk/jdk11/linux-x86:toolchain
+build --javabase=//prebuilts/jdk/jdk11/linux-x86:host_runtime
+build --host_javabase=//prebuilts/jdk/jdk11/linux-x86:host_runtime
+# TODO(ahumesky): strict java deps is broken for some reason, e.g. it sees
+# java.lang.String as a strict deps violation...
+build --strict_java_deps=warn
