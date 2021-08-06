@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f19b5c_c8236e34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-08-06T14:09:19Z",
+      "side": 1,
+      "message": "🎉",
+      "revId": "cc9631de4bf27420c5026e064a888459569cf698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5407a1_3897a08c",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-08-06T14:09:19Z",
+      "side": 1,
+      "message": "not sure that y\u0027all will need it, but as an fyi, we have a more \"soong-like\" cc_library here: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/full_cc_library.bzl;l\u003d6;drc\u003d7d96ed30359f12311dd7a78c399e29eb695b2012",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "cc9631de4bf27420c5026e064a888459569cf698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
