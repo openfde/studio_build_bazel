@@ -39,6 +39,30 @@
       },
       "revId": "cc9631de4bf27420c5026e064a888459569cf698",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87555f7d_1a2a8397",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-08-06T19:09:19Z",
+      "side": 1,
+      "message": "We\u0027ll have to investigate if this will work with android_library/android_binary. android_library just passes the cc providers, and android_binary uses the same infrastructure as as cc_binary, but it uses different entry points.",
+      "parentUuid": "3d5407a1_3897a08c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "cc9631de4bf27420c5026e064a888459569cf698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
