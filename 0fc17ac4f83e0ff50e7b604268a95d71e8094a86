@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea3192f_25120391",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-08-06T21:59:34Z",
+      "side": 1,
+      "message": "To resolve presubmit failures, I added flags in the bazelrc, as well as a linked change, to use the JDK11 provided in prebuilts/jdk ",
+      "revId": "0fc17ac4f83e0ff50e7b604268a95d71e8094a86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
