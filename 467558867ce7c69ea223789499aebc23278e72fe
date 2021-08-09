@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a551ad1c_8a29751d",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-08-09T22:36:09Z",
+      "side": 1,
+      "message": "per an additional comment on https://android-review.googlesource.com/c/platform/prebuilts/jdk/jdk11/+/1788471\nI think \"jdk11_toolchain\" would be more straighforward",
+      "range": {
+        "startLine": 38,
+        "startChar": 35,
+        "endLine": 38,
+        "endChar": 63
+      },
+      "revId": "467558867ce7c69ea223789499aebc23278e72fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55aee812_3429ac2f",
         "filename": "common.bazelrc",
         "patchSetId": 6
