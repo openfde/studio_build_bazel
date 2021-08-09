@@ -1,0 +1,7 @@
+./apex_manifest.pb
+./etc/build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir
+./etc/dummy_sub_dir/build.bazel.examples.apex.minimal_dummy_unnamed_prebuilt_etc
+./etc/dummy_sub_dir/dummy_prebuilt_etc_data_1_renamed
+./lib/arm/libbuild.bazel.examples.apex.minimal_dummy_cc_lib_bp2build_cc_library_shared_unstripped.so
+./lib/libbuild.bazel.examples.apex.minimal_dummy_cc_lib_bp2build_cc_library_shared_unstripped.so
+./lib64/libbuild.bazel.examples.apex.minimal_dummy_cc_lib_bp2build_cc_library_shared_unstripped.so
