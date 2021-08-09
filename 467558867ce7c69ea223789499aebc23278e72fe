@@ -16,6 +16,29 @@
       "message": "Updated, PTAL :)",
       "revId": "467558867ce7c69ea223789499aebc23278e72fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55aee812_3429ac2f",
+        "filename": "common.bazelrc",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2021-08-09T22:33:28Z",
+      "side": 1,
+      "message": "per comments on https://android-review.googlesource.com/c/platform/prebuilts/jdk/jdk11/+/1788471\nit would be more straightforward to name this \"jdk11\" (and same for --tool_java_runtime_version above)",
+      "range": {
+        "startLine": 90,
+        "startChar": 29,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "467558867ce7c69ea223789499aebc23278e72fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
