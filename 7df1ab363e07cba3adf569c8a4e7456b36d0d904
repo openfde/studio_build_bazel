@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c43974e_7ee3b52f",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-10T06:08:37Z",
+      "side": 1,
+      "message": "With this, we probably don\u0027t need run_apex_tests.sh anymore, shall I remove it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "7df1ab363e07cba3adf569c8a4e7456b36d0d904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
