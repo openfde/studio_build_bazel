@@ -14,6 +14,7 @@ soong_injection_repository(name="soong_injection")
 make_injection_repository(
     name = "make_injection",
     modules = [
+        # APEX tools
         "aapt2",
         "apexer",
         "avbtool",
@@ -47,6 +48,9 @@ register_toolchains(
 
   # For native android_binary
   "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
+
+  # For APEX rules
+  "//build/bazel/rules/apex:all"
 )
 
 bind(
