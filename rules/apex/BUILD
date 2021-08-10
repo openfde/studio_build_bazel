@@ -1,4 +1,18 @@
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
+load("//build/bazel/rules/apex:settings.bzl", "enable_apex_flag")
+load("//external/bazel-skylib/rules:common_settings.bzl", "string_setting")
+
+enable_apex_flag(
+    name = "enable_apex",
+    build_setting_default = False,
+    visibility = [
+        "//build/bazel/examples:__subpackages__",
+        "//system/timezone:__subpackages__",
+    ],
+)
+
+string_setting(name = "apex_name", build_setting_default = "")
+string_setting(name = "min_sdk_version", build_setting_default = "")
 
 toolchain_type(name = "apex_toolchain_type")
 
