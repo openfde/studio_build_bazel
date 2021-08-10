@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080a4738_be2471c0",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-10T06:50:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7960cd40_df3e745b",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "7df1ab363e07cba3adf569c8a4e7456b36d0d904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a6b8c50_a4783533",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-08-10T06:42:26Z",
       "side": 1,
       "message": "Maybe useful to extract the logic to run Soong from a bzl file into a utility function",
+      "range": {
+        "startLine": 6,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "7df1ab363e07cba3adf569c8a4e7456b36d0d904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed4d597_c3cad53f",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-10T06:50:47Z",
+      "side": 1,
+      "message": "Let\u0027s refactor it when there are other use cases. Will keep this inline for now.",
+      "parentUuid": "7a6b8c50_a4783533",
       "range": {
         "startLine": 6,
         "startChar": 1,
