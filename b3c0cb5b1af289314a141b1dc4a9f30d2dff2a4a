@@ -16,6 +16,24 @@
       "message": "Do you think we might need this later?",
       "revId": "b3c0cb5b1af289314a141b1dc4a9f30d2dff2a4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1106c94_381e455b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-11T06:24:29Z",
+      "side": 1,
+      "message": "Unlikely. At this point, we should keep them building without a gate IMO (I added it to prevent accidental builds without the host tools workaround). And in the special case where we need it, we can always add it back.",
+      "parentUuid": "671f9093_3c18e92d",
+      "revId": "b3c0cb5b1af289314a141b1dc4a9f30d2dff2a4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
