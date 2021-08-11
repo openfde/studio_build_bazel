@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78befa1b_1be1413c",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-11T16:23:43Z",
+      "side": 1,
+      "message": "File a bug?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "96800fcee0f775feff0d8ef3573c0186486193e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b25498d_8bef73ad",
+        "filename": "tests/apex/apex_diff_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-11T16:23:43Z",
+      "side": 1,
+      "message": "Why Soong? Does apex1 have to be a Soong built APEX? If not, drop the Soong and Bazel references?",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "96800fcee0f775feff0d8ef3573c0186486193e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
