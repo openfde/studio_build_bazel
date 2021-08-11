@@ -22,6 +22,30 @@
       },
       "revId": "d1f76ee641067b2a150c92c459d49d4b2fa1694f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b9dac9_9d090fc7",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-11T10:05:10Z",
+      "side": 1,
+      "message": "Sure thing, done.\n\nAnd yes, enable_apex is gone.",
+      "parentUuid": "1a1e268a_cc0dc6f9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "d1f76ee641067b2a150c92c459d49d4b2fa1694f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
