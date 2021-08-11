@@ -14,14 +14,20 @@ def _impl(rctx):
 
     rctx.report_progress("Building host tools with Soong: %s" % str(modules))
     out_dir = str(build_dir.dirname) + "/make_injection"
-    exec_result = rctx.execute(args, environment = {"OUT_DIR": out_dir})
+    exec_result = rctx.execute(args, environment = {
+        "OUT_DIR": out_dir,
+        # TODO: Make these customizable based on product config inputs.
+        "TARGET_PRODUCT": "aosp_arm",
+        "TARGET_BUILD_VARIANT": "userdebug",
+    })
     if exec_result.return_code != 0:
         fail(exec_result.stdout)
         fail(exec_result.stderr)
 
     # Symlink host binaries. This can be extended to other types of prebuilt outputs from Make.
     rctx.symlink(out_dir + "/host/linux-x86", "host/linux-x86")
-    rctx.file("BUILD", """exports_files(glob(["host/linux-x86/**/*"]))""")
+    rctx.symlink(out_dir + "/target", "target")
+    rctx.file("BUILD", """exports_files(glob(["host/linux-x86/**/*", "target/**/*"]))""")
 
 make_injection_repository = repository_rule(
     implementation = _impl,
