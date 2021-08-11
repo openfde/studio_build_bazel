@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1e268a_cc0dc6f9",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-11T09:55:24Z",
+      "side": 1,
+      "message": "Would be useful to add a comment here explaining what this file does, since transitions are a bit mysterious\n\ne.g. maybe copy the comment from the description here and expand it a bit? E.g. add some sort of practical example of how the build graph will change?\n\nPS. The description still mentions enable_apex, I guess that is gone now?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "d1f76ee641067b2a150c92c459d49d4b2fa1694f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
