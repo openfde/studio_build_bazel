@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e02ce6d_5cf96eae",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-13T03:54:34Z",
+      "side": 1,
+      "message": "Long term (no bp2build), maybe we should actually handle the system/sepolicy/apex defaulting logic in some bzl code, and keep this as not being mandatory?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "08a076a0a72cbdf589c10ed2f6e238330ff61c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
