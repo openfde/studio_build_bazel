@@ -46,6 +46,30 @@
       },
       "revId": "08a076a0a72cbdf589c10ed2f6e238330ff61c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbafd17b_d0f1c5e9",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-13T08:29:57Z",
+      "side": 1,
+      "message": "Thanks. I think philosophically we should avoid putting logic like this in bp2build. Like, bp2build should probably just be about transforming the representation, but not be about setting defaults or interpreting the values",
+      "parentUuid": "b31257c3_76907ad5",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "08a076a0a72cbdf589c10ed2f6e238330ff61c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
