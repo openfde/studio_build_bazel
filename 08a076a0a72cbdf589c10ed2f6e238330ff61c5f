@@ -22,6 +22,30 @@
       },
       "revId": "08a076a0a72cbdf589c10ed2f6e238330ff61c5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b31257c3_76907ad5",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-13T04:58:44Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I moved it into the macro.",
+      "parentUuid": "2e02ce6d_5cf96eae",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "08a076a0a72cbdf589c10ed2f6e238330ff61c5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
