@@ -22,6 +22,30 @@
       },
       "revId": "a5fd03540900c2430dd61eb9a5215947e4a08b05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a40ffd3_ebc486cf",
+        "filename": "tests/apex/expected_build.bazel.examples.apex.minimal",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T13:13:39Z",
+      "side": 1,
+      "message": "In particular\n\nbuild.bazel.examples.apex.minimal_dummy_cc_lib.so (Soong)\n\nvs\n\nlibbuild.bazel.examples.apex.minimal_dummy_cc_lib_bp2build_cc_library_shared_unstripped.so (Bazel)",
+      "parentUuid": "84a6044b_19b2b6e1",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "a5fd03540900c2430dd61eb9a5215947e4a08b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
