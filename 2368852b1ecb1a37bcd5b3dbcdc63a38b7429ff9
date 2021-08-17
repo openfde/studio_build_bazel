@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf34b63f_c1139611",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T12:37:26Z",
+      "side": 1,
+      "message": "Ahh okay thanks. Added a TODO in apex.bzl and reworded the TODO in apex/cc.bzl.",
+      "parentUuid": "ce22fa71_ce0c6114",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc7bde1_50c6eb25",
