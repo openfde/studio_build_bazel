@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bd77e1_e15c8ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-08-17T06:49:13Z",
+      "side": 1,
+      "message": "(some drive-by comments)",
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1681fc17_0d890bf8",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-08-17T06:49:13Z",
+      "side": 1,
+      "message": "I half-expected to see a split transition somewhere but apex_transition is apparently not one. Is this a case of \"not yet\" or will this work in some other way?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27b274f_e1d30974",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-08-17T06:49:13Z",
+      "side": 1,
+      "message": "Is my understanding correct that this aspect is not propagated to the transitive dependencies. This would imply that one does not need the transitive .so files, only the direct ones. Is that what\u0027s needed?\n\nIf so, one doesn\u0027t need an aspect because the DefaultInfo provider is also available to the apex rule.",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
