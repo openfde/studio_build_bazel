@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a6044b_19b2b6e1",
+        "filename": "tests/apex/expected_build.bazel.examples.apex.minimal",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T13:12:23Z",
+      "side": 1,
+      "message": "cc lberki@ cparsons@ eakammer@ FYI\n\nTo get the APEXes to match exactly, we probably need to change how the Roboleaf cc rules/macros work, because the generated .so names don\u0027t match\n\n(Jin thinks it is okay to submit this with an expected diff for now)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "a5fd03540900c2430dd61eb9a5215947e4a08b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
