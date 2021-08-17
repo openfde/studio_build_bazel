@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce22fa71_ce0c6114",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-17T11:55:04Z",
+      "side": 1,
+      "message": "I think the split transition TODO should be in apex_transition, which would look like what what https://cs.android.com/android/platform/superproject/+/master:build/soong/android/bazel_handler.go;l\u003d414-416;drc\u003da05a255eacd58408b38ea1704894736d7d777af3 is doing. \n\ni.e. on top of applying the outgoing apex_transition to add the APEX build settings, apex_transition should also split (1:4) the deps, one for each target platform (e.g. arm64). With that, apex_cc_info only needs a single field instead of lib_files, lib64_files and lib_arm_files.",
+      "parentUuid": "e2755a14_751d7123",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcc7bde1_50c6eb25",
         "filename": "rules/apex.bzl",
         "patchSetId": 1
