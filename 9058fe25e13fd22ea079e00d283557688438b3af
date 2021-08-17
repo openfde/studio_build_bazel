@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54e2e2f_5be0afa7",
+        "filename": "tests/apex/apex_diff_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-17T12:42:16Z",
+      "side": 1,
+      "message": "These will fail when using apex_diff_test outside of tests/apex/BUILD where the aliases are defined, how about referencing the full labels directly?",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "9058fe25e13fd22ea079e00d283557688438b3af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
