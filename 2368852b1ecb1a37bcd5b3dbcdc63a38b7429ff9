@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2755a14_751d7123",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T11:46:22Z",
+      "side": 1,
+      "message": "Not sure what you mean. My impression is we would still need this code here to choose whether to populate the lib vs lib64 vs lib/arm directories in the APEX system image? Do you mean add a todo in apex/cc.bzl?\n\n(added a TODO in apex/cc.bzl based on Lukacs\u0027s other comment)",
+      "parentUuid": "49949ef3_77776497",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcc7bde1_50c6eb25",
         "filename": "rules/apex.bzl",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-17T08:40:20Z",
       "side": 1,
       "message": "Error from //build/bazel/tests/apex:tzdata_content_diff_test:\n\nRunning: ../make_injection/host/linux-x86/bin/e2fsdroid -e -f bazel-out/k8-fastbuild/bin/system/timezone/apex/image.apex -T 0 -S /tmp/tmpTcS2Dn/file_contexts.bin -C bazel-out/k8-fastbuild/bin/system/timezone/apex/canned_fs_config -s /tmp/tmpTcS2Dn/content/apex_payload.img\nfailed to find [/etc] in canned fs_config",
+      "range": {
+        "startLine": 80,
+        "startChar": 22,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c054f20_2c840bb3",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T11:46:22Z",
+      "side": 1,
+      "message": "Fixed. I think this was an existing bug that was being hidden by us using the etc filename override even when it was not set.",
+      "parentUuid": "fcc7bde1_50c6eb25",
       "range": {
         "startLine": 80,
         "startChar": 22,
@@ -135,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189cf451_2a8c1754",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T11:46:22Z",
+      "side": 1,
+      "message": "Yep this is just an initial version, updated the comment to mention split transitions.",
+      "parentUuid": "22701276_643b8f42",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 84
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27b274f_e1d30974",
@@ -196,6 +268,30 @@
       "side": 1,
       "message": "Again, SGTM for the time being (maybe explain in the commit message that the code is still preliminary and the known limitations it has?)",
       "parentUuid": "b041b755_0ade3cda",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "2368852b1ecb1a37bcd5b3dbcdc63a38b7429ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e9db9b_0729e6d3",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-17T11:46:22Z",
+      "side": 1,
+      "message": "Added a TODO and updated the description.",
+      "parentUuid": "dc0db001_5c37064b",
       "range": {
         "startLine": 24,
         "startChar": 17,
