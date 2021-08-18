@@ -22,6 +22,30 @@
       },
       "revId": "a29f2864b17835a38c3537bd7e85a0a02190b143",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afda6e7_e07e6bf8",
+        "filename": "scripts/queryview-bottom-up.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-08-18T13:15:05Z",
+      "side": 1,
+      "message": "Yep, but I think a lot of other things will break if we had a weird manifest, like bzl load references to build/bazel/rules, so no need to worry about that now IMO",
+      "parentUuid": "62c0493d_b3e03504",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "a29f2864b17835a38c3537bd7e85a0a02190b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
