@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c0493d_b3e03504",
+        "filename": "scripts/queryview-bottom-up.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-08-18T13:12:47Z",
+      "side": 1,
+      "message": "This might not always be true e.g. if a weird manifest is used?",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 39
+      },
+      "revId": "a29f2864b17835a38c3537bd7e85a0a02190b143",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
