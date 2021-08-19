@@ -22,6 +22,30 @@
       },
       "revId": "32ee2781c1bac115a91eddb25bb2a0fa7d925954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c21a48_62700b43",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-08-19T18:12:00Z",
+      "side": 1,
+      "message": "fair, i\u0027d been intending to be clever about which error got shown but decided not to be clever in bash.",
+      "parentUuid": "984a8e17_8a0d153f",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "32ee2781c1bac115a91eddb25bb2a0fa7d925954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
