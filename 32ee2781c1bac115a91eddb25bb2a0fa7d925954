@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984a8e17_8a0d153f",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-08-19T18:07:21Z",
+      "side": 1,
+      "message": "nit: bash arrays are... arcane. It looks like all you need here is a bit whether one of the directories is present so why not just say valid_bazel_config_found\u003d1 ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "32ee2781c1bac115a91eddb25bb2a0fa7d925954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
