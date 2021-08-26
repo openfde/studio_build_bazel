@@ -47,6 +47,11 @@ local_repository(
 )
 
 local_repository(
+    name = "io_bazel_stardoc",
+    path = "external/stardoc",
+)
+
+local_repository(
     name = "rules_android",
     path = "external/bazelbuild-rules_android",
 )
