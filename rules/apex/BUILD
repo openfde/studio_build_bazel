@@ -1,5 +1,7 @@
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
 load("@bazel_skylib//rules:common_settings.bzl", "string_setting")
+load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
+load("@io_bazel_stardoc//stardoc:stardoc.bzl", "stardoc")
 
 string_setting(name = "apex_name", build_setting_default = "")
 string_setting(name = "min_sdk_version", build_setting_default = "")
@@ -30,4 +32,28 @@ toolchain(
     ],
     toolchain = ":prebuilt_apex_toolchain",
     toolchain_type = "//build/bazel/rules/apex:apex_toolchain_type",
+)
+
+rule_files = [
+    "cc",
+    "toolchain",
+    "transition",
+]
+
+bzl_library(
+    name = "apex_rules",
+    srcs = [name + ".bzl" for name in rule_files]
+)
+
+[stardoc(
+    name = name + "_docs",
+    out = name + ".md",
+    input = name + ".bzl",
+    deps = ["apex_rules"],
+) for name in rule_files]
+
+filegroup(
+    name = "docs",
+    srcs = [name + "_docs" for name in rule_files],
+    visibility = ["//build/bazel/docs:__subpackages__"],
 )
