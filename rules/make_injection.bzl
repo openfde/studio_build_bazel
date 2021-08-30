@@ -29,7 +29,8 @@ def _impl(rctx):
 
     rctx.symlink(out_dir + "/host/linux-x86", "host/linux-x86")
     rctx.symlink(out_dir + "/target", "target")
-    rctx.file("BUILD", """exports_files(glob(["host/linux-x86/**/*", "target/**/*"]))""")
+    rctx.symlink(out_dir + "/soong", "soong")
+    rctx.file("BUILD", """exports_files(glob(["host/linux-x86/**/*", "target/**/*", "soong/**/*"]))""")
 
 make_injection_repository = repository_rule(
     implementation = _impl,
