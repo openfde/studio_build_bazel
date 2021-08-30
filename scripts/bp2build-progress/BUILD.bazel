@@ -1,0 +1,33 @@
+load(":defs.bzl", "generate_progress_graph")
+
+py_binary(
+    name = "process-dot",
+    srcs = ["process-dot.py"],
+    deps = ["@bazel_tools//tools/python/runfiles"],
+    # Regenerate the list of converted bp2build modules with:
+    # b query @soong_injection//module_name_to_label:all --output=label | cut -d ':' -f2 > build/bazel/scripts/bp2build_progress/converted.txt
+    data = [":converted.txt"],
+    python_version = "PY3",
+)
+
+MODULES = [
+    "adbd",
+    "com.android.adbd",
+    "com.android.tzdata",
+    "com.android.runtime",
+    "com.android.neuralnetworks",
+    "com.android.resolv",
+]
+
+[generate_progress_graph(name = module) for module in MODULES]
+
+filegroup(
+    name = "pngs",
+    srcs = [module + "_png" for module in MODULES],
+    tags = ["manual"], # requires /usr/bin/dot, which is not on buildbots
+)
+
+filegroup(
+    name = "reports",
+    srcs = [module + "_report" for module in MODULES],
+)
