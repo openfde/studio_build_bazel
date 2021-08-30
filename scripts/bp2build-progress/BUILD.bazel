@@ -1,0 +1,41 @@
+load(":defs.bzl", "generate_progress_graph")
+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+
+py_binary(
+    name = "process-dot",
+    srcs = ["process-dot.py"],
+    deps = ["@bazel_tools//tools/python/runfiles"],
+    # Regenerate the list of converted bp2build modules with:
+    # b query @soong_injection//module_name_to_label:all --output=label | cut -d ':' -f2 > build/bazel/scripts/bp2build_progress/converted.txt
+    data = [":converted.txt"],
+    python_version = "PY3",
+)
+
+# Generate the module's queryview dot file with:
+# bazel query --config=queryview 'let d = deps(<queryview label>) in $d - kind(.*prebuilt.*, $d) - kind(.*license.*, $d) - kind(.*_defaults, $d)' --output=graph --graph:node_limit=-1 > <module>.in
+MODULES = [
+    "adbd",
+    "libm",
+    "com.android.tzdata",
+    "com.android.runtime",
+    "com.android.neuralnetworks",
+    "com.android.resolv",
+]
+
+[generate_progress_graph(name = module) for module in MODULES]
+
+filegroup(
+    name = "graphviz_files",
+    srcs = [module + "_graphviz" for module in MODULES],
+)
+
+copy_to_dist_dir(
+    name = "dist_graphviz",
+    data = [":graphviz_files"],
+)
+
+filegroup(
+    name = "pngs",
+    srcs = [module + "_png" for module in MODULES],
+    tags = ["manual"], # requires /usr/bin/dot, which is not on buildbots
+)

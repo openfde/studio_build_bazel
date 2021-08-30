@@ -58,3 +58,5 @@ if [[ ! -f "${DIST_DIR}/bionic/libc/liblibc_bp2build_cc_library_shared.so" ]]; t
   >&2 echo "Expected dist dir to exist at ${DIST_DIR} and contain the libc shared library, but the file was not found."
   exit 1
 fi
+
+tools/bazel --max_idle_secs=5 run //build/bazel/scripts/bp2build-progress:dist_graphviz --config=bp2build -- --dist_dir="${DIST_DIR}"

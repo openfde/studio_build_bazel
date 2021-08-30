@@ -7,7 +7,17 @@ load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
 lunch()
 
 register_toolchains(
-    "//prebuilts/clang/host/linux-x86:all"
+  "//prebuilts/clang/host/linux-x86:all",
+
+  # For Starlark Android rules
+  "//prebuilts/sdk:android_default_toolchain",
+  "//prebuilts/sdk:android_sdk_tools",
+
+  # For native android_binary
+  "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
+
+  # For APEX rules
+  "//build/bazel/rules/apex:all"
 )
 
 soong_injection_repository(name="soong_injection")
@@ -32,7 +42,10 @@ make_injection_repository(
         "com.android.tzdata",
         "com.android.runtime",
         "com.android.adbd",
-	"build.bazel.examples.apex.minimal",
+        "build.bazel.examples.apex.minimal",
+
+        # JSON module graph
+        "json-module-graph",
     ],
 )
 
@@ -49,18 +62,6 @@ local_repository(
 local_repository(
     name = "rules_android",
     path = "external/bazelbuild-rules_android",
-)
-
-register_toolchains(
-  # For Starlark Android rules
-  "//prebuilts/sdk:android_default_toolchain",
-  "//prebuilts/sdk:android_sdk_tools",
-
-  # For native android_binary
-  "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
-
-  # For APEX rules
-  "//build/bazel/rules/apex:all"
 )
 
 bind(
