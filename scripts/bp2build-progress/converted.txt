@@ -1,0 +1,1577 @@
+197
+198
+============================================
+PLATFORM_VERSION_CODENAME=Tiramisu
+PLATFORM_VERSION=Tiramisu
+TARGET_PRODUCT=aosp_arm
+TARGET_BUILD_VARIANT=eng
+TARGET_BUILD_TYPE=release
+TARGET_ARCH=arm
+TARGET_ARCH_VARIANT=armv7-a-neon
+TARGET_CPU_VARIANT=generic
+HOST_ARCH=x86_64
+HOST_2ND_ARCH=x86
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-5.10.40-1rodete2-amd64-x86_64-Debian-GNU/Linux-rodete
+HOST_CROSS_OS=windows
+HOST_CROSS_ARCH=x86
+HOST_CROSS_2ND_ARCH=x86_64
+HOST_BUILD_TYPE=release
+BUILD_ID=AOSP.MASTER
+OUT_DIR=out
+PRODUCT_SOONG_NAMESPACES=device/generic/goldfish device/generic/goldfish-opengl hardware/google/camera hardware/google/camera/devices/EmulatedCamera device/generic/goldfish device/generic/goldfish-opengl
+============================================
+[  0% 1/148] regenerate globs shard 924 of 1024
+[  1% 2/148] regenerate globs shard 246 of 1024
+[  2% 3/148] regenerate globs shard 792 of 1024
+[  2% 4/148] regenerate globs shard 383 of 1024
+[  3% 5/148] regenerate globs shard 641 of 1024
+[  4% 6/148] regenerate globs shard 196 of 1024
+[  4% 7/148] compile out/soong/.bootstrap/soong-android/pkg/android/soong/android.a
+[  5% 8/148] compile out/soong/.bootstrap/soong-icu/pkg/android/soong/icu.a
+[  6% 9/148] compile out/soong/.bootstrap/soong-java-config/pkg/android/soong/java/config.a
+[  6% 10/148] compile out/soong/.bootstrap/soong-bloaty/pkg/android/soong/bloaty.a
+[  7% 11/148] compile out/soong/.bootstrap/kernel-config-soong-rules/pkg/android/soong/kernel/configs.a
+[  8% 12/148] compile out/soong/.bootstrap/soong-phony/pkg/android/soong/phony.a
+[  8% 13/148] compile out/soong/.bootstrap/soong-tradefed/pkg/android/soong/tradefed.a
+[  9% 14/148] compile out/soong/.bootstrap/cuttlefish-soong-rules/pkg/android/soong/cuttlefish.a
+[ 10% 15/148] compile out/soong/.bootstrap/soong-robolectric/pkg/android/soong/robolectric.a
+[ 10% 16/148] compile out/soong/.bootstrap/soong-fuzz/pkg/android/soong/fuzz.a
+[ 11% 17/148] compile out/soong/.bootstrap/soong-snapshot/pkg/android/soong/snapshot.a
+[ 12% 18/148] compile out/soong/.bootstrap/soong-java-config-error_prone/pkg/android/soong/java/config/error_prone.a
+[ 12% 19/148] compile out/soong/.bootstrap/vintf-compatibility-matrix-soong-rules/pkg/android/soong/vintf-compatibility-matrix.a
+[ 13% 20/148] compile out/soong/.bootstrap/soong-dexpreopt/pkg/android/soong/dexpreopt.a
+[ 14% 21/148] compile out/soong/.bootstrap/soong-genrule/pkg/android/soong/genrule.a
+[ 14% 22/148] compile out/soong/.bootstrap/soong-dexpreopt/test/android/soong/dexpreopt.a
+[ 15% 23/148] compile out/soong/.bootstrap/soong-dexpreopt/test/test.a
+[ 16% 24/148] compile out/soong/.bootstrap/soong-etc/pkg/android/soong/etc.a
+[ 16% 25/148] compile out/soong/.bootstrap/soong-fs_config/pkg/android/soong/fs_config.a
+[ 17% 26/148] compile out/soong/.bootstrap/soong-python/test/android/soong/python.a
+[ 18% 27/148] compile out/soong/.bootstrap/soong-python/pkg/android/soong/python.a
+[ 18% 28/148] compile out/soong/.bootstrap/soong-cc-config/pkg/android/soong/cc/config.a
+[ 19% 29/148] compile out/soong/.bootstrap/soong-genrule/test/android/soong/genrule.a
+[ 20% 30/148] compile out/soong/.bootstrap/soong-cc-config/test/android/soong/cc/config.a
+[ 20% 31/148] compile out/soong/.bootstrap/soong-wayland-protocol-codegen/pkg/android/soong/external/wayland-protocol.a
+[ 21% 32/148] compile out/soong/.bootstrap/soong-etc/test/android/soong/etc.a
+[ 22% 33/148] compile out/soong/.bootstrap/soong-python/test/test.a
+[ 22% 34/148] compile out/soong/.bootstrap/soong-genrule/test/test.a
+[ 23% 35/148] compile out/soong/.bootstrap/soong-cc-config/test/test.a
+[ 24% 36/148] compile out/soong/.bootstrap/soong-ca-certificates/pkg/android/soong/system/ca-certificates.a
+[ 25% 37/148] compile out/soong/.bootstrap/soong-etc/test/test.a
+[ 25% 38/148] compile out/soong/.bootstrap/soong-libchrome/pkg/android/soong/external/libchrome.a
+[ 26% 39/148] compile out/soong/.bootstrap/soong-xml/pkg/android/soong/xml.a
+[ 27% 40/148] compile out/soong/.bootstrap/soong-xml/test/android/soong/xml.a
+[ 27% 41/148] compile out/soong/.bootstrap/soong-rust-config/pkg/android/soong/rust/config.a
+[ 28% 42/148] compile out/soong/.bootstrap/soong-xml/test/test.a
+[ 29% 43/148] link out/soong/.bootstrap/soong-dexpreopt/test/test
+[ 29% 44/148] link out/soong/.bootstrap/soong-python/test/test
+[ 30% 45/148] test android/soong/dexpreopt
+[ 31% 46/148] link out/soong/.bootstrap/soong-cc-config/test/test
+[ 31% 47/148] link out/soong/.bootstrap/soong-genrule/test/test
+[ 32% 48/148] test android/soong/python
+[ 33% 49/148] link out/soong/.bootstrap/soong-etc/test/test
+[ 33% 50/148] test android/soong/cc/config
+[ 34% 51/148] link out/soong/.bootstrap/soong-xml/test/test
+[ 35% 52/148] test android/soong/etc
+[ 35% 53/148] test android/soong/genrule
+[ 36% 54/148] test android/soong/xml
+[ 37% 55/148] compile out/soong/.bootstrap/soong-android/test/android/soong/android.a
+[ 37% 56/148] compile out/soong/.bootstrap/soong-android/test/test.a
+[ 38% 57/148] link out/soong/.bootstrap/soong-android/test/test
+[ 39% 58/148] compile out/soong/.bootstrap/soong-cc/pkg/android/soong/cc.a
+[ 39% 59/148] compile out/soong/.bootstrap/soong-display_defaults/pkg/android/soong/hardware/qcom/sm8150/display.a
+[ 40% 60/148] compile out/soong/.bootstrap/soong-display_defaults_sm7250/pkg/android/soong/hardware/qcom/sm7250/display.a
+[ 41% 61/148] compile out/soong/.bootstrap/soong-fluoride/pkg/android/soong/fluoride.a
+[ 41% 62/148] compile out/soong/.bootstrap/soong-kernel/pkg/android/soong/kernel.a
+[ 42% 63/148] compile out/soong/.bootstrap/soong-llvm/pkg/android/soong/external/llvm.a
+[ 43% 64/148] compile out/soong/.bootstrap/soong-bpf/pkg/android/soong/bpf.a
+[ 43% 65/148] compile out/soong/.bootstrap/soong-kernel/test/android/soong/kernel.a
+[ 44% 66/148] compile out/soong/.bootstrap/soong-bpf/test/android/soong/bpf.a
+[ 45% 67/148] compile out/soong/.bootstrap/soong-clang/pkg/android/soong/external/clang.a
+[ 45% 68/148] compile out/soong/.bootstrap/soong-linkerconfig/pkg/android/soong/linkerconfig.a
+[ 46% 69/148] compile out/soong/.bootstrap/soong-kernel/test/test.a
+[ 47% 70/148] compile out/soong/.bootstrap/soong-bpf/test/test.a
+[ 47% 71/148] compile out/soong/.bootstrap/soong-linkerconfig/test/android/soong/linkerconfig.a
+[ 48% 72/148] compile out/soong/.bootstrap/soong-clang-prebuilts/pkg/android/soong/prebuilts/clang/host/linux-x86/clangprebuilts.a
+[ 49% 73/148] test android/soong/android
+[ 50% 74/148] compile out/soong/.bootstrap/soong-linkerconfig/test/test.a
+[ 50% 75/148] compile out/soong/.bootstrap/soong-sh/pkg/android/soong/sh.a
+[ 51% 76/148] compile out/soong/.bootstrap/soong-sh/test/android/soong/sh.a
+[ 52% 77/148] compile out/soong/.bootstrap/soong-sh/test/test.a
+[ 52% 78/148] compile out/soong/.bootstrap/soong-cc/test/android/soong/cc.a
+[ 53% 79/148] compile out/soong/.bootstrap/soong-filesystem/pkg/android/soong/filesystem.a
+[ 54% 80/148] compile out/soong/.bootstrap/soong-filesystem/test/android/soong/filesystem.a
+[ 54% 81/148] compile out/soong/.bootstrap/soong-cc/test/test.a
+[ 55% 82/148] compile out/soong/.bootstrap/soong-filesystem/test/test.a
+[ 56% 83/148] compile out/soong/.bootstrap/soong-rust/pkg/android/soong/rust.a
+[ 56% 84/148] link out/soong/.bootstrap/soong-bpf/test/test
+[ 57% 85/148] link out/soong/.bootstrap/soong-kernel/test/test
+[ 58% 86/148] compile out/soong/.bootstrap/soong-rust/test/android/soong/rust.a
+[ 58% 87/148] compile out/soong/.bootstrap/soong-rust/test/test.a
+[ 59% 88/148] link out/soong/.bootstrap/soong-linkerconfig/test/test
+[ 60% 89/148] link out/soong/.bootstrap/soong-sh/test/test
+[ 60% 90/148] test android/soong/linkerconfig
+[ 61% 91/148] test android/soong/sh
+[ 62% 92/148] test android/soong/kernel
+[ 62% 93/148] test android/soong/bpf
+[ 63% 94/148] link out/soong/.bootstrap/soong-filesystem/test/test
+[ 64% 95/148] link out/soong/.bootstrap/soong-cc/test/test
+[ 64% 96/148] test android/soong/filesystem
+[ 65% 97/148] link out/soong/.bootstrap/soong-rust/test/test
+[ 66% 98/148] compile out/soong/.bootstrap/soong-java/pkg/android/soong/java.a
+[ 66% 99/148] compile out/soong/.bootstrap/soong-suite-harness/pkg/android/soong/tradefed/suite_harness.a
+[ 67% 100/148] compile out/soong/.bootstrap/xsdc-soong-rules/pkg/android/soong/xsdc.a
+[ 68% 101/148] compile out/soong/.bootstrap/soong-csuite/pkg/android/soong/csuite.a
+[ 68% 102/148] compile out/soong/.bootstrap/soong-csuite/test/android/soong/csuite.a
+[ 69% 103/148] compile out/soong/.bootstrap/soong-sysprop/pkg/android/soong/sysprop.a
+[ 70% 104/148] compile out/soong/.bootstrap/soong-csuite/test/test.a
+[ 70% 105/148] compile out/soong/.bootstrap/soong-sysprop/test/android/soong/sysprop.a
+[ 71% 106/148] compile out/soong/.bootstrap/soong-sysprop/test/test.a
+[ 72% 107/148] compile out/soong/.bootstrap/hidl-soong-rules/pkg/android/soong/hidl.a
+[ 72% 108/148] compile out/soong/.bootstrap/soong-selinux/pkg/android/soong/selinux.a
+[ 73% 109/148] compile out/soong/.bootstrap/soong-java/test/android/soong/java.a
+[ 74% 110/148] compile out/soong/.bootstrap/soong-java/test/test.a
+[ 75% 111/148] compile out/soong/.bootstrap/soong-apex/pkg/android/soong/apex.a
+[ 75% 112/148] link out/soong/.bootstrap/soong-csuite/test/test
+[ 76% 113/148] compile out/soong/.bootstrap/soong-art/pkg/android/soong/art.a
+[ 77% 114/148] link out/soong/.bootstrap/soong-sysprop/test/test
+[ 77% 115/148] test android/soong/csuite
+[ 78% 116/148] compile out/soong/.bootstrap/gki-soong-rules/pkg/android/soong/gki.a
+[ 79% 117/148] compile out/soong/.bootstrap/soong-bp2build/pkg/android/soong/bp2build.a
+[ 79% 118/148] compile out/soong/.bootstrap/gki-soong-rules/test/android/soong/gki.a
+[ 80% 119/148] compile out/soong/.bootstrap/gki-soong-rules/test/test.a
+[ 81% 120/148] compile out/soong/.bootstrap/soong-sdk/pkg/android/soong/sdk.a
+[ 81% 121/148] compile out/soong/.bootstrap/soong-apex/test/android/soong/apex.a
+[ 82% 122/148] compile out/soong/.bootstrap/aidl-soong-rules/pkg/android/soong/aidl.a
+[ 83% 123/148] compile out/soong/.bootstrap/soong-sdk/test/android/soong/sdk.a
+[ 83% 124/148] compile out/soong/.bootstrap/soong-apex/test/test.a
+[ 84% 125/148] compile out/soong/.bootstrap/aidl-soong-rules/test/android/soong/aidl.a
+[ 85% 126/148] compile out/soong/.bootstrap/soong-sdk/test/test.a
+[ 85% 127/148] compile out/soong/.bootstrap/soong-bp2build/test/android/soong/bp2build.a
+[ 86% 128/148] compile out/soong/.bootstrap/aidl-soong-rules/test/test.a
+[ 87% 129/148] compile out/soong/.bootstrap/soong-bp2build/test/test.a
+[ 87% 130/148] compile out/soong/.bootstrap/soong_build/obj/soong_build.a
+[ 88% 131/148] link out/soong/.bootstrap/soong-java/test/test
+[ 89% 132/148] test android/soong/sysprop
+[ 89% 133/148] link out/soong/.bootstrap/gki-soong-rules/test/test
+[ 90% 134/148] test android/soong/gki
+[ 91% 135/148] link out/soong/.bootstrap/soong-apex/test/test
+[ 91% 136/148] link out/soong/.bootstrap/aidl-soong-rules/test/test
+[ 92% 137/148] link out/soong/.bootstrap/soong-sdk/test/test
+[ 93% 138/148] link out/soong/.bootstrap/soong-bp2build/test/test
+[ 93% 139/148] link out/soong/.bootstrap/soong_build/obj/a.out
+[ 94% 140/148] cp out/soong/.bootstrap/bin/soong_build
+[ 95% 141/148] test android/soong/bp2build
+[ 95% 142/148] test android/soong/aidl
+[ 96% 143/148] test android/soong/cc
+[ 97% 144/148] test android/soong/rust
+[ 97% 145/148] test android/soong/java
+[ 98% 146/148] out/soong/.bootstrap/bin/soong_build out/soong/.bootstrap/bp2build_workspace_marker
+ 'packages/apps/Music'
+ 'packages/apps/Music/kotlin'
+ 'prebuilts/r8'
+ 'prebuilts/sdk'
+ 'prebuilts/sdk/tools'
+ device/generic/vulkan-cereal/third-party/astc-codec/src/base/BUILD.bazel
+ external/XNNPACK/third_party/BUILD
+ external/abseil-cpp/absl/BUILD.bazel
+ external/abseil-cpp/absl/algorithm/BUILD.bazel
+ external/abseil-cpp/absl/base/BUILD.bazel
+ external/abseil-cpp/absl/cleanup/BUILD.bazel
+ external/abseil-cpp/absl/container/BUILD.bazel
+ external/abseil-cpp/absl/debugging/BUILD.bazel
+ external/abseil-cpp/absl/flags/BUILD.bazel
+ external/abseil-cpp/absl/functional/BUILD.bazel
+ external/abseil-cpp/absl/hash/BUILD.bazel
+ external/abseil-cpp/absl/memory/BUILD.bazel
+ external/abseil-cpp/absl/meta/BUILD.bazel
+ external/abseil-cpp/absl/numeric/BUILD.bazel
+ external/abseil-cpp/absl/random/BUILD.bazel
+ external/abseil-cpp/absl/random/internal/BUILD.bazel
+ external/abseil-cpp/absl/status/BUILD.bazel
+ external/abseil-cpp/absl/strings/BUILD.bazel
+ external/abseil-cpp/absl/synchronization/BUILD.bazel
+ external/abseil-cpp/absl/time/BUILD.bazel
+ external/abseil-cpp/absl/time/internal/cctz/BUILD.bazel
+ external/abseil-cpp/absl/types/BUILD.bazel
+ external/abseil-cpp/absl/utility/BUILD.bazel
+ external/angle/third_party/abseil-cpp/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/algorithm/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/base/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/cleanup/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/container/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/debugging/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/flags/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/functional/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/hash/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/memory/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/meta/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/numeric/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/random/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/random/internal/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/status/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/strings/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/synchronization/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/time/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/time/internal/cctz/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/types/BUILD.bazel
+ external/angle/third_party/abseil-cpp/absl/utility/BUILD.bazel
+ external/angle/third_party/vulkan-deps/glslang/src/BUILD.bazel
+ external/angle/third_party/vulkan-deps/spirv-headers/src/BUILD.bazel
+ external/angle/third_party/vulkan-deps/spirv-tools/src/BUILD.bazel
+ external/boringssl/BUILD
+ external/brotli/BUILD
+ external/brotli/go/BUILD
+ external/brotli/go/cbrotli/BUILD
+ external/brotli/java/BUILD
+ external/brotli/java/org/brotli/common/BUILD
+ external/brotli/java/org/brotli/dec/BUILD
+ external/brotli/java/org/brotli/enc/BUILD
+ external/brotli/java/org/brotli/integration/BUILD
+ external/brotli/java/org/brotli/wrapper/common/BUILD
+ external/brotli/java/org/brotli/wrapper/dec/BUILD
+ external/brotli/java/org/brotli/wrapper/enc/BUILD
+ external/brotli/js/BUILD
+ external/brotli/research/BUILD
+ external/dagger2/BUILD
+ external/dagger2/examples/BUILD
+ external/dagger2/examples/bazel/BUILD
+ external/dagger2/examples/bazel/java/example/common/BUILD
+ external/dagger2/examples/bazel/java/example/dagger/BUILD
+ external/dagger2/examples/bazel/java/example/hilt/BUILD
+ external/dagger2/examples/bazel/javatests/example/hilt/BUILD
+ external/dagger2/gwt/BUILD
+ external/dagger2/java/dagger/BUILD
+ external/dagger2/java/dagger/android/BUILD
+ external/dagger2/java/dagger/android/internal/proguard/BUILD
+ external/dagger2/java/dagger/android/processor/BUILD
+ external/dagger2/java/dagger/android/support/BUILD
+ external/dagger2/java/dagger/errorprone/BUILD
+ external/dagger2/java/dagger/example/BUILD
+ external/dagger2/java/dagger/example/atm/BUILD
+ external/dagger2/java/dagger/example/spi/BUILD
+ external/dagger2/java/dagger/grpc/server/BUILD
+ external/dagger2/java/dagger/grpc/server/processor/BUILD
+ external/dagger2/java/dagger/hilt/BUILD
+ external/dagger2/java/dagger/hilt/android/BUILD
+ external/dagger2/java/dagger/hilt/android/components/BUILD
+ external/dagger2/java/dagger/hilt/android/example/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/builders/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/earlyentrypoint/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/lifecycle/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/managers/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/migration/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/modules/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/testing/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/testing/root/BUILD
+ external/dagger2/java/dagger/hilt/android/internal/uninstallmodules/BUILD
+ external/dagger2/java/dagger/hilt/android/lifecycle/BUILD
+ external/dagger2/java/dagger/hilt/android/migration/BUILD
+ external/dagger2/java/dagger/hilt/android/plugin/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/internal/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/internal/androidentrypoint/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/internal/bindvalue/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/internal/customtestapplication/BUILD
+ external/dagger2/java/dagger/hilt/android/processor/internal/viewmodel/BUILD
+ external/dagger2/java/dagger/hilt/android/qualifiers/BUILD
+ external/dagger2/java/dagger/hilt/android/scopes/BUILD
+ external/dagger2/java/dagger/hilt/android/testing/BUILD
+ external/dagger2/java/dagger/hilt/codegen/BUILD
+ external/dagger2/java/dagger/hilt/components/BUILD
+ external/dagger2/java/dagger/hilt/internal/BUILD
+ external/dagger2/java/dagger/hilt/internal/aggregatedroot/BUILD
+ external/dagger2/java/dagger/hilt/internal/aliasof/BUILD
+ external/dagger2/java/dagger/hilt/internal/definecomponent/BUILD
+ external/dagger2/java/dagger/hilt/internal/generatesrootinput/BUILD
+ external/dagger2/java/dagger/hilt/internal/processedrootsentinel/BUILD
+ external/dagger2/java/dagger/hilt/migration/BUILD
+ external/dagger2/java/dagger/hilt/processor/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/aggregateddeps/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/aliasof/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/definecomponent/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/disableinstallincheck/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/earlyentrypoint/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/generatesrootinput/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/originatingelement/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/root/BUILD
+ external/dagger2/java/dagger/hilt/processor/internal/uninstallmodules/BUILD
+ external/dagger2/java/dagger/hilt/testing/BUILD
+ external/dagger2/java/dagger/internal/codegen/BUILD
+ external/dagger2/java/dagger/internal/codegen/base/BUILD
+ external/dagger2/java/dagger/internal/codegen/binding/BUILD
+ external/dagger2/java/dagger/internal/codegen/bindinggraphvalidation/BUILD
+ external/dagger2/java/dagger/internal/codegen/bootstrap/BUILD
+ external/dagger2/java/dagger/internal/codegen/compileroption/BUILD
+ external/dagger2/java/dagger/internal/codegen/componentgenerator/BUILD
+ external/dagger2/java/dagger/internal/codegen/extension/BUILD
+ external/dagger2/java/dagger/internal/codegen/javac/BUILD
+ external/dagger2/java/dagger/internal/codegen/javapoet/BUILD
+ external/dagger2/java/dagger/internal/codegen/kotlin/BUILD
+ external/dagger2/java/dagger/internal/codegen/kythe/BUILD
+ external/dagger2/java/dagger/internal/codegen/langmodel/BUILD
+ external/dagger2/java/dagger/internal/codegen/validation/BUILD
+ external/dagger2/java/dagger/internal/codegen/writing/BUILD
+ external/dagger2/java/dagger/internal/guava/BUILD
+ external/dagger2/java/dagger/lint/BUILD
+ external/dagger2/java/dagger/model/BUILD
+ external/dagger2/java/dagger/model/testing/BUILD
+ external/dagger2/java/dagger/producers/BUILD
+ external/dagger2/java/dagger/spi/BUILD
+ external/dagger2/java/dagger/testing/compile/BUILD
+ external/dagger2/javatests/artifacts/BUILD
+ external/dagger2/javatests/dagger/BUILD
+ external/dagger2/javatests/dagger/android/BUILD
+ external/dagger2/javatests/dagger/android/processor/BUILD
+ external/dagger2/javatests/dagger/android/support/BUILD
+ external/dagger2/javatests/dagger/android/support/functional/BUILD
+ external/dagger2/javatests/dagger/functional/BUILD
+ external/dagger2/javatests/dagger/functional/assisted/BUILD
+ external/dagger2/javatests/dagger/functional/assisted/kotlin/BUILD
+ external/dagger2/javatests/dagger/functional/assisted/subpackage/BUILD
+ external/dagger2/javatests/dagger/functional/guava/BUILD
+ external/dagger2/javatests/dagger/functional/jdk8/BUILD
+ external/dagger2/javatests/dagger/functional/kotlin/BUILD
+ external/dagger2/javatests/dagger/functional/kotlin/processor/BUILD
+ external/dagger2/javatests/dagger/functional/producers/BUILD
+ external/dagger2/javatests/dagger/functional/spi/BUILD
+ external/dagger2/javatests/dagger/functional/tck/BUILD
+ external/dagger2/javatests/dagger/grpc/functional/server/BUILD
+ external/dagger2/javatests/dagger/hilt/android/BUILD
+ external/dagger2/javatests/dagger/hilt/android/internal/managers/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/internal/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/internal/aggregateddeps/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/internal/androidentrypoint/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/internal/customtestapplication/BUILD
+ external/dagger2/javatests/dagger/hilt/android/processor/internal/viewmodel/BUILD
+ external/dagger2/javatests/dagger/hilt/android/testing/BUILD
+ external/dagger2/javatests/dagger/hilt/android/testing/testinstallin/BUILD
+ external/dagger2/javatests/dagger/hilt/android/testsubpackage/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/aggregateddeps/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/definecomponent/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/disableinstallincheck/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/generatesrootinput/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/originatingelement/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/root/BUILD
+ external/dagger2/javatests/dagger/hilt/processor/internal/uninstallmodules/BUILD
+ external/dagger2/javatests/dagger/hilt/testmodules/BUILD
+ external/dagger2/javatests/dagger/internal/codegen/BUILD
+ external/dagger2/javatests/dagger/internal/codegen/bindinggraphvalidation/BUILD
+ external/dagger2/javatests/dagger/internal/codegen/javapoet/BUILD
+ external/dagger2/javatests/dagger/internal/codegen/validation/BUILD
+ external/dagger2/javatests/dagger/lint/BUILD
+ external/dagger2/javatests/dagger/producers/BUILD
+ external/dagger2/javatests/dagger/spi/BUILD
+ external/dagger2/tools/BUILD
+ external/flatbuffers/BUILD
+ external/flatbuffers/go/BUILD.bazel
+ external/flatbuffers/grpc/src/compiler/BUILD
+ external/flatbuffers/src/BUILD
+ external/flatbuffers/tests/BUILD
+ external/gflags/BUILD
+ external/google-benchmark/bindings/python/BUILD
+ external/google-benchmark/bindings/python/google_benchmark/BUILD
+ external/google-benchmark/test/BUILD
+ external/google-benchmark/tools/BUILD.bazel
+ external/google-fruit/BUILD
+ external/google-fruit/configuration/bazel/BUILD
+ external/google-fruit/examples/annotated_injection/BUILD
+ external/google-fruit/examples/hello_world/BUILD
+ external/google-fruit/examples/multibindings/BUILD
+ external/google-fruit/examples/scaling_doubles/BUILD
+ external/google-fruit/examples/server/BUILD
+ external/google-fruit/examples/simple_injection/BUILD
+ external/google-fruit/examples/testing/BUILD
+ external/google-fruit/extras/bazel_root/third_party/fruit/BUILD
+ external/google-fruit/extras/bazel_usage_example/BUILD
+ external/google-fruit/tests/BUILD
+ external/google-fruit/tests/data_structures/BUILD
+ external/google-fruit/tests/meta/BUILD
+ external/google-fruit/tests/util/BUILD
+ external/grpc-grpc-java/alts/BUILD.bazel
+ external/grpc-grpc-java/examples/BUILD.bazel
+ external/grpc-grpc-java/grpclb/BUILD.bazel
+ external/grpc-grpc-java/netty/BUILD.bazel
+ external/grpc-grpc-java/protobuf-nano/BUILD.bazel
+ external/grpc-grpc/BUILD
+ external/grpc-grpc/bazel/BUILD
+ external/grpc-grpc/examples/BUILD
+ external/grpc-grpc/src/core/tsi/test_creds/BUILD
+ external/grpc-grpc/src/proto/grpc/channelz/BUILD
+ external/grpc-grpc/src/proto/grpc/core/BUILD
+ external/grpc-grpc/src/proto/grpc/health/v1/BUILD
+ external/grpc-grpc/src/proto/grpc/lb/v1/BUILD
+ external/grpc-grpc/src/proto/grpc/reflection/v1alpha/BUILD
+ external/grpc-grpc/src/proto/grpc/status/BUILD
+ external/grpc-grpc/src/proto/grpc/testing/BUILD
+ external/grpc-grpc/src/proto/grpc/testing/duplicate/BUILD
+ external/grpc-grpc/src/python/grpcio/grpc/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/_cython/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/beta/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/experimental/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/common/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/foundation/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/interfaces/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/interfaces/base/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio/grpc/framework/interfaces/face/BUILD.bazel
+ external/grpc-grpc/src/python/grpcio_tests/tests/unit/framework/foundation/BUILD.bazel
+ external/grpc-grpc/test/core/avl/BUILD
+ external/grpc-grpc/test/core/backoff/BUILD
+ external/grpc-grpc/test/core/bad_client/BUILD
+ external/grpc-grpc/test/core/bad_ssl/BUILD
+ external/grpc-grpc/test/core/channel/BUILD
+ external/grpc-grpc/test/core/client_channel/BUILD
+ external/grpc-grpc/test/core/client_channel/resolvers/BUILD
+ external/grpc-grpc/test/core/compression/BUILD
+ external/grpc-grpc/test/core/end2end/BUILD
+ external/grpc-grpc/test/core/end2end/fuzzers/BUILD
+ external/grpc-grpc/test/core/fling/BUILD
+ external/grpc-grpc/test/core/gpr/BUILD
+ external/grpc-grpc/test/core/gprpp/BUILD
+ external/grpc-grpc/test/core/handshake/BUILD
+ external/grpc-grpc/test/core/http/BUILD
+ external/grpc-grpc/test/core/iomgr/BUILD
+ external/grpc-grpc/test/core/json/BUILD
+ external/grpc-grpc/test/core/nanopb/BUILD
+ external/grpc-grpc/test/core/network_benchmarks/BUILD
+ external/grpc-grpc/test/core/security/BUILD
+ external/grpc-grpc/test/core/security/etc/BUILD
+ external/grpc-grpc/test/core/slice/BUILD
+ external/grpc-grpc/test/core/surface/BUILD
+ external/grpc-grpc/test/core/transport/BUILD
+ external/grpc-grpc/test/core/transport/chttp2/BUILD
+ external/grpc-grpc/test/core/tsi/BUILD
+ external/grpc-grpc/test/core/tsi/alts/crypt/BUILD
+ external/grpc-grpc/test/core/tsi/alts/fake_handshaker/BUILD
+ external/grpc-grpc/test/core/tsi/alts/frame_protector/BUILD
+ external/grpc-grpc/test/core/tsi/alts/handshaker/BUILD
+ external/grpc-grpc/test/core/tsi/alts/zero_copy_frame_protector/BUILD
+ external/grpc-grpc/test/core/util/BUILD
+ external/grpc-grpc/test/cpp/client/BUILD
+ external/grpc-grpc/test/cpp/codegen/BUILD
+ external/grpc-grpc/test/cpp/common/BUILD
+ external/grpc-grpc/test/cpp/end2end/BUILD
+ external/grpc-grpc/test/cpp/ext/filters/census/BUILD
+ external/grpc-grpc/test/cpp/grpclb/BUILD
+ external/grpc-grpc/test/cpp/interop/BUILD
+ external/grpc-grpc/test/cpp/microbenchmarks/BUILD
+ external/grpc-grpc/test/cpp/naming/BUILD
+ external/grpc-grpc/test/cpp/naming/utils/BUILD
+ external/grpc-grpc/test/cpp/performance/BUILD
+ external/grpc-grpc/test/cpp/qps/BUILD
+ external/grpc-grpc/test/cpp/server/BUILD
+ external/grpc-grpc/test/cpp/server/load_reporter/BUILD
+ external/grpc-grpc/test/cpp/test/BUILD
+ external/grpc-grpc/test/cpp/thread_manager/BUILD
+ external/grpc-grpc/test/cpp/util/BUILD
+ external/grpc-grpc/third_party/BUILD
+ external/grpc-grpc/third_party/address_sorting/BUILD
+ external/grpc-grpc/third_party/cares/BUILD
+ external/grpc-grpc/third_party/nanopb/BUILD
+ external/grpc-grpc/third_party/py/BUILD
+ external/grpc-grpc/third_party/toolchains/BUILD
+ external/libtextclassifier/abseil-cpp/absl/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/algorithm/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/base/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/container/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/debugging/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/flags/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/functional/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/hash/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/memory/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/meta/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/numeric/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/random/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/random/internal/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/status/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/strings/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/synchronization/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/time/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/time/internal/cctz/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/types/BUILD.bazel
+ external/libtextclassifier/abseil-cpp/absl/utility/BUILD.bazel
+ external/libyuv/BUILD
+ external/ltp/testcases/open_posix_testsuite/BUILD
+ external/nanopb-c/BUILD
+ external/nos/host/generic/BUILD
+ external/nos/host/generic/libnos/BUILD
+ external/nos/host/generic/libnos/generator/BUILD
+ external/nos/host/generic/libnos_datagram/BUILD
+ external/nos/host/generic/libnos_transport/BUILD
+ external/nos/host/generic/nugget/proto/BUILD
+ external/opencensus-java/examples/BUILD.bazel
+ external/openscreen/third_party/abseil/src/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/algorithm/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/base/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/container/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/debugging/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/flags/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/functional/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/hash/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/memory/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/meta/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/numeric/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/random/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/random/internal/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/status/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/strings/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/synchronization/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/time/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/time/internal/cctz/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/types/BUILD.bazel
+ external/openscreen/third_party/abseil/src/absl/utility/BUILD.bazel
+ external/oss-fuzz/projects/abseil-cpp/BUILD
+ external/oss-fuzz/projects/cel-cpp/BUILD
+ external/perfetto/BUILD
+ external/perfetto/bazel/BUILD
+ external/protobuf/BUILD
+ external/protobuf/examples/BUILD
+ external/protobuf/util/python/BUILD
+ external/rust/crates/grpcio-sys/grpc/BUILD
+ external/rust/crates/grpcio-sys/grpc/bazel/BUILD
+ external/rust/crates/grpcio-sys/grpc/bazel/test/python_test_repo/BUILD
+ external/rust/crates/grpcio-sys/grpc/bazel/test/python_test_repo/namespaced/upper/example/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/compiler/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/core/ext/transport/cronet/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/core/tsi/test_creds/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/auth/v1/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/channelz/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/core/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/gcp/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/health/v1/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/http_over_grpc/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/lb/v1/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/reflection/v1alpha/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/status/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/testing/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/testing/duplicate/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/testing/proto2/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/testing/xds/BUILD
+ external/rust/crates/grpcio-sys/grpc/src/proto/grpc/testing/xds/v3/BUILD
+ external/rust/crates/grpcio-sys/grpc/test/build_test/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/algorithm/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/base/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/cleanup/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/container/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/debugging/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/flags/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/functional/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/hash/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/memory/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/meta/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/numeric/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/random/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/random/internal/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/status/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/strings/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/synchronization/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/time/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/time/internal/cctz/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/types/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/abseil-cpp/absl/utility/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/third_party/address_sorting/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/cares/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/py/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/re2/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/toolchains/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/toolchains/bazel_0.26.0_rbe_windows/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/bazel/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/benchmarks/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/cmake/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/examples/bazel/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/tests/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/tests/bindings/lua/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/third_party/wyhash/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/upb/bindings/lua/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/upb/upbc/BUILD
+ external/rust/crates/grpcio-sys/grpc/third_party/xxhash/BUILD
+ external/rust/crates/grpcio-sys/grpc/tools/distrib/python/grpcio_tools/BUILD.bazel
+ external/rust/crates/grpcio-sys/grpc/tools/distrib/python/grpcio_tools/grpc_tools/test/BUILD.bazel
+ external/rust/cxx/BUILD
+ external/rust/cxx/demo/BUILD
+ external/rust/cxx/tests/BUILD
+ external/rust/cxx/third-party/BUILD
+ external/rust/cxx/tools/bazel/BUILD
+ external/ruy/BUILD
+ external/ruy/example/BUILD
+ external/ruy/ruy/BUILD
+ external/ruy/ruy/profiler/BUILD
+ external/ruy/third_party/BUILD
+ external/stardoc/BUILD
+ external/stardoc/stardoc/BUILD
+ external/stardoc/test/BUILD
+ external/stardoc/test/testdata/local_repository_test/BUILD
+ external/stardoc/test/testdata/same_level_file_test/BUILD
+ external/swiftshader/third_party/marl/examples/BUILD.bazel
+ external/tensorflow/BUILD
+ external/tensorflow/tensorflow/BUILD
+ external/tensorflow/tensorflow/c/BUILD
+ external/tensorflow/tensorflow/c/eager/BUILD
+ external/tensorflow/tensorflow/c/eager/parallel_device/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/plugins/gcs/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/plugins/hadoop/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/plugins/posix/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/plugins/s3/BUILD
+ external/tensorflow/tensorflow/c/experimental/filesystem/plugins/windows/BUILD
+ external/tensorflow/tensorflow/c/experimental/gradients/BUILD
+ external/tensorflow/tensorflow/c/experimental/gradients/tape/BUILD
+ external/tensorflow/tensorflow/c/experimental/grappler/BUILD
+ external/tensorflow/tensorflow/c/experimental/op_handler/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/common/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/cpp/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/cpp/golden/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/cpp/renderers/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/cpp/views/BUILD
+ external/tensorflow/tensorflow/c/experimental/ops/gen/model/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/core/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/core/ops/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/core/revived_types/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/internal/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/internal/testdata/BUILD
+ external/tensorflow/tensorflow/c/experimental/saved_model/public/BUILD
+ external/tensorflow/tensorflow/c/experimental/stream_executor/BUILD
+ external/tensorflow/tensorflow/c/experimental/stream_executor/test/BUILD
+ external/tensorflow/tensorflow/c/kernels/BUILD
+ external/tensorflow/tensorflow/cc/BUILD
+ external/tensorflow/tensorflow/cc/experimental/base/public/BUILD
+ external/tensorflow/tensorflow/cc/experimental/base/tests/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libexport/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/impl/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/mlir/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/runtime/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/runtime/core/BUILD
+ external/tensorflow/tensorflow/cc/experimental/libtf/runtime/tfrt/BUILD
+ external/tensorflow/tensorflow/cc/saved_model/BUILD
+ external/tensorflow/tensorflow/cc/saved_model/experimental/public/BUILD
+ external/tensorflow/tensorflow/cc/saved_model/experimental/tests/BUILD
+ external/tensorflow/tensorflow/cc/saved_model/python/BUILD
+ external/tensorflow/tensorflow/cc/tools/BUILD
+ external/tensorflow/tensorflow/compiler/aot/BUILD
+ external/tensorflow/tensorflow/compiler/aot/tests/BUILD
+ external/tensorflow/tensorflow/compiler/jit/BUILD
+ external/tensorflow/tensorflow/compiler/jit/kernels/BUILD
+ external/tensorflow/tensorflow/compiler/jit/ops/BUILD
+ external/tensorflow/tensorflow/compiler/jit/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/hlo/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/hlo/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/examples/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/hardwares/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/py_wrapper/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/tests/e2e/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/experimental/tac/utils/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/metrics/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/python/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/quantization/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/quantization/lite/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/quantization/tensorflow/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/quantization/tensorflow/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/quantization/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/sparsity/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/debuginfo/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/end2end/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/flatbuffer2mlir/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/mlir2exec/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/lite/tests/mlir2flatbuffer/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/python/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/python/mlir_wrapper/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/c/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/compile_mlir_util/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/graphdef2mlir/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/graphdef2mlir/batch_use_same_function/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/mlir2graphdef/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/tf_saved_model/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tensorflow/tests/tf_to_hlo_pipeline/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfjs/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfjs/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfjs/tests/e2e/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfr/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfr/examples/customization/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfr/examples/mnist/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfr/examples/pad/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfr/resources/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/benchmarks/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/jit/python_binding/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/python_tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/tests/saved_model/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tfrt/transforms/lhlo_gpu_to_tfrt_gpu/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tools/kernel_gen/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tools/kernel_gen/ir/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tools/kernel_gen/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tools/kernel_gen/tests/tf_to_kernel/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tools/kernel_gen/transforms/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tosa/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/tosa/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/xla/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/xla/experimental/conv_emitter/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/xla/tests/BUILD
+ external/tensorflow/tensorflow/compiler/mlir/xla/tests/translate/BUILD
+ external/tensorflow/tensorflow/compiler/plugin/BUILD
+ external/tensorflow/tensorflow/compiler/tests/BUILD
+ external/tensorflow/tensorflow/compiler/tf2tensorrt/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/cc/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/kernels/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/lib/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/ops/BUILD
+ external/tensorflow/tensorflow/compiler/tf2xla/python/BUILD
+ external/tensorflow/tensorflow/compiler/xla/BUILD
+ external/tensorflow/tensorflow/compiler/xla/client/BUILD
+ external/tensorflow/tensorflow/compiler/xla/client/lib/BUILD
+ external/tensorflow/tensorflow/compiler/xla/experimental/xla_sharding/BUILD
+ external/tensorflow/tensorflow/compiler/xla/pjrt/BUILD
+ external/tensorflow/tensorflow/compiler/xla/pjrt/distributed/BUILD
+ external/tensorflow/tensorflow/compiler/xla/python/BUILD
+ external/tensorflow/tensorflow/compiler/xla/python/tpu_driver/BUILD
+ external/tensorflow/tensorflow/compiler/xla/python/tpu_driver/client/BUILD
+ external/tensorflow/tensorflow/compiler/xla/python_api/BUILD
+ external/tensorflow/tensorflow/compiler/xla/rpc/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/cpu/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/cpu/tests/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/gpu/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/gpu/llvm_gpu_backend/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/gpu/tests/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/graphcycles/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/interpreter/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/llvm_ir/BUILD
+ external/tensorflow/tensorflow/compiler/xla/service/spmd/BUILD
+ external/tensorflow/tensorflow/compiler/xla/tests/BUILD
+ external/tensorflow/tensorflow/compiler/xla/tools/BUILD
+ external/tensorflow/tensorflow/compiler/xrt/BUILD
+ external/tensorflow/tensorflow/compiler/xrt/cc/BUILD
+ external/tensorflow/tensorflow/compiler/xrt/kernels/BUILD
+ external/tensorflow/tensorflow/compiler/xrt/tests/BUILD
+ external/tensorflow/tensorflow/core/BUILD
+ external/tensorflow/tensorflow/core/activity_watcher/BUILD
+ external/tensorflow/tensorflow/core/api_def/BUILD
+ external/tensorflow/tensorflow/core/api_def/base_api/BUILD
+ external/tensorflow/tensorflow/core/api_def/java_api/BUILD
+ external/tensorflow/tensorflow/core/api_def/python_api/BUILD
+ external/tensorflow/tensorflow/core/common_runtime/BUILD
+ external/tensorflow/tensorflow/core/common_runtime/device/BUILD
+ external/tensorflow/tensorflow/core/common_runtime/eager/BUILD
+ external/tensorflow/tensorflow/core/common_runtime/gpu/BUILD
+ external/tensorflow/tensorflow/core/common_runtime/pluggable_device/BUILD
+ external/tensorflow/tensorflow/core/data/BUILD
+ external/tensorflow/tensorflow/core/data/service/BUILD
+ external/tensorflow/tensorflow/core/data/service/testdata/BUILD
+ external/tensorflow/tensorflow/core/debug/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/coordination/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/eager/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/rpc/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/rpc/coordination/BUILD
+ external/tensorflow/tensorflow/core/distributed_runtime/rpc/eager/BUILD
+ external/tensorflow/tensorflow/core/example/BUILD
+ external/tensorflow/tensorflow/core/example/testdata/BUILD
+ external/tensorflow/tensorflow/core/framework/BUILD
+ external/tensorflow/tensorflow/core/framework/registration/BUILD
+ external/tensorflow/tensorflow/core/graph/BUILD
+ external/tensorflow/tensorflow/core/grappler/BUILD
+ external/tensorflow/tensorflow/core/grappler/clusters/BUILD
+ external/tensorflow/tensorflow/core/grappler/costs/BUILD
+ external/tensorflow/tensorflow/core/grappler/costs/graph_properties_testdata/BUILD
+ external/tensorflow/tensorflow/core/grappler/graph_analyzer/BUILD
+ external/tensorflow/tensorflow/core/grappler/inputs/BUILD
+ external/tensorflow/tensorflow/core/grappler/inputs/testdata/BUILD
+ external/tensorflow/tensorflow/core/grappler/optimizers/BUILD
+ external/tensorflow/tensorflow/core/grappler/optimizers/data/BUILD
+ external/tensorflow/tensorflow/core/grappler/optimizers/inference/BUILD
+ external/tensorflow/tensorflow/core/grappler/utils/BUILD
+ external/tensorflow/tensorflow/core/grappler/verifiers/BUILD
+ external/tensorflow/tensorflow/core/ir/BUILD
+ external/tensorflow/tensorflow/core/ir/tests/BUILD
+ external/tensorflow/tensorflow/core/ir/types/BUILD
+ external/tensorflow/tensorflow/core/kernels/BUILD
+ external/tensorflow/tensorflow/core/kernels/batching_util/BUILD
+ external/tensorflow/tensorflow/core/kernels/boosted_trees/BUILD
+ external/tensorflow/tensorflow/core/kernels/boosted_trees/quantiles/BUILD
+ external/tensorflow/tensorflow/core/kernels/data/BUILD
+ external/tensorflow/tensorflow/core/kernels/data/experimental/BUILD
+ external/tensorflow/tensorflow/core/kernels/data/experimental/sql/BUILD
+ external/tensorflow/tensorflow/core/kernels/fuzzing/BUILD
+ external/tensorflow/tensorflow/core/kernels/image/BUILD
+ external/tensorflow/tensorflow/core/kernels/linalg/BUILD
+ external/tensorflow/tensorflow/core/kernels/mkl/BUILD
+ external/tensorflow/tensorflow/core/kernels/mlir_generated/BUILD
+ external/tensorflow/tensorflow/core/kernels/risc/BUILD
+ external/tensorflow/tensorflow/core/kernels/risc/experimental/BUILD
+ external/tensorflow/tensorflow/core/kernels/rnn/BUILD
+ external/tensorflow/tensorflow/core/kernels/sparse/BUILD
+ external/tensorflow/tensorflow/core/kernels/special_math/BUILD
+ external/tensorflow/tensorflow/core/kernels/spectrogram_test_data/BUILD
+ external/tensorflow/tensorflow/core/lib/bfloat16/BUILD
+ external/tensorflow/tensorflow/core/lib/bmp/BUILD
+ external/tensorflow/tensorflow/core/lib/bmp/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/core/BUILD
+ external/tensorflow/tensorflow/core/lib/db/BUILD
+ external/tensorflow/tensorflow/core/lib/gif/BUILD
+ external/tensorflow/tensorflow/core/lib/gif/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/gtl/BUILD
+ external/tensorflow/tensorflow/core/lib/gtl/subtle/BUILD
+ external/tensorflow/tensorflow/core/lib/hash/BUILD
+ external/tensorflow/tensorflow/core/lib/histogram/BUILD
+ external/tensorflow/tensorflow/core/lib/io/BUILD
+ external/tensorflow/tensorflow/core/lib/io/snappy/BUILD
+ external/tensorflow/tensorflow/core/lib/jpeg/BUILD
+ external/tensorflow/tensorflow/core/lib/jpeg/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/llvm_rtti/BUILD
+ external/tensorflow/tensorflow/core/lib/lmdb/BUILD
+ external/tensorflow/tensorflow/core/lib/lmdb/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/math/BUILD
+ external/tensorflow/tensorflow/core/lib/monitoring/BUILD
+ external/tensorflow/tensorflow/core/lib/png/BUILD
+ external/tensorflow/tensorflow/core/lib/png/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/psnr/BUILD
+ external/tensorflow/tensorflow/core/lib/psnr/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/random/BUILD
+ external/tensorflow/tensorflow/core/lib/ssim/BUILD
+ external/tensorflow/tensorflow/core/lib/ssim/testdata/BUILD
+ external/tensorflow/tensorflow/core/lib/strings/BUILD
+ external/tensorflow/tensorflow/core/lib/wav/BUILD
+ external/tensorflow/tensorflow/core/nccl/BUILD
+ external/tensorflow/tensorflow/core/ops/BUILD
+ external/tensorflow/tensorflow/core/ops/compat/BUILD
+ external/tensorflow/tensorflow/core/ops/compat/ops_history_v1/BUILD
+ external/tensorflow/tensorflow/core/ops/compat/ops_history_v2/BUILD
+ external/tensorflow/tensorflow/core/platform/BUILD
+ external/tensorflow/tensorflow/core/platform/cloud/BUILD
+ external/tensorflow/tensorflow/core/platform/cloud/testdata/BUILD
+ external/tensorflow/tensorflow/core/platform/default/BUILD
+ external/tensorflow/tensorflow/core/platform/default/build_config/BUILD
+ external/tensorflow/tensorflow/core/platform/hadoop/BUILD
+ external/tensorflow/tensorflow/core/platform/profile_utils/BUILD
+ external/tensorflow/tensorflow/core/platform/s3/BUILD
+ external/tensorflow/tensorflow/core/platform/testdata/BUILD
+ external/tensorflow/tensorflow/core/platform/windows/BUILD
+ external/tensorflow/tensorflow/core/profiler/BUILD
+ external/tensorflow/tensorflow/core/profiler/builds/BUILD
+ external/tensorflow/tensorflow/core/profiler/builds/oss/BUILD
+ external/tensorflow/tensorflow/core/profiler/convert/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/advisor/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/cpu/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/gpu/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/testdata/BUILD
+ external/tensorflow/tensorflow/core/profiler/internal/tpu/BUILD
+ external/tensorflow/tensorflow/core/profiler/lib/BUILD
+ external/tensorflow/tensorflow/core/profiler/protobuf/BUILD
+ external/tensorflow/tensorflow/core/profiler/rpc/BUILD
+ external/tensorflow/tensorflow/core/profiler/rpc/client/BUILD
+ external/tensorflow/tensorflow/core/profiler/rpc/oss/BUILD
+ external/tensorflow/tensorflow/core/profiler/utils/BUILD
+ external/tensorflow/tensorflow/core/protobuf/BUILD
+ external/tensorflow/tensorflow/core/protobuf/tpu/BUILD
+ external/tensorflow/tensorflow/core/public/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/conversion/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/kernel/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/opdefs/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/runtime/BUILD
+ external/tensorflow/tensorflow/core/runtime_fallback/util/BUILD
+ external/tensorflow/tensorflow/core/summary/BUILD
+ external/tensorflow/tensorflow/core/tfrt/BUILD
+ external/tensorflow/tensorflow/core/tfrt/common/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/backends/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/backends/cpu/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/backends/gpu/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/core_runtime/BUILD
+ external/tensorflow/tensorflow/core/tfrt/eager/cpp_tests/core_runtime/BUILD
+ external/tensorflow/tensorflow/core/tfrt/fallback/BUILD
+ external/tensorflow/tensorflow/core/tfrt/gpu/BUILD
+ external/tensorflow/tensorflow/core/tfrt/run_handler_thread_pool/BUILD
+ external/tensorflow/tensorflow/core/tfrt/runtime/BUILD
+ external/tensorflow/tensorflow/core/tfrt/saved_model/BUILD
+ external/tensorflow/tensorflow/core/tfrt/saved_model/tests/BUILD
+ external/tensorflow/tensorflow/core/tfrt/tpu/BUILD
+ external/tensorflow/tensorflow/core/tfrt/utils/BUILD
+ external/tensorflow/tensorflow/core/tpu/BUILD
+ external/tensorflow/tensorflow/core/tpu/graph_rewrite/BUILD
+ external/tensorflow/tensorflow/core/tpu/kernels/BUILD
+ external/tensorflow/tensorflow/core/tpu/kernels/xla/BUILD
+ external/tensorflow/tensorflow/core/tpu/ops/BUILD
+ external/tensorflow/tensorflow/core/transforms/BUILD
+ external/tensorflow/tensorflow/core/user_ops/BUILD
+ external/tensorflow/tensorflow/core/util/BUILD
+ external/tensorflow/tensorflow/core/util/autotune_maps/BUILD
+ external/tensorflow/tensorflow/core/util/ctc/BUILD
+ external/tensorflow/tensorflow/core/util/proto/BUILD
+ external/tensorflow/tensorflow/core/util/sparse/BUILD
+ external/tensorflow/tensorflow/core/util/tensor_bundle/BUILD
+ external/tensorflow/tensorflow/core/util/tensor_bundle/testdata/BUILD
+ external/tensorflow/tensorflow/core/util/tensor_bundle/testdata/old_string_tensors/BUILD
+ external/tensorflow/tensorflow/examples/adding_an_op/BUILD
+ external/tensorflow/tensorflow/examples/label_image/BUILD
+ external/tensorflow/tensorflow/examples/multibox_detector/BUILD
+ external/tensorflow/tensorflow/examples/speech_commands/BUILD
+ external/tensorflow/tensorflow/examples/wav_to_spectrogram/BUILD
+ external/tensorflow/tensorflow/go/BUILD
+ external/tensorflow/tensorflow/java/BUILD
+ external/tensorflow/tensorflow/java/src/main/java/org/tensorflow/examples/BUILD
+ external/tensorflow/tensorflow/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/js/BUILD
+ external/tensorflow/tensorflow/lite/BUILD
+ external/tensorflow/tensorflow/lite/c/BUILD
+ external/tensorflow/tensorflow/lite/core/api/BUILD
+ external/tensorflow/tensorflow/lite/core/shims/BUILD
+ external/tensorflow/tensorflow/lite/delegates/BUILD
+ external/tensorflow/tensorflow/lite/delegates/coreml/BUILD
+ external/tensorflow/tensorflow/lite/delegates/coreml/builders/BUILD
+ external/tensorflow/tensorflow/lite/delegates/external/BUILD
+ external/tensorflow/tensorflow/lite/delegates/flex/BUILD
+ external/tensorflow/tensorflow/lite/delegates/flex/java/src/main/java/org/tensorflow/lite/flex/BUILD
+ external/tensorflow/tensorflow/lite/delegates/flex/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/lite/delegates/flex/test/BUILD
+ external/tensorflow/tensorflow/lite/delegates/flex/training/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/cl/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/cl/default/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/cl/kernels/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/cl/testing/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/default/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/selectors/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/selectors/default/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/task/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/tasks/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/tasks/special/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/testing/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/testing/feature_parity/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/testing/feature_parity/generators/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/common/transformations/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/compiler/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/converters/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/kernels/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/runtime/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/gl/workgroups/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/java/src/main/java/org/tensorflow/lite/gpu/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/metal/BUILD
+ external/tensorflow/tensorflow/lite/delegates/gpu/metal/kernels/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/builders/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/builders/tests/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/hexagon_nn/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/java/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/java/src/main/java/org/tensorflow/lite/BUILD
+ external/tensorflow/tensorflow/lite/delegates/hexagon/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/lite/delegates/nnapi/BUILD
+ external/tensorflow/tensorflow/lite/delegates/nnapi/java/src/main/java/org/tensorflow/lite/nnapi/BUILD
+ external/tensorflow/tensorflow/lite/delegates/nnapi/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/lite/delegates/utils/BUILD
+ external/tensorflow/tensorflow/lite/delegates/utils/dummy_delegate/BUILD
+ external/tensorflow/tensorflow/lite/delegates/xnnpack/BUILD
+ external/tensorflow/tensorflow/lite/examples/experimental_new_converter/BUILD
+ external/tensorflow/tensorflow/lite/examples/label_image/BUILD
+ external/tensorflow/tensorflow/lite/examples/minimal/BUILD
+ external/tensorflow/tensorflow/lite/examples/python/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/compatibility/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/configuration/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/configuration/c/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/mini_benchmark/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/mini_benchmark/metrics/BUILD
+ external/tensorflow/tensorflow/lite/experimental/acceleration/mini_benchmark/models/BUILD
+ external/tensorflow/tensorflow/lite/experimental/microfrontend/BUILD
+ external/tensorflow/tensorflow/lite/experimental/microfrontend/lib/BUILD
+ external/tensorflow/tensorflow/lite/experimental/mlir/testing/BUILD
+ external/tensorflow/tensorflow/lite/experimental/resource/BUILD
+ external/tensorflow/tensorflow/lite/g3doc/tools/BUILD
+ external/tensorflow/tensorflow/lite/internal/BUILD
+ external/tensorflow/tensorflow/lite/java/BUILD
+ external/tensorflow/tensorflow/lite/java/demo/app/src/main/BUILD
+ external/tensorflow/tensorflow/lite/java/demo/app/src/main/assets/BUILD
+ external/tensorflow/tensorflow/lite/java/jni/BUILD
+ external/tensorflow/tensorflow/lite/java/ovic/BUILD
+ external/tensorflow/tensorflow/lite/java/ovic/demo/app/BUILD
+ external/tensorflow/tensorflow/lite/java/ovic/src/testdata/BUILD
+ external/tensorflow/tensorflow/lite/java/src/main/native/BUILD
+ external/tensorflow/tensorflow/lite/java/src/test/native/BUILD
+ external/tensorflow/tensorflow/lite/java/src/testhelper/java/org/tensorflow/lite/BUILD
+ external/tensorflow/tensorflow/lite/kernels/BUILD
+ external/tensorflow/tensorflow/lite/kernels/ctc/BUILD
+ external/tensorflow/tensorflow/lite/kernels/gradient/BUILD
+ external/tensorflow/tensorflow/lite/kernels/internal/BUILD
+ external/tensorflow/tensorflow/lite/kernels/parse_example/BUILD
+ external/tensorflow/tensorflow/lite/kernels/perception/BUILD
+ external/tensorflow/tensorflow/lite/kernels/shim/BUILD
+ external/tensorflow/tensorflow/lite/kernels/shim/test_op/BUILD
+ external/tensorflow/tensorflow/lite/lib_package/BUILD
+ external/tensorflow/tensorflow/lite/nnapi/BUILD
+ external/tensorflow/tensorflow/lite/nnapi/sl/BUILD
+ external/tensorflow/tensorflow/lite/profiling/BUILD
+ external/tensorflow/tensorflow/lite/python/BUILD
+ external/tensorflow/tensorflow/lite/python/analyzer_wrapper/BUILD
+ external/tensorflow/tensorflow/lite/python/authoring/BUILD
+ external/tensorflow/tensorflow/lite/python/interpreter_wrapper/BUILD
+ external/tensorflow/tensorflow/lite/python/metrics_wrapper/BUILD
+ external/tensorflow/tensorflow/lite/python/optimize/BUILD
+ external/tensorflow/tensorflow/lite/python/testdata/BUILD
+ external/tensorflow/tensorflow/lite/python/testdata/control_flow_v1_saved_model/BUILD
+ external/tensorflow/tensorflow/lite/schema/BUILD
+ external/tensorflow/tensorflow/lite/schema/builtin_ops_header/BUILD
+ external/tensorflow/tensorflow/lite/schema/builtin_ops_list/BUILD
+ external/tensorflow/tensorflow/lite/testing/BUILD
+ external/tensorflow/tensorflow/lite/testing/kernel_test/BUILD
+ external/tensorflow/tensorflow/lite/toco/BUILD
+ external/tensorflow/tensorflow/lite/toco/graph_transformations/tests/BUILD
+ external/tensorflow/tensorflow/lite/toco/logging/BUILD
+ external/tensorflow/tensorflow/lite/toco/logging/testdata/BUILD
+ external/tensorflow/tensorflow/lite/toco/python/BUILD
+ external/tensorflow/tensorflow/lite/toco/tensorflow_graph_matching/BUILD
+ external/tensorflow/tensorflow/lite/toco/tflite/BUILD
+ external/tensorflow/tensorflow/lite/tools/BUILD
+ external/tensorflow/tensorflow/lite/tools/benchmark/BUILD
+ external/tensorflow/tensorflow/lite/tools/benchmark/android/BUILD
+ external/tensorflow/tensorflow/lite/tools/benchmark/experimental/c/BUILD
+ external/tensorflow/tensorflow/lite/tools/benchmark/experimental/firebase/android/BUILD
+ external/tensorflow/tensorflow/lite/tools/delegates/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/proto/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/stages/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/stages/utils/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/tasks/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/tasks/coco_object_detection/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/tasks/imagenet_image_classification/BUILD
+ external/tensorflow/tensorflow/lite/tools/evaluation/tasks/inference_diff/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/calibration/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/debugging/python/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/python/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/sparsity/BUILD
+ external/tensorflow/tensorflow/lite/tools/optimize/sparsity/python/BUILD
+ external/tensorflow/tensorflow/lite/tools/serialization/BUILD
+ external/tensorflow/tensorflow/lite/tools/signature/BUILD
+ external/tensorflow/tensorflow/lite/tools/strip_buffers/BUILD
+ external/tensorflow/tensorflow/lite/tools/versioning/BUILD
+ external/tensorflow/tensorflow/lite/tutorials/BUILD
+ external/tensorflow/tensorflow/python/BUILD
+ external/tensorflow/tensorflow/python/autograph/BUILD
+ external/tensorflow/tensorflow/python/autograph/converters/BUILD
+ external/tensorflow/tensorflow/python/autograph/core/BUILD
+ external/tensorflow/tensorflow/python/autograph/impl/BUILD
+ external/tensorflow/tensorflow/python/autograph/impl/testing/BUILD
+ external/tensorflow/tensorflow/python/autograph/lang/BUILD
+ external/tensorflow/tensorflow/python/autograph/operators/BUILD
+ external/tensorflow/tensorflow/python/autograph/pyct/BUILD
+ external/tensorflow/tensorflow/python/autograph/pyct/common_transformers/BUILD
+ external/tensorflow/tensorflow/python/autograph/pyct/static_analysis/BUILD
+ external/tensorflow/tensorflow/python/autograph/pyct/testing/BUILD
+ external/tensorflow/tensorflow/python/autograph/utils/BUILD
+ external/tensorflow/tensorflow/python/client/BUILD
+ external/tensorflow/tensorflow/python/compat/BUILD
+ external/tensorflow/tensorflow/python/compiler/BUILD
+ external/tensorflow/tensorflow/python/compiler/mlir/BUILD
+ external/tensorflow/tensorflow/python/compiler/tensorrt/BUILD
+ external/tensorflow/tensorflow/python/compiler/tensorrt/model_tests/BUILD
+ external/tensorflow/tensorflow/python/compiler/tensorrt/test/BUILD
+ external/tensorflow/tensorflow/python/compiler/xla/BUILD
+ external/tensorflow/tensorflow/python/data/BUILD
+ external/tensorflow/tensorflow/python/data/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/kernel_tests/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/kernel_tests/optimization/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/kernel_tests/service/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/ops/BUILD
+ external/tensorflow/tensorflow/python/data/experimental/service/BUILD
+ external/tensorflow/tensorflow/python/data/kernel_tests/BUILD
+ external/tensorflow/tensorflow/python/data/ops/BUILD
+ external/tensorflow/tensorflow/python/data/util/BUILD
+ external/tensorflow/tensorflow/python/debug/BUILD
+ external/tensorflow/tensorflow/python/debug/cli/BUILD
+ external/tensorflow/tensorflow/python/debug/examples/v1/BUILD
+ external/tensorflow/tensorflow/python/debug/examples/v2/BUILD
+ external/tensorflow/tensorflow/python/debug/lib/BUILD
+ external/tensorflow/tensorflow/python/debug/wrappers/BUILD
+ external/tensorflow/tensorflow/python/distribute/BUILD
+ external/tensorflow/tensorflow/python/distribute/cluster_resolver/BUILD
+ external/tensorflow/tensorflow/python/distribute/cluster_resolver/tpu/BUILD
+ external/tensorflow/tensorflow/python/distribute/coordinator/BUILD
+ external/tensorflow/tensorflow/python/distribute/experimental/BUILD
+ external/tensorflow/tensorflow/python/distribute/integration_test/BUILD
+ external/tensorflow/tensorflow/python/distribute/parallel_device/BUILD
+ external/tensorflow/tensorflow/python/distribute/v1/BUILD
+ external/tensorflow/tensorflow/python/dlpack/BUILD
+ external/tensorflow/tensorflow/python/eager/BUILD
+ external/tensorflow/tensorflow/python/eager/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/eager/benchmarks/resnet50/BUILD
+ external/tensorflow/tensorflow/python/eager/memory_tests/BUILD
+ external/tensorflow/tensorflow/python/estimator/BUILD
+ external/tensorflow/tensorflow/python/feature_column/BUILD
+ external/tensorflow/tensorflow/python/framework/BUILD
+ external/tensorflow/tensorflow/python/framework/experimental/BUILD
+ external/tensorflow/tensorflow/python/grappler/BUILD
+ external/tensorflow/tensorflow/python/integration_testing/BUILD
+ external/tensorflow/tensorflow/python/keras/BUILD
+ external/tensorflow/tensorflow/python/keras/api/BUILD
+ external/tensorflow/tensorflow/python/keras/applications/BUILD
+ external/tensorflow/tensorflow/python/keras/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/keras/benchmarks/keras_examples_benchmarks/BUILD
+ external/tensorflow/tensorflow/python/keras/benchmarks/layer_benchmarks/BUILD
+ external/tensorflow/tensorflow/python/keras/benchmarks/saved_model_benchmarks/BUILD
+ external/tensorflow/tensorflow/python/keras/datasets/BUILD
+ external/tensorflow/tensorflow/python/keras/distribute/BUILD
+ external/tensorflow/tensorflow/python/keras/engine/BUILD
+ external/tensorflow/tensorflow/python/keras/estimator/BUILD
+ external/tensorflow/tensorflow/python/keras/feature_column/BUILD
+ external/tensorflow/tensorflow/python/keras/initializers/BUILD
+ external/tensorflow/tensorflow/python/keras/layers/BUILD
+ external/tensorflow/tensorflow/python/keras/layers/legacy_rnn/BUILD
+ external/tensorflow/tensorflow/python/keras/layers/normalization/BUILD
+ external/tensorflow/tensorflow/python/keras/layers/preprocessing/BUILD
+ external/tensorflow/tensorflow/python/keras/layers/preprocessing/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/keras/legacy_tf_layers/BUILD
+ external/tensorflow/tensorflow/python/keras/mixed_precision/BUILD
+ external/tensorflow/tensorflow/python/keras/mixed_precision/testdata/BUILD
+ external/tensorflow/tensorflow/python/keras/optimizer_v2/BUILD
+ external/tensorflow/tensorflow/python/keras/premade/BUILD
+ external/tensorflow/tensorflow/python/keras/preprocessing/BUILD
+ external/tensorflow/tensorflow/python/keras/protobuf/BUILD
+ external/tensorflow/tensorflow/python/keras/saving/BUILD
+ external/tensorflow/tensorflow/python/keras/saving/saved_model/BUILD
+ external/tensorflow/tensorflow/python/keras/saving/utils_v1/BUILD
+ external/tensorflow/tensorflow/python/keras/tests/BUILD
+ external/tensorflow/tensorflow/python/keras/type/BUILD
+ external/tensorflow/tensorflow/python/keras/utils/BUILD
+ external/tensorflow/tensorflow/python/keras/wrappers/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/array_ops/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/boosted_trees/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/distributions/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/linalg/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/linalg/sparse/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/proto/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/random/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/signal/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/testdata/BUILD
+ external/tensorflow/tensorflow/python/kernel_tests/v1_compat_tests/BUILD
+ external/tensorflow/tensorflow/python/layers/BUILD
+ external/tensorflow/tensorflow/python/lib/BUILD
+ external/tensorflow/tensorflow/python/lib/core/BUILD
+ external/tensorflow/tensorflow/python/lib/io/BUILD
+ external/tensorflow/tensorflow/python/module/BUILD
+ external/tensorflow/tensorflow/python/ops/distributions/BUILD
+ external/tensorflow/tensorflow/python/ops/linalg/BUILD
+ external/tensorflow/tensorflow/python/ops/linalg/sparse/BUILD
+ external/tensorflow/tensorflow/python/ops/losses/BUILD
+ external/tensorflow/tensorflow/python/ops/memory_tests/BUILD
+ external/tensorflow/tensorflow/python/ops/numpy_ops/BUILD
+ external/tensorflow/tensorflow/python/ops/numpy_ops/integration_test/BUILD
+ external/tensorflow/tensorflow/python/ops/numpy_ops/integration_test/benchmarks/BUILD
+ external/tensorflow/tensorflow/python/ops/parallel_for/BUILD
+ external/tensorflow/tensorflow/python/ops/ragged/BUILD
+ external/tensorflow/tensorflow/python/ops/risc/BUILD
+ external/tensorflow/tensorflow/python/ops/signal/BUILD
+ external/tensorflow/tensorflow/python/ops/structured/BUILD
+ external/tensorflow/tensorflow/python/ops/v1_compat_tests/BUILD
+ external/tensorflow/tensorflow/python/platform/BUILD
+ external/tensorflow/tensorflow/python/profiler/BUILD
+ external/tensorflow/tensorflow/python/profiler/integration_test/BUILD
+ external/tensorflow/tensorflow/python/profiler/internal/BUILD
+ external/tensorflow/tensorflow/python/saved_model/BUILD
+ external/tensorflow/tensorflow/python/saved_model/model_utils/BUILD
+ external/tensorflow/tensorflow/python/summary/BUILD
+ external/tensorflow/tensorflow/python/summary/writer/BUILD
+ external/tensorflow/tensorflow/python/tools/BUILD
+ external/tensorflow/tensorflow/python/tools/api/generator/BUILD
+ external/tensorflow/tensorflow/python/tpu/BUILD
+ external/tensorflow/tensorflow/python/tpu/client/BUILD
+ external/tensorflow/tensorflow/python/tpu/client/pip_package/BUILD
+ external/tensorflow/tensorflow/python/tpu/experimental/BUILD
+ external/tensorflow/tensorflow/python/tpu/ops/BUILD
+ external/tensorflow/tensorflow/python/tpu/profiler/BUILD
+ external/tensorflow/tensorflow/python/tpu/profiler/pip_package/BUILD
+ external/tensorflow/tensorflow/python/training/BUILD
+ external/tensorflow/tensorflow/python/training/experimental/BUILD
+ external/tensorflow/tensorflow/python/training/saving/BUILD
+ external/tensorflow/tensorflow/python/training/tracking/BUILD
+ external/tensorflow/tensorflow/python/types/BUILD
+ external/tensorflow/tensorflow/python/user_ops/BUILD
+ external/tensorflow/tensorflow/python/util/BUILD
+ external/tensorflow/tensorflow/python/util/protobuf/BUILD
+ external/tensorflow/tensorflow/security/fuzzing/BUILD
+ external/tensorflow/tensorflow/security/fuzzing/op_fuzzing/BUILD
+ external/tensorflow/tensorflow/stream_executor/BUILD
+ external/tensorflow/tensorflow/stream_executor/cuda/BUILD
+ external/tensorflow/tensorflow/stream_executor/gpu/BUILD
+ external/tensorflow/tensorflow/stream_executor/host/BUILD
+ external/tensorflow/tensorflow/stream_executor/lib/BUILD
+ external/tensorflow/tensorflow/stream_executor/platform/BUILD
+ external/tensorflow/tensorflow/stream_executor/platform/default/BUILD
+ external/tensorflow/tensorflow/stream_executor/rocm/BUILD
+ external/tensorflow/tensorflow/stream_executor/tpu/BUILD
+ external/tensorflow/tensorflow/tools/android/inference_interface/BUILD
+ external/tensorflow/tensorflow/tools/android/test/BUILD
+ external/tensorflow/tensorflow/tools/android/test/assets/BUILD
+ external/tensorflow/tensorflow/tools/api/golden/BUILD
+ external/tensorflow/tensorflow/tools/api/lib/BUILD
+ external/tensorflow/tensorflow/tools/api/tests/BUILD
+ external/tensorflow/tensorflow/tools/benchmark/BUILD
+ external/tensorflow/tensorflow/tools/build_info/BUILD
+ external/tensorflow/tensorflow/tools/ci_build/ctpu/BUILD
+ external/tensorflow/tensorflow/tools/ci_build/gpu_build/BUILD
+ external/tensorflow/tensorflow/tools/ci_build/install/BUILD
+ external/tensorflow/tensorflow/tools/common/BUILD
+ external/tensorflow/tensorflow/tools/compatibility/BUILD
+ external/tensorflow/tensorflow/tools/compatibility/update/BUILD
+ external/tensorflow/tensorflow/tools/consistency_integration_test/BUILD
+ external/tensorflow/tensorflow/tools/def_file_filter/BUILD
+ external/tensorflow/tensorflow/tools/docs/BUILD
+ external/tensorflow/tensorflow/tools/git/BUILD
+ external/tensorflow/tensorflow/tools/graph_transforms/BUILD
+ external/tensorflow/tensorflow/tools/lib_package/BUILD
+ external/tensorflow/tensorflow/tools/mlpbtxt/BUILD
+ external/tensorflow/tensorflow/tools/optimization/BUILD
+ external/tensorflow/tensorflow/tools/pip_package/BUILD
+ external/tensorflow/tensorflow/tools/proto_text/BUILD
+ external/tensorflow/tensorflow/tools/tensorflow_builder/compat_checker/BUILD
+ external/tensorflow/tensorflow/tools/tensorflow_builder/config_detector/BUILD
+ external/tensorflow/tensorflow/tools/tensorflow_builder/config_detector/data/golden/BUILD
+ external/tensorflow/tensorflow/tools/test/BUILD
+ external/tensorflow/third_party/FP16/BUILD
+ external/tensorflow/third_party/FP16/BUILD.bazel
+ external/tensorflow/third_party/absl/BUILD
+ external/tensorflow/third_party/aws/BUILD.bazel
+ external/tensorflow/third_party/benchmark/BUILD
+ external/tensorflow/third_party/benchmark/BUILD.bazel
+ external/tensorflow/third_party/clog/BUILD
+ external/tensorflow/third_party/clog/BUILD.bazel
+ external/tensorflow/third_party/compute_library/BUILD
+ external/tensorflow/third_party/cpuinfo/BUILD
+ external/tensorflow/third_party/cpuinfo/BUILD.bazel
+ external/tensorflow/third_party/dlpack/BUILD.bazel
+ external/tensorflow/third_party/eigen3/BUILD
+ external/tensorflow/third_party/farmhash/BUILD
+ external/tensorflow/third_party/fft2d/BUILD
+ external/tensorflow/third_party/flatbuffers/BUILD.bazel
+ external/tensorflow/third_party/gemmlowp/BUILD
+ external/tensorflow/third_party/googleapis/BUILD
+ external/tensorflow/third_party/gpus/cuda/BUILD
+ external/tensorflow/third_party/gpus/rocm/BUILD
+ external/tensorflow/third_party/hadoop/BUILD
+ external/tensorflow/third_party/hexagon/BUILD
+ external/tensorflow/third_party/hwloc/BUILD
+ external/tensorflow/third_party/hwloc/BUILD.bazel
+ external/tensorflow/third_party/icu/BUILD.bazel
+ external/tensorflow/third_party/jpeg/BUILD.bazel
+ external/tensorflow/third_party/kissfft/BUILD.bazel
+ external/tensorflow/third_party/llvm/BUILD
+ external/tensorflow/third_party/llvm_openmp/BUILD
+ external/tensorflow/third_party/mkl/BUILD
+ external/tensorflow/third_party/mkl_dnn/BUILD
+ external/tensorflow/third_party/mlir/BUILD
+ external/tensorflow/third_party/opencl_headers/BUILD
+ external/tensorflow/third_party/opencl_headers/BUILD.bazel
+ external/tensorflow/third_party/pasta/BUILD.bazel
+ external/tensorflow/third_party/psimd/BUILD
+ external/tensorflow/third_party/psimd/BUILD.bazel
+ external/tensorflow/third_party/py/numpy/BUILD
+ external/tensorflow/third_party/py/numpy/tf_numpy_api/BUILD
+ external/tensorflow/third_party/remote_config/BUILD
+ external/tensorflow/third_party/ruy/BUILD
+ external/tensorflow/third_party/sobol_data/BUILD
+ external/tensorflow/third_party/sobol_data/BUILD.bazel
+ external/tensorflow/third_party/vulkan_headers/BUILD
+ external/tensorflow/third_party/vulkan_headers/BUILD.bazel
+ external/tflite-support/BUILD
+ external/tflite-support/tensorflow_lite_support/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/port/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/port/default/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/core/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/core/proto/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/text/nlclassifier/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/text/qa/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/vision/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/vision/core/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/vision/proto/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/task/vision/utils/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/text/tokenizers/BUILD
+ external/tflite-support/tensorflow_lite_support/cc/utils/BUILD
+ external/tflite-support/tensorflow_lite_support/codegen/BUILD
+ external/tflite-support/tensorflow_lite_support/codegen/python/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/kernel/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/kernel/ragged/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/kernel/ragged/py/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/kernel/sentencepiece/BUILD
+ external/tflite-support/tensorflow_lite_support/custom_ops/python/BUILD
+ external/tflite-support/tensorflow_lite_support/examples/task/text/desktop/BUILD
+ external/tflite-support/tensorflow_lite_support/examples/task/vision/desktop/BUILD
+ external/tflite-support/tensorflow_lite_support/examples/task/vision/desktop/utils/BUILD
+ external/tflite-support/tensorflow_lite_support/ios/BUILD
+ external/tflite-support/tensorflow_lite_support/ios/task/text/nlclassifier/BUILD
+ external/tflite-support/tensorflow_lite_support/ios/task/text/qa/BUILD
+ external/tflite-support/tensorflow_lite_support/ios/text/tokenizers/BUILD
+ external/tflite-support/tensorflow_lite_support/ios/utils/BUILD
+ external/tflite-support/tensorflow_lite_support/java/BUILD
+ external/tflite-support/tensorflow_lite_support/java/jni/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/core/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/text/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/text/nlclassifier/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/text/qa/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/vision/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/vision/classifier/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/vision/detector/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/java/org/tensorflow/lite/task/vision/segmenter/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/core/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/text/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/text/nlclassifier/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/text/nlclassifier/bert_nlclassifier/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/text/qa/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/vision/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/vision/classifier/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/vision/detector/BUILD
+ external/tflite-support/tensorflow_lite_support/java/src/native/task/vision/segmenter/BUILD
+ external/tflite-support/tensorflow_lite_support/metadata/BUILD
+ external/tflite-support/tensorflow_lite_support/metadata/cc/BUILD
+ external/tflite-support/tensorflow_lite_support/metadata/cc/python/BUILD
+ external/tflite-support/tensorflow_lite_support/metadata/flatbuffers_lib/BUILD
+ external/tflite-support/tensorflow_lite_support/tools/BUILD
+ external/tflite-support/tensorflow_lite_support/tools/pip_package/BUILD
+ external/tflite-support/third_party/BUILD
+ external/tflite-support/third_party/android/BUILD
+ external/tflite-support/third_party/fft2d/BUILD
+ external/tflite-support/third_party/flatbuffers/BUILD
+ external/tflite-support/third_party/flatbuffers/BUILD.bazel
+ external/tflite-support/third_party/gflags/BUILD
+ external/tflite-support/third_party/py/BUILD
+ external/tflite-support/third_party/python_runtime/BUILD
+ external/tflite-support/third_party/tensorflow/BUILD
+ external/tflite-support/third_party/toolchains/java/BUILD
+ external/tinyalsa_new/BUILD
+ external/webrtc/third_party/abseil-cpp/absl/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/algorithm/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/base/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/container/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/debugging/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/flags/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/functional/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/hash/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/memory/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/meta/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/numeric/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/random/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/random/internal/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/status/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/strings/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/synchronization/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/time/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/time/internal/cctz/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/types/BUILD.bazel
+ external/webrtc/third_party/abseil-cpp/absl/utility/BUILD.bazel
+ external/wycheproof/BUILD
+ prebuilts/clang/host/linux-x86/clang-r416183b/BUILD.bazel
+ prebuilts/clang/host/linux-x86/clang-r416183c/BUILD.bazel
+ prebuilts/clang/host/linux-x86/clang-r428724/BUILD.bazel
+ prebuilts/jdk/jdk11/linux-x86/BUILD
+ prebuilts/misc/linux-x86/libufdt/BUILD.bazel
+Both 'out/soong/bp2build/prebuilts/build-tools/BUILD.bazel' and 'prebuilts/build-tools/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/prebuilts/build-tools/BUILD.bazel'
+Both 'out/soong/bp2build/prebuilts/clang/host/linux-x86/BUILD.bazel' and 'prebuilts/clang/host/linux-x86/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/prebuilts/clang/host/linux-x86/BUILD.bazel'
+Both 'out/soong/bp2build/system/tools/mkbootimg/BUILD.bazel' and 'system/tools/mkbootimg/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/system/tools/mkbootimg/BUILD.bazel'
+Both 'out/soong/bp2build/device/generic/vulkan-cereal/third-party/astc-codec/src/decoder/BUILD.bazel' and 'device/generic/vulkan-cereal/third-party/astc-codec/src/decoder/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/device/generic/vulkan-cereal/third-party/astc-codec/src/decoder/BUILD.bazel'
+Both 'out/soong/bp2build/device/generic/vulkan-cereal/third-party/astc-codec/BUILD.bazel' and 'device/generic/vulkan-cereal/third-party/astc-codec/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/device/generic/vulkan-cereal/third-party/astc-codec/BUILD.bazel'
+Both 'out/soong/bp2build/external/google-benchmark/BUILD.bazel' and 'external/google-benchmark/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/google-benchmark/BUILD.bazel'
+Both 'out/soong/bp2build/external/libtextclassifier/abseil-cpp/BUILD.bazel' and 'external/libtextclassifier/abseil-cpp/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/libtextclassifier/abseil-cpp/BUILD.bazel'
+Both 'out/soong/bp2build/external/FXdiv/BUILD.bazel' and 'external/FXdiv/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/FXdiv/BUILD.bazel'
+Both 'out/soong/bp2build/external/googletest/BUILD.bazel' and 'external/googletest/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/googletest/BUILD.bazel'
+Both 'out/soong/bp2build/external/googletest/googlemock/test/BUILD.bazel' and 'external/googletest/googlemock/test/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/googletest/googlemock/test/BUILD.bazel'
+Both 'out/soong/bp2build/external/googletest/googletest/test/BUILD.bazel' and 'external/googletest/googletest/test/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/googletest/googletest/test/BUILD.bazel'
+Both 'out/soong/bp2build/external/abseil-cpp/BUILD.bazel' and 'external/abseil-cpp/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/abseil-cpp/BUILD.bazel'
+Both 'out/soong/bp2build/external/swiftshader/third_party/marl/BUILD.bazel' and 'external/swiftshader/third_party/marl/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/swiftshader/third_party/marl/BUILD.bazel'
+Both 'out/soong/bp2build/external/swiftshader/third_party/SPIRV-Tools/BUILD.bazel' and 'external/swiftshader/third_party/SPIRV-Tools/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/swiftshader/third_party/SPIRV-Tools/BUILD.bazel'
+Both 'out/soong/bp2build/external/swiftshader/third_party/SPIRV-Headers/BUILD.bazel' and 'external/swiftshader/third_party/SPIRV-Headers/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/swiftshader/third_party/SPIRV-Headers/BUILD.bazel'
+Both 'out/soong/bp2build/external/deqp-deps/glslang/BUILD.bazel' and 'external/deqp-deps/glslang/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/deqp-deps/glslang/BUILD.bazel'
+Both 'out/soong/bp2build/external/deqp-deps/SPIRV-Headers/BUILD.bazel' and 'external/deqp-deps/SPIRV-Headers/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/deqp-deps/SPIRV-Headers/BUILD.bazel'
+Both 'out/soong/bp2build/external/deqp-deps/SPIRV-Tools/BUILD.bazel' and 'external/deqp-deps/SPIRV-Tools/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/deqp-deps/SPIRV-Tools/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/protobuf/BUILD.bazel' and 'external/grpc-grpc-java/protobuf/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/protobuf/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/okhttp/BUILD.bazel' and 'external/grpc-grpc-java/okhttp/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/okhttp/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/compiler/BUILD.bazel' and 'external/grpc-grpc-java/compiler/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/compiler/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/context/BUILD.bazel' and 'external/grpc-grpc-java/context/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/context/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/BUILD.bazel' and 'external/grpc-grpc-java/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/auth/BUILD.bazel' and 'external/grpc-grpc-java/auth/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/auth/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/core/BUILD.bazel' and 'external/grpc-grpc-java/core/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/core/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/testing/BUILD.bazel' and 'external/grpc-grpc-java/testing/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/testing/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/stub/BUILD.bazel' and 'external/grpc-grpc-java/stub/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/stub/BUILD.bazel'
+Both 'out/soong/bp2build/external/grpc-grpc-java/protobuf-lite/BUILD.bazel' and 'external/grpc-grpc-java/protobuf-lite/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/grpc-grpc-java/protobuf-lite/BUILD.bazel'
+Both 'out/soong/bp2build/external/XNNPACK/BUILD.bazel' and 'external/XNNPACK/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/XNNPACK/BUILD.bazel'
+Both 'out/soong/bp2build/external/pthreadpool/BUILD.bazel' and 'external/pthreadpool/BUILD.bazel' exist, symlinking the former to 'out/soong/workspace/external/pthreadpool/BUILD.bazel'
+ 3 targets
+ 2 targets
+ 3 targets
+ 6 targets
+ 9 targets
+ 44 targets
+ 10 targets
+ 15 targets
+ 22 targets
+ 13 targets
+ 41 targets
+ 2 targets
+ 1 targets
+[bp2build] Generated 171 total BUILD targets and included 4 handcrafted BUILD targets from 42693 Android.bp modules.
+[ 99% 147/148] test android/soong/sdk
+[100% 148/148] test android/soong/apex
+
+[0;32m#### build completed successfully (44 seconds) ####[00m
+
+all_kernel_uapi_headers
+android_filesystem_config_header
+apex.tzdata.key
+apex_icu_tzdata.dat
+apex_telephonylookup.xml
+apex_tz_version
+apex_tzdata
+apex_tzlookup.xml
+bionic-generate-version-script
+bionic-gensyscalls
+bionic_libc_platform_headers
+build.bazel.examples.apex.minimal
+build.bazel.examples.apex.minimal-file_contexts
+build.bazel.examples.apex.minimal.certificate
+build.bazel.examples.apex.minimal.key
+build.bazel.examples.apex.minimal_dummy_cc_lib
+build.bazel.examples.apex.minimal_dummy_named_prebuilt_etc
+build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir
+build.bazel.examples.apex.minimal_dummy_unnamed_prebuilt_etc
+com.android.runtime.certificate
+com.android.runtime.key
+com.android.tzdata
+com.android.tzdata-androidManifest
+com.android.tzdata.certificate
+crtbegin_dynamic
+crtbegin_so
+crtbegin_static
+crtbrand
+crtend_android
+crtend_so
+generate_app_zygote_blocklist
+generated_android_ids
+genfunctosyscallnrs
+genseccomp
+gwp_asan
+gwp_asan_headers
+icu_overlay-art-test-tzdata
+kernel_input_headers
+ld-android
+ldd
+libarm-optimized-routines-math
+libarm-optimized-routines-string
+libasync_safe
+libasync_safe_headers
+libbase_headers
+libc
+libc++abi
+libc++demangle
+libc.arm.map
+libc.arm64.map
+libc.x86.map
+libc.x86_64.map
+libc_aeabi
+libc_bionic
+libc_bionic_ndk
+libc_bionic_systrace
+libc_bootstrap
+libc_common
+libc_common_shared
+libc_common_static
+libc_dns
+libc_dynamic_dispatch
+libc_fortify
+libc_freebsd
+libc_freebsd_large_stack
+libc_gdtoa
+libc_headers
+libc_init_dynamic
+libc_init_static
+libc_jemalloc_wrapper
+libc_llndk_headers
+libc_netbsd
+libc_nomalloc
+libc_nopthread
+libc_openbsd
+libc_openbsd_large_stack
+libc_openbsd_ndk
+libc_pthread
+libc_sources_shared
+libc_sources_shared_arm
+libc_sources_static
+libc_static_dispatch
+libc_syscalls
+libc_tzcode
+libc_unwind_static
+libcutils_headers
+libdl
+libdl.arm.map
+libdl.arm64.map
+libdl.x86.map
+libdl.x86_64.map
+libdl_android
+libdl_static
+libjemalloc5
+libjemalloc5_jet
+liblog_headers
+libm
+libm.arm.map
+libm.arm64.map
+libm.x86.map
+libm.x86_64.map
+libpropertyinfoparser
+libscudo
+libscudo_for_testing
+libseccomp_gen_syscall_nrs_arm
+libseccomp_gen_syscall_nrs_arm64
+libseccomp_gen_syscall_nrs_x86
+libseccomp_gen_syscall_nrs_x86_64
+libstdc++
+libstdc++.arm.map
+libstdc++.arm64.map
+libstdc++.x86.map
+libstdc++.x86_64.map
+libsystemproperties
+linker_reloc_bench_headers
+linker_sources
+linker_sources_arm
+linker_sources_arm64
+linker_sources_x86
+linker_sources_x86_64
+note_memtag_heap_async
+note_memtag_heap_sync
+prebuilt_libclang_rt.builtins-aarch64-android
+prebuilt_libclang_rt.builtins-arm-android
+prebuilt_libclang_rt.builtins-i686-android
+prebuilt_libclang_rt.builtins-x86_64-android
+syscalls-arm.S
+syscalls-arm64.S
+syscalls-x86.S
+syscalls-x86_64.S
+telephonylookup.xml-art-test-tzdata
+tz_version-art-test-tzdata
+tzdata-art-test-tzdata
+tzlookup.xml-art-test-tzdata
