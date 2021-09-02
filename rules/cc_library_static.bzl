@@ -6,7 +6,8 @@ _bionic_targets = ["//bionic/libc", "//bionic/libdl", "//bionic/libm"]
 _system_dynamic_deps_defaults = select({
     constants.ArchVariantToConstraints["linux_bionic"]: _bionic_targets,
     constants.ArchVariantToConstraints["android"]: _bionic_targets,
-    "//conditions:default": []})
+    "//conditions:default": [],
+})
 
 def cc_library_static(
         name,
@@ -97,9 +98,10 @@ def cc_library_static(
 # may expect they are depending directly on a target which generates linker inputs,
 # as opposed to a proxy target which is a level of indirection to such a target.
 def _combine_and_own(ctx, old_owner_labels, cc_infos):
-    combined_info = cc_common.merge_cc_infos(cc_infos=cc_infos)
+    combined_info = cc_common.merge_cc_infos(cc_infos = cc_infos)
 
     objects_to_link = []
+
     # This is not ideal, as it flattens a depset.
     for old_linker_input in combined_info.linking_context.linker_inputs.to_list():
         if old_linker_input.owner in old_owner_labels:
@@ -107,6 +109,7 @@ def _combine_and_own(ctx, old_owner_labels, cc_infos):
             # The objects will be recombined into a single linker input.
             for lib in old_linker_input.libraries:
                 objects_to_link.extend(lib.objects)
+
     # whole archive deps are unlike regular deps: The objects in their linker inputs are used
     # for the archive output of this rule.
     for whole_dep in ctx.attr.whole_archive_deps:
@@ -170,7 +173,6 @@ def _link_archive(ctx, objects):
     args.add_all(command_line)
     args.add_all(objects)
 
-
     ctx.actions.run(
         executable = archiver_path,
         arguments = [args],
@@ -183,8 +185,8 @@ def _link_archive(ctx, objects):
         outputs = [output_file],
     )
 
-    cc_info = cc_common.merge_cc_infos(cc_infos = [dep[CcInfo] for dep in ctx.attr.deps]  +
-        [CcInfo(compilation_context = compilation_context, linking_context = linking_context)])
+    cc_info = cc_common.merge_cc_infos(cc_infos = [dep[CcInfo] for dep in ctx.attr.deps] +
+                                                  [CcInfo(compilation_context = compilation_context, linking_context = linking_context)])
     return [
         DefaultInfo(files = depset([output_file])),
         cc_info,

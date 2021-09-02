@@ -6,7 +6,7 @@ def cc_library_headers(
         deps = [],
         hdrs = [],
         includes = [],
-        native_bridge_supported = False, # TODO: not supported yet.
+        native_bridge_supported = False,  # TODO: not supported yet.
         **kwargs):
     "Bazel macro to correspond with the cc_library_headers Soong module."
 
@@ -21,4 +21,3 @@ def cc_library_headers(
         use_libcrt = False,
         **kwargs
     )
-
