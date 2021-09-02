@@ -1,4 +1,5 @@
 load("//build/bazel/rules:cc_library_static.bzl", "cc_library_static")
+#load("//build/bazel/rules:cc_library_shared.bzl", "cc_library_shared")
 
 def cc_library_headers(
         name,
@@ -6,7 +7,7 @@ def cc_library_headers(
         deps = [],
         hdrs = [],
         includes = [],
-        native_bridge_supported = False, # TODO: not supported yet.
+        native_bridge_supported = False,  # TODO: not supported yet.
         **kwargs):
     "Bazel macro to correspond with the cc_library_headers Soong module."
 
@@ -22,3 +23,4 @@ def cc_library_headers(
         **kwargs
     )
 
+    # TODO(alexmarquez): cc_library_shared
