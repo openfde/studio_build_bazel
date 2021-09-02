@@ -239,6 +239,7 @@ def _get_includes_paths(ctx, package_relative_dirs):
     for rel_dir in package_relative_dirs:
         execution_rel_dir = ctx.label.package + "/" + rel_dir
         execution_relative_dirs.append(execution_rel_dir)
+
         # to support generated files, we also need to export includes relatives to the bin directory
         execution_relative_dirs.append(ctx.bin_dir.path + "/" + execution_rel_dir)
     return execution_relative_dirs
@@ -265,7 +266,7 @@ def _cc_includes_impl(ctx):
 _cc_includes = rule(
     implementation = _cc_includes_impl,
     attrs = {
-        "export_includes": attr.string_list(doc = "Package-relative list of search paths for headers, usually passed with -I" ),
+        "export_includes": attr.string_list(doc = "Package-relative list of search paths for headers, usually passed with -I"),
         "export_system_includes": attr.string_list(doc = "Package-relative list of search paths for headers, usually passed with -isystem"),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
