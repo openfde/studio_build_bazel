@@ -1,14 +1,14 @@
 load(":cc_library_static.bzl", "cc_library_static")
-load("@rules_cc//examples:experimental_cc_shared_library.bzl", "CcSharedLibraryInfo", "cc_shared_library")
+load(":cc_library_shared.bzl", "cc_library_shared")
 load(":stripped_shared_library.bzl", "stripped_shared_library")
 load(":generate_toc.bzl", "shared_library_toc")
 
 def _add_lists_defaulting_to_none(a, b):
     """Adds two lists a and b, but is well behaved with a `None` default."""
     if a == None:
-      return b
+        return b
     if b == None:
-      return a
+        return a
     return a + b
 
 def cc_library(
@@ -34,12 +34,12 @@ def cc_library(
         user_link_flags = [],
         version_script = None,
         strip = {},
-        shared = {}, # attributes for the shared target
-        static = {}, # attributes for the static target
+        shared = {},  # attributes for the shared target
+        static = {},  # attributes for the static target
         **kwargs):
-    static_name = name + "_bp2build_cc_library_static"
-    shared_name = name + "_bp2build_cc_library_shared"
-    shared_root_name = name + "_bp2build_cc_library_shared_root"
+    static_name = get_static_name(name)
+    shared_name = get_shared_name(name)
+    shared_root_name = get_shared_root_name(name)
 
     features = []
     if not use_libcrt:
@@ -62,8 +62,10 @@ def cc_library(
         whole_archive_deps = whole_archive_deps + static.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + static.get("static_deps", []),
         dynamic_deps = dynamic_deps + static.get("dynamic_deps", []),
-        system_dynamic_deps = _add_lists_defaulting_to_none(system_dynamic_deps,
-                                                            static.get("system_dynamic_deps", None)),
+        system_dynamic_deps = _add_lists_defaulting_to_none(
+            system_dynamic_deps,
+            static.get("system_dynamic_deps", None),
+        ),
         deps = deps,
         features = features,
     )
@@ -87,8 +89,10 @@ def cc_library(
         whole_archive_deps = whole_archive_deps + shared.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + shared.get("static_deps", []),
         dynamic_deps = dynamic_deps + shared.get("dynamic_deps", []),
-        system_dynamic_deps = _add_lists_defaulting_to_none(system_dynamic_deps,
-                                                            shared.get("system_dynamic_deps", None)),
+        system_dynamic_deps = _add_lists_defaulting_to_none(
+            system_dynamic_deps,
+            shared.get("system_dynamic_deps", None),
+        ),
         deps = deps,
         features = features,
     )
@@ -107,22 +111,11 @@ def cc_library(
         features = features,
     )
 
-    stripped_shared_library(
-        name = shared_name,
-        src = shared_name + "_unstripped",
-        **strip,
-    )
-
-    shared_library_toc(
-        name = shared_name + "_toc",
-        src = shared_name,
-    )
-
     _cc_library_proxy(
         name = name,
         static = static_name,
         shared = shared_name,
-        table_of_contents = shared_name + "_toc",
+        table_of_contents = get_toc_name(name),
     )
 
 # Returns a cloned copy of the given CcInfo object, except that all linker inputs
@@ -133,12 +126,14 @@ def cc_library(
 # as opposed to a proxy target which is a level of indirection to such a target.
 def _claim_ownership(ctx, old_owner_label, ccinfo):
     linker_inputs = []
+
     # This is not ideal, as it flattens a depset.
     for old_linker_input in ccinfo.linking_context.linker_inputs.to_list():
         if old_linker_input.owner == old_owner_label:
             new_linker_input = cc_common.create_linker_input(
                 owner = ctx.label,
-                libraries = depset(direct = old_linker_input.libraries))
+                libraries = depset(direct = old_linker_input.libraries),
+            )
             linker_inputs.append(new_linker_input)
         else:
             linker_inputs.append(old_linker_input)
