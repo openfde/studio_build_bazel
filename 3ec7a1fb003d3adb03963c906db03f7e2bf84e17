@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3cb373_fc2deec1",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-03T17:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a637421_1d2e5c8b",
+      "revId": "3ec7a1fb003d3adb03963c906db03f7e2bf84e17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f3001f9_cabe080b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-02T23:15:11Z",
       "side": 1,
       "message": "Consider keeping and using cc_library_static instead of moving to to _common. I suspect you\u0027re going to need a full static library under the hood for a shared library root.",
+      "revId": "3ec7a1fb003d3adb03963c906db03f7e2bf84e17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7713c2_d3aec717",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-03T17:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3001f9_cabe080b",
       "revId": "3ec7a1fb003d3adb03963c906db03f7e2bf84e17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
