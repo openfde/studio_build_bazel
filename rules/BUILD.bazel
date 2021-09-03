@@ -1,1 +1,2 @@
-exports_files(["lunch.bzl"])
+exports_files(["lunch.bzl", "tf_test_executable.sh.template"])
+package(default_visibility = ["//visibility:public"])
