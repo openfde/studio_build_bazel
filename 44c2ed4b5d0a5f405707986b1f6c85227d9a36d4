@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d80bbe_a71b147e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-09-06T16:31:28Z",
+      "side": 1,
+      "message": "@Jin: Can I haz another +2 for the additional line that replaced the last use of GENERATE_BAZEL_FILES\u003dtrue ?",
+      "revId": "44c2ed4b5d0a5f405707986b1f6c85227d9a36d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
