@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb353a9_7ad472f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-06T14:18:35Z",
+      "side": 1,
+      "message": "I think you\u0027re also missing https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d14;drc\u003d8d7eb4d8901bf9671be1dbeebaa51673d36bcd3f?",
+      "revId": "52b68fb3844fd68c3dd89e137841baecbf0a9085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
