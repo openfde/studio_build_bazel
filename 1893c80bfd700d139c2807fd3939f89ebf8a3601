@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7f416b_3adcc5a9",
+        "filename": "rules/cc_library_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c19b9e5e_6874eaa4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2fad5f0_5a549bc7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-07T18:20:51Z",
       "side": 1,
       "message": "these are implementation details -- we shouldn\u0027t need to expose these",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8afdb3_2b2d4d45",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2fad5f0_5a549bc7",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a50af8a_44d7cb48",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "full_cc_library used its dynamic_deps for the static root, and then `dynamic_deps + shared.get(\"dynamic_deps\", [])` for just the shared library\u0027s dynamic_deps. This is recreated in full_cc_library by splitting out the `root_dynamic_deps` (the first case) from the \"normal\" `dynamic_deps` (the second case, adding from `shared.get`).",
+      "parentUuid": "6ad448b4_de95effc",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93f41964_6f57a59f",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 9
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-07T18:20:51Z",
       "side": 1,
       "message": "typical static deps are handled via the deps put into the static root, we don\u0027t need to expose static_deps of cc_shared_library",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 78
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bc3bc1_11917ff8",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93f41964_6f57a59f",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-07T18:20:51Z",
       "side": 1,
       "message": "we also don\u0027t need to expose roots attribute of cc_shared_library",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27200485_8fdf5d78",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2302801a_a7fee25e",
       "range": {
         "startLine": 52,
         "startChar": 8,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "673660f6_81dc0041",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "I\u0027ll check again to see which one it was, but it\u0027s an auto-generated use of cc_library_shared including the superfluous `linkstatic`.",
+      "parentUuid": "e3deb4b9_60abc293",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c231f0b_f5b96c6f",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 9
@@ -169,6 +313,30 @@
       "writtenOn": "2021-09-07T18:20:51Z",
       "side": 1,
       "message": "in general, we want a macro to have a single output -- similar to full_cc_library we\u0027ll want to combine the shared library and toc\n\nthis should also let us remove the use of toc_name in full_cc_library, which requires cc_library to know about the implementation details rather than our interface",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72c0c0dd_0f2b8b63",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "full_cc_library uses the toc in `_cc_library_proxy_impl` as part of collecting `files` for `depset` and `runfiles`. As this is core agglomerative cc_library-specific functionality, I was unsure how best to pull that out too to make cc_library_shared more standalone wrt integrating the toc.",
+      "parentUuid": "1c231f0b_f5b96c6f",
       "range": {
         "startLine": 122,
         "startChar": 4,
@@ -196,6 +364,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f29fdc0_fdba55a7",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6fd4dcc8_156c3a09",
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eed9e69_be894156",
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb35ed58_c055a066",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8eed9e69_be894156",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c1ff94e_d6f0ba4c",
@@ -232,6 +442,30 @@
       "writtenOn": "2021-09-07T18:20:51Z",
       "side": 1,
       "message": "this is dropping\n\n`+ shared.get(\"dynamic_deps\", [])`",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc86bee_679b0fdc",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:25:43Z",
+      "side": 1,
+      "message": "It\u0027s not; it\u0027s passed in as normal `dynamic_deps`. See the thread above about line 41.",
+      "parentUuid": "7c1ff94e_d6f0ba4c",
       "range": {
         "startLine": 86,
         "startChar": 8,
