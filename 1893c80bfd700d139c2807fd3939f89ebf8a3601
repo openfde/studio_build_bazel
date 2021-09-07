@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd4361fc_a19ea5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T21:33:27Z",
+      "side": 1,
+      "message": "Can you please upload your changes when you respond to comments? It makes it difficult to review changes otherwise.",
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c19b9e5e_6874eaa4",
         "filename": "rules/cc_library_common.bzl",
         "patchSetId": 9
@@ -149,6 +166,30 @@
       "side": 1,
       "message": "full_cc_library used its dynamic_deps for the static root, and then `dynamic_deps + shared.get(\"dynamic_deps\", [])` for just the shared library\u0027s dynamic_deps. This is recreated in full_cc_library by splitting out the `root_dynamic_deps` (the first case) from the \"normal\" `dynamic_deps` (the second case, adding from `shared.get`).",
       "parentUuid": "6ad448b4_de95effc",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471905c7_abec88fb",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T21:33:27Z",
+      "side": 1,
+      "message": "They both use the `shared` parameter: https://cs.android.com/android/_/android/platform/build/bazel/+/44c2ed4b5d0a5f405707986b1f6c85227d9a36d4:rules/full_cc_library.bzl;l\u003d89,104;drc\u003d08ff762b642f3d138f528166f9b745fd1488850e\n\nThose two lines are identical in the codebase today and equivalent to what you\u0027re trying to accomplish, why are they different now?",
+      "parentUuid": "4a50af8a_44d7cb48",
       "range": {
         "startLine": 41,
         "startChar": 7,
@@ -349,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd729a0_44b01239",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T21:33:27Z",
+      "side": 1,
+      "message": "We need to create a similar rule that will combine just the cc_shared_library and toc outputs.\n\nYou should be able to create a new rule (https://docs.bazel.build/versions/main/skylark/rules.html) similar to _cc_library_proxy, with the shared library and toc aspects, you\u0027ll need CcInfo from the static root to ensure that includes get propagated. You\u0027ll want to rely on that output in the full_cc_library _cc_library_proxy instead.\n\nFeel free to reach out to Chris/myself if you need more info.",
+      "parentUuid": "72c0c0dd_0f2b8b63",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6fd4dcc8_156c3a09",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 9
@@ -490,6 +555,30 @@
       "side": 1,
       "message": "Sorry; line 41 of cc_library_shared.bzl",
       "parentUuid": "ddc86bee_679b0fdc",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47298110_5c19a169",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T21:33:27Z",
+      "side": 1,
+      "message": "In the Base patch and the codebase today, both the shared root cc_library_static and the cc_shared_library have the same line:\n\n`dynamic_deps \u003d dynamic_deps + shared.get(\"dynamic_deps\", []),`\n\nhttps://cs.android.com/android/_/android/platform/build/bazel/+/44c2ed4b5d0a5f405707986b1f6c85227d9a36d4:rules/full_cc_library.bzl;l\u003d89,104;drc\u003d08ff762b642f3d138f528166f9b745fd1488850e",
+      "parentUuid": "08be63ce_690976cd",
       "range": {
         "startLine": 86,
         "startChar": 8,
