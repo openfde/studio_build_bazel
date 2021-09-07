@@ -16,6 +16,230 @@
       "message": "Paired with its other CL. Unsure whether this should have its own tests as well.",
       "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19b9e5e_6874eaa4",
+        "filename": "rules/cc_library_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "this whole file is splitting out functions that are only used in one place -- on the principle of go/yagni, we should defer this type of change until they become necessary rather than in case they are necessary",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fad5f0_5a549bc7",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "these are implementation details -- we shouldn\u0027t need to expose these",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad448b4_de95effc",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "why is this named root_dynamic_deps? dynamic_deps should be the same value between the root cc_library_static and cc_shared_library -- that\u0027s how it currently operates in full_cc_library as well.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f41964_6f57a59f",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "typical static deps are handled via the deps put into the static root, we don\u0027t need to expose static_deps of cc_shared_library",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 78
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2302801a_a7fee25e",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "we also don\u0027t need to expose roots attribute of cc_shared_library",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3deb4b9_60abc293",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "let\u0027s not convert it via bp2build or include it as an argument in that case?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c231f0b_f5b96c6f",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "in general, we want a macro to have a single output -- similar to full_cc_library we\u0027ll want to combine the shared library and toc\n\nthis should also let us remove the use of toc_name in full_cc_library, which requires cc_library to know about the implementation details rather than our interface",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fd4dcc8_156c3a09",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "The changes in this file are tangential to the goal of this CL -- let\u0027s keep this CL focused on supporting cc shared libraries in Bazel",
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eed9e69_be894156",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "shouldn\u0027t need to pass this in -- full_cc_library doesn\u0027t depend on the shared_root_name",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1ff94e_d6f0ba4c",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-07T18:20:51Z",
+      "side": 1,
+      "message": "this is dropping\n\n`+ shared.get(\"dynamic_deps\", [])`",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
