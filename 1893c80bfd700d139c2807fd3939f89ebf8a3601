@@ -474,6 +474,30 @@
       },
       "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08be63ce_690976cd",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-07T19:34:04Z",
+      "side": 1,
+      "message": "Sorry; line 41 of cc_library_shared.bzl",
+      "parentUuid": "ddc86bee_679b0fdc",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
