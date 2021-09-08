@@ -74,6 +74,7 @@ build --define=android_incremental_dexing_tool=d8_dexbuilder
 build --define=android_dexmerger_tool=d8_dexmerger
 build --nouse_workers_with_dexbuilder
 build --fat_apk_cpu=k8
+build --javacopt='-Xep:ArrayToString:OFF'
 
 # Developer instance for result storage. This only works if you have access
 # to the Bazel GCP project. Follow the GCP gcloud client's auth instructions to
