@@ -383,6 +383,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef078e05_2efedfe8",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-08T19:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673660f6_81dc0041",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 27
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c231f0b_f5b96c6f",
@@ -444,6 +468,30 @@
       "side": 1,
       "message": "We need to create a similar rule that will combine just the cc_shared_library and toc outputs.\n\nYou should be able to create a new rule (https://docs.bazel.build/versions/main/skylark/rules.html) similar to _cc_library_proxy, with the shared library and toc aspects, you\u0027ll need CcInfo from the static root to ensure that includes get propagated. You\u0027ll want to rely on that output in the full_cc_library _cc_library_proxy instead.\n\nFeel free to reach out to Chris/myself if you need more info.",
       "parentUuid": "72c0c0dd_0f2b8b63",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "1893c80bfd700d139c2807fd3939f89ebf8a3601",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d85f251_ec79b443",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-08T19:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd729a0_44b01239",
       "range": {
         "startLine": 122,
         "startChar": 4,
