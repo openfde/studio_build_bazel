@@ -22,6 +22,81 @@
       },
       "revId": "4448953a52cbde1b5941b331284a17cf1451527e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86dab51_17878c0a",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-09T18:51:03Z",
+      "side": 1,
+      "message": "I think this is good naming. :)",
+      "parentUuid": "346a44d8_d0ed8e2d",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 36
+      },
+      "revId": "4448953a52cbde1b5941b331284a17cf1451527e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9269d2c4_860960bf",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-09T18:51:03Z",
+      "side": 1,
+      "message": "Does this not override the last assignment?",
+      "revId": "4448953a52cbde1b5941b331284a17cf1451527e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa36224b_0c790ea6",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-09T18:51:03Z",
+      "side": 1,
+      "message": "comment that this is needed for generated files",
+      "revId": "4448953a52cbde1b5941b331284a17cf1451527e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40766b9d_c389bc5b",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-09T18:51:03Z",
+      "side": 1,
+      "message": "We should document this extensively 😊",
+      "revId": "4448953a52cbde1b5941b331284a17cf1451527e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
