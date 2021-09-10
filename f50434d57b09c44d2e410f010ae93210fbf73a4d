@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548eddbe_1cf0ca5b",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-10T15:31:22Z",
+      "side": 1,
+      "message": "Can you document this set? Are we expected to add to this set over time?",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffaa4ad_2a88217d",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-10T15:31:22Z",
+      "side": 1,
+      "message": "Is there a document that describes the design here? I\u0027m a bit confused as to what generates converted.txt and what\u0027s expected there.",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f52c67_0241051e",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-10T15:31:22Z",
+      "side": 1,
+      "message": "This conditional is difficult to grok",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
