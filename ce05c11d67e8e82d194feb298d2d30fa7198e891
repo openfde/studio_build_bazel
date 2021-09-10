@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed4f1e7_1ade3dfc",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-10T17:53:46Z",
+      "side": 1,
+      "message": "I\u0027m familiar with this pattern, though mine generally look more like:\n`print(\"\u0026\u0026\u0026\u0026\", ctx.label, local_includes, \"abs\", absolute_includes)`\n;)",
+      "revId": "ce05c11d67e8e82d194feb298d2d30fa7198e891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
