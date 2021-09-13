@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffc36df_a6f2d5ab",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-13T04:40:32Z",
+      "side": 1,
+      "message": "Done, and it depends. This set doesn\u0027t mean types that shouldn\u0027t be converted -- they just represent types that we omit from the report or graph for brevity/conciseness. e.g. We aren\u0027t looking at converting license types now, since they\u0027re orthogonal, so no need to generate them in the report.",
+      "parentUuid": "548eddbe_1cf0ca5b",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ffaa4ad_2a88217d",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e260f2e_b5f0a5fa",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-13T04:40:32Z",
+      "side": 1,
+      "message": "Yes: https://docs.google.com/document/d/16Wez-UbGAqlmmKDjOudDMJkHR-QqMTO-5b4MN-fuJOQ/edit?resourcekey\u003d0-XyJCv3E7T9SAd3Vl_5rULg#heading\u003dh.myt16rshp4f\n\nRight now, it\u0027s just a manually populated list of converted module names from bp2build -- I\u0027ll send a follow up to teach bp2build on emitting this list.",
+      "parentUuid": "2ffaa4ad_2a88217d",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9f52c67_0241051e",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-10T15:31:22Z",
       "side": 1,
       "message": "This conditional is difficult to grok",
+      "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f96218_ede62e07",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-13T04:40:32Z",
+      "side": 1,
+      "message": "Extracted it out and commented. PTAL.",
+      "parentUuid": "b9f52c67_0241051e",
       "revId": "f50434d57b09c44d2e410f010ae93210fbf73a4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
