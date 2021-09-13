@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac15aa0e_c1a3521a",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-13T05:43:59Z",
+      "side": 1,
+      "message": "absolute_includes isn\u0027t package-relative, is it?",
+      "range": {
+        "startLine": 289,
+        "startChar": 53,
+        "endLine": 289,
+        "endChar": 60
+      },
+      "revId": "b4f27034e831407cc226e69b41e10a4049466992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
