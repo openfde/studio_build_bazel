@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42d297c4_b9bdca73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T13:00:08Z",
+      "side": 1,
+      "message": "awesome :)",
+      "revId": "92c6d9032e30dffc9416f67e9e43eac5c3bc4314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6e6b49b_d2999c1c",
         "filename": "json_module_graph/README.md",
         "patchSetId": 27
@@ -49,6 +66,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d4348fe_410b25a8",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T13:00:08Z",
+      "side": 1,
+      "message": "do you also want os.dirname(file)?",
+      "parentUuid": "7367f774_62b12cf2",
+      "range": {
+        "startLine": 58,
+        "startChar": 46,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "92c6d9032e30dffc9416f67e9e43eac5c3bc4314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2855a79e_90360c8b",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 27
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T13:00:08Z",
+      "side": 1,
+      "message": "nit: rather than calling setdefault each time, you could use `collections.defaultdict(list)`",
+      "range": {
+        "startLine": 142,
+        "startChar": 12,
+        "endLine": 142,
+        "endChar": 89
+      },
+      "revId": "92c6d9032e30dffc9416f67e9e43eac5c3bc4314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73892abc_896601a7",
         "filename": "scripts/bp2build-progress/converted.txt",
         "patchSetId": 27
@@ -60,6 +124,30 @@
       "writtenOn": "2021-09-14T12:43:19Z",
       "side": 1,
       "message": "nit: maybe add a comment to the beginning that tells what this file is and how it is generated (and the ability to ignore comments in the Python file) Soemthing like the paragraph in README.md should be more than enough.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "92c6d9032e30dffc9416f67e9e43eac5c3bc4314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5238cdc5_a75d6f39",
+        "filename": "scripts/bp2build-progress/converted.txt",
+        "patchSetId": 27
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T13:00:08Z",
+      "side": 1,
+      "message": "Alternatively, could we generate this in the bp2build-progress script via bp2build + b query?",
+      "parentUuid": "73892abc_896601a7",
       "range": {
         "startLine": 1,
         "startChar": 0,
