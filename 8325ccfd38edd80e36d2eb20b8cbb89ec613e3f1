@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c631b48_fe1c72af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T14:25:23Z",
+      "side": 1,
+      "message": "Sorry about the merge conflicts :( ",
+      "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4e11eb_714e5f04",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T14:25:23Z",
+      "side": 1,
+      "message": "can you file a bug for the TODO?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 71
+      },
+      "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
