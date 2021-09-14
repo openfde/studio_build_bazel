@@ -16,6 +16,24 @@
       "message": "Please add TODO with a tracking bug, for example:\n\n# TODO(b/12345): This may be ....\n\nYou can also describe the scenario succinctly in comment, and provide additional details in the bug. Here, consider:\n\n# TODO(b/12345): This may be superfluous. Investigate and possibly remove.",
       "revId": "259ca6f38d4c23993aeb6a062e5c949e30f75e00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ba8367_61d2a75b",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-14T19:28:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4aeadf2_16b13ab1",
+      "revId": "259ca6f38d4c23993aeb6a062e5c949e30f75e00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
