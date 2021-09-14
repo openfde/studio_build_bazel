@@ -113,7 +113,9 @@ def _combine_and_own(ctx, old_owner_labels, cc_infos):
         for li in whole_dep[CcInfo].linking_context.linker_inputs.to_list():
             for lib in li.libraries:
                 objects_to_link.extend(lib.objects)
-
+    # Remove duplicate objects, which may come about from whole_archive_deps,
+    # as these may also themselves be transitive deps.
+    objects_to_link = depset(direct = objects_to_link).to_list()
     return _link_archive(ctx, objects_to_link)
 
 def _cc_library_combiner_impl(ctx):
