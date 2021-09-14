@@ -63,6 +63,30 @@
       },
       "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374a46a5_e59c70cb",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-14T14:39:51Z",
+      "side": 1,
+      "message": "A single macro in a file isn\u0027t a problem.\n\nThis CL or a subsequent is fine since this is being introduced in this change.\n\nIn general, I prefer bugs for TODOs. If you\u0027re already planning to do this, no need a to file a bug. TODOs just often fall off of someone\u0027s radar, so a bug is easier if it is something not going to be fixed ASAP.",
+      "parentUuid": "a596220e_702c0456",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 71
+      },
+      "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
