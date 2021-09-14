@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe7bc42_94566d54",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-14T17:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a87024_e9ecfbb0",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "7ccb7d25c6bb7fb5c04c01fa0e66c8f24814b806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fae50bb3_a45bee41",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-14T17:08:56Z",
       "side": 1,
       "message": "can delete the old one now?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 102
+      },
+      "revId": "7ccb7d25c6bb7fb5c04c01fa0e66c8f24814b806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec761503_6f373624",
+        "filename": "rules/full_cc_library.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-14T17:28:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae50bb3_a45bee41",
       "range": {
         "startLine": 119,
         "startChar": 0,
