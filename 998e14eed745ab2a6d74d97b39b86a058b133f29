@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349e57cc_178dca45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-14T10:11:49Z",
+      "side": 1,
+      "message": "I simplified this CL after offline discussions with lberki@ -- the script now runs standalone, instead of relying on make_injection and bp2build.",
+      "revId": "998e14eed745ab2a6d74d97b39b86a058b133f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

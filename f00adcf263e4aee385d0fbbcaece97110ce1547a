@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8913d369_bb42ed40",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-14T10:11:49Z",
+      "side": 1,
+      "message": "Expanded the comment here.",
+      "parentUuid": "7a480fa2_2c01e214",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 88
+      },
+      "revId": "f00adcf263e4aee385d0fbbcaece97110ce1547a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "974e2aaf_d9a3cd04",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-13T10:28:42Z",
       "side": 1,
       "message": "Could you add a comment at the top of this file explaining how this is used and how this should be updated? (And I guess, updated the parser to ignore comment lines?)\n\nOR add some info to the README?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "f00adcf263e4aee385d0fbbcaece97110ce1547a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be24d4a4_c0ebb0b9",
+        "filename": "scripts/bp2build-progress/converted.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-14T10:11:49Z",
+      "side": 1,
+      "message": "Added info into the README",
+      "parentUuid": "974e2aaf_d9a3cd04",
       "range": {
         "startLine": 1,
         "startChar": 0,
