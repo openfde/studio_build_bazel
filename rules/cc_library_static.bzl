@@ -71,6 +71,11 @@ def cc_library_static(
     # - native_bridge_supported
     common_attrs = dict(
         [
+            # TODO: This may be superfluous. Unsure why it was surfaced in
+            # blueprints originally, but for the Bazel side it only affects
+            # whether dynamic libraries are allowed or not. i.e. False doesn't
+            # prevent static libraries from being created.
+            ("linkstatic", True),
             ("hdrs", hdrs),
             # Add dynamic_deps to implementation_deps, as the include paths from the
             # dynamic_deps are also needed.
