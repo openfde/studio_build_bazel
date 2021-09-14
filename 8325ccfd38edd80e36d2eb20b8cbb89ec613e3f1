@@ -87,6 +87,30 @@
       },
       "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7fd5a5_d5b86aca",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-14T14:56:28Z",
+      "side": 1,
+      "message": "Yeah, this TODO isn\u0027t meant to stay. More of discussion during CR. I\u0027ll fold that into this CL.",
+      "parentUuid": "374a46a5_e59c70cb",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 71
+      },
+      "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
