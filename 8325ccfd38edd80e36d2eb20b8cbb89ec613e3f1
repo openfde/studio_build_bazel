@@ -39,6 +39,30 @@
       },
       "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a596220e_702c0456",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-14T14:27:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t I just perform this refactoring as part of this bug? Perhaps in a separate CL? It\u0027d be the sole thing in cc_library_common.bzl once more.",
+      "parentUuid": "1b4e11eb_714e5f04",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 71
+      },
+      "revId": "8325ccfd38edd80e36d2eb20b8cbb89ec613e3f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
