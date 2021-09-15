@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb9f316_58c528f7",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-15T14:35:08Z",
+      "side": 1,
+      "message": "If there are many formatting changes alongside feature changes, it\u0027ll be better to do them in separate CLs. It\u0027s difficult to see what exactly changed, otherwise.",
+      "range": {
+        "startLine": 251,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 24
+      },
+      "revId": "f66d1defede808056043e55c203951a716a8e8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
