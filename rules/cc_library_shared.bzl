@@ -2,7 +2,7 @@ load("@rules_cc//examples:experimental_cc_shared_library.bzl", "CcSharedLibraryI
 load(":cc_library_common.bzl", "claim_ownership")
 load(":cc_library_static.bzl", "cc_library_static")
 load(":stripped_shared_library.bzl", "stripped_shared_library")
-load(":generate_toc.bzl", "shared_library_toc")
+load(":generate_toc.bzl", "CcTocInfo", "shared_library_toc")
 
 def cc_library_shared(
         name,
@@ -112,6 +112,7 @@ def _cc_library_shared_proxy_impl(ctx):
 
     return [
         ctx.attr.shared[CcSharedLibraryInfo],
+        CcTocInfo(toc = ctx.file.table_of_contents),
         claim_ownership(ctx, ctx.attr.root[CcInfo], ctx.attr.root.label, ctx.attr.shared.label),
         DefaultInfo(
             files = depset(direct = files),
