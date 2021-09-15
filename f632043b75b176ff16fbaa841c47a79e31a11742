@@ -22,6 +22,30 @@
       },
       "revId": "f632043b75b176ff16fbaa841c47a79e31a11742",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fbc4e0_db1175d4",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-15T14:35:00Z",
+      "side": 1,
+      "message": "+1, seems odd to flatten this depset only to put it back into a depset again",
+      "parentUuid": "c8224dcb_e4599cfc",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "f632043b75b176ff16fbaa841c47a79e31a11742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
