@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8224dcb_e4599cfc",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-15T14:20:51Z",
+      "side": 1,
+      "message": "can we use skylib\u0027s collections.uniq here instead or are objects_to_link not hashable?",
+      "range": {
+        "startLine": 118,
+        "startChar": 22,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "f632043b75b176ff16fbaa841c47a79e31a11742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
