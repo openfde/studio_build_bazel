@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235cb902_5722c34f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-16T11:06:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a standalone change (i.e. a different `repo start` branch), instead of basing on top of the cc_shared_library topic?\n\nI still see formatting changes in the cc_shared_library CLs too.",
+      "revId": "b4c5614bc8d08f2920f62b0b8a8ce358a2282759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
