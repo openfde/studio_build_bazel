@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t this be a standalone change (i.e. a different `repo start` branch), instead of basing on top of the cc_shared_library topic?\n\nI still see formatting changes in the cc_shared_library CLs too.",
       "revId": "b4c5614bc8d08f2920f62b0b8a8ce358a2282759",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60203232_4eae9385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-16T14:22:19Z",
+      "side": 1,
+      "message": "It\u0027s seen as part of the change because it\u0027s on the same branch, but isn\u0027t tied to the same topic. It\u0027d have me switching around branches more. Still want it?\n\nI haven\u0027t pushed the new version of the cc_library_shared CLs; sorry. I\u0027ll double-check as well.",
+      "parentUuid": "235cb902_5722c34f",
+      "revId": "b4c5614bc8d08f2920f62b0b8a8ce358a2282759",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
