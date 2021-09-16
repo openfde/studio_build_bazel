@@ -7,7 +7,9 @@ load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
 lunch()
 
 register_toolchains(
-    "//prebuilts/clang/host/linux-x86:all"
+    "//prebuilts/clang/host/linux-x86:all",
+    # For Python 2/3 runtimes
+    "//prebuilts/build-tools:all",
 )
 
 soong_injection_repository(name="soong_injection")
