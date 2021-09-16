@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f986d0_fd5f11c1",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T17:48:55Z",
+      "side": 1,
+      "message": "optional: you can use ctx.attr.table_of_contents[CcTocInfo] here instead",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 28
+      },
+      "revId": "81b2b9cfd462786714fbb2d085e1b0669e7214b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c870875_f22a09e6",
+        "filename": "rules/generate_toc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T17:48:55Z",
+      "side": 1,
+      "message": "nit: typically DefaultInfo occurs first in returns",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "81b2b9cfd462786714fbb2d085e1b0669e7214b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
