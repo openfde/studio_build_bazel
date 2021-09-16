@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9687ada9_9175ed93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "nit: CcTocInfo",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2046b4_4f131af9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "😎",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c54cc8_a7d5aca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "in general, looks good, glad to be specifying a provider for this instead :D",
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e181757a_96d92be4",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "nit, since you\u0027re providing `CcTocInfo` from `shared_library_toc`, you should be able to propagate `CcTocInfo` directly instead of creating another provider here -- should be similar to how we propagate `CcSharedLibraryInfo`",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6d5645_4d3aada5",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "I believe we also need to propagate this for `full_cc_library` -- you can cquery a cc_library target to check whether the ToC is being propagated.",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f126bb70_51ae4f58",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-16T15:16:23Z",
+      "side": 1,
+      "message": "you can add `providers \u003d [CcTocInfo]` here to ensure that the toc dep provides the `CcTocInfo`.",
+      "range": {
+        "startLine": 128,
+        "startChar": 58,
+        "endLine": 128,
+        "endChar": 82
+      },
+      "revId": "4c332c94f02b1168463268dc0c690d8e9f011c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
