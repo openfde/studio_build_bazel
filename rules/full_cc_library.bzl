@@ -25,6 +25,7 @@ def cc_library(
         absolute_includes = [],
         linkopts = [],
         rtti = False,
+        use_crt = True,
         use_libcrt = True,
         stl = "",
         user_link_flags = [],
@@ -39,6 +40,12 @@ def cc_library(
     features = []
     if not use_libcrt:
         features += ["-use_libcrt"]
+
+    # Force crtbegin and crtend linking unless explicitly disabled (i.e. bionic libraries do this)
+    disable_crt_linking = use_crt == False
+    if disable_crt_linking:
+        # TODO(b/197946668): link this up into the toolchain link actions
+        features.append("-link_crt")
 
     # The static version of the library.
     cc_library_static(
@@ -106,6 +113,7 @@ def cc_library(
         user_link_flags = user_link_flags,
         version_script = version_script,
         strip = strip,
+        use_crt = use_crt,
     )
 
     _cc_library_proxy(
