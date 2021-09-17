@@ -25,6 +25,7 @@ def cc_library(
         absolute_includes = [],
         linkopts = [],
         rtti = False,
+        use_crt = True,
         use_libcrt = True,
         user_link_flags = [],
         version_script = None,
@@ -103,6 +104,7 @@ def cc_library(
         user_link_flags = user_link_flags,
         version_script = version_script,
         strip = strip,
+        use_crt = use_crt,
     )
 
     _cc_library_proxy(

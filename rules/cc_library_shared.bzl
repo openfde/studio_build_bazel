@@ -1,3 +1,4 @@
+load("@bazel_skylib//lib:collections.bzl", "collections")
 load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "system_dynamic_deps_defaults")
 load(":cc_library_static.bzl", "cc_library_static")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
@@ -34,6 +35,7 @@ def cc_library_shared(
         linkopts = [],
         rtti = False,
         use_libcrt = True,
+        use_crt = True,
 
         # Purely _shared arguments
         user_link_flags = [],
@@ -49,6 +51,12 @@ def cc_library_shared(
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
+
+    # Force crtbegin and crtend linking unless explicitly disabled (i.e. bionic libraries do this)
+    disable_crt_linking = use_crt == False
+    if disable_crt_linking:
+        # TODO(b/197946668): link this up into the toolchain link actions
+        features = collections.uniq(features + ["-link_crt"])
 
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
@@ -87,10 +95,12 @@ def cc_library_shared(
     deps_stub = name + "_deps"
     native.cc_library(
         name = imp_deps_stub,
-        deps = implementation_deps)
+        deps = implementation_deps,
+    )
     native.cc_library(
         name = deps_stub,
-        deps = deps)
+        deps = deps,
+    )
 
     cc_shared_library(
         name = unstripped_name,
@@ -139,7 +149,7 @@ def _cc_library_shared_proxy_impl(ctx):
         ctx.attr.shared[CcSharedLibraryInfo],
         ctx.attr.table_of_contents[CcTocInfo],
         # Propagate only includes from the root. Do not re-propagate linker inputs.
-        CcInfo(compilation_context = ctx.attr.root[CcInfo].compilation_context)
+        CcInfo(compilation_context = ctx.attr.root[CcInfo].compilation_context),
     ]
 
 _cc_library_shared_proxy = rule(
