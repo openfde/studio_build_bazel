@@ -31,7 +31,7 @@ def split_srcs_hdrs(files):
     return non_headers, headers
 
 def _cc_object_impl(ctx):
-    cc_toolchain = find_cpp_toolchain(ctx)
+    cc_toolchain = ctx.toolchains["//prebuilts/clang/host/linux-x86:nocrt_toolchain"].cc
 
     feature_configuration = cc_common.configure_features(
         ctx = ctx,
@@ -103,16 +103,12 @@ _cc_object = rule(
         "copts": attr.string_list(),
         "asflags": attr.string_list(),
         "deps": attr.label_list(providers = [CcInfo, CcObjectInfo]),
-        "_cc_toolchain": attr.label(
-            default = Label("@local_config_cc//:toolchain"),
-            providers = [cc_common.CcToolchainInfo],
-        ),
         "_android_product_variables": attr.label(
             default = Label("//build/bazel/platforms:android_target_product_vars"),
             providers = [platform_common.TemplateVariableInfo],
         ),
     },
-    toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
+    toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
     fragments = ["cpp"],
 )
 

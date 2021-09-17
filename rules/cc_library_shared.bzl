@@ -1,3 +1,4 @@
+load("@bazel_skylib//lib:collections.bzl", "collections")
 load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "system_dynamic_deps_defaults")
 load(":cc_library_static.bzl", "cc_library_static")
 load(":stl.bzl", "shared_stl_deps")
@@ -36,6 +37,7 @@ def cc_library_shared(
         rtti = False,
         use_libcrt = True,
         stl = "",
+        use_crt = True,
 
         # Purely _shared arguments
         user_link_flags = [],
@@ -51,6 +53,12 @@ def cc_library_shared(
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
+
+    # Force crtbegin and crtend linking unless explicitly disabled (i.e. bionic libraries do this)
+    disable_crt_linking = use_crt == False
+    if disable_crt_linking:
+        # TODO(b/197946668): link this up into the toolchain link actions
+        features = collections.uniq(features + ["-link_crt"])
 
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
