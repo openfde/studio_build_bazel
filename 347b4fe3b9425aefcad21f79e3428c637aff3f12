@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe38ed4_3bfc17bd",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-17T21:20:13Z",
+      "side": 1,
+      "message": "looking at the output, it might be nice if we also output the # of modules an unconverted dep is blocking, definitely not for this CL but something else for us to consider.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 85
+      },
+      "revId": "347b4fe3b9425aefcad21f79e3428c637aff3f12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
