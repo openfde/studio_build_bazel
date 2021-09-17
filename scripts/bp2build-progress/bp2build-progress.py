@@ -55,14 +55,29 @@ IGNORED_KINDS = set([
     "ndk_library",
 ])
 
-def generate_module_graph(module):
+def generate_module_info(module):
     src_root_dir = os.path.abspath(__file__ + "/../../../../..")
+
+    # Run soong to build json-module-graph and bp2build/soong_injection
     result = subprocess.run(
-        ["build/soong/soong_ui.bash", "--make-mode", "--skip-soong-tests", "json-module-graph"],
+        [
+            "build/soong/soong_ui.bash",
+            "--make-mode",
+            "--skip-soong-tests",
+            "json-module-graph",
+            "bp2build",
+        ],
         capture_output=True,
-        cwd = src_root_dir)
+        cwd = src_root_dir,
+        env = {
+            # Use aosp_arm as the canonical target product.
+            "TARGET_PRODUCT": "aosp_arm",
+            "TARGET_BUILD_VARIANT": "userdebug",
+        },
+    )
     result.check_returncode()
 
+    # Run query.sh on the module graph for the top level module
     result = subprocess.run(
         ["build/bazel/json_module_graph/query.sh", "fullTransitiveDeps", "out/soong/module-graph.json", module],
         cwd = src_root_dir,
@@ -70,16 +85,17 @@ def generate_module_graph(module):
         encoding = "utf-8",
     )
     result.check_returncode()
+    module_graph = json.loads(result.stdout)
 
-    return json.loads(result.stdout)
-
-def get_converted_modules():
-    ret = []
-    with open(os.path.join(os.path.dirname(__file__), "converted.txt")) as f:
+    # Parse the list of converted module names from bp2build
+    converted_modules = []
+    with open(os.path.join(src_root_dir, "out/soong/soong_injection/module_name_to_label/converted_modules.txt")) as f:
         # Read line by line, excluding comments.
         # Each line is a module name.
         ret = [line.strip() for line in f.readlines() if not line.startswith("#")]
-    return set(ret)
+    converted_modules = set(ret)
+
+    return module_graph, converted_modules
 
 def get_os_variation(module):
     dep_variations = module.get("Variations")
@@ -131,8 +147,9 @@ digraph mygraph {{
 def generate_report(modules, converted, name_to_kind, module):
     report_lines = []
 
-    report_lines.append("bp2build report: %s" % module)
-    report_lines.append("Ignored module types: %s" % IGNORED_KINDS)
+    report_lines.append("bp2build report: %s\n" % module)
+    report_lines.append("Ignored module types: %s\n" % IGNORED_KINDS)
+
     report_lines.append("Transitive dependency closure:")
 
     blocked_modules_report = collections.defaultdict(list)
@@ -149,6 +166,9 @@ def generate_report(modules, converted, name_to_kind, module):
         for module_string in modules:
             report_lines.append("  " + module_string)
 
+    report_lines.append("\n")
+    report_lines.append("Converted modules:\n\n%s" % "\n".join(sorted(converted)))
+
     print("\n".join(report_lines))
 
 def main():
@@ -158,13 +178,11 @@ def main():
     args = parser.parse_args()
 
     mode = args.mode
-    module = args.module
+    top_level_module = args.module
 
-    # The main module graph containing _all_ modules in the Soong build.
-    module_graph = generate_module_graph(module)
-
-    # The list of converted module names.
-    converted = set(get_converted_modules())
+    # The main module graph containing _all_ modules in the Soong build,
+    # and the list of converted modules.
+    module_graph, converted = generate_module_info(top_level_module)
 
     # The set of ignored modules. These modules are not shown in the graph or report.
     ignored = set()
@@ -196,9 +214,9 @@ def main():
                     module_adjacency_list[module_name].add(dep_name)
 
     if mode == "graph":
-        generate_dot_file(module_adjacency_list, converted, name_to_kind, module)
+        generate_dot_file(module_adjacency_list, converted, name_to_kind, top_level_module)
     elif mode == "report":
-        generate_report(module_adjacency_list, converted, name_to_kind, module)
+        generate_report(module_adjacency_list, converted, name_to_kind, top_level_module)
     else:
         raise RuntimeError("unknown mode: %s" % mode)
 
