@@ -1,3 +1,4 @@
+load("@bazel_skylib//lib:collections.bzl", "collections")
 load(":cc_library_common.bzl", "claim_ownership")
 load(":cc_library_static.bzl", "cc_library_static")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
@@ -34,6 +35,7 @@ def cc_library_shared(
         linkopts = [],
         rtti = False,
         use_libcrt = True,
+        use_crt = True,
 
         # Purely _shared arguments
         user_link_flags = [],
@@ -46,6 +48,12 @@ def cc_library_shared(
     unstripped_name = name + "_unstripped"
     stripped_name = name + "_stripped"
     toc_name = name + "_toc"
+
+    # Force crtbegin and crtend linking unless explicitly disabled (i.e. bionic libraries do this)
+    link_crtbegin_crtend = use_crt or use_crt == None
+    if link_crtbegin_crtend:
+        # TODO(b/197946668): link this up into the toolchain link actions
+        features = collections.uniq(features + ["link_crtbegin_crtend_for_shared_library"])
 
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
