@@ -82,7 +82,7 @@ def cc_library_shared(
         # if a shared library could declare a transitive exported static dep
         # instead of needing to declare each target transitively.
         static_deps = ["//:__subpackages__"] + [shared_root_name],
-        dynamic_deps = dynamic_deps,
+        dynamic_deps = dynamic_deps + system_dynamic_deps,
         version_script = version_script,
         roots = [shared_root_name],
         features = features,
