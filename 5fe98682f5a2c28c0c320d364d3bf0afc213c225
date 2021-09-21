@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43b827a_681de045",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-21T12:26:20Z",
+      "side": 1,
+      "message": "I think this will be useful as long as we have unconverted host tools - will remove the word.",
+      "parentUuid": "6e2714a4_534a69b7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "5fe98682f5a2c28c0c320d364d3bf0afc213c225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac58c8e_74e30c19",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-21T09:26:49Z",
       "side": 1,
       "message": "nit: this looks like a list comprehension (also below)",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "5fe98682f5a2c28c0c320d364d3bf0afc213c225",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9c1a8b_a6dbdd85",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-21T12:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac58c8e_74e30c19",
       "range": {
         "startLine": 35,
         "startChar": 4,
