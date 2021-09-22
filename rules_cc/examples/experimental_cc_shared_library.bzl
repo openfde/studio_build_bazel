@@ -221,6 +221,9 @@ def _filter_inputs(
     for export in ctx.attr.roots:
         direct_exports[str(export.label)] = True
         dependency_linker_inputs.extend(export[CcInfo].linking_context.linker_inputs.to_list())
+        for linker_input in export[CcInfo].linking_context.linker_inputs.to_list():
+            if "libc" in str(ctx.label):
+                print("HELLO", ctx.label, export, linker_input)
         graph_structure_aspect_nodes.append(export[GraphNodeInfo])
 
     can_be_linked_dynamically = {}
