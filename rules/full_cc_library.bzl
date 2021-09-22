@@ -1,5 +1,5 @@
-load(":cc_library_common.bzl", "claim_ownership")
-load(":cc_library_static.bzl", "cc_library_static")
+load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "claim_ownership")
+load(":cc_library_static.bzl", "CcStaticLibraryInfo", "cc_library_static")
 load(":cc_library_shared.bzl", "CcSharedLibraryInfo", "CcTocInfo", "cc_library_shared")
 
 def _add_lists_defaulting_to_none(a, b):
@@ -129,6 +129,7 @@ def _cc_library_proxy_impl(ctx):
             files = depset(direct = files),
             runfiles = ctx.runfiles(files = files),
         ),
+        ctx.attr.static[CcStaticLibraryInfo],
     ]
 
 _cc_library_proxy = rule(
