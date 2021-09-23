@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4915ceb_02f7746f",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T06:25:04Z",
+      "side": 1,
+      "message": "nit: newline before name",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9ee409_5a66a0c7",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T06:25:04Z",
+      "side": 1,
+      "message": "nit: newline before name",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43537d5_c8a2366d",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T06:25:04Z",
+      "side": 1,
+      "message": "This and local_includes_name now forward more than just includes, how about renaming it to \"exported_deps\" and \"local_deps\"?\n\nThe rule also now does more than just propagating includes, how about renaming it to \"_cc_compilation_context\" or something more accurate?",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5641d36c_f5654f49",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T06:25:04Z",
+      "side": 1,
+      "message": "Could you make this error message more descriptive?",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 69
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa88bb9c_791f354f",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T06:25:04Z",
+      "side": 1,
+      "message": "This does more, right? It merges and re-propagates all direct deps\u0027 compilation contexts, and not just includes? (Line 255)",
+      "range": {
+        "startLine": 276,
+        "startChar": 39,
+        "endLine": 276,
+        "endChar": 65
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
