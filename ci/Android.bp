@@ -1,0 +1,8 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+python_binary_host {
+    name: "rbc_product_config",
+    srcs: ["rbc_product_config.py"],
+}
