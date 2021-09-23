@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "146ede10_748633e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-23T14:51:01Z",
+      "side": 1,
+      "message": "LGTM otherwise",
+      "revId": "7ac381d4a7b23d709a55e65a05536ca850745b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d353e44f_68e932a0",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2021-09-23T14:51:01Z",
+      "side": 1,
+      "message": "First comma is erroneous.",
+      "revId": "7ac381d4a7b23d709a55e65a05536ca850745b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
