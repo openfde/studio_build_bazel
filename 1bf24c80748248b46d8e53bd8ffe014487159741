@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a503b3a5_cb4af967",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T15:16:09Z",
+      "side": 1,
+      "message": "SG to defer naming the rule, and with Liz\u0027s suggestion for the individual names",
+      "parentUuid": "ba70e2e8_f853c1d2",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5641d36c_f5654f49",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 3
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "see above re: compilation context",
       "parentUuid": "fa88bb9c_791f354f",
+      "range": {
+        "startLine": 276,
+        "startChar": 39,
+        "endLine": 276,
+        "endChar": 65
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7503492e_24705c32",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-23T15:16:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a945ef23_d22b3207",
       "range": {
         "startLine": 276,
         "startChar": 39,
