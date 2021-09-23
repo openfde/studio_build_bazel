@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba70e2e8_f853c1d2",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-23T14:56:52Z",
+      "side": 1,
+      "message": "these individual names being something like \"%_exports\" and \"%_local\" seems fairly future proof and avoid the potential \"includes\" confusion.\n\nBut yeah, I agree somewhat with _cc_complilation_context being potentially more confusing.\n\nIf we draw from Soong naming, the namings that come to mind are:\n* libs_headers (from export_.*_lib_headers)\n* flagExporter\n\nI think I\u0027d delay renaming the rule itself until the functionality changes as what name is most appropriate should be more clear at that point.",
+      "parentUuid": "516e0dc0_91f4acff",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5641d36c_f5654f49",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 3
