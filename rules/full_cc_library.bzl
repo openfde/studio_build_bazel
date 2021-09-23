@@ -25,6 +25,7 @@ def cc_library(
         linkopts = [],
         rtti = False,
         use_libcrt = True,
+        stl = "",
         user_link_flags = [],
         version_script = None,
         strip = {},
@@ -55,6 +56,7 @@ def cc_library(
         absolute_includes = absolute_includes,
         linkopts = linkopts,
         rtti = rtti,
+        stl = stl,
         whole_archive_deps = whole_archive_deps + static.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + static.get("static_deps", []),
         dynamic_deps = dynamic_deps + static.get("dynamic_deps", []),
@@ -88,6 +90,7 @@ def cc_library(
         absolute_includes = absolute_includes,
         linkopts = linkopts,
         rtti = rtti,
+        stl = stl,
         whole_archive_deps = whole_archive_deps + shared.get("whole_archive_deps", []),
         implementation_deps = implementation_deps + shared.get("static_deps", []),
         system_dynamic_deps = add_lists_defaulting_to_none(

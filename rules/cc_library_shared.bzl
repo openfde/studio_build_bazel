@@ -1,5 +1,6 @@
 load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "claim_ownership")
 load(":cc_library_static.bzl", "cc_library_static")
+load(":stl.bzl", "shared_stl_deps")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
 load(":stripped_shared_library.bzl", "stripped_shared_library")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
@@ -34,6 +35,7 @@ def cc_library_shared(
         linkopts = [],
         rtti = False,
         use_libcrt = True,
+        stl = "",
 
         # Purely _shared arguments
         user_link_flags = [],
@@ -67,10 +69,11 @@ def cc_library_shared(
         linkopts = linkopts,
         rtti = rtti,
         whole_archive_deps = whole_archive_deps,
+        stl = stl,
         implementation_deps = implementation_deps,
         dynamic_deps = dynamic_deps,
         system_dynamic_deps = system_dynamic_deps,
-        deps = deps,
+        deps = deps + whole_archive_deps,
         features = features,
     )
 
@@ -81,8 +84,8 @@ def cc_library_shared(
         # declare all transitive static deps used by this target.  It'd be great
         # if a shared library could declare a transitive exported static dep
         # instead of needing to declare each target transitively.
-        static_deps = ["//:__subpackages__"] + [shared_root_name],
-        dynamic_deps = add_lists_defaulting_to_none(dynamic_deps, system_dynamic_deps),
+        static_deps = ["//:__subpackages__"] + [shared_root_name, imp_deps_stub, deps_stub],
+        dynamic_deps = add_lists_defaulting_to_none(dynamic_deps, system_dynamic_deps) + shared_stl_deps(stl),
         version_script = version_script,
         roots = [shared_root_name],
         features = features,
