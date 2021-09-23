@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb78e5bf_2cd76871",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-23T14:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4915ceb_02f7746f",
+      "range": {
+        "startLine": 86,
+        "startChar": 22,
+        "endLine": 86,
+        "endChar": 26
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb9ee409_5a66a0c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-23T06:25:04Z",
       "side": 1,
       "message": "nit: newline before name",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04c4673_18f876f7",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-23T14:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9ee409_5a66a0c7",
       "range": {
         "startLine": 88,
         "startChar": 22,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "516e0dc0_91f4acff",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-23T14:16:15Z",
+      "side": 1,
+      "message": "In theory, yes, this forwards more than includes, but in practice that\u0027s all we have with compilation_context right now.\n\nCompilation contexts consist of headers, includes, and defines. We don\u0027t track headers in mixed builds currently, and we don\u0027t allow users to specify per-target defines.\n\nI fear that renaming this to _cc_compilation_context is going to make this *less* clear, as it obfuscates what elements we care about. (After all, \"what\u0027s a compilation context?\")\n\nHowever, I can see the merits of future-proofing our naming.\nLiz WDYT?",
+      "parentUuid": "e43537d5_c8a2366d",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5641d36c_f5654f49",
         "filename": "rules/cc_library_static.bzl",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-23T06:25:04Z",
       "side": 1,
       "message": "Could you make this error message more descriptive?",
+      "range": {
+        "startLine": 133,
+        "startChar": 12,
+        "endLine": 133,
+        "endChar": 69
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2493535_0ac98ce4",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-23T14:16:15Z",
+      "side": 1,
+      "message": "Indeed. Whoops. This was for my own invariant checking that I meant to clean up :)",
+      "parentUuid": "5641d36c_f5654f49",
       "range": {
         "startLine": 133,
         "startChar": 12,
@@ -106,6 +202,30 @@
       "writtenOn": "2021-09-23T06:25:04Z",
       "side": 1,
       "message": "This does more, right? It merges and re-propagates all direct deps\u0027 compilation contexts, and not just includes? (Line 255)",
+      "range": {
+        "startLine": 276,
+        "startChar": 39,
+        "endLine": 276,
+        "endChar": 65
+      },
+      "revId": "1bf24c80748248b46d8e53bd8ffe014487159741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a945ef23_d22b3207",
+        "filename": "rules/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-23T14:16:15Z",
+      "side": 1,
+      "message": "see above re: compilation context",
+      "parentUuid": "fa88bb9c_791f354f",
       "range": {
         "startLine": 276,
         "startChar": 39,
