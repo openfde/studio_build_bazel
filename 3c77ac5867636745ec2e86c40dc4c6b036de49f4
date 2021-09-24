@@ -51,6 +51,24 @@
       "parentUuid": "d7890b5e_037a151d",
       "revId": "3c77ac5867636745ec2e86c40dc4c6b036de49f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cbcf76_b47d1a9a",
+        "filename": "rules/stl.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-09-24T17:04:44Z",
+      "side": 1,
+      "message": "I leave these for myself so I\u0027ll remember before sending the CL for review, and then promptly forget. :) Thanks.",
+      "parentUuid": "66c133f5_9fbe78b4",
+      "revId": "3c77ac5867636745ec2e86c40dc4c6b036de49f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
