@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e38266_0cf64ded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "The script will run a fairly large number (~250) of \u0027m nothing\u0027 builds.\nHow much time will it take to complete this script?\nHow much output will it generate?",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391caaff_9ba44bc7",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "Out of curiosity, why not use `exit 1` instead? `exit` is a builtin.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5179a7_63b95ae5",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "This directory is referenced quite a few times, IMHO it\u0027s worth declaring a constant\ndeclare -r workdir\u003d....\nand then using it. The lines will be shorter, and the code more readable.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84c52c6d_cc329ee8",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "Is diff\u0027s ability to find a difference in doubt?",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c41684_676b72fa",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "Alternatively, bad products can be filtered out by piping the output of the soong_ui.bash to grep -vP  -e \u0027^(mainline_sdk|arm_v7_v8)$\u0027",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5608ff3_37eb67f0",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "I think it\u0027s recommended to enclose a variable in curly brackets in the cases like this, i.e., use out/build-${TARGET_PRODUCT}.ninja",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b187e5a_87916a69",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "The build system has an implicit assumption that a single output directory is used for one build. IMHO it\u0027s better to clean up out/ directory before starting a different build.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170732f9_960b4b0d",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "This will generate ~124 lines of output per run. Are these useful?",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582f17af_60997c2d",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-26T18:32:37Z",
+      "side": 1,
+      "message": "IMHO \u0027no output on success\u0027 is a better approach.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
