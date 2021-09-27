@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4784a371_4e5458c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "It\u0027s in the commit message, 133 products, takes 6 hours. I haven\u0027t measured the output but it\u0027s a lot. I reduced it to just the 9 products on ab/aosp-master, which takes less than 30 minutes.",
+      "parentUuid": "10e38266_0cf64ded",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "391caaff_9ba44bc7",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-26T18:32:37Z",
       "side": 1,
       "message": "Out of curiosity, why not use `exit 1` instead? `exit` is a builtin.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0457709b_5669babc",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Wasn\u0027t aware of that option. Done.",
+      "parentUuid": "391caaff_9ba44bc7",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e02bce_a0797c46",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "I don\u0027t like the excessive use of variables. It\u0027s even worse here because this is going to be used as part of other paths, so instead of one continuous path now you have a variable and path mixed together. And bash variable expansion is already very tricky to get right, which makes me want to stay away from it more.\n\nI renamed it to rbc_ci to make it shorter.",
+      "parentUuid": "3b5179a7_63b95ae5",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84c52c6d_cc329ee8",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-09-26T18:32:37Z",
       "side": 1,
       "message": "Is diff\u0027s ability to find a difference in doubt?",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffd470c_0c7d364a",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Kindof. Since diff comes from the host computer, it can have different behaviors on different systems. And if diff were to not return nonzero and only print out that there was a difference, that would cause this script to always exit with success, which we may not immediately notice. I thought it was worth adding the check.",
+      "parentUuid": "84c52c6d_cc329ee8",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189a1350_bd5eaf56",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Unfortunately it\u0027s not that easy because the output of get_build_var is all on a single line. In line with the other comment I\u0027m just going to reduce it to a few known products instead.",
+      "parentUuid": "d2c41684_676b72fa",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5608ff3_37eb67f0",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-09-26T18:32:37Z",
       "side": 1,
       "message": "I think it\u0027s recommended to enclose a variable in curly brackets in the cases like this, i.e., use out/build-${TARGET_PRODUCT}.ninja",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad3e6af_68664835",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5608ff3_37eb67f0",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -120,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "453ea87f_f6720f10",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Are you sure? I believe soong is capable of detecting the product changed and rebuilding what it needs to in the out folder. (I think Colin said the staging folders are the only thing that need to be explicitly with m installclean now) I tested with removing the out folder and it takes us from ~2.5 minutes per product to ~5 minutes, so it\u0027s a significant cost if we were to do that.",
+      "parentUuid": "3b187e5a_87916a69",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170732f9_960b4b0d",
@@ -137,6 +263,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a43429_96ab6733",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "There\u0027s already much more output than that given the `bash -x` and the output of all the soong_ui compilations. I added this just to make sure that we knew which product failed, especially given that the soong/build.ninja file doesn\u0027t have the product in its name. I suppose I could make the copied version have the name, let me know if you think that is better.",
+      "parentUuid": "170732f9_960b4b0d",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582f17af_60997c2d",
@@ -150,6 +294,24 @@
       "writtenOn": "2021-09-26T18:32:37Z",
       "side": 1,
       "message": "IMHO \u0027no output on success\u0027 is a better approach.",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a2e09d_9dc54b71",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-27T19:48:05Z",
+      "side": 1,
+      "message": "Again there\u0027s already tons of output from the soong compilations. I think we want to keep those as well in case there\u0027s an error. I think the simple success at the end gives valuable assurance that the script finished successfully instead of errored out on the last command.",
+      "parentUuid": "582f17af_60997c2d",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
