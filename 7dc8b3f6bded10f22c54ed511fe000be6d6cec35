@@ -22,6 +22,30 @@
       },
       "revId": "7dc8b3f6bded10f22c54ed511fe000be6d6cec35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c86bf51_d3793102",
+        "filename": "rules/coverage/remote_coverage_tools/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-28T12:58:12Z",
+      "side": 1,
+      "message": "No, this is sufficient to satisfy analysis. We\u0027ll run into problems if we try to run coverage actions.",
+      "parentUuid": "d8924b30_ea172117",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "7dc8b3f6bded10f22c54ed511fe000be6d6cec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
