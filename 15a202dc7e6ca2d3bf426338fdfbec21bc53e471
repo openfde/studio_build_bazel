@@ -22,6 +22,30 @@
       },
       "revId": "15a202dc7e6ca2d3bf426338fdfbec21bc53e471",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b975ee_b06c5cee",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-28T23:38:29Z",
+      "side": 1,
+      "message": "SGTM, let me follow up with another CL",
+      "parentUuid": "eafe5e69_71c06be7",
+      "range": {
+        "startLine": 32,
+        "startChar": 226,
+        "endLine": 32,
+        "endChar": 242
+      },
+      "revId": "15a202dc7e6ca2d3bf426338fdfbec21bc53e471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
