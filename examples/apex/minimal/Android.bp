@@ -76,6 +76,7 @@ prebuilt_etc {
 
 apex {
     name: "build.bazel.examples.apex.minimal",
+    installable: true,
     manifest: "manifest.json",
     file_contexts: ":build.bazel.examples.apex.minimal-file_contexts",
 
