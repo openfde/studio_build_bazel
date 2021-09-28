@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca819c5_d36700ef",
+        "filename": "docs/internal_concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-28T11:53:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t render in gitiles",
+      "range": {
+        "startLine": 11,
+        "startChar": 165,
+        "endLine": 11,
+        "endChar": 176
+      },
+      "revId": "aecffe13d8d26e7a4acbb51c1fa03528bcc04480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c520c1_a8c93ac0",
+        "filename": "docs/internal_concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-28T11:53:50Z",
+      "side": 1,
+      "message": "Link is broken",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 31
+      },
+      "revId": "aecffe13d8d26e7a4acbb51c1fa03528bcc04480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f174b30f_9b429472",
+        "filename": "docs/internal_concepts.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-09-28T11:53:50Z",
+      "side": 1,
+      "message": "not externalized",
+      "range": {
+        "startLine": 551,
+        "startChar": 36,
+        "endLine": 551,
+        "endChar": 65
+      },
+      "revId": "aecffe13d8d26e7a4acbb51c1fa03528bcc04480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
