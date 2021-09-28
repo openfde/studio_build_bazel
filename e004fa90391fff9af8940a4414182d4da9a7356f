@@ -16,6 +16,29 @@
       "message": "LGTM",
       "revId": "e004fa90391fff9af8940a4414182d4da9a7356f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d610e2f4_74fe56c4",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-28T21:11:36Z",
+      "side": 1,
+      "message": "nit: any reason to not use !\u003d here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "e004fa90391fff9af8940a4414182d4da9a7356f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
