@@ -1,6 +1,8 @@
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
+load(":cc_library_common.bzl", "system_dynamic_deps_defaults")
 load(":cc_library_static.bzl", "get_includes_paths")
 load(":cc_constants.bzl", "constants")
+load(":stl.bzl", "static_stl_deps")
 
 # "cc_object" module copts, taken from build/soong/cc/object.go
 _CC_OBJECT_COPTS = ["-fno-addrsig"]
@@ -47,6 +49,8 @@ def _cc_object_impl(ctx):
     for obj in ctx.attr.deps:
         compilation_contexts.append(obj[CcInfo].compilation_context)
         deps_objects.append(obj[CcObjectInfo].objects)
+    for includes_dep in ctx.attr.includes_deps:
+        compilation_contexts.append(includes_dep[CcInfo].compilation_context)
 
     product_variables = ctx.attr._android_product_variables[platform_common.TemplateVariableInfo]
     asflags = [ctx.expand_make_variables("asflags", flag,  product_variables.variables) for flag in ctx.attr.asflags]
@@ -75,6 +79,15 @@ def _cc_object_impl(ctx):
 
     objects_to_link = cc_common.merge_compilation_outputs(compilation_outputs=deps_objects + [compilation_outputs])
 
+    user_link_flags = []
+    user_link_flags.extend(_CC_OBJECT_LINKOPTS)
+    additional_inputs = []
+
+    if not ctx.attr.linker_script == None:
+        linker_script = ctx.files.linker_script[0]
+        user_link_flags.append("-Wl,-T," + linker_script.path)
+        additional_inputs.append(linker_script)
+
     # partially link if there are multiple object files
     if len(objects_to_link.objects) + len(objects_to_link.pic_objects) > 1:
         linking_output = cc_common.link(
@@ -82,8 +95,9 @@ def _cc_object_impl(ctx):
             actions = ctx.actions,
             feature_configuration = feature_configuration,
             cc_toolchain = cc_toolchain,
-            user_link_flags = _CC_OBJECT_LINKOPTS,
+            user_link_flags = user_link_flags,
             compilation_outputs = objects_to_link,
+            additional_inputs = additional_inputs,
         )
         files = depset([linking_output.executable])
     else:
@@ -105,6 +119,8 @@ _cc_object = rule(
         "copts": attr.string_list(),
         "asflags": attr.string_list(),
         "deps": attr.label_list(providers=[CcInfo, CcObjectInfo]),
+        "includes_deps": attr.label_list(providers=[CcInfo]),
+        "linker_script": attr.label(allow_single_file = True),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
             providers = [cc_common.CcToolchainInfo],
@@ -127,8 +143,13 @@ def cc_object(
         srcs_as = [],
         deps = [],
         native_bridge_supported = False, # TODO: not supported yet.
+        stl = "",
+        system_dynamic_deps = None,
         **kwargs):
     "Build macro to correspond with the cc_object Soong module."
+
+    if system_dynamic_deps == None:
+        system_dynamic_deps = system_dynamic_deps_defaults
 
     _cc_object(
         name = name,
@@ -137,5 +158,6 @@ def cc_object(
         copts = _CC_OBJECT_COPTS + copts,
         srcs = srcs + srcs_as,
         deps = deps,
+        includes_deps = static_stl_deps(stl) + system_dynamic_deps,
         **kwargs
     )
