@@ -50,6 +50,14 @@ common --show_progress_rate_limit=0.05
 common --color=yes
 common --curses=yes
 
+# Explicitly disable downloading rules (such as canonical C++ and Java rules) from the network.
+common --experimental_repository_disable_download
+
+# --noautodetect_server_javabase has the practical consequence of preventing
+# Bazel from attempting to download rules_java, which is incompatible with
+# --experimental_repository_disable_download
+startup --noautodetect_server_javabase
+
 # Show the full set of flags for observability and debuggability.
 common --announce_rc
 
