@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8924b30_ea172117",
+        "filename": "rules/coverage/remote_coverage_tools/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-28T12:55:19Z",
+      "side": 1,
+      "message": "do we not need a stub for this file also?",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "7dc8b3f6bded10f22c54ed511fe000be6d6cec35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
