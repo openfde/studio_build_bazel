@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafe5e69_71c06be7",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-09-28T12:52:26Z",
+      "side": 1,
+      "message": "Doesn\u0027t have to be this change, but we could consider calling soong_ui once in this script for all the targets we want to build.",
+      "range": {
+        "startLine": 32,
+        "startChar": 226,
+        "endLine": 32,
+        "endChar": 242
+      },
+      "revId": "15a202dc7e6ca2d3bf426338fdfbec21bc53e471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
