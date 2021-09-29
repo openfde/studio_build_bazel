@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3335260_8f20666f",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "I didn\u0027t have any problems with diff for Linux, and no other platform is supported at the time. But if you insist, please make it shorter and die with a message:\nif diff -q \u003c(echo \"foo\") \u003c(echo \"bar\"); then \n  echo diff cannot find a difference; exit 1\nfi",
+      "parentUuid": "0ffd470c_0c7d364a",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2c41684_676b72fa",
         "filename": "ci/rbc_product_config.sh",
         "patchSetId": 3
@@ -172,6 +190,47 @@
       "side": 1,
       "message": "Unfortunately it\u0027s not that easy because the output of get_build_var is all on a single line. In line with the other comment I\u0027m just going to reduce it to a few known products instead.",
       "parentUuid": "d2c41684_676b72fa",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d950a3c3_c5d8b562",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "Perhaps that\u0027s an indication that a better way to run this script it is to pass the configurations to run as command line arguments.",
+      "parentUuid": "189a1350_bd5eaf56",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d4ba1f_20c41370",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "Looks like the RBC_xxx setting are mixed.",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 60
+      },
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -246,6 +305,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3425b8e4_8c529fef",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "Removing everything under out/ is way faster (in your case, everything but subdirectory containing the base line build results).",
+      "parentUuid": "453ea87f_f6720f10",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170732f9_960b4b0d",
@@ -283,6 +360,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe5b93b8_ddce9596",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "IMHO shell\u0027s -x option should be disabled, and well as anything that does not help diagnosing a failure. I.e., printing progress is noise, whereas printing a report at the end showing for each failed configuration the command to reproduce this comparison run is useful.",
+      "parentUuid": "43a43429_96ab6733",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "582f17af_60997c2d",
         "filename": "ci/rbc_product_config.sh",
         "patchSetId": 3
@@ -312,6 +407,24 @@
       "side": 1,
       "message": "Again there\u0027s already tons of output from the soong compilations. I think we want to keep those as well in case there\u0027s an error. I think the simple success at the end gives valuable assurance that the script finished successfully instead of errored out on the last command.",
       "parentUuid": "582f17af_60997c2d",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7037336a_5c88bc06",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-29T21:09:14Z",
+      "side": 1,
+      "message": "Please see above -- a summary of the failing targets is useful, and its absence will mean that the run succeeded.",
+      "parentUuid": "b4a2e09d_9dc54b71",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
