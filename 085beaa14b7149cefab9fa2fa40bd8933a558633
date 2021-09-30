@@ -295,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d90f6a6_9c81a989",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "I got confused, sorry, it\u0027s hard for me to read such a long line.",
+      "parentUuid": "e6c287e4_468a25b4",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 60
+      },
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5608ff3_37eb67f0",
@@ -401,6 +425,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc97a5a_1b47f00a",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "rm -rf takes \u003c1s",
+      "parentUuid": "46e632d7_f7024ed9",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170732f9_960b4b0d",
@@ -474,6 +516,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04a6b8ed_04229fcd",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "\u003e Removed the -x, I agree with you there, I just put it because other scripts in this folder had it.\n\u003e \n\u003e I do still think that progress should be printed though. This script takes a long time to run, I don\u0027t think having a user look at a blank screen for 30+ minutes is a good experience, I would be second guessing if it was stuck the whole time. Plus this is primarily for build servers, where when something goes wrong you want to be able to get detailed info from the logs so you don\u0027t have to run it locally.\nI don\u0027t think the goal of this application is to entertain the user. Besides, every build generates enough noise anyway, and the same happens when running on server.",
+      "parentUuid": "673aefa6_3db6568b",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "582f17af_60997c2d",
         "filename": "ci/rbc_product_config.sh",
         "patchSetId": 3
@@ -539,6 +599,24 @@
       "side": 1,
       "message": "Ack, discuss above.",
       "parentUuid": "7037336a_5c88bc06",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb459dd8_b6ce63b5",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "\u003e Ack, discuss above.\n\nI still think printing a failure summary (target name + command to reproduce failure, for each failing target) would be more useful.",
+      "parentUuid": "37f8bf93_c61bbacb",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

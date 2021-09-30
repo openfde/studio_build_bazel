@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1d1100_9c33bff6",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "A common trick to shorten the code is to define \nfunction die() { format\u003d$1; shift; printf \"$format\\n\" $@ \u003e\u00262; exit 1; }\n\nso that lines 8-12 become \n(($#\u003e0)) || die \"Usage ....\"\n\nLikewise, lines 19-23 become a single line, as well as lines 25-28",
+      "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f80ea9d_a56e89b7",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "Please use continuation to shorten the line, and on line 40 too.",
+      "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6610d0_f0b78a0b",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-09-30T17:09:44Z",
+      "side": 1,
+      "message": "Alternatively, you can define a list of files to save\nninja_files\u003d\"build-${TARGET_PRODUCT}.ninja build-${TARGET_PRODUCT}-package.ninja soong/build.ninja\"\nSave them with \n  (cd out \u0026\u0026 rsync --relative $ninja_files rbc_ci/ )\nand then compare them with\n  for f in $ninja_files; do \n   diff -q out/$f out/rbc_ci/$f\n  done",
+      "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
