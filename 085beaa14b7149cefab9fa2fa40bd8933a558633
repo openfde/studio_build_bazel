@@ -443,6 +443,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fe8cd3_5f9a3515",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-30T19:06:05Z",
+      "side": 1,
+      "message": "The rm -rf is fast, but recompiling afterwards is what takes longer, because it has to re-bootstrap soong.\n\nRegardless I think testing incremental builds is still valuable even if it wasn\u0027t any faster.",
+      "parentUuid": "acc97a5a_1b47f00a",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170732f9_960b4b0d",
@@ -532,6 +550,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c366ac4_68452070",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-30T19:06:05Z",
+      "side": 1,
+      "message": "Removed the echo. Sounds like you\u0027re ok with the build output, right?",
+      "parentUuid": "04a6b8ed_04229fcd",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582f17af_60997c2d",
@@ -617,6 +653,24 @@
       "side": 1,
       "message": "\u003e Ack, discuss above.\n\nI still think printing a failure summary (target name + command to reproduce failure, for each failing target) would be more useful.",
       "parentUuid": "37f8bf93_c61bbacb",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2f04a5_c8112268",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-09-30T19:06:05Z",
+      "side": 1,
+      "message": "Added a list of targets that failed to the end. The default behavior is to still exit fast though, because I want the default behavior to be as friendly as possible to developers executing the script locally. Added a --keep-going flag to check all the products passed in.\n\nThe reproduction steps are essentially just rerunning this script. Though since an action item of yesterday\u0027s meeting was for me to write documentation about RBC conversion for partners, I\u0027ll add a link to that documentation to this output when it\u0027s written.",
+      "parentUuid": "bb459dd8_b6ce63b5",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
