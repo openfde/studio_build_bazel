@@ -122,6 +122,24 @@
       "parentUuid": "0e5b24df_e4a33167",
       "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1fed90_4e613197",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c760702c_93e5b8f5",
+      "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

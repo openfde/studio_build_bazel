@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4178c229_bddadc74",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "Because of how complex the script is getting, I decided to rewrite it in python. Let me know what you think.",
+      "parentUuid": "7db1df74_dfd1bee6",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fadb0ab_0282b00d",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fccd3a_287b4196",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "I no longer have this in the python version.",
+      "parentUuid": "2fadb0ab_0282b00d",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c55e3f_861fefdd",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-10-01T17:24:28Z",
       "side": 1,
       "message": "Suggestion: use associative array to maintain the set of failed products:\ndeclare -A failed_products",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcb8fe4_6c034b21",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "Done with a list in the python version.",
+      "parentUuid": "68c55e3f_861fefdd",
       "revId": "9061317707d034c3122e0029afdec236c1064ecb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

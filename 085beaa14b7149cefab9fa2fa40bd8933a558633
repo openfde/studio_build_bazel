@@ -586,6 +586,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0224e0fb_f78bdd60",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "Added a --quiet option.",
+      "parentUuid": "c52b0086_df6cd4e9",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582f17af_60997c2d",
@@ -707,6 +725,24 @@
       "side": 1,
       "message": "I was under the impression this script is primarily to run by the build bot, hence the suggestion that there should be an instruction how to reproduce it on your workstation.",
       "parentUuid": "ba2f04a5_c8112268",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f73220_2ef2b116",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T22:56:57Z",
+      "side": 1,
+      "message": "Added a reproduction command to the output.",
+      "parentUuid": "57e9e97f_4d4543cf",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
