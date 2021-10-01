@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84bf9d6_786a0718",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T23:41:15Z",
+      "side": 1,
+      "message": "I understand the temptation, but I think it\u0027s not a good idea.\nYou were almost done, and the script after the minor changes I\u0027ve suggested in the last review would be about 70 lines long and it\u0027s by no means complex. The Python code is at least twice bigger and does the same. Bash is the right tool for this job.",
+      "parentUuid": "4178c229_bddadc74",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fadb0ab_0282b00d",
