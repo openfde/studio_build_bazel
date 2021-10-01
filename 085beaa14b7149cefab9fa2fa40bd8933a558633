@@ -568,6 +568,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52b0086_df6cd4e9",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "\u003e Removed the echo. Sounds like you\u0027re ok with the build output, right?\nI\u0027d like to remove all the progress messages, but it\u0027s too much work.",
+      "parentUuid": "1c366ac4_68452070",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "582f17af_60997c2d",
@@ -671,6 +689,24 @@
       "side": 1,
       "message": "Added a list of targets that failed to the end. The default behavior is to still exit fast though, because I want the default behavior to be as friendly as possible to developers executing the script locally. Added a --keep-going flag to check all the products passed in.\n\nThe reproduction steps are essentially just rerunning this script. Though since an action item of yesterday\u0027s meeting was for me to write documentation about RBC conversion for partners, I\u0027ll add a link to that documentation to this output when it\u0027s written.",
       "parentUuid": "bb459dd8_b6ce63b5",
+      "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57e9e97f_4d4543cf",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "I was under the impression this script is primarily to run by the build bot, hence the suggestion that there should be an instruction how to reproduce it on your workstation.",
+      "parentUuid": "ba2f04a5_c8112268",
       "revId": "085beaa14b7149cefab9fa2fa40bd8933a558633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

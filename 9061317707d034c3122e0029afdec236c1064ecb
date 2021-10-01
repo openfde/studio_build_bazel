@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb577671_1d652893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "v",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db1df74_dfd1bee6",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "The construct\n if [[ ! condition ]]; then\n   do_something\n fi\ncan be written as\n [[ condition ]] || do_something\nis looks odd at the beginning, but it\u0027s idiomatic and helps shortening the code. There are three places like that.",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fadb0ab_0282b00d",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "If this diff behavior check ever fails (which I doubt :-), the absence of any output will make diagnosing the problem more difficult.",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c55e3f_861fefdd",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "Suggestion: use associative array to maintain the set of failed products:\ndeclare -A failed_products",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

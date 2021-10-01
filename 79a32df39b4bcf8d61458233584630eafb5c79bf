@@ -104,6 +104,24 @@
       "parentUuid": "7c6610d0_f0b78a0b",
       "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c760702c_93e5b8f5",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-01T17:24:28Z",
+      "side": 1,
+      "message": "Not if failed targets is an associative array, because it becomes\n  diff -q out/$f out/rbc_ci/$f || ${failed_products[$TARGET_PRODUCT]\u003d1\n  ((${#failed_products[@]}\u003d\u003d0)) || [[ $keep_going \u003d\u003d true ]] || break",
+      "parentUuid": "0e5b24df_e4a33167",
+      "revId": "79a32df39b4bcf8d61458233584630eafb5c79bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
