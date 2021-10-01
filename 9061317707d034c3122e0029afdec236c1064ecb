@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3469492f_426e5f9b",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-01T23:53:44Z",
+      "side": 1,
+      "message": "I was always of the opinion that python (or maybe go) would be a better choice, I only did it in bash initially because I thought it was going to be a simple, mostly hardcoded script like the others in this directory. \n\nAlthough the python script is longer, it has more features than the bash script. (--quiet, running from anywhere in the source tree, supporting different output directories) It also will make it easier to add more to in the future. (like parallelizing the builds) I don\u0027t think line numbers are a good metric for which is better, especially when even having authored both versions, I find the python version easier to work with.",
+      "parentUuid": "c84bf9d6_786a0718",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fadb0ab_0282b00d",
