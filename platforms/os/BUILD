@@ -58,11 +58,3 @@ constraint_value(
     name = "darwin",
     constraint_setting = "@platforms//os:os",
 )
-
-selects.config_setting_group(
-    name = "bionic",
-    match_any = [
-        ":android_config_setting",
-        ":linux_bionic_config_setting",
-    ],
-)
