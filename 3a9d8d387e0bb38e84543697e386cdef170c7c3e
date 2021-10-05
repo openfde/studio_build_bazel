@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015964318",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1835416?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "68669553_348758f5",
+          "description": "Change to \"ci/rbc_product_config.sh\"",
+          "replacements": [
+            {
+              "path": "ci/rbc_product_config.sh",
+              "range": {
+                "startLine": 16,
+                "startChar": 23,
+                "endLine": 16,
+                "endChar": 31
+              },
+              "replacement": "Suppress"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ab1171d2_730de159",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-10-05T23:33:56Z",
+      "side": 1,
+      "message": "Common typo found: \"Surpress\" -- should it be \"Suppress\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "3a9d8d387e0bb38e84543697e386cdef170c7c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
