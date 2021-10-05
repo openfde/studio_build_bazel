@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e98bdab_d21f3209",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-05T02:29:08Z",
+      "side": 1,
+      "message": "Bash is good at running processes, the task at hand is to run processes and do little else. I don\u0027t see any reason for using Python, and I do not know it well enough to review Python code.",
+      "parentUuid": "3469492f_426e5f9b",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fadb0ab_0282b00d",
         "filename": "ci/rbc_product_config.sh",
         "patchSetId": 7
