@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0783dfbe_ad3f3d74",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-05T23:35:02Z",
+      "side": 1,
+      "message": "I went back to bash, although I still disagree that it\u0027s the right choice here. Also addressed comments from when the script used to be bash.",
+      "parentUuid": "5e98bdab_d21f3209",
+      "revId": "9061317707d034c3122e0029afdec236c1064ecb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fadb0ab_0282b00d",
