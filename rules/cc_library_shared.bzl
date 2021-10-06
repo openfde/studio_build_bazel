@@ -2,7 +2,7 @@ load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "system_dynamic_d
 load(":cc_library_static.bzl", "cc_library_static")
 load(":stl.bzl", "shared_stl_deps")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
-load(":stripped_shared_library.bzl", "stripped_shared_library")
+load(":stripped_cc_common.bzl", "stripped_shared_library")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 
 CcTocInfo = _CcTocInfo
@@ -140,6 +140,7 @@ def cc_library_shared(
 
     _cc_library_shared_proxy(
         name = name,
+        unstripped_shared = unstripped_name,
         shared = stripped_name,
         root = shared_root_name,
         table_of_contents = toc_name,
@@ -156,7 +157,7 @@ def _cc_library_shared_proxy_impl(ctx):
             files = depset(direct = files),
             runfiles = ctx.runfiles(files = files),
         ),
-        ctx.attr.shared[CcSharedLibraryInfo],
+        ctx.attr.unstripped_shared[CcSharedLibraryInfo],
         ctx.attr.table_of_contents[CcTocInfo],
         # Propagate only includes from the root. Do not re-propagate linker inputs.
         CcInfo(compilation_context = ctx.attr.root[CcInfo].compilation_context),
@@ -165,7 +166,8 @@ def _cc_library_shared_proxy_impl(ctx):
 _cc_library_shared_proxy = rule(
     implementation = _cc_library_shared_proxy_impl,
     attrs = {
-        "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo]),
+        "unstripped_shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo]),
+        "shared": attr.label(mandatory = True),
         "root": attr.label(mandatory = True, providers = [CcInfo]),
         "table_of_contents": attr.label(mandatory = True, allow_single_file = True, providers = [CcTocInfo]),
     },
