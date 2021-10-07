@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947ef432_f212ecec",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-07T20:50:38Z",
+      "side": 1,
+      "message": "Optional: if Ninja files that are to be compared had the same relative names (which is easy to achieve by using rsync to save them from the first run), this would be a loop, and the diagnostic message can display the failed file.",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb85c982_b57eafeb",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-07T20:50:38Z",
+      "side": 1,
+      "message": "Optional: It\u0027s better to be consistent, local variables should be either all lowercase or uppercase. And, global variable\u0027s name might be long to be expressive, while local one\u0027s need not.",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6200d8b3_9c801a90",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-10-07T20:50:38Z",
+      "side": 1,
+      "message": "Nitpick: `\u003efoo 2\u003efoo` can be replaced with `\u003e\u0026foo`",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
