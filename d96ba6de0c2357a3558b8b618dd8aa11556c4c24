@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94338b4_7f049071",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-07T21:36:49Z",
+      "side": 1,
+      "message": "I wanted to avoid using rsync because it\u0027s not guaranteed to be installed on the host\u0027s linux distro. Plus I\u0027d have to add extra handling to not take a ton of disk space from all the ninja files that would be named per product.",
+      "parentUuid": "947ef432_f212ecec",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb85c982_b57eafeb",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f3f8e3_71cbf65d",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-07T21:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb85c982_b57eafeb",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6200d8b3_9c801a90",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-07T20:50:38Z",
       "side": 1,
       "message": "Nitpick: `\u003efoo 2\u003efoo` can be replaced with `\u003e\u0026foo`",
+      "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb7ca77_30db0255",
+        "filename": "ci/rbc_product_config.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-10-07T21:36:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6200d8b3_9c801a90",
       "revId": "d96ba6de0c2357a3558b8b618dd8aa11556c4c24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
