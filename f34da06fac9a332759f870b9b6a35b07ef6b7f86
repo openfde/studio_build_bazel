@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6b7613_9e13138c",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-14T14:46:43Z",
+      "side": 1,
+      "message": "indent, here and below",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 10
+      },
+      "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
