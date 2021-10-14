@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c86d26cc_879ea081",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-10-14T14:51:39Z",
+      "side": 1,
+      "message": "maybe give those names like you did above in generate_dot_file?",
+      "range": {
+        "startLine": 179,
+        "startChar": 28,
+        "endLine": 179,
+        "endChar": 44
+      },
+      "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2406f81c_8cd24fb1",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-10-14T14:51:39Z",
+      "side": 1,
+      "message": "it looks like you didn\u0027t end up using this one, it seems straightforward enough to inline?",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 42
+      },
+      "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec6b7613_9e13138c",
         "filename": "scripts/bp2build-progress/bp2build-progress.py",
         "patchSetId": 1
@@ -19,6 +65,52 @@
         "startChar": 8,
         "endLine": 236,
         "endChar": 10
+      },
+      "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5197e632_53712e22",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-10-14T14:51:39Z",
+      "side": 1,
+      "message": "if you keep the initialization of module_adjacency_list as a collections.defaultdict(set) you can do away with this line. I don\u0027t have a strong opinion though",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 50
+      },
+      "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f6fa0b_9cf7382a",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-10-14T14:51:39Z",
+      "side": 1,
+      "message": "Can we remove this line?",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 32
       },
       "revId": "f34da06fac9a332759f870b9b6a35b07ef6b7f86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
