@@ -357,7 +357,6 @@ def main():
       "--use_queryview",
       type=bool,
       default=False,
-      action=argparse.BooleanOptionalAction,
       required=False,
       help="whether to use queryview or module_info")
   args = parser.parse_args()
