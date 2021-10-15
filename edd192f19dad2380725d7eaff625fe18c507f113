@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8372e92_b6420c88",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-15T09:18:09Z",
+      "side": 1,
+      "message": "Why is the declared provider removed?",
+      "range": {
+        "startLine": 168,
+        "startChar": 45,
+        "endLine": 168,
+        "endChar": 46
+      },
+      "revId": "edd192f19dad2380725d7eaff625fe18c507f113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbcb045_378e6532",
+        "filename": "rules/stl.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-15T09:18:09Z",
+      "side": 1,
+      "message": "libm",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "edd192f19dad2380725d7eaff625fe18c507f113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a88202_1b8872be",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-15T09:18:09Z",
+      "side": 1,
+      "message": "CcInfo",
+      "range": {
+        "startLine": 147,
+        "startChar": 10,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "edd192f19dad2380725d7eaff625fe18c507f113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
