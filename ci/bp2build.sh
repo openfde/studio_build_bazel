@@ -13,6 +13,9 @@ fi
 AOSP_ROOT="$(dirname $0)/../../.."
 "${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode nothing --skip-soong-tests bp2build
 
+# dist the bp2build.zip file for debugging
+cp -f out/soong/bp2build.zip ${DIST_DIR}
+
 # Remove the ninja_build output marker file to communicate to buildbot that this is not a regular Ninja build, and its
 # output should not be parsed as such.
 rm -f out/ninja_build
