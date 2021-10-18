@@ -1,1 +1,5 @@
-exports_files(["lunch.bzl"])
+exports_files([
+    "lunch.bzl",
+    "python_stub_template.txt",
+    "pywrapper_template.txt",
+])
