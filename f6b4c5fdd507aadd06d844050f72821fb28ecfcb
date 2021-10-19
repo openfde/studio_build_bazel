@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dddade_a4603752",
+        "filename": "rules/python_binary_host.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-10-19T02:21:17Z",
+      "side": 1,
+      "message": "\"... and substitute appropriate parameter values for AOSP\" ?",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623892bd_390d6fdf",
+        "filename": "rules/python_binary_host.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-10-19T02:21:17Z",
+      "side": 1,
+      "message": "Could you add a comment for this one too?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ca98c7_1d94be1c",
+        "filename": "rules/python_stub_template.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-10-19T02:21:17Z",
+      "side": 1,
+      "message": "Is this the same as the template that Bazel uses (build/lib/bazel/rules/python/python_stub_template.txt) or have you had to make any changes? \n\nCould you add a comment mentioning the original source, and any differences, if any?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
