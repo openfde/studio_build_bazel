@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "267e5a1f_cb425b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-10-19T15:15:23Z",
+      "side": 1,
+      "message": "This opens us up to getting out of sync with Bazel\u0027s python rules. And is a very rule-specific solution to the very general TemplateExpand having insufficient information to recreate actions problem.\n\nDid we look at exporting TemplateExpand information via aquery rather than recreating the actions here?",
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45dddade_a4603752",
         "filename": "rules/python_binary_host.bzl",
         "patchSetId": 1
