@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf6643fb_36c80acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-19T15:28:50Z",
+      "side": 1,
+      "message": "Good point, I have been thinking about this all wrong (and pointing Wei to the incorrect direction). The fact that the python toolchain uses expand_template is just a symptom to the problem, and that it\u0027s not sufficient to just handle python\u0027s usage of expand_template for its wrapper scripts here. If we have more information from TemplateExpand in aquery, then these genrules + the data deps on py_binary will not be needed.",
+      "parentUuid": "267e5a1f_cb425b65",
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45dddade_a4603752",
         "filename": "rules/python_binary_host.bzl",
         "patchSetId": 1
