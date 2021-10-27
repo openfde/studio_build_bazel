@@ -3,7 +3,8 @@
 include "library";
 
 [((moduleGraphNoVariants | removeSelfEdges) as $m |
-  [$arg] |
+  [.[] | select(.Type == $arg) | .Name] | unique |
+#  [$arg] |
   transitiveDeps($m)) as $names |
   .[] |
   select (IN(.Name; $names | .[]))] |

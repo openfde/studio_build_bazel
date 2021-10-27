@@ -36,6 +36,8 @@ import subprocess
 import collections
 import datetime
 import xml.etree.ElementTree
+import queue
+import re
 
 # This list of module types are omitted from the report and graph
 # for brevity and simplicity. Presence in this list doesn't mean
@@ -248,6 +250,9 @@ def adjacency_list_from_json(module_graph):
   name_to_info = dict()
 
   # Do a single pass to find all top-level modules to be ignored
+  module_graph_map = dict()
+  q = queue.Queue()
+
   for module in module_graph:
     name = module["Name"]
     if module["Type"] in IGNORED_KINDS:
@@ -257,13 +262,28 @@ def adjacency_list_from_json(module_graph):
         name=name,
         kind=module["Type"],
         dirname=os.path.dirname(module["Blueprint"]))
+    module_graph_map[module["Name"]] = module
+    if module["Type"] == "android_app":
+      q.put((module["Name"], module["Name"]))
+
 
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
   module_adjacency_list = {}
+  app_transitive_module_deps = collections.defaultdict(set)
+  app_unsupported_deps = collections.defaultdict(set)
+  app_implicit_deps = collections.defaultdict(set)
+  app_module_type_fields = collections.defaultdict(lambda : collections.defaultdict(set))
 
   # Create the adjacency list.
   for module in module_graph:
     module_name = module["Name"]
+    visited = set()
+    while not q.empty():
+        module_name, parent_app = q.get()
+        visited.add((module_name, parent_app))
+        module = module_graph_map[module_name]
+        if module_name == parent_app:
+            app_transitive_module_deps[module_name] = set()
     if module_name in ignored:
       continue
     if get_os_variation(module) == "windows":
@@ -274,11 +294,31 @@ def adjacency_list_from_json(module_graph):
     module_adjacency_list[module_info] = set()
     for dep in module["Deps"]:
       dep_name = dep["Name"]
+      dep_tag = dep["Tag"]
+
       if dep_name in ignored or dep_name == module_name:
         continue
-      module_adjacency_list[module_info].add(dep_name)
+      if  (dep_tag in ["java.dependencyTag {BaseDependencyTag:{} name:framework-res}",
+                       "java.dependencyTag {BaseDependencyTag:{} name:system modules}",
+                       "java.dependencyTag {BaseDependencyTag:{} name:bootclasspath}",
+                       "java.dependencyTag {BaseDependencyTag:{} name:java9lib}",
+                       "dexpreopt.dex2oatDependencyTag {BaseDependencyTag:{}}"]
+           or "name:proguard-raise" in dep_tag
+           or "implicit:true" in dep_tag):
+        app_implicit_deps[parent_app].add(name_to_kind.get(module_name)+":"+dep_name)
+      elif dep_name in ["framework",
+                        "ext",
+                        "services.core.unboosted",
+                        "android.net.ipsec.ike.stubs.system",
+                        "org.apache.http.legacy"] or "framework" in dep_name:
+        app_unsupported_deps[parent_app].add(dep_name)
+      else:
+        module_adjacency_list[module_info].add(dep_name)
+        app_transitive_module_deps[parent_app].add(name_to_kind.get(dep_name))
+        if (dep_name, parent_app) not in visited:
+          q.put((dep_name, parent_app))
 
-  return module_adjacency_list
+  return module_adjacency_list, app_transitive_module_deps, app_unsupported_deps, app_implicit_deps
 
 
 def bazel_target_to_dir(full_target):
@@ -349,6 +389,30 @@ def adjacency_list_from_queryview_xml(module_graph):
   return module_adjacency_list
 
 
+
+# def get_fields(module_name, bp_file):
+#     fields = set()
+#     in_target_package = False
+#     within_a_package_boundary = False
+#     acc = ""
+#     with open(bp_file) as bp:
+#         for line in bp.readlines():
+#             if within_a_package_boundary:
+#                 acc+=line
+#             if re.fullmatch(r'[^:]+{', line):
+#                 within_a_package_boundary = True
+#                 acc = "{ \n"
+#             if re.fullmatch(r'\s*}\s*', line):
+#                 within_a_package_boundary = False
+#                 if in_target_package:
+#                     return json.loads(acc).keys()
+#                 else:
+#                     acc = ""
+#             if re.search(r'name\s*:\s*"%s"'%module_name, line):
+#                 in_target_package = True
+#     return None
+
+
 def main():
   parser = argparse.ArgumentParser(description="")
   parser.add_argument("mode", help="mode: graph or report")
@@ -371,12 +435,37 @@ def main():
   module_graph, converted = generate_module_info(top_level_module,
                                                  use_queryview)
   module_adjacency_list = None
+  app_transitive_module_deps = None
+  app_unsupported_deps = None
+  app_implicit_deps = None
   if use_queryview:
     module_adjacency_list = adjacency_list_from_queryview_xml(module_graph)
   else:
-    module_adjacency_list = adjacency_list_from_json(module_graph)
+    module_adjacency_list, app_transitive_module_deps, app_unsupported_deps, app_implicit_deps = adjacency_list_from_json(module_graph)
 
-  if mode == "graph":
+  if mode == "transitive_dep_types":
+    query_builder = ""
+    for app, module_types in app_transitive_module_deps.items():
+      query_builder += "SELECT \"%s\" as app, " % app
+      if len(module_types):
+        query_builder += "[\"%s\"] as dep_types, "% '", "'.join(module_types)
+      else:
+        query_builder += "[] as dep_types, "
+        if app in app_unsupported_deps:
+          query_builder += "[\"%s\"] as high_cost_deps, " % '", "'.join(app_unsupported_deps[app])
+        else:
+          query_builder += "[] as high_cost_deps, "
+        if app in app_implicit_deps:
+          query_builder += "[\"%s\"] as implicit_deps " % '", "'.join(app_implicit_deps[app])
+        else:
+          query_builder += "[] as implicit_deps "
+          query_builder += "UNION ALL "
+    print(query_builder)
+            # if not len(module_types):
+            #     print("SELECT \"%s\" as app, NULL as dep_type UNION ALL" % app)
+            # for module_type in module_types:
+            #     print("SELECT \"%s\" as app, \"%s\" as dep_type UNION ALL" % (app, module_type))
+  elif mode == "graph":
     generate_dot_file(module_adjacency_list, converted, top_level_module)
   elif mode == "report":
     generate_report(module_adjacency_list, converted, top_level_module)
