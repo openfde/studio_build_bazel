@@ -1,0 +1,5 @@
+blueprint_go_binary {
+    name: "soong-top-level-attributes",
+    deps: ["blueprint-parser"],
+    srcs: ["soong_top_level_attributes.go"],
+}
