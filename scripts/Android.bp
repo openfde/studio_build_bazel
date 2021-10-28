@@ -1,0 +1,5 @@
+blueprint_go_binary {
+    name: "bp-top-level-attributes",
+    deps: ["blueprint-parser"],
+    srcs: ["bp_top_level_attributes.go"],
+}
