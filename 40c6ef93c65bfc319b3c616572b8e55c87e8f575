@@ -22,6 +22,30 @@
       },
       "revId": "40c6ef93c65bfc319b3c616572b8e55c87e8f575",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c8daaa_31a8fae4",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1160213
+      },
+      "writtenOn": "2021-10-29T01:40:30Z",
+      "side": 1,
+      "message": "Hmm, I tried it again now and it worked for me too :/\n\nThe first time I tried it I got an error from soong_ui about GOPATH not being set (this is what got me to add the error handling). While I was trying to figure out what was happening I tried lunch and it seemed to work after that (same shell). I now tried in a new shell and it works for me without lunch also, which is peculiar. I had assumed that lunch sets up the GOPATH in some specific way that soong_ui expects.\n\nI\u0027ll remove this since that doesn\u0027t seem to be the case and debug further if I see the same error in the future.",
+      "parentUuid": "1d3701b5_ed9f23c4",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 65
+      },
+      "revId": "40c6ef93c65bfc319b3c616572b8e55c87e8f575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
