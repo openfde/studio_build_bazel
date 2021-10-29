@@ -38,6 +38,8 @@ import collections
 import datetime
 import xml.etree.ElementTree
 import sys
+import queue
+import csv
 
 # This list of module types are omitted from the report and graph
 # for brevity and simplicity. Presence in this list doesn't mean
@@ -94,8 +96,16 @@ def combine_report_data(data):
       ret.converted.update(item.converted)
   return ret
 
+_ModuleTypeInfo = collections.namedtuple("_ModuleTypeInfo", [
+    "transitive_module_deps",
+    "tag_ignored_deps",
+    "name_ignored_deps",
+    "type_to_attributes",
+    "java_source_extensions",
+])
 
-def generate_module_info(module, use_queryview):
+
+def generate_module_info(module, use_queryview, is_transitive_dep_type):
   src_root_dir = os.path.abspath(__file__ + "/../../../../..")
 
   module_info_target = "queryview" if use_queryview else "json-module-graph"
@@ -132,7 +142,9 @@ def generate_module_info(module, use_queryview):
     # Run query.sh on the module graph for the top level module
     result = subprocess.check_output(
         [
-            "build/bazel/json_module_graph/query.sh", "fullTransitiveDeps",
+            "build/bazel/json_module_graph/query.sh",
+            ("fullTransitiveModuleTypeDeps" if is_transitive_dep_type
+             else "fullTransitiveDeps"),
             "out/soong/module-graph.json", module
         ],
         cwd=src_root_dir,
@@ -285,30 +297,97 @@ def generate_report(report_data):
   print("\n".join(report_lines))
 
 
-def adjacency_list_from_json(module_graph):
+def module_type_info_from_json(module_graph, module_type, ignored_dep_tags, ignored_dep_names):
+  module_graph_map = dict()
+  q = queue.Queue()
+  for module in module_graph:
+    if get_os_variation(module) == "windows":
+      continue
+    module_graph_map[module["Name"]]=module
+    if module["Type"] == module_type:
+      q.put((module["Name"], module["Name"]))
+
+  visited = set()
+  type_infos = {}
+  while not q.empty():
+    module_name, top_level_module= q.get()
+    visited.add((module_name, top_level_module))
+    module = module_graph_map[module_name]
+    if module_name==top_level_module:
+      type_infos[module_name]=_ModuleTypeInfo(transitive_module_deps = set(),
+                                              tag_ignored_deps = set(),
+                                              name_ignored_deps = set(),
+                                              type_to_attributes = collections.defaultdict(set),
+                                              java_source_extensions=set())
+    if module["Type"] in IGNORED_KINDS:
+      continue
+    if get_os_variation(module) == "windows":
+      continue
+    # Source extensions
+    if ("Module" in module and
+        "Java" in module["Module"] and
+        "SourceExtensions" in module["Module"]["Java"] and
+        module["Module"]["Java"]["SourceExtensions"]):
+      type_infos[top_level_module].java_source_extensions.update(
+          module["Module"]["Java"]["SourceExtensions"])
+    # Attributes
+    if ("Module" in module and
+        "Android" in module["Module"] and
+        "SetProperties" in module["Module"]["Android"] and module["Type"]):
+      for prop in module["Module"]["Android"]["SetProperties"]:
+        type_infos[top_level_module].type_to_attributes[module["Type"]].add(
+            prop["Name"])
+    for dep in module["Deps"]:
+      dep_name = dep["Name"]
+      dep_tag = dep["Tag"]
+      if dep_name == module_name or module_graph_map[dep_name]["Type"] in IGNORED_KINDS:
+        continue
+      if dep_tag in ignored_dep_tags:
+        type_infos[top_level_module].tag_ignored_deps.add(dep_name)
+        continue
+      if dep_name in ignored_dep_names:
+        type_infos[top_level_module].name_ignored_deps.add(dep_name)
+        continue
+      type_infos[top_level_module].transitive_module_deps.add(
+          module_graph_map[dep_name]["Type"])
+      if (dep_name, top_level_module) not in visited:
+        q.put((dep_name, top_level_module))
+  return type_infos;
+
+def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
   # The set of ignored modules. These modules are not shown in the graph or report.
   ignored = set()
 
   # A map of module name to _ModuleInfo
   name_to_info = dict()
+  module_graph_map = dict()
+  q = queue.Queue()
 
   # Do a single pass to find all top-level modules to be ignored
   for module in module_graph:
     name = module["Name"]
-    if ignore_kind(module["Type"]):
+    if get_os_variation(module) == "windows":
+      continue
+    if ignore_kind(module["Type"]) or name in ignore_by_name:
       ignored.add(module["Name"])
       continue
     name_to_info[name] = _ModuleInfo(
         name=name,
         kind=module["Type"],
         dirname=os.path.dirname(module["Blueprint"]))
+    module_graph_map[module["Name"]]=module
+    if module["Name"] == top_level_module:
+      q.put(module["Name"])
+
 
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
   module_adjacency_list = {}
-
+  visited = set()
   # Create the adjacency list.
-  for module in module_graph:
-    module_name = module["Name"]
+  while not q.empty():
+    module_name = q.get()
+    module = module_graph_map[module_name]
+    visited.add(module_name)
     if module_name in ignored:
       continue
     if get_os_variation(module) == "windows":
@@ -322,6 +401,8 @@ def adjacency_list_from_json(module_graph):
       if dep_name in ignored or dep_name == module_name:
         continue
       module_adjacency_list[module_info].add(dep_name)
+      if dep_name not in visited:
+        q.put(dep_name)
 
   return module_adjacency_list
 
@@ -407,13 +488,13 @@ def adjacency_list_from_queryview_xml(module_graph):
 
   return module_adjacency_list
 
-
-def get_module_adjacency_list(top_level_module, use_queryview):
+def get_module_adjacency_list(top_level_module, use_queryview, ignore_by_name):
   # The main module graph containing _all_ modules in the Soong build,
   # and the list of converted modules.
   try:
     module_graph, converted = generate_module_info(top_level_module,
-                                                   use_queryview)
+                                                   use_queryview,
+                                                   False)
   except subprocess.CalledProcessError as err:
     print("Error running: '%s':", " ".join(err.cmd))
     print("Output:\n%s" % err.output.decode("utf-8"))
@@ -424,7 +505,7 @@ def get_module_adjacency_list(top_level_module, use_queryview):
   if use_queryview:
     module_adjacency_list = adjacency_list_from_queryview_xml(module_graph)
   else:
-    module_adjacency_list = adjacency_list_from_json(module_graph)
+    module_adjacency_list = adjacency_list_from_json(module_graph, ignore_by_name, top_level_module)
 
   return module_adjacency_list, converted
 
@@ -444,6 +525,18 @@ def main():
       default=False,
       required=False,
       help="whether to use queryview or module_info")
+  parser.add_argument(
+      "--ignore_by_tag",
+      type=str,
+      default="",
+      required=False,
+      help="Comma-separated list. When building the tree of transitive dependencies, will not follow dependency edges with the tags listed by this flag.")
+  parser.add_argument(
+      "--ignore_by_name",
+      type=str,
+      default="",
+      required=False,
+      help="Comma-separated list. When building the tree of transitive dependencies, will not follow dependency edges pointing to module names listed by this flag.")
   args = parser.parse_args()
 
   if len(args.module) > 1 and args.mode != "report":
@@ -451,11 +544,47 @@ def main():
 
   mode = args.mode
   use_queryview = args.use_queryview
+  ignore_by_tag = args.ignore_by_tag
+  ignore_by_name = args.ignore_by_name
 
   report_infos = []
   for top_level_module in args.module:
+    if mode == "transitive_dep_types":
+      module_graph, converted = generate_module_info(top_level_module,
+                                                     use_queryview,
+                                                     True)
+      info_types = module_type_info_from_json(module_graph, top_level_module, ignore_by_tag.split(","), ignore_by_name.split(","))
+      writer = csv.writer(sys.stdout)
+      writer.writerow(['module name',
+                       'dependency types',
+                       'tag-ignored dependencies',
+                       'name-ignored dependencies',
+                       'java source extensions',
+                       'attributes'])
+      for module, module_type_info in info_types.items():
+        writer.writerow([
+            module,
+            ("[\"%s\"]"% '", "'.join(module_type_info.transitive_module_deps)
+             if len(module_type_info.transitive_module_deps)
+             else "[]"),
+            ("[\"%s\"]"% '", "'.join(module_type_info.tag_ignored_deps)
+             if len(module_type_info.tag_ignored_deps)
+             else "[]"),
+            ("[\"%s\"]"% '", "'.join(module_type_info.name_ignored_deps)
+             if len(module_type_info.name_ignored_deps)
+             else "[]"),
+            ("[\"%s\"]"% '", "'.join(module_type_info.java_source_extensions)
+             if len(module_type_info.java_source_extensions)
+             else "[]"),
+            ("[\"%s\"]"% '"\n"'.join(["%s: %s" % (mtype, ",".join(attributes))
+                                      for mtype, attributes
+                                      in module_type_info.type_to_attributes.items()])
+             if len(module_type_info.type_to_attributes)
+             else "[]"),])
+      return
+
     module_adjacency_list, converted = get_module_adjacency_list(
-        top_level_module, use_queryview)
+        top_level_module, use_queryview, ignore_by_name)
 
     if mode == "graph":
       generate_dot_file(module_adjacency_list, converted, top_level_module)
@@ -469,6 +598,7 @@ def main():
   if mode == "report":
     combinded_data = combine_report_data(report_infos)
     generate_report(combinded_data)
+
 
 
 if __name__ == "__main__":
