@@ -37,6 +37,8 @@ import collections
 import datetime
 import xml.etree.ElementTree
 import sys
+import queue
+import csv
 
 # This list of module types are omitted from the report and graph
 # for brevity and simplicity. Presence in this list doesn't mean
@@ -62,8 +64,16 @@ _ModuleInfo = collections.namedtuple("_ModuleInfo", [
     "dirname",
 ])
 
+_ModuleTypeInfo = collections.namedtuple("_ModuleTypeInfo", [
+    "transitive_module_deps",
+    "tag_ignored_deps",
+    "name_ignored_deps",
+    "type_to_attributes",
+    "java_source_extensions",
+])
 
-def generate_module_info(module, use_queryview):
+
+def generate_module_info(module, use_queryview, is_transitive_dep_type):
   src_root_dir = os.path.abspath(__file__ + "/../../../../..")
 
   module_info_target = "queryview" if use_queryview else "json-module-graph"
@@ -76,6 +86,7 @@ def generate_module_info(module, use_queryview):
           "--skip-soong-tests",
           "bp2build",
           module_info_target,
+          "bp-top-level-attributes"
       ],
       capture_output=True,
       cwd=src_root_dir,
@@ -105,7 +116,9 @@ def generate_module_info(module, use_queryview):
     # Run query.sh on the module graph for the top level module
     result = subprocess.run(
         [
-            "build/bazel/json_module_graph/query.sh", "fullTransitiveDeps",
+            "build/bazel/json_module_graph/query.sh",
+            ("fullTransitiveModuleTypeDeps" if is_transitive_dep_type
+             else "fullTransitiveDeps"),
             "out/soong/module-graph.json", module
         ],
         cwd=src_root_dir,
@@ -241,6 +254,68 @@ def generate_report(modules, converted, input_module):
   print("\n".join(report_lines))
 
 
+def module_type_info_from_json(module_graph, module_type, ignored_dep_tags, ignored_dep_names):
+  module_graph_map = dict()
+  q = queue.Queue()
+  for module in module_graph:
+    module_graph_map[module["Name"]]=module
+    if module["Type"] == module_type:
+      q.put((module["Name"], module["Name"]))
+
+  visited = set()
+  type_infos = {}
+  while not q.empty():
+    module_name, top_level_module= q.get()
+    visited.add((module_name, top_level_module))
+    module = module_graph_map[module_name]
+    if module_name==top_level_module:
+      type_infos[module_name]=_ModuleTypeInfo(transitive_module_deps = set(),
+                                              tag_ignored_deps = set(),
+                                              name_ignored_deps = set(),
+                                              type_to_attributes = collections.defaultdict(set),
+                                              java_source_extensions=set())
+    if module["Type"] in IGNORED_KINDS:
+      continue
+    if get_os_variation(module) == "windows":
+      continue
+    # Source extensions
+    if ("Module" in module and
+        "Java" in module["Module"] and
+        "SourceExtensions" in module["Module"]["Java"] and
+        module["Module"]["Java"]["SourceExtensions"]):
+      type_infos[top_level_module].java_source_extensions.update(
+          module["Module"]["Java"]["SourceExtensions"])
+    # Attributes
+    if module["Blueprint"] and module["Type"]:
+      result = subprocess.run(
+                  [
+                      "out/soong/host/linux-x86/bin/bp-top-level-attributes",
+                      module["Blueprint"], module_name
+                  ],
+                  cwd=os.path.abspath(__file__ + "/../../../../.."),
+                  capture_output=True,
+                  encoding="utf-8",
+      )
+      if result.returncode == 0:
+        type_infos[top_level_module].type_to_attributes[module["Type"]].update(
+            str.splitlines(result.stdout))
+    for dep in module["Deps"]:
+      dep_name = dep["Name"]
+      dep_tag = dep["Tag"]
+      if dep_name == module_name or module_graph_map[dep_name]["Type"] in IGNORED_KINDS:
+        continue
+      if dep_tag in ignored_dep_tags:
+        type_infos[top_level_module].tag_ignored_deps.add(dep_name)
+        continue
+      if dep_name in ignored_dep_names:
+        type_infos[top_level_module].name_ignored_deps.add(dep_name)
+        continue
+      type_infos[top_level_module].transitive_module_deps.add(
+          module_graph_map[dep_name]["Type"])
+      if (dep_name, top_level_module) not in visited:
+        q.put((dep_name, top_level_module))
+  return type_infos;
+
 def adjacency_list_from_json(module_graph):
   # The set of ignored modules. These modules are not shown in the graph or report.
   ignored = set()
@@ -280,7 +355,6 @@ def adjacency_list_from_json(module_graph):
       module_adjacency_list[module_info].add(dep_name)
 
   return module_adjacency_list
-
 
 def bazel_target_to_dir(full_target):
   dirname, _ = full_target.split(":")
@@ -349,11 +423,10 @@ def adjacency_list_from_queryview_xml(module_graph):
 
   return module_adjacency_list
 
-
 def main():
   parser = argparse.ArgumentParser(description="")
-  parser.add_argument("mode", help="mode: graph or report")
-  parser.add_argument("module", help="name of Soong module")
+  parser.add_argument("mode", help="mode: graph, report or transitive_dep_types")
+  parser.add_argument("module", help="name of Soong module or module type")
   parser.add_argument(
       "--use_queryview",
       type=bool,
@@ -361,22 +434,70 @@ def main():
       action=argparse.BooleanOptionalAction,
       required=False,
       help="whether to use queryview or module_info")
+  parser.add_argument(
+      "--ignore_by_tag",
+      type=str,
+      default="",
+      required=False,
+      help="Comma-separated list. When building the tree of transitive dependencies, will not follow dependency edges with the tags listed by this flag.")
+  parser.add_argument(
+      "--ignore_by_name",
+      type=str,
+      default="",
+      required=False,
+      help="Comma-separated list. When building the tree of transitive dependencies, will not follow dependency edges pointing to module names listed by this flag.")
   args = parser.parse_args()
 
   mode = args.mode
   top_level_module = args.module
   use_queryview = args.use_queryview
-
+  ignore_by_tag = args.ignore_by_tag
+  ignore_by_name = args.ignore_by_name
   # The main module graph containing _all_ modules in the Soong build,
   # and the list of converted modules.
   try:
     module_graph, converted = generate_module_info(top_level_module,
-                                                   use_queryview)
+                                                   use_queryview,
+                                                   mode=="transitive_dep_types")
   except subprocess.CalledProcessError as err:
     print("Error running: '%s':", ' '.join(err.cmd))
     print("Output:\n%s" % err.output.decode('utf-8'))
     print("Error:\n%s" % err.stderr.decode('utf-8'))
     sys.exit(-1)
+
+  if mode == "transitive_dep_types":
+    info_types = module_type_info_from_json(module_graph, top_level_module, ignore_by_tag.split(","), ignore_by_name.split(","))
+    writer = csv.writer(sys.stdout)
+    writer.writerow(['module name',
+                     'dependency types',
+                     'tag-ignored dependencies',
+                     'name-ignored dependencies',
+                     'java source extensions',
+                     'attributes'])
+    for module, module_type_info in info_types.items():
+      writer.writerow([
+          module,
+          ("[\"%s\"]"% '", "'.join(module_type_info.transitive_module_deps)
+           if len(module_type_info.transitive_module_deps)
+           else "[]"),
+          ("[\"%s\"]"% '", "'.join(module_type_info.tag_ignored_deps)
+           if len(module_type_info.tag_ignored_deps)
+           else "[]"),
+          ("[\"%s\"]"% '", "'.join(module_type_info.name_ignored_deps)
+           if len(module_type_info.name_ignored_deps)
+           else "[]"),
+          ("[\"%s\"]"% '", "'.join(module_type_info.java_source_extensions)
+           if len(module_type_info.java_source_extensions)
+           else "[]"),
+          ("[\"%s\"]"% '", "'.join(module_type_info.transitive_module_deps)
+           if len(module_type_info.transitive_module_deps)
+           else "[]"),
+          ("[\"%s\"]"% '"\n"'.join(["%s: %s" % (mtype, ",".join(attributes))
+                                    for mtype, attributes
+                                    in module_type_info.type_to_attributes.items()])
+           if len(module_type_info.type_to_attributes)
+           else "[]"),])
+    return
 
   module_adjacency_list = None
   if use_queryview:
