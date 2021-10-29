@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3701b5_ed9f23c4",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-10-29T01:35:16Z",
+      "side": 1,
+      "message": "Which part of the environment does this set up for the script? I tried to run this script without lunch (and source build/envsetup.sh) and it still works.",
+      "range": {
+        "startLine": 19,
+        "startChar": 31,
+        "endLine": 19,
+        "endChar": 65
+      },
+      "revId": "40c6ef93c65bfc319b3c616572b8e55c87e8f575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
