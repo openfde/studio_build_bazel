@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92414e4_a77aa3e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf6643fb_36c80acc",
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45dddade_a4603752",
@@ -49,6 +67,30 @@
       "writtenOn": "2021-10-19T02:21:17Z",
       "side": 1,
       "message": "\"... and substitute appropriate parameter values for AOSP\" ?",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba01020_edd39f2b",
+        "filename": "rules/python_binary_host.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45dddade_a4603752",
       "range": {
         "startLine": 2,
         "startChar": 4,
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1e4ea0_8bc3e92f",
+        "filename": "rules/python_binary_host.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "623892bd_390d6fdf",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 19
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a03400_44b932d0",
@@ -95,6 +161,30 @@
       "writtenOn": "2021-10-19T15:15:00Z",
       "side": 1,
       "message": "Could you turn these genrules into a single custom Starlark rule? Usually when genrules start looking like shell scripts (especially the copy_stub_script one), it\u0027s more maintainable to implement them as rules, where each genrule becomes a single action in the rule. The new rule would then include the new outputs in its DefaultInfo provider\u0027s default_runfiles field so that the files are accessible through the `data` dep of the py_binary.\n\nSome resources and examples:\n\nRules:\n\nhttps://docs.bazel.build/versions/main/skylark/rules.html\nExample: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/stripped_shared_library.bzl?q\u003df:stripped%20f:bzl\n\nexpand_template action instead of using sed:\n\nhttps://cs.opensource.google/bazel/bazel/+/master:tools/python/utils.bzl;l\u003d30-38;drc\u003d052167e907373ac7ea43238c3049739f6e94a9d1\nhttps://cs.opensource.google/search?q\u003dctx.actions.expand_template%20f:bzl\n\nRunfiles and data deps:\n\nhttps://docs.bazel.build/skylark/rules.html#runfiles\nhttps://docs.bazel.build/versions/main/skylark/lib/DefaultInfo.html#default_runfiles",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff59c11_6eddb420",
+        "filename": "rules/python_binary_host.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1a03400_44b932d0",
       "range": {
         "startLine": 3,
         "startChar": 0,
@@ -141,6 +231,54 @@
       "writtenOn": "2021-10-19T15:15:00Z",
       "side": 1,
       "message": "Could you also move this into a new rules/python subdir?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "671d0147_578fe44e",
+        "filename": "rules/python_stub_template.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72ca98c7_1d94be1c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "f6b4c5fdd507aadd06d844050f72821fb28ecfcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c13fff6_1c6ccadd",
+        "filename": "rules/python_stub_template.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-01T05:17:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99c7ee4e_183284c4",
       "range": {
         "startLine": 1,
         "startChar": 0,
