@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d38ee31_edfe70a8",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-09T18:46:01Z",
+      "side": 1,
+      "message": "is it more common to use None here rather than empty string to specify an optional param?",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d06b207_7ca53313",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-09T18:46:01Z",
+      "side": 1,
+      "message": "darwin uses a different extension -- it\u0027d be lovely if we had access to the extension from the toolchain :-|",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05e0126_e654624b",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-09T18:46:01Z",
+      "side": 1,
+      "message": "can we obtain these from the old_library_to_link? otherwise, that is appears unused and we can drop it?",
+      "range": {
+        "startLine": 181,
+        "startChar": 32,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990b7c9c_c27c5215",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-09T18:46:01Z",
+      "side": 1,
+      "message": "use_libcrt is separate from the link_crt feature -- could investigate eliminating the former from the nocrt toolchain",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
