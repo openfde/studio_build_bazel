@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ddcc9ea2_14fda1d5",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-09T20:25:40Z",
+      "side": 1,
+      "message": "I frankly don\u0027t think it matters much unless \"\" is a *correct* value (and thus, we want to keep \"\" distinct from \"use the default\". Since we\u0027re checking len(soname), both None and \"\" result in default behavior, which I think is appropriate here because \"\" is invalid for a soname.",
+      "parentUuid": "6d38ee31_edfe70a8",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 19
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5d06b207_7ca53313",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-09T18:46:01Z",
       "side": 1,
       "message": "darwin uses a different extension -- it\u0027d be lovely if we had access to the extension from the toolchain :-|",
+      "range": {
+        "startLine": 133,
+        "startChar": 24,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a59840_4e71f046",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-09T20:25:40Z",
+      "side": 1,
+      "message": ".... I guess another thing to take care of when we try to support darwin? :(",
+      "parentUuid": "5d06b207_7ca53313",
       "range": {
         "startLine": 133,
         "startChar": 24,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "082d724e_09e08669",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-09T20:25:40Z",
+      "side": 1,
+      "message": "Psh. I wish.\n\nWe both can\u0027t obtain it via the old library to link, nor can we omit these (starlark barfs and says that its expecting a non-None value for these)\n\nIt\u0027s gross, but I don\u0027t think there\u0027s a nice alternative.\n\n/tableflip, I say.",
+      "parentUuid": "c05e0126_e654624b",
+      "range": {
+        "startLine": 181,
+        "startChar": 32,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "990b7c9c_c27c5215",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-09T18:46:01Z",
       "side": 1,
       "message": "use_libcrt is separate from the link_crt feature -- could investigate eliminating the former from the nocrt toolchain",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dd665a_c7c2d275",
+        "filename": "rules/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-09T20:25:40Z",
+      "side": 1,
+      "message": "Ack. Refined the TODO. Don\u0027t want to keep churning on it for now :)",
+      "parentUuid": "990b7c9c_c27c5215",
       "range": {
         "startLine": 69,
         "startChar": 11,
