@@ -131,6 +131,7 @@ def cc_library(
         # Shared library arguments
         strip = strip,
         link_crt = link_crt,
+        soname = name + ".so",
     )
 
     _cc_library_proxy(
@@ -142,7 +143,6 @@ def cc_library(
 def _cc_library_proxy_impl(ctx):
     static_files = ctx.attr.static[DefaultInfo].files.to_list()
     shared_files = ctx.attr.shared[DefaultInfo].files.to_list()
-    files = static_files + shared_files
 
     return [
         ctx.attr.shared[CcSharedLibraryInfo],
@@ -150,8 +150,8 @@ def _cc_library_proxy_impl(ctx):
         # Propagate includes from the static variant.
         CcInfo(compilation_context = ctx.attr.static[CcInfo].compilation_context),
         DefaultInfo(
-            files = depset(direct = files),
-            runfiles = ctx.runfiles(files = files),
+            files = depset(direct = static_files + shared_files),
+            runfiles = ctx.runfiles(files = ctx.attr.shared[DefaultInfo].default_runfiles.files.to_list()),
         ),
         ctx.attr.static[CcStaticLibraryInfo],
     ]
