@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "581ebda4_5fd66244",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-10T13:31:11Z",
+      "side": 1,
+      "message": "blargh, of course. in that case, can we drop `old_library_to_link` as it appears unused (can be in a followup)?",
+      "parentUuid": "082d724e_09e08669",
+      "range": {
+        "startLine": 181,
+        "startChar": 32,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "revId": "2615e664c263ed869fe125d4074fe1cb9f5994e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "990b7c9c_c27c5215",
         "filename": "rules/cc_object.bzl",
         "patchSetId": 1
