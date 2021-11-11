@@ -6,8 +6,6 @@ load("//build/bazel/rules/apex:cc.bzl", "apex_cc_aspect", "ApexCcInfo")
 
 # Create input dir for the APEX filesystem image (as a tree artifact).
 def _prepare_input_dir(ctx):
-    image_apex_dir = "image.apex"
-    input_dir = ctx.actions.declare_directory(image_apex_dir)
 
     # apex_manifest[(image_file_dirname, image_file_basename)] = bazel_output_file
     apex_manifest = {}
@@ -52,28 +50,36 @@ def _prepare_input_dir(ctx):
 
     apex_filepaths = []
     shell_commands = []
+    apex_input_file_manifest = ctx.actions.declare_file("apex_input_file_manifest")
+    input_file_lines = []
+
     for (apex_dirname, apex_basename), bazel_out_file in apex_manifest.items():
+      print(apex_dirname, apex_basename, bazel_out_file)
       bazel_inputs.append(bazel_out_file)
       apex_filepath = "/".join([apex_dirname, apex_basename])
       apex_filepaths.append(apex_filepath)
       apex_subdirs.append(apex_dirname)
 
       # Add a shell command to make the APEX image subdirectory
-      full_apex_dirname = "/".join([input_dir.path, apex_dirname])
-      shell_commands.append("mkdir -p %s" % (full_apex_dirname))
+      #full_apex_dirname = "/".join([input_dir.path, apex_dirname])
+      #shell_commands.append("mkdir -p %s" % (full_apex_dirname))
 
       # Add a shell command to copy the Bazel built lib into the APEX image subdirectory
-      full_apex_filepath = "/".join([input_dir.path, apex_filepath])
-      shell_commands.append("cp -f %s %s" % (bazel_out_file.path, full_apex_filepath))
+      #full_apex_filepath = "/".join([input_dir.path, apex_filepath])
+      #shell_commands.append("cp -f %s %s" % (bazel_out_file.path, full_apex_filepath))
+
+      input_file_lines += [",".join([apex_dirname, apex_basename, bazel_out_file.path])]
 
     shell_command_string = " && ".join(shell_commands)
 
-    ctx.actions.run_shell(
-        inputs = bazel_inputs,
-        outputs = [input_dir],
-        mnemonic = "PrepareApexInputDir",
-        command = shell_command_string,
-    )
+    ctx.actions.write(apex_input_file_manifest, "\n".join(input_file_lines))
+
+    #ctx.actions.run_shell(
+    #    inputs = bazel_inputs,
+    #    outputs = [input_dir],
+    #    mnemonic = "PrepareApexInputDir",
+    #    command = shell_command_string,
+    #)
 
     # Make sure subdirs are unique (Starlark doesn't support sets, so use a map hack)
     apex_subdirs_set = {}
@@ -85,7 +91,7 @@ def _prepare_input_dir(ctx):
       for i in range(0, len(dirs)):
         apex_subdirs_set["/".join(dirs[:i])] = True
 
-    return input_dir, apex_subdirs_set.keys(), apex_filepaths
+    return bazel_inputs, apex_input_file_manifest, apex_subdirs_set.keys(), apex_filepaths
 
 # conv_apex_manifest - Convert the JSON APEX manifest to protobuf, which is needed by apexer.
 def _convert_apex_manifest_json_to_pb(ctx, apex_toolchain):
@@ -123,7 +129,7 @@ def _generate_canned_fs_config(ctx, dirs, filepaths):
     return canned_fs_config
 
 # apexer - generate the APEX file.
-def _run_apexer(ctx, apex_toolchain, input_dir, apex_manifest_pb, canned_fs_config):
+def _run_apexer(ctx, apex_toolchain, bazel_inputs, apex_input_file_manifest, apex_manifest_pb, canned_fs_config):
     # Inputs
     file_contexts = ctx.file.file_contexts
     apex_key_info = ctx.attr.key[ApexKeyInfo]
@@ -135,37 +141,31 @@ def _run_apexer(ctx, apex_toolchain, input_dir, apex_manifest_pb, canned_fs_conf
     # Outputs
     apex_output = ctx.actions.declare_file(ctx.attr.name + ".apex")
 
+    print(apex_toolchain.apexer.path)
     # Arguments
-    args = ctx.actions.args()
-    args.add("--verbose")
-    args.add("--force")
-    args.add("--include_build_info")
+    args = ctx.actions.args()    
     args.add_all(["--manifest", apex_manifest_pb.path])
     args.add_all(["--file_contexts", file_contexts.path])
     args.add_all(["--canned_fs_config", canned_fs_config.path])
     args.add_all(["--key", privkey.path])
     args.add_all(["--pubkey", pubkey.path])
-    args.add_all(["--payload_type", "image"])
-    args.add_all(["--target_sdk_version", "10000"])
     args.add_all(["--min_sdk_version", ctx.attr.min_sdk_version])
-    args.add_all(["--payload_fs_type", "ext4"])
+    args.add_all(["--apex_input_file_manifest", apex_input_file_manifest])
+    args.add_all(["--apexer_tool_path", apex_toolchain.apexer.dirname])
+    args.add_all(["--apex_output", apex_output])
 
     if android_manifest != None:
         args.add_all(["--android_manifest", android_manifest.path])
 
-    # Input dir
-    args.add(input_dir.path)
-    # Output APEX
-    args.add(apex_output.path)
-
     inputs = [
-            input_dir,
+            apex_input_file_manifest,
             apex_manifest_pb,
             file_contexts,
             canned_fs_config,
             privkey,
             pubkey,
             android_jar,
+            apex_toolchain.apexer,
             apex_toolchain.mke2fs,
             apex_toolchain.e2fsdroid,
             apex_toolchain.sefcontext_compile,
@@ -173,18 +173,16 @@ def _run_apexer(ctx, apex_toolchain, input_dir, apex_manifest_pb, canned_fs_conf
             apex_toolchain.avbtool,
             apex_toolchain.aapt2,
     ]
+
     if android_manifest != None:
       inputs.append(android_manifest)
 
     ctx.actions.run(
-        inputs = inputs,
+        inputs = bazel_inputs + inputs,
         outputs = [apex_output],
-        executable = apex_toolchain.apexer,
+        executable = ctx.executable._apex_builder,
         arguments = [args],
-        mnemonic = "Apexer",
-        env = {
-            "APEXER_TOOL_PATH": apex_toolchain.apexer.dirname,
-        },
+        mnemonic = "ApexBuilder",           
     )
 
     return apex_output
@@ -194,11 +192,14 @@ def _run_apexer(ctx, apex_toolchain, input_dir, apex_manifest_pb, canned_fs_conf
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
 
-    input_dir, apex_subdirs, apex_filepaths = _prepare_input_dir(ctx)
+    bazel_inputs, apex_input_file_manifest, apex_subdirs, apex_filepaths = _prepare_input_dir(ctx)
+    print(bazel_inputs, apex_input_file_manifest, apex_subdirs, apex_filepaths)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain)
+    print(apex_manifest_pb)
     canned_fs_config = _generate_canned_fs_config(ctx, apex_subdirs, apex_filepaths)
+    print(canned_fs_config)
 
-    apex_output = _run_apexer(ctx, apex_toolchain, input_dir, apex_manifest_pb, canned_fs_config)
+    apex_output = _run_apexer(ctx, apex_toolchain, bazel_inputs, apex_input_file_manifest, apex_manifest_pb, canned_fs_config)
 
     files_to_build = depset([apex_output])
     return [DefaultInfo(files = files_to_build)]
@@ -219,6 +220,11 @@ _apex = rule(
         "prebuilts": attr.label_list(providers = [PrebuiltEtcInfo], cfg = apex_transition),
         # Required to use apex_transition. This is an acknowledgement to the risks of memory bloat when using transitions.
         "_allowlist_function_transition": attr.label(default = "@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        "_apex_builder": attr.label(
+            cfg = "host",
+            executable = True,
+            default = "//build/bazel/rules/apex:apex_builder",
+        ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],
 )
