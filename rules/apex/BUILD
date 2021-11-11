@@ -31,3 +31,9 @@ toolchain(
     toolchain = ":prebuilt_apex_toolchain",
     toolchain_type = "//build/bazel/rules/apex:apex_toolchain_type",
 )
+
+py_binary(
+    name = "bazel_apexer_wrapper",
+    srcs = ["bazel_apexer_wrapper.py"],
+    visibility = ["//visibility:public"],
+)
