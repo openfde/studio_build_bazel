@@ -60,5 +60,16 @@ if [[ ! -f "${DIST_DIR}/bionic/libc/libc.so" ]]; then
   exit 1
 fi
 
-"${AOSP_ROOT}"/build/bazel/scripts/bp2build-progress/bp2build-progress.py report adbd --use_queryview=true > "${DIST_DIR}"/bp2build_adbd_report.txt
-"${AOSP_ROOT}"/build/bazel/scripts/bp2build-progress/bp2build-progress.py graph adbd --use_queryview=true > "${DIST_DIR}"/bp2build_adbd_graph.dot
+# Generate bp2build progress reports and graphs for these modules into the dist
+# dir so that they can be downloaded from the CI artifact list.
+BP2BUILD_PROGRESS_MODULES=(
+  adbd
+  com.android.adbd
+)
+
+for m in $BP2BUILD_PROGRESS_MODULES; do
+  script="${AOSP_ROOT}/build/bazel/scripts/bp2build-progress/bp2build-progress.py"
+  output_dir="${DIST_DIR}/bp2build-progress"
+  "${script}" report "${m}" --use_queryview=true > "${output_dir}/${m}_report.txt"
+  "${script}" graph "${m}" --use_queryview=true > "${output_dir}/${m}_graph.dot"
+done
