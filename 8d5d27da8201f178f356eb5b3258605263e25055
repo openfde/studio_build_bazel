@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "535581ae_1c9b3cc5",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e9dfe0_1b1a477b",
+      "range": {
+        "startLine": 23,
+        "startChar": 49,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e18ca16_b0904a30",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-15T09:23:41Z",
       "side": 1,
       "message": "Rename this to something like `_prepare_apexer_wrapper_inputs\"?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9aec0a_db2b3213",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e18ca16_b0904a30",
       "range": {
         "startLine": 24,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f634dc_affd616d",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31931e33_8ed0d405",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde8e5b6_ec9ea62e",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-15T09:23:41Z",
       "side": 1,
       "message": "Can you add a comment to document this format/contract between the rule and the wrapper script somewhere? Either here or the script itself.",
+      "range": {
+        "startLine": 68,
+        "startChar": 28,
+        "endLine": 68,
+        "endChar": 90
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c676b9d1_829e91b3",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde8e5b6_ec9ea62e",
       "range": {
         "startLine": 68,
         "startChar": 28,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c93c72_39afd47c",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f4980b_8b5375f7",
+      "range": {
+        "startLine": 141,
+        "startChar": 17,
+        "endLine": 141,
+        "endChar": 39
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad208d6_aeb1110c",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-11-15T09:23:41Z",
       "side": 1,
       "message": "BazelApexerWrapper?",
+      "range": {
+        "startLine": 145,
+        "startChar": 20,
+        "endLine": 145,
+        "endChar": 31
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52320b1_8f55a7fa",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ad208d6_aeb1110c",
       "range": {
         "startLine": 145,
         "startChar": 20,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43955fe2_5e970491",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48cf8fd_aa8a36f0",
+      "range": {
+        "startLine": 178,
+        "startChar": 25,
+        "endLine": 178,
+        "endChar": 35
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5417441_661f6ece",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-11-15T09:23:41Z",
       "side": 1,
       "message": "maybe call this bazel_apexer_wrapper to make it clear that this wraps apexer.py?",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f838e2d_b348ad00",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5417441_661f6ece",
       "range": {
         "startLine": 36,
         "startChar": 12,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f9555a_9139ba52",
+        "filename": "rules/apex/apex_builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c55b8d7_5b669e15",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ac3364_bdc7c0c5",
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaa72df_ab34919e",
+        "filename": "rules/apex/apex_builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "This is correct, I added more comments in this section.",
+      "parentUuid": "73ac3364_bdc7c0c5",
+      "range": {
+        "startLine": 31,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d80a9c_5ab4e4ad",
@@ -261,6 +501,30 @@
       "writtenOn": "2021-11-15T09:23:41Z",
       "side": 1,
       "message": "This condition seems quite fragile and hard to detect bugs for.\n\nWhy not make it such that if this is a resolvable symlink, always resolve it? For unresolvable symlink inputs (which https://cs.android.com/android/platform/superproject/+/master:build/bazel/common.bazelrc;l\u003d23;drc\u003d81608a166e4762c728f8fca85e7a03b4cdd881b1 enables), use them as an input as-is?",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 82
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2967ea99_2df52405",
+        "filename": "rules/apex/apex_builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-15T23:22:04Z",
+      "side": 1,
+      "message": "as discussed with Rupert in the email, this is to make sure we don\u0027t resolve the symlinks that provided from the build file, when running in the non-sandbox mode there is only one level of symlinks, and the resolved files could be the real symlinks provided by the user.",
+      "parentUuid": "a8d80a9c_5ab4e4ad",
       "range": {
         "startLine": 35,
         "startChar": 48,
