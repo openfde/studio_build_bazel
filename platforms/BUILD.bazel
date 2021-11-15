@@ -37,6 +37,12 @@ platform(
         "//build/bazel/platforms/arch:x86_64",
         "//build/bazel/platforms/os:linux",
     ],
+    remote_execution_properties = """
+properties: {
+    name: "container-image"
+    value: "docker://gcr.io/androidbuild-re-dockerimage/android-build-remoteexec-image@sha256:582efb38f0c229ea39952fff9e132ccbe183e14869b39888010dacf56b360d62",
+}
+    """,
 )
 
 # linux_bionic is the OS for the Linux kernel plus the Bionic libc runtime, but
@@ -100,6 +106,12 @@ android_platform(
         "//build/bazel/platforms/os:android",
     ],
     product = ":android_target",
+    remote_execution_properties = """
+properties: {
+    name: "container-image"
+    value: "docker://gcr.io/androidbuild-re-dockerimage/android-build-remoteexec-image@sha256:582efb38f0c229ea39952fff9e132ccbe183e14869b39888010dacf56b360d62",
+}
+    """,
 )
 
 android_platform(
@@ -109,6 +121,12 @@ android_platform(
         "//build/bazel/platforms/os:android",
     ],
     product = ":android_target",
+    remote_execution_properties = """
+properties: {
+    name: "container-image"
+    value: "docker://gcr.io/androidbuild-re-dockerimage/android-build-remoteexec-image@sha256:582efb38f0c229ea39952fff9e132ccbe183e14869b39888010dacf56b360d62",
+}
+    """,
 )
 
 android_platform(
@@ -118,6 +136,12 @@ android_platform(
         "//build/bazel/platforms/os:android",
     ],
     product = ":android_target",
+    remote_execution_properties = """
+properties: {
+    name: "container-image"
+    value: "docker://gcr.io/androidbuild-re-dockerimage/android-build-remoteexec-image@sha256:582efb38f0c229ea39952fff9e132ccbe183e14869b39888010dacf56b360d62",
+}
+    """,
 )
 
 android_platform(
@@ -127,4 +151,10 @@ android_platform(
         "//build/bazel/platforms/os:android",
     ],
     product = ":android_target",
+    remote_execution_properties = """
+properties: {
+    name: "container-image"
+    value: "docker://gcr.io/androidbuild-re-dockerimage/android-build-remoteexec-image@sha256:582efb38f0c229ea39952fff9e132ccbe183e14869b39888010dacf56b360d62",
+}
+    """,
 )

@@ -75,10 +75,11 @@ def product_variable_config(name, product_config_vars):
         product_vars = providing_vars,
     )
 
-def android_platform(name = None, constraint_values = [], product = None):
+def android_platform(name = None, constraint_values = [], product = None, remote_execution_properties = None):
     """ android_platform creates a platform with the specified constraint_values and product constraints."""
     native.platform(
         name = name,
         constraint_values = constraint_values,
         parents = [product + _product_only_suffix],
+        remote_execution_properties = remote_execution_properties,
     )

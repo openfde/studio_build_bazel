@@ -55,17 +55,17 @@ def filegroup(name, srcs = [], **kwargs):
     native.genrule(
         name = name + "_null_cc",
         outs = [name + "_null.cc"],
-        cmd = "touch $@",
+        cmd = "echo '' > $@",
     )
     native.genrule(
         name = name + "_null_c",
         outs = [name + "_null.c"],
-        cmd = "touch $@",
+        cmd = "echo '' > $@",
     )
     native.genrule(
         name = name + "_null_s",
         outs = [name + "_null.S"],
-        cmd = "touch $@",
+        cmd = "echo '' > $@",
     )
 
     cpp_srcs, c_srcs, as_srcs = group_files_by_ext(srcs)
