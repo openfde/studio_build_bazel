@@ -557,6 +557,30 @@
       },
       "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6b4180_e0b40f53",
+        "filename": "rules/apex/apex_builder.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T03:21:31Z",
+      "side": 1,
+      "message": "I thought it is a valid use case where a user indeed wants to package a file as a symlink instead of resolving it in order to avoid double copies. If this is not a valid user case why can\u0027t we just resolve everything in apexer as I did earlier.",
+      "parentUuid": "2185ef71_38797792",
+      "range": {
+        "startLine": 35,
+        "startChar": 48,
+        "endLine": 35,
+        "endChar": 82
+      },
+      "revId": "8d5d27da8201f178f356eb5b3258605263e25055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
