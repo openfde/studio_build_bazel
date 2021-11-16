@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a964aef_70096a7d",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-16T04:46:19Z",
+      "side": 1,
+      "message": "Is this being printed to screen? Maybe print an explanation on the previous line in that case? Or don\u0027t print anything?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8074fa95_8f766068",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-16T04:46:19Z",
+      "side": 1,
+      "message": "apex_output is a bit vague. Maybe apex_output_file if this is a single file?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410059b0_5a311704",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-16T04:46:19Z",
+      "side": 1,
+      "message": "Rename to --apex_output_file if we also rename the var (above) ?",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6104b236_790db2ea",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-16T04:46:19Z",
+      "side": 1,
+      "message": "I wonder if we can be even more specific here, e.g. check for execroot/__main__ ? Is that safe to do?",
+      "range": {
+        "startLine": 51,
+        "startChar": 53,
+        "endLine": 51,
+        "endChar": 61
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791c5c92_8ed180df",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-16T04:46:19Z",
+      "side": 1,
+      "message": "Since we now have this standalone script, it would be great to add a test script (e.g. bazel_apexer_wrapper_test.sh) that we run via an sh_test() in a BUILD file to check that the bazel_apexer_wrapper works",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 15
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
