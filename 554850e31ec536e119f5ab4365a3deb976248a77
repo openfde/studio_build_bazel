@@ -69,6 +69,24 @@
       "parentUuid": "ef2f0cec_949b6367",
       "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b884bafc_4634eaa9",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-16T23:58:13Z",
+      "side": 1,
+      "message": "grumble, yeah i have no better idea unfortunately.",
+      "parentUuid": "d36e7791_60eccf3e",
+      "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
