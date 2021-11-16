@@ -16,6 +16,24 @@
       "message": "Can you double check this is still needed given my recent host platform changes? (I don\u0027t think it should be)",
       "revId": "a82c5253d854f63068529f76a85de95f6a15cfcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2053b9c7_30b6180c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-16T20:48:06Z",
+      "side": 1,
+      "message": "This CL is not needed any more. I can build without this change after I synced my workspace. Thanks for pointing out that. I will remove it from the topic and abandon it.",
+      "parentUuid": "c87b8b87_7632181c",
+      "revId": "a82c5253d854f63068529f76a85de95f6a15cfcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
