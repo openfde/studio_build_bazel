@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "245a1736_768068fe",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-16T23:39:20Z",
+      "side": 1,
+      "message": "ah yes, sorry, was trying to resolve some mixed build issues with cp but forgot to revert back.",
+      "parentUuid": "f3bca242_a3807412",
+      "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef2f0cec_949b6367",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-16T22:47:38Z",
       "side": 1,
       "message": "Is this just for the purpose of effectively setting the +x bit on the output file?\n\nIt seems like this API does some other things, too, like facilitate use of `bazel run` on the target.\n\nSo I\u0027m wondering if there\u0027s a lesser way to just set the executable bit...",
+      "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d36e7791_60eccf3e",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-16T23:39:20Z",
+      "side": 1,
+      "message": "The error I was hitting in Bazel is due to looking for an executable in a FilesToRunProvider. Unfortunately, we can\u0027t just set +x and be on our merry way.",
+      "parentUuid": "ef2f0cec_949b6367",
       "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
