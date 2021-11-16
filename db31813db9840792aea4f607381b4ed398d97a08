@@ -25,6 +25,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7248a294_9583784a",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab2e8e4_054d286e",
+      "range": {
+        "startLine": 67,
+        "startChar": 92,
+        "endLine": 67,
+        "endChar": 93
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74346f6_b70349e2",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "283de4d6_12718d7a",
+      "range": {
+        "startLine": 150,
+        "startChar": 40,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84d443d_611de270",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74346f6_b70349e2",
       "range": {
         "startLine": 150,
         "startChar": 40,
@@ -73,6 +121,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1979983e_a8f33e9f",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea80e0d_31ebf0a7",
+      "range": {
+        "startLine": 32,
+        "startChar": 96,
+        "endLine": 32,
+        "endChar": 97
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13802d67_50477f25",
@@ -87,6 +159,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "1d412230_fc085116",
+      "range": {
+        "startLine": 33,
+        "startChar": 94,
+        "endLine": 33,
+        "endChar": 95
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94909de0_1bb75113",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13802d67_50477f25",
       "range": {
         "startLine": 33,
         "startChar": 94,
@@ -121,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ec6024_3e0ed3a6",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0723d86c_a4231459",
+      "range": {
+        "startLine": 34,
+        "startChar": 96,
+        "endLine": 34,
+        "endChar": 97
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188ffdc4_6cba2107",
@@ -135,6 +255,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "3766b938_4834e0ca",
+      "range": {
+        "startLine": 132,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "db31813db9840792aea4f607381b4ed398d97a08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bacbe3b_983d7089",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-16T04:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "188ffdc4_6cba2107",
       "range": {
         "startLine": 132,
         "startChar": 16,
