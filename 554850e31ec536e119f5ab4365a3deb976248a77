@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bca242_a3807412",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-16T22:47:38Z",
+      "side": 1,
+      "message": "Can we symlink instead?",
+      "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2f0cec_949b6367",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-16T22:47:38Z",
+      "side": 1,
+      "message": "Is this just for the purpose of effectively setting the +x bit on the output file?\n\nIt seems like this API does some other things, too, like facilitate use of `bazel run` on the target.\n\nSo I\u0027m wondering if there\u0027s a lesser way to just set the executable bit...",
+      "revId": "554850e31ec536e119f5ab4365a3deb976248a77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
