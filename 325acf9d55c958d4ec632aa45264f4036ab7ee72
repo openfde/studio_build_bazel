@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42147dbc_4b74a006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2021-11-17T20:30:36Z",
+      "side": 1,
+      "message": "Thanks for starting this!",
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce13685c_df055dff",
@@ -36,6 +53,29 @@
         "startChar": 0,
         "endLine": 1,
         "endChar": 22
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7453b442_d9b10cb8",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2021-11-17T20:30:36Z",
+      "side": 1,
+      "message": "is this a typo?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
       },
       "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -106,6 +146,46 @@
         "endLine": 60,
         "endChar": 34
       },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8ca4eb_4b51516b",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2021-11-17T20:30:36Z",
+      "side": 1,
+      "message": "maybe can define this as a var?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75795f98_17cdb9dc",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2021-11-17T20:30:36Z",
+      "side": 1,
+      "message": "If I understand correctly, for now it is just a frame for the diff tools, eventually we need to return the actual diffs as well?",
       "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
