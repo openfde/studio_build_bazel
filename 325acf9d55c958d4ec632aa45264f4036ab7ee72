@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5feb34a9_b532e603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "In general looks good, thanks!",
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce13685c_df055dff",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "wdyt about adding BUILD.bazel files for these scripts? it\u0027d be helpful as we grow libraries of language-specific functionality. it would also allow us to use `bazel run ...` to run the scripts",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94600abe_1d5007c0",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "this would be nice to put in a readme",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 49
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e97e411_24f5a9ce",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "can we add help descriptions for this file too?",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57baa588_14ee7a9b",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "can we make this arg a flag instead? e.g. \"--output_file\", \"-o\".\n\nEventually it\u0027d be nice to have `action \u003d \"append\"` so that we can collect multiple output files in one go.",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52609b3f_2a833104",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-17T13:13:51Z",
+      "side": 1,
+      "message": "I struggle with remembering order for order-based args, can we use flags instead? If others have strong opinions, happy to hear them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
