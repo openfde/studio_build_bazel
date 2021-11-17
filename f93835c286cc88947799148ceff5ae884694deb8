@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585a9b48_2715bf94",
+        "filename": "rules/stripped_cc_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-17T00:47:17Z",
+      "side": 1,
+      "message": "nit: common_providers",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 23
+      },
+      "revId": "f93835c286cc88947799148ceff5ae884694deb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
