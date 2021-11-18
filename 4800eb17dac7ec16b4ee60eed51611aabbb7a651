@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d31494ad_98a83a90",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "Can you add this package (build/bazel/rules/apex) to https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d63;drc\u003dd0a156de29cc39c412da55532c06ac5709168c73 so that this test runs on CI (pre and postsubmit)?",
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5e2a6f_68f99d65",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "there doesn\u0027t to be a file in a subdir below",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce3829b_ee0fd055",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "there are two one-level symlinks below",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de101044_83e0b19d",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "Please wrap all args with ${} expansions with quotes to be defensive against unintended spaces or empty variables.",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f23264c_3897f502",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "We should have deterministic inputs/fixtures to our tests to reduce flakiness, so let\u0027s not use /dev/urandom? (we can create specific fuzz tests later)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5fa00d_6800ee71",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T01:16:14Z",
+      "side": 1,
+      "message": "extra slash?",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
