@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49667854_2a6d1b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-18T07:58:48Z",
+      "side": 1,
+      "message": "Should we make the same change to these as well?\n\nbuild/bazel/ci/mixed_droid.sh\nbuild/bazel/ci/mixed_libc.sh\nbuild/bazel/ci/rbc_product_config.sh\nbuild/bazel/rules/make_injection.bzl\nbuild/bazel/scripts/bp2build-progress/bp2build-progress.py\nbuild/bazel/scripts/run_apex_tests.sh\n",
+      "revId": "0d6665046d1020b33d9daab12515a3b2246d2607",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
