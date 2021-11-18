@@ -383,6 +383,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13286cb4_36692142",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-18T08:01:17Z",
+      "side": 1,
+      "message": "Ahh I misread and assumed a single recursive diff would work",
+      "parentUuid": "f3ba37dc_4e8d6c6d",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c5fa00d_6800ee71",
