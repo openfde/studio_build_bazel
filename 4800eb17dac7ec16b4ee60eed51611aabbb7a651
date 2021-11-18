@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a217ff1b_d6daf6a2",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31494ad_98a83a90",
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9de9b90_3733c9e7",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-18T01:17:47Z",
       "side": 1,
       "message": "Can you delete these at the end of the test?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc47421_16a66406",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9de9b90_3733c9e7",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a056d30_734feb01",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "it is installed into dir2/dir3",
+      "parentUuid": "da5e2a6f_68f99d65",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce3829b_ee0fd055",
         "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
         "patchSetId": 9
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-18T01:16:14Z",
       "side": 1,
       "message": "there are two one-level symlinks below",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce89336_3b3a3da3",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "there are two two-level symlinks, one with execroot and is resolved to the actual file, one only resolves to the second level and still points to file1.",
+      "parentUuid": "fce3829b_ee0fd055",
       "range": {
         "startLine": 34,
         "startChar": 7,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "781609fc_c1ac58d8",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de101044_83e0b19d",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f23264c_3897f502",
@@ -140,6 +254,30 @@
       "writtenOn": "2021-11-18T01:16:14Z",
       "side": 1,
       "message": "We should have deterministic inputs/fixtures to our tests to reduce flakiness, so let\u0027s not use /dev/urandom? (we can create specific fuzz tests later)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc79f0a_0ed1081f",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f23264c_3897f502",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -175,6 +313,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3ba37dc_4e8d6c6d",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "I am not sure I understand, the output and input do match each other fully, file2 is installed in dir2/dir3 for example, also the symlinks are resolved.",
+      "parentUuid": "d1510347_42f75805",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c5fa00d_6800ee71",
         "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
         "patchSetId": 9
@@ -186,6 +348,30 @@
       "writtenOn": "2021-11-18T01:16:14Z",
       "side": 1,
       "message": "extra slash?",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c036b1c9_ce140508",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5fa00d_6800ee71",
       "range": {
         "startLine": 114,
         "startChar": 38,

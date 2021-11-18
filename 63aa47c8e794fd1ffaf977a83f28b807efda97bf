@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2765252e_b87615e0",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4bf608_5afdd7b5",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8074fa95_8f766068",
@@ -143,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da837bc_817fbf25",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2e1e4b_369237f8",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 15
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "410059b0_5a311704",
@@ -204,6 +252,30 @@
       "side": 1,
       "message": "Don\u0027t think so? Maybe missing commit?",
       "parentUuid": "3b15831c_ff2bba57",
+      "range": {
+        "startLine": 121,
+        "startChar": 21,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "63aa47c8e794fd1ffaf977a83f28b807efda97bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1132941a_22c6decc",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2021-11-18T03:25:02Z",
+      "side": 1,
+      "message": "apparently I didn\u0027t really save this file, done now.",
+      "parentUuid": "40511a70_2c78a081",
       "range": {
         "startLine": 121,
         "startChar": 21,
