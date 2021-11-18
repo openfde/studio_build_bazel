@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4621903d_8d0ae56f",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-18T01:34:25Z",
+      "side": 1,
+      "message": "I think we should just implement these changes in the existing rbc_product_config.sh script, so that the pre/postsubmit builds start using it and we have less fragmentation. If you really want to rename it, temporarily replace the contents of rbc_product_config.sh a call to this script, and then we can rename it in run_integration_tests.sh and the postsubmit GCL.",
+      "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78200833_25730132",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-18T01:34:25Z",
+      "side": 1,
+      "message": "Also delete $saved_ninja_dir/$f afterwards, because they are named per-product (build-aosp_arm64.ninja) and can end up taking up a lot of space if this is run over many products.",
+      "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
