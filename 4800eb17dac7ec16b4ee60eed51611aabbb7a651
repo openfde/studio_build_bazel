@@ -147,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "629b610a_517be6e5",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T04:57:23Z",
+      "side": 1,
+      "message": "Oh, I got confused at comparing this list with the actual echo and ln commands -- maybe add a comment to ask the user to see the expected mounted tree later below",
+      "parentUuid": "8a056d30_734feb01",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fce3829b_ee0fd055",
@@ -184,6 +208,30 @@
       "side": 1,
       "message": "there are two two-level symlinks, one with execroot and is resolved to the actual file, one only resolves to the second level and still points to file1.",
       "parentUuid": "fce3829b_ee0fd055",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edeaeda_2ae56fd1",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-18T04:57:23Z",
+      "side": 1,
+      "message": "Ah, ok :)",
+      "parentUuid": "3ce89336_3b3a3da3",
       "range": {
         "startLine": 34,
         "startChar": 7,
