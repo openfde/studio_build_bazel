@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "039b9c3f_c1e57bec",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-18T01:40:17Z",
+      "side": 1,
+      "message": "I think this will have the same issues with build_error.log / build.log that rbc_product_config.sh has. Maybe we should redirect all output from the build to stderr?",
+      "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78200833_25730132",
         "filename": "ci/rbc_regression_test.sh",
         "patchSetId": 2
