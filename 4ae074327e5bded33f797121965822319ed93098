@@ -16,6 +16,24 @@
       "message": "At least accept/ignore -k because the postsubmit GCL uses it.",
       "revId": "4ae074327e5bded33f797121965822319ed93098",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6153c2e_3ecb8ccc",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-11-18T23:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c9a07b_d9ad9f1e",
+      "revId": "4ae074327e5bded33f797121965822319ed93098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
