@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9de9b90_3733c9e7",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-18T01:17:47Z",
+      "side": 1,
+      "message": "Can you delete these at the end of the test?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da5e2a6f_68f99d65",
         "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
         "patchSetId": 9
@@ -105,6 +128,29 @@
         "startChar": 0,
         "endLine": 38,
         "endChar": 45
+      },
+      "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1510347_42f75805",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-11-18T01:17:47Z",
+      "side": 1,
+      "message": "Maybe you could do a recursive diff here?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 20
       },
       "revId": "4800eb17dac7ec16b4ee60eed51611aabbb7a651",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
