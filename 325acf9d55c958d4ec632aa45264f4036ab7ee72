@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaa3391_e5fa8c0a",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "Sure, why not :) Can now be run, with e.g:\n\n```\nbazel run --config\u003dbp2build //build/bazel/scripts/difftool:difftool -- -h\n```",
+      "parentUuid": "ce13685c_df055dff",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7453b442_d9b10cb8",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-17T20:30:36Z",
       "side": 1,
       "message": "is this a typo?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e74431_8a78d6c1",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "the r\"\"\"? no. \nhttps://stackoverflow.com/questions/33729045/what-does-an-r-represent-before-a-string-in-python\n\nI don\u0027t know if this matters in practice for module-level documentation, but it shuts up a related pylint warning.\n\nThat said, with moving the contents into a README, this is no longer needed :)",
+      "parentUuid": "7453b442_d9b10cb8",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0011a0c_38396b34",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94600abe_1d5007c0",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 49
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e97e411_24f5a9ce",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-11-17T13:13:51Z",
       "side": 1,
       "message": "can we add help descriptions for this file too?",
+      "range": {
+        "startLine": 59,
+        "startChar": 41,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf910103_09fd900c",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e97e411_24f5a9ce",
       "range": {
         "startLine": 59,
         "startChar": 41,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a01eec_e4cdf4a3",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "hmm..\n\nunfortunately -o makes it sound like it\u0027s actually outputting something as a result of collection, but really it\u0027s collecting / moving an intermediate file.\n\nThus, I\u0027m not sure -o works here, and I\u0027m also a little wary of adding flag verbosity for required flags....\n\nWDYT? Is it okay to leave as positional for now?",
+      "parentUuid": "57baa588_14ee7a9b",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8ca4eb_4b51516b",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-11-17T20:30:36Z",
       "side": 1,
       "message": "maybe can define this as a var?",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7842b6b1_f271e26b",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "Why? This is the string literal\u0027s only usage.",
+      "parentUuid": "eb8ca4eb_4b51516b",
       "range": {
         "startLine": 55,
         "startChar": 7,
@@ -190,6 +334,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f8d674_358b4736",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "This is indeed a skeleton for file diffing -- this function can have language-specific handling, and/or do additional analyses on diffing.",
+      "parentUuid": "75795f98_17cdb9dc",
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52609b3f_2a833104",
@@ -203,6 +365,30 @@
       "writtenOn": "2021-11-17T13:13:51Z",
       "side": 1,
       "message": "I struggle with remembering order for order-based args, can we use flags instead? If others have strong opinions, happy to hear them.",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979f2e6c_e2e61d02",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2021-11-18T18:43:54Z",
+      "side": 1,
+      "message": "I feel like order-based args are the lesser of two evils right now, given the alternative which is a bunch of verbose flag names.\n\nHappy to talk about alternatives, but I legitimately don\u0027t think that:\n```\ndifftool.py -ld /a -lf out/blah -rd /b -rf out/blah2\n```\n is better...\n\nOne thing we could do (perhaps as future fix?) is to store the primary file-to-compare as part of collection_info, copied into the dest directory. This way, we need not pass it again to difftool.py. WDYT?",
+      "parentUuid": "52609b3f_2a833104",
       "range": {
         "startLine": 93,
         "startChar": 23,
