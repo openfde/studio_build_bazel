@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dc23d63_328017c6",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-18T18:30:38Z",
+      "side": 1,
+      "message": "No, I mean how you weren\u0027t able to see the reason for a build failure in build_error.log. Did you see my email in response to why you couldn\u0027t see why presubmit was failing?",
+      "parentUuid": "2c5f5279_bfc6f153",
+      "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bc4505b_e144d5ec",
         "filename": "ci/rbc_regression_test.sh",
         "patchSetId": 2
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Done but made it optional -- the script prints only the first chunk of the diffs, so it might be useful to look at the full difference when running this on a local machine.",
       "parentUuid": "78200833_25730132",
+      "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b31fbd0_99d6f785",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-18T18:30:38Z",
+      "side": 1,
+      "message": "If you want to keep them, do you then also want to rename soong/build.ninja to something product-specific so it\u0027s not overridden on the next product?",
+      "parentUuid": "893d74f2_77be3736",
       "revId": "688dd321c8fc79c29ee93ca9f03df2e67594aa49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
