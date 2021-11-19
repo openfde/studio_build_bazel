@@ -1,9 +1,11 @@
 """Constraints corresponding to product variables."""
 
 load(":constants.bzl", "constants")
+load(":settings.bzl", "variables")
 
 package(default_visibility = ["//visibility:public"])
 
+variables()
 
 # Generate one constraint_value for each product_variable
 # The constraint_value for <var> can be within a select() to specify an
@@ -26,7 +28,7 @@ package(default_visibility = ["//visibility:public"])
     (constraint_setting(name = product_variable+"_constraint"),
    constraint_value(name = product_variable, constraint_setting = product_variable+"_constraint",)
    )
- for product_variable in constants.ProductVariables
+ for product_variable in constants.ProductVariables.keys()
 ]
 
 # Caution: do not use these arch-variant product variables directly.

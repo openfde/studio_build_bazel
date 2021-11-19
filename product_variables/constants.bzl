@@ -1,5 +1,27 @@
 """Constants for product variables based on information in variable.go"""
 
+_soong_config_bool_variables = {
+    "android__board_build_system_root_image": True,
+    "android__board_uses_odmimage": True,
+    "android__board_uses_recovery_as_boot": True,
+    "android__product_install_debug_policy_to_system_ext": True,
+    "android__target_enable_mediadrm_64": True,
+    "android__module_build_from_source": True,
+    "art_module__source_build": True,
+}
+
+_soong_config_string_variables = {
+    "android__library_linking_strategy": ["prefer_static"],
+}
+
+_soong_config_value_variables = {
+    "android__test": True,
+}
+
+_soong_config_variables = _soong_config_bool_variables.keys() + \
+    _soong_config_string_variables.keys() + \
+    _soong_config_value_variables.keys()
+
 # Stored as a map to provide easy checks for existence
 _product_variables = {
     "arc": True,
@@ -45,6 +67,10 @@ _arch_variant_to_constraints = {
 }
 
 constants = struct(
+    SoongConfigVariables = _soong_config_variables,
+    SoongConfigBoolVariables = _soong_config_bool_variables,
+    SoongConfigStringVariables = _soong_config_string_variables,
+    SoongConfigValueVariables = _soong_config_value_variables,
     ProductVariables = _product_variables,
     ArchVariantProductVariables = _arch_variant_product_variables,
     ArchVariantToConstraints = _arch_variant_to_constraints,
