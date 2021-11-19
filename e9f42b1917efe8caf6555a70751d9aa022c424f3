@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba7be68_90e61121",
+        "filename": "ci/rbc_regression_test.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-11-19T00:11:07Z",
+      "side": 1,
+      "message": "nit: does the pipe to head do anything here if you\u0027re already redirecting both stdout/stderro with the \u003e\u0026?",
+      "range": {
+        "startLine": 79,
+        "startChar": 44,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "e9f42b1917efe8caf6555a70751d9aa022c424f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
