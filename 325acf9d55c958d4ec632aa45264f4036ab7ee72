@@ -272,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa64b46f_727946ef",
+        "filename": "scripts/difftool/collect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-19T14:18:51Z",
+      "side": 1,
+      "message": "oh good point -- wdyt about something like `artifact` longer term?\n\n(unresolving so it shows up, but no action necessary rn)",
+      "parentUuid": "20a01eec_e4cdf4a3",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb8ca4eb_4b51516b",
         "filename": "scripts/difftool/difftool.py",
         "patchSetId": 1
@@ -389,6 +413,30 @@
       "side": 1,
       "message": "I feel like order-based args are the lesser of two evils right now, given the alternative which is a bunch of verbose flag names.\n\nHappy to talk about alternatives, but I legitimately don\u0027t think that:\n```\ndifftool.py -ld /a -lf out/blah -rd /b -rf out/blah2\n```\n is better...\n\nOne thing we could do (perhaps as future fix?) is to store the primary file-to-compare as part of collection_info, copied into the dest directory. This way, we need not pass it again to difftool.py. WDYT?",
       "parentUuid": "52609b3f_2a833104",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "325acf9d55c958d4ec632aa45264f4036ab7ee72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f14380_d29fcdf1",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-11-19T14:18:51Z",
+      "side": 1,
+      "message": "Yeah, something like that in the future sg",
+      "parentUuid": "979f2e6c_e2e61d02",
       "range": {
         "startLine": 93,
         "startChar": 23,
