@@ -26,6 +26,8 @@ ApexToolchainInfo = provider(
         "sefcontext_compile",
         "conv_apex_manifest",
         "android_jar",
+        "signapk",
+        "libconscrypt_openjdk_jni"
     ],
 )
 
@@ -41,6 +43,8 @@ def _apex_toolchain_impl(ctx):
             sefcontext_compile = ctx.file.sefcontext_compile,
             conv_apex_manifest = ctx.file.conv_apex_manifest,
             android_jar = ctx.file.android_jar,
+            signapk = ctx.file.signapk,
+            libconscrypt_openjdk_jni = ctx.file.libconscrypt_openjdk_jni,
         ),
     )
     return [toolchain_info]
@@ -57,5 +61,7 @@ apex_toolchain = rule(
         "sefcontext_compile": attr.label(allow_single_file = True, cfg = "host", executable = True),
         "conv_apex_manifest": attr.label(allow_single_file = True, cfg = "host", executable = True),
         "android_jar": attr.label(allow_single_file = True, cfg = "host"),
+        "signapk": attr.label(allow_single_file = True, cfg = "host", executable = True),
+        "libconscrypt_openjdk_jni": attr.label(allow_single_file = True, cfg = "host", executable = False),
     },
 )
