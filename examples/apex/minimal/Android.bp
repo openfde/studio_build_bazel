@@ -86,12 +86,14 @@ apex {
     min_sdk_version: "30",
 
     native_shared_libs: [
-       "build.bazel.examples.apex.minimal_dummy_cc_lib",
+       "build.bazel.examples.apex.minimal_dummy_cc_lib"
     ],
 
     prebuilts: [
        "build.bazel.examples.apex.minimal_dummy_named_prebuilt_etc",
        "build.bazel.examples.apex.minimal_dummy_unnamed_prebuilt_etc",
-       "build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir",
+       "build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir"
     ],
+
+    certificate: ":build.bazel.examples.apex.minimal.certificate"
 }

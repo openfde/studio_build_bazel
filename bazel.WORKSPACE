@@ -30,6 +30,11 @@ make_injection_repository(
         "sefcontext_compile",
         "signapk",
     ],
+
+    host_shared_libs = [
+        "libconscrypt_openjdk_jni",
+    ],
+
     target_module_files = {
         # For APEX comparisons
         "com.android.tzdata": ["system/apex/com.android.tzdata.apex"],
