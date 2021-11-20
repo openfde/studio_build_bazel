@@ -17,6 +17,8 @@ apex_toolchain(
     sefcontext_compile = "@make_injection//:host/linux-x86/bin/sefcontext_compile",
     conv_apex_manifest = "@make_injection//:host/linux-x86/bin/conv_apex_manifest",
     android_jar = "//prebuilts/sdk/current:public/android.jar",
+    signapk = "@make_injection//:host/linux-x86/bin/signapk",
+    libconscrypt_openjdk_jni = "@make_injection//:host/linux-x86/lib64/libconscrypt_openjdk_jni.so",
 )
 
 toolchain(
@@ -55,6 +57,8 @@ sh_test(
         "@make_injection//:host/linux-x86/bin/mke2fs",
         "@make_injection//:host/linux-x86/bin/resize2fs",
         "@make_injection//:host/linux-x86/bin/sefcontext_compile",
+        "@make_injection//:host/linux-x86/bin/signapk",
+        "@make_injection//:host/linux-x86/lib64/libconscrypt_openjdk_jni.so",
         "//prebuilts/sdk/current:public/android.jar",
     ]
 )

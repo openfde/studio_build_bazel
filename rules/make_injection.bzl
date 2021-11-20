@@ -18,6 +18,7 @@ limitations under the License.
 # build with prebuilts from Make/Soong that Bazel can't build yet.
 def _impl(rctx):
     binaries = rctx.attr.binaries
+    host_shared_libs = rctx.attr.host_shared_libs
     target_modules = rctx.attr.target_module_files
 
     build_dir = rctx.path(Label("//:WORKSPACE")).dirname
@@ -51,6 +52,10 @@ def _impl(rctx):
     binary_path_prefix = "host/linux-x86/bin"
     binary_paths = ['"%s/%s"' % (binary_path_prefix, binary) for binary in binaries]
 
+    # Get the explicit list of host shared libs paths to be exported
+    host_shared_libs_path_prefix = "host/linux-x86/lib64"
+    host_shared_libs_paths = ['"%s/%s.so"' % (host_shared_libs_path_prefix, lib) for lib in host_shared_libs]
+
     # Get the explicit list of target installed files to be exported
     rctx.symlink(out_dir + "/target", "target")
     target_path_prefix = "target/product/generic"
@@ -61,7 +66,7 @@ def _impl(rctx):
     exports_files = """exports_files([
     %s
 ])
-""" % ",\n    ".join(binary_paths + target_paths)
+""" % ",\n    ".join(binary_paths + host_shared_libs_paths + target_paths)
     rctx.file("BUILD", exports_files)
 
 make_injection_repository = repository_rule(
@@ -74,5 +79,6 @@ Bazel rules toolchains without first converting them to Bazel.""",
     attrs = {
         "binaries": attr.string_list(default = [], doc = "A list of host binary modules built for linux-x86."),
         "target_module_files": attr.string_list_dict(default = {}, doc = "A dict of modules to the target files that should be exported."),
+        "host_shared_libs": attr.string_list(default = [], doc = "A list of host shared library modules built for linux-x86."),
     },
 )
