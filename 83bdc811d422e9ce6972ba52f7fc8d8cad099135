@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f83333f_fcb000ae",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-20T02:20:18Z",
+      "side": 1,
+      "message": "signapk needs this lib, see http://b/157878202",
+      "revId": "83bdc811d422e9ce6972ba52f7fc8d8cad099135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4da728_752fd398",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-20T02:20:18Z",
+      "side": 1,
+      "message": "I hardcoded lib64 here, is there a better way instead of hardcoding?",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 56
+      },
+      "revId": "83bdc811d422e9ce6972ba52f7fc8d8cad099135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
