@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f2db2a_59700658",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-22T08:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dbb3b75_49230bbc",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca23343_ed2d161a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-22T08:27:43Z",
       "side": 1,
       "message": "dicts are passed by reference, so you don\u0027t need to return the new version",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcc40a6_146bb291",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-22T08:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca23343_ed2d161a",
       "range": {
         "startLine": 31,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e356433_4611dd08",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-22T08:38:45Z",
+      "side": 1,
+      "message": "I made it a little clearer, that they can be \"value\" typed too.",
+      "parentUuid": "c6854eb6_5fee8ec9",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93535a9_8794572d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-22T08:27:43Z",
       "side": 1,
       "message": "nit: add spaces around \"+\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc9c043_a93f78d1",
+        "filename": "product_variables/settings.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-22T08:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d93535a9_8794572d",
       "range": {
         "startLine": 7,
         "startChar": 26,
