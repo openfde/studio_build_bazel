@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbb3b75_49230bbc",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-11-22T08:27:43Z",
+      "side": 1,
+      "message": "nit: why not \"1\" if value else \"0\"?",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca23343_ed2d161a",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-11-22T08:27:43Z",
+      "side": 1,
+      "message": "dicts are passed by reference, so you don\u0027t need to return the new version",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6854eb6_5fee8ec9",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-11-22T08:27:43Z",
+      "side": 1,
+      "message": "can they be ints? There are the soong_config_string_variable and soong_config_bool_variable module types, but there is no soong_config_int_variable module type.",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 30
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93535a9_8794572d",
+        "filename": "product_variables/settings.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-11-22T08:27:43Z",
+      "side": 1,
+      "message": "nit: add spaces around \"+\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "7bb662ee9c7754a3678795f6e7618bd96e22a536",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
