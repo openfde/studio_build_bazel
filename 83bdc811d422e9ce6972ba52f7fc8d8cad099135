@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f643fc64_7bbcdcb9",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-11-23T23:38:06Z",
+      "side": 1,
+      "message": "If we bp2build libconscrypt_openjdk_jni, since signapk depends on it, we will also need to bp2build signapk, right? I find that b/204244290 is for bp2build all host tools including signapk, maybe I can work on that bug first so this change can leverage the changes for b/204244290.",
+      "parentUuid": "7b4c384d_1dad930c",
+      "revId": "83bdc811d422e9ce6972ba52f7fc8d8cad099135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef4da728_752fd398",
