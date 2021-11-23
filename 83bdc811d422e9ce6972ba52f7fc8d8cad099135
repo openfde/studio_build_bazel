@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b4c384d_1dad930c",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-11-23T08:26:22Z",
+      "side": 1,
+      "message": "Can we bp2build this library instead of using make_injection for it? If we can use the real libconscrypt_openjdk_jni (also built for the host), then we can avoid extending make_injection altogether.",
+      "parentUuid": "9f83333f_fcb000ae",
+      "revId": "83bdc811d422e9ce6972ba52f7fc8d8cad099135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef4da728_752fd398",
         "filename": "rules/make_injection.bzl",
         "patchSetId": 1
