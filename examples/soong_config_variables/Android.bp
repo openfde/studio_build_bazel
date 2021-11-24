@@ -1,0 +1,75 @@
+soong_config_module_type_import {
+    from: "system/apex/Android.bp",
+    module_types: ["library_linking_strategy_cc_defaults"],
+}
+
+// Copy of libadbd_binary_dependencies with unconverted modules commented out.
+library_linking_strategy_cc_defaults {
+    name: "fake_libadbd_binary_dependencies",
+    static_libs: [
+        // "libadb_crypto",
+        // "libadb_pairing_connection",
+        // "libadb_protos",
+        // "libadb_sysdeps",
+        // "libadb_tls_connection",
+        // "libadbconnection_server",
+        // "libadbd",
+        // "libadbd_core",
+        // "libapp_processes_protos_lite",
+        "libasyncio",
+        // "libbrotli", // buildable but not visible from this package
+        // "libcrypto_utils",
+        "libcutils_sockets",
+        "libdiagnose_usb",
+        "libmdnssd",
+        // "libprotobuf-cpp-lite",
+        // "libzstd", // buildable but not visible from this package
+    ],
+
+    shared_libs: [
+        // "libadbd_auth",
+        // "libadbd_fs",
+        "liblog",
+        "libselinux",
+    ],
+
+    soong_config_variables:{
+        library_linking_strategy: {
+            prefer_static: {
+                static_libs: [
+                    "libbase",
+                ],
+            },
+            conditions_default: {
+                shared_libs: [
+                    "libbase",
+                ],
+            },
+        },
+    },
+
+    target: {
+        android: {
+            shared_libs: ["libcrypto"],
+        },
+        linux_glibc: {
+            // buildable but not visible from this package
+            // static_libs: ["libcrypto_static"],
+        },
+        recovery: {
+            exclude_static_libs: [
+                "libadb_pairing_auth",
+                "libadb_pairing_connection",
+            ],
+        },
+    },
+}
+
+// Experimental "stub" adbd for bp2build development
+cc_binary {
+    name: "bp2build_adbd",
+    defaults: ["adbd_defaults", "host_adbd_supported", "fake_libadbd_binary_dependencies"],
+    srcs: [
+        "main.cpp",
+    ],
+}
