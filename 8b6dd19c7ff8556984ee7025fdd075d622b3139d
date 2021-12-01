@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8bdad8_ac399cb7",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-01T00:49:14Z",
+      "side": 1,
+      "message": "From APEX sync discussion, we shouldn\u0027t need to set java.library.path here -- could you try using java_import and cc_import (and java_binary) instead?\n\nhttps://docs.bazel.build/versions/main/be/java.html#java_import\n\nhttps://docs.bazel.build/versions/main/be/c-cpp.html#cc_import",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 83
+      },
+      "revId": "8b6dd19c7ff8556984ee7025fdd075d622b3139d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
