@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0642c37b_068d4ccd",
+        "filename": "rules/sh_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-01T03:08:30Z",
+      "side": 1,
+      "message": "Can you add some comments here explaining why we need a wrapper rule around sh_binary_combiner?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "0668fd11d2c1e0160de90a347290b35b365dded5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d97542_6e283dfe",
+        "filename": "rules/sh_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-01T03:08:30Z",
+      "side": 1,
+      "message": "Please add `doc` params here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 28
+      },
+      "revId": "0668fd11d2c1e0160de90a347290b35b365dded5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874034cf_e1b4ba71",
+        "filename": "rules/sh_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-01T03:08:30Z",
+      "side": 1,
+      "message": "Add `mandatory \u003d True`, since this dep is needed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 15,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "0668fd11d2c1e0160de90a347290b35b365dded5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da6e1da_72091793",
+        "filename": "rules/sh_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-01T03:08:30Z",
+      "side": 1,
+      "message": "I think this is implied, so it\u0027s not needed.",
+      "range": {
+        "startLine": 63,
+        "startChar": 16,
+        "endLine": 63,
+        "endChar": 27
+      },
+      "revId": "0668fd11d2c1e0160de90a347290b35b365dded5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
