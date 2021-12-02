@@ -141,12 +141,15 @@ def cc_library(
         name = name,
         static = static_name,
         shared = shared_name,
+        static_enabled = static.get("enabled", None),
+        shared_enabled = shared.get("enabled", None),
     )
 
 def _cc_library_proxy_impl(ctx):
     static_files = ctx.attr.static[DefaultInfo].files.to_list()
     shared_files = ctx.attr.shared[DefaultInfo].files.to_list()
     files = static_files + shared_files
+    
 
     return [
         ctx.attr.shared[CcSharedLibraryInfo],
@@ -170,5 +173,7 @@ _cc_library_proxy = rule(
     attrs = {
         "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo, CcTocInfo]),
         "static": attr.label(mandatory = True, providers = [CcInfo]),
+        "shared_enabled": attr.bool(default = True),
+        "static_enabled": attr.bool(default = True),
     },
 )
