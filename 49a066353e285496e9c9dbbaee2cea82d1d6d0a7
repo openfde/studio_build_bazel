@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2964170b_8bc8bcf5",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:54:34Z",
+      "side": 1,
+      "message": "nit: can we break this up with newlines? \n\nsame in mixed_libc.sh",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 289
+      },
+      "revId": "49a066353e285496e9c9dbbaee2cea82d1d6d0a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
