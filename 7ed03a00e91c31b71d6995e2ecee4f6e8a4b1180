@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84491c08_cea49202",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T22:51:28Z",
+      "side": 1,
+      "message": "This looks the same as cc_lite_proto_library? Shouldn\u0027t this be full?",
+      "range": {
+        "startLine": 216,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 63
+      },
+      "revId": "7ed03a00e91c31b71d6995e2ecee4f6e8a4b1180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bd4631_1de366e4",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T22:51:28Z",
+      "side": 1,
+      "message": "Maybe args.add_all(\"--plugin\u003dprotoc-gen-PLUGIN\u003d\", plugin_executable)?\n\nhttps://docs.bazel.build/versions/main/skylark/lib/Args.html suggests that it\u0027s better to lazily evaluate paths by using File objects directly as arguments.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "7ed03a00e91c31b71d6995e2ecee4f6e8a4b1180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
