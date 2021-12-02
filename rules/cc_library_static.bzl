@@ -55,7 +55,8 @@ def cc_library_static(
         srcs_as = [],
         asflags = [],
         features = [],
-        alwayslink = None):
+        alwayslink = None,
+        target_compatible_with = []):
     "Bazel macro to correspond with the cc_library_static Soong module."
     exports_name = "%s_exports" % name
     locals_name = "%s_locals" % name
@@ -107,6 +108,7 @@ def cc_library_static(
             ("features", toolchain_features),
             ("toolchains", ["//build/bazel/platforms:android_target_product_vars"]),
             ("alwayslink", alwayslink),
+            ("target_compatible_with", target_compatible_with),
         ],
     )
 
