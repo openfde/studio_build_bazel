@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412f5c1a_d8de8955",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Could you add a build_test in //build/bazel/examples/proto utilitizing these new rules?\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/bazel-skylib/rules/build_test.bzl?q\u003dbuild_test%20f:bzl",
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83356e0_fbee7568",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "CcProtoGenInfo",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a206988e_13c5ac0f",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Since https://github.com/bazelbuild/bazel/issues/6761, ctx.bin_dir \u003d\u003d ctx.genfiles_dir, which always resolves to `bazel-bin/\u003cconfig\u003e/bin`. Let\u0027s standardize on bin_dir, here and everywhere?",
+      "range": {
+        "startLine": 46,
+        "startChar": 73,
+        "endLine": 46,
+        "endChar": 85
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56fb66fa_7042b18f",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "IIUC this is now always the bin dir, so no need for this. Same below.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a2b305f_c2cf2300",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "mandatory \u003d True?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a8024a_161e1c0e",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Why is this a requirement? Same below.",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e591e6_c605f447",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Is this needed? I don\u0027t see ctx.fragments used anywhere.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b67f7ded_28fefc2a",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "This isn\u0027t documented in Args.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d629c582_d872caad",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "This isn\u0027t documented in Args.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4f589_b1906c6f",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Grouped by headers and sources?",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b82fb1_907497a2",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Why not directly call _generate_and_declare_output_files?",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 61
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda57d64_778d54b2",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Recommended argument construction is to use ctx.args(), which can help to avoid flattening depsets and specifying .path directly to be more memory efficient.\n\nhttps://docs.bazel.build/versions/main/skylark/lib/Args.html#modules.Args",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be95bb20_e15b1f65",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-02T14:12:58Z",
+      "side": 1,
+      "message": "Any particular reason why this isn\u0027t a ctx.actions.run? Seems like a plain old action without shell requirements.",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
