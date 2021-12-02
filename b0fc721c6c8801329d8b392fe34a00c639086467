@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a592e2_dd3f59f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "The coverage we\u0027re getting via bp2build is more complete than we would with a build_test as we have transitive dependencies on the proto libraries.\n\nOver time I would like to increase our test coverage for features not exercised by Soong: http://b/208853637",
+      "parentUuid": "412f5c1a_d8de8955",
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83356e0_fbee7568",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "CcProtoGenInfo",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda5e058_1a36ec83",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83356e0_fbee7568",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52a82cc_85422468",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a206988e_13c5ac0f",
+      "range": {
+        "startLine": 46,
+        "startChar": 73,
+        "endLine": 46,
+        "endChar": 85
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56fb66fa_7042b18f",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "IIUC this is now always the bin dir, so no need for this. Same below.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69a045a_0a0d55cd",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56fb66fa_7042b18f",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d47557_9a79da86",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2b305f_c2cf2300",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9a8024a_161e1c0e",
@@ -123,6 +237,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "Why is this a requirement? Same below.",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1742dd3c_68ba54a6",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9a8024a_161e1c0e",
       "range": {
         "startLine": 79,
         "startChar": 80,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a548de2d_d510e5cc",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e591e6_c605f447",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 33
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b67f7ded_28fefc2a",
@@ -169,6 +331,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "This isn\u0027t documented in Args.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01807b96_7c4611cc",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67f7ded_28fefc2a",
       "range": {
         "startLine": 40,
         "startChar": 8,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1274c58_5a25ebdc",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d629c582_d872caad",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3de4f589_b1906c6f",
@@ -215,6 +425,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "Grouped by headers and sources?",
+      "range": {
+        "startLine": 56,
+        "startChar": 48,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9629d74_71906bcf",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3de4f589_b1906c6f",
       "range": {
         "startLine": 56,
         "startChar": 48,
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d30f78f_5322c8bb",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "incomplete refactorings. fixed now, thanks :)",
+      "parentUuid": "00b82fb1_907497a2",
+      "range": {
+        "startLine": 60,
+        "startChar": 11,
+        "endLine": 60,
+        "endChar": 61
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cda57d64_778d54b2",
@@ -271,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d947ac8_c44a3897",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "yaeh, i\u0027d had this before i swapped to a run_shell, reverted back",
+      "parentUuid": "cda57d64_778d54b2",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be95bb20_e15b1f65",
@@ -284,6 +566,30 @@
       "writtenOn": "2021-12-02T14:12:58Z",
       "side": 1,
       "message": "Any particular reason why this isn\u0027t a ctx.actions.run? Seems like a plain old action without shell requirements.",
+      "range": {
+        "startLine": 93,
+        "startChar": 16,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "b0fc721c6c8801329d8b392fe34a00c639086467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae60dd6_2177a127",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-02T19:49:50Z",
+      "side": 1,
+      "message": "temporarily had a shell action and forgot to revert to the previous incarnation (:",
+      "parentUuid": "be95bb20_e15b1f65",
       "range": {
         "startLine": 93,
         "startChar": 16,
