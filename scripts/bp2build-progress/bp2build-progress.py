@@ -314,6 +314,8 @@ def adjacency_list_from_queryview_xml(module_graph):
         variant = attr.attrib["value"]
         if variant.startswith("windows"):
           ignored.add(name_with_variant)
+      elif attr_name == "soong_module_type" and kind == "generic_soong_module":
+        kind = attr.attrib["value"]
 
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
   module_adjacency_list = dict()
