@@ -243,7 +243,7 @@ def adjacency_list_from_json(module_graph):
   # Do a single pass to find all top-level modules to be ignored
   for module in module_graph:
     name = module["Name"]
-    if module["Type"] in IGNORED_KINDS:
+    if ignore_kind(module["Type"]):
       ignored.add(module["Name"])
       continue
     name_to_info[name] = _ModuleInfo(
@@ -274,6 +274,10 @@ def adjacency_list_from_json(module_graph):
   return module_adjacency_list
 
 
+def ignore_kind(kind):
+  return kind in IGNORED_KINDS or "defaults" in kind
+
+
 def bazel_target_to_dir(full_target):
   dirname, _ = full_target.split(":")
   return dirname[2:]
@@ -295,25 +299,30 @@ def adjacency_list_from_queryview_xml(module_graph):
       continue
     kind = module.attrib["class"]
     name_with_variant = module.attrib["name"]
+    name = None
+    variant = ""
     for attr in module:
       attr_name = attr.attrib["name"]
       if attr_name == "soong_module_name":
         name = attr.attrib["value"]
-        if kind in IGNORED_KINDS:
-          ignored.add(name_with_variant)
-        else:
-          name_with_variant_to_name.setdefault(name_with_variant, name)
-          name_to_info.setdefault(
-              name,
-              _ModuleInfo(
-                  name=name,
-                  kind=kind,
-                  dirname=bazel_target_to_dir(name_with_variant),
-              ))
       elif attr_name == "soong_module_variant":
         variant = attr.attrib["value"]
-        if variant.startswith("windows"):
-          ignored.add(name_with_variant)
+      elif attr_name == "soong_module_type" and kind == "generic_soong_module":
+        kind = attr.attrib["value"]
+
+    if ignore_kind(kind):
+      ignored.add(name_with_variant)
+    elif variant.startswith("windows"):
+      ignored.add(name_with_variant)
+    else:
+      name_with_variant_to_name.setdefault(name_with_variant, name)
+      name_to_info.setdefault(
+          name,
+          _ModuleInfo(
+              name=name,
+              kind=kind,
+              dirname=bazel_target_to_dir(name_with_variant),
+          ))
 
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
   module_adjacency_list = dict()
