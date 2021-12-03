@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974541ad_1eb73482",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-03T23:38:14Z",
+      "side": 1,
+      "message": "palm to the face. thanks",
+      "parentUuid": "84491c08_cea49202",
+      "range": {
+        "startLine": 216,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 63
+      },
+      "revId": "7ed03a00e91c31b71d6995e2ecee4f6e8a4b1180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75bd4631_1de366e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-02T22:51:28Z",
       "side": 1,
       "message": "Maybe args.add_all(\"--plugin\u003dprotoc-gen-PLUGIN\u003d\", plugin_executable)?\n\nhttps://docs.bazel.build/versions/main/skylark/lib/Args.html suggests that it\u0027s better to lazily evaluate paths by using File objects directly as arguments.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 72
+      },
+      "revId": "7ed03a00e91c31b71d6995e2ecee4f6e8a4b1180",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dfce75_22e87158",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-03T23:38:14Z",
+      "side": 1,
+      "message": "thanks. i think that was another of my excursions into run_shell i forgot to clean up...",
+      "parentUuid": "75bd4631_1de366e4",
       "range": {
         "startLine": 75,
         "startChar": 8,
