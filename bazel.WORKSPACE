@@ -91,3 +91,7 @@ local_repository(
     name = "remote_coverage_tools",
     path = "build/bazel/rules/coverage/remote_coverage_tools",
 )
+
+# Needed for skylib's Starlark analysis tests toolchain definition (unittest.bzl).
+load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
+bazel_skylib_workspace()
