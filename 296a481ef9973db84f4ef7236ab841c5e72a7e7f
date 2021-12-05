@@ -16,6 +16,29 @@
       "message": "It looks like you implemented Soong\u0027s proto_library support independently of Bazel\u0027s. I think that\u0027s a reasonable decision, given that it\u0027s two different worlds and the undesirability of doing two changes at the same time (Soong-\u003eBazel and the changes in proto_library semantics). \n\nNote, though, that Ivo is busy re-writing Bazel\u0027s proto_library support in Starlark and you might be able to remove some code duplication if you use the code he just wrote. Eventually, not now; for the time being, this works well enough. Just something to keep in mind for the future.",
       "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd25cae0_f9ce0b43",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-12-05T19:25:21Z",
+      "side": 1,
+      "message": "How does this work when the .proto file imports .proto files from other rules? It looks like this only generates the object files for the direct protos (reasonable), but how are the object files from transitive protos linked in? (or is this something that doesn\u0027t happen in Android?)",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
