@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cb1e4af_1cf76544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-06T14:29:25Z",
+      "side": 1,
+      "message": "We need license headers throughout",
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ad4866_febb38e9",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-06T14:29:25Z",
+      "side": 1,
+      "message": "Are API levels/stubs something we want to design for use in Bazel or will fall under multitree rather than doing a direct transcription?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 73
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43a5c88f_17ad7291",
         "filename": "platforms/api_levels/api_levels.bzl",
         "patchSetId": 3
@@ -228,6 +268,29 @@
       "side": 1,
       "message": "This is named to be consistent with the Soong code. \n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/android/api_levels.go;l\u003d306-324;drc\u003d0ee2f913ef7ab1948e3225adf6ae1befaf0820dd",
       "parentUuid": "7305ef32_3d90c6d7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb0587b_14f81ef7",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-06T14:29:25Z",
+      "side": 1,
+      "message": "for constants like this and PREVIEW_API_LEVEL_BASE, etc below, any reason we\u0027re duplicating these values rather than using Soong injection?",
       "range": {
         "startLine": 29,
         "startChar": 0,
