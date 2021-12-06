@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a033d32_932735d7",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-06T13:44:15Z",
+      "side": 1,
+      "message": "This is for consistency with the Soong code. Where do you see version_code used?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/android/api_levels.go;l\u003d37-52;drc\u003d0ee2f913ef7ab1948e3225adf6ae1befaf0820dd",
+      "parentUuid": "43a5c88f_17ad7291",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9425ab73_71d4dccb",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d31ebee_b8297b0d",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-06T13:44:15Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "9425ab73_71d4dccb",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7305ef32_3d90c6d7",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-06T10:44:55Z",
       "side": 1,
       "message": "_VERSION_CODES_MAP ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072e980e_15e1359d",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-06T13:44:15Z",
+      "side": 1,
+      "message": "This is named to be consistent with the Soong code. \n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/android/api_levels.go;l\u003d306-324;drc\u003d0ee2f913ef7ab1948e3225adf6ae1befaf0820dd",
+      "parentUuid": "7305ef32_3d90c6d7",
       "range": {
         "startLine": 29,
         "startChar": 0,
