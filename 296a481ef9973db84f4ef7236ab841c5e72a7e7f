@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd10d9f9_9d641844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-06T14:44:27Z",
+      "side": 1,
+      "message": "Yeah, rather than waiting, Ivo recommended writing our own rules and providing any feedback on requirements. Keeping an eye on when we can deduplicate in the future :)",
+      "parentUuid": "8e803a80_f9792943",
+      "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd25cae0_f9ce0b43",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-05T19:25:21Z",
       "side": 1,
       "message": "How does this work when the .proto file imports .proto files from other rules? It looks like this only generates the object files for the direct protos (reasonable), but how are the object files from transitive protos linked in? (or is this something that doesn\u0027t happen in Android?)",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fcd053_43eac255",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-06T14:44:27Z",
+      "side": 1,
+      "message": "It\u0027s something that doesn\u0027t happen in Android, it\u0027s something that needs to be addressed with some hand-crafted rules that exercise proto_library functionality Android doesn\u0027t use.",
+      "parentUuid": "fd25cae0_f9ce0b43",
       "range": {
         "startLine": 60,
         "startChar": 4,
