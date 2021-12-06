@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f899f4_462711b1",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-06T13:52:51Z",
+      "side": 1,
+      "message": "Thanks -- I think there\u0027s room to discuss how to unifying the terms between API Level, SDK level, Version code/name, but I\u0027d like this CL to keep the similar naming to the Soong code it\u0027s based from. It would be good to hear what Joe O thinks about this as well for future convergences.",
+      "parentUuid": "71885af5_7433e6c8",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9425ab73_71d4dccb",
