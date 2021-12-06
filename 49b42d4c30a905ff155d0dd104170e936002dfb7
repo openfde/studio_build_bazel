@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc240555_64f91e6a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "Typo.\n\nAlso, I didn\u0027t understand what this commit message meant until reading the code, could you say that it\u0027s for scripted changes to product/board config files to make them easier to convert to starlark?",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1155eb39_9f2e9900",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "Please at least check that it\u0027s run from the top level directory and error if not. But ideally it would just cd to the top level directory like rbc_regression_test does.",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d26e3aa_a8d24cd1",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 16,
+        "startChar": 52,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1abc207_b56c10bd",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "Optional: do you want to check that it\u0027s not on a development branch as well? That could cause conflicts when switching to a new branch with repo start later.",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad80f666_d78890de",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "Why are these #s not escaped when the ones that find the bugid are?",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89b139c_fabbbf03",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-06T19:06:50Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think any of our tools (gerrit, gitiles) support markdown in commit messages, so I think it would be cleaner to exclude these.",
+      "range": {
+        "startLine": 42,
+        "startChar": 113,
+        "endLine": 42,
+        "endChar": 116
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
