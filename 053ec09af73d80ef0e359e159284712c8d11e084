@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1713e9e7_27fd273d",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-06T14:09:50Z",
+      "side": 1,
+      "message": "No worries. The reason I looked it up was because \"value\" and \"number\" seemed a bit meaningless... I didn\u0027t realize we were trying to be consistent with pre-existing meaningless in Soong...",
+      "parentUuid": "87f899f4_462711b1",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9425ab73_71d4dccb",
