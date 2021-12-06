@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a5c88f_17ad7291",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-06T10:44:55Z",
+      "side": 1,
+      "message": "version_code ? (For consistency with Android OS?)",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9425ab73_71d4dccb",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-06T10:44:55Z",
+      "side": 1,
+      "message": "version_number ?",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7305ef32_3d90c6d7",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-06T10:44:55Z",
+      "side": 1,
+      "message": "_VERSION_CODES_MAP ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 15
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
