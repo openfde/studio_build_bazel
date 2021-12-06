@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71885af5_7433e6c8",
+        "filename": "platforms/api_levels/api_levels.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-06T13:48:31Z",
+      "side": 1,
+      "message": "(also https://developer.android.com/reference/android/os/Build.VERSION_CODES)",
+      "parentUuid": "5beb9a30_7b6313d6",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 14
+      },
+      "revId": "053ec09af73d80ef0e359e159284712c8d11e084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9425ab73_71d4dccb",
         "filename": "platforms/api_levels/api_levels.bzl",
         "patchSetId": 3
