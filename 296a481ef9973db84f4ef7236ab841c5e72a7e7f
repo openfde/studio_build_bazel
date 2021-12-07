@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dc853d_37e8d07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-12-07T10:50:38Z",
+      "side": 1,
+      "message": ":thumbs up\n\nI love to be useless this time :)",
+      "parentUuid": "cd10d9f9_9d641844",
+      "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd25cae0_f9ce0b43",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "It\u0027s something that doesn\u0027t happen in Android, it\u0027s something that needs to be addressed with some hand-crafted rules that exercise proto_library functionality Android doesn\u0027t use.",
       "parentUuid": "fd25cae0_f9ce0b43",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "296a481ef9973db84f4ef7236ab841c5e72a7e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336fc426_f8888129",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2021-12-07T10:50:38Z",
+      "side": 1,
+      "message": "If that\u0027s not a thing that happens in Android, it\u0027s all fine. I would even go as far as to prohibit the same functionality in BUILD files; why support functionality that is not actually used (at least for the time being?)",
+      "parentUuid": "71fcd053_43eac255",
       "range": {
         "startLine": 60,
         "startChar": 4,
