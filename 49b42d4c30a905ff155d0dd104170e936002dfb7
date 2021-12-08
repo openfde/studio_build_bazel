@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe3ccd6_6b4b66ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc240555_64f91e6a",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1155eb39_9f2e9900",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-12-06T19:06:50Z",
       "side": 1,
       "message": "Please at least check that it\u0027s run from the top level directory and error if not. But ideally it would just cd to the top level directory like rbc_regression_test does.",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e48590_264c2b61",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1155eb39_9f2e9900",
       "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fcc3d86a_5c17194c",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d26e3aa_a8d24cd1",
+      "range": {
+        "startLine": 16,
+        "startChar": 52,
+        "endLine": 16,
+        "endChar": 55
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f1abc207_b56c10bd",
         "filename": "mk2rbc/apply_scripted_change.sh",
         "patchSetId": 2
@@ -77,6 +143,24 @@
       "writtenOn": "2021-12-06T19:06:50Z",
       "side": 1,
       "message": "Optional: do you want to check that it\u0027s not on a development branch as well? That could cause conflicts when switching to a new branch with repo start later.",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605d081f_6b5a39d4",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "Can you elaborate what scenario do you mean here?",
+      "parentUuid": "f1abc207_b56c10bd",
       "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +206,54 @@
         "startChar": 113,
         "endLine": 42,
         "endChar": 116
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d89d24_7e555782",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "There is little harm in them, and even without markdown it\u0027s easier to see the script.",
+      "parentUuid": "d89b139c_fabbbf03",
+      "range": {
+        "startLine": 42,
+        "startChar": 113,
+        "endLine": 42,
+        "endChar": 116
+      },
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90ef19e_57969083",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T05:06:00Z",
+      "side": 1,
+      "message": "They are not needed, removed above.",
+      "parentUuid": "ad80f666_d78890de",
+      "range": {
+        "startLine": 42,
+        "startChar": 23,
+        "endLine": 42,
+        "endChar": 25
       },
       "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
