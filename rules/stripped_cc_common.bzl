@@ -157,7 +157,7 @@ stripped_shared_library = rule(
 )
 
 def _stripped_binary_impl(ctx):
-    commonProviders = [
+    common_providers = [
         ctx.attr.src[CcInfo],
         ctx.attr.src[InstrumentedFilesInfo],
         ctx.attr.src[DebugPackageInfo],
@@ -170,8 +170,8 @@ def _stripped_binary_impl(ctx):
         DefaultInfo(
             files = depset([out_file]),
             executable = out_file,
-            ),
-    ] + commonProviders
+        ),
+    ] + common_providers
 
 stripped_binary = rule(
     implementation = _stripped_binary_impl,
