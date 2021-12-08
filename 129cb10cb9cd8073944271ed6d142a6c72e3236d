@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7cc7d8_6f04ff32",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-08T17:43:52Z",
+      "side": 1,
+      "message": "nit: Typos. \"is not _an_ android source tree\" and missing close parenthesis",
+      "revId": "129cb10cb9cd8073944271ed6d142a6c72e3236d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc6d328_26c4b41f",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-08T17:43:52Z",
+      "side": 1,
+      "message": "Missing \"die\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "129cb10cb9cd8073944271ed6d142a6c72e3236d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

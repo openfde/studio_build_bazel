@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73a98472_f91d5c31",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-08T17:43:52Z",
+      "side": 1,
+      "message": "Like someone has a branch with committed changes that aren\u0027t in m/master. So you run the scripts based on their changes, and then when you `repo start` a branch to commit the script changes to, it will conflict because `repo start` will base the new branch off of m/master, not the current branch.",
+      "parentUuid": "605d081f_6b5a39d4",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad80f666_d78890de",
         "filename": "mk2rbc/apply_scripted_change.sh",
         "patchSetId": 2
