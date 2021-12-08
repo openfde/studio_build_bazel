@@ -81,6 +81,24 @@
       },
       "revId": "129cb10cb9cd8073944271ed6d142a6c72e3236d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7616d9a5_f2e9eaf0",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2021-12-08T19:27:34Z",
+      "side": 1,
+      "message": "Still missing the close parenthesis",
+      "parentUuid": "7e24187d_79524619",
+      "revId": "129cb10cb9cd8073944271ed6d142a6c72e3236d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
