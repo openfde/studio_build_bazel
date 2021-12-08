@@ -183,6 +183,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d0276c_99f988fe",
+        "filename": "mk2rbc/apply_scripted_change.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2021-12-08T18:13:55Z",
+      "side": 1,
+      "message": "Yes, there is an assumption that the scripted change is independent. IMHO it\u0027s not a big problem.",
+      "parentUuid": "73a98472_f91d5c31",
+      "revId": "49b42d4c30a905ff155d0dd104170e936002dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad80f666_d78890de",
