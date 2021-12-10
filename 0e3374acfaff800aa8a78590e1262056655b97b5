@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dee820_a57f4fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-12-10T23:02:46Z",
+      "side": 1,
+      "message": "I am still working on test cases of the new bp2build converters, but with these two CLs I can sign the minimal apex and verify the signature. Please take a look and see if anything is missed. Thanks!",
+      "revId": "0e3374acfaff800aa8a78590e1262056655b97b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
