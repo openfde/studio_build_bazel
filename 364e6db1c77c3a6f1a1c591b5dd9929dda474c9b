@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c8d170_1f5f4a84",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2021-12-10T15:36:39Z",
+      "side": 1,
+      "message": "can be\n\n  if ignore_kind(kind) or variant.startswith(\"windows\"):\n    ignored.add(name_with_variant)\n\n(not a groundbreaking difference though, feel free to ignore ^^)",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 36
+      },
+      "revId": "364e6db1c77c3a6f1a1c591b5dd9929dda474c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
