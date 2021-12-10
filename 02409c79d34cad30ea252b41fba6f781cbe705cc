@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1672e18_939745a6",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-10T22:55:24Z",
+      "side": 1,
+      "message": "Use_version_lib supports arch-variant, causing issues here. For now, shall we disable arch-variant use in bp2build and revisit how to handle it later?",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f599c51_58fa60e6",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-10T22:55:24Z",
+      "side": 1,
+      "message": "in the long term, i\u0027d rather us just allow specification of this as a whole_archive_dep and rethink how the injection of symbols is happening...",
+      "range": {
+        "startLine": 73,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
