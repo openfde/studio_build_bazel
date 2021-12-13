@@ -170,6 +170,30 @@
       },
       "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb08691_4f7b27ae",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-13T14:04:27Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I was thinking, particularly as it is a much more straightforward way of wrangling potential selects.\n\nThe other part is the discussion you\u0027re having in the bug of are there alternate options for how the injection is happening.",
+      "parentUuid": "7647b951_a789cbc5",
+      "range": {
+        "startLine": 73,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
