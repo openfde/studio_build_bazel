@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90880505_5bbef3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-13T08:49:46Z",
+      "side": 1,
+      "message": "Will you also look at adding support for the substitution action at https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/linker.go;l\u003d637-643;drc\u003d0eae52e0debb28dc27b33e915a6ab317839b7c2e that replaces the placeholder with the real build version?\n\nAlso https://b.corp.google.com/issues/208481704#comment2",
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1672e18_939745a6",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 3
