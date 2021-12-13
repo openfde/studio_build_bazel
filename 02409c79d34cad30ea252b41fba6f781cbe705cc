@@ -146,6 +146,30 @@
       },
       "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7647b951_a789cbc5",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-13T11:33:07Z",
+      "side": 1,
+      "message": "(I marked this as unresolved for visibility, but now marking this as resolved to avoid blocking autosubmit)",
+      "parentUuid": "63204c62_5a68d4f8",
+      "range": {
+        "startLine": 73,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
