@@ -22,6 +22,30 @@
       },
       "revId": "184e88e4286c9713b5142c9c668d77c2edcdff5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437e3abe_07642777",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2021-12-13T14:28:34Z",
+      "side": 1,
+      "message": "oof, thanks. Fixed now:\n\n# bp2build progress report for: [\u0027adbd\u0027, \u0027com.android.adbd\u0027]\n\nIgnored module types: [\u0027cc_defaults\u0027, \u0027cc_prebuilt_library\u0027, \u0027cc_prebuilt_library_headers\u0027, \u0027cc_prebuilt_library_shared\u0027, \u0027cc_prebuilt_library_static\u0027, \u0027cc_prebuilt_object\u0027, \u0027license\u0027, \u0027license_kind\u0027, \u0027ndk_library\u0027, \u0027ndk_prebuilt_static_stl\u0027]\n\n# Transitive dependency closure:\n\n0 unconverted deps remaining:\n  com.android.adbd.certificate [android_app_certificate] [packages/modules/adb/apex]: \n  libadbd_core [cc_library_static] [packages/modules/adb]: \n  com.android.adbd.init.rc [prebuilt_etc] [packages/modules/adb/apex]: \n  com.android.adbd.key [apex_key] [packages/modules/adb/apex]: \n\n1 unconverted deps remaining:\n  libadbd_services [cc_library] [packages/modules/adb]: libadbd_core\n\n2 unconverted deps remaining:\n  libadbd [cc_library] [packages/modules/adb]: libadbd_core, libadbd_services\n\n3 unconverted deps remaining:\n  adbd [cc_binary] [packages/modules/adb]: libadbd, libadbd_core, libadbd_services\n\n4 unconverted deps remaining:\n  com.android.adbd [apex] [packages/modules/adb/apex]: adbd, com.android.adbd.certificate, com.android.adbd.init.rc, com.android.adbd.key\n\n\n# Unconverted deps of [\u0027adbd\u0027, \u0027com.android.adbd\u0027]:\n\nlibadbd_core: blocking 3 modules\nlibadbd_services: blocking 2 modules\nlibadbd: blocking 1 modules\ncom.android.adbd.key: blocking 1 modules\ncom.android.adbd.init.rc: blocking 1 modules\ncom.android.adbd.certificate: blocking 1 modules\nadbd: blocking 1 modules",
+      "parentUuid": "3d4f2003_3a4f7814",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "184e88e4286c9713b5142c9c668d77c2edcdff5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
