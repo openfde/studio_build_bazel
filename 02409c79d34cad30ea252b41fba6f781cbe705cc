@@ -80,6 +80,30 @@
       },
       "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63204c62_5a68d4f8",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-13T10:54:58Z",
+      "side": 1,
+      "message": "Not sure what you mean. \n\n(guessing) Do you mean to remove the use_version_lib attribute from Soong and force people to add libbuildversion as an explicit whole_archive_dep in Android.bp files?",
+      "parentUuid": "4f599c51_58fa60e6",
+      "range": {
+        "startLine": 73,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
