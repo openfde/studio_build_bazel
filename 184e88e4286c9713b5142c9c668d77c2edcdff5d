@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d4f2003_3a4f7814",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-13T10:20:09Z",
+      "side": 1,
+      "message": "Unconverted deps contain duplications: \n\n0 unconverted deps remaining:\n  libadbd_core [cc_library_static] [packages/modules/adb]: \n  com.android.adbd.certificate [android_app_certificate] [packages/modules/adb/apex]: \n  com.android.adbd.init.rc [prebuilt_etc] [packages/modules/adb/apex]: \n  com.android.adbd.key [apex_key] [packages/modules/adb/apex]: \n  libadbd_core [cc_library_static] [packages/modules/adb]: \n\n1 unconverted deps remaining:\n  libadbd_services [cc_library] [packages/modules/adb]: libadbd_core\n  libadbd_services [cc_library] [packages/modules/adb]: libadbd_core\n\n2 unconverted deps remaining:\n  libadbd [cc_library] [packages/modules/adb]: libadbd_core, libadbd_services\n  libadbd [cc_library] [packages/modules/adb]: libadbd_core, libadbd_services\n\n3 unconverted deps remaining:\n  adbd [cc_binary] [packages/modules/adb]: libadbd, libadbd_core, libadbd_services\n  adbd [cc_binary] [packages/modules/adb]: libadbd, libadbd_core, libadbd_services\n\n4 unconverted deps remaining:\n  com.android.adbd [apex] [packages/modules/adb/apex]: adbd, com.android.adbd.certificate, com.android.adbd.init.rc, com.android.adbd.key\n  \n  \nhttps://storage.googleapis.com/android-build/builds/aosp-master-bazel-linux-bp2build-incremental/P28263560/b35e1682792da71d0713e51a3295f874e49a964906f812efed7ecd851edeb48f/0/bp2build-progress/progress_report.txt?GoogleAccessId\u003dgcs-sign@android-builds-project.google.com.iam.gserviceaccount.com\u0026Expires\u003d1639390970\u0026Signature\u003dh/Scd1qzRmUHxtZmNnbyXihA0ix9gErwkCJ/TXXAx7whQ2U/grAwCuo95ZiP3ZBzOPA9MKIU6xnbDgqsbelgwlrqhkojkFw8WgUupIY7BG4RIh8pj046R8TNEjeDyIRbn88TMltuO2r/j/c2euq1ut/VVDsDT3UZfJgRGVfBBMiBCAEVmhYQkkt/CKOMmdHJoczhnuQ94rzgaF7DcicTOyXlW7fwJ6HhBwWeaZ2kXwCXiXlggSAX1wOx351bUucxVJ%2BGhoRoV1YSXNWUFtYmaeGBG2XJ1xuXB81pSzXsZQHPEwDpQ0MeWkBf3TjDGon14SJ0r/QjO0Zm2WGIkaVv1w%3D%3D",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "184e88e4286c9713b5142c9c668d77c2edcdff5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
