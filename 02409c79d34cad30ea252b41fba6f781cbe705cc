@@ -79,6 +79,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ba32f93f_bd47a396",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-13T11:21:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1672e18_939745a6",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 22
+      },
+      "revId": "02409c79d34cad30ea252b41fba6f781cbe705cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f599c51_58fa60e6",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 3
