@@ -22,6 +22,30 @@
       },
       "revId": "da755b6530c6f955c341bbc83975eb3ee86b1c31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf4ebc8_f64aa621",
+        "filename": "tests/apex/expected_com.android.adbd",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-14T10:55:52Z",
+      "side": 1,
+      "message": "What do you mean by less verbose? These are the 32bit libraries that are expected in the ARM32 apex. This diff means that these libraries are in the Soong APEX but not the Bazel APEX.\n\nYu\u0027s current work would make the diff above the `---` go away, but nobody is looking at why the bottom 5 libraries aren\u0027t in the Bazel APEX currently.",
+      "parentUuid": "431fcc02_d817899d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "da755b6530c6f955c341bbc83975eb3ee86b1c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
