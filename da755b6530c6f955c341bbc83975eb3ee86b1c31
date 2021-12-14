@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431fcc02_d817899d",
+        "filename": "tests/apex/expected_com.android.adbd",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-14T09:41:34Z",
+      "side": 1,
+      "message": "Do we know why the Soong build uses less verbose paths? Is there an open bug about this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "da755b6530c6f955c341bbc83975eb3ee86b1c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
