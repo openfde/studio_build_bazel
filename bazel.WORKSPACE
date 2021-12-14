@@ -34,7 +34,7 @@ make_injection_repository(
         # For APEX comparisons
         "com.android.tzdata": ["system/apex/com.android.tzdata.apex"],
         "com.android.runtime": ["system/apex/com.android.runtime.apex"],
-        "com.android.adbd": ["system/apex/com.android.adbd.apex"],
+        "com.android.adbd": ["system/apex/com.android.adbd.capex"],
         "build.bazel.examples.apex.minimal": ["system/product/apex/build.bazel.examples.apex.minimal.apex"],
     },
     watch_android_bp_files = [

@@ -1,0 +1,16 @@
+4,7d3
+< ./lib/arm/libadb_pairing_auth.so
+< ./lib/arm/libadb_pairing_connection.so
+< ./lib/arm/libadb_pairing_server.so
+< ./lib/arm/libadbconnection_client.so
+12,15c8,12
+< ./lib64/libadb_pairing_auth.so
+< ./lib64/libadb_pairing_connection.so
+< ./lib64/libadb_pairing_server.so
+< ./lib64/libadbconnection_client.so
+---
+> ./lib/libbase.so
+> ./lib/libc++.so
+> ./lib/libcrypto.so
+> ./lib/libcrypto_utils.so
+> ./lib/libcutils.so
