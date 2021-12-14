@@ -39,6 +39,30 @@
       },
       "revId": "0e3374acfaff800aa8a78590e1262056655b97b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799e7674_74c33a74",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2021-12-14T04:15:22Z",
+      "side": 1,
+      "message": "The logic for this part was not completed, now is not needed to have the JNI deps here.",
+      "parentUuid": "88eb7006_db01dabe",
+      "range": {
+        "startLine": 256,
+        "startChar": 7,
+        "endLine": 261,
+        "endChar": 10
+      },
+      "revId": "0e3374acfaff800aa8a78590e1262056655b97b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
