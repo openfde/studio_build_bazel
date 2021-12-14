@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f16db_2fc17ed7",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2021-12-14T02:08:35Z",
+      "side": 1,
+      "message": "combined. can fix in a follow up",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 18
+      },
+      "revId": "e3c13000ff80d74c260472dc3580870a59f55469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
