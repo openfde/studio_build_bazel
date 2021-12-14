@@ -33,6 +33,23 @@
       "message": "(actually pressing +1 helps)",
       "revId": "5a4e2d95de605fcc205a6abc390679118c40764e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd9c86bb_03db4b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-14T00:11:58Z",
+      "side": 1,
+      "message": "Triggered submit to try to unblock libadbd_core and libadbd_services",
+      "revId": "5a4e2d95de605fcc205a6abc390679118c40764e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
