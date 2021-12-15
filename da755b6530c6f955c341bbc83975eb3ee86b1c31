@@ -46,6 +46,30 @@
       },
       "revId": "da755b6530c6f955c341bbc83975eb3ee86b1c31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd47e78_281d8e65",
+        "filename": "tests/apex/expected_com.android.adbd",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2021-12-15T00:18:59Z",
+      "side": 1,
+      "message": "Ahh, I see. It is frustrating that the paths are vague. \n\nIf /lib is arm32, what is /lib/arm?\n\nUpdate: the docs say \"lib/arm [is] for translated arm in x86\"\n\ncc yudiliu@",
+      "parentUuid": "eaf4ebc8_f64aa621",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "da755b6530c6f955c341bbc83975eb3ee86b1c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
