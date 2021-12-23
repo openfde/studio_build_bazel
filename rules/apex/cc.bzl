@@ -18,28 +18,40 @@ ApexCcInfo = provider(
     "Info needed to use CC targets in APEXes",
     fields = {
         "lib_files": "File references to lib .so files produced by the CC target",
-        "lib64_files": "File references to lib64 .so files produced by the CC target",
-        "lib_arm_files": "File references to lib/arm .so files produced by the CC target",
     },
 )
 
 def _apex_cc_aspect_impl(target, ctx):
     shared_object_files = []
-    for output_file in target[DefaultInfo].files.to_list():
-        if output_file.extension == "so":
-            shared_object_files.append(output_file)
+
+    # TODO(b/207812332): Filter out the ones with stable APIs
+
+    # Exclude the stripped and unstripped so files
+    if ctx.rule.kind in ["_cc_library_shared_proxy"]:
+        for output_file in target[DefaultInfo].files.to_list():
+            if output_file.extension == "so":
+                shared_object_files.append(output_file)
+
+    if hasattr(ctx.rule.attr, "dynamic_deps"):
+        for dep in ctx.rule.attr.dynamic_deps:
+            shared_object_files = shared_object_files + dep[ApexCcInfo].lib_files
+
+    if hasattr(ctx.rule.attr, "src"):
+        shared_object_files = shared_object_files + ctx.rule.attr.src[ApexCcInfo].lib_files
+
+    if hasattr(ctx.rule.attr, "shared"):
+        shared_object_files = shared_object_files + ctx.rule.attr.shared[ApexCcInfo].lib_files
 
     return [
         ApexCcInfo(
-            # TODO: Just return lib_files and rely on a split transition across arches to happen earlier
+            # TODO: Rely on a split transition across arches to happen earlier
             lib_files = shared_object_files,
-            lib64_files = shared_object_files,
-            lib_arm_files = shared_object_files,
         ),
     ]
 
 # This aspect is intended to be applied on a apex.native_shared_libs attribute
 apex_cc_aspect = aspect(
     implementation = _apex_cc_aspect_impl,
+    attr_aspects = ["dynamic_deps", "shared", "src"],
     # TODO: Have this aspect also propagate along attributes of native_shared_libs?
 )

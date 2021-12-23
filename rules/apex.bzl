@@ -24,7 +24,6 @@ load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
 
 # Prepare the input files info for bazel_apexer_wrapper to generate APEX filesystem image.
 def _prepare_apexer_wrapper_inputs(ctx):
-    # apex_manifest[(image_file_dirname, image_file_basename)] = bazel_output_file
     apex_manifest = {}
 
     # Handle native_shared_libs
@@ -36,12 +35,6 @@ def _prepare_apexer_wrapper_inputs(ctx):
 
         for lib_file in apex_cc_info.lib_files:
             apex_manifest[("lib", lib_file.basename)] = lib_file
-
-        for lib64_file in apex_cc_info.lib64_files:
-            apex_manifest[("lib64", lib64_file.basename)] = lib64_file
-
-        for lib_arm_file in apex_cc_info.lib_arm_files:
-            apex_manifest[("lib/arm", lib_arm_file.basename)] = lib_arm_file
 
     # Handle prebuilts
     for dep in ctx.attr.prebuilts:
