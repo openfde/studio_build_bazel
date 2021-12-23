@@ -1,10 +1,8 @@
-3a4,12
-> ./lib/libadb_pairing_auth.so
-> ./lib/libadb_pairing_connection.so
-> ./lib/libadb_pairing_server.so
-> ./lib/libadbconnection_client.so
-> ./lib/libbase.so
-> ./lib/libc++.so
-> ./lib/libcrypto.so
-> ./lib/libcrypto_utils.so
-> ./lib/libcutils.so
+3d2
+< ./lib/ld-android.so
+10d8
+< ./lib/libc.so
+14,16d11
+< ./lib/libdl.so
+< ./lib/liblog.so
+< ./lib/libm.so
