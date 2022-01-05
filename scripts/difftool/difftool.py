@@ -38,13 +38,34 @@ its analysis.
 """
 
 import argparse
+import enum
 import os
 import pathlib
+import re
 import subprocess
 import sys
 
+import clangcompile
+import commands
+
 
 _COLLECTION_INFO_FILENAME = "collection_info"
+
+
+class ArtifactType(enum.Enum):
+  CC_OBJECT = 1
+  CC_SHARED_LIBRARY = 2
+  OTHER = 99
+
+
+def _artifact_type(file_path):
+  ext = file_path.suffix
+  if ext == ".o":
+    return ArtifactType.CC_OBJECT
+  elif ext == ".so":
+    return ArtifactType.CC_SHARED_LIBRARY
+  else:
+    return ArtifactType.OTHER
 
 
 def collect_commands(ninja_file_path, output_file_path):
@@ -61,7 +82,7 @@ def collect_commands(ninja_file_path, output_file_path):
                                     "-t", "commands",
                                     str(output_file_path)]).decode("utf-8")
   os.chdir(wd)
-  return result
+  return result.splitlines()
 
 
 def file_differences(left_path, right_path):
@@ -69,6 +90,11 @@ def file_differences(left_path, right_path):
   Returns the empty list if these files are deemed "similar enough"."""
 
   errors = []
+  left_type = _artifact_type(left_path)
+  right_type = _artifact_type(right_path)
+  if left_type != right_type:
+    errors += ["file types differ: %s and %s" % (left_type, right_type)]
+
   result = subprocess.run(["diff", str(left_path), str(right_path)],
                           check=False, capture_output=True, encoding="utf-8")
   if result.returncode != 0:
@@ -84,6 +110,38 @@ def parse_collection_info(info_file_path):
 
   ninja_path = pathlib.Path(info_file_path.read_text())
   return ninja_path
+
+
+env_set_prefix_pattern = re.compile("^(( )*([^ =]+=[^ =]+)( )*)+(.*)$")
+
+cd_rm_prefix_pattern = re.compile("^cd [^&]* &&( )+rm [^&]* && (.*)$")
+
+comment_suffix_pattern = re.compile("(.*) # .*")
+
+
+def rich_command_info(raw_command):
+  """Returns a command info object describing the raw command string."""
+  cmd = raw_command.strip()
+  # Remove things unrelated to the core command.
+  m = env_set_prefix_pattern.fullmatch(cmd)
+  if m is not None:
+    cmd = m.group(5)
+  m = cd_rm_prefix_pattern.fullmatch(cmd)
+  if m is not None:
+    cmd = m.group(2)
+  m = comment_suffix_pattern.fullmatch(cmd)
+  if m is not None:
+    cmd = m.group(1)
+  tokens = cmd.split()
+  tool = tokens[0]
+  args = tokens[1:]
+
+  if tool.endswith("clang") or tool.endswith("clang++"):
+    # TODO(cparsons): Disambiguate between clang compile and other clang
+    # commands.
+    return clangcompile.ClangCompileInfo(tool=tool, args=args)
+  else:
+    return commands.CommandInfo(tool=tool, args=args)
 
 
 def main():
@@ -132,14 +190,17 @@ def main():
     for err in file_diff_errors:
       print(err)
     if mode == "rich":
+      left_commands = collect_commands(left_ninja_path, args.left_output_file)
+      right_commands = collect_commands(right_ninja_path,
+                                        args.right_output_file)
+      left_command_info = rich_command_info(left_commands[-1])
+      right_command_info = rich_command_info(right_commands[-1])
       print("======== ACTION COMPARISON: ========")
       print("=== LEFT:\n")
-      left_command = collect_commands(left_ninja_path, args.left_output_file)
-      print(left_command.splitlines()[-1])
+      print(left_command_info)
       print()
       print("=== RIGHT:\n")
-      right_command = collect_commands(right_ninja_path, args.right_output_file)
-      print(right_command.splitlines()[-1])
+      print(right_command_info)
       print()
     sys.exit(1)
   sys.exit(0)
