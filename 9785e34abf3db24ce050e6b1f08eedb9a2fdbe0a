@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018921211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1936640?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "2bca409f_1818ead2",
+          "description": "Change to \"scripts/difftool/commands.py\"",
+          "replacements": [
+            {
+              "path": "scripts/difftool/commands.py",
+              "range": {
+                "startLine": 44,
+                "startChar": 43,
+                "endLine": 44,
+                "endChar": 51
+              },
+              "replacement": "argument"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f021ddf8_aaa63beb",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-05T23:34:46Z",
+      "side": 1,
+      "message": "Common typo found: \"arguemnt\" -- should it be \"argument\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "9785e34abf3db24ce050e6b1f08eedb9a2fdbe0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
