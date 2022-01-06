@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2667078_a34c6e9c",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-06T01:44:27Z",
+      "side": 0,
+      "message": "Was this here as a type signature for the apex_manifest contents? I think it\u0027s useful to keep, maybe reword it to be clearer.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 82
+      },
+      "revId": "5cf1acfa781f3ee876468e2746bf2faf07a2d96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

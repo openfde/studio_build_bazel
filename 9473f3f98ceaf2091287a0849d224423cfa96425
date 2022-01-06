@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdf68ea6_c8b6c1a6",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-06T01:44:27Z",
+      "side": 1,
+      "message": "Switch to a depset to avoid quadratic operations in provider propagation.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e35fe6_34e1b6bf",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-06T01:44:27Z",
+      "side": 1,
+      "message": "Are these to used to propagate ApexCcInfo from cc_shared_library to stripped_shared_library to _cc_shared_library_proxy? If so, can you add ctx.rule.kind checks to both conditionals as well, and add comments?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
