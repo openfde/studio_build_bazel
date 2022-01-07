@@ -29,6 +29,9 @@ make_injection_repository(
         "resize2fs",
         "sefcontext_compile",
         "signapk",
+
+        # TODO(b/199038020): Use //build/soong/cc/ndkstubgen when py_runtime is set up on CI for hermetic python usage.
+        "ndkstubgen",
     ],
     target_module_files = {
         # For APEX comparisons
