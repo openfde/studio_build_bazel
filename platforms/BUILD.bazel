@@ -16,6 +16,11 @@ load("//build/bazel/platforms:product_variables/product_platform.bzl", "android_
 
 package(default_visibility = ["//visibility:public"])
 
+filegroup(
+    name = "api_levels",
+    srcs = ["api_levels.json"],
+)
+
 product_variable_config(
     name = "android_target",
     product_config_vars = product_vars,

@@ -67,6 +67,9 @@ def cc_library_shared(
         data = [],
 
         use_version_lib = False,
+
+        stubs_symbol_file = None,
+        stubs_versions = [],
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
@@ -177,6 +180,24 @@ def cc_library_shared(
         src = stripped_name,
         target_compatible_with = target_compatible_with,
     )
+
+    if stubs_symbol_file and len(stubs_versions) > 0:
+        for version in stubs_versions:
+            versioned_name = name + "_" + version
+            native.genrule(
+                name = "%s_stubs" % versioned_name,
+                srcs = [
+                    stubs_symbol_file,
+                    "@soong_injection//api_levels:api_levels.json"
+                ],
+                outs = [
+                    "%s/stub.c" % versioned_name,
+                    "%s/stub.map" % versioned_name,
+                    "%s/abi_symbol_list.txt" % versioned_name,
+                ],
+                tools = ["//build/soong/cc/ndkstubgen"],
+                cmd = "$(location //build/soong/cc/ndkstubgen) --arch arm --api %s --api-map $(location @soong_injection//api_levels:api_levels.json) --apex $(location %s) $(OUTS)" % (version, stubs_symbol_file),
+            )
 
     _cc_library_shared_proxy(
         name = name,
