@@ -58,10 +58,12 @@ def main():
   if not output_file.is_file():
     raise Exception("Expected file %s was not found. " % output_file)
 
-  main_ninja_basename = pathlib.Path(args.ninja_file).name
+  ninja_file = pathlib.Path(args.ninja_file)
+  main_ninja_basename = ninja_file.name
+
   shutil.copy2(args.ninja_file, os.path.join(dest, main_ninja_basename))
 
-  for subninja_file in subninja_files(args.ninja_file):
+  for subninja_file in subninja_files(ninja_file):
     parent_dir = pathlib.Path(subninja_file).parent
     dest_dir = os.path.join(dest, parent_dir)
     pathlib.Path(dest_dir).mkdir(parents=True, exist_ok=True)
@@ -69,9 +71,10 @@ def main():
 
   output_file_dest = pathlib.Path(dest).joinpath(output_file)
 
-  output_file_dest.parent.mkdir(parents=True)
+  output_file_dest.parent.mkdir(parents=True, exist_ok=True)
   shutil.copy2(output_file, output_file_dest)
-  pathlib.Path(dest).joinpath("collection_info").write_text(main_ninja_basename)
+  collection_info = main_ninja_basename + "\n" + str(output_file)
+  pathlib.Path(dest).joinpath("collection_info").write_text(collection_info)
 
 if __name__ == "__main__":
   main()
