@@ -16,7 +16,7 @@ limitations under the License.
 
 load(":cc_library_common.bzl", "add_lists_defaulting_to_none", "disable_crt_link", "system_dynamic_deps_defaults")
 load(":cc_library_static.bzl", "cc_library_static")
-load(":cc_stub_library.bzl", "cc_stub_library")
+load(":cc_stub_library.bzl", "cc_stub_gen", "CcStubInfo")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 load(":stl.bzl", "shared_stl_deps")
 load(":stripped_cc_common.bzl", "stripped_shared_library")
@@ -189,14 +189,18 @@ def cc_library_shared(
     # Make this compile into an .so as well, and include the stub .so in a
     # _cc_library_shared_proxy provider so dependents can easily determine if
     # this target has stubs for a specific API version.
+    stub_libraries = []
     if stubs_symbol_file and len(stubs_versions) > 0:
         for version in stubs_versions:
             stubs_library_name = "_".join([name, version, "stubs"])
-            cc_stub_library(
+            _create_stub_library(
                 name = stubs_library_name,
-                symbol_file = stubs_symbol_file,
+                stubs_symbol_file = stubs_symbol_file,
                 version = version,
+                target_compatible_with = target_compatible_with,
+                features = features,
             )
+            stub_libraries.append(stubs_library_name)
 
     _cc_library_shared_proxy(
         name = name,
@@ -205,7 +209,56 @@ def cc_library_shared(
         table_of_contents = toc_name,
         output_file = soname,
         target_compatible_with = target_compatible_with,
+        stub_libraries = stub_libraries,
     )
+
+def _create_stub_library(name, stubs_symbol_file, version, target_compatible_with, features):
+    cc_stub_gen(
+        name = name + "_files",
+        symbol_file = stubs_symbol_file,
+        version = version,
+        target_compatible_with = target_compatible_with,
+    )
+    # The static library at the root of the shared library.
+    # This may be distinct from the static version of the library if e.g.
+    # the static-variant srcs are different than the shared-variant srcs.
+    cc_library_static(
+        name = name + "_root",
+        srcs_c = [name + "_files"],
+        features = disable_crt_link(features) + ["stub_library"],
+        target_compatible_with = target_compatible_with,
+        stl = "none",
+        system_dynamic_deps = [],
+    )
+    # Minimal .so for the stub library. This library is self contained,
+    # has no deps, and doesn't link against crt.
+    cc_shared_library(
+        name = name + "_so",
+        roots = [name + "_root"],
+        features = disable_crt_link(features),
+        target_compatible_with = target_compatible_with,
+    )
+
+    cc_stub_shared_library(
+        name = name,
+        stub_target = name + "_files",
+        library_target = name + "_so",
+    )
+
+def _cc_stub_shared_library_impl(ctx):
+    return [
+        ctx.attr.library_target[DefaultInfo],
+        ctx.attr.library_target[CcSharedLibraryInfo],
+        ctx.attr.stub_target[CcStubInfo],
+    ]
+
+cc_stub_shared_library = rule(
+    implementation = _cc_stub_shared_library_impl,
+    attrs = {
+        "stub_target": attr.label(mandatory = True),
+        "library_target": attr.label(mandatory = True),
+    },
+)
 
 def _swap_shared_linker_input(ctx, shared_info, new_output):
     old_library_to_link = shared_info.linker_input.libraries[0]
@@ -268,6 +321,7 @@ _cc_library_shared_proxy = rule(
         "root": attr.label(mandatory = True, providers = [CcInfo]),
         "output_file": attr.output(mandatory = True),
         "table_of_contents": attr.label(mandatory = True, allow_single_file = True, providers = [CcTocInfo]),
+        "stub_libraries": attr.label_list(providers = [CcStubInfo, CcSharedLibraryInfo]),
     },
     fragments = ["cpp"],
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
