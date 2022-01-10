@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11d0258_af514f0f",
+        "filename": "platforms/rule_utilities.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T23:11:01Z",
+      "side": 1,
+      "message": "Can Yu use this in his multilib CL?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
