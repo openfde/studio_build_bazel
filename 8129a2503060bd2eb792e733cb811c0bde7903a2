@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3912ab40_66a8eaae",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T06:29:11Z",
+      "side": 1,
+      "message": "Not your fault but I wonder if we can make the Starlark interface for checking constraints better\n\nI was vaguely expecting this to work\n\nif ctx.target_platform_has_constraint(\"//build/bazel/platforms/arch:x86\")\n\nBut instead it seems we need a lot of boilerplate...",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
