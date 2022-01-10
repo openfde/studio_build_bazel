@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9d416e_2403217a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T06:24:31Z",
+      "side": 1,
+      "message": "Please add some more tests \n\ne.g. perhaps we could expand what goes into the minimal apex at https://cs.android.com/android/platform/superproject/+/master:build/bazel/examples/apex/minimal/Android.bp and then use the existing apex_diff_test target to check the Bazel vs Soong APEX contents\n\nWe could also define some new artificial APEX targets (besides the minimal APEX) just for testing purposes",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9fd77637_1250526c",
