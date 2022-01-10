@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e19d32bd_5f877e3a",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1567167
+      },
+      "writtenOn": "2022-01-10T18:18:52Z",
+      "side": 1,
+      "message": "There are a few problems with just using a string (or label):\n\n1. Visibility: Rules shouldn\u0027t be able to \"fish\" for constraints. If your target can\u0027t load the constraint_value, it shouldn\u0027t be able to check whether it\u0027s present.\n\n2. Aliasing: Using an implicit dependency means that all aliases are properly followed, so that regardless of whether the platform definition or the rule are using aliases, the right answer is returned. This is especially important for constraint migrations: if you wrote your rule to use `//build/bazel/platforms/arch:x86`, and then the constraint value is moved to another package, you\u0027d ideally want the rule to keep working by leaving an alias behind.",
+      "parentUuid": "e2e8c4bc_4cf9e410",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f02f2ca_fabcef57",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
