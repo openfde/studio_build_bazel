@@ -248,6 +248,29 @@
       },
       "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b9c39a_701de952",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1150973
+      },
+      "writtenOn": "2022-01-10T18:11:21Z",
+      "side": 1,
+      "message": "Just out of curiosity, which rule type sets this attribute?",
+      "range": {
+        "startLine": 53,
+        "startChar": 97,
+        "endLine": 53,
+        "endChar": 99
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
