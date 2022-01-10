@@ -16,6 +16,52 @@
       "message": "The 2 cls here are to demo the proposed solution, there are still some TODOs such as support prefer32, but just want send out to get feedbacks since it is clearer than the doc. Thanks. ",
       "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4249420f_6bec2633",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T04:27:32Z",
+      "side": 1,
+      "message": "Could you add a comment explaining with both get added here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 90
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba126198_138bfd27",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T04:27:32Z",
+      "side": 1,
+      "message": "Could you add some docs here for what these mean?\n\nE.g. what does first mean in practice? What does \"prefer\" mean in practice (even if we don\u0027t support it yet, above...)",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
