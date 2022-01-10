@@ -22,6 +22,30 @@
       },
       "revId": "5cf1acfa781f3ee876468e2746bf2faf07a2d96f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05cd728_e41aa57f",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T04:17:56Z",
+      "side": 0,
+      "message": "+1\n\nHow about\n\n\"Returns a dictionary of format apex_manifest[(image_file_dirname, image_file_basename)] \u003d bazel_output_file\"",
+      "parentUuid": "c2667078_a34c6e9c",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 82
+      },
+      "revId": "5cf1acfa781f3ee876468e2746bf2faf07a2d96f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

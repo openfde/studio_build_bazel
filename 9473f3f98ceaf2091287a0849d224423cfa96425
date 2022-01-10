@@ -45,6 +45,52 @@
       },
       "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad321405_b83b0b5a",
+        "filename": "tests/apex/expected_build.bazel.examples.apex.minimal",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T04:17:56Z",
+      "side": 1,
+      "message": "IIUC the Bazel-generated APEX now has 4 extra libraries instead of only 2 extra libraries?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b3ab70_bf5401ff",
+        "filename": "tests/apex/expected_com.android.adbd",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-10T04:17:56Z",
+      "side": 1,
+      "message": "IIUC the Bazel-generated APEX is not missing any libraries anymore, but now it has 5 extra libraries that it isn\u0027t supposed to?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
