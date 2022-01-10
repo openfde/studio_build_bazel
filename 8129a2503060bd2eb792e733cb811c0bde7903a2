@@ -90,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f02f2ca_fabcef57",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-10T15:14:30Z",
+      "side": 1,
+      "message": "can you clarify what you mean by target here?",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
@@ -106,6 +129,75 @@
         "startChar": 8,
         "endLine": 117,
         "endChar": 90
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6caedf_e19deef6",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-10T15:14:30Z",
+      "side": 1,
+      "message": "first doesn\u0027t always \u003d\u003d 64 -- for windows only first \u003d\u003d 32 (https://cs.android.com/android/platform/superproject/+/master:build/soong/android/arch.go;l\u003d654;drc\u003d851a3271ceec1f623e8a2283ebeea5f71ae833a2)\n\nApexes do support host builds (presumably for testing) but as far as i can tell -- seems to be limited to linux-variants -- perhaps making it explicit in the rule that windows + darwin are not supported + a comment about assuming first \u003d\u003d 64 being okay due to this constraint?",
+      "range": {
+        "startLine": 120,
+        "startChar": 44,
+        "endLine": 120,
+        "endChar": 50
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f611598_702181a4",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-10T15:14:30Z",
+      "side": 1,
+      "message": "do we still need ApexCcInfo with this change or can we use file from DefaultInfo directly now?",
+      "range": {
+        "startLine": 129,
+        "startChar": 23,
+        "endLine": 129,
+        "endChar": 38
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094e2497_8c5accc2",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-10T15:14:30Z",
+      "side": 1,
+      "message": "this looks like it is going to get verbose\n\nnot necessary in this change, but we should think through whether we need to distinguish between each type, e.g. do we need native_shared_libs AND jni_libs AND rust_dyn_libs or would a subset be sufficient?",
+      "range": {
+        "startLine": 273,
+        "startChar": 9,
+        "endLine": 273,
+        "endChar": 30
       },
       "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
