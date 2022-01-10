@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2e8c4bc_4cf9e410",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1150973
+      },
+      "writtenOn": "2022-01-10T18:09:25Z",
+      "side": 1,
+      "message": "I don\u0027t have context on this specific issue. jcater@ would.",
+      "parentUuid": "50e0f0aa_95c2719f",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f02f2ca_fabcef57",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
