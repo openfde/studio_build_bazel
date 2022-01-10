@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f133c90_0ea9488e",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-10T23:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdf68ea6_c8b6c1a6",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e35fe6_34e1b6bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-06T01:44:27Z",
       "side": 1,
       "message": "Are these to used to propagate ApexCcInfo from cc_shared_library to stripped_shared_library to _cc_shared_library_proxy? If so, can you add ctx.rule.kind checks to both conditionals as well, and add comments?",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c86271_92bab8cd",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-10T23:56:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e35fe6_34e1b6bf",
       "range": {
         "startLine": 39,
         "startChar": 3,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56b3cf7b_1b3d1a9d",
+        "filename": "tests/apex/expected_build.bazel.examples.apex.minimal",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-10T23:56:13Z",
+      "side": 1,
+      "message": "correct, once the stubs support is in place this will change",
+      "parentUuid": "ad321405_b83b0b5a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 15
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51b3ab70_bf5401ff",
         "filename": "tests/apex/expected_com.android.adbd",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-10T04:17:56Z",
       "side": 1,
       "message": "IIUC the Bazel-generated APEX is not missing any libraries anymore, but now it has 5 extra libraries that it isn\u0027t supposed to?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 15
+      },
+      "revId": "9473f3f98ceaf2091287a0849d224423cfa96425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cc2304_d205ac75",
+        "filename": "tests/apex/expected_com.android.adbd",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-10T23:56:13Z",
+      "side": 1,
+      "message": "correct, once the stubs support is in place this will change",
+      "parentUuid": "51b3ab70_bf5401ff",
       "range": {
         "startLine": 2,
         "startChar": 0,
