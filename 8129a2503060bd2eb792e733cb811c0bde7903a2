@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c90a1d_08c3cb34",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-11T13:40:47Z",
+      "side": 1,
+      "message": "FWIW, this code can be extracted and reused like in https://android-review.googlesource.com/c/platform/build/bazel/+/1940503/3/platforms/rule_utilities.bzl",
+      "parentUuid": "e19d32bd_5f877e3a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f02f2ca_fabcef57",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
@@ -287,6 +311,30 @@
       "writtenOn": "2022-01-10T18:11:21Z",
       "side": 1,
       "message": "Just out of curiosity, which rule type sets this attribute?",
+      "range": {
+        "startLine": 53,
+        "startChar": 97,
+        "endLine": 53,
+        "endChar": 99
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9da7af_10d1e275",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-11T13:40:47Z",
+      "side": 1,
+      "message": "min_sdk_version is a common attribute across cc, java libraries, and the APEX module type that contain them, and many more.\n\nIn Android.bp definitions: https://cs.android.com/search?q\u003df:Android.bp%20%22min_sdk_version:%22\u0026sq\u003d\nIn Soong code: https://cs.android.com/search?q\u003df:build%2Fsoong%20Min_sdk_version\u0026sq\u003d",
+      "parentUuid": "79b9c39a_701de952",
       "range": {
         "startLine": 53,
         "startChar": 97,
