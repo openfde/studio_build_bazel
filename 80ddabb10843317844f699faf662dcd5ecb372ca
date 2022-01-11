@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634f224b_e1b55167",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eebd4fdb_f42e0e33",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "139f319d_e0eb8ea2",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-10T17:51:44Z",
       "side": 1,
       "message": "can you add a comment about this function?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 22
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02dadc8_401690ce",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139f319d_e0eb8ea2",
       "range": {
         "startLine": 86,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f75648_6068b248",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "Hmm, you\u0027re right, I meant to do that, but I never did. Instead, I\u0027m simply deduping and sorting the defines. For now, perhaps that is enough (I can follow up later to make this better). I will update the docs.",
+      "parentUuid": "d6ace73d_7ee5e8b8",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db142e29_c571d4ba",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-10T17:51:44Z",
       "side": 1,
       "message": "rather than relying so much on basic tuples, wdyt of using collections.namedtuple?",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9525979_6611bd9d",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "I think this can make sense for tuples of more than two elements, or when elements have a specific type (we can assign them a name). Here, we are simply returning am N-element tuple with semantics \"an ordered collection of N arguments comprising a single flag group\", so I think it\u0027s fine. WDYT?",
+      "parentUuid": "db142e29_c571d4ba",
       "range": {
         "startLine": 101,
         "startChar": 21,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff182d2_564fa09e",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "great idea, didn\u0027t know about this :)",
+      "parentUuid": "f9744107_024a75bc",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1eb2091_a6fa3c1a",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-10T17:51:44Z",
       "side": 1,
       "message": "when would d not a list?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57506829_d3cfe2aa",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1eb2091_a6fa3c1a",
       "range": {
         "startLine": 111,
         "startChar": 4,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "345205d9_20ec7f81",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "maybe as a followup. The reason we focus on bazel genfiles dirs is that they are used *aggressively* (for each propagated include). Soong is a bit more discerning.",
+      "parentUuid": "dac09543_68c783ad",
+      "range": {
+        "startLine": 120,
+        "startChar": 9,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4e3bee_518a01f4",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-01-10T17:51:44Z",
       "side": 1,
       "message": "nit: Args",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228e2796_406560b3",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4e3bee_518a01f4",
       "range": {
         "startLine": 31,
         "startChar": 12,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57e888d_386cfb62",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "right you are. good catch.",
+      "parentUuid": "facdaf37_717636f4",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07827ff0_12a832b8",
@@ -238,6 +454,30 @@
       "writtenOn": "2022-01-10T17:51:44Z",
       "side": 1,
       "message": "do we want to remove_hyphens here as with one/two arg groups?",
+      "range": {
+        "startLine": 81,
+        "startChar": 22,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b8c1ac_6fc53449",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T22:27:34Z",
+      "side": 1,
+      "message": "I think not -- it doesn\u0027t currently matter, as a hyphen implies that it\u0027s flag argument, but I could foresee that extending this, we may want to differentiate between non-flag args with and without a hyphen. Sound ok?",
+      "parentUuid": "07827ff0_12a832b8",
       "range": {
         "startLine": 81,
         "startChar": 22,
