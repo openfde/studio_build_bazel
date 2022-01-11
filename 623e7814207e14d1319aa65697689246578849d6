@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b90b4b_ef09ccca",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T00:56:36Z",
+      "side": 1,
+      "message": "good call; I didn\u0027t completely follow through on the missing file case. (I tested by collecting and then dropping the file.)\n\nNow I\u0027ve more thoroughly manually tested this use case.",
+      "parentUuid": "27dc4da6_0b753e2e",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "623e7814207e14d1319aa65697689246578849d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780ba364_cb05a2de",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5694174_ef53c8ec",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T00:56:36Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "780ba364_cb05a2de",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 76
+      },
+      "revId": "623e7814207e14d1319aa65697689246578849d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51ee402_47b7e1aa",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-10T18:21:19Z",
       "side": 1,
       "message": "nit: right_file",
+      "range": {
+        "startLine": 141,
+        "startChar": 47,
+        "endLine": 141,
+        "endChar": 57
+      },
+      "revId": "623e7814207e14d1319aa65697689246578849d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ede0586_850755b9",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-11T00:56:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51ee402_47b7e1aa",
       "range": {
         "startLine": 141,
         "startChar": 47,
