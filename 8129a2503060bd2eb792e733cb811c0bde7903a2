@@ -343,6 +343,30 @@
       },
       "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c1534a5_a98b0abb",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1150973
+      },
+      "writtenOn": "2022-01-11T19:50:23Z",
+      "side": 1,
+      "message": "\u003cstill wearing ignorance hat\u003e\n\nAre these expressed in Bazel rules? I don\u0027t really understand how .bp and Soon code relates.\n\nThe reason I\u0027m curious is we have long-standing talk of letting android_* binaries better declare what SDKs they use. We\u0027re already on the verge of wanting to give that more attention this year, and I\u0027m wondering if your work overlaps or is an opportunity for mutual support.",
+      "parentUuid": "cb9da7af_10d1e275",
+      "range": {
+        "startLine": 53,
+        "startChar": 97,
+        "endLine": 53,
+        "endChar": 99
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
