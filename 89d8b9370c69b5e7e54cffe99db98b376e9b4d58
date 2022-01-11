@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8096472_3132a0c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-11T14:28:15Z",
+      "side": 1,
+      "message": "Presubmits appear to be blocked because of non-hermetic access to /usr/bin/python, which is b/199038020",
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a11d0258_af514f0f",
         "filename": "platforms/rule_utilities.bzl",
         "patchSetId": 3
