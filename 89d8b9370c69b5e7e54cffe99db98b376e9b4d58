@@ -22,6 +22,30 @@
       },
       "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33136381_143673fb",
+        "filename": "platforms/rule_utilities.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-11T00:23:18Z",
+      "side": 1,
+      "message": "Yes, that\u0027s why I extracted it out to build/bazel/platforms :-)",
+      "parentUuid": "a11d0258_af514f0f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
