@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34ffdce_a33814d2",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-11T22:54:03Z",
+      "side": 1,
+      "message": "not blocking, just curious -- will this eventually extend to .c, .s, .S?",
+      "range": {
+        "startLine": 85,
+        "startChar": 43,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
