@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15ab9ada_c0ad3640",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T23:03:13Z",
+      "side": 1,
+      "message": "Is the requirement to depend on stubs pre-defined? Is the version necessary already known? It seems a bit odd to go fishing for one\u0027s deps...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "cddbdcbf3a2368ed87bff03f5889328c24f3e94a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31da95ef_1fc823be",
         "filename": "rules/cc_stub_library.bzl",
         "patchSetId": 12
