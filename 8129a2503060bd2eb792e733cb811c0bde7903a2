@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccbe3564_28f93a58",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-01-12T10:47:49Z",
+      "side": 1,
+      "message": "I assume \"target\" in the Soong sense, i.e. what would be \"target platform\" in Bazel-speak?\n\n(FWIW, it looks like Multilib.Prefer32 is used exactly once in the source tree:\n\nhttps://cs.android.com/android/platform/superproject/+/master:packages/modules/SdkExtensions/javatests/com/android/sdkext/extensions/apexes/Android.bp;l\u003d31;drc\u003d2cb00d3ef3c9587c9b99f7d85a7b60f3e2ca028e\n\nand as such, it\u0027s a prime candidate for removal from Soong. Then we wouldn\u0027t need to worry about it at all here.",
+      "parentUuid": "7f02f2ca_fabcef57",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
@@ -288,6 +312,30 @@
       "writtenOn": "2022-01-10T04:27:32Z",
       "side": 1,
       "message": "Could you add some docs here for what these mean?\n\nE.g. what does first mean in practice? What does \"prefer\" mean in practice (even if we don\u0027t support it yet, above...)",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55de2337_bfd010fd",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-01-12T10:47:49Z",
+      "side": 1,
+      "message": "...or alternatively, just remove them from here for the time being. I am hoping we can remove prefer32 from Soong before someone very creative sneaks in another use and I share Liz\u0027s skepticism as to whether \"first\" is needed at all.",
+      "parentUuid": "ba126198_138bfd27",
       "range": {
         "startLine": 273,
         "startChar": 0,
