@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f592a63a_8ce1606c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T22:48:18Z",
+      "side": 1,
+      "message": "Can we use make_injection for the tool instead for now?",
+      "parentUuid": "e8096472_3132a0c7",
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97efd993_bc85819f",
+        "filename": "platforms/rule_utilities.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T22:48:18Z",
+      "side": 1,
+      "message": "copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a11d0258_af514f0f",
         "filename": "platforms/rule_utilities.bzl",
         "patchSetId": 3
@@ -60,6 +101,75 @@
         "startChar": 0,
         "endLine": 13,
         "endChar": 18
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4fc64e2_0b11cead",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T22:48:18Z",
+      "side": 1,
+      "message": "it looks like there\u0027s some logic about whether stubs get created https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l\u003d2316-2334;drc\u003d3d3b35c94ed2a3432b2e5e7e969a3a788a7a80b5",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75852b8f_74d54d12",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T22:48:18Z",
+      "side": 1,
+      "message": "copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "178c9ca0_8a065c5f",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T22:48:18Z",
+      "side": 1,
+      "message": "it looks like there are other values used here in Soong -- can you add a comment about why apex or a TODO to make this flexible to the other use cases?",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 36
       },
       "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
