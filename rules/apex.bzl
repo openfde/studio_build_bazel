@@ -173,8 +173,8 @@ def _run_apexer(ctx, apex_toolchain, apex_content_inputs, bazel_apexer_wrapper_m
 
     return apex_output_file
 
-# Sign the generated unsigned apex file with signapk
-def _run_signapk(ctx, unsigned_apex_output_file):
+# Sign the generated unsigned apex file or compressed apex file with signapk
+def _run_signapk(ctx, unsigned_apex_output_file, signed_file_extension):
     # Inputs
     apex_cert_info = ctx.attr.certificate[AndroidAppCertificateInfo]
     privkey = apex_cert_info.pk8
@@ -188,7 +188,7 @@ def _run_signapk(ctx, unsigned_apex_output_file):
     ]
 
     # Outputs
-    signed_apex_output_file = ctx.actions.declare_file(ctx.attr.name + ".apex")
+    signed_apex_output_file = ctx.actions.declare_file(ctx.attr.name + signed_file_extension)
     outputs = [signed_apex_output_file]
 
     # Arguments
@@ -208,6 +208,36 @@ def _run_signapk(ctx, unsigned_apex_output_file):
 
     return signed_apex_output_file
 
+# Compress the signed apex file with apex_compression_tool
+def _run_apex_compression_tool(ctx, apex_toolchain, signed_apex_output_file):
+    # Inputs
+    inputs = [
+        signed_apex_output_file,
+        apex_toolchain.apex_compression_tool,
+        apex_toolchain.avbtool,
+        apex_toolchain.soong_zip,
+    ]
+
+    # Outputs
+    compressed_apex_output_file = ctx.actions.declare_file(ctx.attr.name + ".capex.unsigned")
+    outputs = [compressed_apex_output_file]
+
+    # Arguments
+    args = ctx.actions.args()
+    args.add_all(["compress"])
+    args.add_all(["--apex_compression_tool", "../make_injection/host/linux-x86/bin"])
+    args.add_all(["--input", signed_apex_output_file])
+    args.add_all(["--output", compressed_apex_output_file])
+
+    ctx.actions.run(
+        inputs = inputs,
+        outputs = outputs,
+        executable = apex_toolchain.apex_compression_tool,
+        arguments = [args],
+        mnemonic = "BazelApexCompressing",
+    )
+    return compressed_apex_output_file
+
 # See the APEX section in the README on how to use this rule.
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
@@ -216,9 +246,12 @@ def _apex_rule_impl(ctx):
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain)
 
     unsigned_apex_output_file = _run_apexer(ctx, apex_toolchain, apex_content_inputs, bazel_apexer_wrapper_manifest, apex_manifest_pb)
-    signed_apex_output_file = _run_signapk(ctx, unsigned_apex_output_file)
+    signed_apex_output_file = _run_signapk(ctx, unsigned_apex_output_file, ".apex")
 
-    files_to_build = depset([signed_apex_output_file])
+    compressed_apex_output_file = _run_apex_compression_tool(ctx, apex_toolchain, signed_apex_output_file)
+    signed_compressed_apex_output_file = _run_signapk(ctx, compressed_apex_output_file, ".capex")
+
+    files_to_build = depset([signed_compressed_apex_output_file])
     return [DefaultInfo(files = files_to_build)]
 
 _apex = rule(
