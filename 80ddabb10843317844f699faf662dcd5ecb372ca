@@ -254,6 +254,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab4724a_cac0d53c",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-12T18:37:41Z",
+      "side": 1,
+      "message": "Yeah, I wasn\u0027t meaning to block here, followup is fine. flag and value sound like the best description of what these represent?",
+      "parentUuid": "3e5d3c36_5be3c413",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "80ddabb10843317844f699faf662dcd5ecb372ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9744107_024a75bc",
