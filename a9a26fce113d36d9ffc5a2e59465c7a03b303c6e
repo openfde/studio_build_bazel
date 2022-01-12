@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f972a133_11e4e167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2022-01-12T01:24:52Z",
+      "side": 1,
+      "message": "May be a little earlier to ask, but is it possible to add some tests? Thanks!",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f34ffdce_a33814d2",
@@ -61,6 +78,24 @@
       "writtenOn": "2022-01-12T00:06:46Z",
       "side": 1,
       "message": "To me, this line should be always true if the code flow hits here. So it might can be removed.",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4efef6e_2e33aba7",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2022-01-12T01:24:52Z",
+      "side": 1,
+      "message": "Or keep this line, and change line 59 to `while i \u003c len(args) :`?",
+      "parentUuid": "2ed5ea66_b21501d9",
       "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
