@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31da95ef_1fc823be",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-12T01:28:37Z",
+      "side": 1,
+      "message": "What is a plain list?",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "cddbdcbf3a2368ed87bff03f5889328c24f3e94a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
