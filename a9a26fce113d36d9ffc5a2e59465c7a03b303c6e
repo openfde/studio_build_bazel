@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48dbea00_8712e743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-12T18:52:46Z",
+      "side": 1,
+      "message": "A reasonable request -- would it be OK to follow this up in another CL?\n\nTest infrastructure for a difftool of this use case will require some thought and a bunch more work.",
+      "parentUuid": "f972a133_11e4e167",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f34ffdce_a33814d2",
@@ -136,6 +154,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6ebb75_067ee26e",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-12T18:52:46Z",
+      "side": 1,
+      "message": "Oof. Good catch. We want the while loop to actually be `i \u003c len(args)`, not `i \u003c len(args) - 1`.\n\nSo this is `if` is effectively \"if this there are at least two elements left to process\" and the while loop processes all elements.\n\nSo, this `if` will be false for the last element.\nI\u0027ll add a comment.",
+      "parentUuid": "e4efef6e_2e33aba7",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "461b1902_ea8f25e6",
@@ -164,6 +200,24 @@
         "id": 1863140
       },
       "writtenOn": "2022-01-12T18:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461b1902_ea8f25e6",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74907d4_fe4636de",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-01-12T18:52:46Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "461b1902_ea8f25e6",
