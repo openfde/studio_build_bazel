@@ -100,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c0c3af_b6d33768",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2022-01-12T18:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4efef6e_2e33aba7",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "461b1902_ea8f25e6",
@@ -113,6 +131,24 @@
       "writtenOn": "2022-01-12T00:06:46Z",
       "side": 1,
       "message": "Do you mind to add some matched examples to these re\u0027s, if it does not take too much time?",
+      "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5718afe_741d00d2",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2022-01-12T18:11:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "461b1902_ea8f25e6",
       "revId": "a9a26fce113d36d9ffc5a2e59465c7a03b303c6e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
