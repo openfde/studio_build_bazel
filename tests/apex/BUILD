@@ -1,4 +1,5 @@
 load(":apex_diff_test.bzl", "apex_diff_test")
+load(":apex_test.bzl", "apex_test")
 
 apex_diff_test(
     name = "com.android.tzdata",
@@ -20,4 +21,16 @@ apex_diff_test(
     apex2 = "@make_injection//:target/product/generic/system/apex/com.android.adbd.capex",
     # Expected not to match exactly yet.
     expected_diff = "expected_com.android.adbd",
+)
+
+apex_test(
+    name = "build.bazel.examples.apex.minimal_apex",
+    apex = "//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal",
+    compressed = False,
+)
+
+apex_test(
+    name = "build.bazel.examples.apex.minimal_capex",
+    apex = "//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal_compressed",
+    compressed = True,
 )
