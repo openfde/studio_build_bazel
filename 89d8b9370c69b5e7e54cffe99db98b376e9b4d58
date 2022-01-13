@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d2ee908_98be46ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:08:51Z",
+      "side": 1,
+      "message": "Trying.",
+      "parentUuid": "f592a63a_8ce1606c",
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97efd993_bc85819f",
         "filename": "platforms/rule_utilities.bzl",
         "patchSetId": 3
@@ -49,6 +67,30 @@
       "writtenOn": "2022-01-12T22:48:18Z",
       "side": 1,
       "message": "copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff329a7_787feffa",
+        "filename": "platforms/rule_utilities.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97efd993_bc85819f",
       "range": {
         "startLine": 1,
         "startChar": 2,
@@ -129,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1674678_955953fb",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:08:51Z",
+      "side": 1,
+      "message": "Added a TODO",
+      "parentUuid": "c4fc64e2_0b11cead",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 38
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75852b8f_74d54d12",
@@ -152,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5eb601b_9e6f0188",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75852b8f_74d54d12",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "178c9ca0_8a065c5f",
@@ -165,6 +255,30 @@
       "writtenOn": "2022-01-12T22:48:18Z",
       "side": 1,
       "message": "it looks like there are other values used here in Soong -- can you add a comment about why apex or a TODO to make this flexible to the other use cases?",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "89d8b9370c69b5e7e54cffe99db98b376e9b4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2b6a34_dfdd41ed",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "178c9ca0_8a065c5f",
       "range": {
         "startLine": 27,
         "startChar": 32,
