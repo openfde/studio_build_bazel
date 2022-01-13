@@ -12,9 +12,21 @@ py_library(
     ],
 )
 
+py_library(
+    name = "difftool_lib",
+    srcs = ["difftool.py"],
+    deps = [":difftool_commands"],
+)
+
+py_test(
+    name = "difftool_test",
+    srcs = ["difftool_test.py"],
+    deps = [":difftool"],
+)
+
 py_binary(
     name = "difftool",
     srcs = ["difftool.py"],
-    deps = [":difftool_commands"],
+    deps = [":difftool_lib"],
     python_version = "PY3",
 )
