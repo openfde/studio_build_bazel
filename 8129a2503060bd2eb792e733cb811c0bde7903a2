@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98555910_62a6edf2",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-13T03:17:42Z",
+      "side": 1,
+      "message": "Even though I would love to remove \"first\" (or at least rename it to something meaningful), it seems to be used a lot...\n\nhttps://cs.android.com/search?q\u003dfile:Android.bp%20compile_multilib%20%5C%22first%5C%22\u0026start\u003d1",
+      "parentUuid": "55de2337_bfd010fd",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79b9c39a_701de952",
         "filename": "rules/apex/transition.bzl",
         "patchSetId": 3
