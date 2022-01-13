@@ -305,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ad99210_42db88a6",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-01-13T16:14:08Z",
+      "side": 1,
+      "message": "- compile_multilib: [\"prefer32\"] puts the apex into \"prefer32 mode\"\n\n- multilib: {\n      prefer32: {\n          binaries: [\n              \"derive_classpath_prefer32\",\n              \"derive_sdk_prefer32\",\n          ],\n      },\n  },\n    \n    This configures the \"prefer32 mode\" apex to contain those two binaries referred to there. Those binaries in turn set compile_multilib: \"prefer32\" I think.\n  \n- Of course, we\u0027d like to get rid of the above, but last time I tried it broke our continuous test coverage",
+      "parentUuid": "7e2bc98f_398010a6",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
