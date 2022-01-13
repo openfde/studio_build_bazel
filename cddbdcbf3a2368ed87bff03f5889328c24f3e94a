@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1c84c5_97bd9a47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:17:38Z",
+      "side": 1,
+      "message": "An APEX wouldn\u0027t know if a transitive dependency is e.g. a stub for a library provided by the platform or another APEX. We could also teach the apex cc aspect to build its cc dependencies differently (instead of just reading from existing CcInfos), which is b/197078967 WIP.",
+      "parentUuid": "15ab9ada_c0ad3640",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "cddbdcbf3a2368ed87bff03f5889328c24f3e94a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31da95ef_1fc823be",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-12T01:28:37Z",
       "side": 1,
       "message": "What is a plain list?",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "cddbdcbf3a2368ed87bff03f5889328c24f3e94a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f26312e_86205455",
+        "filename": "rules/cc_stub_library.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:17:38Z",
+      "side": 1,
+      "message": "\"plain-text\" - updated.",
+      "parentUuid": "31da95ef_1fc823be",
       "range": {
         "startLine": 13,
         "startChar": 30,
