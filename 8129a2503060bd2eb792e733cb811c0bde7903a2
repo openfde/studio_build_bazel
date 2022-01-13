@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85cc2d3f_e65aac76",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-13T03:15:59Z",
+      "side": 1,
+      "message": "Not only is it only used once, but it is only used in a test target (apex_test)\n\ncc-ing satayev@ who last touched this in https://android-review.googlesource.com/c/platform/packages/modules/SdkExtensions/+/1863718\n\nCan we remove it?",
+      "parentUuid": "ccbe3564_28f93a58",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
