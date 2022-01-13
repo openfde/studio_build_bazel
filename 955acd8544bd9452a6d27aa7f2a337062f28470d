@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32a7e54b_faf12aed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T08:05:17Z",
+      "side": 1,
+      "message": "+1 we can add something similar to apex_diff_test (or even a regular build_test) to verify that a .capex is actually produced.",
+      "parentUuid": "710fff80_21b3ce4d",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e870227_04298532",
         "filename": "rules/apex.bzl",
         "patchSetId": 1
@@ -65,6 +89,52 @@
         "startChar": 0,
         "endLine": 212,
         "endChar": 77
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9de631_030dd4f6",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T08:05:17Z",
+      "side": 1,
+      "message": "Does apex_toolchain.soong_zip.dirname work?",
+      "range": {
+        "startLine": 228,
+        "startChar": 45,
+        "endLine": 228,
+        "endChar": 83
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22c7e6f_b64bacf2",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T08:05:17Z",
+      "side": 1,
+      "message": "There are some conditions under which apexes are compressed (or not): \n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex.go;l\u003d154-158;drc\u003df1228f570a40b0f856b36779821ca0a86662a511\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l\u003d571;drc\u003df1228f570a40b0f856b36779821ca0a86662a511\n\nNot necessary to implement it in this CL, but we need to support this. Can you file a follow up please?",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 97
       },
       "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
