@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e870227_04298532",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-13T03:38:54Z",
+      "side": 1,
+      "message": "Could we remove (most or all) APEX references from this function and have it just be a general function about signing a file?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338c99a3_2ad4faba",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-13T03:38:54Z",
+      "side": 1,
+      "message": "Can we remove (most or all) signing references from this function and have it just be a function about compressing a file?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 77
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe602d8_cd77ee29",
+        "filename": "rules/apex/toolchain.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-13T03:38:54Z",
+      "side": 1,
+      "message": "Can you add a comment (or two) to explain the difference between the apex compression tool and soong zip ?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 91
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
