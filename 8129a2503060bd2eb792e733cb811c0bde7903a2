@@ -329,6 +329,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51c59395_02dd06ef",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-13T16:20:52Z",
+      "side": 1,
+      "message": "Can the need for this configuration be id-ed via other ways (e.g. product config)?\n\nCould we allowlist use of multilib.prefer32 to this module or would it be needed in other cases?",
+      "parentUuid": "2ad99210_42db88a6",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
