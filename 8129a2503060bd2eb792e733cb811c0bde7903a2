@@ -463,6 +463,30 @@
       },
       "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a853082_c54954eb",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-13T13:25:39Z",
+      "side": 1,
+      "message": "Sorry for jumping the gun!\n\n\u003e Are these expressed in Bazel rules? I don\u0027t really understand how .bp and Soon code relates.\n\nIdeally these would be expressed as attributes on Bazel targets, but we\u0027re just getting into the work to translate min_sdk_version validation from Soong to Bazel equivalents. That would mean that `min_sdk_version` is a valid attribute (either as a tag, or a full attribute) on all cc, rust, java targets (and others) in the Android build.\n\nI don\u0027t know how much overlap there is -- do you have any pointers or discussions I can look at for the problem you are thinking of tackling?",
+      "parentUuid": "7c1534a5_a98b0abb",
+      "range": {
+        "startLine": 53,
+        "startChar": 97,
+        "endLine": 53,
+        "endChar": 99
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
