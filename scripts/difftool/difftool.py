@@ -231,6 +231,8 @@ def main():
       right_ninja_path = pathlib.Path(args.right_dir).joinpath(right_ninja_name)
       left_commands = collect_commands(left_ninja_path, left_file)
       right_commands = collect_commands(right_ninja_path, right_file)
+      print(left_commands[-1])
+      print(right_commands[-1])
       left_command_info = rich_command_info(left_commands[-1])
       right_command_info = rich_command_info(right_commands[-1])
       print("======== ACTION COMPARISON: ========")
