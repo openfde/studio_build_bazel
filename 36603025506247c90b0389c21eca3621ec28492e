@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80ef455_9bf9e8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-14T17:38:58Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "36603025506247c90b0389c21eca3621ec28492e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f1b96d_b2c75dc3",
+        "filename": "scripts/difftool/difftool_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-14T17:38:58Z",
+      "side": 1,
+      "message": "nit: perhaps substring_in_list?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "36603025506247c90b0389c21eca3621ec28492e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c36144_cde4b51c",
+        "filename": "scripts/difftool/difftool_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-14T17:38:58Z",
+      "side": 1,
+      "message": "stray o?",
+      "range": {
+        "startLine": 62,
+        "startChar": 36,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "36603025506247c90b0389c21eca3621ec28492e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e5f9b3_76e2f949",
+        "filename": "scripts/difftool/difftool_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-14T17:38:58Z",
+      "side": 1,
+      "message": "did you intend to skip file_flags in both tests?",
+      "range": {
+        "startLine": 90,
+        "startChar": 17,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "36603025506247c90b0389c21eca3621ec28492e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
