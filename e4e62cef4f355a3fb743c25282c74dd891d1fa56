@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "952c544b_2211dabe",
+        "filename": "scripts/difftool/difftool_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1863140
+      },
+      "writtenOn": "2022-01-14T18:29:04Z",
+      "side": 1,
+      "message": "Will these temp files created for tests be automatically deleted after the tests? Thanks!",
+      "revId": "e4e62cef4f355a3fb743c25282c74dd891d1fa56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
