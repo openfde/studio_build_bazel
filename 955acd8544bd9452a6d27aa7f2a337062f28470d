@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51686f2_171c71f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Done. Added capex_test to verify the output of the minimal apex.",
+      "parentUuid": "32a7e54b_faf12aed",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e870227_04298532",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-01-13T03:38:54Z",
       "side": 1,
       "message": "Could we remove (most or all) APEX references from this function and have it just be a general function about signing a file?",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5861ffd2_1ecc6c0c",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e870227_04298532",
       "range": {
         "startLine": 176,
         "startChar": 0,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25f91ae_804ffa1a",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338c99a3_2ad4faba",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 77
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb9de631_030dd4f6",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-01-13T08:05:17Z",
       "side": 1,
       "message": "Does apex_toolchain.soong_zip.dirname work?",
+      "range": {
+        "startLine": 228,
+        "startChar": 45,
+        "endLine": 228,
+        "endChar": 83
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0780825_5f5cc023",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Yes, it works. Thanks!",
+      "parentUuid": "fb9de631_030dd4f6",
       "range": {
         "startLine": 228,
         "startChar": 45,
@@ -140,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710f80ee_7911df47",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22c7e6f_b64bacf2",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 97
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe602d8_cd77ee29",
@@ -153,6 +273,30 @@
       "writtenOn": "2022-01-13T03:38:54Z",
       "side": 1,
       "message": "Can you add a comment (or two) to explain the difference between the apex compression tool and soong zip ?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 91
+      },
+      "revId": "955acd8544bd9452a6d27aa7f2a337062f28470d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028fecff_ff2dbe1c",
+        "filename": "rules/apex/toolchain.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-15T00:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe602d8_cd77ee29",
       "range": {
         "startLine": 64,
         "startChar": 0,
