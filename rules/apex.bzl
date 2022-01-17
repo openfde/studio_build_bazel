@@ -33,9 +33,9 @@ def _prepare_apexer_wrapper_inputs(ctx):
         apex_cc_info = dep[ApexCcInfo]
 
         # TODO: Update apex_transition to split (1:4) the deps, one for each target platform
-        # Then ApexCcInfo would only return a single lib_files field
+        # Then ApexCcInfo would only return a single transitive_shared_libs field
 
-        for lib_file in apex_cc_info.lib_files.to_list():
+        for lib_file in apex_cc_info.transitive_shared_libs.to_list():
             apex_manifest[("lib", lib_file.basename)] = lib_file
 
     # Handle prebuilts
