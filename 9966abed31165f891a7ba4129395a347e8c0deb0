@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70cae13_4eb146e4",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-17T15:04:08Z",
+      "side": 1,
+      "message": "add a `doc` parameter for this and _64.",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 30
+      },
+      "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b7aee3_ec131f6b",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-17T15:04:08Z",
+      "side": 1,
+      "message": "It\u0027s odd that we\u0027re always doing a split transition here for both architectures when we\u0027re always going to ask for files in the apex rule apex\u0027s target arch, and not the opposite arch (or both at the same time). Do we still need this change?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
