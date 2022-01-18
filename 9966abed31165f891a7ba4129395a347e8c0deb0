@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "962ba7e3_640d75ab",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-18T17:45:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70cae13_4eb146e4",
+      "range": {
+        "startLine": 252,
+        "startChar": 9,
+        "endLine": 252,
+        "endChar": 30
+      },
+      "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8b7aee3_ec131f6b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-17T15:04:08Z",
       "side": 1,
       "message": "It\u0027s odd that we\u0027re always doing a split transition here for both architectures when we\u0027re always going to ask for files in the apex rule apex\u0027s target arch, and not the opposite arch (or both at the same time). Do we still need this change?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab53473e_53284d38",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-18T17:45:25Z",
+      "side": 1,
+      "message": "If we know the current arch (x86/arm) we don\u0027t have to set both here, we talked about this last week about the possibility to know the current arch inside a transition and the conclusion is that there isn\u0027t an easy to way to do so. So the idea here is to let apex.bzl to pick the right one to depend on, and the transition just do both, it won\u0027t really build the one that is not picked by apex.bzl since the dependency won\u0027t be added.",
+      "parentUuid": "a8b7aee3_ec131f6b",
       "range": {
         "startLine": 50,
         "startChar": 8,
