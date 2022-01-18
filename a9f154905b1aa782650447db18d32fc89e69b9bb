@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f414088_a44ec83c",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-18T23:14:41Z",
+      "side": 1,
+      "message": "Property compressible is true by default, I just added this line to make it more explicit. There are some logic needed before we can check it here, I will do that in another change.",
+      "parentUuid": "0da53619_1f6ae207",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "a9f154905b1aa782650447db18d32fc89e69b9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbacc55f_8735cef1",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46354945_998e1ede",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-18T23:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbacc55f_8735cef1",
+      "range": {
+        "startLine": 182,
+        "startChar": 43,
+        "endLine": 182,
+        "endChar": 56
+      },
+      "revId": "a9f154905b1aa782650447db18d32fc89e69b9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eef19d47_48302b2c",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-18T03:43:52Z",
       "side": 1,
       "message": "Make this a function argument?",
+      "range": {
+        "startLine": 213,
+        "startChar": 47,
+        "endLine": 213,
+        "endChar": 60
+      },
+      "revId": "a9f154905b1aa782650447db18d32fc89e69b9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b7aa02_d8295890",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-18T23:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef19d47_48302b2c",
       "range": {
         "startLine": 213,
         "startChar": 47,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "bp2build isn\u0027t converting the compressible prop/attribute in this CL/topic.",
       "parentUuid": "3df6f8b2_7da2126c",
+      "range": {
+        "startLine": 246,
+        "startChar": 4,
+        "endLine": 246,
+        "endChar": 53
+      },
+      "revId": "a9f154905b1aa782650447db18d32fc89e69b9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6475135c_280e4af8",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-18T23:14:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba088276_52ea242a",
       "range": {
         "startLine": 246,
         "startChar": 4,
