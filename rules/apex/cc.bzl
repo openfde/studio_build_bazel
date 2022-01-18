@@ -14,6 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("//build/bazel/rules:cc_library_shared.bzl", "CcStubLibrariesInfo")
+load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+
 ApexCcInfo = provider(
     "Info needed to use CC targets in APEXes",
     fields = {
@@ -21,10 +24,43 @@ ApexCcInfo = provider(
     },
 )
 
+# Return True if this target provides stubs that is equal to, or below, the
+# APEX's min_sdk_level.
+#
+# These stable ABI libraries are intentionally omitted from APEXes as they are
+# provided from another APEX or the platform.  By omitting them from APEXes, we
+# ensure that there are no multiple copies of such libraries on a device.
+def has_stubs(target, ctx):
+    if ctx.rule.kind != "_cc_library_shared_proxy":
+        # Only top level shared library targets can have stubs
+        return False
+
+    if len(target[CcStubLibrariesInfo].infos) == 0:
+        # Not all shared library targets have stubs
+        return False
+
+    # Minimum SDK version supported by the APEX that transitively depends on
+    # this target.
+    min_sdk_version = ctx.attr._min_sdk_version[BuildSettingInfo].value
+
+    available_versions = []
+    # Check that the shared library has stubs built for (at least) the
+    # min_sdk_version of the APEX
+    for stub_info in target[CcStubLibrariesInfo].infos:
+        stub_version = stub_info["CcStubInfo"].version
+        available_versions.append(stub_version)
+        if stub_version <= min_sdk_version:
+            return True
+
+    fail("cannot find a stub lib version for min_sdk_level %s (apex)\navailable versions: %s (stub lib)"
+         % (min_sdk_version, available_versions))
+
 def _apex_cc_aspect_impl(target, ctx):
     shared_object_files = []
 
-    # TODO(b/207812332): Filter out the ones with stable APIs
+    if has_stubs(target, ctx):
+        # If this cc dep has stubs, do not return any files for the apex content.
+        return [ApexCcInfo(lib_files = depset())]
 
     # Exclude the stripped and unstripped so files
     if ctx.rule.kind == "_cc_library_shared_proxy":
@@ -51,6 +87,9 @@ def _apex_cc_aspect_impl(target, ctx):
 # This aspect is intended to be applied on a apex.native_shared_libs attribute
 apex_cc_aspect = aspect(
     implementation = _apex_cc_aspect_impl,
+    attrs = {
+        "_min_sdk_version": attr.label(default = "//build/bazel/rules/apex:min_sdk_version"),
+    },
     attr_aspects = ["dynamic_deps", "shared", "src"],
     # TODO: Have this aspect also propagate along attributes of native_shared_libs?
 )
