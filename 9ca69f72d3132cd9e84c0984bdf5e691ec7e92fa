@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b99110_d7bf0469",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-18T18:57:32Z",
+      "side": 1,
+      "message": "Soong will exclude stub libs even if it is not at top level, please see the email thread on Jan 10 between me and Jiyong.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "9ca69f72d3132cd9e84c0984bdf5e691ec7e92fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
