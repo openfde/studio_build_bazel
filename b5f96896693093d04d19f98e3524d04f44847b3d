@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344b910b_da439948",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-18T12:18:21Z",
+      "side": 1,
+      "message": "has_cc_stubs ? Just for consistency with everything else (CcStub etc)",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "b5f96896693093d04d19f98e3524d04f44847b3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

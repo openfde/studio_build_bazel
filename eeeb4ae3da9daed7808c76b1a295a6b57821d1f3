@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc36428_a01890c8",
+        "filename": "tests/apex/expected_build.bazel.examples.apex.minimal",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-18T12:18:21Z",
+      "side": 0,
+      "message": "Awesome",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "eeeb4ae3da9daed7808c76b1a295a6b57821d1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
