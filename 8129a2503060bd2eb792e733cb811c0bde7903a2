@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "451f696e_ef5ba2ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "the adbd diff test covers some of the logic already",
+      "parentUuid": "0a9d416e_2403217a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9fd77637_1250526c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "FWIW, this code can be extracted and reused like in https://android-review.googlesource.com/c/platform/build/bazel/+/1940503/3/platforms/rule_utilities.bzl",
       "parentUuid": "e19d32bd_5f877e3a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ad5185_e11dbbd8",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37c90a1d_08c3cb34",
       "range": {
         "startLine": 34,
         "startChar": 4,
@@ -470,6 +518,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de3c08b_9a36f491",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "no longer apply",
+      "parentUuid": "4249420f_6bec2633",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 90
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6caedf_e19deef6",
@@ -483,6 +555,30 @@
       "writtenOn": "2022-01-10T15:14:30Z",
       "side": 1,
       "message": "first doesn\u0027t always \u003d\u003d 64 -- for windows only first \u003d\u003d 32 (https://cs.android.com/android/platform/superproject/+/master:build/soong/android/arch.go;l\u003d654;drc\u003d851a3271ceec1f623e8a2283ebeea5f71ae833a2)\n\nApexes do support host builds (presumably for testing) but as far as i can tell -- seems to be limited to linux-variants -- perhaps making it explicit in the rule that windows + darwin are not supported + a comment about assuming first \u003d\u003d 64 being okay due to this constraint?",
+      "range": {
+        "startLine": 120,
+        "startChar": 44,
+        "endLine": 120,
+        "endChar": 50
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c08975_0fdddaa7",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe6caedf_e19deef6",
       "range": {
         "startLine": 120,
         "startChar": 44,
@@ -530,6 +626,30 @@
       "side": 1,
       "message": "ApexCcInfo is still needed by the apex_cc_aspect to propagate the right set of transitive .so files.",
       "parentUuid": "3f611598_702181a4",
+      "range": {
+        "startLine": 129,
+        "startChar": 23,
+        "endLine": 129,
+        "endChar": 38
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee83b7e_755e3f85",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "161af583_58c3df63",
       "range": {
         "startLine": 129,
         "startChar": 23,
@@ -634,6 +754,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43f0b18_0c8d1782",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98555910_62a6edf2",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 10
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b9c39a_701de952",
@@ -719,6 +863,30 @@
       "side": 1,
       "message": "Sorry for jumping the gun!\n\n\u003e Are these expressed in Bazel rules? I don\u0027t really understand how .bp and Soon code relates.\n\nIdeally these would be expressed as attributes on Bazel targets, but we\u0027re just getting into the work to translate min_sdk_version validation from Soong to Bazel equivalents. That would mean that `min_sdk_version` is a valid attribute (either as a tag, or a full attribute) on all cc, rust, java targets (and others) in the Android build.\n\nI don\u0027t know how much overlap there is -- do you have any pointers or discussions I can look at for the problem you are thinking of tackling?",
       "parentUuid": "7c1534a5_a98b0abb",
+      "range": {
+        "startLine": 53,
+        "startChar": 97,
+        "endLine": 53,
+        "endChar": 99
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "482f1507_e8cfcdf2",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-01-19T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a853082_c54954eb",
       "range": {
         "startLine": 53,
         "startChar": 97,
