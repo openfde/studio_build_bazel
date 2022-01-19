@@ -93,6 +93,30 @@
       },
       "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824434cf_80a6e7b1",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-19T00:19:41Z",
+      "side": 1,
+      "message": "This does cause unnecessary splitting of the analysis graph (increasing retained heap memory usage) for every APEX target -- can you leave a comment here as a TODO for performance reasons?",
+      "parentUuid": "ab53473e_53284d38",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "9966abed31165f891a7ba4129395a347e8c0deb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
