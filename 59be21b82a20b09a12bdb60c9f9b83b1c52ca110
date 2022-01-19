@@ -22,6 +22,30 @@
       },
       "revId": "59be21b82a20b09a12bdb60c9f9b83b1c52ca110",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1c79eb_2477d33a",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-19T00:57:10Z",
+      "side": 1,
+      "message": "Yes, but I don\u0027t think we need to do that in this test that the wrapper script generates the right apex_manifest.pb content.",
+      "parentUuid": "56c6c217_2016bfcb",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "59be21b82a20b09a12bdb60c9f9b83b1c52ca110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
