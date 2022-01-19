@@ -401,6 +401,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74645445_18ec7684",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-19T00:07:59Z",
+      "side": 1,
+      "message": "Can we resolve this thread then? (just trying to figure out what is blocking submission)",
+      "parentUuid": "eb2e62ca_a8674949",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 83
+      },
+      "revId": "8129a2503060bd2eb792e733cb811c0bde7903a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4249420f_6bec2633",
         "filename": "rules/apex.bzl",
         "patchSetId": 3
