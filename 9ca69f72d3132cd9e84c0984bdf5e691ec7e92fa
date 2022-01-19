@@ -22,6 +22,30 @@
       },
       "revId": "9ca69f72d3132cd9e84c0984bdf5e691ec7e92fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52ccb55_fc5b632a",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-19T01:30:33Z",
+      "side": 1,
+      "message": "I was referring to every cc_library_shared actually being a macro wrapping multiple targets, starting with the _cc_library_shared_proxy \"as the top level target\". I\u0027ll clarify.",
+      "parentUuid": "95b99110_d7bf0469",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "9ca69f72d3132cd9e84c0984bdf5e691ec7e92fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
