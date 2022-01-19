@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c6c217_2016bfcb",
+        "filename": "rules/apex/bazel_apexer_wrapper_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-19T00:03:29Z",
+      "side": 1,
+      "message": "Is there a way that we could interrogate the .pb file in a less fragile way (instead of diffing it?)\n\ne.g. protoc --decode ..., or protoc --decode_raw ..., etc ?",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 21
+      },
+      "revId": "59be21b82a20b09a12bdb60c9f9b83b1c52ca110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
