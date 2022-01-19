@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc66daf_364ffb3c",
+        "filename": "tests/apex/capex_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-19T20:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22de2e6_b0235f0c",
+      "revId": "dce1a9d1ae5cf4f995320f8e81d05735175055a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58dacf4c_f19c3f6b",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Oops. Let\u0027s fix this now. Do you mean this wasn\u0027t even running?",
       "parentUuid": "58dacf4c_f19c3f6b",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "dce1a9d1ae5cf4f995320f8e81d05735175055a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa2dfa1_1efda7c5",
+        "filename": "tests/apex/capex_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-19T20:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f51beb17_bb6f3259",
       "range": {
         "startLine": 4,
         "startChar": 11,
