@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d697f1_74f54cfa",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-19T00:00:28Z",
+      "side": 1,
+      "message": "Can you add a comment that this is true by default but we are setting it anyway?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "3ead9660755893f9523f4a99ef1303978242af61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6e1ac4_034d8906",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-19T00:00:28Z",
+      "side": 1,
+      "message": "Thanks for the edits, I think it is useful to see the flow of different filenames/extensions here",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 168
+      },
+      "revId": "3ead9660755893f9523f4a99ef1303978242af61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
