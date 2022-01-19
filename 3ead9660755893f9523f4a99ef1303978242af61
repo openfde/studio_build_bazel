@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c53e45c8_7478894d",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-19T00:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d697f1_74f54cfa",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "3ead9660755893f9523f4a99ef1303978242af61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0e6e1ac4_034d8906",
         "filename": "rules/apex.bzl",
         "patchSetId": 7
