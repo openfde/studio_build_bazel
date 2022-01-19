@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22de2e6_b0235f0c",
+        "filename": "tests/apex/capex_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-19T01:01:44Z",
+      "side": 1,
+      "message": "add license",
+      "revId": "dce1a9d1ae5cf4f995320f8e81d05735175055a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58dacf4c_f19c3f6b",
+        "filename": "tests/apex/capex_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-19T01:01:44Z",
+      "side": 1,
+      "message": "Bazel doesn\u0027t treat genrules as tests, so this wouldn\u0027t report test results if ran with `bazel test`. Can you turn this into a sh_test and put the cmd in test script? (Or do so in a follow up)",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "dce1a9d1ae5cf4f995320f8e81d05735175055a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
