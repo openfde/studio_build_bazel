@@ -17,6 +17,8 @@
 """Helpers pertaining to clang compile actions."""
 
 import collections
+import difflib
+import subprocess
 from commands import CommandInfo
 from commands import flag_repr
 from commands import is_flag_starts_with
@@ -131,3 +133,37 @@ def _process_includes(includes):
     else:
       result += [x]
   return result
+
+
+def file_differences(left_path, right_path):
+  """Returns a list of strings describing differences in `.o` files.
+  Returns the empty list if these files are deemed "similar enough".
+
+  The given files must exist and must be object (.o) files."""
+  errors = []
+
+  # Compare symbols using nm
+  left_symbols = subprocess.run(["nm", str(left_path)],
+                                capture_output=True, encoding="utf-8")
+  right_symbols = subprocess.run(["nm", str(right_path)],
+                                capture_output=True, encoding="utf-8")
+  comparator = difflib.context_diff(left_symbols.stdout.splitlines(),
+                                   right_symbols.stdout.splitlines())
+  difflines = list(comparator)
+  if len(difflines) > 0:
+    err = "symbol tables differ. diff follows:\n"
+    err += "\n".join(difflines)
+    errors += [err]
+
+  # Compare headers using readelf -h
+  left_symbols = subprocess.run(["readelf", "-h", str(left_path)],
+                                capture_output=True, encoding="utf-8")
+  right_symbols = subprocess.run(["readelf", "-h", str(right_path)],
+                                capture_output=True, encoding="utf-8")
+  difflines = list(comparator)
+  if len(difflines) > 0:
+    err = "elf headers differ. diff follows:\n"
+    err += "\n".join(difflines)
+    errors += [err]
+
+  return errors
