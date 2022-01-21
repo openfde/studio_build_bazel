@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f534a1_86155932",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-01-21T19:26:49Z",
+      "side": 1,
+      "message": "Do we want these vars to always be true now? Should I perhaps set these in Soong instead?",
+      "revId": "875e8083fffcc3551c882019f19c647544826b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
