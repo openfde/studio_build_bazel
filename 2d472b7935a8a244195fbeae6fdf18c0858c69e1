@@ -1,6 +1,98 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92c614b_2103b427",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-21T13:51:05Z",
+      "side": 1,
+      "message": "as an fyi since you\u0027ve mentioned running this on CI -- the subprocess API has changed a lot over time, we should make sure we\u0027re using a hermetic python for this to help prevent dealing with those headaches.",
+      "range": {
+        "startLine": 146,
+        "startChar": 17,
+        "endLine": 146,
+        "endChar": 31
+      },
+      "revId": "2d472b7935a8a244195fbeae6fdf18c0858c69e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd58f4e4_e2ebdb54",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-21T13:51:05Z",
+      "side": 1,
+      "message": "do we care about the order of symbols?",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 48
+      },
+      "revId": "2d472b7935a8a244195fbeae6fdf18c0858c69e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d28390_f931611c",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-21T13:51:05Z",
+      "side": 1,
+      "message": "didn\u0027t run context diff for headers?",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 29
+      },
+      "revId": "2d472b7935a8a244195fbeae6fdf18c0858c69e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1a070c_3ee3039c",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-01-21T13:51:05Z",
+      "side": 1,
+      "message": "should we return after this?? so we don\u0027t try to run nm/readelf on a non-object?",
+      "range": {
+        "startLine": 103,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 72
+      },
+      "revId": "2d472b7935a8a244195fbeae6fdf18c0858c69e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12abfe40_de5133da",
