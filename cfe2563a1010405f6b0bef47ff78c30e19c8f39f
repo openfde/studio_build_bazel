@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42b11af_7bcc92f9",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-24T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e903c7_c7532c5c",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc51dc5_0a8274c4",
@@ -78,6 +102,30 @@
       "writtenOn": "2022-01-24T02:27:14Z",
       "side": 1,
       "message": "I think there is an existing Soong module type called apex_test, which we might convert with bp2build one day. \n\nSo let\u0027s use a different name for the new macro here\n\nMaybe apex_compression_test() ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3a73f9_181a4516",
+        "filename": "tests/apex/apex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-24T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dc51dc5_0a8274c4",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Oh, I just realized the .capex test isn\u0027t checking the original APEX\n\nFor the .capex case, can we run the zipper twice to check the original_apex too ?",
       "parentUuid": "3b71d392_3f3dd2d8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f947996_927db827",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-01-24T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fd8355_31247476",
       "range": {
         "startLine": 39,
         "startChar": 0,
