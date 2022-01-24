@@ -34,6 +34,24 @@
       "parentUuid": "83f534a1_86155932",
       "revId": "875e8083fffcc3551c882019f19c647544826b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b4a231e_cb695a22",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-01-24T15:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32693615_01590cb9",
+      "revId": "875e8083fffcc3551c882019f19c647544826b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
