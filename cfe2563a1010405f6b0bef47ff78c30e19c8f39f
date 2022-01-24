@@ -133,6 +133,30 @@
       },
       "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fd8355_31247476",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-24T11:07:05Z",
+      "side": 1,
+      "message": "Oh, I just realized the .capex test isn\u0027t checking the original APEX\n\nFor the .capex case, can we run the zipper twice to check the original_apex too ?",
+      "parentUuid": "3b71d392_3f3dd2d8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
