@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ea6294_69d44a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-24T04:45:34Z",
+      "side": 1,
+      "message": "lgtm modulo Rupert\u0027s comments",
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e225594_0f72242d",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-01-24T02:27:14Z",
       "side": 1,
       "message": "Can you add a comment, like\n\n// Same as build.bazel.examples.apex.minimal, but with compression enabled\n\n----------------\n\nAlternatively since we are in a Blueprint file, maybe there is some nicer way to add the one line (compressible:True), e.g. using defaults or another Blueprint trick? To avoid the duplication?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e903c7_c7532c5c",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-24T04:45:34Z",
+      "side": 1,
+      "message": "yeah, apex_defaults would be the approach here to reduce duplication",
+      "parentUuid": "4e225594_0f72242d",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -60,6 +101,30 @@
       "writtenOn": "2022-01-24T02:27:14Z",
       "side": 1,
       "message": "These two functions seem almost identical? Can you avoid the duplication?\n\n----------------\n\nIt also looks like the zipper is always run, even on the non compressed version? Is that intentional?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b71d392_3f3dd2d8",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-24T04:45:34Z",
+      "side": 1,
+      "message": "The zipper has to always run to unzip the contents, right?",
+      "parentUuid": "ca875cf0_948552c5",
       "range": {
         "startLine": 39,
         "startChar": 0,
