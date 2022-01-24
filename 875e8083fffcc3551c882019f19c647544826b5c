@@ -16,6 +16,24 @@
       "message": "Do we want these vars to always be true now? Should I perhaps set these in Soong instead?",
       "revId": "875e8083fffcc3551c882019f19c647544826b5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32693615_01590cb9",
+        "filename": "product_variables/constants.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-01-24T04:40:56Z",
+      "side": 1,
+      "message": "I think these are always True because this is a supposed to be a set (but Starlark doesn\u0027t have sets)",
+      "parentUuid": "83f534a1_86155932",
+      "revId": "875e8083fffcc3551c882019f19c647544826b5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
