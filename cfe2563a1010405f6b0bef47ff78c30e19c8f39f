@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e225594_0f72242d",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 18
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-24T02:27:14Z",
+      "side": 1,
+      "message": "Can you add a comment, like\n\n// Same as build.bazel.examples.apex.minimal, but with compression enabled\n\n----------------\n\nAlternatively since we are in a Blueprint file, maybe there is some nicer way to add the one line (compressible:True), e.g. using defaults or another Blueprint trick? To avoid the duplication?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 6
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc51dc5_0a8274c4",
+        "filename": "tests/apex/apex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-24T02:27:14Z",
+      "side": 1,
+      "message": "I think there is an existing Soong module type called apex_test, which we might convert with bp2build one day. \n\nSo let\u0027s use a different name for the new macro here\n\nMaybe apex_compression_test() ?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca875cf0_948552c5",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-24T02:27:14Z",
+      "side": 1,
+      "message": "These two functions seem almost identical? Can you avoid the duplication?\n\n----------------\n\nIt also looks like the zipper is always run, even on the non compressed version? Is that intentional?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "cfe2563a1010405f6b0bef47ff78c30e19c8f39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
