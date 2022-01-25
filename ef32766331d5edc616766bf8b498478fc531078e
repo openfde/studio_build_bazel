@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43dbec8c_faf9cd71",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-01-25T00:01:50Z",
+      "side": 1,
+      "message": "Better to use \"${...}\" style everywhere, but let\u0027s especially be super safe here, since this is an rm -rf command\n\nrm -rf \"${extracted_capex}\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "ef32766331d5edc616766bf8b498478fc531078e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
