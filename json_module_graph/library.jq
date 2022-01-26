@@ -116,3 +116,13 @@ def findEdge($from;$to):
   .Deps |= [.[] | select(.Name == $to)] |
   select((.Deps | length) > 0)
 ;
+
+def nonNullAction: .Module.Actions != null
+;
+
+def getActionInputs: .Module.Actions | .[] |
+  .Inputs | if . == null then [] else . end | .[]
+;
+
+def getFilePath: sub("(?<p>.*)\\/.*"; "\(.p)")
+;
