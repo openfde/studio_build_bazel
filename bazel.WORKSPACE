@@ -29,6 +29,7 @@ make_injection_repository(
         "sefcontext_compile",
         "signapk",
         "soong_zip",
+        "bssl_inject_hash",
     ],
     target_module_files = {
         # For APEX comparisons
@@ -40,6 +41,7 @@ make_injection_repository(
     watch_android_bp_files = [
         "//:build/bazel/examples/apex/minimal/Android.bp", # for build.bazel.examples.apex.minimal
         "//:packages/modules/adbd/apex/Android.bp", # for com.android.adbd
+        "//:external/boringssl/Android.bp",
         # TODO(b/210399979) - add the other .bp files to watch for the other modules built in these rule
     ],
 )
