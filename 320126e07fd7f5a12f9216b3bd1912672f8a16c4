@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb72f555_a92dafcb",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-02T22:38:31Z",
+      "side": 1,
+      "message": "Re: your comment on your other CL, yeah, let\u0027s add target_compatible_with here also",
+      "range": {
+        "startLine": 201,
+        "startChar": 21,
+        "endLine": 201,
+        "endChar": 22
+      },
+      "revId": "320126e07fd7f5a12f9216b3bd1912672f8a16c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c1c76d4_a542b460",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-02T22:38:31Z",
+      "side": 1,
+      "message": "this hasn\u0027t been passed to the _cc_proto_library below",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 30
+      },
+      "revId": "320126e07fd7f5a12f9216b3bd1912672f8a16c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
