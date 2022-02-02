@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82ed25fc_90fadbb9",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-02-02T18:43:13Z",
+      "side": 1,
+      "message": "we need this to propagate along the dep line otherwise none so files will be returned. The comment about stripped and unstripped files applies mainly to the check of \"if ctx.rule.kind \u003d\u003d \"_cc_library_shared_proxy\":\", all the others are to ensure the so files added in that check can be properly propagated back.",
+      "parentUuid": "d12a175f_2cf5e647",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 49
+      },
+      "revId": "a723a8b5a7654dc871bf6bb20a45e86c9efa2dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb4c091_3c6b75ff",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-02T14:38:06Z",
       "side": 1,
       "message": "I\u0027d recommend using exec over host here as it will better support potential RBE.\n\nIn Bazel,\n* host \u003d\u003d the machine bazel is running on\n* exec \u003d\u003d where bazel\u0027s actions are run\n\nIn general, any tools used in build should prefer exec over host to support being able to run actions on a machine that may or may not be the machine where bazel itself is running",
+      "range": {
+        "startLine": 413,
+        "startChar": 19,
+        "endLine": 413,
+        "endChar": 23
+      },
+      "revId": "a723a8b5a7654dc871bf6bb20a45e86c9efa2dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed777afd_27a3a593",
+        "filename": "rules/cc_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-02-02T18:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb4c091_3c6b75ff",
       "range": {
         "startLine": 413,
         "startChar": 19,
