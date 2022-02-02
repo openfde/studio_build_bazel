@@ -159,6 +159,7 @@ def _cc_proto_library(
         name,
         deps = [],
         plugin = None,
+        target_compatible_with = [],
         out_format = None,
         proto_dep = None):
     proto_lib_name = name + "_proto_gen"
@@ -191,14 +192,17 @@ def _cc_proto_library(
             proto_dep,
         ],
         local_includes = ["."],
+        target_compatible_with = target_compatible_with,
     )
 
 def cc_lite_proto_library(
         name,
         deps = [],
-        plugin = None):
+        plugin = None,
+        target_compatible_with = []):
     _cc_proto_library(
         name,
+        target_compatible_with,
         deps = deps,
         plugin = plugin,
         out_format = "lite",
@@ -208,9 +212,11 @@ def cc_lite_proto_library(
 def cc_proto_library(
         name,
         deps = [],
-        plugin = None):
+        plugin = None,
+        target_compatible_with = []):
     _cc_proto_library(
         name,
+        target_compatible_with,
         deps = deps,
         plugin = plugin,
         proto_dep = "//external/protobuf:libprotobuf-cpp-full",
