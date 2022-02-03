@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3181215f_1f425da6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-03T11:16:40Z",
+      "side": 1,
+      "message": "I randomly chose \"AppLaunch\", but it doesn\u0027t look like the inputs are from subdirectories that contain Android.bp files. Is this accurate?\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/tests/AppLaunch/Android.bp;l\u003d11",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617951fc_8ddf8fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-03T11:16:40Z",
+      "side": 1,
+      "message": "Don\u0027t use corp links on AOSP. Instead something like gist.github.com instead.",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0b646a_66b4dee9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-03T11:16:40Z",
+      "side": 1,
+      "message": "I randomly chose \"AMRWBEncTest\", but it doesn\u0027t look like the cc_test contains a source file named \"AMRWBEncTest\". Is this accurate?\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/av/media/codecs/amrwb/enc/SampleCode/Android.bp;l\u003d20-24;drc\u003d948e6aace91d16acfaa97763c7228029a1c2afe0",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 105
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
