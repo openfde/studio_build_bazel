@@ -93,6 +93,30 @@
       },
       "revId": "320126e07fd7f5a12f9216b3bd1912672f8a16c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4163b2_b08ba0f1",
+        "filename": "rules/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-03T18:29:53Z",
+      "side": 1,
+      "message": "We have some tests under `build/bazel/tests/rules/` -- one option would be to introduce a build target that exercises target_compatible_with there but would break if built in the configuration it is incompatible with",
+      "parentUuid": "9464f7ec_b786be66",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 30
+      },
+      "revId": "320126e07fd7f5a12f9216b3bd1912672f8a16c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
