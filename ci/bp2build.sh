@@ -89,6 +89,8 @@ HOST_INCOMPATIBLE_TARGETS=(
   # TODO(b/217926427): determine why these host_supported modules do not build on host
   -//packages/modules/adb:all
   -//packages/modules/adb/pairing_connection:all
+
+  //external/auto/service:auto_service_plugin
 )
 
 # build for host
