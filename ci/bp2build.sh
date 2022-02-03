@@ -69,6 +69,12 @@ tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/pla
 tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_arm -k ${BUILD_TARGETS}
 tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_arm64 -k ${BUILD_TARGETS}
 
+HOST_BUILD_TARGETS_LIST=(
+  //external/auto/service:auto_service_plugin
+)
+HOST_BUILD_TARGETS="${HOST_BUILD_TARGETS_LIST[@]}"
+tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:linux_x86 -k ${HOST_BUILD_TARGETS}
+
 ###########
 # Run tests
 ###########
