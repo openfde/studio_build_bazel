@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dea27ff1_7f0a8cbd",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-03T11:02:46Z",
+      "side": 1,
+      "message": "Yeah this is (unfortunately) replicating the chain of target deps within a cc_library_shared macro, and requires propagating the transitive_shared_libs across the appropriate attributes of each internal target.",
+      "parentUuid": "82ed25fc_90fadbb9",
+      "range": {
+        "startLine": 106,
+        "startChar": 7,
+        "endLine": 106,
+        "endChar": 49
+      },
+      "revId": "a723a8b5a7654dc871bf6bb20a45e86c9efa2dc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aeb4c091_3c6b75ff",
         "filename": "rules/cc_library_shared.bzl",
         "patchSetId": 3
