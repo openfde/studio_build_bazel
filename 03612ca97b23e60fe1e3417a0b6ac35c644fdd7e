@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50f9616_3002fc4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-04T19:16:56Z",
+      "side": 1,
+      "message": "I\u0027ll just add the external/auto/service target to Liz\u0027s CI script once it\u0027s submitted (aosp/1972920)",
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbecd94d_afa6c4d8",
