@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5145982b_739c2ebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-04T19:18:41Z",
+      "side": 1,
+      "message": "Unresolve.",
+      "parentUuid": "a50f9616_3002fc4e",
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbecd94d_afa6c4d8",
         "filename": "ci/bp2build.sh",
         "patchSetId": 1
