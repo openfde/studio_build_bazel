@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4936820_52c981fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-04T17:57:03Z",
+      "side": 1,
+      "message": "LGTM w/ nit",
+      "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318e2378_4a562f53",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-04T17:57:03Z",
+      "side": 1,
+      "message": "nit: Should this line now be moved below the next, as path is now absolute?",
+      "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
