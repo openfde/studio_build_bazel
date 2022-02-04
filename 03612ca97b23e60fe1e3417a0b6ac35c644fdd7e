@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bebb7e_f0ccbe7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-04T04:27:56Z",
+      "side": 1,
+      "message": "In CL description:\n- fix typo scrip-\u003escript\n- There were already host only modules before we introduced the java_plugin converter, so I would reword the description slightly to say that CI currently skips building host-only modules unless they appear as deps of an android modules, and that this CL partially remedies this by adding a host-only CI for java_plugins :)  ",
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbecd94d_afa6c4d8",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-04T04:27:56Z",
+      "side": 1,
+      "message": "did the linux_x86_64 platform end up being an issue?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 121
+      },
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
