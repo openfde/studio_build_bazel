@@ -33,6 +33,29 @@
       "message": "nit: Should this line now be moved below the next, as path is now absolute?",
       "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99c2c94_a7b1fe6e",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-02-04T18:08:24Z",
+      "side": 1,
+      "message": "nit: should be moved down as well",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
