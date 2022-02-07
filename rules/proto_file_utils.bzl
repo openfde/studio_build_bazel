@@ -33,15 +33,49 @@ def _generate_and_declare_output_files(
 
     return ret
 
+def _generate_jar_proto_action(
+        proto_info,
+        protoc,
+        ctx,
+        out_flags = [],
+        plugin_executable = None,
+        out_arg = None,
+        mnemonic = "ProtoGen"):
+
+    jar_basename = ctx.label.name + "-proto_gen"
+    jar_name = jar_basename + "-src.jar"
+    jar_file = ctx.actions.declare_file(jar_name)
+
+    _generate_proto_action(
+        proto_info = proto_info,
+        protoc = protoc,
+        ctx = ctx,
+        out_flags = out_flags,
+        plugin_executable = plugin_executable,
+        out_arg = out_arg,
+        mnemonic = mnemonic,
+        output_file = jar_file,
+    )
+
+    srcjar_name = jar_basename + ".srcjar"
+    srcjar_file = ctx.actions.declare_file(srcjar_name)
+    ctx.actions.symlink(
+        output = srcjar_file,
+        target_file = jar_file,
+    )
+
+    return srcjar_file
+
 def _generate_proto_action(
         proto_info,
         protoc,
         ctx,
-        type_dictionary,
-        out_flags,
+        type_dictionary = None,
+        out_flags = [],
         plugin_executable = None,
         out_arg = None,
-        mnemonic = "ProtoGen"):
+        mnemonic = "ProtoGen",
+        output_file = None):
     """ Utility function for creating proto_compiler action.
 
     Args:
@@ -58,24 +92,30 @@ def _generate_proto_action(
       Dictionary with declared files grouped by type from the type_dictionary.
     """
     proto_srcs = proto_info.direct_sources
-
-    outs = _generate_and_declare_output_files(
-        ctx,
-        proto_srcs,
-        type_dictionary,
-    )
-
     transitive_proto_srcs = proto_info.transitive_imports
 
+    protoc_out_name = paths.join(ctx.bin_dir.path, ctx.label.package)
+
+    if output_file:
+        protoc_out_name = paths.join(protoc_out_name, output_file.basename)
+        out_files = {
+            "out": [output_file]
+        }
+    else:
+        out_files = _generate_and_declare_output_files(
+            ctx,
+            proto_srcs,
+            type_dictionary,
+        )
+
     tools = []
-    dir_out = ctx.bin_dir.path + "/" + ctx.label.package
     args = ctx.actions.args()
     if plugin_executable:
-        tools.add(plugin_executable)
-        args.add_all(["--plugin=protoc-gen-PLUGIN=" , plugin_executable])
-        args.add("--PLUGIN_out=" + ",".join(out_flags) + ":" + dir_out)
+        tools.append(plugin_executable)
+        args.add("--plugin=protoc-gen-PLUGIN=" + plugin_executable.path)
+        args.add("--PLUGIN_out=" + ",".join(out_flags) + ":" + protoc_out_name)
     else:
-        args.add("{}={}:{}".format(out_arg, ",".join(out_flags), dir_out))
+        args.add("{}={}:{}".format(out_arg, ",".join(out_flags), protoc_out_name))
 
     args.add_all(["-I", proto_info.proto_source_root])
     args.add_all(["-I{0}={1}".format(f.short_path, f.path) for f in transitive_proto_srcs.to_list()])
@@ -87,7 +127,7 @@ def _generate_proto_action(
     )
 
     outputs = []
-    for out_files in outs.values():
+    for out_files in out_files.values():
         outputs.extend(out_files)
 
     ctx.actions.run(
@@ -98,8 +138,9 @@ def _generate_proto_action(
         arguments = [args],
         mnemonic = mnemonic,
     )
-    return outs
+    return out_files
 
 proto_file_utils = struct(
     generate_proto_action = _generate_proto_action,
+    generate_jar_proto_action = _generate_jar_proto_action,
 )
