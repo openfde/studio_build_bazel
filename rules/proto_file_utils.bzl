@@ -71,9 +71,10 @@ def _generate_proto_action(
     dir_out = ctx.bin_dir.path + "/" + ctx.label.package
     args = ctx.actions.args()
     if plugin_executable:
-        tools.add(plugin_executable)
-        args.add_all(["--plugin=protoc-gen-PLUGIN=" , plugin_executable])
+        tools.append(plugin_executable)
+        args.add_all(["--plugin=protoc-gen-PLUGIN=", plugin_executable])
         args.add("--PLUGIN_out=" + ",".join(out_flags) + ":" + dir_out)
+        args.add_all(["-I", plugin_executable.dirname])
     else:
         args.add("{}={}:{}".format(out_arg, ",".join(out_flags), dir_out))
 
