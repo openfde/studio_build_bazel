@@ -33,15 +33,45 @@ def _generate_and_declare_output_files(
 
     return ret
 
+def _generate_jar_proto_action(
+        proto_info,
+        protoc,
+        ctx,
+        out_flags = [],
+        plugin_executable = None,
+        out_arg = None,
+        mnemonic = "ProtoGen"):
+
+    jar_name = ctx.label.name + "-proto_gen" + "-src.jar"
+    outs = {
+        "sources": [ctx.actions.declare_file(jar_name)]
+    }
+    output_file_info = struct(
+        filename = jar_name,
+        outs = outs,
+    )
+
+    return _generate_proto_action(
+        proto_info = proto_info,
+        protoc = protoc,
+        ctx = ctx,
+        out_flags = out_flags,
+        plugin_executable = plugin_executable,
+        out_arg = out_arg,
+        mnemonic = mnemonic,
+        output_file_info = output_file_info,
+    )
+
 def _generate_proto_action(
         proto_info,
         protoc,
         ctx,
-        type_dictionary,
-        out_flags,
+        type_dictionary = None,
+        out_flags = [],
         plugin_executable = None,
         out_arg = None,
-        mnemonic = "ProtoGen"):
+        mnemonic = "ProtoGen",
+        output_file_info = None):
     """ Utility function for creating proto_compiler action.
 
     Args:
@@ -58,22 +88,27 @@ def _generate_proto_action(
       Dictionary with declared files grouped by type from the type_dictionary.
     """
     proto_srcs = proto_info.direct_sources
-
-    outs = _generate_and_declare_output_files(
-        ctx,
-        proto_srcs,
-        type_dictionary,
-    )
-
     transitive_proto_srcs = proto_info.transitive_imports
 
-    tools = []
     dir_out = ctx.bin_dir.path + "/" + ctx.label.package
+
+    if output_file_info:
+        dir_out += "/" + output_file_info.filename
+        outs = output_file_info.outs
+    else:
+        outs = _generate_and_declare_output_files(
+            ctx,
+            proto_srcs,
+            type_dictionary,
+        )
+
+    tools = []
     args = ctx.actions.args()
     if plugin_executable:
-        tools.add(plugin_executable)
-        args.add_all(["--plugin=protoc-gen-PLUGIN=" , plugin_executable])
+        tools.append(plugin_executable)
+        args.add_all(["--plugin=protoc-gen-PLUGIN=" + plugin_executable.path])
         args.add("--PLUGIN_out=" + ",".join(out_flags) + ":" + dir_out)
+        args.add_all(["-I", plugin_executable.dirname])
     else:
         args.add("{}={}:{}".format(out_arg, ",".join(out_flags), dir_out))
 
@@ -102,4 +137,5 @@ def _generate_proto_action(
 
 proto_file_utils = struct(
     generate_proto_action = _generate_proto_action,
+    generate_jar_proto_action = _generate_jar_proto_action,
 )
