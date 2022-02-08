@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424fd62d_a255d87c",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T15:27:53Z",
+      "side": 1,
+      "message": "This should be nano. Need workaround for missing protoc-gen-javanano compiler.",
+      "revId": "f2b2bcd6934ac134b646e59df180fd74a8aa8525",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72921844_ffcf5205",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T15:27:53Z",
+      "side": 1,
+      "message": "This should be micro. Might need workaround for missing protoc-gen-javamicro compiler (same as nano), but I haven\u0027t tested yet.",
+      "revId": "f2b2bcd6934ac134b646e59df180fd74a8aa8525",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
