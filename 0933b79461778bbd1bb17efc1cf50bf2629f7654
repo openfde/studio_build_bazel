@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5dfb31c_4ec11748",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-08T08:04:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "617951fc_8ddf8fb3",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888ea496_150a33fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-08T08:04:04Z",
+      "side": 1,
+      "message": "For this script, let me clarify my logic:\n\n1. store the path of all blueprint files in a set $allBlueprintPaths, store moduleName -\u003e a list of the outputs of all actions of the module in a map $outputsOfModules.\n2. iterate all the modules to check if any one matches the case, for each module:\n  2.1. get the outputs of all deps modules of the module from $outputsOfModules and store them in a set $depOutputs.\n  2.2. get the inputs of all actions of the module.\n  2.3. filter input paths from 2.2. by checking $depOutputs.\n  2.4. check if an input path matches by using isFilePathMatch func.\n\nFor \"AppLaunch\" case, there\u0027s an action of it:\n\n{\n        \"Inputs\": [\n          \"frameworks/base/tests/AppLaunch/src/com/android/tests/applaunch/AppLaunch.java\",\n          \"build/soong/java/lint_defaults.txt\",\n          \"out/soong/.intermediates/build/soong/java/core-libraries/stable.core.platform.api.stubs/android_common/turbine-combined/stable.core.platform.api.stubs.jar\",\n          \"out/soong/.intermediates/frameworks/base/ext/android_common/turbine-combined/ext.jar\",\n          \"out/soong/.intermediates/frameworks/base/framework/android_common/turbine-combined/framework.jar\",\n          \"out/soong/.intermediates/frameworks/base/test-base/android.test.base.stubs.system/android_common/turbine-combined/android.test.base.stubs.system.jar\",\n          \"out/soong/.intermediates/frameworks/base/test-runner/android.test.runner.stubs.system/android_common/turbine-combined/android.test.runner.stubs.system.jar\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/combined/AppLaunch.jar\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/gen/android/R.srcjar\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/manifest_merger/AndroidManifest.xml\",\n          \"out/soong/.intermediates/libcore/core-lambda-stubs/android_common/turbine-combined/core-lambda-stubs.jar\",\n          \"out/soong/.intermediates/prebuilts/misc/common/androidx-test/androidx.test.rules/android_common/turbine-combined/androidx.test.rules.jar\",\n          \"out/soong/.intermediates/prebuilts/misc/common/ub-uiautomator/ub-uiautomator/android_common/combined/ub-uiautomator.jar\",\n          \"out/soong/lint/annotations.zip\",\n          \"out/soong/lint/api_versions.xml\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/lint.sbox.textproto\"\n        ],\n        \"Outputs\": [\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/lint/lint-baseline.xml\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/lint/lint-report.html\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/lint/lint-report.txt\",\n          \"out/soong/.intermediates/frameworks/base/tests/AppLaunch/AppLaunch/android_common/lint/lint-report.xml\"\n        ]\n      }\n      \nfor input \"build/soong/java/lint_defaults.txt\", there\u0027s a blueprint under build/soong/java/, so it is matched.\n\n\nI doubt step 2.3 isn\u0027t correct, as even when I remove this step, the result is still the same. And for isFilePathMatch func in step 2.4, I not sure either.",
+      "parentUuid": "3181215f_1f425da6",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0b646a_66b4dee9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-03T11:16:40Z",
       "side": 1,
       "message": "I randomly chose \"AMRWBEncTest\", but it doesn\u0027t look like the cc_test contains a source file named \"AMRWBEncTest\". Is this accurate?\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/av/media/codecs/amrwb/enc/SampleCode/Android.bp;l\u003d20-24;drc\u003d948e6aace91d16acfaa97763c7228029a1c2afe0",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 105
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7beb0992_64eec33f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-08T08:04:04Z",
+      "side": 1,
+      "message": "There\u0027s an item for \"AMRWBEncTest\" in the JSON action file:\n\n\n{\n        \"Inputs\": [\n          \"out/soong/.intermediates/frameworks/av/media/codecs/amrwb/enc/SampleCode/AMRWBEncTest/android_arm_armv7-a-neon_cfi/unstripped/AMRWBEncTest\"\n        ],\n        \"Outputs\": [\n          \"out/soong/.intermediates/frameworks/av/media/codecs/amrwb/enc/SampleCode/AMRWBEncTest/android_arm_armv7-a-neon_cfi/AMRWBEncTest\"\n        ]\n      }\n \nSo how should we handle such cases?",
+      "parentUuid": "2c0b646a_66b4dee9",
       "range": {
         "startLine": 13,
         "startChar": 1,
