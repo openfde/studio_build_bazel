@@ -53,6 +53,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c43a2e_2cba23f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T14:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5145982b_739c2ebe",
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5443b8_7f3d8784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T14:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5bebb7e_f0ccbe7e",
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbecd94d_afa6c4d8",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-02-04T04:27:56Z",
       "side": 1,
       "message": "did the linux_x86_64 platform end up being an issue?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 121
+      },
+      "revId": "03612ca97b23e60fe1e3417a0b6ac35c644fdd7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9141b9d5_db6eba5a",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T14:50:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbecd94d_afa6c4d8",
       "range": {
         "startLine": 76,
         "startChar": 0,
