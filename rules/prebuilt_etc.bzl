@@ -14,35 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-PrebuiltEtcInfo = provider(
-    "Info needed for prebuilt_etc modules",
-    fields = {
-        "src": "Source file of this prebuilt",
-        "sub_dir": "Optional subdirectory to install into",
-        "filename": "Optional name for the installed file",
-        "installable": "Whether this is directly installable into one of the partitions",
-    },
-)
+load(":prebuilt_file.bzl", "PrebuiltFileInfo", "prebuilt_file")
 
-def _prebuilt_etc_rule_impl(ctx):
-    return [
-        PrebuiltEtcInfo(
-            src = ctx.file.src,
-            sub_dir = ctx.attr.sub_dir,
-            filename = ctx.attr.filename,
-            installable = ctx.attr.installable,
-        ),
-    ]
-
-_prebuilt_etc = rule(
-    implementation = _prebuilt_etc_rule_impl,
-    attrs = {
-        "src": attr.label(mandatory = True, allow_single_file = True),
-        "sub_dir": attr.string(),
-        "filename": attr.string(),
-        "installable": attr.bool(default = True),
-    },
-)
+# Info needed for prebuilt_etc modules
+PrebuiltEtcInfo = PrebuiltFileInfo
 
 def prebuilt_etc(
         name,
@@ -55,10 +30,11 @@ def prebuilt_etc(
         **kwargs):
     "Bazel macro to correspond with the prebuilt_etc Soong module."
 
-    _prebuilt_etc(
+    prebuilt_file(
         name = name,
         src = src,
-        sub_dir = sub_dir,
+        dir = "/etc/",  #dir,
+        sub_dir = sub_dir,  # extra kwarg beyond prebuilt_file
         filename = filename,
         installable = installable,
         **kwargs
