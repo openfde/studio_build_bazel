@@ -22,6 +22,30 @@
       },
       "revId": "f72f4b9c2ca69c3fc37f035faf2a972b45f300a8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652f142d_4ea976dd",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-08T16:00:52Z",
+      "side": 1,
+      "message": "Right, I don\u0027t think I realized that this was building everything from BUILD_TARGETS as well. Done.",
+      "parentUuid": "4aaf7903_2ac3e10f",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "f72f4b9c2ca69c3fc37f035faf2a972b45f300a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
