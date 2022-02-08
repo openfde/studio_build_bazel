@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaf7903_2ac3e10f",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-08T15:59:34Z",
+      "side": 1,
+      "message": "You probably can drop this CL -- this should already be covered by `//external/...` in the `BUILD_TARGETS_LIST`",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 45
+      },
+      "revId": "f72f4b9c2ca69c3fc37f035faf2a972b45f300a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
