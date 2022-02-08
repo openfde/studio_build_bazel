@@ -97,6 +97,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e81e06cc_9bf238a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-08T12:46:56Z",
+      "side": 1,
+      "message": "What I meant was to not use internal links at all on public websites, including github. gist.github.com can be used to store the the actual text content you\u0027re using cns to host.",
+      "parentUuid": "d5dfb31c_4ec11748",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61cd090a_1774247f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-08T12:46:56Z",
+      "side": 1,
+      "message": "Similar to the findModuleswithNameSrcCollision, this should only check for inputs that are under the same dirname as the Android.bp file. In this case, `frameworks/base/tests/AppLaunch/src/com/android/tests/applaunch/AppLaunch.java` is the only relevant input, but there isn\u0027t an Android.bp file in any of the subdirectories below `frameworks/base/tests/AppLaunch`, so it shouldn\u0027t match because it didn\u0027t cross a boundary.\n\n`build/soong/java/lint_defaults.txt` is a special file that\u0027s implicitly added as a dependency within Soong itself, and not explicitly Android.bp, so it can be ignored for this query. https://cs.android.com/android/platform/superproject/+/master:build/soong/java/lint.go;l\u003d267-268;drc\u003d6b76c15b9a03952e122522279fc0ada4e7a8fbbd",
+      "parentUuid": "888ea496_150a33fe",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c0b646a_66b4dee9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "There\u0027s an item for \"AMRWBEncTest\" in the JSON action file:\n\n\n{\n        \"Inputs\": [\n          \"out/soong/.intermediates/frameworks/av/media/codecs/amrwb/enc/SampleCode/AMRWBEncTest/android_arm_armv7-a-neon_cfi/unstripped/AMRWBEncTest\"\n        ],\n        \"Outputs\": [\n          \"out/soong/.intermediates/frameworks/av/media/codecs/amrwb/enc/SampleCode/AMRWBEncTest/android_arm_armv7-a-neon_cfi/AMRWBEncTest\"\n        ]\n      }\n \nSo how should we handle such cases?",
       "parentUuid": "2c0b646a_66b4dee9",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 105
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46692d23_f7770138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-08T12:46:56Z",
+      "side": 1,
+      "message": "This is an action input using an intermediate output, which wouldn\u0027t cause problems in the conversion to Bazel. Instead, there should be an additional constraint where the dirname of the input file is the same dir as the Android.bp file.",
+      "parentUuid": "7beb0992_64eec33f",
       "range": {
         "startLine": 13,
         "startChar": 1,
