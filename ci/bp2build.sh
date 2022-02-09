@@ -14,7 +14,7 @@ if [[ -z ${DIST_DIR+x} ]]; then
   DIST_DIR="out/dist"
 fi
 
-# Generate BUILD files into out/soong/bp2build
+# # Generate BUILD files into out/soong/bp2build
 AOSP_ROOT="$(dirname $0)/../../.."
 "${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 --skip-soong-tests bp2build dist
 
@@ -92,12 +92,13 @@ tools/bazel --max_idle_secs=5 build ${FLAGS} \
 ###########
 tools/bazel --max_idle_secs=5 test ${FLAGS} //build/bazel/tests/... //build/bazel/rules/apex/...
 
-# Test copying of some files to $DIST_DIR (set above, or from the CI invocation).
-tools/bazel --max_idle_secs=5 run //build/bazel_common_rules/dist:dist_bionic_example --config=bp2build --config=ci -- --dist_dir="${DIST_DIR}"
-if [[ ! -f "${DIST_DIR}/bionic/libc/libc.so" ]]; then
-  >&2 echo "Expected dist dir to exist at ${DIST_DIR} and contain the libc shared library, but the file was not found."
-  exit 1
-fi
+###########
+# Dist mainline modules
+###########
+tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules --config=bp2build --config=ci --platforms=//build/bazel/platforms:android_x86 -- --dist_dir="${DIST_DIR}/mainline_modules_x86"
+tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules --config=bp2build --config=ci --platforms=//build/bazel/platforms:android_x86_64 -- --dist_dir="${DIST_DIR}/mainline_modules_x86_64"
+tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules --config=bp2build --config=ci --platforms=//build/bazel/platforms:android_arm -- --dist_dir="${DIST_DIR}/mainline_modules_arm"
+tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules --config=bp2build --config=ci --platforms=//build/bazel/platforms:android_arm64 -- --dist_dir="${DIST_DIR}/mainline_modules_arm64"
 
 ###################
 # bp2build-progress
