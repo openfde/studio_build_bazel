@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t work.",
       "revId": "aa0b45b1285a9fed7a2e4f34a8cca6f89c0d6293",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2d6ac2_c90052f3",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-09T14:50:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac2f1c61_00c42668",
+      "revId": "aa0b45b1285a9fed7a2e4f34a8cca6f89c0d6293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
