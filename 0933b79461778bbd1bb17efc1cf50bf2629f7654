@@ -143,6 +143,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8bec8c_1e7ffb75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-09T03:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81e06cc_9bf238a5",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd925eaa_27fc56fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-09T03:51:48Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "61cd090a_1774247f",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 100
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0b646a_66b4dee9",
@@ -204,6 +252,30 @@
       "side": 1,
       "message": "This is an action input using an intermediate output, which wouldn\u0027t cause problems in the conversion to Bazel. Instead, there should be an additional constraint where the dirname of the input file is the same dir as the Android.bp file.",
       "parentUuid": "7beb0992_64eec33f",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 105
+      },
+      "revId": "0933b79461778bbd1bb17efc1cf50bf2629f7654",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e578fb0_f439b966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1933062
+      },
+      "writtenOn": "2022-02-09T03:51:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46692d23_f7770138",
       "range": {
         "startLine": 13,
         "startChar": 1,
