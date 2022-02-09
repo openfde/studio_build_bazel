@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b346dbd5_5ab02375",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-09T22:19:51Z",
+      "side": 0,
+      "message": "I think it is still useful to have separate variables for these\n\nIs the issue that the new config combines the build and test flags together? I guess that\u0027s okay, but we could still keep the separate variables here, right?",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
