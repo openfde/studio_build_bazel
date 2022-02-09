@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "732b36cb_210ecd44",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-09T19:51:10Z",
+      "side": 1,
+      "message": "see above.",
+      "parentUuid": "318e2378_4a562f53",
+      "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99c2c94_a7b1fe6e",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-02-04T18:08:24Z",
       "side": 1,
       "message": "nit: should be moved down as well",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 68
+      },
+      "revId": "ff525082f5128094f40c41c7ceb1677221121f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "941d9f3d_4969701e",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-09T19:51:10Z",
+      "side": 1,
+      "message": "buildifier doesn\u0027t enforce this and we haven\u0027t been consistent about doing so in our files. I\u0027ll create a followup that runs buildifier --lint\u003dfix --warnings\u003dout-of-order-load on all our rule files for consistency.",
+      "parentUuid": "b99c2c94_a7b1fe6e",
       "range": {
         "startLine": 17,
         "startChar": 0,
