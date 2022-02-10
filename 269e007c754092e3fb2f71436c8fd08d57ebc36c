@@ -70,6 +70,30 @@
       },
       "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638838cb_5bfca740",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-10T00:18:38Z",
+      "side": 0,
+      "message": "Yep, let\u0027s modify the test:ci config instead. I expanded the comments for $FLAGS.",
+      "parentUuid": "a3b686dd_d131a54a",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
