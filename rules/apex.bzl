@@ -15,7 +15,7 @@ limitations under the License.
 """
 
 load(":apex_key.bzl", "ApexKeyInfo")
-load(":prebuilt_etc.bzl", "PrebuiltEtcInfo")
+load(":prebuilt_file.bzl", "PrebuiltFileInfo", "norm_src_file")
 load(":sh_binary.bzl", "ShBinaryInfo")
 load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
 load(":android_app_certificate.bzl", "AndroidAppCertificateInfo")
@@ -47,19 +47,16 @@ def _prepare_apexer_wrapper_inputs(ctx):
 
     # Handle prebuilts
     for dep in ctx.attr.prebuilts:
-        # TODO: Support more prebuilts than just PrebuiltEtc
-        prebuilt_etc_info = dep[PrebuiltEtcInfo]
+        prebuilt_file_info = dep[PrebuiltFileInfo]
 
-        directory = "etc"
-        if prebuilt_etc_info.sub_dir != None and prebuilt_etc_info.sub_dir != "":
-            directory = "/".join([directory, prebuilt_etc_info.sub_dir])
-
-        if prebuilt_etc_info.filename != None and prebuilt_etc_info.filename != "":
-            filename = prebuilt_etc_info.filename
+        if prebuilt_file_info.filename != None and prebuilt_file_info.filename != "":
+            filename = prebuilt_file_info.filename
         else:
             filename = dep.label.name
 
-        apex_manifest[(directory, filename)] = prebuilt_etc_info.src
+        apex_manifest[(prebuilt_file_info.dir, filename)] = norm_src_file(ctx.label.name, prebuilt_file_info.src)
+
+    print("@@apex_manifest: " + str(apex_manifest))
 
     # Handle binaries
     for dep in ctx.attr.binaries:
@@ -198,7 +195,7 @@ def _run_apexer(ctx, apex_toolchain, apex_content_inputs, bazel_apexer_wrapper_m
     return apex_output_file
 
 # Sign a file with signapk.
-def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemonic):
+def _run_signapk(ctx, unsigned_file, output_file_name, private_key, public_key, mnemonic):
     # Inputs
     inputs = [
         unsigned_file,
@@ -208,6 +205,7 @@ def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemo
     ]
 
     # Outputs
+    signed_file = ctx.actions.declare_file(output_file_name)
     outputs = [signed_file]
 
     # Arguments
@@ -269,15 +267,12 @@ def _apex_rule_impl(ctx):
     apex_cert_info = ctx.attr.certificate[AndroidAppCertificateInfo]
     private_key = apex_cert_info.pk8
     public_key = apex_cert_info.pem
+    signed_apex_output_file = _run_signapk(ctx, unsigned_apex_output_file, ctx.attr.name + ".apex", private_key, public_key, "BazelApexSigning")
 
-    signed_apex = ctx.outputs.apex_output
-    _run_signapk(ctx, unsigned_apex_output_file, signed_apex, private_key, public_key, "BazelApexSigning")
-    output_file = signed_apex
-
+    output_file = signed_apex_output_file
     if ctx.attr.compressible:
-        compressed_apex_output_file = _run_apex_compression_tool(ctx, apex_toolchain, signed_apex, ctx.attr.name + ".capex.unsigned")
-        signed_capex = ctx.outputs.capex_output
-        _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
+        compressed_apex_output_file = _run_apex_compression_tool(ctx, apex_toolchain, signed_apex_output_file, ctx.attr.name + ".capex.unsigned")
+        output_file = _run_signapk(ctx, compressed_apex_output_file, ctx.attr.name + ".capex", private_key, public_key, "BazelCompressedApexSigning")
 
     files_to_build = depset([output_file])
     return [DefaultInfo(files = files_to_build)]
@@ -314,7 +309,7 @@ _apex = rule(
             ],
             cfg = apex_transition,
         ),
-        "prebuilts": attr.label_list(providers = [PrebuiltEtcInfo], cfg = apex_transition),
+        "prebuilts": attr.label_list(providers = [PrebuiltFileInfo], cfg = apex_transition),
         "apex_output": attr.output(doc = "signed .apex output"),
         "capex_output": attr.output(doc = "signed .capex output"),
 
@@ -372,11 +367,6 @@ def apex(
     if file_contexts == None:
         file_contexts = "//system/sepolicy/apex:" + name + "-file_contexts"
 
-    apex_output = name + ".apex"
-    capex_output = None
-    if compressible:
-        capex_output = name + ".capex"
-
     _apex(
         name = name,
         manifest = manifest,
@@ -392,13 +382,5 @@ def apex(
         native_shared_libs_64 = native_shared_libs_64,
         binaries = binaries,
         prebuilts = prebuilts,
-
-        # Enables predeclared output builds from command line directly, e.g.
-        #
-        # $ bazel build //path/to/module:com.android.module.apex
-        # $ bazel build //path/to/module:com.android.module.capex
-        apex_output = apex_output,
-        capex_output = capex_output,
-
         **kwargs
     )
