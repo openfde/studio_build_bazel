@@ -22,6 +22,30 @@
       },
       "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99b3acf_84ce8ab2",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-10T00:02:45Z",
+      "side": 0,
+      "message": "In what circumstances would it be better to set CI-specific flags in the script instead of the bazelrc ci config? I didn\u0027t think it would be helpful to have two locations, it\u0027s easier to debug the test script and share common flags (e.g. in bp2build-progress.py and other build/bazel/ci scripts)",
+      "parentUuid": "b346dbd5_5ab02375",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
