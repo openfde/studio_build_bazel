@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61bc7697_4848ceac",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:52:46Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "0506451f_be87221e",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4896757_578eec10",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "I added java_defaults to IGNORED_KINDS, is that what you meant?",
       "parentUuid": "24cb072d_e00fc046",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 58
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2506d01a_77384dbf",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:52:46Z",
+      "side": 1,
+      "message": "Meant you could export/call this function (https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/bp2build-progress/bp2build-progress.py;l\u003d329;drc\u003d8e36e570dd2f2092ca15c540eeb415620a651a0d) instead)",
+      "parentUuid": "d95f9b5f_39e387c5",
       "range": {
         "startLine": 84,
         "startChar": 7,
