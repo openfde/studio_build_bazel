@@ -19,18 +19,17 @@ PrebuiltFileInfo = provider(
     fields = {
         "src": "Source file of this prebuilt",
         "dir": "Directory into which to install",
-        "sub_dir": "Optional subdirectory into which to install",
         "filename": "Optional name for the installed file",
         "installable": "Whether this is directly installable into one of the partitions",
     },
 )
 
 def _prebuilt_file_rule_impl(ctx):
+    print("@FILES: " + str(ctx.files))
     return [
         PrebuiltFileInfo(
-            src = ctx.file.src,
+            src = ctx.files.src[0],
             dir = ctx.attr.dir,
-            sub_dir = ctx.attr.sub_dir,
             filename = ctx.attr.filename,
             installable = ctx.attr.installable,
         ),
@@ -39,9 +38,13 @@ def _prebuilt_file_rule_impl(ctx):
 _prebuilt_file = rule(
     implementation = _prebuilt_file_rule_impl,
     attrs = {
-        "src": attr.label(mandatory = True, allow_single_file = True),
-        "dir": attr.string(),
-        "sub_dir": attr.string(),
+        "src": attr.label(
+            mandatory = True,
+            allow_files = True,
+            # TODO(b/217908237): reenable allow_single_file
+            # allow_single_file = True,
+        ),
+        "dir": attr.string(mandatory = True),
         "filename": attr.string(),
         "installable": attr.bool(default = True),
     },
@@ -51,17 +54,24 @@ def prebuilt_file(
         name,
         src,
         dir,
-        sub_dir = None,
         filename = None,
         installable = True,
+        # TODO(b/207489266): Fully support;
+        # data is currently dropped to prevent breakages from e.g. prebuilt_etc
+        data = [],
         **kwargs):
     "Bazel macro to correspond with the e.g. prebuilt_etc and prebuilt_usr_share Soong modules."
+
+    print("\n@@@@name: " + str(name) +
+          "\n@@@@src: " + str(src) +
+          "\n@@@@dir: " + str(dir) +
+          "\n@@@@filename: " + str(filename) +
+          "\n")
 
     _prebuilt_file(
         name = name,
         src = src,
         dir = dir,
-        sub_dir = sub_dir,
         filename = filename,
         installable = installable,
         **kwargs
