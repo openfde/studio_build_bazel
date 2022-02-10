@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c181e922_9c369bf3",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-10T01:47:26Z",
+      "side": 1,
+      "message": "Do we need this whole list? Can we start with the bare minimum needed for the build?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d1a5cc_8ddf8828",
         "filename": "rules/product_config.bzl",
         "patchSetId": 1
@@ -14,6 +37,52 @@
       "writtenOn": "2022-02-10T01:39:52Z",
       "side": 1,
       "message": "Why not use out/soong/soong.variables? Is bazel.variables different?",
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdf3c06_97db9c75",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-10T01:47:26Z",
+      "side": 1,
+      "message": "How different is this content from @soong_injection//product_config:product_variables.bzl?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/product_variables/constants.bzl;l\u003d9-13;drc\u003d875e8083fffcc3551c882019f19c647544826b5c\n\nOr to put it in another way, what needs to be done to replace the soong_injection version with this one to cut the dependency?",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6a6139_d4dddbc5",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-10T01:47:26Z",
+      "side": 1,
+      "message": "I think we need to think about how to invalidate this repository rule to re-run it again, due to\n\n1) changes in environment variables\n2) changes to the makefiles\n\nFor 1), we can use the `environ` parameter in the repository_rule function: https://docs.bazel.build/versions/5.0.0/skylark/lib/globals.html#repository_rule(implementation,%20attrs,%20local,%20environ,%20configure,%20remotable,%20doc) - this would take the list of env vars to capture that will invalidate this rule, which I think should contain at least TARGET_PRODUCT and TARGET_BUILD_VARIANT. \n\nThere\u0027s no obvious way for 2), unless forcing a re-run. \n\nCould you implement 1) in this CL, and add a TODO for 2)?",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 9
+      },
       "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
