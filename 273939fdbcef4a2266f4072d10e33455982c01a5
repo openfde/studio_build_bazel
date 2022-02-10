@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b0527d_6967997a",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a07454_a9930f1e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ed258ae_7259c01b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-10T14:54:22Z",
       "side": 1,
       "message": "nit: I believe docstrings require an empty line after the one line summary.",
+      "range": {
+        "startLine": 17,
+        "startChar": 66,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bf2753_da7aa1ba",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ed258ae_7259c01b",
       "range": {
         "startLine": 17,
         "startChar": 66,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0506451f_be87221e",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "I hadn\u0027t :)",
+      "parentUuid": "9824b956_39bda70a",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4896757_578eec10",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-10T14:54:22Z",
       "side": 1,
       "message": "can you put a comment on why we\u0027re adding a tuple of module name, module name and/or use collections.named_tuple so the purpose of each is more evident?",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ef3269_1ec7b561",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4896757_578eec10",
       "range": {
         "startLine": 70,
         "startChar": 12,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d95f9b5f_39e387c5",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "I added java_defaults to IGNORED_KINDS, is that what you meant?",
+      "parentUuid": "24cb072d_e00fc046",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 58
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bde68cd8_6b5cf048",
         "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
         "patchSetId": 10
@@ -146,6 +266,30 @@
       "writtenOn": "2022-02-10T14:54:22Z",
       "side": 1,
       "message": "should we abstract this into a common function given how widely it is used?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 64
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e283fc_8cafad85",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde68cd8_6b5cf048",
       "range": {
         "startLine": 86,
         "startChar": 7,
@@ -169,6 +313,30 @@
       "writtenOn": "2022-02-10T14:54:22Z",
       "side": 1,
       "message": "These are both fairly wordy -- could we extract some functions?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 75
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d5c079_1f6cd99e",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-10T17:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f12517b_c7e1987d",
       "range": {
         "startLine": 89,
         "startChar": 1,
