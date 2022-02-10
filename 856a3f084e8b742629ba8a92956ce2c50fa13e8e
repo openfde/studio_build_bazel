@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29f7580_3801e322",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-02-10T03:27:56Z",
+      "side": 1,
+      "message": "I used this list which is from soong code in order to get the same output in bazel.variables and soong.variables. We can use this list for now to replace the dependency on soong_injection, and later clean it and keep only the needed variables after soong_injection product_config is replaced completely by this.",
+      "parentUuid": "c181e922_9c369bf3",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6d1a5cc_8ddf8828",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-02-10T01:39:52Z",
       "side": 1,
       "message": "Why not use out/soong/soong.variables? Is bazel.variables different?",
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaad3abb_10617fba",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-02-10T03:27:56Z",
+      "side": 1,
+      "message": "This is for Bazel\u0027s use only so later when refining the list we don\u0027t have to worry about breaking soong. In the current implementation bazel.variables is same with soong.variables, but later we might change it for the use cases in Bazel.",
+      "parentUuid": "d6d1a5cc_8ddf8828",
       "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "475fdee1_d23a2248",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-02-10T03:27:56Z",
+      "side": 1,
+      "message": "The bazel.variables and soong.variables are almost same and the difference can be ignored.  https://diff.googleplex.com/#key\u003dfbzLYxS7Epw9\n\nIn the generated Bazel product_variables.bzl, \n1) \"product_vars\" is generated from the content in bazel.variables and should be same as the soong product_variables.bzl\n2) \"product_var_constraints\" and \"arch_variant_product_var_constraints\" are metadata of the fields of go struct and have not been included. I will hardcode them by copying them from soong product_variables.bzl. https://cs.android.com/android/platform/superproject/+/master:build/soong/android/config.go;drc\u003d72beb34609217f3c98623fb6795b6417c7f0fc65;l\u003d281 \n\nWith the upper changes the new repository should be able to replace soong_injection product_config without any impact because it contains the same content.",
+      "parentUuid": "4cdf3c06_97db9c75",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6a6139_d4dddbc5",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-02-10T01:47:26Z",
       "side": 1,
       "message": "I think we need to think about how to invalidate this repository rule to re-run it again, due to\n\n1) changes in environment variables\n2) changes to the makefiles\n\nFor 1), we can use the `environ` parameter in the repository_rule function: https://docs.bazel.build/versions/5.0.0/skylark/lib/globals.html#repository_rule(implementation,%20attrs,%20local,%20environ,%20configure,%20remotable,%20doc) - this would take the list of env vars to capture that will invalidate this rule, which I think should contain at least TARGET_PRODUCT and TARGET_BUILD_VARIANT. \n\nThere\u0027s no obvious way for 2), unless forcing a re-run. \n\nCould you implement 1) in this CL, and add a TODO for 2)?",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 9
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2334d844_0c52f2d0",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-02-10T03:27:56Z",
+      "side": 1,
+      "message": "Sure. Will have that in next patchset.",
+      "parentUuid": "9f6a6139_d4dddbc5",
       "range": {
         "startLine": 161,
         "startChar": 4,
