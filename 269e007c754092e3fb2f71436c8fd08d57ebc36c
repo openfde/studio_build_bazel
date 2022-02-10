@@ -46,6 +46,30 @@
       },
       "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3b686dd_d131a54a",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-10T00:10:47Z",
+      "side": 0,
+      "message": "I am just imagining that when debugging a failure locally we might want to change a test-only flag. That was easy to do before because of the TEST_FLAGS variable. But now, if I understand correctly, we would need to modify line 102 directly, or modify common.bazelrc and use the test:ci syntax there.\n\nMaybe we could add a comment?",
+      "parentUuid": "f99b3acf_84ce8ab2",
+      "range": {
+        "startLine": 102,
+        "startChar": 35,
+        "endLine": 102,
+        "endChar": 63
+      },
+      "revId": "269e007c754092e3fb2f71436c8fd08d57ebc36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
