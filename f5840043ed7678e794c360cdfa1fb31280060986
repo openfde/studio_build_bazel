@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a357226_82ea4c8f",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "nothing is depending on this provider existing, can probably omit it",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb3c557b_a358ef30",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "this appears to be unused",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6d4cb8_c45d4c72",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "rather than using a genrule here, we should use a separate action within _java_proto_sources_gen_rule_impl -- this will create a separate target, whereas the action will not do so",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cbbc4c_b07a2c76",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "This logic (in particular the repetition of \"sources\") is getting split between java/proto.bzl and here, making this a bit brittle, can we look into alternatives options to not hardcode \"sources\" in both?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8cdbdf_f845752e",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "perhaps this needs a rename given that it can also be a file now?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa3bbea_96c3f0c0",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "you could pass the output file directly, and use basename directly (https://docs.bazel.build/versions/main/skylark/lib/File.html#basename) rather than passing the file and the filename",
+      "range": {
+        "startLine": 96,
+        "startChar": 25,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcd83e7_368ba69a",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "nit: since the input is no longer a list, can use args.add instead of args.add_all",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b52035d_040c5887",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T20:05:42Z",
+      "side": 1,
+      "message": "why is this necessary? there doesn\u0027t seem to be the equivalent in Soong and it is unclear why it it would be necessary given that the full path of the plugin is specified above",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
