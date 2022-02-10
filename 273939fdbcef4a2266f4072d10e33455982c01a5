@@ -16,6 +16,167 @@
       "message": "+cparsons as owner of the tool",
       "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a07454_a9930f1e",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "with the added complexity of multiple scripts, can we add a build file to describe the libraries/binaries?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed258ae_7259c01b",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "nit: I believe docstrings require an empty line after the one line summary.",
+      "range": {
+        "startLine": 17,
+        "startChar": 66,
+        "endLine": 17,
+        "endChar": 67
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9824b956_39bda70a",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "did you run pyformat on this change?",
+      "range": {
+        "startLine": 68,
+        "startChar": 42,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4896757_578eec10",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "can you put a comment on why we\u0027re adding a tuple of module name, module name and/or use collections.named_tuple so the purpose of each is more evident?",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cb072d_e00fc046",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "nit: could use ignored_kinds to also skip other defaults modules.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 58
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde68cd8_6b5cf048",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "should we abstract this into a common function given how widely it is used?",
+      "range": {
+        "startLine": 86,
+        "startChar": 7,
+        "endLine": 86,
+        "endChar": 64
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f12517b_c7e1987d",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-10T14:54:22Z",
+      "side": 1,
+      "message": "These are both fairly wordy -- could we extract some functions?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 75
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
