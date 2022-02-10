@@ -19,7 +19,6 @@ PrebuiltFileInfo = provider(
     fields = {
         "src": "Source file of this prebuilt",
         "dir": "Directory into which to install",
-        "sub_dir": "Optional subdirectory into which to install",
         "filename": "Optional name for the installed file",
         "installable": "Whether this is directly installable into one of the partitions",
     },
@@ -30,7 +29,6 @@ def _prebuilt_file_rule_impl(ctx):
         PrebuiltFileInfo(
             src = ctx.file.src,
             dir = ctx.attr.dir,
-            sub_dir = ctx.attr.sub_dir,
             filename = ctx.attr.filename,
             installable = ctx.attr.installable,
         ),
@@ -41,7 +39,6 @@ _prebuilt_file = rule(
     attrs = {
         "src": attr.label(mandatory = True, allow_single_file = True),
         "dir": attr.string(),
-        "sub_dir": attr.string(),
         "filename": attr.string(),
         "installable": attr.bool(default = True),
     },
@@ -51,9 +48,11 @@ def prebuilt_file(
         name,
         src,
         dir,
-        sub_dir = None,
         filename = None,
         installable = True,
+        # TODO(b/207489266): Fully support;
+        # data is currently dropped to prevent breakages from e.g. prebuilt_etc
+        data = [],
         **kwargs):
     "Bazel macro to correspond with the e.g. prebuilt_etc and prebuilt_usr_share Soong modules."
 
@@ -61,7 +60,6 @@ def prebuilt_file(
         name = name,
         src = src,
         dir = dir,
-        sub_dir = sub_dir,
         filename = filename,
         installable = installable,
         **kwargs
