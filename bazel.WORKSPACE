@@ -1,9 +1,13 @@
 load("//build/bazel/rules:soong_injection.bzl", "soong_injection_repository")
 load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
+load("//build/bazel/rules:product_config.bzl", "product_config_repository")
 
 register_toolchains(
     "//prebuilts/clang/host/linux-x86:all"
 )
+
+# This repository provides product config to Bazel.
+product_config_repository(name="product_config")
 
 # This repository provides files that Soong emits during bp2build (other than
 # converted BUILD files), mostly .bzl files containing constants to support the

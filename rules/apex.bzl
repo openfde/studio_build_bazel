@@ -21,6 +21,7 @@ load(":stripped_cc_common.bzl", "StrippedCcBinaryInfo")
 load(":android_app_certificate.bzl", "AndroidAppCertificateInfo")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
+load("@product_config//:product_variables.bzl", "product_vars")
 
 DIR_LIB = "lib"
 DIR_LIB64 = "lib64"
