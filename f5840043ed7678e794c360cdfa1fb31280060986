@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3aca02_70a5543c",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a357226_82ea4c8f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb3c557b_a358ef30",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-10T20:05:42Z",
       "side": 1,
       "message": "this appears to be unused",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3e1d67b_93f49562",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3c557b_a358ef30",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "927df614_a6b6a356",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Thanks for the hint: actions is much better, I didn\u0027t like this genrule, but I couldn\u0027t find a good way around it. But now I understand the actions API much better :D. So that\u0027s way easier.",
+      "parentUuid": "7a6d4cb8_c45d4c72",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cbbc4c_b07a2c76",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-10T20:05:42Z",
       "side": 1,
       "message": "This logic (in particular the repetition of \"sources\") is getting split between java/proto.bzl and here, making this a bit brittle, can we look into alternatives options to not hardcode \"sources\" in both?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7382c039_386506f3",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cbbc4c_b07a2c76",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b22d89e_930b0bb5",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8cdbdf_f845752e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 11
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfa3bbea_96c3f0c0",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-02-10T20:05:42Z",
       "side": 1,
       "message": "you could pass the output file directly, and use basename directly (https://docs.bazel.build/versions/main/skylark/lib/File.html#basename) rather than passing the file and the filename",
+      "range": {
+        "startLine": 96,
+        "startChar": 25,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a45e592_dcd1380a",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa3bbea_96c3f0c0",
       "range": {
         "startLine": 96,
         "startChar": 25,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb00ad25_facd62ae",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fcd83e7_368ba69a",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 78
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b52035d_040c5887",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-02-10T20:05:42Z",
       "side": 1,
       "message": "why is this necessary? there doesn\u0027t seem to be the equivalent in Soong and it is unclear why it it would be necessary given that the full path of the plugin is specified above",
+      "range": {
+        "startLine": 111,
+        "startChar": 7,
+        "endLine": 111,
+        "endChar": 55
+      },
+      "revId": "f5840043ed7678e794c360cdfa1fb31280060986",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff897f7_48efc999",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-11T15:31:51Z",
+      "side": 1,
+      "message": "I added this because I was getting errors about include paths not being supplied properly, and it solved whatever error I was getting. But it also works now that I\u0027ve removed it, so I guess there must have been some other confounding problem when I was working on it.",
+      "parentUuid": "5b52035d_040c5887",
       "range": {
         "startLine": 111,
         "startChar": 7,
