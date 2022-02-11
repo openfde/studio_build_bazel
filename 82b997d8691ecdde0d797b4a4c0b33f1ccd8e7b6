@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eacfd2c_dbbf1d8d",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-11T15:44:22Z",
+      "side": 1,
+      "message": "Should some of these changes be in aosp/1978607?",
+      "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6744d9b8_16e6120e",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-11T15:44:22Z",
+      "side": 1,
+      "message": "native is a bit overloaded, in Bazel it generally refers to rules that are written in Java and compiled with Bazel itself... how about vanilla_android_binary?",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
