@@ -39,6 +39,30 @@
       },
       "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8d3f10_57643cae",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "often when loading things like this, it is made private, e.g. `_android_binary \u003d \"android_binary\"`",
+      "parentUuid": "6744d9b8_16e6120e",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

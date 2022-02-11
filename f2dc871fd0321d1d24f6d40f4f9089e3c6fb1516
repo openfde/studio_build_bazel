@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d59479_1f874c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "+Jingwen for visibility on the product variables and similar handling for APEXes",
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431cab8f_6f5fc1b0",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "can we add more comments to this file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203e89b0_054a8a89",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "do we need to prefix this with // to make it a package?",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b346e47f_043928ea",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "Is certificate ever configurable (e.g. something that would use a `select`)?",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4908e4f2_863a4954",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-11T16:29:25Z",
+      "side": 1,
+      "message": "This logic appears to differ slightly from Soong -- https://cs.android.com/android/platform/superproject/+/master:build/soong/java/app.go;l\u003d576;drc\u003d06530576031ce4222e84e2ba21beb9ae538d8ec9 looks like it handles certificate being a target separately from it being a string -- may be able to repro that behavior with existing rule https://docs.bazel.build/versions/main/skylark/lib/native.html#existing_rules.\n\nAlternatively, this may be something we want to make more explicit in the attributes in bp2build, e.g.\n\nIf certificate is a module:\n\n`certificate \u003d \"//\u003cpackage\u003e:\u003ctarget\u003e\"`\n\nIf certificate is a string, something like:\n\n`certificate \u003d product_variables.DefaultAppCertificate(\u003cstring\u003e)`\n\nthat way there\u0027s a little bit less magic behind the scenes.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
