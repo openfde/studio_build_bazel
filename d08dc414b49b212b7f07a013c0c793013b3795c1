@@ -16,6 +16,227 @@
       "message": "I\u0027ll let Chris review for +2",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a708070_d2d63bae",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "this documentation is a bit run-on and might be trying to say too much perhaps something more brief (given that the CSV contains column descriptions, it\u0027s easy to see what data is produced).",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36620939_657c02f8",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "line wrap is a little strange",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee50204e_c9759f98",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "Is an enumeration of the ignored deps helpful for some use case other than debugging this tool? (I\u0027d anticipate that the entry for these might be quite long)",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3736e5c_bc8a5354",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "mark private with underscore or document",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbee7048_de8833e8",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "This pattern is a little hard to visually verify and may be a little bit error prone -- consider:\n\nThe more verbose, but clearer:\n```\n  if \"Module\" not in module:\n    return []\n  module \u003d module[\"Module\"]\n  if \"Java\" not in module\"\n  ...\n```\n\nor alternatively, a helper method:\n\n```\ndef _access(module, *fieldnames):\n  if fieldnames:\n    if fieldnames[0] in module:\n      return _access(module[fieldnames[0]], fieldnames[1:])\n    else:\n      return []\n  return module\n```\n\nThen call:\n```\n_access(module, \"Module\", \"Java\", \"SourceExtensions\")\n```",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da2731d_186d111a",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "mark private with underscore or document",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46a0e51_b161d755",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "I find the documentation for this function a bit confusing -- is there a benefit to the specificity of this particular function? My understanding of the code is that you traverse the entire module graph regardless of module type -- since you do this traversal, could you not have a function which returns the whole BFS and then just filter by module type as a post-processing step?",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a24209_9b155fdb",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "likewise line wrap issues -- and the first line of this documentation is not really in the spirit of python doc; it\u0027s supposed to be a brief summary separate from the greater description",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280de7af_b89b9db4",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "This comment confused me a little -- the queue here is not for memoization purposes, but for BFS traversal, correct? (did you mean to make a memoization comment for module_graph_map ?)",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5792517a_599c74f5",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "Comment as to why we\u0027re doing this?",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c68d22f_e64de766",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "Why are these types ignored?",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0aed5b_e98fbf64",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "Make private with underscore or document (same for other functions in this file)",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c0cd75_4149d843",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-02-11T17:03:48Z",
+      "side": 1,
+      "message": "Consider splitting this into two functions, given that each branch is completely separate. In essence, avoid:\n\n```\ndef f(some_bool):\n  if some_bool:\n    # Lots of implementation 1\n  else:\n    # Lots of implementation 2\n```",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
