@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcc6b7c_1c50a907",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "Yep I think all of them should be.",
+      "parentUuid": "5eacfd2c_dbbf1d8d",
+      "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6744d9b8_16e6120e",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "often when loading things like this, it is made private, e.g. `_android_binary \u003d \"android_binary\"`",
       "parentUuid": "6744d9b8_16e6120e",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "82b997d8691ecdde0d797b4a4c0b33f1ccd8e7b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7df7b4_58cd53e3",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8d3f10_57643cae",
       "range": {
         "startLine": 18,
         "startChar": 40,

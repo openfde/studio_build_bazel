@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55299cf_c35e0cf7",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "431cab8f_6f5fc1b0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "203e89b0_054a8a89",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-11T16:29:25Z",
       "side": 1,
       "message": "do we need to prefix this with // to make it a package?",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca73a2e5_856deb9a",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203e89b0_054a8a89",
       "range": {
         "startLine": 30,
         "startChar": 15,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd8aeb77_7ccf9566",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "This is a good question, as it\u0027s written now, the Bp2build code outputs `certificate` as a `string`, so it is not configurable. But we may want to make it configurable in the future. Is there a way to see if this field is ever part of a configuration block in an Android.bp?\n\nIn the general case for this rule, would Bazel evaluate the `select` before passing the certificate argument to the rule (and then on to this function), and so the `certificate` attribute would still just be a string?",
+      "parentUuid": "b346e47f_043928ea",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4908e4f2_863a4954",
         "filename": "rules/android_binary.bzl",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-11T16:29:25Z",
       "side": 1,
       "message": "This logic appears to differ slightly from Soong -- https://cs.android.com/android/platform/superproject/+/master:build/soong/java/app.go;l\u003d576;drc\u003d06530576031ce4222e84e2ba21beb9ae538d8ec9 looks like it handles certificate being a target separately from it being a string -- may be able to repro that behavior with existing rule https://docs.bazel.build/versions/main/skylark/lib/native.html#existing_rules.\n\nAlternatively, this may be something we want to make more explicit in the attributes in bp2build, e.g.\n\nIf certificate is a module:\n\n`certificate \u003d \"//\u003cpackage\u003e:\u003ctarget\u003e\"`\n\nIf certificate is a string, something like:\n\n`certificate \u003d product_variables.DefaultAppCertificate(\u003cstring\u003e)`\n\nthat way there\u0027s a little bit less magic behind the scenes.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cc3f17_23bfb9c4",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-14T18:56:00Z",
+      "side": 1,
+      "message": "I updated the logic in both the Bp2build code and here. On the Bazel side, I duplicated the code that Soong uses to determine if a particular string is actually a module or just a string (`android.SrcIsModule`). Then Soong can simply pass a fully qualified Bazel label for the certificate if one exists, or else pass the string name and allow Bazel to create the android_app_certificate.\n\nCopying the `SrcIsModule` definition doesn\u0027t seems a little fragile, but this note in the `existing_rules` documentation made me wary of using it instead:\n\n\u003e Note: If possible, avoid using this function. It makes BUILD files brittle and order-dependent. Furthermore, if the --noincompatible_existing_rules_immutable_view flag is set, this function may be very expensive, especially if called within a loop.\n\nI\u0027m not sure if this solution is the best one, though.",
+      "parentUuid": "4908e4f2_863a4954",
       "range": {
         "startLine": 59,
         "startChar": 0,
