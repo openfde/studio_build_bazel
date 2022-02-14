@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08edc692_34c6e783",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-14T18:37:33Z",
+      "side": 1,
+      "message": "Rather than duplicating the whole list here can we maintain the reliance on soong_injection for portions like this?\n\nThat maintains a split between product-dependent portions and sharing of constants but reduces maintenance burden/potential skew between the two.",
+      "parentUuid": "a29f7580_3801e322",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d1a5cc_8ddf8828",
         "filename": "rules/product_config.bzl",
         "patchSetId": 1
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "This is for Bazel\u0027s use only so later when refining the list we don\u0027t have to worry about breaking soong. In the current implementation bazel.variables is same with soong.variables, but later we might change it for the use cases in Bazel.",
       "parentUuid": "d6d1a5cc_8ddf8828",
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d3f8c4_b1451bd3",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-14T18:37:33Z",
+      "side": 1,
+      "message": "I\u0027m going to echo Cole\u0027s question here, soong_config.mk still gets regular changes, so much repetition between the two files introduces a maintenance burden and potential for incorrectness as the two can diverge",
+      "parentUuid": "eaad3abb_10617fba",
       "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
