@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ad9700_80ed3dfb",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T17:13:45Z",
+      "side": 1,
+      "message": "Unused line",
+      "revId": "d27e2ebac0dbfee15eb92ab68f31fe816ffce231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792c5ea7_3e92897b",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T17:13:45Z",
+      "side": 1,
+      "message": "certificate and certificate_string should be mutually exclusive, fail if both are specified?",
+      "revId": "d27e2ebac0dbfee15eb92ab68f31fe816ffce231",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
