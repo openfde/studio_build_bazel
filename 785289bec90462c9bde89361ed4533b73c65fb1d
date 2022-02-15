@@ -16,6 +16,121 @@
       "message": "cc Rupert and Wei for android_app_certificate changes",
       "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61539e35_d6301276",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:10:48Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this does?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da36c0b_c6ccf46e",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:10:48Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this does?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 60
+      },
+      "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afbdd1f_c83de8bf",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:10:48Z",
+      "side": 1,
+      "message": "And a comment explaining the password / how this is used",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62e0d38_a06d4e49",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:10:48Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this does?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7037b86b_2f01704a",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:10:48Z",
+      "side": 1,
+      "message": "Can you explain these passwords too? \n\nE.g. are these just dummy passwords for testing? Will these passwords ever need to be set to something else? Is \"android\" following some established pattern from Soong?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "785289bec90462c9bde89361ed4533b73c65fb1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
