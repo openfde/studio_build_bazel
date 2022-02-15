@@ -34,6 +34,24 @@
       "parentUuid": "3a089f70_26be3cbb",
       "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1daf439a_66acc359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:03:39Z",
+      "side": 1,
+      "message": "Ahh just discovered the other CL. This could have been one CL, right? Seems to be changing the same repo\n\nhttps://android-review.googlesource.com/c/platform/build/bazel/+/1978607",
+      "parentUuid": "96e3e6e7_b193aa28",
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
