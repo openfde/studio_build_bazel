@@ -228,6 +228,30 @@
       },
       "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1234c571_36f57549",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-15T16:28:44Z",
+      "side": 1,
+      "message": "I am thinking the second approach may be the best: one label for a default dir string, and one for a fully qualified label. I thought about doing that originally, but I didn\u0027t know if it would be cleaner to just do a check to see if the path looked fully qualified on the Bazel side.\n\nAIUI we can\u0027t do the full path resolution in bp2build because it depends on a product variable.",
+      "parentUuid": "3fcaceca_8d4520de",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

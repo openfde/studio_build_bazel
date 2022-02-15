@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cc69a0_6c46e622",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-15T16:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdd7cec_742adab2",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1721823_f1d4b5cd",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0f1b03_1968b876",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-15T16:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1721823_f1d4b5cd",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6902c780_061425d0",
@@ -113,6 +161,30 @@
       "writtenOn": "2022-02-15T11:13:29Z",
       "side": 1,
       "message": "I don\u0027t think we need to do this check (nor duplicate the logic in Bazel), see my other comment.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 17
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7399ba_719cf981",
+        "filename": "rules/module.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-15T16:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6902c780_061425d0",
       "range": {
         "startLine": 4,
         "startChar": 4,
