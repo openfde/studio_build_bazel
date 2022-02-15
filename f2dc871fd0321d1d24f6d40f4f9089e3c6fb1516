@@ -204,6 +204,30 @@
       },
       "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcaceca_8d4520de",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T11:13:29Z",
+      "side": 1,
+      "message": "\"module\" is not a Bazel concept, so we shouldn\u0027t bring it into the rules. Use \"target\" instead.\n\nWe had to do something similar for the apex.file_contexts attribute: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex.bzl;l\u003d365-368;drc\u003d510dfc24e5d8006085cfa057c2b54b466d38e02f\n\nCan you instead do the SrcInModule checks in bp2build, and make bp2build emit the fully qualified certificate (in the default dir/package) directly? \n\nAlternatively, consider emitting two \"certificate_name\" and \"certificate\" macro parameters, where the former is the string name appended to the product var\u0027s default dir, and the latter is the fully qualified label.",
+      "parentUuid": "59cc3f17_23bfb9c4",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 72
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

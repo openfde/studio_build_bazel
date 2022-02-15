@@ -52,6 +52,75 @@
       "parentUuid": "96e3e6e7_b193aa28",
       "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdd7cec_742adab2",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T11:13:29Z",
+      "side": 1,
+      "message": "nit: remove \"create\".",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 12
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1721823_f1d4b5cd",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T11:13:29Z",
+      "side": 1,
+      "message": "Instead of returning target names, do this instead:\n\n```\n_android_app_certificate_with_default_cert(name, certificate)\ndebug_signing_keys.append(name)\n```\n\n..and then make the necessary changes in the _android_app_certiificate_with_default_cert name appropriately.",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 46
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6902c780_061425d0",
+        "filename": "rules/module.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T11:13:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do this check (nor duplicate the logic in Bazel), see my other comment.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 17
+      },
+      "revId": "236e09a81550377f9bc27ad3671c1bdc61dde7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
