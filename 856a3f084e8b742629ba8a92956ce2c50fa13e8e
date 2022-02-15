@@ -98,6 +98,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45f38903_01747abd",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:00:00Z",
+      "side": 1,
+      "message": "Liz, just shared a doc with you for more context",
+      "parentUuid": "61a82f28_2cda9571",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89c858b_e23b839b",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:00:00Z",
+      "side": 1,
+      "message": "A comment here would be useful\n\nE.g.\n\n# We are currently in top/build/bazel/rules, want to switch to top/out",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0536c70_482c3ab2",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-15T10:00:00Z",
+      "side": 1,
+      "message": "Add a comment to explain why we are running Kati?",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d1a5cc_8ddf8828",
         "filename": "rules/product_config.bzl",
         "patchSetId": 1
