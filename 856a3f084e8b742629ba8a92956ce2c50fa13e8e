@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61a82f28_2cda9571",
+        "filename": "rules/product_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-15T02:49:39Z",
+      "side": 1,
+      "message": "The purpose of this repo rule is to break the dependency on soong_injection for product config for unbundled bazel builds, so relying on soong_injection would be counter to that.\n\nWhat we can improve to prevent divergence is to ensure that Soong and Bazel both read the same variable interface from Make, which is soong.variables today.\n\nAlternatively, minimize the set of variables in bazel.variables to carry only the exact variables that we need for the unbundled bazel build.",
+      "parentUuid": "08edc692_34c6e783",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "856a3f084e8b742629ba8a92956ce2c50fa13e8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6d1a5cc_8ddf8828",
         "filename": "rules/product_config.bzl",
         "patchSetId": 1
