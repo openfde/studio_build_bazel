@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "713b73a9_435fdedf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-16T01:49:05Z",
+      "side": 1,
+      "message": "For these two CLs:\n\nhttps://android-review.googlesource.com/c/platform/build/bazel/+/1978607 (this one)\n\nhttps://android-review.googlesource.com/c/platform/build/bazel/+/1980586\n\nwe might want to add someone more familiar with the Android signing code as a reviewer\n\ne.g. erkfel@ or mpgroover@ or nathch@",
+      "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e1d973f_df9d50c9",
         "filename": "rules/android_app_certificate.bzl",
         "patchSetId": 4
