@@ -39,6 +39,30 @@
       },
       "revId": "c9aaba87545d44392f6ff79da2876b3eb21b23ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6273aa3_d6f87c4a",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-17T21:12:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure of a good bug for this. I did a search for JNI under the Bazel buganizer label, but didn\u0027t see anything. Should I create one?",
+      "parentUuid": "d25449b1_905c2908",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "c9aaba87545d44392f6ff79da2876b3eb21b23ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
