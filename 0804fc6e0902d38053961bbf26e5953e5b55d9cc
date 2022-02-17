@@ -87,6 +87,30 @@
       },
       "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917b2e9e_18a570b5",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-17T07:53:53Z",
+      "side": 1,
+      "message": "+1 Rupert raised a good point about this being just for android_binary.debug_signing_keys. It does seem less risky to decouple the logic. \n\nHow about Plan C: create a new android_app_certificate_to_keystore internal target just before passing it to android_binary, and keep the android_app_certificate rule solely for pk8 and pem files.\n\nFor example, in android_binary.bzl:\n\n```\ndef android_binary(..):\n   ..\n   app_keystore_name \u003d name + \u0027_keystore\u0027\n   if certificate:\n       _android_app_certificate_to_keystore(app_keystore_name, certificate)\n   if certificate_string:\n       _android_app_keystore_with_default_cert(app_keystore_name, certificate_string)  \n   debug_signing_keys.append(app_keystore_name)       \n   _android_binary(\n       name \u003d name,\n       debug_signing_keys \u003d debug_signing_keys,\n       **kwargs\n   )\n```\n\n\n\nI think this would be less complex than adding a new attribute to android_app_certificate, since bp2build would need to generate the android_app_certificate dependencies of android_binary with generate_debug_keystore \u003d True.",
+      "parentUuid": "3e18ee85_d07ec461",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
