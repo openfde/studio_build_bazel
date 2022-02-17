@@ -152,6 +152,30 @@
       },
       "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54531f0a_70bd2ee8",
+        "filename": "rules/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-02-17T21:31:09Z",
+      "side": 1,
+      "message": "Philosophically, the android_app_certificate rule is supposed to mirror the Soong android_app_certificate module type, and maybe have some extra stuff\n\nSo adding extra functionality on the Bazel side is okay. But it was just a bit strange to me that the new functionality was not controllable by users (e.g. no user-settable keystore attribute, no generate_keystore attribute, hardcoded \"android\" password, etc...). \n\nIt was like we were deciding that whenever a user declared an android_app_certificate, there was a bunch of extra stuff that they implicitly wanted as well, and would never want to make changes to. That was why I suggested Plan A or Plan B. Plan C also sounds good though.",
+      "parentUuid": "153f87fe_ac7c9c11",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 47
+      },
+      "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
