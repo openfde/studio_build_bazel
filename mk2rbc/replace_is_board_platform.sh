@@ -1,6 +1,15 @@
 #! /bin/bash
 ##CL Replace is-board-platform[-in-list] with is-board-platform[-in-list]2
 ##CL
+##CL The regular is-board-platform[-in-list] functions are defined in
+##CL some product/board configuration makefiles, and sometimes also
+##CL used in Android.mk files. When the product/board configuration
+##CL is converted to starlark, the functions will no longer be defined
+##CL for the Android.mk files to use. Switch to using a version of
+##CL these functions that is defined inside the core build system
+##CL makefiles, so it will still be defined when the configuration
+##CL is in Starlark.
+##CL
 ##CL Bug: 201477826
 ##CL Test: treehugger
 declare -r files="$(grep -rlP '^[^#]*call +is-board-platform' --include '*.mk' --exclude 'utils_test.mk' --exclude 'utils_sample_usage.mk')"
