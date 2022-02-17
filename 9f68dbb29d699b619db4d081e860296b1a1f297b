@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e73b1c5_33ac7baa",
+        "filename": "rules/android_app_keystore.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-17T21:33:52Z",
+      "side": 1,
+      "message": "I guess we may want a configurable password for this as well. I could make android_binary send this instead of hardcoding here.",
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
