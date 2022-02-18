@@ -16,6 +16,24 @@
       "message": "You might also add that the new functions result is compared with empty value",
       "revId": "a3ddcf5878ad31a56e30d9fdadc84b35476fa074",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7026ea4e_8b9bbbae",
+        "filename": "mk2rbc/replace_is_board_platform.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-02-18T02:02:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fe7aab_cb3fdc15",
+      "revId": "a3ddcf5878ad31a56e30d9fdadc84b35476fa074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
