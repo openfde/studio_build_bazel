@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef97d46_68c54209",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-18T04:46:01Z",
+      "side": 1,
+      "message": "mostly nits",
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e73b1c5_33ac7baa",
@@ -200,6 +217,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13804b93_781889f7",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-18T04:46:01Z",
+      "side": 1,
+      "message": "nit: certificate_name",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e0f835c_6856140d",
         "filename": "rules/android_binary.bzl",
         "patchSetId": 14
@@ -216,6 +256,29 @@
         "startChar": 4,
         "endLine": 73,
         "endChar": 13
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b37d8c2_17fe5091",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-18T04:46:01Z",
+      "side": 1,
+      "message": "nit: \"cannot use both certificate_string and certificate attributes together, use only one of them.\"",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 69
       },
       "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -257,6 +320,30 @@
       "writtenOn": "2022-02-18T04:14:23Z",
       "side": 1,
       "message": "might be a little clearer to do \"if certificate_string\"\n\n(and maybe if you think it would be useful to add a comment like \"Note that it\u0027s an error to set both certificate and certificate_string\")",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d46e15_b3db0455",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-18T04:46:01Z",
+      "side": 1,
+      "message": "there\u0027s a check above, so this isn\u0027t needed.\n\nI think it\u0027ll be cleaner to split this into `if certificate.. elif certificate_string`",
+      "parentUuid": "114b31c7_c0815f90",
       "range": {
         "startLine": 87,
         "startChar": 8,
