@@ -107,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fc07c78_ccb70038",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:15:59Z",
+      "side": 1,
+      "message": "(i\u0027m specifically talking about the \"dir\" in the function name)",
+      "parentUuid": "eb6f1569_695b6e2e",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b4cf213_4cd31763",
         "filename": "rules/android_binary.bzl",
         "patchSetId": 14
