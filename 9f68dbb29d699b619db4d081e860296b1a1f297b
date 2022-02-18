@@ -352,6 +352,30 @@
       },
       "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646c19dd_168fb1f2",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:51:19Z",
+      "side": 1,
+      "message": "i believe that creating the android_app_keystore target is common to both cases -- it\u0027s only if the certificate is given by name only that the shim has to go finding the defaults, right?",
+      "parentUuid": "d7d46e15_b3db0455",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
