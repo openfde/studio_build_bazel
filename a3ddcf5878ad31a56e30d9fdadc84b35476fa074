@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fe7aab_cb3fdc15",
+        "filename": "mk2rbc/replace_is_board_platform.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-02-18T01:27:46Z",
+      "side": 1,
+      "message": "You might also add that the new functions result is compared with empty value",
+      "revId": "a3ddcf5878ad31a56e30d9fdadc84b35476fa074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
