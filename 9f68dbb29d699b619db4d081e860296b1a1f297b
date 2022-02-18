@@ -376,6 +376,30 @@
       },
       "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b28d1c8_40871dee",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-02-18T05:15:50Z",
+      "side": 1,
+      "message": "ah yeah, +1 on `if certificate_string`.",
+      "parentUuid": "646c19dd_168fb1f2",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
