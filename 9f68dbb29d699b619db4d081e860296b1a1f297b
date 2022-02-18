@@ -78,6 +78,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93c93ccc_f034a274",
+        "filename": "rules/android_app_keystore.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd75e09_f7e93741",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f3ce9985_a644d88d",
         "filename": "rules/android_app_keystore.bzl",
         "patchSetId": 14
@@ -146,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8476f1ef_e6b26c09",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "In this context it is always just returning a package, so I updated the function name to reflect.",
+      "parentUuid": "5fc07c78_ccb70038",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4cf213_4cd31763",
@@ -159,6 +207,30 @@
       "writtenOn": "2022-02-18T04:14:23Z",
       "side": 1,
       "message": "it would be more idiomatic to do\n\n  if default_cert:\n  \n(and above)",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34652be2_3aa5ad13",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b4cf213_4cd31763",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -192,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12937702_36a34272",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "530159bf_c814335c",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0895fa3c_0f4b811f",
@@ -205,6 +301,30 @@
       "writtenOn": "2022-02-18T04:14:23Z",
       "side": 1,
       "message": "it would be slightly more idiomatic to do:\n\n  if cert_name:\n      # if a specific certificate name is given, check the default directory\n      # for that certificate\n      certificate \u003d _default_app_certificate_dir() + \":\" + cert_name\n  else:\n      certificate \u003d _default_app_certificate()",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 70
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13da13d1_be629f6c",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0895fa3c_0f4b811f",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -238,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdca5a80_6592a515",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13804b93_781889f7",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 26
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e0f835c_6856140d",
@@ -251,6 +395,30 @@
       "writtenOn": "2022-02-18T04:14:23Z",
       "side": 1,
       "message": "would be good to document **kwargs too, e.g.:\n\n  **kwargs: Additional arguments to pass to android_binary",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ec4a3f_9ac69dea",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0f835c_6856140d",
       "range": {
         "startLine": 73,
         "startChar": 4,
@@ -284,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb340a3_2a648559",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b37d8c2_17fe5091",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 69
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc4d4063_426a802c",
@@ -297,6 +489,30 @@
       "writtenOn": "2022-02-18T04:14:23Z",
       "side": 1,
       "message": "this can be simplified to:\n\n  debug_signing_keys \u003d kwargs.pop(\"debug_signing_keys\", [])\n\n(i.e., pop can take a 2nd argument, which is the default value to use if the key is not found)",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1eafe8_f28498c1",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Ah thanks for this tip. I\u0027ll remember this!",
+      "parentUuid": "dc4d4063_426a802c",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -392,6 +608,30 @@
       "side": 1,
       "message": "ah yeah, +1 on `if certificate_string`.",
       "parentUuid": "646c19dd_168fb1f2",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04dc7cf6_cc820ea7",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b28d1c8_40871dee",
       "range": {
         "startLine": 87,
         "startChar": 8,
