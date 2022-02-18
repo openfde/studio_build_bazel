@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c76c5c4_49fc7329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-18T20:22:24Z",
+      "side": 1,
+      "message": "Can resolve this since this CL will be abandoned.",
+      "parentUuid": "713b73a9_435fdedf",
+      "revId": "0804fc6e0902d38053961bbf26e5953e5b55d9cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e1d973f_df9d50c9",
