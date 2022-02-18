@@ -16,6 +16,231 @@
       "message": "I guess we may want a configurable password for this as well. I could make android_binary send this instead of hardcoding here.",
       "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb20b90_b3740980",
+        "filename": "rules/android_app_keystore.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "i believe that for a debug key, it actually has to be \"android\".\nif it turns out i\u0027m wrong, or we need this for other reasons, can always revisit",
+      "parentUuid": "7e73b1c5_33ac7baa",
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd75e09_f7e93741",
+        "filename": "rules/android_app_keystore.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "since it\u0027s just one file you can skip the depset and use a list:\n\n  inputs \u003d [pk12_file]\n\nsimilar for the other two above",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ce9985_a644d88d",
+        "filename": "rules/android_app_keystore.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "all of this is good, but just a note, i think it also would have been acceptable to do all this in a genrule().",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6f1569_695b6e2e",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "is this returning a directory, or a bazel package?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4cf213_4cd31763",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "it would be more idiomatic to do\n\n  if default_cert:\n  \n(and above)",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530159bf_c814335c",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "kwargs is unused (and you can fit the args in one line with the def)",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0895fa3c_0f4b811f",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "it would be slightly more idiomatic to do:\n\n  if cert_name:\n      # if a specific certificate name is given, check the default directory\n      # for that certificate\n      certificate \u003d _default_app_certificate_dir() + \":\" + cert_name\n  else:\n      certificate \u003d _default_app_certificate()",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 70
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0f835c_6856140d",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "would be good to document **kwargs too, e.g.:\n\n  **kwargs: Additional arguments to pass to android_binary",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 13
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4d4063_426a802c",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "this can be simplified to:\n\n  debug_signing_keys \u003d kwargs.pop(\"debug_signing_keys\", [])\n\n(i.e., pop can take a 2nd argument, which is the default value to use if the key is not found)",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 40
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114b31c7_c0815f90",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "might be a little clearer to do \"if certificate_string\"\n\n(and maybe if you think it would be useful to add a comment like \"Note that it\u0027s an error to set both certificate and certificate_string\")",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "9f68dbb29d699b619db4d081e860296b1a1f297b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

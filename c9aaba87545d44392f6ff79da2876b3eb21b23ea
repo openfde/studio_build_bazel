@@ -87,6 +87,23 @@
       },
       "revId": "c9aaba87545d44392f6ff79da2876b3eb21b23ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ef9458_ef2f48c5",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1714053
+      },
+      "writtenOn": "2022-02-18T04:14:23Z",
+      "side": 1,
+      "message": "might want to put this into its own directory, \"rules/android/android_binary.bzl\", and move android_app_certificate.bzl there too (though probably in a separate change). There will probably be other rules that we\u0027ll need to write (e.g. wrappers for android_library, etc)",
+      "revId": "c9aaba87545d44392f6ff79da2876b3eb21b23ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
