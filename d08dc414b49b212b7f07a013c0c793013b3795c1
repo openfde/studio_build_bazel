@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed082b1_67d0718f",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a708070_d2d63bae",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36620939_657c02f8",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "line wrap is a little strange",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3a0ba9_d7c7a1da",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36620939_657c02f8",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "284f74ff_41add991",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Removed redundant and/or unused fields",
+      "parentUuid": "ee50204e_c9759f98",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3736e5c_bc8a5354",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "mark private with underscore or document",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76220df_b8e5f29f",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3736e5c_bc8a5354",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e08c5e7_0ca98544",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbee7048_de8833e8",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da2731d_186d111a",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "mark private with underscore or document",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d80cf9_4a1492b5",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da2731d_186d111a",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +245,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e626fef3_e144784a",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "I have rewritten this pretty significantly:\n- I have removed the tag-ignored-dependencies because I no longer really have a use case for them.\n- I have changed the traversal of the dependency tree to be post-order\n- Following your recommendation I am creating an entry in the map for each module in the tree, and by building the map from the leaves I can reuse and merge the  results as I go up the tree.\n- filtering by module type is now a post-processing step.",
+      "parentUuid": "a46a0e51_b161d755",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a24209_9b155fdb",
@@ -150,6 +276,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "likewise line wrap issues -- and the first line of this documentation is not really in the spirit of python doc; it\u0027s supposed to be a brief summary separate from the greater description",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "820771bd_e964db1f",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a24209_9b155fdb",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -171,6 +315,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c93e34_4a42c895",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "280de7af_b89b9db4",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5792517a_599c74f5",
@@ -184,6 +346,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "Comment as to why we\u0027re doing this?",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c9f15f_ae289b2e",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5792517a_599c74f5",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -207,6 +387,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07591494_879df740",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure about all of them, I\u0027ve just moved this over from bp2build-progress.py (this is not really new code), the defaults seem ok to ignore since they\u0027re expanded into module info that depend on them, the rest I\u0027m only assuming is not useful information for progress tracking?",
+      "parentUuid": "7c68d22f_e64de766",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec0aed5b_e98fbf64",
         "filename": "scripts/bp2build-progress/dependency_analysis.py",
         "patchSetId": 14
@@ -218,6 +416,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "Make private with underscore or document (same for other functions in this file)",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e6343f_e4a909fe",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0aed5b_e98fbf64",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -235,6 +451,24 @@
       "writtenOn": "2022-02-11T17:03:48Z",
       "side": 1,
       "message": "Consider splitting this into two functions, given that each branch is completely separate. In essence, avoid:\n\n```\ndef f(some_bool):\n  if some_bool:\n    # Lots of implementation 1\n  else:\n    # Lots of implementation 2\n```",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c087df_1579d1b3",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "I\u0027ve reworked the functions and their naming herein, I think the groupings are more logical (at the cost of 2 calls to soong_ui instead of 1 in bp2build-progress.py). Let me know what you think",
+      "parentUuid": "97c0cd75_4149d843",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -301,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "871a631e_9c7de7df",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-02-22T14:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2506d01a_77384dbf",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 58
+      },
+      "revId": "273939fdbcef4a2266f4072d10e33455982c01a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde68cd8_6b5cf048",
