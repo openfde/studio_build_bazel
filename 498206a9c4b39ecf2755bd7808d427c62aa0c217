@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e991e006_1bf3d0dc",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-23T22:29:41Z",
+      "side": 1,
+      "message": "If it helps, I\u0027d like to update b/207489266 to reference the new line of the TODO",
+      "revId": "498206a9c4b39ecf2755bd7808d427c62aa0c217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
