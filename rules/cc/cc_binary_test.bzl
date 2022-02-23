@@ -180,6 +180,79 @@ def _cc_binary_strip_all():
 
     return test_name
 
+def _cc_binary_suffix_test(ctx):
+    mnemonic = "Symlink"
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+    mnemonics = [a.mnemonic for a in actions]
+    suffix_actions = [a for a in actions if a.mnemonic == mnemonic]
+    suffix = ctx.attr.suffix
+
+    # suffix may legitimately be empty, so just check that we get 1 or 0 actions
+    if len(suffix_actions) == 1:
+        act = suffix_actions[0]
+        outputs = act.outputs.to_list()
+        asserts.true(
+            env,
+            len(outputs) == 1,
+            "Expected only 1 output file; got %s" % outputs,
+        )
+        out = outputs[0].path
+        asserts.true(
+            env,
+            out.endswith(suffix),
+            "Expected for action %s to end in `%s`, but was `%s`" % (mnemonic, suffix, out),
+        )
+    else:
+        asserts.true(
+            env,
+            len(suffix_actions) == 0,
+            "Expected there to be no actions with mnemonic `%s` in `%s`" % (mnemonic, actions),
+        )
+
+    return analysistest.end(env)
+
+cc_binary_suffix_test = analysistest.make(
+    _cc_binary_suffix_test,
+    attrs = {"suffix": attr.string()},
+)
+
+def _cc_binary_suffix():
+    name = "cc_binary_suffix"
+    test_name = name + "_test"
+    suffix = "-suf"
+
+    cc_binary(
+        name,
+        srcs = ["src.cc"],
+        tags = ["manual"],
+        suffix = suffix,
+    )
+    cc_binary_suffix_test(
+        name = test_name,
+        target_under_test = name,
+        suffix = suffix,
+    )
+    return test_name
+
+def _cc_binary_empty_suffix():
+    name = "cc_binary_empty_suffix"
+    test_name = name + "_test"
+    suffix = ""
+
+    cc_binary(
+        name,
+        srcs = ["src.cc"],
+        tags = ["manual"],
+        suffix = suffix,
+    )
+    cc_binary_suffix_test(
+        name = test_name,
+        target_under_test = name,
+        suffix = suffix,
+    )
+    return test_name
+
 def cc_binary_test_suite(name):
     native.test_suite(
         name = name,
@@ -189,5 +262,7 @@ def cc_binary_test_suite(name):
             _cc_binary_strip_keep_symbols_and_debug_frame(),
             _cc_binary_strip_keep_symbols_list(),
             _cc_binary_strip_all(),
+            _cc_binary_suffix(),
+            _cc_binary_empty_suffix(),
         ],
     )
