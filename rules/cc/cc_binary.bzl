@@ -21,6 +21,7 @@ load(":stripped_cc_common.bzl", "stripped_binary")
 
 def cc_binary(
         name,
+        suffix = "",
         dynamic_deps = [],
         srcs = [],
         srcs_c = [],
@@ -49,6 +50,7 @@ def cc_binary(
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
 
+    name = name + suffix
     root_name = name + "_root"
     unstripped_name = name + "_unstripped"
 
@@ -88,6 +90,7 @@ def cc_binary(
     # the static-variant srcs are different than the shared-variant srcs.
     cc_library_static(
         name = root_name,
+        #suffix = suffix, # We suffixed locally
         absolute_includes = absolute_includes,
         alwayslink = True,
         asflags = asflags,
@@ -124,7 +127,6 @@ def cc_binary(
         target_compatible_with = target_compatible_with,
         **kwargs
     )
-
     stripped_binary(
         name = name,
         src = unstripped_name,
