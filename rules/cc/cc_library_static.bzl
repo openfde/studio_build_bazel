@@ -31,6 +31,7 @@ CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
 def cc_library_static(
         name,
+        suffix = "",
         deps = [],
         implementation_deps = [],
         dynamic_deps = [],
@@ -177,6 +178,7 @@ def cc_library_static(
     # Root target to handle combining of the providers of the language-specific targets.
     _cc_library_combiner(
         name = name,
+        suffix = suffix,  # We suffixed locally
         deps = [cpp_name, c_name, asm_name] + whole_archive_deps + implementation_whole_archive_deps,
         target_compatible_with = target_compatible_with,
     )
@@ -218,7 +220,8 @@ def _cc_library_combiner_impl(ctx):
         unsupported_features = ctx.disabled_features + ["linker_flags"],
     )
 
-    output_file = ctx.actions.declare_file("lib" + ctx.label.name + ".a")
+    filename = ctx.label.name + ctx.attr.suffix
+    output_file = ctx.actions.declare_file("lib" + filename + ".a")
     linker_input = cc_common.create_linker_input(
         owner = ctx.label,
         libraries = depset(direct = [
@@ -282,6 +285,7 @@ def _cc_library_combiner_impl(ctx):
 _cc_library_combiner = rule(
     implementation = _cc_library_combiner_impl,
     attrs = {
+        "suffix": attr.string(),  # We suffix locally
         "deps": attr.label_list(providers = [CcInfo]),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
