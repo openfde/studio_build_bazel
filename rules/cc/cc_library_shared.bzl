@@ -17,6 +17,8 @@ limitations under the License.
 load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
+    "dbg",
+    "dbg_",
     "disable_crt_link",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
@@ -35,6 +37,7 @@ CcSharedLibraryInfo = _CcSharedLibraryInfo
 
 def cc_library_shared(
         name,
+        suffix = "",
         # Common arguments between shared_root and the shared library
         features = [],
         dynamic_deps = [],
@@ -82,10 +85,29 @@ def cc_library_shared(
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
+    #name = name + suffix
     shared_root_name = name + "_root"
     unstripped_name = name + "_unstripped"
     stripped_name = name + "_stripped"
     toc_name = name + "_toc"
+
+    so_custom = soname and len(soname) > 1
+    if not so_custom:
+        soname = name + suffix + ".so"
+    elif len(suffix) > 0:
+        soname += suffix
+    if suffix and not soname.endswith(suffix) and not soname.endswith(suffix + ".so"):
+        print("WARNING: soname for " + name +
+              " that doesn't have the provided suffix:\n" +
+              "`" + suffix + "`: " + soname)
+    so_str = " " + ("so: " + soname + ")" if so_custom else "(so=)")
+    dbg_("cc_shared " + name + so_str, suffix)
+
+    if use_version_lib:
+        pass
+
+    #    libbuildversionLabel = "//build/soong/cc/libbuildversion:libbuildversion"
+    #    whole_archive_deps = whole_archive_deps + [libbuildversionLabel]
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
@@ -106,6 +128,7 @@ def cc_library_shared(
     # the static-variant srcs are different than the shared-variant srcs.
     cc_library_static(
         name = shared_root_name,
+        suffix = suffix,  # We suffixed locally
         hdrs = hdrs,
         srcs = srcs,
         srcs_c = srcs_c,
@@ -160,10 +183,7 @@ def cc_library_shared(
         stl_shared,
     )
 
-    if len(soname) == 0:
-        soname = name + ".so"
     soname_flag = "-Wl,-soname," + soname
-
     cc_shared_library(
         name = unstripped_name,
         user_link_flags = linkopts + [soname_flag],
@@ -222,6 +242,7 @@ def cc_library_shared(
             stubs_library_name = "_".join([name, version, "stubs"])
             cc_stub_library_shared(
                 name = stubs_library_name,
+                #suffix = suffix,
                 stubs_symbol_file = stubs_symbol_file,
                 version = version,
                 target_compatible_with = target_compatible_with,
@@ -231,6 +252,7 @@ def cc_library_shared(
 
     _cc_library_shared_proxy(
         name = name,
+        suffix = suffix,
         shared = stripped_name,
         root = shared_root_name,
         table_of_contents = toc_name,
@@ -244,6 +266,8 @@ def cc_library_shared(
 # providers as a cc_library_shared, with the addition of a CcStubInfo
 # containing metadata files and versions of the stub library.
 def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_with, features):
+    dbg("cc_stub_shared " + name)
+
     # Call ndkstubgen to generate the stub.c source file from a .map.txt file. These
     # are accessible in the CcStubInfo provider of this target.
     cc_stub_gen(
@@ -256,22 +280,23 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
     # The static library at the root of the stub shared library.
     cc_library_static(
         name = name + "_root",
+        #suffix = suffix,  # Our sole caller suffixed locally
         srcs_c = [name + "_files"],  # compile the stub.c file
-        features = disable_crt_link(features) + \
-            [
-                # Enable the stub library compile flags
-                "stub_library",
-                # Disable all include-related features to avoid including any headers
-                # that may cause conflicting type errors with the symbols in the
-                # generated stubs source code.
-                #  e.g.
-                #  double acos(double); // in header
-                #  void acos() {} // in the generated source code
-                # See https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=942-946;drc=d8a72d7dc91b2122b7b10b47b80cf2f7c65f9049
-                "-toolchain_include_directories",
-                "-includes",
-                "-include_paths",
-            ],
+        features = disable_crt_link(features) +
+                   [
+                       # Enable the stub library compile flags
+                       "stub_library",
+                       # Disable all include-related features to avoid including any headers
+                       # that may cause conflicting type errors with the symbols in the
+                       # generated stubs source code.
+                       #  e.g.
+                       #  double acos(double); // in header
+                       #  void acos() {} // in the generated source code
+                       # See https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=942-946;drc=d8a72d7dc91b2122b7b10b47b80cf2f7c65f9049
+                       "-toolchain_include_directories",
+                       "-includes",
+                       "-include_paths",
+                   ],
         target_compatible_with = target_compatible_with,
         stl = "none",
         system_dynamic_deps = [],
@@ -281,6 +306,7 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
     # no deps, and doesn't link against crt.
     cc_shared_library(
         name = name + "_so",
+        #suffix = suffix,  # Our sole caller suffixed locally
         roots = [name + "_root"],
         features = disable_crt_link(features),
         target_compatible_with = target_compatible_with,
@@ -289,6 +315,7 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
     # Create a target with CcSharedLibraryInfo and CcStubInfo providers.
     _cc_stub_library_shared(
         name = name,
+        #suffix = suffix,
         stub_target = name + "_files",
         library_target = name + "_so",
     )
@@ -304,6 +331,7 @@ _cc_stub_library_shared = rule(
     implementation = _cc_stub_library_shared_impl,
     doc = "Top level rule to merge CcStubInfo and CcSharedLibraryInfo into a single target",
     attrs = {
+        #"suffix": attr.string(),
         "stub_target": attr.label(mandatory = True),
         "library_target": attr.label(mandatory = True),
     },
@@ -369,6 +397,9 @@ def _cc_library_shared_proxy_impl(ctx):
         }
         stub_library_infos.append(providers)
 
+    suffix = ctx.attr.suffix
+    dbg_(str(shared_lib), suffix)
+
     return [
         DefaultInfo(
             files = depset(direct = files),
@@ -394,6 +425,7 @@ _cc_library_shared_proxy = rule(
             providers = [CcTocInfo],
         ),
         "stub_shared_libraries": attr.label_list(providers = [CcStubInfo, CcSharedLibraryInfo]),
+        "suffix": attr.string(),  # We suffix locally
     },
     fragments = ["cpp"],
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
