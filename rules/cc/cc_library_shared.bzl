@@ -33,6 +33,7 @@ CcTocInfo = _CcTocInfo
 
 def cc_library_shared(
         name,
+        suffix = "",
         # Common arguments between shared_root and the shared library
         features = [],
         dynamic_deps = [],
@@ -163,8 +164,11 @@ def cc_library_shared(
         stl.shared,
     )
 
-    if len(soname) == 0:
-        soname = name + ".so"
+    so_custom = soname and len(soname) > 0
+    if not so_custom:
+        soname = name + suffix + ".so"
+    elif suffix:
+        soname += suffix
     soname_flag = "-Wl,-soname," + soname
 
     native.cc_shared_library(
