@@ -180,6 +180,98 @@ def _cc_binary_strip_all():
 
     return test_name
 
+def _cc_binary_suffix_test_impl(ctx):
+    # Mnemonics by which to identify our action of interest, in order of preference
+    mnemonics = ["CcStrip", "Symlink"]
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+    actions_by_mnemonic = {a.mnemonic: a for a in actions if a.mnemonic in mnemonics}
+    mnemonic = None
+    for m in mnemonics:
+        if m in actions_by_mnemonic:
+            mnemonic = m
+            break
+    act = actions_by_mnemonic[mnemonic] if mnemonic != None else None
+    suffix = ctx.attr.suffix
+
+    # suffix may legitimately be empty, so just check that we get 1 or 0 actions
+    if act == None:
+        asserts.true(
+            env,
+            len(suffix) == 0,
+            "Expected there to be no suffix in action with mnemonic `%s` of `%s`" % (mnemonic, actions),
+        )
+    else:
+        out = act.outputs.to_list()[0].path
+        asserts.true(
+            env,
+            out.endswith(suffix),
+            "Expected for action %s's output to end in `%s`, but was `%s`" % (mnemonic, suffix, out),
+        )
+
+    return analysistest.end(env)
+
+cc_binary_suffix_test = analysistest.make(
+    _cc_binary_suffix_test_impl,
+    attrs = {"suffix": attr.string()},
+)
+
+def _cc_binary_suffix():
+    name = "cc_binary_suffix"
+    test_name = name + "_test"
+    suffix = "-suf"
+
+    cc_binary(
+        name,
+        srcs = ["src.cc"],
+        tags = ["manual"],
+        suffix = suffix,
+    )
+    cc_binary_suffix_test(
+        name = test_name,
+        target_under_test = name,
+        suffix = suffix,
+    )
+    return test_name
+
+def _cc_binary_empty_suffix():
+    name = "cc_binary_empty_suffix"
+    test_name = name + "_test"
+    suffix = ""
+
+    cc_binary(
+        name,
+        srcs = ["src.cc"],
+        tags = ["manual"],
+        suffix = suffix,
+    )
+    cc_binary_suffix_test(
+        name = test_name,
+        target_under_test = name,
+        suffix = suffix,
+    )
+    return test_name
+
+# Test with strip=true so we get the alternate action generation code path
+def _cc_binary_suffix_strip():
+    name = "cc_binary_suffix_strip"
+    test_name = name + "_test"
+    suffix = "-suf"
+
+    cc_binary(
+        name,
+        srcs = ["src.cc"],
+        tags = ["manual"],
+        suffix = suffix,
+        strip = {"all": True},
+    )
+    cc_binary_suffix_test(
+        name = test_name,
+        target_under_test = name,
+        suffix = suffix,
+    )
+    return test_name
+
 def cc_binary_test_suite(name):
     native.test_suite(
         name = name,
@@ -189,5 +281,8 @@ def cc_binary_test_suite(name):
             _cc_binary_strip_keep_symbols_and_debug_frame(),
             _cc_binary_strip_keep_symbols_list(),
             _cc_binary_strip_all(),
+            _cc_binary_suffix(),
+            _cc_binary_empty_suffix(),
+            _cc_binary_suffix_strip(),
         ],
     )
