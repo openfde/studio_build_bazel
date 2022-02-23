@@ -96,25 +96,24 @@ def create_ccinfo_for_includes(
 
     return CcInfo(compilation_context = combined_info.compilation_context)
 
-
 def is_external_directory(package_name):
-  if package_name.startswith('external'):
-    return True
-  if package_name.startswith('hardware'):
-    paths = package_name.split("/")
-    if len(paths) < 2:
-      return True
-    secondary_path = paths[1]
-    if secondary_path in ["google", "interfaces", "ril"]:
-      return True
-    return secondary_path.startswith("libhardware")
-  if package_name.startswith("vendor"):
-    paths = package_name.split("/")
-    if len(paths) < 2:
-      return True
-    secondary_path = paths[1]
-    return secondary_path.contains("google")
-  return False
+    if package_name.startswith("external"):
+        return True
+    if package_name.startswith("hardware"):
+        paths = package_name.split("/")
+        if len(paths) < 2:
+            return True
+        secondary_path = paths[1]
+        if secondary_path in ["google", "interfaces", "ril"]:
+            return True
+        return secondary_path.startswith("libhardware")
+    if package_name.startswith("vendor"):
+        paths = package_name.split("/")
+        if len(paths) < 2:
+            return True
+        secondary_path = paths[1]
+        return secondary_path.contains("google")
+    return False
 
 def parse_sdk_version(version):
     future_version = "10000"
@@ -125,8 +124,18 @@ def parse_sdk_version(version):
         return version
     elif version in api_levels.keys():
         return str(api_levels[version])
-    # We need to handle this case properly later
+        # We need to handle this case properly later
+
     elif version == "apex_inherit":
         return future_version
     else:
         fail("Unknown sdk version: %s" % (version))
+
+def dbg(s):
+    print("\n\t@@@@@@@@@@@@@@@@" + s)
+
+def dbg_(name, suffix):
+    if suffix:
+        dbg(name + " SUFFIX: " + suffix)
+    else:
+        dbg(name + " ZUFFIX")

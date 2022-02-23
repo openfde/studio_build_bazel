@@ -17,6 +17,8 @@ limitations under the License.
 load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
+    "dbg",
+    "dbg_",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
     "system_static_deps_defaults",
@@ -28,6 +30,7 @@ load(":versioned_cc_common.bzl", "versioned_binary")
 
 def cc_binary(
         name,
+        suffix = "",
         dynamic_deps = [],
         srcs = [],
         srcs_c = [],
@@ -59,6 +62,8 @@ def cc_binary(
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
 
+    #name = name + suffix
+    dbg_("cc_binary " + name, suffix)
     root_name = name + "_root"
     unstripped_name = name + "_unstripped"
 
@@ -104,6 +109,7 @@ def cc_binary(
     # the static-variant srcs are different than the shared-variant srcs.
     cc_library_static(
         name = root_name,
+        suffix = suffix,  # We suffixed locally
         absolute_includes = absolute_includes,
         alwayslink = True,
         asflags = asflags,
@@ -154,4 +160,3 @@ def cc_binary(
         src = versioned_name,
         target_compatible_with = target_compatible_with,
     )
-
