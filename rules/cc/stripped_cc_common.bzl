@@ -174,7 +174,7 @@ def _stripped_binary_impl(ctx):
         StrippedCcBinaryInfo(),  # a marker for dependents
     ]
 
-    out_file = _stripped_impl(ctx)
+    out_file = _stripped_impl(ctx, extension = ctx.attr.suffix)
 
     return [
         DefaultInfo(
@@ -192,6 +192,7 @@ stripped_binary = rule(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
         ),
+        suffix = attr.string(),
     ),
     executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
