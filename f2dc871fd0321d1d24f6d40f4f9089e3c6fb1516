@@ -177,6 +177,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3764452_6f242953",
+        "filename": "rules/android_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-02-23T15:41:48Z",
+      "side": 1,
+      "message": "I did a quick search using Romain\u0027s SQL upload of the json-module-graph, and it looks like there are no variants of the Certificate property for an `android_app` or `android_app_certificate`, so I think we can skip handling configurable certs for now.",
+      "parentUuid": "fd8aeb77_7ccf9566",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "f2dc871fd0321d1d24f6d40f4f9089e3c6fb1516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4908e4f2_863a4954",
