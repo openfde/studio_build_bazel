@@ -174,7 +174,7 @@ def _stripped_binary_impl(ctx):
         StrippedCcBinaryInfo(),  # a marker for dependents
     ]
 
-    out_file = _stripped_impl(ctx)
+    out_file = _stripped_impl(ctx, extension = ctx.attr.suffix)
 
     return [
         DefaultInfo(
@@ -188,6 +188,7 @@ stripped_binary = rule(
     attrs = dict(
         common_attrs,
         src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
+        suffix = attr.string(),
     ),
     executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
