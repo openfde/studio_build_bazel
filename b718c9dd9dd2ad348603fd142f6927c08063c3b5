@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd08132_34f7ac2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-24T16:19:21Z",
+      "side": 1,
+      "message": "Likely drop this CL and just have one doing the `prebuilt_{etc,file}` rename (or morph this one into that)",
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ecd1377_6b460bde",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-24T14:08:13Z",
       "side": 1,
       "message": "this is now unused.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aec9f301_71938f4f",
+        "filename": "rules/prebuilt_etc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-24T16:19:21Z",
+      "side": 1,
+      "message": "Had kept for discussion, but silly idea given we\u0027d see the diff. Removed.",
+      "parentUuid": "5ecd1377_6b460bde",
       "range": {
         "startLine": 21,
         "startChar": 0,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc1d587_561bc2fa",
+        "filename": "rules/prebuilt_etc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-24T16:19:21Z",
+      "side": 1,
+      "message": "Was intended to document for (potential) discussion. Removed.",
+      "parentUuid": "dacf2cfd_f3f2c4c9",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c014908c_ba47990b",
@@ -60,6 +125,30 @@
       "writtenOn": "2022-02-24T14:08:13Z",
       "side": 1,
       "message": "given that git doesn\u0027t have a \"copy\" concept, in order to keep history, it would be preferable to instead move prebuilt_etc --\u003e prebuilt_file in a single CL",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ef0e81_cb0c33d2",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-24T16:19:21Z",
+      "side": 1,
+      "message": "That\u0027s what I was initially doing, but it would leave the result unbuildable. If that\u0027s fine, I\u0027ll split the rename out and probably abandon this change in favor of directly rewriting prebuilt_file in aosp/1980706",
+      "parentUuid": "c014908c_ba47990b",
       "range": {
         "startLine": 1,
         "startChar": 0,
