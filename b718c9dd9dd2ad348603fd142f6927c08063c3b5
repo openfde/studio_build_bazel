@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecd1377_6b460bde",
+        "filename": "rules/prebuilt_etc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-24T14:08:13Z",
+      "side": 1,
+      "message": "this is now unused.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dacf2cfd_f3f2c4c9",
+        "filename": "rules/prebuilt_etc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-24T14:08:13Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c014908c_ba47990b",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-24T14:08:13Z",
+      "side": 1,
+      "message": "given that git doesn\u0027t have a \"copy\" concept, in order to keep history, it would be preferable to instead move prebuilt_etc --\u003e prebuilt_file in a single CL",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
