@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58525f98_2b22c943",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-28T19:45:03Z",
+      "side": 1,
+      "message": "https://bazel.build/rules/lib/attr#label and https://bazel.build/docs/configurable-attributes are good resources here.\n\nAny type checking on an attribute will be done by Bazel. (e.g. here that src is either a label or a select statement that resolves to label in the current configuration)\n\nIn addition, since src is marked as mandatory, users have to specify a src, which is checked:\n* https://github.com/bazelbuild/bazel/blob/f0cadba61c373f1c2e3fcdb985bd7976dedefa83/src/main/java/com/google/devtools/build/lib/packages/RuleClass.java#L2274\n\nthere is also checking that if the value is configurable (a select) that it resolves to a non-None value:\n* https://github.com/bazelbuild/bazel/blob/f0cadba61c373f1c2e3fcdb985bd7976dedefa83/src/main/java/com/google/devtools/build/lib/packages/ConfiguredAttributeMapper.java#L144\n\nAt analysis time (when _prebuilt_file_rule_impl will run), label will be replaced by a target and any selects will have been resolved.",
+      "parentUuid": "fa760ea7_5103461d",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a66f4416_fa35c52b",
         "filename": "rules/prebuilt_file.bzl",
         "patchSetId": 11
