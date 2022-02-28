@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa760ea7_5103461d",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-02-28T16:33:39Z",
+      "side": 1,
+      "message": "At the macro level, I have to pass `select`s opaquely, hence checking (and doing e.g. non-empty validation) in `norm_src_file`. Should I be handling `select`s somewhere else?",
+      "parentUuid": "9110e788_9196027a",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a66f4416_fa35c52b",
         "filename": "rules/prebuilt_file.bzl",
         "patchSetId": 11
