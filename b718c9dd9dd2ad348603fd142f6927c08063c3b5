@@ -157,6 +157,30 @@
       },
       "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f103be1e_9fcec66c",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-02-28T13:29:56Z",
+      "side": 1,
+      "message": "We don\u0027t want to have a cl that puts us in an unbuildable state. go/small-cls has some good advice in writing small CLs:\n\n* The system will continue to work well for its users and for the developers after the CL is checked in.\n* The CL is not so small that its implications are difficult to understand.\n* Don\u0027t break the build",
+      "parentUuid": "d3ef0e81_cb0c33d2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
