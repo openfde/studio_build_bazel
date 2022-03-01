@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1aa94d_f9cfd900",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-01T19:49:55Z",
+      "side": 1,
+      "message": "LGTM, with some stylistic nits",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd5bc9e_fd232151",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-01T19:49:55Z",
+      "side": 1,
+      "message": "How about just calling module_stack.pop() here, and not in either of the places below?",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c23d31_0a081b14",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-01T19:49:55Z",
+      "side": 1,
+      "message": "How about we set `module_type_info \u003d _ModuleTypeInfo(...)` and update all of its underlying values before we set it to type_infos[module_name]? That way we need not keep accessing type_infos[module_name] below. Should improve clarity",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
