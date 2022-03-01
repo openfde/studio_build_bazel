@@ -1,7 +1,7 @@
 # CMD: Returns the names of properties used by $arg
 
 [.[] |
-  select (.Name == $arg) |
+  select (any($arglist[] == .Name; .)) |
   .Module.Android.SetProperties |
   map(.Name)] |
   flatten | unique | sort

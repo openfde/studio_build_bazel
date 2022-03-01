@@ -41,14 +41,14 @@ GRAPH="$2"
 
 if [[ "$#" -gt 2 ]]; then
   ARG="$3"
+  # append all arguments including $ARG to a JSON list for parsing
+  OTHER_ARGS="${@:3}"
+  COMMA_SEP_ARGS="${OTHER_ARGS// /"\",\""}"
+  ARGLIST="[\"${COMMA_SEP_ARGS}\"]"
+  echo $ARGLIST
 else
   ARG=""
+  ARGLIST="[]"
 fi
 
-if [[ "$#" -gt 3 ]]; then
-  ARG2="$4"
-else
-  ARG2=""
-fi
-
-jq $JQARGS -L "$LIBDIR" -f "$LIBDIR/$COMMAND".jq "$GRAPH" --arg arg "$ARG" --arg arg2 "$ARG2"
+jq $JQARGS -L "$LIBDIR" -f "$LIBDIR/$COMMAND".jq "$GRAPH" --arg arg "$ARG" --argjson arglist "$ARGLIST"

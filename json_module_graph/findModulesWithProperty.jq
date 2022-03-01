@@ -7,7 +7,7 @@ def hasPropertyWithName($a):
 ;
 
 [.[] |
-select(.Type == $arg) |
+select(.Type == $arglist | .[0]) |
 select(.Module.Android.SetProperties |
-    hasPropertyWithName($arg2)) |
+    hasPropertyWithName($arglist | .[1])) |
 .Name] | unique | sort | .[]
