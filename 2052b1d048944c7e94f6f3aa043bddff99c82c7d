@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86bcb16_04c62ec6",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-01T20:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58525f98_2b22c943",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a66f4416_fa35c52b",
@@ -85,6 +109,30 @@
       "writtenOn": "2022-02-28T13:31:19Z",
       "side": 1,
       "message": "let\u0027s keep any directory checking in the rule implementation, the macro is primarily to be able to drop unused params at this time.\n\nAs mentioned in the bug, we should also do validation that dir is an expected value, e.g. starts with etc, usr/share, and so on.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8232a064_3e545241",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-01T20:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a66f4416_fa35c52b",
       "range": {
         "startLine": 88,
         "startChar": 0,
