@@ -15,7 +15,7 @@ limitations under the License.
 """
 
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
-load(":cc_library_common.bzl", "is_external_directory", "get_includes_paths","system_dynamic_deps_defaults")
+load(":cc_library_common.bzl", "get_includes_paths", "is_external_directory", "system_dynamic_deps_defaults")
 load(":cc_constants.bzl", "constants")
 load(":stl.bzl", "static_stl_deps")
 
@@ -55,19 +55,19 @@ def _cc_object_impl(ctx):
 
     extra_features = []
     extra_disabled_features = [
-            "disable_pack_relocations",
-            "dynamic_executable",
-            "dynamic_linker",
-            "linker_flags",
-            "no_undefined_symbols",
-            "pack_dynamic_relocations",
-            "strip_debug_symbols",
-            # TODO(cparsons): Look into disabling this feature for nocrt toolchain?
-            "use_libcrt",
-        ]
+        "disable_pack_relocations",
+        "dynamic_executable",
+        "dynamic_linker",
+        "linker_flags",
+        "no_undefined_symbols",
+        "pack_dynamic_relocations",
+        "strip_debug_symbols",
+        # TODO(cparsons): Look into disabling this feature for nocrt toolchain?
+        "use_libcrt",
+    ]
     if is_external_directory(ctx.label.package):
-      extra_disabled_features.append("non_external_compiler_flags")
-      extra_features.append("external_compiler_flags")
+        extra_disabled_features.append("non_external_compiler_flags")
+        extra_features.append("external_compiler_flags")
 
     feature_configuration = cc_common.configure_features(
         ctx = ctx,
@@ -186,6 +186,8 @@ def cc_object(
         native_bridge_supported = False,  # TODO: not supported yet.
         stl = "",
         system_dynamic_deps = None,
+        sdk_version = "",
+        min_sdk_version = "",
         **kwargs):
     "Build macro to correspond with the cc_object Soong module."
 
