@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6820ae6_34d01388",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 109
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d9c924_74637cf0",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd1256c_4a68000f",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2095a52_0dd2f825",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Could you add some docs for the new rule and especially mention that it has no direct equivalent to a Soong module type ?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 17
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd959d43_3f603ccd",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 76
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c97b70e_10bbe716",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Why do we need apex_aab and _apex_aab? Could we just have apex_aab ?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 61
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dda5a07_db88fdde",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Maybe we should have an expected diff file instead, like we do for the apex diff tests?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95543ada_988268a7",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22857da7_bedc919e",
+        "filename": "vendor/google/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Delete?",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05775024_4b38334f",
+        "filename": "vendor/google/build_mainline_modules.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-02T23:31:13Z",
+      "side": 1,
+      "message": "Could use tools/bazel which is symlinked there",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
