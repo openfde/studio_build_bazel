@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80ce232_d4f73d70",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-02T19:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589a1248_9dd04bba",
+      "revId": "8f843e040c5d1f5c16d476bc31e7ecc8cb391964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ade303cb_359a0f4c",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-01T21:19:32Z",
       "side": 1,
       "message": "Shorten this to:\n\n```\nif len(ctx.files.src) !\u003d 1:\n  # TODO(b/217908237): workaround for allow_single_file\n  fail(...)\nreturn [\n  PrebuiltFileInfo(\n    src \u003d ctx.files.src[0],\n    ...\n```\n\nOr is there a reason to support ctx.files.src being None? (Is this also needed for b/217908237 ?",
+      "revId": "8f843e040c5d1f5c16d476bc31e7ecc8cb391964",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa4d2c85_663ddda0",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-02T19:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ade303cb_359a0f4c",
       "revId": "8f843e040c5d1f5c16d476bc31e7ecc8cb391964",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
