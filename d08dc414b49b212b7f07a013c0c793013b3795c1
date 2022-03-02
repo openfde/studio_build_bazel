@@ -489,6 +489,24 @@
       "parentUuid": "97c0cd75_4149d843",
       "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e9db79_6768be08",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-03-02T21:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c087df_1579d1b3",
+      "revId": "d08dc414b49b212b7f07a013c0c793013b3795c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

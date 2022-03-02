@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba266a8b_aec49b6d",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-03-02T21:14:16Z",
+      "side": 1,
+      "message": "If I call pop() here, I will need to re-add the module to module_stack before continuing on line 121, the post-order traversal requires that I check if all children have been traversed before popping.",
+      "parentUuid": "bbd5bc9e_fd232151",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c23d31_0a081b14",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-01T19:49:55Z",
       "side": 1,
       "message": "How about we set `module_type_info \u003d _ModuleTypeInfo(...)` and update all of its underlying values before we set it to type_infos[module_name]? That way we need not keep accessing type_infos[module_name] below. Should improve clarity",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc7ca03_73b41666",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-03-02T21:14:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c23d31_0a081b14",
       "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
