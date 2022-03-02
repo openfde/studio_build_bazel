@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d542e7_95a62978",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-02T20:01:40Z",
+      "side": 1,
+      "message": "nit: \"//build/.../variants:\" is repeated",
+      "revId": "a0b54dd5ee3718b1e4b17be619d664d255de95e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
