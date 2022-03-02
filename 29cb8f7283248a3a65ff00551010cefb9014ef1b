@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d548ce_d9e96c2c",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-02T21:57:03Z",
+      "side": 1,
+      "message": "Ah, yes you are right :)\n\nWhile this code works, I think post order traversal lends itself to recursive handling instead of iterative handling. We could make the base case \"should_ignore or has_been_visited\", in which case it immediately returns. Otherwise, it recursively calls its deps, and then does work afterwards.\n\nI leave it up to you. I think the code might be a little clearer, but this might be more of a stylistic choice not worth churning on 😊",
+      "parentUuid": "ba266a8b_aec49b6d",
+      "revId": "29cb8f7283248a3a65ff00551010cefb9014ef1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c23d31_0a081b14",
