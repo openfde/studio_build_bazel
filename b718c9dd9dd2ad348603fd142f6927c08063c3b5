@@ -181,6 +181,30 @@
       },
       "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d0f28c_0c7ba4f4",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-02T19:06:23Z",
+      "side": 1,
+      "message": "I reworked this to be an obvious rename paired with filename corrections in aosp/2002752",
+      "parentUuid": "f103be1e_9fcec66c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "b718c9dd9dd2ad348603fd142f6927c08063c3b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
