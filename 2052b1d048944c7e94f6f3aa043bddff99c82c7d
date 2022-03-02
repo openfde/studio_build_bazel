@@ -165,6 +165,30 @@
       },
       "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e3a000_beb857c0",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-02T16:27:06Z",
+      "side": 1,
+      "message": "Apologies. I understood this to mean checking for usr/share \u0026 etc in prebuilt_etc.go, but did not also take this check out (thoughto), for as you point out it shouldn\u0027t be necessary here given the validation in prebuilt_etc.go.",
+      "parentUuid": "452ee1f9_a711994b",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
