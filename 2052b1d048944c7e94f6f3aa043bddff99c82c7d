@@ -141,6 +141,30 @@
       },
       "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452ee1f9_a711994b",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-02T16:04:22Z",
+      "side": 1,
+      "message": "This is not done, we need to be doing validation as mentioned above and in the bug on the value of dir, e.g. starts with only values supported in prebuilt_etc.go or only the types we are converted currently: etc, usr/share",
+      "parentUuid": "8232a064_3e545241",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
