@@ -213,6 +213,30 @@
       },
       "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff238be1_948ff7ea",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-02T21:24:00Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t more clear. I meant that we need to be doing validation in the rule implementation.\n\nEventually prebuilt_etc.go will be deleted; however, in the Bazel rule we\u0027ll want to do validation that only the directories supported by Soong are valid in the Bazel rule implementation and users receive a helpful error message if they supply an invalid prefix for dir.",
+      "parentUuid": "fdfdb8ed_229a70bc",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
