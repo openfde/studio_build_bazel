@@ -16,6 +16,24 @@
       "message": "nit: \"//build/.../variants:\" is repeated",
       "revId": "a0b54dd5ee3718b1e4b17be619d664d255de95e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0316dc_90826802",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-02T20:39:52Z",
+      "side": 1,
+      "message": "We\u0027re also repeating //build/.../{arch,os} quite a bit also, i\u0027m going to submit but would be open to a more general cleanup.",
+      "parentUuid": "89d542e7_95a62978",
+      "revId": "a0b54dd5ee3718b1e4b17be619d664d255de95e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
