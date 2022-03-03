@@ -16,6 +16,29 @@
       "message": "looks good, thanks!",
       "revId": "1d844ddcaba5de60e4766250f14d55e07e0d3b6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9993981f_fcdc5fd4",
+        "filename": "rules/android/android_app_keystore.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2022-03-03T23:21:51Z",
+      "side": 1,
+      "message": "Useful to have some docs for this new rule\n\ne.g. \"Converts an android_app_certificate (i.e. pem/pk8 pair) into a JKS keystore\"",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "1d844ddcaba5de60e4766250f14d55e07e0d3b6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
