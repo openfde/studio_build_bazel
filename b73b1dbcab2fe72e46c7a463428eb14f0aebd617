@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8905f457_5a3ae9e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Looks good! Some comments and nits.",
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb4c93c_18eac851",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Can you add docstrings for each function?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6820ae6_34d01388",
@@ -49,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01baf3a2_471fa445",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "nit: use \"/\".join",
+      "range": {
+        "startLine": 60,
+        "startChar": 50,
+        "endLine": 60,
+        "endChar": 130
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acd1256c_4a68000f",
         "filename": "rules/apex/mainline_modules.bzl",
         "patchSetId": 2
@@ -72,6 +135,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94a5bcd1_5db2c762",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "nit: use \"/\".join",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 95
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2440d62_edcb8102",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Doesn\u0027t this mean that despite registering one action for each arch, only one bundle_config_file (the last arch) will be assigned and used? Is that intentional?",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 77
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2095a52_0dd2f825",
         "filename": "rules/apex/mainline_modules.bzl",
         "patchSetId": 2
@@ -88,6 +197,52 @@
         "startChar": 0,
         "endLine": 198,
         "endChar": 17
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d701401_8089ed21",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Add a `doc` field.",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 10
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783ab220_f960ba0a",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Consider adding a `providers` field containing a new ApexInfo provider, and make the apex() rule return the new ApexInfo provider. This will ensure that only rules that export an ApexInfo provider can be used in this mainline_module attribute.\n\nhttps://docs.bazel.build/versions/main/skylark/lib/attr.html#label",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
       },
       "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -141,6 +296,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c15e91ec_ce14e790",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "A filegroup works better here.",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49de8165_85ad6baf",
+        "filename": "tests/apex/apex_aab_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Is this sh_library necessary? Why not put these data files directly into the sh_test?",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dda5a07_db88fdde",
         "filename": "tests/apex/apex_aab_test.sh",
         "patchSetId": 2
@@ -157,6 +358,29 @@
         "startChar": 0,
         "endLine": 40,
         "endChar": 76
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659e2026_303ef731",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "Consider filing a bug, or individual bugs, to follow up and understand the differences. However it\u0027s not necessary to make them bit-for-bit equivalent as per go/correctness-of-roboleaf-builds.",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 49
       },
       "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -203,6 +427,29 @@
         "startChar": 4,
         "endLine": 5,
         "endChar": 52
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858c7d98_78166a45",
+        "filename": "vendor/google/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-03-03T14:28:45Z",
+      "side": 1,
+      "message": "consider using a direct list comprehension instead of a macro, e.g.\n\n```\n[\n    apex_aab(name \u003d \"%s_apex_aab\" % name, ...) \n    for name in modules\n]\n\nfilegroup(\n    name \u003d \"mainline_modules\",\n    srcs \u003d [\"%s_apex_aab\" % name for name in modules],\n)  \n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
       },
       "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
