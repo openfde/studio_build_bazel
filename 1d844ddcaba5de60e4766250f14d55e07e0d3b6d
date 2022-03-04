@@ -39,6 +39,30 @@
       },
       "revId": "1d844ddcaba5de60e4766250f14d55e07e0d3b6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f936c4_83f63914",
+        "filename": "rules/android/android_app_keystore.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-03-04T15:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9993981f_fcdc5fd4",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "1d844ddcaba5de60e4766250f14d55e07e0d3b6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
