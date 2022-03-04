@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdb3644_cc6c73ae",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb4c93c_18eac851",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6820ae6_34d01388",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Delete?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 109
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91751331_04754c51",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6820ae6_34d01388",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bd8883_e8c5a2cf",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d9c924_74637cf0",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01baf3a2_471fa445",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-03T14:28:45Z",
       "side": 1,
       "message": "nit: use \"/\".join",
+      "range": {
+        "startLine": 60,
+        "startChar": 50,
+        "endLine": 60,
+        "endChar": 130
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bfb125_3d68fba1",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01baf3a2_471fa445",
       "range": {
         "startLine": 60,
         "startChar": 50,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2b7500_2214d082",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acd1256c_4a68000f",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 53
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a5bcd1_5db2c762",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-03T14:28:45Z",
       "side": 1,
       "message": "nit: use \"/\".join",
+      "range": {
+        "startLine": 88,
+        "startChar": 41,
+        "endLine": 88,
+        "endChar": 95
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5358702e_49a5bbe1",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a5bcd1_5db2c762",
       "range": {
         "startLine": 88,
         "startChar": 41,
@@ -203,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae3c746_c37af829",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Please see https://source.corp.google.com/android/vendor/google/build/mainline_modules_bundles.sh;rcl\u003d29ba445aca9b82cde48f2f94847caf36b04959d0;l\u003d114\n\nThe bundle_config.json is the configuration for bundletool and should be same for all archs. It is currently generated for each arch by soong, but the shell script just uses one from a apex file.",
+      "parentUuid": "a65126a4_a5b7398d",
+      "range": {
+        "startLine": 191,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 77
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2095a52_0dd2f825",
@@ -216,6 +384,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Could you add some docs for the new rule and especially mention that it has no direct equivalent to a Soong module type ?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 17
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a255ba4_be6fd8ff",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2095a52_0dd2f825",
       "range": {
         "startLine": 198,
         "startChar": 0,
@@ -272,6 +464,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd5afad_40f30e28",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d701401_8089ed21",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 10
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27801362_432481c7",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "783ab220_f960ba0a",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd959d43_3f603ccd",
@@ -285,6 +525,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Delete?",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 76
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa11404_0f57145b",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd959d43_3f603ccd",
       "range": {
         "startLine": 237,
         "startChar": 4,
@@ -318,6 +582,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f89d2c9_929e1aca",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c97b70e_10bbe716",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 61
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15e91ec_ce14e790",
@@ -331,6 +619,30 @@
       "writtenOn": "2022-03-03T14:28:45Z",
       "side": 1,
       "message": "A filegroup works better here.",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 5
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec692321_5ee8c8d0",
+        "filename": "rules/apex/mainline_modules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15e91ec_ce14e790",
       "range": {
         "startLine": 250,
         "startChar": 4,
@@ -364,6 +676,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "540bfd82_68c62d9d",
+        "filename": "tests/apex/apex_aab_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Yes. Please see https://github.com/bazelbuild/bazel/issues/6783.",
+      "parentUuid": "49de8165_85ad6baf",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dda5a07_db88fdde",
@@ -377,6 +713,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Maybe we should have an expected diff file instead, like we do for the apex diff tests?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43380138_bbe4fd60",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Discussed this offline. All the files are binary files, which is not convenient to have the diff content in diff files, so will use the exclude list and track them in bugs.",
+      "parentUuid": "1dda5a07_db88fdde",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -410,6 +770,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a567142e_022c8cd8",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done. Bugs have been filed to track these diffs.",
+      "parentUuid": "659e2026_303ef731",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95543ada_988268a7",
@@ -423,6 +807,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Delete?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4c9127_4a2370c7",
+        "filename": "tests/apex/apex_aab_test.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95543ada_988268a7",
       "range": {
         "startLine": 105,
         "startChar": 0,
@@ -456,6 +864,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f31225a_9480225e",
+        "filename": "vendor/google/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22857da7_bedc919e",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "858c7d98_78166a45",
@@ -479,6 +911,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b972d6_4712e45c",
+        "filename": "vendor/google/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858c7d98_78166a45",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05775024_4b38334f",
@@ -492,6 +948,30 @@
       "writtenOn": "2022-03-02T23:31:13Z",
       "side": 1,
       "message": "Could use tools/bazel which is symlinked there",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "b73b1dbcab2fe72e46c7a463428eb14f0aebd617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8007709_1b0ec8b6",
+        "filename": "vendor/google/build_mainline_modules.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T07:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05775024_4b38334f",
       "range": {
         "startLine": 18,
         "startChar": 6,
