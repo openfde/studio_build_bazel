@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2202e2_cf14a3ba",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T22:15:40Z",
+      "side": 1,
+      "message": "It has no field and acts like a https://en.wikipedia.org/wiki/Marker_interface_pattern marker/tagging interface to me.",
+      "parentUuid": "981643ff_62252315",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "15886db355c2acba05e4974db9ec885761c52e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4a214c_9658562f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-04T10:29:52Z",
       "side": 1,
       "message": "nit: do this transformation outside of this loop, slightly easier to read\n\ne.g. \n\n```\nmodule_names \u003d [module[module.index(\":\") + 1:] for module in modules]\n\n[apex_aab(name \u003d ... % module_name for module_name in module_names)]\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "15886db355c2acba05e4974db9ec885761c52e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f01ee9_21d9a845",
+        "filename": "vendor/google/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-03-04T22:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f4a214c_9658562f",
       "range": {
         "startLine": 9,
         "startChar": 31,
