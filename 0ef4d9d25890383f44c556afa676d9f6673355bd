@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ccb8a6_33552cf1",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-07T15:50:16Z",
+      "side": 1,
+      "message": "Are these continue blocks necessary, given the above \"return\" statement?\nWe will cause update_infos for dependencies which we should ignore, but those calls will immediately return.\n\n(Though I suppose `dep_name \u003d\u003d module_name` may still be necessary)",
+      "revId": "0ef4d9d25890383f44c556afa676d9f6673355bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
