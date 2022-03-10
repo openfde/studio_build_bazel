@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670d8fb0_8c9f6a74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-03-10T23:33:35Z",
+      "side": 1,
+      "message": "I agree that it\u0027s currently incorrect as \n```\nifneq($(call is-platform-sdk-version-at-least,18),true)\n```\nshould be replaced with \n```\nifneq (T,F)\n```\nbut why leave the useless call to math_gt_or_eq?\nIf the goal is to indicate clearly what was obsolete, the ifeq/ifneq operands being replaced can be moved to comment.",
+      "revId": "4e38e93a871c091ec1992596de39ade4f0f2dd39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
