@@ -16,6 +16,24 @@
       "message": "I agree that it\u0027s currently incorrect as \n```\nifneq($(call is-platform-sdk-version-at-least,18),true)\n```\nshould be replaced with \n```\nifneq (T,F)\n```\nbut why leave the useless call to math_gt_or_eq?\nIf the goal is to indicate clearly what was obsolete, the ifeq/ifneq operands being replaced can be moved to comment.",
       "revId": "4e38e93a871c091ec1992596de39ade4f0f2dd39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e971dd8_899d9a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-03-10T23:38:17Z",
+      "side": 1,
+      "message": "I just wasn\u0027t comfortable getting rid of these conditional statements entirely in qualcomm\u0027s code right now, because they might actually still use really old android versions or manually override PRODUCT_SDK_VERSION in certain circumstances. I didn\u0027t want to break their code.\n\nAnd it\u0027s pretty easy to still support the full functionality with math_gt_or_eq.\n\nAlso, why are we deciding that version 25 is the cutoff for what is obsolete? Technically, everything less than 32 is obsolete now, no?",
+      "parentUuid": "670d8fb0_8c9f6a74",
+      "revId": "4e38e93a871c091ec1992596de39ade4f0f2dd39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
