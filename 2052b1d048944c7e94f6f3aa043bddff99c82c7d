@@ -237,6 +237,30 @@
       },
       "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd26659f_da29fc9f",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-10T17:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff238be1_948ff7ea",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "2052b1d048944c7e94f6f3aa043bddff99c82c7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
