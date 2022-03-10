@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6be3634_5e914f52",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-10T14:10:14Z",
+      "side": 1,
+      "message": "throughout, this appears unused",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9caa600f_0a6c8815",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-10T14:10:14Z",
+      "side": 1,
+      "message": "min_sdk_version can have a different meaning for cc_objects: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/object.go;l\u003d91-93;drc\u003d2b376bca0044c6a117834d592f61eb8ab33ee437",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
