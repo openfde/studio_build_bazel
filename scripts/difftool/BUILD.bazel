@@ -1,7 +1,19 @@
+filegroup (
+  name = "collect_zip",
+  srcs = [":collect"],
+  output_group = "python_zip_file",
+)
+
 py_binary(
     name = "collect",
     srcs = ["collect.py"],
     python_version = "PY3",
+)
+
+filegroup (
+  name = "difftool_zip",
+  srcs = [":difftool"],
+  output_group = "python_zip_file",
 )
 
 py_library(
