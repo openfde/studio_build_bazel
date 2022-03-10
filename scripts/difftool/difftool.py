@@ -176,26 +176,26 @@ def main():
   parser = argparse.ArgumentParser(description="")
   parser.add_argument("--mode", choices=["verify", "rich"], default="verify",
                       help="The difftool mode. This will control the " +
-                      "verbosity and depth of the analysis done.")
+                           "verbosity and depth of the analysis done.")
   parser.add_argument("left_dir",
                       help="the 'left' directory to compare build outputs " +
-                      "from. This must be the target of an invocation of " +
-                      "collect.py.")
+                           "from. This must be the target of an invocation of " +
+                           "collect.py.")
   parser.add_argument("--left_file", dest="left_file", default=None,
                       help="the output file (relative to execution root) for " +
-                      "the 'left' build invocation.")
+                           "the 'left' build invocation.")
   parser.add_argument("right_dir",
                       help="the 'right' directory to compare build outputs " +
-                      "from. This must be the target of an invocation of " +
-                      "collect.py.")
+                           "from. This must be the target of an invocation of " +
+                           "collect.py.")
   parser.add_argument("--right_file", dest="right_file", default=None,
                       help="the output file (relative to execution root) " +
-                      "for the 'right' build invocation.")
+                           "for the 'right' build invocation.")
   parser.add_argument("--allow_missing_file",
                       action=argparse.BooleanOptionalAction,
                       default=False,
                       help="allow a missing output file; this is useful to " +
-                      "compare actions even in the absence of an output file.")
+                           "compare actions even in the absence of an output file.")
   args = parser.parse_args()
 
   mode = args.mode
@@ -230,7 +230,7 @@ def main():
 
   if file_diff_errors:
     for err in file_diff_errors:
-      print(err)
+      print(err, file=sys.stderr)
     if mode == "rich":
       left_ninja_path = pathlib.Path(args.left_dir).joinpath(left_ninja_name)
       right_ninja_path = pathlib.Path(args.right_dir).joinpath(right_ninja_name)
@@ -238,13 +238,13 @@ def main():
       right_commands = collect_commands(right_ninja_path, right_file)
       left_command_info = rich_command_info(left_commands[-1])
       right_command_info = rich_command_info(right_commands[-1])
-      print("======== ACTION COMPARISON: ========")
-      print("=== LEFT:\n")
-      print(left_command_info)
-      print()
-      print("=== RIGHT:\n")
-      print(right_command_info)
-      print()
+      print("======== ACTION COMPARISON: ========", file=sys.stderr)
+      print("=== LEFT:\n", file=sys.stderr)
+      print(left_command_info, file=sys.stderr)
+      print(file=sys.stderr)
+      print("=== RIGHT:\n", file=sys.stderr)
+      print(right_command_info, file=sys.stderr)
+      print(file=sys.stderr)
     sys.exit(1)
   sys.exit(0)
 
