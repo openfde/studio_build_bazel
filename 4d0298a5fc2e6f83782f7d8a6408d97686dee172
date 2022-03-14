@@ -135,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea75b8e_2e2ebacd",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:23:58Z",
+      "side": 1,
+      "message": "actually I had to revert my previous change because features is immutable and we need to reassign it like this.",
+      "parentUuid": "bb5a84e5_98807f6d",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae11f6e3_8b35a1d5",
@@ -166,6 +184,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ae11f6e3_8b35a1d5",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784c04ac_e3c6ab77",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:23:58Z",
+      "side": 1,
+      "message": "same here",
+      "parentUuid": "dc4365bc_f4a4dd3e",
       "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
