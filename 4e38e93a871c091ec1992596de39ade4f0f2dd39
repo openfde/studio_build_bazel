@@ -34,6 +34,24 @@
       "parentUuid": "670d8fb0_8c9f6a74",
       "revId": "4e38e93a871c091ec1992596de39ade4f0f2dd39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6c3b9b_f3c4af74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-03-14T18:32:03Z",
+      "side": 1,
+      "message": "IMHO the appropriate mechanism to keep ancient stuff is branching; there is no need to keep checking for obsolete versions in the mainline code. Admittedly it would be better to just remove obsolete ifeq/ifneq, but I could not figure out how this can be achieved with `sed` script.",
+      "parentUuid": "6e971dd8_899d9a24",
+      "revId": "4e38e93a871c091ec1992596de39ade4f0f2dd39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
