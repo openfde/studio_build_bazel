@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1aa2d5a3_25239564",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:02:22Z",
+      "side": 1,
+      "message": "this is not used now but will be needed later when we support other features related to sdk version, I can remove it though for now if that is prefered.",
+      "parentUuid": "f6be3634_5e914f52",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83b1dbe9_0514c0b8",
         "filename": "rules/cc/cc_library_common.bzl",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-14T15:12:30Z",
       "side": 1,
       "message": "nit: \"Unknown\"",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "076aa929_17630c2f",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83b1dbe9_0514c0b8",
       "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5a84e5_98807f6d",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "994b30ec_eaeac659",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae11f6e3_8b35a1d5",
@@ -92,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4365bc_f4a4dd3e",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae11f6e3_8b35a1d5",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9caa600f_0a6c8815",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-03-10T14:10:14Z",
       "side": 1,
       "message": "min_sdk_version can have a different meaning for cc_objects: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/object.go;l\u003d91-93;drc\u003d2b376bca0044c6a117834d592f61eb8ab33ee437",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6945751_e390cc85",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-14T19:02:22Z",
+      "side": 1,
+      "message": "there are other use cases of min sdk version, for this bug I only deal with the --target flag not just in cc_object but also other modules as well. the min sdk version is used similarly here as other modules regarding the --target selection, for example, I checked the ninja file for libminijail_gen_syscall_obj and I saw this in the ninja file:\n-target armv7a-linux-androideabi29",
+      "parentUuid": "9caa600f_0a6c8815",
       "range": {
         "startLine": 78,
         "startChar": 0,
