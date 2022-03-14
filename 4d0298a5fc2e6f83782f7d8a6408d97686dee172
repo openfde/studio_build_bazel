@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39903641_259311f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-14T15:12:30Z",
+      "side": 1,
+      "message": "LGTM; with syntactic nits",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6be3634_5e914f52",
@@ -20,6 +37,57 @@
         "endLine": 54,
         "endChar": 25
       },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b1dbe9_0514c0b8",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-14T15:12:30Z",
+      "side": 1,
+      "message": "nit: \"Unknown\"",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "994b30ec_eaeac659",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-14T15:12:30Z",
+      "side": 1,
+      "message": "nit: ¿ features+\u003d ?",
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae11f6e3_8b35a1d5",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-14T15:12:30Z",
+      "side": 1,
+      "message": "nit: ¿ whole_archive_deps +\u003d ?",
       "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
