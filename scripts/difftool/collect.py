@@ -62,7 +62,6 @@ def main():
     if not output_file.is_file():
       raise Exception("Expected file %s was not found. " % output_file)
     output_file_dest = pathlib.Path(dest).joinpath(output_file)
-    print(output_file_dest)
     output_file_dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(output_file, output_file_dest)
     collection_info_filepath = str(output_file)
