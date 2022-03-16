@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7f1a7e_2425f3c0",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "`b4ef1c4402f9` is a string which may change with the contents of the workspace. Can you find this output in a resilient fashion?",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81290517_b3980f95",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Consider extracting \"$AOSP_ROOT/out/diff_metadata/{legacy,mixed}\" into constants, as well",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71432e98_2e3f2808",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Remind me -- why are we running python on the difftool zip instead of using `bazel run` ?  (Was the reason that `bazel run` still uses nonhermetic python?)\nThis might be a good thing to justify in a comment, as well.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "091b82ec_1d998f6e",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure this refactoring is necessary or will be helpful in the long term, but I\u0027ll leave it up to you. \n\nKeep in mind, even in our current cases:\n\n1. `nm` analysis may need to be more nuanced, especially depending on leniency level. For example, we may be OK with symbols having a different ordering, or different spacing.\n2. `readelf -h` already is problematic to use raw, as we\u0027ve discussed -- it\u0027s not clear that header size differences are important, especially at permissie leniency levels.\n\nAs such, we may need custom handling per-tool anyway, in which case this refactoring is not helpful.\n\nThat said, `_external_tool` still seems a helpful abstraction.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6248b32a_5b953956",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "TODOs should have an owner or a linked bug.\n\n```\n# TODO(usta): use nm as a data dependency\n```\n\nwould be fine",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1e586c_3ff581b9",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad3cf2f_51016bb6",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Nit: capitalization/punctuation\n\nSee go/pystyle#documentation",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b629c6_63e40924",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Comments describing what these mean semantically? While it\u0027s nice to stay consistent with java log levels, it\u0027s not exactly obvious what this means in terms of diff results.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5fd9678_5270a02f",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "TODO formatting",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429944e8_ea401a93",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Does this allow specification via either text or number?\nThat is, do both `--leniency\u003d2` or `--leniency\u003dWARN` work?",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50107b96_16f42960",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T19:23:50Z",
+      "side": 1,
+      "message": "Do we truly want these to stderr? stderr is reserved for when a tool itself faces an error -- noting a difference in files is not an error in difftool, but a potentially expected result of running difftool.\n\nAs a point of note, `diff` outputs differences to `stdout`.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
