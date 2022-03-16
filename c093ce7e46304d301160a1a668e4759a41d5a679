@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d225110e_44388a68",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T21:59:51Z",
+      "side": 1,
+      "message": "in the future, it\u0027s usually most helpful to respond to comments only to close them or to request immediate further followup from the reviewer\n\n\"Done\" if the issue is fixed\n\"Ack\" if the comment was just an FYI and there is nothing actionable; generally best to followup with more details if there\u0027s anything to say\n\nJust for future reference! It makes it clear to the reviewer when it\u0027s time to look at this part of the change again :)",
+      "parentUuid": "446b3c60_7cb9f972",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81290517_b3980f95",
         "filename": "ci/diffs.sh",
         "patchSetId": 3
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a71b083_fdc9c059",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T21:59:51Z",
+      "side": 1,
+      "message": "Does \"Ack\" mean you would prefer not to?",
+      "parentUuid": "63b4c3b7_9f415fc1",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71432e98_2e3f2808",
         "filename": "ci/diffs.sh",
         "patchSetId": 3
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "nope I actually should put a todo\n`bazel run` works at a different working directory and I didn\u0027t want to do a \"cd\".\nI did also see if I can tell bazel run which CWD to choose but\n1. didn\u0027t find anything\n2. even then having to do that isn\u0027t resilient enough - I am changing the difftool.py itself to work properly with absolute paths (but wanted to do that in a separate CL)\n\nThe stub python launches a templated wrapper script, which if you trust the comments in that wrapper, is compatible with \"any\" version of python and it does very minimal stuff. But yep in a follow up CL I will indeed use \"bazel run\" instead (it will use the prebuilt python which is hermetic - the mechanism for that however is not in our BUILD files but rather in our bazel.sh wrapper).",
       "parentUuid": "71432e98_2e3f2808",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf11178a_9b7e9821",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T21:59:51Z",
+      "side": 1,
+      "message": "Sounds good. Put a TODO; maybe file a bug for it or remark it in our hermetic python bug.",
+      "parentUuid": "92af65a4_d6016948",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -347,6 +401,24 @@
       "side": 1,
       "message": "Nope, strictly word only.\nNumbers make me wonder on what 1 \u003e 2 means.\nBut if you do think supporting numbers would be nice (personally I don\u0027t), I can adapt the EnumAction.",
       "parentUuid": "429944e8_ea401a93",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe316fc_19798743",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-16T21:59:51Z",
+      "side": 1,
+      "message": "This is fine as is :)",
+      "parentUuid": "5e8ac1d8_813a8ce9",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
