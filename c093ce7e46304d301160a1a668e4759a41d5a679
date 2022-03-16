@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "446b3c60_7cb9f972",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "yikes I never even looked at the string!\nACK",
+      "parentUuid": "eb7f1a7e_2425f3c0",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81290517_b3980f95",
         "filename": "ci/diffs.sh",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "Consider extracting \"$AOSP_ROOT/out/diff_metadata/{legacy,mixed}\" into constants, as well",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63b4c3b7_9f415fc1",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81290517_b3980f95",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92af65a4_d6016948",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "nope I actually should put a todo\n`bazel run` works at a different working directory and I didn\u0027t want to do a \"cd\".\nI did also see if I can tell bazel run which CWD to choose but\n1. didn\u0027t find anything\n2. even then having to do that isn\u0027t resilient enough - I am changing the difftool.py itself to work properly with absolute paths (but wanted to do that in a separate CL)\n\nThe stub python launches a templated wrapper script, which if you trust the comments in that wrapper, is compatible with \"any\" version of python and it does very minimal stuff. But yep in a follow up CL I will indeed use \"bazel run\" instead (it will use the prebuilt python which is hermetic - the mechanism for that however is not in our BUILD files but rather in our bazel.sh wrapper).",
+      "parentUuid": "71432e98_2e3f2808",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "091b82ec_1d998f6e",
         "filename": "scripts/difftool/clangcompile.py",
         "patchSetId": 3
@@ -65,6 +119,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "I\u0027m not sure this refactoring is necessary or will be helpful in the long term, but I\u0027ll leave it up to you. \n\nKeep in mind, even in our current cases:\n\n1. `nm` analysis may need to be more nuanced, especially depending on leniency level. For example, we may be OK with symbols having a different ordering, or different spacing.\n2. `readelf -h` already is problematic to use raw, as we\u0027ve discussed -- it\u0027s not clear that header size differences are important, especially at permissie leniency levels.\n\nAs such, we may need custom handling per-tool anyway, in which case this refactoring is not helpful.\n\nThat said, `_external_tool` still seems a helpful abstraction.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e00f70d_45160e7d",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "yeah basically any invocation of _external_tool() is a TODO - i.e. I want it to be replaced with an explicit dependency instead.",
+      "parentUuid": "091b82ec_1d998f6e",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f63ea2_b3d17666",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6248b32a_5b953956",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a1e586c_3ff581b9",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "Same here",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9035967a_ce01b775",
+        "filename": "scripts/difftool/clangcompile.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5a1e586c_3ff581b9",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a1b62f9_c2018ede",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Actually I am not sure if I can docstring a Type Alias.\nI need to probably use typing.Annotated but I think we don\u0027t really need to generate any docs for this, so I should just use a regular comment, wdyt?",
+      "parentUuid": "bad3cf2f_51016bb6",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1b629c6_63e40924",
         "filename": "scripts/difftool/difftool.py",
         "patchSetId": 3
@@ -133,6 +259,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "Comments describing what these mean semantically? While it\u0027s nice to stay consistent with java log levels, it\u0027s not exactly obvious what this means in terms of diff results.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a758b0d_b13c68b5",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e1b629c6_63e40924",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -150,6 +294,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "TODO formatting",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1060aa91_069e21d9",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5fd9678_5270a02f",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +335,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e8ac1d8_813a8ce9",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Nope, strictly word only.\nNumbers make me wonder on what 1 \u003e 2 means.\nBut if you do think supporting numbers would be nice (personally I don\u0027t), I can adapt the EnumAction.",
+      "parentUuid": "429944e8_ea401a93",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50107b96_16f42960",
         "filename": "scripts/difftool/difftool.py",
         "patchSetId": 3
@@ -184,6 +364,24 @@
       "writtenOn": "2022-03-16T19:23:50Z",
       "side": 1,
       "message": "Do we truly want these to stderr? stderr is reserved for when a tool itself faces an error -- noting a difference in files is not an error in difftool, but a potentially expected result of running difftool.\n\nAs a point of note, `diff` outputs differences to `stdout`.",
+      "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e38b74b_848225cd",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T19:45:09Z",
+      "side": 1,
+      "message": "Ack\nI was looking at what goes into error logs when a build fails. But let me do a bit more investigation.",
+      "parentUuid": "50107b96_16f42960",
       "revId": "c093ce7e46304d301160a1a668e4759a41d5a679",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
