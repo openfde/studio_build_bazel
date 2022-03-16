@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20773356_9c1e5276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-16T15:55:15Z",
+      "side": 1,
+      "message": "I have run diffs.sh on CI (by copying its content to mixed_libc.sh in a previous commit) but yes as of this CL, diffs.sh doesn\u0027t run on the CI - I will push a CL on the gcl file in google3 for that.",
+      "revId": "98d82461814df2e43aea191f82187c0a0bb2972d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
