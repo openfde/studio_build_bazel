@@ -57,6 +57,13 @@ BUILD_TARGETS_LIST=(
   //system/...
   //tools/apksig/...
   //tools/platform-compat/...
+
+  --
+  # These tools only build for host currently
+  -//external/e2fsprogs/misc:all
+  -//external/e2fsprogs/resize:all
+  -//external/e2fsprogs/debugfs:all
+  -//external/e2fsprogs/e2fsck:all
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 # Iterate over various architectures supported in the platform build.
