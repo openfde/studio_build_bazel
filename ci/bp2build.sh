@@ -5,9 +5,6 @@
 # This verification script is designed to be used for continuous integration
 # tests, though may also be used for manual developer verification.
 
-# TODO(b/225054132): Remove once incremental CI is green again.
-rm -rf out
-
 #######
 # Setup
 #######
@@ -73,6 +70,12 @@ HOST_INCOMPATIBLE_TARGETS=(
   -//system/timezone/apex:com.android.tzdata
   -//build/bazel/tests/apex/...
   -//build/bazel/ci/dist/...
+
+  # Host tools
+  -//external/e2fsprogs/misc:all
+  -//external/e2fsprogs/resize:all
+  -//external/e2fsprogs/debugfs:all
+  -//external/e2fsprogs/e2fsck:all
 
   # TODO(b/217927043): Determine how to address targets that are device only
   -//system/core/libpackagelistparser:all
