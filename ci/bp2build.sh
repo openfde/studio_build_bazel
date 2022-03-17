@@ -6,7 +6,7 @@
 # tests, though may also be used for manual developer verification.
 
 # TODO(b/225054132): Remove once incremental CI is green again.
-rm -rf out
+tools/bazel clean
 
 #######
 # Setup
