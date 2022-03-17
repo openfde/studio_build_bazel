@@ -74,6 +74,12 @@ HOST_INCOMPATIBLE_TARGETS=(
   -//build/bazel/tests/apex/...
   -//build/bazel/ci/dist/...
 
+  # Host tools
+  -//external/e2fsprogs/misc:all
+  -//external/e2fsprogs/resize:all
+  -//external/e2fsprogs/debugfs:all
+  -//external/e2fsprogs/e2fsck:all
+
   # TODO(b/217927043): Determine how to address targets that are device only
   -//system/core/libpackagelistparser:all
   -//external/icu/libicu:all
