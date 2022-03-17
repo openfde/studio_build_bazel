@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1685fd_a7ead898",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-17T21:26:55Z",
+      "side": 1,
+      "message": "it\u0027s a bit confusing to have it unused, but it\u0027s also no big harm, up to you.",
+      "parentUuid": "1aa2d5a3_25239564",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b1dbe9_0514c0b8",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "there are other use cases of min sdk version, for this bug I only deal with the --target flag not just in cc_object but also other modules as well. the min sdk version is used similarly here as other modules regarding the --target selection, for example, I checked the ninja file for libminijail_gen_syscall_obj and I saw this in the ninja file:\n-target armv7a-linux-androideabi29",
       "parentUuid": "9caa600f_0a6c8815",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 32
+      },
+      "revId": "4d0298a5fc2e6f83782f7d8a6408d97686dee172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038b9a1c_d247e971",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-17T21:26:55Z",
+      "side": 1,
+      "message": "Fair, with or without this change, we\u0027ll be incorrect, so let\u0027s leave this as is and address crt cc_objects separately",
+      "parentUuid": "d6945751_e390cc85",
       "range": {
         "startLine": 78,
         "startChar": 0,
