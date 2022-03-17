@@ -5,9 +5,6 @@
 # This verification script is designed to be used for continuous integration
 # tests, though may also be used for manual developer verification.
 
-# TODO(b/225054132): Remove once incremental CI is green again.
-rm -rf out
-
 #######
 # Setup
 #######
@@ -57,6 +54,13 @@ BUILD_TARGETS_LIST=(
   //system/...
   //tools/apksig/...
   //tools/platform-compat/...
+
+  --
+  # These tools only build for host currently
+  -//external/e2fsprogs/misc:all
+  -//external/e2fsprogs/resize:all
+  -//external/e2fsprogs/debugfs:all
+  -//external/e2fsprogs/e2fsck:all
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 # Iterate over various architectures supported in the platform build.
