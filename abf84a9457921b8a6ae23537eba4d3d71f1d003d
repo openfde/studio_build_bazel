@@ -22,6 +22,30 @@
       },
       "revId": "abf84a9457921b8a6ae23537eba4d3d71f1d003d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95c0018_632f7947",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-21T21:07:19Z",
+      "side": 1,
+      "message": "Ah, thanks, I\u0027d meant to run buildifier but forgot!",
+      "parentUuid": "c2c06616_54feae92",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "abf84a9457921b8a6ae23537eba4d3d71f1d003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
