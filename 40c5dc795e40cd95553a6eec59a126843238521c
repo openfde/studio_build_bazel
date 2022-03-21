@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d6ac6a_0dafcdec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-21T21:10:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "40c5dc795e40cd95553a6eec59a126843238521c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce10a99_3696d78a",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-03-21T21:10:40Z",
+      "side": 1,
+      "message": "nit: Do you think this formatting line might be used more than the twice now? And/or would be useful elsewhere as well?",
+      "revId": "40c5dc795e40cd95553a6eec59a126843238521c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
