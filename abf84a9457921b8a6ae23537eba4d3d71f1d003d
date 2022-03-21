@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c06616_54feae92",
+        "filename": "platforms/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-03-21T21:03:36Z",
+      "side": 1,
+      "message": "indentation doesn\u0027t seem right",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "abf84a9457921b8a6ae23537eba4d3d71f1d003d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
