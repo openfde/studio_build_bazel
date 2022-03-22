@@ -33,6 +33,24 @@
       "message": "nit: Do you think this formatting line might be used more than the twice now? And/or would be useful elsewhere as well?",
       "revId": "40c5dc795e40cd95553a6eec59a126843238521c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50818182_4ad0a208",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-22T15:40:07Z",
+      "side": 1,
+      "message": "It _might_ be useful elsewhere if we refactored a bit of code, but I don\u0027t know that that refactor would be high in priority.",
+      "parentUuid": "9ce10a99_3696d78a",
+      "revId": "40c5dc795e40cd95553a6eec59a126843238521c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
