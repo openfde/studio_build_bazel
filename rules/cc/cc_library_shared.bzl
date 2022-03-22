@@ -18,13 +18,15 @@ load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
     "disable_crt_link",
+    "parse_sdk_version",
     "system_dynamic_deps_defaults",
-    "parse_sdk_version")
+)
 load(":cc_library_static.bzl", "cc_library_static")
-load(":cc_stub_library.bzl", "cc_stub_gen", "CcStubInfo")
+load(":cc_stub_library.bzl", "CcStubInfo", "cc_stub_gen")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 load(":stl.bzl", "shared_stl_deps")
 load(":stripped_cc_common.bzl", "stripped_shared_library")
+load(":versioned_cc_common.bzl", "versioned_shared_library")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 
@@ -80,10 +82,6 @@ def cc_library_shared(
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
-    if use_version_lib:
-        libbuildversionLabel = "//build/soong/cc/libbuildversion:libbuildversion"
-        whole_archive_deps = whole_archive_deps + [libbuildversionLabel]
-
     shared_root_name = name + "_root"
     unstripped_name = name + "_unstripped"
     stripped_name = name + "_stripped"
@@ -100,7 +98,7 @@ def cc_library_shared(
     if min_sdk_version:
         features = features + [
             "sdk_version_" + parse_sdk_version(min_sdk_version),
-            "-sdk_version_default"
+            "-sdk_version_default",
         ]
 
     # The static library at the root of the shared library.
@@ -131,8 +129,8 @@ def cc_library_shared(
         system_dynamic_deps = system_dynamic_deps,
         deps = deps + whole_archive_deps,
         features = features,
-        use_version_lib = use_version_lib,
         target_compatible_with = target_compatible_with,
+        use_version_lib = use_version_lib,
     )
 
     stl_static, stl_shared = shared_stl_deps(stl)
@@ -165,6 +163,7 @@ def cc_library_shared(
     if len(soname) == 0:
         soname = name + ".so"
     soname_flag = "-Wl,-soname," + soname
+
     cc_shared_library(
         name = unstripped_name,
         user_link_flags = linkopts + [soname_flag],
@@ -195,9 +194,16 @@ def cc_library_shared(
         **strip
     )
 
+    versioned_name = name + "_versioned"
+    versioned_shared_library(
+        name = versioned_name,
+        src = stripped_name,
+        stamp_build_number = use_version_lib,
+    )
+
     shared_library_toc(
         name = toc_name,
-        src = stripped_name,
+        src = versioned_name,
         target_compatible_with = target_compatible_with,
     )
 
@@ -225,7 +231,7 @@ def cc_library_shared(
 
     _cc_library_shared_proxy(
         name = name,
-        shared = stripped_name,
+        shared = versioned_name,
         root = shared_root_name,
         table_of_contents = toc_name,
         output_file = soname,
@@ -251,21 +257,21 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
     cc_library_static(
         name = name + "_root",
         srcs_c = [name + "_files"],  # compile the stub.c file
-        features = disable_crt_link(features) + \
-            [
-                # Enable the stub library compile flags
-                "stub_library",
-                # Disable all include-related features to avoid including any headers
-                # that may cause conflicting type errors with the symbols in the
-                # generated stubs source code.
-                #  e.g.
-                #  double acos(double); // in header
-                #  void acos() {} // in the generated source code
-                # See https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=942-946;drc=d8a72d7dc91b2122b7b10b47b80cf2f7c65f9049
-                "-toolchain_include_directories",
-                "-includes",
-                "-include_paths",
-            ],
+        features = disable_crt_link(features) +
+                   [
+                       # Enable the stub library compile flags
+                       "stub_library",
+                       # Disable all include-related features to avoid including any headers
+                       # that may cause conflicting type errors with the symbols in the
+                       # generated stubs source code.
+                       #  e.g.
+                       #  double acos(double); // in header
+                       #  void acos() {} // in the generated source code
+                       # See https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=942-946;drc=d8a72d7dc91b2122b7b10b47b80cf2f7c65f9049
+                       "-toolchain_include_directories",
+                       "-includes",
+                       "-include_paths",
+                   ],
         target_compatible_with = target_compatible_with,
         stl = "none",
         system_dynamic_deps = [],
