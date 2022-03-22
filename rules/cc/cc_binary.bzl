@@ -23,6 +23,7 @@ load(
 load(":cc_library_static.bzl", "cc_library_static")
 load(":stl.bzl", "shared_stl_deps", "static_binary_stl_deps")
 load(":stripped_cc_common.bzl", "stripped_binary")
+load(":versioned_cc_common.bzl", "versioned_binary")
 
 def cc_binary(
         name,
@@ -51,13 +52,21 @@ def cc_binary(
         strip = {},
         features = [],
         target_compatible_with = [],
+<<<<<<< Updated upstream
         sdk_version = "",
         min_sdk_version = "",
+=======
+        use_version_lib = False,
+>>>>>>> Stashed changes
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
 
     root_name = name + "_root"
     unstripped_name = name + "_unstripped"
+
+    if use_version_lib:
+        libbuildversionLabel = "//build/soong/cc/libbuildversion:libbuildversion"
+        whole_archive_deps = whole_archive_deps + [libbuildversionLabel]
 
     toolchain_features = []
     toolchain_features += features
@@ -138,8 +147,15 @@ def cc_binary(
         **kwargs
     )
 
+    stripped_name = name + "_stripped"
     stripped_binary(
-        name = name,
+        name = stripped_name,
         src = unstripped_name,
         target_compatible_with = target_compatible_with,
+    )
+
+    versioned_binary(
+        name = name,
+        src = stripped_name,
+        stamp_build_number = use_version_lib,
     )
