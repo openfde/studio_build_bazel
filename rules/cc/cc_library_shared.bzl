@@ -21,10 +21,11 @@ load(
     "system_dynamic_deps_defaults",
     "parse_sdk_version")
 load(":cc_library_static.bzl", "cc_library_static")
-load(":cc_stub_library.bzl", "cc_stub_gen", "CcStubInfo")
+load(":cc_stub_library.bzl", "CcStubInfo", "cc_stub_gen")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 load(":stl.bzl", "shared_stl_deps")
 load(":stripped_cc_common.bzl", "stripped_shared_library")
+load(":versioned_cc_common.bzl", "versioned_shared_library")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 
@@ -195,9 +196,16 @@ def cc_library_shared(
         **strip
     )
 
+    versioned_name = name + "_versioned"
+    versioned_shared_library(
+        name = versioned_name,
+        src = stripped_name,
+        stamp_build_number = use_version_lib,
+    )
+
     shared_library_toc(
         name = toc_name,
-        src = stripped_name,
+        src = versioned_name,
         target_compatible_with = target_compatible_with,
     )
 

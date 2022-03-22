@@ -21,6 +21,9 @@ make_injection_repository(
         "conv_apex_manifest",
         "deapexer",
         "sefcontext_compile",
+        "signapk",
+        "soong_zip",
+        "symbol_inject",
     ],
     target_module_files = {
         # For APEX comparisons

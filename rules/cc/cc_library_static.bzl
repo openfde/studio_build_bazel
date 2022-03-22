@@ -21,6 +21,7 @@ load(
     "system_dynamic_deps_defaults",
     "parse_sdk_version")
 load(":stl.bzl", "static_stl_deps")
+load(":versioned_cc_common.bzl", "versioned_static_library")
 load("@bazel_skylib//lib:collections.bzl", "collections")
 load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "CcSharedLibraryInfo")
@@ -195,6 +196,7 @@ def _cc_library_combiner_impl(ctx):
             # Android macros don't handle transitive linker dependencies because
             # it's unsupported in legacy. We may want to change this going forward,
             # but for now it's good to validate that this invariant remains.
+            print("CCCCCCCC: ", old_owner_labels)
             fail("cc_static_library %s given transitive linker dependency from %s" % (ctx.label, old_linker_input.owner))
 
     cc_toolchain = find_cpp_toolchain(ctx)
