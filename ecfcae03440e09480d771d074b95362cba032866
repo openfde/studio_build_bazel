@@ -16,6 +16,75 @@
       "message": "/usr/local/google/home/usta/aosp/out/diff_metadata/legacy/out/soong/.intermediates/libnativehelper/libnativehelper/android_arm_armv8-a_shared_apex31/obj/libnativehelper/JNIHelp.o\ndiffers from\n/usr/local/google/home/usta/aosp/out/diff_metadata/mixed/out/bazel/output/execroot/__main__/bazel-out/android_arm-fastbuild-ST-dd3fdd7bf572/bin/libnativehelper/_objs/libnativehelper_root_c/JNIHelp.o\nper symbol tables:\n*** \n\n--- \n\n***************\n\n*** 1,26 ****\n\n! 000000c8 t $d.1\n! 00000094 t $d.11\n! 00000050 t $d.13\n! 00000050 t $d.15\n! 000000a4 t $d.17\n! 00000058 t $d.19\n! 0000003c t $d.22\n! 0000017c t $d.3\n! 00000224 t $d.5\n! 00000050 t $d.7\n! 00000124 t $d.9\n! 00000000 t $t.0\n! 00000000 t $t.10\n! 00000000 t $t.12\n! 00000000 t $t.14\n! 00000000 t $t.16\n! 00000000 t $t.18\n! 00000000 t $t.2\n! 00000000 t $t.20\n! 00000000 t $t.21\n! 00000000 t $t.4\n! 00000000 t $t.6\n! 00000000 t $t.8\n           U __aeabi_memclr8\n           U __android_log_assert\n           U __android_log_print\n--- 1,26 ----\n\n! 00000000 t $a.0\n! 00000000 t $a.10\n! 00000000 t $a.12\n! 00000000 t $a.14\n! 00000000 t $a.16\n! 00000000 t $a.18\n! 00000000 t $a.2\n! 00000000 t $a.20\n! 00000000 t $a.21\n! 00000000 t $a.4\n! 00000000 t $a.6\n! 00000000 t $a.8\n! 00000170 t $d.1\n! 000000fc t $d.11\n! 00000094 t $d.13\n! 00000094 t $d.15\n! 0000011c t $d.17\n! 000000ac t $d.19\n! 00000068 t $d.22\n! 000002c8 t $d.3\n! 000003e0 t $d.5\n! 00000094 t $d.7\n! 00000220 t $d.9\n           U __aeabi_memclr8\n           U __android_log_assert\n           U __android_log_print\n***************\n\n*** 29,44 ****\n\n           U ExpandableStringAssign\n           U ExpandableStringInitialize\n           U ExpandableStringRelease\n! 00000001 t GetExceptionSummary\n! 00000001 T jniCreateString\n! 00000001 T jniLogException\n! 00000001 T jniRegisterNativeMethods\n! 00000001 T jniThrowErrnoException\n! 00000001 T jniThrowException\n! 00000001 T jniThrowExceptionFmt\n! 00000001 T jniThrowIOException\n! 00000001 T jniThrowNullPointerException\n! 00000001 T jniThrowRuntimeException\n  00000000 r .L.str\n  0000000e r .L.str.1\n  00000103 r .L.str.10\n--- 29,44 ----\n\n           U ExpandableStringAssign\n           U ExpandableStringInitialize\n           U ExpandableStringRelease\n! 00000000 t GetExceptionSummary\n! 00000000 T jniCreateString\n! 00000000 T jniLogException\n! 00000000 T jniRegisterNativeMethods\n! 00000000 T jniThrowErrnoException\n! 00000000 T jniThrowException\n! 00000000 T jniThrowExceptionFmt\n! 00000000 T jniThrowIOException\n! 00000000 T jniThrowNullPointerException\n! 00000000 T jniThrowRuntimeException\n  00000000 r .L.str\n  0000000e r .L.str.1\n  00000103 r .L.str.10\n***************\n\n*** 79,85 ****\n\n           U __stack_chk_fail\n           U __stack_chk_guard\n           U strerror_r\n! 00000001 t ThrowException\n           U vsnprintf\n           U __vsnprintf_chk\n! 00000001 t _ZL8snprintfPcU17pass_object_size1jPKcz\n--- 79,85 ----\n\n           U __stack_chk_fail\n           U __stack_chk_guard\n           U strerror_r\n! 00000000 t ThrowException\n           U vsnprintf\n           U __vsnprintf_chk\n! 00000000 t _ZL8snprintfPcU17pass_object_size1jPKcz",
       "revId": "ecfcae03440e09480d771d074b95362cba032866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f6a51a_f49aca35",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Hmm, interesting. I can\u0027t make sense of these diffs without further investigation. FWIW, they do seem minor (they are either displaced by a byte, or using differently obfuscated / private names\n\nI\u0027d be fine with leaving this as a TODO and following up.",
+      "parentUuid": "27d3d54c_94eb94a9",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1ff827_45e83a91",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Nit: Prefer formatting: \"# TODO(usta): \"",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198df7ab_2963d853",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Use parent_dest in this line\n\nYou might as well also name it differently than parent_dest below to alleviate confusion",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e334efb_f74e489d",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-03-24T20:52:06Z",
+      "side": 1,
+      "message": "Hmm, I wonder if it\u0027s still worth providing a verbosity mode flag as well as a permissivity level flag; one may not want a full action comparison on the output of this tool, even if the artifacts are different.\nWDYT?\n\nAlso keep in mind that if we change the flag signature of this tool (i.e. removing `--mode`) we should also, as a quick followup, change the codelab; go/roboleaf-difftool",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
