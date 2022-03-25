@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e20ba7_151c850f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-25T03:52:33Z",
+      "side": 1,
+      "message": "see changes made after cparsons@\u0027s last review: https://android-review.googlesource.com/c/platform/build/bazel/+/2028583/15..21",
+      "revId": "9e7256874aff6ae59488fe1abb4b59f1151bd294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
