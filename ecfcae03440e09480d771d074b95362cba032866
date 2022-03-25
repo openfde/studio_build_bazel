@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b665e40d_820d17d5",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-25T03:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "58f6a51a_f49aca35",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc1ff827_45e83a91",
@@ -49,6 +67,24 @@
       "writtenOn": "2022-03-24T20:52:06Z",
       "side": 1,
       "message": "Nit: Prefer formatting: \"# TODO(usta): \"",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a9e14f_8e4d8d45",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-25T03:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc1ff827_45e83a91",
       "revId": "ecfcae03440e09480d771d074b95362cba032866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
