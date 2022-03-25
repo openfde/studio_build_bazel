@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c241951c_6bfeceed",
+        "filename": "ci/diffs.sh",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-25T00:02:50Z",
+      "side": 1,
+      "message": "parent_dest is the parent directory of the concatenated path - so line 77 can\u0027t use it.\n(I will inline it instead in both places).",
+      "parentUuid": "198df7ab_2963d853",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e334efb_f74e489d",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-03-24T20:52:06Z",
       "side": 1,
       "message": "Hmm, I wonder if it\u0027s still worth providing a verbosity mode flag as well as a permissivity level flag; one may not want a full action comparison on the output of this tool, even if the artifacts are different.\nWDYT?\n\nAlso keep in mind that if we change the flag signature of this tool (i.e. removing `--mode`) we should also, as a quick followup, change the codelab; go/roboleaf-difftool",
+      "revId": "ecfcae03440e09480d771d074b95362cba032866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88373112_d94a9e76",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-03-25T00:02:50Z",
+      "side": 1,
+      "message": "yes a separate verbosity flag makes sense (as we also noted in a f2f meeting) - will add that.\nCodelab changes are in my TODO list (and will be made after I merge this PR) - thanks for the thoroughness of your review!",
+      "parentUuid": "0e334efb_f74e489d",
       "revId": "ecfcae03440e09480d771d074b95362cba032866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
