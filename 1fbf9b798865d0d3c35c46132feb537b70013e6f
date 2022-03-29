@@ -16,6 +16,24 @@
       "message": "Wouldn\u0027t it be better if we made this script just load the existing replacements scripts and use those to lint? Rather than having to repeat all the regexes in this file, and hardcode the list of checks.\n\nYou could maybe make the other scripts produce diff files instead of writing their changes directly to the files, and then apply_scripted_changes could apply the diffs while this linter script just looks to see if there are diffs.",
       "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981c2647_43ef1f84",
+        "filename": "mk2rbc/linter",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-03-29T23:11:25Z",
+      "side": 1,
+      "message": "This is where using a real programming language as opposed to bash would be helpful.",
+      "parentUuid": "67fcab0f_f9885e4f",
+      "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
