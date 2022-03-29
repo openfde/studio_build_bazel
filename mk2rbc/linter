@@ -1,0 +1,121 @@
+#! /bin/bash
+#
+# Looks for the common problems the Android repository will encounter
+# when converting product configurations to Starlark and suggests how
+# to address them where possible.
+set -eu
+declare -a grepcmd=(rg -l -g '*.mk' -g '!utils_test.mk' -g '!utils_sample_usage.mk' -g '!utils.mk')
+which rg >/dev/null || grepcmd=(grep -rPl --include '*.mk' --exclude 'utils_test.mk' --exclude 'utils_sample_usage.mk' --exclude 'utils.mk' )
+
+declare -a repos
+function die() { format=$1; shift; printf "$format\n" $@; exit 1; }
+
+# Returns Git directory given file belongs to.
+function gitdir() {
+	[[ -e $1 ]] || return
+	local ap=$(realpath $1)
+  	while [[ -n "$ap" && ! -d $ap/.git ]]; do
+		ap=${ap%/*}
+  	done
+  	[[ -z "$ap" ]] || realpath --relative-to=$PWD $ap
+}
+
+function check_is_vendor_board_platform() {
+	local -r repos=$(${grepcmd[@]} '^[^#]*call +is-vendor-board-platform' ${repos[@]} | sed 's|/[^/]*$||' | sort -u)
+	[[ -n "${repos:-}" ]] || return
+	printf -v r1 ' \\\n\t%s' ${repos[@]}
+	cat <<EOF
+The product configuration makefiles in the following repositories contain
+    ifeq (\$(call is-vendor-board-platform,QCOM), true)
+constructs. This macro is obsolete and has to be replaced with
+    ifneq (,\$(call is-vendor-board-qcom))
+This can be achieved by running the following command:
+ build/bazel/mk2rbc/apply_scripted_change.sh  build/bazel/mk2rbc/replace_is_vendor_board_platform.sh $r1
+
+EOF
+}
+
+function check_is_board_platform() {
+	local -r repos=$(${grepcmd[@]} '^[^#]*call +(is-board-platform,|is-board-platform-in-list,)' ${repos[@]} | sed 's|/[^/]*$||' | sort -u)
+    [[ -n "${repos:-}" ]] || return
+	printf -v r1 ' \\\n\t%s' ${repos[@]}
+	cat <<EOF
+The product configuration makefiles in some repositories contain the calls to
+the obsolete macros \`is-board-platform\` and \`is-board-platform-in-list\`.
+They have to be replaced with \`is-board-platform2\` and \`is-board-platform-in-list2\`
+calls. This can be achieved by running the following command:
+ build/bazel/mk2rbc/apply_scripted_change.sh  build/bazel/mk2rbc/replace_is_board_platform.sh $r1
+
+EOF
+}
+
+function check_is_product_in_list() {
+	local -r repos=$(${grepcmd[@]} '^[^#]*call +is-product-in-list' ${repos[@]} | sed 's|/[^/]*$||' | sort -u)
+	[[ -n "${repos:-}" ]] || return
+	printf -v r1 ' \\\n\t%s' ${repos[@]}
+	cat <<EOF
+The product configuration makefiles in some repositories call an obsolete macro
+\`is-product-in-list\` and compare its result with \`true\` or \`false\`. They
+have to be replaced with calling
+  \$(filter ...,\$(TARGET_PRODUCT))
+directly and checking its result to be non-empty or empty. This can be achieved by running
+the following command:
+ build/bazel/mk2rbc/apply_scripted_change.sh  build/bazel/mk2rbc/replace_is_product_in_list.sh $r1
+
+EOF
+}
+
+function check_is_platform_version_at_least() {
+	local -r repos=$(${grepcmd[@]} '^[^#]*call +is-platform-sdk-version-at-least' ${repos[@]} | sed 's|/[^/]*$||' | sort -u)
+    [[ -n "${repos:-}" ]] || return
+	printf -v r1 ' \\\n\t%s' ${repos[@]}
+	cat <<EOF
+The product configuration makefiles in some repositories call an obsolete macro
+\`is-platfrom-sdk-version-at-least\` and compare its result with \`true\` or \`false\`. They
+have to be replaced with checking the corresponding IS_AT_LEAST_XXX variable. E.g.,
+  ifeq (\$(call is-platform-sdk-version-at-least, 31), true)
+should become
+  ifdef IS_AT_LEAST_SP1A
+This can be achieved by running
+the following command:
+ build/bazel/mk2rbc/apply_scripted_change.sh  build/bazel/mk2rbc/replace_is_platform_sdk_version_at_least.sh $r1
+
+EOF
+}
+
+function check_nbsp() {
+	local -r repos=$(LANG=C grep -rlP '\xC2\xA0' --include '*.mk' ${repos[@]} | sed 's|/[^/]*$||' | sort -u)
+    [[ -n "${repos:-}" ]] || return
+	printf -v r1 ' \\\n\t%s' ${repos[@]}
+	cat <<EOF
+The product configuration makefiles in some repositories contain Unicode non-breaking
+space character (U+00A0). It can be replaced by running
+the following command:
+ build/bazel/mk2rbc/apply_scripted_change.sh  build/bazel/mk2rbc/replace_nbsp.sh $r1
+
+EOF
+}
+
+function check_soong_vars() {
+	local -r files=$(${grepcmd[@]} '^[^#]*SOONG_CONFIG' ${repos[@]} | sort -u)
+	[[ -n "${files:-}" ]] || return
+	printf -v r1 '\n\t%s' ${files[@]}
+	cat <<EOF
+The product configuration makefiles reference Soong namespace variables as
+SOONG_CONFIG_xxxx. These references are obsolete and has to be replaced with
+the calls to the soong_config_set/soong_config_append/soong_config_get macros.
+The following makefiles require attention: $r1
+
+EOF
+}
+
+[[ -d .repo ]] || die the current directory is not an Android repo
+# Find all the repositories
+repos=($(find $(printf "%s\n" * | grep -v '^out') -name '*.git' -printf "%h\n"))
+
+check_is_vendor_board_platform
+check_is_board_platform
+check_is_product_in_list
+check_is_platform_version_at_least
+check_nbsp
+check_soong_vars
