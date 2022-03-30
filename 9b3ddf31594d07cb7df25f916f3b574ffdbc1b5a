@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c29bf1_d814e763",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-30T21:09:26Z",
+      "side": 1,
+      "message": "can you add the license header to this file?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "298fbe40_f6e1c065",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-30T21:09:26Z",
+      "side": 1,
+      "message": "Soong has a comment about jarjar not exiting with an error (https://cs.android.com/android/platform/superproject/+/master:build/soong/java/builder.go;l\u003d197-199;drc\u003df61766e98797a00d06071e5120d0b67aa3014ebd) do we need to account for that here?",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10f9c4f_f36c2e68",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-30T21:09:26Z",
+      "side": 1,
+      "message": "this looks like debugging code :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfb5e1e_d50830f9",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-03-30T21:09:26Z",
+      "side": 1,
+      "message": "does this also need to return anything else by default? e.g. the output jars? other providers expected for java libraries?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
