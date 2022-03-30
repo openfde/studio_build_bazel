@@ -143,6 +143,7 @@ def _generate_canned_fs_config(work_dir, dirs, filepaths):
         config_lines += ["/ 1000 1000 0755"]
         config_lines += ["/apex_manifest.json 1000 1000 0644"]
         config_lines += ["/apex_manifest.pb 1000 1000 0644"]
+        config_lines += ["/container_file_hash.textproto 1000 1000 0644"]
         config_lines += ["/" + filepath + " 1000 1000 0644" for filepath in filepaths]
         config_lines += ["/" + d + " 0 2000 0755" for d in dirs]
         canned_fs_config.write("\n".join(config_lines))
