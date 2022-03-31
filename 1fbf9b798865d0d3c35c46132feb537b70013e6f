@@ -34,6 +34,24 @@
       "parentUuid": "67fcab0f_f9885e4f",
       "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63a58be_8262646e",
+        "filename": "mk2rbc/linter",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-03-31T16:57:26Z",
+      "side": 1,
+      "message": "If you mean Python by a real programming language, here\u0027s an experiment: compare Python script in go/aog/2041990 with the shell script in go/aog/2049928. The latter does the same for the valid image, and provides meaningful diagnostic for the invalid image. It also happens to have comments and is still almost twice smaller.",
+      "parentUuid": "981c2647_43ef1f84",
+      "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
