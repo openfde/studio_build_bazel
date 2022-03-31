@@ -52,6 +52,24 @@
       "parentUuid": "981c2647_43ef1f84",
       "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1515f41_f039f70a",
+        "filename": "mk2rbc/linter",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-03-31T18:11:21Z",
+      "side": 1,
+      "message": "Java or Go would also be fine.\n\nBash would also be fine, I\u0027m just asking to avoid all the copy+pasted code in two places. I just figured doing that would be difficult in bash.",
+      "parentUuid": "a63a58be_8262646e",
+      "revId": "1fbf9b798865d0d3c35c46132feb537b70013e6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
