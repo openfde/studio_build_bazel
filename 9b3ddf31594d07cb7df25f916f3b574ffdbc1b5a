@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1a538a_ec2fd4ec",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-04T19:06:08Z",
+      "side": 1,
+      "message": "Looking at the workaround in Soong to id a missing file, we should be fine in Bazel as if an action doesn\u0027t create an expected output, it will fail.",
+      "parentUuid": "4fc9e011_baa8ea86",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10f9c4f_f36c2e68",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Do you mean the output jars as file depset? I believe the output jars are provided in this merged JavaInfo (I was able to verify this by successfully building nullaway_plugin which can only build with a jarjar-ified dependency).\n\nFor the other providers, I was wondering the same thing. I am not quite sure how to dissect the input JavaInfos to re-export any necessary auxiliary providers. Can they be safely mutated / or is there a deep copy feature available so that I could copy and return a modified JavaInfo?\n\nPerhaps, I could do this by merging the `jars` attribute `JavaInfo` with an empty `JavaInfo` and then overwrite the `output_jars` property.\n\nAlso, looking back over this, I am not quite sure how Bazel handles multiple jars in the `jars` attribute. Do they all get merged into a single JavaInfo provider (the one that I access at the top of the function to extract transitive dependencies)? And I am not sure that I should be operating on all transitive dependencies anyways; maybe it should only apply to the direct dependencies? I could see this working both ways.\n\nI\u0027ll look into this some more and do some thinking.",
       "parentUuid": "0bfb5e1e_d50830f9",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "9b3ddf31594d07cb7df25f916f3b574ffdbc1b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9a6cf3_8719d8fb",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-04T19:06:08Z",
+      "side": 1,
+      "message": "An example of `DefaultInfo`:  https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/sh_binary.bzl;l\u003d47;drc\u003de5c4695a99845c64d7d834271a9b5dcbb773747b\n\nif you `cquery` a `java_library` target, you can see what providers it provides (e.g. `cquery --starlark:expr\u003d\"providers(target)\" --output\u003dstarlark \u003ctarget\u003e`) and we can evaluate which ones would need to change, can provide as is, or we can ignore",
+      "parentUuid": "002c0bd3_b88c40ae",
       "range": {
         "startLine": 43,
         "startChar": 11,
