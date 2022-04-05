@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633ac086_5282decf",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-05T14:24:40Z",
+      "side": 1,
+      "message": "why do we strip then version the binary but version then strip library? it looks like Soong strips, then versions then strips files again... which seems excessive\n\none option to keep things consistent is to create a single post-processing rule that handles both versioning and stripping, it also reduces the excessive number of targets we\u0027re generating ever-so-slightly.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 5
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b9fb6f5_6ef6ed3c",
+        "filename": "rules/cc/versioned_cc_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-05T14:24:40Z",
+      "side": 1,
+      "message": "Soong differentiates on device/not what the default output file is cs whether versioned just gets disted -- it looks like the versioned output on non-device targets is never used.... can you file a bug about cleaning up soong and making soong/bazel consistent?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9f0158_4ee751cc",
+        "filename": "scripts/gen_build_number.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-05T14:24:40Z",
+      "side": 1,
+      "message": "`out` is not guaranteed to be the output path for soong, hence the recommendation that this script be written as part of soong_injection",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
