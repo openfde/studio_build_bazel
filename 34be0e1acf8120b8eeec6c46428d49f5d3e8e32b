@@ -22,6 +22,30 @@
       },
       "revId": "34be0e1acf8120b8eeec6c46428d49f5d3e8e32b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3194b2e1_53e9c658",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-04-08T00:57:43Z",
+      "side": 0,
+      "message": "this is the only thing we need to do, the underlying static root lib created below will have the libbuildveriosn, so will the .so file.",
+      "parentUuid": "ba981a04_b41b5885",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 26
+      },
+      "revId": "34be0e1acf8120b8eeec6c46428d49f5d3e8e32b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

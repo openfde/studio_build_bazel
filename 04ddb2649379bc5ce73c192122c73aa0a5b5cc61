@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97826119_1d16da0d",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-04-08T00:57:43Z",
+      "side": 1,
+      "message": "made the changes based on the discussion offline",
+      "parentUuid": "633ac086_5282decf",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 5
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b9fb6f5_6ef6ed3c",
         "filename": "rules/cc/versioned_cc_common.bzl",
         "patchSetId": 6
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef124c3e_4893b615",
+        "filename": "rules/cc/versioned_cc_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-04-08T00:57:43Z",
+      "side": 1,
+      "message": "changed together with comment #1 above.",
+      "parentUuid": "6b9fb6f5_6ef6ed3c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c9f0158_4ee751cc",
         "filename": "scripts/gen_build_number.sh",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-05T14:24:40Z",
       "side": 1,
       "message": "`out` is not guaranteed to be the output path for soong, hence the recommendation that this script be written as part of soong_injection",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "04ddb2649379bc5ce73c192122c73aa0a5b5cc61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef39d168_f325ef3e",
+        "filename": "scripts/gen_build_number.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-04-08T00:57:43Z",
+      "side": 1,
+      "message": "add todo based on the discussion offline.",
+      "parentUuid": "3c9f0158_4ee751cc",
       "range": {
         "startLine": 25,
         "startChar": 18,
