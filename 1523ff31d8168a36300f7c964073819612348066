@@ -22,6 +22,30 @@
       },
       "revId": "1523ff31d8168a36300f7c964073819612348066",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a3ea51_894ec657",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-04-12T18:34:56Z",
+      "side": 1,
+      "message": "We still need to support it in compiling for cc_library_static, we just don\u0027t inject the real build number, for example, https://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/Android.bp;l\u003d490 still needs to compile against to libbuildversion because adb.cpp calls GetBuildNumber. This means for all these work correctly, the shared lib and binary that depend on libadbd_core need to have use_version_lib enabled as well to have the right build number injected, this is how soong works as well.",
+      "parentUuid": "262147a3_e15c2f0d",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "1523ff31d8168a36300f7c964073819612348066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
