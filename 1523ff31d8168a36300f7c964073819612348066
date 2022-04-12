@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262147a3_e15c2f0d",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-12T13:55:01Z",
+      "side": 1,
+      "message": "given that we aren\u0027t supporting `use_version_lib` for cc_library_static, can we remove this parameter and move it\u0027s handling to cc_library_shared and cc_binary?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "1523ff31d8168a36300f7c964073819612348066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
