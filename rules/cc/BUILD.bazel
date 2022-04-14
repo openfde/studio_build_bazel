@@ -1,1 +1,3 @@
+load(":flex_test.bzl", "flex_test_suite")
 
+flex_test_suite(name = "flex_tests")
