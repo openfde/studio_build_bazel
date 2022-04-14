@@ -47,6 +47,8 @@ local_repository(
     name = "bazel_skylib",
     path = "external/bazel-skylib",
 )
+load("@bazel_skylib//lib:unittest.bzl", "register_unittest_toolchains")
+register_unittest_toolchains()
 
 local_repository(
     name = "rules_android",
