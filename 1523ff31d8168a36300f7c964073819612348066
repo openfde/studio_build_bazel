@@ -46,6 +46,30 @@
       },
       "revId": "1523ff31d8168a36300f7c964073819612348066",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faab3de_6cca19d3",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-15T18:54:19Z",
+      "side": 1,
+      "message": "Ah, in which case, we should change https://android-review.googlesource.com/c/platform/build/soong/+/2036969 back to propagate `use_version_lib` for both shared and static versions of a `cc_library`.\n\n\nin general, the stamping mechanism only applying to dist-ed android artifacts, not the one that ends up on the system images makes it interesting to consider what utility it provides in adb.cpp but that\u0027s a separate issue entirely...",
+      "parentUuid": "37a3ea51_894ec657",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "1523ff31d8168a36300f7c964073819612348066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
