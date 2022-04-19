@@ -1,3 +1,4 @@
+This is a third dummy commit
 # Bazel
 
 The code in this directory is experimental. Bazel support for Android Platform
