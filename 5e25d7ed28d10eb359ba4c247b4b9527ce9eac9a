@@ -22,6 +22,30 @@
       },
       "revId": "5e25d7ed28d10eb359ba4c247b4b9527ce9eac9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a97292_8dabf311",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-04-21T13:16:00Z",
+      "side": 1,
+      "message": "Good idea! Also did some re-jiggering to rely on --nobuild_tests_only so that we can build and test in a test command, saving a separate bazel invocation.\n\nAlso went ahead to set target_compatible_with for some other target dependent tests.",
+      "parentUuid": "3377df94_46169189",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "5e25d7ed28d10eb359ba4c247b4b9527ce9eac9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
