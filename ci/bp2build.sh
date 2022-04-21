@@ -33,11 +33,14 @@ rm -f out/ninja_build
 FLAGS_LIST=(
   --config=bp2build
   --config=ci
+
+  # Ensure that a test command will also build non-test targets.
+  --build_tests_only=false
 )
 FLAGS="${FLAGS_LIST[@]}"
 
 ###############
-# Build targets
+# Build and test targets for device target platform.
 ###############
 BUILD_TARGETS_LIST=(
   //art/...
@@ -62,11 +65,23 @@ BUILD_TARGETS_LIST=(
   -//external/e2fsprogs/e2fsck:all
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
-# Iterate over various architectures supported in the platform build.
-tools/bazel --max_idle_secs=5 build ${FLAGS} --platforms //build/bazel/platforms:android_x86 -k -- ${BUILD_TARGETS}
-tools/bazel --max_idle_secs=5 build ${FLAGS} --platforms //build/bazel/platforms:android_x86_64 -k -- ${BUILD_TARGETS}
-tools/bazel --max_idle_secs=5 build ${FLAGS} --platforms //build/bazel/platforms:android_arm -k -- ${BUILD_TARGETS}
-tools/bazel --max_idle_secs=5 build ${FLAGS} --platforms //build/bazel/platforms:android_arm64 -k -- ${BUILD_TARGETS}
+
+TEST_TARGETS_LIST=(
+  //build/bazel/tests/...
+  //build/bazel/rules/apex/...
+  //build/bazel/scripts/...
+)
+TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
+
+# Iterate builds and tests over various architectures supported in the platform build.
+tools/bazel --max_idle_secs=5 test ${FLAGS} --platforms //build/bazel/platforms:android_x86 -k -- ${BUILD_TARGETS} ${TEST_TARGETS}
+tools/bazel --max_idle_secs=5 test ${FLAGS} --platforms //build/bazel/platforms:android_x86_64 -k -- ${BUILD_TARGETS} ${TEST_TARGETS}
+tools/bazel --max_idle_secs=5 test ${FLAGS} --platforms //build/bazel/platforms:android_arm -k -- ${BUILD_TARGETS} ${TEST_TARGETS}
+tools/bazel --max_idle_secs=5 test ${FLAGS} --platforms //build/bazel/platforms:android_arm64 -k -- ${BUILD_TARGETS} ${TEST_TARGETS}
+
+#########
+# Host-only builds and tests
+#########
 
 HOST_INCOMPATIBLE_TARGETS=(
   # TODO(b/217756861): Apex toolchain is incompatible with host arches but apex modules do
@@ -88,15 +103,10 @@ HOST_INCOMPATIBLE_TARGETS=(
   -//packages/modules/adb/pairing_connection:all
 )
 
-# build for host
-tools/bazel --max_idle_secs=5 build ${FLAGS} \
+# Host-only builds and tests, relying on incompatible target skipping.
+tools/bazel --max_idle_secs=5 test ${FLAGS} \
   --platforms //build/bazel/platforms:linux_x86_64 \
-  -- ${BUILD_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}"
-
-###########
-# Run tests
-###########
-tools/bazel --max_idle_secs=5 test ${FLAGS} //build/bazel/tests/... //build/bazel/rules/apex/... //build/bazel/scripts/...
+  -- ${BUILD_TARGETS} ${TEST_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}"
 
 ###########
 # Dist mainline modules
