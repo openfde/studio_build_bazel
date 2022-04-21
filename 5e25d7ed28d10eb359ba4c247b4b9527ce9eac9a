@@ -46,6 +46,30 @@
       },
       "revId": "5e25d7ed28d10eb359ba4c247b4b9527ce9eac9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5541bdd_bf49711d",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-04-21T14:25:42Z",
+      "side": 1,
+      "message": "It looks like there is still some Android -\u003e host -\u003e Android back-and-forth (line 77-80 -\u003e line 108 -\u003e line 114-117)",
+      "parentUuid": "15a97292_8dabf311",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "5e25d7ed28d10eb359ba4c247b4b9527ce9eac9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
