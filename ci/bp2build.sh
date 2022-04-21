@@ -88,7 +88,7 @@ HOST_INCOMPATIBLE_TARGETS=(
   -//packages/modules/adb/pairing_connection:all
 )
 
-# build for host
+# Build for host.
 tools/bazel --max_idle_secs=5 build ${FLAGS} \
   --platforms //build/bazel/platforms:linux_x86_64 \
   -- ${BUILD_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}"
@@ -96,7 +96,21 @@ tools/bazel --max_idle_secs=5 build ${FLAGS} \
 ###########
 # Run tests
 ###########
-tools/bazel --max_idle_secs=5 test ${FLAGS} //build/bazel/tests/... //build/bazel/rules/apex/... //build/bazel/scripts/...
+
+TEST_TARGETS_LIST=(
+  //build/bazel/tests/...
+  //build/bazel/rules/apex/...
+  //build/bazel/scripts/...
+)
+TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
+
+# Run against the default --platforms value (see common.bazelrc, usually an android target)
+tools/bazel --max_idle_secs=5 test ${FLAGS} ${TEST_TARGETS}
+
+# Run host-only tests. Incompatible target skipping will handle incompatible tests.
+tools/bazel --max_idle_secs=5 test ${FLAGS} \
+    --platforms=//build/bazel/platforms:linux_x86_64 \
+    ${TEST_TARGETS} -- "${HOST_INCOMPATIBLE_TARGETS[@]}"
 
 ###########
 # Dist mainline modules
