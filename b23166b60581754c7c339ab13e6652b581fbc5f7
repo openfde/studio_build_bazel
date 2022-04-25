@@ -52,6 +52,24 @@
       "parentUuid": "9ed9c887_ff895918",
       "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c56b97_93867c69",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-04-25T18:05:27Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice the wrapper script, thanks!",
+      "parentUuid": "efcc6308_9a2339ac",
+      "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
