@@ -16,6 +16,24 @@
       "message": "For my own education, how does bazel find the .bazelrc file? It seems --bazelrc isn\u0027t passed, and there isn\u0027t any .bazelrc file outside of external/, much less one next to the WORKSPACE file.",
       "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc42eb56_300cadb6",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-04-25T08:11:47Z",
+      "side": 1,
+      "message": "@Cole: tools/bazel is (somewhat surprisingly) not the Bazel binary, but a wrapper script for it that lives at `build/bazel/bazel.sh` and that\u0027s where the bazelrc paths are added to the command line of the actual Bazel invocation.",
+      "parentUuid": "9ed9c887_ff895918",
+      "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
