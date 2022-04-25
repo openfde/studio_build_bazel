@@ -34,6 +34,24 @@
       "parentUuid": "9ed9c887_ff895918",
       "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efcc6308_9a2339ac",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-04-25T08:45:59Z",
+      "side": 1,
+      "message": "+1 to what Lukacs said. That bazel.sh file reads https://cs.android.com/android/platform/superproject/+/master:build/bazel/linux.bazelrc (or darwin.bazelrc), which in turn imports the host-agnostic common bazelrc at https://cs.android.com/android/platform/superproject/+/master:build/bazel/common.bazelrc\n\n.bazelrc files can also be read implicitly from certain locations: https://docs.bazel.build/versions/main/guide.html#bazelrc-the-bazel-configuration-file",
+      "parentUuid": "9ed9c887_ff895918",
+      "revId": "b23166b60581754c7c339ab13e6652b581fbc5f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
