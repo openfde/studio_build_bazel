@@ -317,7 +317,7 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
       module_graph_map[name_with_variant] = module
 
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
-  module_adjacency_list = dict()
+  module_adjacency_list = collections.defaultdict(set)
   visited = set()
   while not q.empty():
     name_with_variant = q.get()
@@ -330,7 +330,6 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
 
     name = name_with_variant_to_name[name_with_variant]
     module_info = name_to_info[name]
-    module_adjacency_list[module_info] = set()
     for attr in module:
       if attr.tag != "rule-input":
         continue
