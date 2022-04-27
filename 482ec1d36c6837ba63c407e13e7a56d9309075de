@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5d38c4_9e0419c5",
+        "filename": "rules/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-04-27T17:29:18Z",
+      "side": 1,
+      "message": "The bool() is probably unnecessary.",
+      "revId": "482ec1d36c6837ba63c407e13e7a56d9309075de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
