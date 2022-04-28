@@ -69,6 +69,24 @@
       "parentUuid": "abcc11ee_5ecb55d0",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01783cd9_3b78ff54",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-04-28T20:43:56Z",
+      "side": 1,
+      "message": "Then what about the flags reenabling errorprone issue?",
+      "parentUuid": "21974c5a_2168867a",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
