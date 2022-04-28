@@ -87,6 +87,24 @@
       "parentUuid": "21974c5a_2168867a",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e65aeb5_c91e3191",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T21:01:15Z",
+      "side": 1,
+      "message": "We\u0027re not adding all errorprone.javacflags either until we determine our solution for errorprone.\n\nIn my queries of aosp, there are no uses of `errorprone.enabled: true`.\n\nIf something were to specify `errorprone.enabled: true` and `errorprone.javacflags`, the build should continue to succeed, which is not a concern.",
+      "parentUuid": "01783cd9_3b78ff54",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
