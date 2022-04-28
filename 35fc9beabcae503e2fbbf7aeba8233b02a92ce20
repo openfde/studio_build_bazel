@@ -16,6 +16,23 @@
       "message": "`-extra_checks:off` is deprecated and `-XepDisableAllChecks` is the recommended flag to use.\n\nhttps://source.corp.google.com/github/bazelbuild/bazel/CHANGELOG.md;l\u003d8111-8112",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21d7206_f9ddf821",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-04-28T20:32:31Z",
+      "side": 1,
+      "message": "Does this put the flag before or after the ones added by errorprone.javacflags? Because this may not disable all checks if it comes before:\n\nhttps://errorprone.info/docs/flags\n```\nWith any of the blanket flags, you can pass additional flags afterward to tweak the level of individual checks. E.g., this flag combination disables all checks except for ReferenceEquality:\n\n-XepDisableAllChecks -Xep:ReferenceEquality:ERROR\n```",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
