@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5286f2da_b8f21285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-04-28T19:15:57Z",
+      "side": 1,
+      "message": "Is this CL fixing the issue about modules that don\u0027t have all deps converted and get marked as yellow on the graph?\n\nI patched the CL and generated a graph. The graph then have nodes that don\u0027t have module_type and color. Is this intentional?",
+      "revId": "7af60d8d9dc091905c546a8eb6f7e31842a63ed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6928f4f8_d8b9a80a",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-04-28T19:15:57Z",
+      "side": 1,
+      "message": "Something don\u0027t quite work right here. I patched this CL and ran\n\n```\n$ ./bp2build-progress.py graph -m private-stub-annotations-jar --use_queryview\u003dtrue \u003e /tmp/graph.in \u0026\u0026 dot -Tpng -o /tmp/graph.png /tmp/graph.in\n```\n\nA lot of nodes are left blank without color and the module type (e.g. `label`). Take a look at metalava for example.\n```\n$ cat /tmp/graph.in | grep metalava\n  \"private-stub-annotations\" -\u003e \"metalava\"\n  \"art.module.public.api.stubs.source\" -\u003e \"metalava-manual\"\n```\n\nThe graph only show `\"private-stub-annotations\" -\u003e \"metalava\"`.\n\nI tried reverting this file and kept `dependency_analysis.py` as this CL. `metalava` is still marked yellow while its deps `jsr330` isn\u0027t converted yet.\n```\n$ cat /tmp/graph.in | grep metalava\n  \"private-stub-annotations\" -\u003e \"metalava\"\n  \"metalava\" [label\u003d\"metalava\\njava_binary_host\" color\u003dblack, style\u003dfilled, fillcolor\u003dyellow]\n  \"art.module.public.api.stubs.source\" -\u003e \"metalava-manual\"\n  \"metalava-manual\" [label\u003d\"metalava-manual\\ndroiddoc_exported_dir\" color\u003dblack, style\u003dfilled, fillcolor\u003dyellow]\n```",
+      "revId": "7af60d8d9dc091905c546a8eb6f7e31842a63ed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
