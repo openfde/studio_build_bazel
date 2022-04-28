@@ -105,6 +105,24 @@
       "parentUuid": "01783cd9_3b78ff54",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f821d115_69116ba2",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-04-28T21:02:49Z",
+      "side": 1,
+      "message": "ah, I see, thanks for the explanation.",
+      "parentUuid": "1e65aeb5_c91e3191",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
