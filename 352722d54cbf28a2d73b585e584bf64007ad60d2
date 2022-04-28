@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a71b20_99a6bffa",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "throughout we need license headers",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b34ce9_954c781b",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "we should never reference internal sources in AOSP.",
+      "range": {
+        "startLine": 3,
+        "startChar": 33,
+        "endLine": 3,
+        "endChar": 117
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34224634_0cd3d5c4",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure how much of this is relevant to Android.\n\nImportantly, `//third_party/flex:FlexLexer` and `//third_party/m4:m4` are not present in AOSP.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 54
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2720ed1f_83275300",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "any reason to use not use .extension here as you do below?",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a3c22d_e6a03e4e",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "can you add a TODO(b/190006308) related to this -- once it is resolved we can allow .l and .ll files in the same `genlex` target.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6ee88c_c6d6fa43",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "you may be able to make use of replace_extension from [skylib](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl) instead of doing this manually",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06892ae8_4afedc1b",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "These are not supported by Soong and do not need to be supported in our Starlark implementation.",
+      "range": {
+        "startLine": 122,
+        "startChar": 40,
+        "endLine": 122,
+        "endChar": 54
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fecdd4_58b629ad",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "Soong does not support includes, we do not need to support them in our Starlark rule.\n\nThe only option other than `srcs` we need to support is an equivalent to [flags](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/gen.go;l\u003d154;drc\u003ddc24d26093e2c558ff395af8f2378c9c64639ae5)",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 10
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef5a1d5_cf604d3e",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "similarly, Soong does not support this, we don\u0027t need to support it here either.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 10
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c82cfa8_d77132a5",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "Prefer to use \"exec\" over \"host\" for tools used as part of the build as they better support RBE.\n\nIn Bazel, \"host\" is where Bazel is running, where \"exec\" will be where the actions are running. In many cases these are the same, but \"exec\" will be able to support both running actions locally or in a different configuration in a case like RBE.",
+      "range": {
+        "startLine": 142,
+        "startChar": 19,
+        "endLine": 142,
+        "endChar": 23
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63b46e7_37004460",
+        "filename": "rules/cc/flex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "General guidance on Bazel docs is to not specify this flag, is it necessary?",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 30
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3737559_110653be",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "this is covering a lot of logic, instead tests should be focused on a single issue topic. Rather than running this for many tests, individual tests to verify a specific topic is preferable:\n\nhttps://testing.googleblog.com/2018/06/testing-on-toilet-keep-tests-focused.html",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8656bb_42872777",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "This smells like a [change detector test](https://testing.googleblog.com/2015/01/testing-on-toilet-change-detector-tests.html) based on whether the flex tool\u0027s path is the same and how Bazel lays out it\u0027s outputs. Neither of these are things we need to be testing.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22d2497_3a99ab4a",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "Here and below: that this starts with bazel-out is more of an implementation detail of Bazel itself than our individual rule.",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8646cc62_a17508c6",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T22:12:40Z",
+      "side": 1,
+      "message": "the logic of assert_input is fairly simple, does it need to be abstracted into a function?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 16
+      },
+      "revId": "352722d54cbf28a2d73b585e584bf64007ad60d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
