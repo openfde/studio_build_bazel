@@ -123,6 +123,24 @@
       "parentUuid": "1e65aeb5_c91e3191",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c82704_5dd53871",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-04-28T21:14:15Z",
+      "side": 1,
+      "message": "\u003e Also this would still disable errorprone even if errorprone.enabled was true. I think we should handle this in the bp2build converter for extra control\n\nI believe it\u0027s the opposite because `errorprone.javacflags` is added after `-XepDisableAllChecks` if `errorprone.enabled` is true. Because of this, there won\u0027t be a regression.\n\nLet me know if something isn\u0027t clear.",
+      "parentUuid": "1e65aeb5_c91e3191",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
