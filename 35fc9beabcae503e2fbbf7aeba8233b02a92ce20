@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb40bd1_0412331e",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-04-28T20:29:05Z",
+      "side": 1,
+      "message": "`-extra_checks:off` is deprecated and `-XepDisableAllChecks` is the recommended flag to use.\n\nhttps://source.corp.google.com/github/bazelbuild/bazel/CHANGELOG.md;l\u003d8111-8112",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
