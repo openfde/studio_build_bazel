@@ -51,6 +51,24 @@
       "parentUuid": "e21d7206_f9ddf821",
       "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21974c5a_2168867a",
+        "filename": "common.bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-04-28T20:42:22Z",
+      "side": 1,
+      "message": "We are choosing to disable errorprone entirely in Bazel at this time while we develop a solution to handle errorprone in Bazel.",
+      "parentUuid": "abcc11ee_5ecb55d0",
+      "revId": "35fc9beabcae503e2fbbf7aeba8233b02a92ce20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
