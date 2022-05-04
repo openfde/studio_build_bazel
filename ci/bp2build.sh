@@ -9,9 +9,11 @@
 # Setup
 #######
 
+OUT_DIR=${OUT_DIR:-out}
+
 if [[ -z ${DIST_DIR+x} ]]; then
-  echo "DIST_DIR not set. Using out/dist. This should only be used for manual developer testing."
-  DIST_DIR="out/dist"
+  DIST_DIR="$OUT_DIR/dist"
+  echo "DIST_DIR not set. Using $DIST_DIR. This should only be used for manual developer testing."
 fi
 
 # Generate BUILD files into out/soong/bp2build
@@ -21,11 +23,11 @@ AOSP_ROOT="$(dirname $0)/../../.."
 # Dist the entire workspace of generated BUILD files, rooted from
 # out/soong/bp2build. This is done early so it's available even if builds/tests
 # fail.
-tar -czf "${DIST_DIR}/bp2build_generated_workspace.tar.gz" -C out/soong/bp2build .
+tar -czf "${DIST_DIR}/bp2build_generated_workspace.tar.gz" -C $OUT_DIR/soong/bp2build .
 
 # Remove the ninja_build output marker file to communicate to buildbot that this is not a regular Ninja build, and its
 # output should not be parsed as such.
-rm -f out/ninja_build
+rm -f $OUT_DIR/ninja_build
 
 # Before you add flags to this list, cosnider adding it to the "ci" bazelrc
 # config instead of this list so that flags are not duplicated between scripts
