@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54ade77_cefdc3c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "The rule looks good, just some feedback on the structure of the tests. I\u0027ll +2 but let me know if you\u0027d like me to take another look at your tests after you update them.",
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc66a7c_5ddcabdc",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "this was a long list and hard to read, perhaps calling with named args would help, or as discussed below, we may be able to replace this function with one specific to the check needed for `-o`/output which may be more intuitive.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32548016_e4cf7cf6",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "it\u0027s unexpected to return here and have the asserts.true below, perhaps a comment or a break here instead to indicate the assert is still running?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85533e12_eeee4bbc",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "the goal of this test is still unclear, we have tests asserting about inputs and outputs being expected, is the goal to check that .l --\u003e .c? Each input --\u003e separate action?\n\nEach of those could be separate tests, and the name could reflect the goal of the test.",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13127f4e_057d000c",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "Did you consider formatting this more similarly to the lexopts test since you\u0027re looking for an exact match? It may make it more obvious what you\u0027re testing here. I would also make it such that you don\u0027t need a generic _assert_arg and could have the logic for checking for `-o` and output file be unique to that function.",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 5
+      },
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ca9b3f_2ebc665a",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-04T19:54:23Z",
+      "side": 1,
+      "message": "given that we no longer have a prefix attr do we should be able to drop `prefix_test`.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "a5edf585d24faa95c86b0f0c9a63760cd0c5bf0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
