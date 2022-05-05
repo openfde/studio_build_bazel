@@ -1,10 +1,18 @@
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
 load("@bazel_skylib//rules:common_settings.bzl", "string_setting", "string_list_setting")
+load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
 
 string_setting(
     name = "apex_name",
     build_setting_default = "",
     visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "non_apex",
+    flag_values = {
+      ":apex_name": "",
+    },
 )
 
 string_setting(
