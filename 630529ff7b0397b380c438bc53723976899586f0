@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a06b189_1182fe5a",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4ea98f_539502f8",
+      "range": {
+        "startLine": 98,
+        "startChar": 69,
+        "endLine": 98,
+        "endChar": 95
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f030b2c1_a10bb0aa",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-05-10T13:15:52Z",
       "side": 1,
       "message": "paths.join?",
+      "range": {
+        "startLine": 101,
+        "startChar": 69,
+        "endLine": 101,
+        "endChar": 92
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d095592_cccfd490",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f030b2c1_a10bb0aa",
       "range": {
         "startLine": 101,
         "startChar": 69,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189eb87b_85bb6e72",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a20767_5aac71b4",
+      "range": {
+        "startLine": 225,
+        "startChar": 14,
+        "endLine": 225,
+        "endChar": 62
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d277d3_8e2cef0c",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-05-10T13:15:52Z",
       "side": 1,
       "message": "consider breaking this up into individual conditions and customized messages for readability",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 108
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6e83a4_4dcfd810",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d277d3_8e2cef0c",
       "range": {
         "startLine": 45,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b931e1_fea3b327",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Good catch, I didn\u0027t think about that usecase. Brought the old symlink resolution code back.",
+      "parentUuid": "5ad3cf9d_50ecea3e",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0662a149_fd777295",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-05-10T13:15:52Z",
       "side": 1,
       "message": "make this fail if the argv isn\u0027t the expected constant before replacing it",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa4f291_617d2c5b",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-10T19:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0662a149_fd777295",
       "range": {
         "startLine": 60,
         "startChar": 8,
