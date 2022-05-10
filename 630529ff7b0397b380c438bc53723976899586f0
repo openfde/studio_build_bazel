@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193feb39_bcc1baeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4ea98f_539502f8",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "paths.join?",
+      "range": {
+        "startLine": 98,
+        "startChar": 69,
+        "endLine": 98,
+        "endChar": 95
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f030b2c1_a10bb0aa",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "paths.join?",
+      "range": {
+        "startLine": 101,
+        "startChar": 69,
+        "endLine": 101,
+        "endChar": 92
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a20767_5aac71b4",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "use the same constant everywhere?",
+      "range": {
+        "startLine": 225,
+        "startChar": 14,
+        "endLine": 225,
+        "endChar": 62
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d277d3_8e2cef0c",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "consider breaking this up into individual conditions and customized messages for readability",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 108
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad3cf9d_50ecea3e",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "would this work if `path_in_bazel` is an intentionally unresolved symlink?",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0662a149_fd777295",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-10T13:15:52Z",
+      "side": 1,
+      "message": "make this fail if the argv isn\u0027t the expected constant before replacing it",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "630529ff7b0397b380c438bc53723976899586f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
