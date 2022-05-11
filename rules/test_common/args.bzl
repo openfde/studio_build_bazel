@@ -36,3 +36,13 @@ def get_arg_value(args_list, arg_name):
         if actual_args[i] == arg_name:
             return actual_args[i + 1]
     return None
+
+def get_repeated_flag_values(args_list, arg_name):
+    actual_args = " ".join(args_list).split(" ")
+    res = []
+
+    for i in range(1, len(actual_args) - 1):
+        if actual_args[i] == arg_name:
+            res.append(actual_args[i + 1])
+
+    return res
