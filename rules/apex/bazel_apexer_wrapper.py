@@ -45,7 +45,7 @@ def main(argv):
 
     with tempfile.TemporaryDirectory() as staging_dir:
         for path_in_bazel, path_in_apex in file_mapping.items():
-            path_in_apex = os.path.join(staging_dir, path_in_apex)
+            path_in_apex = os.path.join(staging_dir, path_in_apex.removeprefix('/'))
             os.makedirs(os.path.dirname(path_in_apex), exist_ok=True)
 
             # Because Bazel execution root is a symlink forest, all the input files are symlinks, these
