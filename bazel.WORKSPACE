@@ -15,10 +15,21 @@ soong_injection_repository(name="soong_injection")
 load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
 make_injection_repository(
     name = "make_injection",
+    binaries = [
+        "build_image",
+        "mkuserimg_mke2fs",
+    ],
     target_module_files = {},
-    watch_android_bp_files = [],
+    watch_android_bp_files = [
+        "//:build/make/tools/releasetools/Android.bp", # for build_image
+    ],
 )
 # ! WARNING ! WARNING ! WARNING !
+
+load("//build/bazel/product_variables_raw:product_variables_repository_rule.bzl", "product_variables")
+product_variables(
+    name = "product_variables",
+)
 
 local_repository(
     name = "rules_cc",
@@ -52,6 +63,9 @@ register_toolchains(
 
   # For APEX rules
   "//build/bazel/rules/apex:all",
+
+  # For partition rules
+  "//build/bazel/rules/partitions:all"
 )
 
 bind(

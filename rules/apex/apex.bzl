@@ -21,6 +21,7 @@ load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
+load("//build/bazel/rules/partitions:installable_info.bzl", "InstallableInfo")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
@@ -401,6 +402,12 @@ def _apex_rule_impl(ctx):
         signed_capex = ctx.outputs.capex_output
         _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
 
+    installed_files = {}
+    if ctx.attr.compressible:
+        installed_files[signed_capex] = "/system/apex/" + signed_capex.basename
+    else:
+        installed_files[signed_apex] = "/system/apex/" + signed_apex.basename
+
     return [
         DefaultInfo(files = depset([signed_apex])),
         ApexInfo(
@@ -408,6 +415,9 @@ def _apex_rule_impl(ctx):
             unsigned_output = unsigned_apex,
             requires_native_libs = requires_native_libs,
             provides_native_libs = provides_native_libs,
+        ),
+        InstallableInfo(
+            files = installed_files
         ),
     ]
 

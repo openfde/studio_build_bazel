@@ -80,5 +80,5 @@ Bazel rules toolchains without first converting them to Bazel.""",
         # See b/210399979
         "watch_android_bp_files": attr.label_list(allow_files = [".bp"], default = [], doc = "A list of Android.bp files to watch for changes to invalidate this repository rule."),
     },
-    environ = ["TARGET_PRODUCT", "TARGET_BUILD_VARIANT"],
+    environ = ["TARGET_PRODUCT", "TARGET_BUILD_VARIANT", "REBUILD_MAKE_INJECTION"],
 )
