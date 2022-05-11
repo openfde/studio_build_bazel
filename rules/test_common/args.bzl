@@ -67,3 +67,13 @@ def get_single_arg_with_prefix(input_args, arg_prefix):
     if len(args) != 1:
         fail("expected single argument with prefix `%s`, got %d; args = `%s`" % (arg_prefix, len(args), args))
     return args[0]
+
+def get_repeated_flag_values(args_list, arg_name):
+    actual_args = " ".join(args_list).split(" ")
+    res = []
+
+    for i in range(1, len(actual_args) - 1):
+        if actual_args[i] == arg_name:
+            res.append(actual_args[i + 1])
+
+    return res
