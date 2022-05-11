@@ -16,6 +16,24 @@
       "message": "There\u0027s a number of failures in the bp2build presubmit. Can you take a look please?\n\nIt\u0027ll be better to split the minor refactoring work and the apexer wrapper changes into different CLs as well IMO",
       "revId": "b5f72b8db06d3d77df4c0ce06850f5d79918cbcd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a2d847_f2784bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-11T10:43:15Z",
+      "side": 1,
+      "message": "You can reproduce it by running `build/bazel/ci/bp2build.sh`.",
+      "parentUuid": "31e83c21_92983757",
+      "revId": "b5f72b8db06d3d77df4c0ce06850f5d79918cbcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
