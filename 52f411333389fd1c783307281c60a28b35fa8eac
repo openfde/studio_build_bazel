@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff6c2cd_1035a853",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "run `gpylint` on this file",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb7fff15_ad707f5b",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "This documentation should be a bit more specific, as should the name of this file. We\u0027re not beautifying an inspecific proto output, we\u0027re outputting human readable metric information as a result of the last build.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde2f04d_623456e6",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "Could you document or rename this function a bit? I find it difficult to understand the inputs / outputs to this function, and the \"print\" side effect is somewhat surprising given the name.\n\nSame to a lesser extend for the other functions",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cbd6740_6dde6cbd",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "Can you use subprocess instead? See example: https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/difftool/difftool.py;l\u003d139;drc\u003d9e7256874aff6ae59488fe1abb4b59f1151bd294\n\nIt provides better error handling than os.system. What would the result have been if `parse_proto_output.sh` was removed? Would this silently fail, or have failed with a different error message?\n\nCould you use `subprocess` with the args of the `printproto` call you added to parse_proto_output.sh, and thus avoid needing to check in parse_proto_output.sh?\n\nFurthermore, it might be best to skip the intermediate artifact `beautify_proto.txt`. Can we just call printproto, store the resulting output in an in-memory string, and beautify it as part of this script? No need to keep intermediate artifacts around.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a521a8b_da121ce9",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "Why are you explicit calling out the `mixed_build` key?\n\nThis script should be resilient to event names changing and new event names / event layout.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0640327d_5d74b032",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "I\u0027d recommend you use arg_parse instead. See https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/difftool/difftool.py;l\u003d231;drc\u003d9e7256874aff6ae59488fe1abb4b59f1151bd294 for an example.\n\nIt lets you specify default arg / flag behavior more robustly.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754ddc34_74b0cfd8",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "With my other suggested changes, we\u0027ll still run into the issue of the metrics file not being present; we should catch this case and provide a helpful error message saying the metrics file wasn\u0027t found; \"have you run a build?\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f313235d_949d75ff",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-11T23:37:28Z",
+      "side": 1,
+      "message": "How about `raise Exception` instead?",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
