@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e055bb38_cada3978",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-12T14:19:15Z",
+      "side": 1,
+      "message": "nit: I think we are using py3 exclusively, so might as well include return types in function signatures. Albeit this function should be `__private`",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8caa8a6c_eaa9e552",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-12T14:19:15Z",
+      "side": 1,
+      "message": "nit: might as well be `desc[1 + len(prefix):] if len(prefix) else prefix`",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cde2f04d_623456e6",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -139,6 +173,23 @@
       "writtenOn": "2022-05-11T23:37:28Z",
       "side": 1,
       "message": "How about `raise Exception` instead?",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5b6612_1f41d303",
+        "filename": "scripts/parse_proto_output.sh",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-12T14:19:15Z",
+      "side": 1,
+      "message": "nit: would it be nice to either also echo on stdout or allow so if called with some option?",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
