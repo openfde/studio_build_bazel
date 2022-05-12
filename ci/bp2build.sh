@@ -61,7 +61,7 @@ BUILD_TARGETS_LIST=(
   //tools/apksig/...
   //tools/platform-compat/...
 
-  # These tools only build for host currently
+  # TODO(b/232293064): statically built biniaries require libm dependencies
   -//external/e2fsprogs/misc:all
   -//external/e2fsprogs/resize:all
   -//external/e2fsprogs/debugfs:all
