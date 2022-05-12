@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf67f820_dacaf739",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff6c2cd_1035a853",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7fff15_ad707f5b",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-11T23:37:28Z",
       "side": 1,
       "message": "This documentation should be a bit more specific, as should the name of this file. We\u0027re not beautifying an inspecific proto output, we\u0027re outputting human readable metric information as a result of the last build.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701559bf_4e9431ba",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "I\u0027ll take suggestions on names\n\nprint_last_build_output\nbeautify_last_build_output\nmake_build_output_readable_again",
+      "parentUuid": "bb7fff15_ad707f5b",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d2c058b_3da05dea",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "This is a fairly simple main method class. Is the private method approach sensible? (Honest question, I\u0027m pretty noob at python.)\n\nSee also: go/pystyle#naming-conventions",
+      "parentUuid": "e055bb38_cada3978",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8caa8a6c_eaa9e552",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -65,6 +119,24 @@
       "writtenOn": "2022-05-12T14:19:15Z",
       "side": 1,
       "message": "nit: might as well be `desc[1 + len(prefix):] if len(prefix) else prefix`",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df81ff68_b00c5d71",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "sweet, thanks",
+      "parentUuid": "8caa8a6c_eaa9e552",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b770baab_ebae2bb9",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Print was a leftover debugging tool, sorry about that.",
+      "parentUuid": "cde2f04d_623456e6",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cbd6740_6dde6cbd",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -99,6 +189,24 @@
       "writtenOn": "2022-05-11T23:37:28Z",
       "side": 1,
       "message": "Can you use subprocess instead? See example: https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/difftool/difftool.py;l\u003d139;drc\u003d9e7256874aff6ae59488fe1abb4b59f1151bd294\n\nIt provides better error handling than os.system. What would the result have been if `parse_proto_output.sh` was removed? Would this silently fail, or have failed with a different error message?\n\nCould you use `subprocess` with the args of the `printproto` call you added to parse_proto_output.sh, and thus avoid needing to check in parse_proto_output.sh?\n\nFurthermore, it might be best to skip the intermediate artifact `beautify_proto.txt`. Can we just call printproto, store the resulting output in an in-memory string, and beautify it as part of this script? No need to keep intermediate artifacts around.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9781d6_fd87a424",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Done - but see the question below re: arg parsing vs doing this entirely in memory.",
+      "parentUuid": "5cbd6740_6dde6cbd",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d224492_0c2678b5",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "My idea was to maintain specific prefixes that are important. I would think it a bit kludgy to just keep track of substring(0, indexOf(\".\")) but if that\u0027s going to be the necessary approach, we can do it.\n\nPedantic pushback: mixed_build is a bit different for computing the total so I think it\u0027s not absurd to have this specific one called out.",
+      "parentUuid": "7a521a8b_da121ce9",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0640327d_5d74b032",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -133,6 +259,24 @@
       "writtenOn": "2022-05-11T23:37:28Z",
       "side": 1,
       "message": "I\u0027d recommend you use arg_parse instead. See https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/difftool/difftool.py;l\u003d231;drc\u003d9e7256874aff6ae59488fe1abb4b59f1151bd294 for an example.\n\nIt lets you specify default arg / flag behavior more robustly.",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dd835a_04a4125b",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Do you still want to keep this around since you recommended bypassing the interstitial output file?",
+      "parentUuid": "0640327d_5d74b032",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -160,6 +304,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e9225a_4cb70e35",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754ddc34_74b0cfd8",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f313235d_949d75ff",
@@ -177,6 +345,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d7cb17_5840a516",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f313235d_949d75ff",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5b6612_1f41d303",
@@ -190,6 +376,24 @@
       "writtenOn": "2022-05-12T14:19:15Z",
       "side": 1,
       "message": "nit: would it be nice to either also echo on stdout or allow so if called with some option?",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c45e99d_dca70594",
+        "filename": "scripts/parse_proto_output.sh",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:23:26Z",
+      "side": 1,
+      "message": "I would think that this is a bit much and makes much of this unreadable but I\u0027m happy to hear arguments against this.",
+      "parentUuid": "be5b6612_1f41d303",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
