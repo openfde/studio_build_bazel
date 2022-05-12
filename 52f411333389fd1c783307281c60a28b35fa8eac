@@ -302,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68eb706d_57a79d44",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:50:13Z",
+      "side": 1,
+      "message": "I don\u0027t disagree. I\u0027m happy to remove the prefixes variable but I think we should still reference \u0027mixed_build\u0027 when totaling to skip unnecessary computations and accidentally doubling the answer.",
+      "parentUuid": "b95ed988_9925a2c3",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0640327d_5d74b032",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -349,6 +367,24 @@
       "side": 1,
       "message": "1. It looks like beautify_proto.txt is still used in this file? Did you intend to delete json_file and its references?\n2. It still might be useful to accept an arg for the location of the metrics file, `out/soong_build_metrics.pb`, as one may run it on a metrics file in a different location.",
       "parentUuid": "61dd835a_04a4125b",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f613a1_fa4d854b",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:50:13Z",
+      "side": 1,
+      "message": "Right now this is in a weird state of flux - the file is referenced but never read in the event that you/Usta thinks it\u0027s important to offer either of these solutions. I\u0027m leaning towards handling it all here - I don\u0027t imagine that running printproto to a JSON file is a main developer workflow",
+      "parentUuid": "f9e71e36_a095fe89",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

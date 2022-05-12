@@ -16,6 +16,24 @@
       "message": "Could you provide, maybe in a review comment, the output of running this tool with a local build? Curious how the output looks :)",
       "revId": "9595ee8111351440cbf9abcdd90ea82f8f50db93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a591c20d_c5bdb963",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-12T21:50:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab453a20_9d351715",
+      "revId": "9595ee8111351440cbf9abcdd90ea82f8f50db93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
