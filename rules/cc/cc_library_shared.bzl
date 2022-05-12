@@ -24,7 +24,7 @@ load(
 load(":cc_library_static.bzl", "cc_library_static")
 load(":cc_stub_library.bzl", "CcStubInfo", "cc_stub_gen")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
-load(":stl.bzl", "shared_stl_deps")
+load(":stl.bzl", "stl_deps")
 load(":stripped_cc_common.bzl", "stripped_shared_library")
 load(":versioned_cc_common.bzl", "versioned_shared_library")
 load("@rules_cc//examples:experimental_cc_shared_library.bzl", "cc_shared_library", _CcSharedLibraryInfo = "CcSharedLibraryInfo")
@@ -101,6 +101,8 @@ def cc_library_shared(
             "-sdk_version_default",
         ]
 
+    stl_static, stl_shared = stl_deps(stl, True)
+
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
     # the static-variant srcs are different than the shared-variant srcs.
@@ -120,20 +122,18 @@ def cc_library_shared(
         local_includes = local_includes,
         absolute_includes = absolute_includes,
         rtti = rtti,
-        stl = stl,
+        stl = "none",
         cpp_std = cpp_std,
         c_std = c_std,
         dynamic_deps = dynamic_deps,
-        implementation_deps = implementation_deps,
-        implementation_dynamic_deps = implementation_dynamic_deps,
+        implementation_deps = implementation_deps + stl_static,
+        implementation_dynamic_deps = implementation_dynamic_deps + stl_shared,
         system_dynamic_deps = system_dynamic_deps,
         deps = deps + whole_archive_deps,
         features = features,
         use_version_lib = use_version_lib,
         target_compatible_with = target_compatible_with,
     )
-
-    stl_static, stl_shared = shared_stl_deps(stl)
 
     # implementation_deps and deps are to be linked into the shared library via
     # --no-whole-archive. In order to do so, they need to be dependencies of
