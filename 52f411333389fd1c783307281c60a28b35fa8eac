@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3210d8bd_1b2bc0db",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-12T21:43:23Z",
+      "side": 1,
+      "message": "Indeed, you can pass `--disable-docstring\u003dy` to silence args annotations and similar warnings, but we should be wary of other findings :)",
+      "parentUuid": "dca4f963_be58ddab",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb7fff15_ad707f5b",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -266,6 +284,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b95ed988_9925a2c3",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-12T21:43:23Z",
+      "side": 1,
+      "message": "strong preference toward avoiding special handling of specific prefix types, at least in this context.\n\nHow is mixed_build a special case? To elaborate, today we see:\n\n```\nmixed_build: 15s\n  parse_bp: 3s\n  ...\n  \nTotal: 15s\n```\n\nSure, in the above, the Total is the same as the result of `mixed_build`, because it\u0027s the only top level event. But we could easily (and reasonably) add another top-level event outside of the mixed_build stanza:\n\n```\ndetermine_globs: 3s\nmixed_build: 15s\n  parse_bp: 3s\n  ...\n\nTotal: 8s\n```\n\nTotal should sum the runtimes of all \"top level\" events (events which do not have a `.`, if you will), regardless of what those events are.",
+      "parentUuid": "1d224492_0c2678b5",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0640327d_5d74b032",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -295,6 +331,24 @@
       "side": 1,
       "message": "Do you still want to keep this around since you recommended bypassing the interstitial output file?",
       "parentUuid": "0640327d_5d74b032",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e71e36_a095fe89",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-12T21:43:23Z",
+      "side": 1,
+      "message": "1. It looks like beautify_proto.txt is still used in this file? Did you intend to delete json_file and its references?\n2. It still might be useful to accept an arg for the location of the metrics file, `out/soong_build_metrics.pb`, as one may run it on a metrics file in a different location.",
+      "parentUuid": "61dd835a_04a4125b",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
