@@ -356,6 +356,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6516a466_4b1cf707",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-13T19:40:26Z",
+      "side": 1,
+      "message": "For computing the total - mixed_build is handled a bit differently. If we took the traditional approach with it, we\u0027d wind up accidentally doubling the time. \n\nI\u0027ve removed the prefix variable in favor of [0:find(\u0027.\u0027)]",
+      "parentUuid": "c0ab4a65_a3d4fdbf",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0640327d_5d74b032",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -504,6 +522,30 @@
       "side": 1,
       "message": "Is this done? What is the error output if `soong_build_metrics.pb` does not exist?",
       "parentUuid": "f2e9225a_4cb70e35",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e58f1c0_5bc4f864",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-13T19:40:26Z",
+      "side": 1,
+      "message": "Thanks, missed that. PTAL",
+      "parentUuid": "1354a988_5ed37e31",
       "range": {
         "startLine": 67,
         "startChar": 0,
