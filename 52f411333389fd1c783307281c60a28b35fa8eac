@@ -318,6 +318,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4e675a_fd0b1b1e",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-13T15:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68eb706d_57a79d44",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0640327d_5d74b032",
@@ -385,6 +403,24 @@
       "side": 1,
       "message": "Right now this is in a weird state of flux - the file is referenced but never read in the event that you/Usta thinks it\u0027s important to offer either of these solutions. I\u0027m leaning towards handling it all here - I don\u0027t imagine that running printproto to a JSON file is a main developer workflow",
       "parentUuid": "f9e71e36_a095fe89",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539bf071_7b0c146c",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-13T15:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f613a1_fa4d854b",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
