@@ -338,6 +338,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0ab4a65_a3d4fdbf",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-13T15:16:02Z",
+      "side": 1,
+      "message": "I still don\u0027t understand how mixed_build is a special case.\n\nI could agree that having only one top-level event is a special case, and that we need not list a Total if there is only one top-level event. (Though, I also don\u0027t think it\u0027s a big deal to have the Total listed as well as the top-level event.)",
+      "parentUuid": "6f4e675a_fd0b1b1e",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0640327d_5d74b032",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -462,6 +480,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "754ddc34_74b0cfd8",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1354a988_5ed37e31",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-13T15:16:02Z",
+      "side": 1,
+      "message": "Is this done? What is the error output if `soong_build_metrics.pb` does not exist?",
+      "parentUuid": "f2e9225a_4cb70e35",
       "range": {
         "startLine": 67,
         "startChar": 0,
