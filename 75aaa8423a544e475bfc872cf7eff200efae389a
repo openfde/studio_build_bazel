@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39dfcbee_c5b6cdec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "some of my comments might be a repeat of what cparsons@ has already said\nso apologies if so",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f95000_07f9d8c4",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "nit: __get_label_and_time_in_seconds()\n`optional uint64 real_time \u003d 4;` real_time isn\u0027t even a string, unless maybe that what printproto does in the json output.",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d889c853_eb4a9a24",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "event is a dict nope?",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c396d4ba_424bdfad",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "nit:\nlooks like we could use a tuple instead, e.g.\n`return (label, event[\u0027real_time\u0027] / 1000_000_000)`\nAlso python3 allows underscore to use to group digits in a number.\nhttps://peps.python.org/pep-0515/",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ebbbb51_4bcbfd60",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "if total is simply supposed to be the total of top level events, I am not sure what\u0027 special about this string",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5f0a1a_95965e4a",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "If you wanted to be able to run this script from any directory, you might want to\n```\nimport os\ndirname \u003d os.path.dirname(__file__)\nos.path.join(dirname, \u0027out/soong_build_metrics.pb\u0027) etc.\n```",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ddc92b_985480c4",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "Just an FYI, python supports multiline strings with triple quotes.\nSo if you ever felt like you don\u0027t like long lines:\ne.g. \"\"\"printproto --proto2 --raw_protocol_buffer \\\\\n--json --json_accuracy_loss_reaction\u003dignore \\\\\n...\n\"\"\"\nI ended each line with a backslash because the string becomes a command line.",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba082d7_a4be9b48",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "I\u0027d think we\u0027d never want a blind write.",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

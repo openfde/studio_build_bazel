@@ -142,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fba838_c9d78088",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-05-13T21:52:14Z",
+      "side": 1,
+      "message": "Thanks for that link!\nSure, `_private` is less ugly as well.\n\nAnd yeah dunders are usually for magic (albeit they use 4 underscores :-) )\nhttps://docs.python.org/2/reference/datamodel.html#specialnames",
+      "parentUuid": "6d2c058b_3da05dea",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8caa8a6c_eaa9e552",
