@@ -1,0 +1,15 @@
+
+python_binary_host {
+    name: "build_bazel_examples_python_protobuf_main",
+    srcs: ["main.py"],
+    libs: ["build_bazel_examples_python_protobuf_protos"],
+    main: "main.py",
+}
+
+python_library_host {
+    name: "build_bazel_examples_python_protobuf_protos",
+    srcs: ["test.proto"],
+    proto: {
+        canonical_path_from_root: false,
+    },
+}
