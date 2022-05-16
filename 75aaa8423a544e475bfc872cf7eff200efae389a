@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9613a4c0_d8f13267",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "It\u0027s parsed in as a string from a subprocess. I don\u0027t think I\u0027m nuts for assuming that the serialization eliminates most typing.",
+      "parentUuid": "00f95000_07f9d8c4",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d889c853_eb4a9a24",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 38
@@ -48,6 +66,24 @@
       "writtenOn": "2022-05-13T21:52:14Z",
       "side": 1,
       "message": "event is a dict nope?",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7e7b6b_cb20fa6c",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "yep, thanks!",
+      "parentUuid": "d889c853_eb4a9a24",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e32fc47e_70469853",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "Thanks for the underscore bit.\n\nIs a tuple better here, since we want to be combining these later?",
+      "parentUuid": "c396d4ba_424bdfad",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ebbbb51_4bcbfd60",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 38
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4cf7bbb_bf9586c4",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "mixed_build has the total already computed. If we ran the same summation on it as we do for other types, it would be doubled.",
+      "parentUuid": "6ebbbb51_4bcbfd60",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e5f0a1a_95965e4a",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 38
@@ -99,6 +171,24 @@
       "writtenOn": "2022-05-13T21:52:14Z",
       "side": 1,
       "message": "If you wanted to be able to run this script from any directory, you might want to\n```\nimport os\ndirname \u003d os.path.dirname(__file__)\nos.path.join(dirname, \u0027out/soong_build_metrics.pb\u0027) etc.\n```",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b1ffd1_d8abcae0",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e5f0a1a_95965e4a",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59a5c9d9_d0ce0ce9",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to work, for whatever reason?\nhttps://screenshot.googleplex.com/4K3MfX5D93VMZvU\n\nI hate having this on one line, lemme know whether there\u0027s a common pitfall here?",
+      "parentUuid": "b8ddc92b_985480c4",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aba082d7_a4be9b48",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 38
@@ -133,6 +241,24 @@
       "writtenOn": "2022-05-13T21:52:14Z",
       "side": 1,
       "message": "I\u0027d think we\u0027d never want a blind write.",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c514ef_8f576b89",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-16T19:24:19Z",
+      "side": 1,
+      "message": "similar to the last thing - do you have a preferred approach for combining the subevents on a prefix?",
+      "parentUuid": "aba082d7_a4be9b48",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
