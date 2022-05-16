@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e0b975_c76b113a",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-16T21:17:40Z",
+      "side": 1,
+      "message": "I think this is computing event times wrong; the duration of an event `event_name` is simply event_dict[event_name]\n\nFor the runtime of a specific event, we should not need to sum the runtimes of any other events.",
+      "revId": "3291887df6842923010b010073dfcfe090a2872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "676dbaac_a28922e5",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-16T21:17:40Z",
+      "side": 1,
+      "message": "When reading the documentation for this script, it\u0027s unclear which directory this script must be run from to operate correctly. Could you make that clear?\n\nIt also might make the script more usable to allow the user to specify a metrics file by flag. The default can be ../../../out/soong_build_metrics.pb, or whatnot (this way, they can run script from another directory if they pass the flag with a different flag)",
+      "revId": "3291887df6842923010b010073dfcfe090a2872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9d3bb7c_f24ee6fa",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-16T21:17:40Z",
+      "side": 1,
+      "message": "As a general review comment, please mark your comments as Resolved when they are done. When looking at open comments as a reviewer, I expect that all comments will either be resolved which means \"I have incorporated / fixed your concerns here, PTAL\", or opened with a direct question asking for clarification, or disputing the comment",
+      "parentUuid": "b770baab_ebae2bb9",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5cbd6740_6dde6cbd",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21
@@ -386,6 +404,24 @@
       "side": 1,
       "message": "For computing the total - mixed_build is handled a bit differently. If we took the traditional approach with it, we\u0027d wind up accidentally doubling the time. \n\nI\u0027ve removed the prefix variable in favor of [0:find(\u0027.\u0027)]",
       "parentUuid": "c0ab4a65_a3d4fdbf",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527ce063_f84a6789",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-16T21:17:40Z",
+      "side": 1,
+      "message": "It looks like we\u0027re still referencing mixed_build as a special case in `_get_label_and_time_in_secs`.\n\nIn the mixed build case, isn\u0027t the Total just equal to the raw value of the `mixed_build` event? \n\nIn general, Total should just be the sum of all events which do not contain a `.` (I refer to this events as \u0027top level events\u0027). The mixed_build case is no different; it just happens to be a case where there is only one top level event, and that\u0027s OK. This should still be how you compute the total.\n\nHappy to talk offline, because I think there is still a misconception here.",
+      "parentUuid": "6516a466_4b1cf707",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
