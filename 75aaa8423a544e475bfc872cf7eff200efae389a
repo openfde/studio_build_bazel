@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "084d2a60_8e8bb89f",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7e7b6b_cb20fa6c",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c396d4ba_424bdfad",
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "mixed_build has the total already computed. If we ran the same summation on it as we do for other types, it would be doubled.",
       "parentUuid": "6ebbbb51_4bcbfd60",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e54d03_97a6835d",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4cf7bbb_bf9586c4",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c744281_22fd3cb6",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3210d8bd_1b2bc0db",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb7fff15_ad707f5b",
@@ -248,6 +266,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b7d4f2_8740ccdf",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9d3bb7c_f24ee6fa",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cbd6740_6dde6cbd",
@@ -279,6 +315,24 @@
       "side": 1,
       "message": "Done - but see the question below re: arg parsing vs doing this entirely in memory.",
       "parentUuid": "5cbd6740_6dde6cbd",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9f5682_217e0d6f",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9781d6_fd87a424",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -422,6 +476,24 @@
       "side": 1,
       "message": "It looks like we\u0027re still referencing mixed_build as a special case in `_get_label_and_time_in_secs`.\n\nIn the mixed build case, isn\u0027t the Total just equal to the raw value of the `mixed_build` event? \n\nIn general, Total should just be the sum of all events which do not contain a `.` (I refer to this events as \u0027top level events\u0027). The mixed_build case is no different; it just happens to be a case where there is only one top level event, and that\u0027s OK. This should still be how you compute the total.\n\nHappy to talk offline, because I think there is still a misconception here.",
       "parentUuid": "6516a466_4b1cf707",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f01780f_3e32fd04",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "PTAL - with the non-mixed build cases, this seems to follow the pattern as well. If there are other cases here that won\u0027t follow the \"top_level.top_level\" pattern, let\u0027s talk more.",
+      "parentUuid": "527ce063_f84a6789",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -610,6 +682,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61753af_fc605437",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e58f1c0_5bc4f864",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f313235d_949d75ff",
@@ -676,6 +772,24 @@
       "side": 1,
       "message": "I would think that this is a bit much and makes much of this unreadable but I\u0027m happy to hear arguments against this.",
       "parentUuid": "be5b6612_1f41d303",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e70e3f_631e3255",
+        "filename": "scripts/parse_proto_output.sh",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-17T01:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c45e99d_dca70594",
       "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
