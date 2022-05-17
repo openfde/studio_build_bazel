@@ -62,7 +62,11 @@ register_toolchains(
   "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
 
   # For APEX rules
-  "//build/bazel/rules/apex:all"
+  "//build/bazel/rules/apex:all",
+
+  # For unittest toolchains
+  "@bazel_skylib//toolchains/unittest:cmd_toolchain",
+  "@bazel_skylib//toolchains/unittest:bash_toolchain",
 )
 
 bind(
