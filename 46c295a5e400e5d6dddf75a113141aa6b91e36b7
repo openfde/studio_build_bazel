@@ -16,6 +16,24 @@
       "message": "  ERROR: /usr/local/google/buildbot/tmp/st.scRPw/out/soong/workspace/foo/convertible_soong_module/BUILD.bazel:9:8: Executing genrule //foo/convertible_soong_module:the_answer failed: (Exit 1): bash failed: error executing command (from target //foo/convertible_soong_module:the_answer) /bin/bash -c \u0027source ../bazel_tools/tools/genrule/genrule-setup.sh; echo \u0027\\\u0027\u002742\u0027\\\u0027\u0027 \u003e bazel-out/android_target-fastbuild/bin/foo/convertible_soong_module/the_answer.txt\u0027\n  Use --sandbox_debug to see verbose messages from the sandbox\n  src/main/tools/linux-sandbox-pid1.cc:253: \"mount(tmpfs, /tmp/bazel/sandbox, tmpfs, MS_NOSUID | MS_NODEV | MS_NOATIME, nullptr)\": No such file or directory\n\n\nArgh, of course. We do need to manually create the directory. The problem didn\u0027t show up earlier because I didn\u0027t rm the dir from a previous run.",
       "revId": "46c295a5e400e5d6dddf75a113141aa6b91e36b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9582c6b4_bce2c67e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-17T13:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e700e33_178aeb21",
+      "revId": "46c295a5e400e5d6dddf75a113141aa6b91e36b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
