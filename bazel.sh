@@ -47,6 +47,12 @@ function getoutdir
     echo "${out_dir}"
 }
 
+# Create a subdirectory under /tmp for --sandbox_tmpfs_path, so that
+# --output_base can be set to a sibling subdirectory in /tmp
+function create_sandbox_tmpfs_dir() {
+    mkdir -p /tmp/bazel/sandbox
+}
+
 TOP="$(gettop)"
 if [ ! "$TOP" ]; then
     >&2 echo "Couldn't locate the top of the tree.  Try setting TOP."
@@ -81,6 +87,8 @@ case $(uname -s) in
         ANDROID_BAZELRC_NAME="linux.bazelrc"
         ANDROID_BAZEL_JDK_PATH="${TOP}/prebuilts/jdk/jdk11/linux-x86"
         RESTRICTED_PATH="${TOP}/prebuilts/build-tools/path/linux-x86:${TOP}/out/.path"
+        create_sandbox_tmpfs_dir # Linux only. See build/bazel/linux.bazelrc for more details on the
+        # --sandbox_tmpfs_path.
         ;;
     *)
         >&2 echo "Bazel is supported on Linux and Darwin only. Your OS is not supported for Bazel usage, based on 'uname -s': $(uname -s)"
