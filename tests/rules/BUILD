@@ -1,4 +1,5 @@
 load("//build/bazel/rules:sh_binary.bzl", "sh_binary")
+load(":gensrcs_test.bzl", "gensrcs_test_suite")
 
 sh_library(
     name = "lib1",
@@ -30,4 +31,8 @@ genrule(
     outs = ["out.txt"],
     cmd = "$(location :bin_with_deps) > $@",
     tools = [":bin_with_deps"],
+)
+
+gensrcs_test_suite(
+    name = "gensrcs_test",
 )
