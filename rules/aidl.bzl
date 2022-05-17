@@ -62,7 +62,6 @@ aidl_library = rule(
         "java_deps": attr.label_list(
             mandatory = False,
             providers = [JavaInfo],
-            default = ["//prebuilts/sdk:public_current_android_sdk_java_import"],
         )
     },
     provides = [AidlGenInfo],
@@ -125,7 +124,11 @@ def _aidl_bindings_gen(
 
 def _java_aidl_gen_aspect(target, ctx):
     out_files = _aidl_bindings_gen(ctx, "java", [target[AidlGenInfo]])
-    java_deps = [d[JavaInfo] for d in ctx.rule.attr.deps + ctx.rule.attr.java_deps]
+    java_deps = [
+        d[JavaInfo] for d in ctx.rule.attr.deps +
+        ctx.rule.attr.java_deps +
+        ctx.attr._sdk_dependency
+    ]
     out_jar = ctx.actions.declare_file(target.label.name + "-aidl-gen.jar")
     java_info = java_common.compile(
         ctx,
@@ -146,6 +149,10 @@ java_aidl_gen_aspect = aspect(
             cfg = "exec",
             default = Label("//prebuilts/build-tools:linux-x86/bin/aidl"),
         ),
+        "_sdk_dependency": attr.label_list(
+            default = ["//prebuilts/sdk:public_current_android_sdk_java_import"],
+            providers = [JavaInfo],
+        )
     },
     toolchains = ["@bazel_tools//tools/jdk:toolchain_type"],
     fragments = ["java"],
@@ -167,3 +174,63 @@ java_aidl_library = rule(
     },
     provides = [JavaInfo],
 )
+
+_allowed_backends = ["java", "cpp", "rust", "ndk"]
+
+def aidl_interface(
+    name,
+    versions = ["1"],
+    deps = None,
+    includes = None,
+    include_dirs = None,
+    srcs = None,
+    java_deps = None,
+    backends = _allowed_backends,
+):
+    for b in backends:
+        if b not in _allowed_backends:
+            print("disallowed backend", b)
+
+    if len(versions) == 0:
+        print("cannot have empty versions attribute. specify at least one version, or remove attribute")
+
+    for v in versions:
+        versioned_name = name + "-V" + v
+        aidl_src_dir = "aidl_api/{}/{}".format(name, v)
+
+        aidl_library(
+            name = versioned_name,
+            deps = deps,
+            includes = includes,
+            include_dirs = [native.package_name() + "/" + aidl_src_dir],
+            srcs = native.glob([aidl_src_dir + "/**/*.aidl"]),
+            java_deps = java_deps,
+        )
+
+        if "java" in backends:
+            java_aidl_library(
+                name = versioned_name + "-java",
+                deps = [":" + versioned_name],
+            )
+
+    # Create aliases for the latest version
+    last_version_name = name + "-V" + versions[-1]
+    latest_name = name + "-latest"
+    native.alias(
+        name = name,
+        actual = ":" + last_version_name
+    )
+    native.alias(
+        name = latest_name,
+        actual = ":" + last_version_name
+    )
+    for b in backends:
+        language_binding_name = last_version_name + "-" + b
+        native.alias(
+            name = name + "-" + b,
+            actual = ":" + language_binding_name
+        )
+        native.alias(
+            name = latest_name + "-" +b,
+            actual = ":" + language_binding_name
+        )
