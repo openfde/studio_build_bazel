@@ -1,1 +1,12 @@
+load(":gensrcs_test.bzl", "gensrcs_tests_suite")
+load(":all_tests.bzl", "all_test_suites")
+
 exports_files(["lunch.bzl"])
+
+gensrcs_tests_suite(name = "gensrcs_tests")
+
+# Declare a bulk target with all Skylib test suites to run on CI
+all_test_suites(
+    name = "all_tests",
+    test_suites = [":gensrcs_tests"],
+)
