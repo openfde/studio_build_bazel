@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de664463_03a9cb68",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "print_analysis_metrics ?\n\n(as I think it\u0027s reasonable to refer to the output metrics as being for the \"analysis phase\" of the soong build)",
+      "parentUuid": "701559bf_4e9431ba",
+      "revId": "52f411333389fd1c783307281c60a28b35fa8eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e055bb38_cada3978",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 21

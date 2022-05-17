@@ -266,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7a1ffa9_432548a8",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "Hmm, the slash escaping seems a little weird here. Maybe try raw string?\n\nthat is, \n\n```\nr\"\"\"printproto ... \\\n--json ... \\\n...\"\"\"\n```",
+      "parentUuid": "59a5c9d9_d0ce0ce9",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aba082d7_a4be9b48",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 38

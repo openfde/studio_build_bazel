@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72b177f_24d82d84",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "Hmm, how does this look in final output?  Do we want to think about using `ms` for really small values, or limiting significant figures?\n\nI leave this up to you; it might not be worth the time.",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21813a47_9481f5d5",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "What about multiple nestings? (Possible \u0026 reasonable for our event handler, but currently we have no such cases)\n\nThat is, what happens with an event `foo.bar.baz` ?\n\nI think the output of such a case should look like:\n\n```\nalpha: \n  one:   # corresponds to alpha.one\n    cat:  # corresponds to alpha.one.cat\n    dog:   # corresponds to alpha.one.dog\n  two:\n    rabbit:  # corresponds to alpha.two.rabbit\nbravo:\n...\n```",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9cb032a_8ed86b3c",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "I think this logic would be a bit simpler if we simply specify, above:\n```\nif prefix not in output:\n  output[prefix] \u003d dict()\n```\n\nAnd then just reference this as `output[prefix]` in the future.\n\nHaving `output_dict`, `output`, and `tmp_dict` in this block makes this code a little harder to follow.",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506e1b6a_e245b733",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "Why is this a dictionary of dictionaries? The data structure is complex enough to merit a comment explaining the desired end result.\n\nFor example, you might say something like:\n`output[\"alpha\"][\"one\"][\"cat\"] is the runtime (in seconds) of event alpha.one.cat.`",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

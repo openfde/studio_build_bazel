@@ -69,6 +69,24 @@
       "parentUuid": "676dbaac_a28922e5",
       "revId": "3291887df6842923010b010073dfcfe090a2872f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb8bbbb2_791aee82",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-17T15:07:32Z",
+      "side": 1,
+      "message": "Model this off of difftool.py, which one can run without a bazel invocation.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/difftool/difftool.py",
+      "parentUuid": "6c1b6e8f_d3c9cb6d",
+      "revId": "3291887df6842923010b010073dfcfe090a2872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
