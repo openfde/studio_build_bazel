@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9288cc_b6a94d4c",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-18T20:08:17Z",
+      "side": 1,
+      "message": "nit: \"output\" parameter name is a bit strange here, as this is an in-place operation. How about runtime_dict? (it\u0027s a multi-level dict from event property to runtime, after all)",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391ef6e8_739dc980",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-18T20:08:17Z",
+      "side": 1,
+      "message": "nit: missing end quotes on `alpha` and `bravo`. Also, `event` is overloaded, given that its a parameter name here, but also a type and an example event description in this comment. \n\nHow about:\n\n\"\u0027alpha.bravo.charlie \u003d 2\u0027 -\u003e runtime_dict[\u0027alpha\u0027][\u0027bravo\u0027][\u0027charlie\u0027] \u003d 2\"",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0209625c_95cdc07c",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-18T20:08:17Z",
+      "side": 1,
+      "message": "Something I was a little unclear on from just eyeballing the code (but is evident given the output):\n\nWhat is the value of output[\u0027mixed_builds\u0027] ? Is this a dict or a seconds value?\n(Doesn\u0027t it need to be a dict in order to possess information about the subevents, but then don\u0027t we need the runtime value for output \u0026 totaling?)\n\nIt looks like output[\u0027mixed_builds\u0027] is always a dict, and `output[\u0027mixed_builds\u0027][\u0027mixed_builds\u0027]` contains the actual runtime.\n\nThe result of this is that the output format doesn\u0027t look quite right. For example:\n\n```\nlist_modules:\n\tlist_modules: 0.00562347\nparse_bp:\n\tparse_bp: 3.203401833\n...\n```\n\nThis should really be\n\n```\nlist_modules: 0.00562347\nparse_bp: 3.203401833\n```\n\nIt\u0027s cleaner, and also it won\u0027t be badly-defined in the event that we have a nested event the same name as its parent (an event `dupeventname.dupeventname.dupeventname.foo` ? )\n\nAn idea I have to do this while changing the least amount of code would be for `output[\u0027mixed_build\u0027][\u0027\u0027]` to be the runtime of the `mixed_build` event. We\u0027ll thus need the format to handle the empty string child event specially.",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
