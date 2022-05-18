@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f413d66a_d84e9f16",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-18T21:31:01Z",
+      "side": 1,
+      "message": "nit: typo, suing -\u003e using",
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88e226b_91fa1de4",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-18T21:31:01Z",
+      "side": 1,
+      "message": "nit: maybe add a TODO here to use that function when it becomes available?",
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac8deb1b_7d9b16c8",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-18T21:31:01Z",
+      "side": 1,
+      "message": "Should this also be mandatory?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c18669_f07457dc",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-18T21:31:01Z",
+      "side": 1,
+      "message": "Same here, should this be mandatory?",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
