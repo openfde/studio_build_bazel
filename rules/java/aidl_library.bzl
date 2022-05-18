@@ -1,0 +1,73 @@
+"""
+Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+load("//build/bazel/rules/aidl:library.bzl", "AidlGenInfo", "aidl_file_utils")
+load("//build/bazel/rules/java:library.bzl", "java_library")
+
+def _java_aidl_gen_aspect(target, ctx):
+    out_files = aidl_file_utils.generate_aidl_actions(ctx, "java", [target[AidlGenInfo]])
+    java_deps = [
+        d[JavaInfo]
+        for d in ctx.rule.attr.deps +
+                 ctx.rule.attr.java_deps +
+                 ctx.attr._sdk_dependency
+    ]
+    out_jar = ctx.actions.declare_file(target.label.name + "-aidl-gen.jar")
+    java_info = java_common.compile(
+        ctx,
+        source_files = out_files,
+        deps = java_deps,
+        output = out_jar,
+        java_toolchain = ctx.toolchains["@bazel_tools//tools/jdk:toolchain_type"].java,
+    )
+    return [java_info]
+
+java_aidl_gen_aspect = aspect(
+    implementation = _java_aidl_gen_aspect,
+    attr_aspects = ["deps"],
+    attrs = {
+        "_aidl_tool": attr.label(
+            allow_files = True,
+            executable = True,
+            cfg = "exec",
+            default = Label("//prebuilts/build-tools:linux-x86/bin/aidl"),
+        ),
+        "_sdk_dependency": attr.label_list(
+            # TODO(b/220869005) remove forced dependency on current public android.jar
+            default = ["//prebuilts/sdk:public_current_android_sdk_java_import"],
+            providers = [JavaInfo],
+        ),
+    },
+    toolchains = ["@bazel_tools//tools/jdk:toolchain_type"],
+    fragments = ["java"],
+    provides = [JavaInfo],
+)
+
+def _java_aidl_library_rule_impl(ctx):
+    return [
+        java_common.merge([d[JavaInfo] for d in ctx.attr.deps]),
+    ]
+
+java_aidl_library = rule(
+    implementation = _java_aidl_library_rule_impl,
+    attrs = {
+        "deps": attr.label_list(
+            providers = [AidlGenInfo],
+            aspects = [java_aidl_gen_aspect],
+        ),
+    },
+    provides = [JavaInfo],
+)
