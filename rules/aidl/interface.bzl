@@ -1,0 +1,103 @@
+"""
+Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+load("//build/bazel/rules/aidl:library.bzl", "aidl_library")
+load("//build/bazel/rules/java:aidl_library.bzl", "java_aidl_library")
+
+_allowed_backends = ["java", "cpp", "rust", "ndk"]
+
+def aidl_interface(
+        name,
+        versions = ["1"],
+        deps = None,
+        includes = None,
+        include_dirs = None,
+        srcs = None,
+        java_deps = None,
+        flags = None,
+        backends = _allowed_backends):
+    """aidl_interface creates a versioned aidl_libraries and language-specific *_aidl_libraries
+
+    This macro loops over the list of required versions and searches for all
+    *.aidl source files located under the path `aidl_api/<version label/`.
+    For each version, an `aidl_library` is created with the corresponding sources.
+    For each `aidl_library`, a language-binding library *_aidl_library is created
+    based on the values passed to the `backends` argument.
+
+    Arguments:
+        name: string, base name of generated targets: <module-name>-V<version number>-<language-type>
+        versions: List[str], list of version labels with associated source directories
+        deps: List[AidlGenInfo], a list of other aidl_libraries that all versions of this interface depend on
+        includes: List[AidlGenInfo], a list of other aidl_libraries that are passed to the AIDL compiler
+            as headers only. No code is generated from these aidl_libraries; these probably contain
+            unstructured AIDL defintions that do not produce AIDL code for Java.
+        include_dirs: List[str], a list of paths to pass to the AIDL compiler to satisfy imports
+        srcs: List[file], a list of files to include in the development (unversioned) version of the aidl_interface
+        java_deps: List[label], a list of Bazel labels to modules which are required for the generated
+            java_aidl_libraries to compile. These are likely modules containing implementations for the
+            aidl_libraries passed via includes.
+        flags: List[string], a list of flags to pass to the AIDL compiler
+        backends: List[string], a list of the languages to generate bindings for
+    """
+
+    for b in backends:
+        if b not in _allowed_backends:
+            fail("Cannot use backend `{}` in aidl_interface. Allowed backends: {}", b, _allowed_backends)
+
+    if len(versions) == 0:
+        fail("Cannot have empty versions attribute. Specify at least one version, or do not specify the attribute.")
+
+    for v in versions:
+        versioned_name = name + "-V" + v
+        aidl_src_dir = "aidl_api/{}/{}".format(name, v)
+
+        aidl_library(
+            name = versioned_name,
+            deps = deps,
+            includes = includes,
+            include_dirs = [native.package_name() + "/" + aidl_src_dir],
+            srcs = native.glob([aidl_src_dir + "/**/*.aidl"]),
+            java_deps = java_deps,
+            flags = flags,
+        )
+
+        if "java" in backends:
+            java_aidl_library(
+                name = versioned_name + "-java",
+                deps = [":" + versioned_name],
+            )
+
+    # Create aliases for the latest version
+    last_version_name = name + "-V" + versions[-1]
+    latest_name = name + "-latest"
+    native.alias(
+        name = name,
+        actual = ":" + last_version_name,
+    )
+    native.alias(
+        name = latest_name,
+        actual = ":" + last_version_name,
+    )
+    for b in backends:
+        language_binding_name = last_version_name + "-" + b
+        native.alias(
+            name = name + "-" + b,
+            actual = ":" + language_binding_name,
+        )
+        native.alias(
+            name = latest_name + "-" + b,
+            actual = ":" + language_binding_name,
+        )
