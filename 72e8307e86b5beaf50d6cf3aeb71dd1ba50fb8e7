@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe41d1e_51792b4c",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f413d66a_d84e9f16",
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c88e226b_91fa1de4",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-18T21:31:01Z",
       "side": 1,
       "message": "nit: maybe add a TODO here to use that function when it becomes available?",
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea6531b_75f618d1",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88e226b_91fa1de4",
       "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50969da8_ab05632e",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8deb1b_7d9b16c8",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0c18669_f07457dc",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-05-18T21:31:01Z",
       "side": 1,
       "message": "Same here, should this be mandatory?",
+      "range": {
+        "startLine": 50,
+        "startChar": 33,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "72e8307e86b5beaf50d6cf3aeb71dd1ba50fb8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045bfe65_126b5faf",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:04:42Z",
+      "side": 1,
+      "message": "All attributes should be mandatory except for `tools`. That is because we can use some shell command like `cat` in `cmd`. Take a look at the test for an example.",
+      "parentUuid": "a0c18669_f07457dc",
       "range": {
         "startLine": 50,
         "startChar": 33,
