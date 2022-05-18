@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35204a92_41484156",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9613a4c0_d8f13267",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d889c853_eb4a9a24",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Thanks for the underscore bit.\n\nIs a tuple better here, since we want to be combining these later?",
       "parentUuid": "c396d4ba_424bdfad",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c772f8_427b26b5",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e32fc47e_70469853",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -282,6 +318,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5c819b_c0fc226f",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a1ffa9_432548a8",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aba082d7_a4be9b48",
@@ -313,6 +367,24 @@
       "side": 1,
       "message": "similar to the last thing - do you have a preferred approach for combining the subevents on a prefix?",
       "parentUuid": "aba082d7_a4be9b48",
+      "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfae39d_588d0ac6",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 38
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "28c514ef_8f576b89",
       "revId": "75aaa8423a544e475bfc872cf7eff200efae389a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

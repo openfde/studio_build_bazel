@@ -87,6 +87,24 @@
       "parentUuid": "6c1b6e8f_d3c9cb6d",
       "revId": "3291887df6842923010b010073dfcfe090a2872f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce14da27_e645cf49",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 40
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb8bbbb2_791aee82",
+      "revId": "3291887df6842923010b010073dfcfe090a2872f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

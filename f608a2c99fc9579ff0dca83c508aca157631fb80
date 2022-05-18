@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2ae4c46_0c1cd13f",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "I think this is probably better. I don\u0027t know the expected consumption pattern for this script: is this the kind of thing where we couldn\u0027t revise it later?",
+      "parentUuid": "d72b177f_24d82d84",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21813a47_9481f5d5",
         "filename": "scripts/beautify_proto_output.py",
         "patchSetId": 42
@@ -31,6 +49,24 @@
       "writtenOn": "2022-05-17T15:07:32Z",
       "side": 1,
       "message": "What about multiple nestings? (Possible \u0026 reasonable for our event handler, but currently we have no such cases)\n\nThat is, what happens with an event `foo.bar.baz` ?\n\nI think the output of such a case should look like:\n\n```\nalpha: \n  one:   # corresponds to alpha.one\n    cat:  # corresponds to alpha.one.cat\n    dog:   # corresponds to alpha.one.dog\n  two:\n    rabbit:  # corresponds to alpha.two.rabbit\nbravo:\n...\n```",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5357d7_0dc0ee9d",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21813a47_9481f5d5",
       "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3472af57_524545b3",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9cb032a_8ed86b3c",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "506e1b6a_e245b733",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-05-17T15:07:32Z",
       "side": 1,
       "message": "Why is this a dictionary of dictionaries? The data structure is complex enough to merit a comment explaining the desired end result.\n\nFor example, you might say something like:\n`output[\"alpha\"][\"one\"][\"cat\"] is the runtime (in seconds) of event alpha.one.cat.`",
+      "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b315b47f_f3c5f5cf",
+        "filename": "scripts/beautify_proto_output.py",
+        "patchSetId": 42
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-18T16:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506e1b6a_e245b733",
       "revId": "f608a2c99fc9579ff0dca83c508aca157631fb80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
