@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5186fbd_6e402331",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:26:13Z",
+      "side": 1,
+      "message": "My aosp/2097511 is trying to do something similar. We can also register the toolchains by using the existing `register_toolchains` function call at `:58`. This seems to be more consistent with the rest of the file.",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e72b8e_f4b687b0",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:26:13Z",
+      "side": 1,
+      "message": "We probably need to include this target in [ci/bp2build.sh](https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d73) for CI to run the tests.",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0c4017_420c6428",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:26:13Z",
+      "side": 1,
+      "message": "Nit: I\u0027m not sure if you also want to test the content of the generated source files. We can do that with `diff_test` if we need to.\n\nAs in [this example](https://android.googlesource.com/platform/build/bazel/+/refs/changes/11/2097511/10/tests/rules/gensrcs), we create files with expected contents to compare against the rule\u0027s output.",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d05580d_3609ff95",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:26:13Z",
+      "side": 1,
+      "message": "It\u0027s interesting that these tests are passing because `foo.l` doesn\u0027t exist anywhere.\n\nIf we have a rule (aka `select_file`) that use the output of the rule, the test will fail with error `missing input files` because the input files will be parsed in execution phase (when they are actually needed) to generate the output.\n\nI think it depends to what part of the rule we\u0027re testing. I\u0027m just bringing up some more perspectives.",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
