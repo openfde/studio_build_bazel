@@ -1,0 +1,137 @@
+"""
+Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+load("@bazel_skylib//lib:paths.bzl", "paths")
+
+AidlGenInfo = provider(fields = ["srcs", "imports", "include_dirs", "flags"])
+
+def _aidl_library_rule_impl(ctx):
+    imports = []
+    include_dirs = list(ctx.attr.include_dirs)
+    aidl_import_infos = [d[AidlGenInfo] for d in ctx.attr.deps + ctx.attr.includes]
+    for info in aidl_import_infos:
+        imports.append(info.srcs)
+        imports.append(info.imports)
+        include_dirs.extend(info.include_dirs)
+
+    return [
+        DefaultInfo(files = depset(ctx.files.srcs)),
+        AidlGenInfo(
+            srcs = depset(ctx.files.srcs),
+            imports = depset(transitive = imports),
+            include_dirs = include_dirs,
+            flags = [],
+        ),
+    ]
+
+aidl_library = rule(
+    implementation = _aidl_library_rule_impl,
+    attrs = {
+        "srcs": attr.label_list(
+            allow_files = [".aidl"],
+            mandatory = True,
+        ),
+        "includes": attr.label_list(
+            mandatory = False,
+            providers = [AidlGenInfo],
+        ),
+        "deps": attr.label_list(
+            mandatory = False,
+            providers = [AidlGenInfo],
+        ),
+        "include_dirs": attr.string_list(
+            mandatory = False,
+        ),
+        "flags": attr.string_list(
+            mandatory = False,
+        ),
+        "java_deps": attr.label_list(
+            mandatory = False,
+            providers = [JavaInfo],
+        ),
+    },
+    provides = [AidlGenInfo],
+)
+
+def _generate_aidl_actions(
+        ctx,
+        lang,
+        aidl_src_infos):
+    """ Utility function for creating AIDL bindings from aidl_libraries.
+
+    Args:
+      ctx: context, used for declaring actions and new files and providing _aidl_tool
+      lang: string, defines the language of the generated binding code
+      aidl_src_infos: [AidlGenInfo], list of sources to provide to AIDL compiler
+
+    Returns:
+        list of output files
+    """
+    ext = ""
+    if lang == "java":
+        ext = ".java"
+    elif lang == "cpp":
+        ext = ".cpp"
+    elif lang == "rust":
+        ext = ".rs"
+    else:
+        fail("Cannot generate AIDL language bindings for `{}`.".format(lang))
+
+    import_depsets = []
+    include_dirs = []
+    srcs = []
+    for info in aidl_src_infos:
+        srcs.extend(info.srcs.to_list())
+        import_depsets.append(info.imports)
+        include_dirs.extend(info.include_dirs)
+
+    inputs = depset(
+        direct = srcs,
+        transitive = import_depsets,
+    )
+
+    out_files = []
+    for aidl_file in srcs:
+        out_filename = paths.replace_extension(aidl_file.basename, ext)
+        out_file = ctx.actions.declare_file(out_filename, sibling = aidl_file)
+        out_files.append(out_file)
+
+        args = ctx.actions.args()
+        args.add_all(["-I " + i for i in include_dirs])
+        args.add("--structured")
+        args.add(aidl_file.path)
+        if lang != "java":
+            args.add_all(["--lang", lang])
+            args.add_all(["--out", out_file.dirname])
+        else:
+            # the AIDL tool ouputs Java code in a package directory structure
+            # so we must use a different syntax for the command arguments to ensure
+            # that the file is placed where we declared it
+            args.add(out_file)
+
+        ctx.actions.run(
+            inputs = inputs,
+            outputs = [out_file],
+            arguments = [args],
+            progress_message = "Generating {} AIDL binding from {}".format(lang, aidl_file.short_path),
+            executable = ctx.executable._aidl_tool,
+        )
+
+    return out_files
+
+aidl_file_utils = struct(
+    generate_aidl_actions = _generate_aidl_actions,
+)
