@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fb7eb7_4f884039",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-18T21:18:45Z",
+      "side": 1,
+      "message": "@delmerico: Make sure this is local to module directory and not an absolute path from workspace root.",
+      "revId": "f75753a8eec0e0a1eb4b83a53520300f582e4a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
