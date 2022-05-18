@@ -16,6 +16,23 @@
       "message": "Thanks delmerico@. I added doc strings to the rule and its attributes as well.",
       "revId": "96b1614cefa27b0a8c1b251c6a6f2475f3aa1181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af82baa5_cf1418a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-18T22:07:42Z",
+      "side": 1,
+      "message": "Adding tradical@ for the Skylib tests. Hopefully, we can establish some conventions for the tests (where to put them, where to run them, file naming...). At least, tests in this CL and aosp/2063328 should be consistent.",
+      "revId": "96b1614cefa27b0a8c1b251c6a6f2475f3aa1181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
