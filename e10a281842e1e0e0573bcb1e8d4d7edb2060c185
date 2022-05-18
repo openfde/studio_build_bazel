@@ -104,6 +104,24 @@
       "parentUuid": "0209625c_95cdc07c",
       "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490c2eb3_7ee68be0",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-18T21:34:56Z",
+      "side": 1,
+      "message": "Both.\n\nThe output concern is more significant, but I think a code restructure would solve this problem and also support the potential \"dupeventname\" situation described above.",
+      "parentUuid": "80a10473_418bbfa7",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
