@@ -15,6 +15,7 @@ limitations under the License.
 """
 
 load("//build/bazel/rules/cc:cc_constants.bzl", "constants")
+load("@bazel_skylib//lib:paths.bzl", "paths")
 
 def extension(f):
     return f.split(".")[-1]
@@ -38,12 +39,75 @@ def group_files_by_ext(files):
             continue
     return cpp, c, asm
 
-# Filegroup is a macro because it needs to expand to language specific source
-# files for cc_library's srcs_as, srcs_c and srcs attributes.
-def filegroup(name, srcs = [], **kwargs):
+def _strip_path_prefix(path, prefix):
+    if not prefix or prefix == ".":
+        return path
+    if not path.startswith(prefix) or not path[len(prefix):].startswith('/'):
+        fail("Expected prefix %s for path %s" % (prefix, path))
+    return path[len(prefix):].lstrip("/")
+
+def _strip_path_from_files_rule_impl(ctx):
+    path = paths.normalize(ctx.attr.path)
+
+    input_files = []
+    output_files = []
+    for src in ctx.attr.srcs:
+        for f in src[DefaultInfo].files.to_list():
+            input_files.append(f)
+            out = _strip_path_prefix(_strip_path_prefix(f.path, ctx.label.package), path)
+            output_files.append(ctx.actions.declare_file(out))
+
+    ctx.actions.run_shell(
+        command = "cp -r --reflink=auto $1 $2",
+        arguments = [
+            paths.join(ctx.label.package, path) + "/*",
+            paths.join(ctx.bin_dir.path, ctx.label.package),
+        ],
+        inputs = input_files,
+        outputs = output_files,
+    )
+
+    return [DefaultInfo(files = depset(output_files))]
+
+_strip_path_from_files_rule = rule(
+    implementation = _strip_path_from_files_rule_impl,
+    attrs = {
+        "srcs": attr.label_list(allow_files = True),
+        "path": attr.string(),
+    },
+)
+
+# _filegroup is equivalent to native.filegroup except it also supports
+# a path argument that copies files in the path to the current directory
+# before calling native.filegroup
+def _filegroup(name, srcs = [], path = None, **kwargs):
+    if not path:
+        native.filegroup(
+            name = name,
+            srcs = srcs,
+            **kwargs
+        )
+        return
+
+    _strip_path_from_files_rule(
+        name = name + "_moved_srcs",
+        srcs = srcs,
+        path = path,
+    )
+
     native.filegroup(
         name = name,
+        srcs = [":" + name + "_moved_srcs"],
+        **kwargs
+    )
+
+# Filegroup is a macro because it needs to expand to language specific source
+# files for cc_library's srcs_as, srcs_c and srcs attributes.
+def filegroup(name, srcs = [], path = None, **kwargs):
+    _filegroup(
+        name = name,
         srcs = srcs,
+        path = path,
         **kwargs
     )
 
@@ -52,32 +116,36 @@ def filegroup(name, srcs = [], **kwargs):
     #
     # in srcs attribute of cc_library rule //foo/bar:baz:
     # '//foo/bar/some_other:baz2' does not produce any cc_library srcs files.
+    null_file_prefix = paths.join(path if path else "", name)
     native.genrule(
         name = name + "_null_cc",
-        outs = [name + "_null.cc"],
+        outs = [null_file_prefix + "_null.cc"],
         cmd = "touch $@",
     )
     native.genrule(
         name = name + "_null_c",
-        outs = [name + "_null.c"],
+        outs = [null_file_prefix + "_null.c"],
         cmd = "touch $@",
     )
     native.genrule(
         name = name + "_null_s",
-        outs = [name + "_null.S"],
+        outs = [null_file_prefix + "_null.S"],
         cmd = "touch $@",
     )
 
     cpp_srcs, c_srcs, as_srcs = group_files_by_ext(srcs)
-    native.filegroup(
+    _filegroup(
         name = name + "_cpp_srcs",
-        srcs = [name + "_null.cc"] + cpp_srcs,
+        srcs = [null_file_prefix + "_null.cc"] + cpp_srcs,
+        path = path,
     )
-    native.filegroup(
+    _filegroup(
         name = name + "_c_srcs",
-        srcs = [name + "_null.c"] + c_srcs,
+        srcs = [null_file_prefix + "_null.c"] + c_srcs,
+        path = path,
     )
-    native.filegroup(
+    _filegroup(
         name = name + "_as_srcs",
-        srcs = [name + "_null.S"] + as_srcs,
+        srcs = [null_file_prefix + "_null.S"] + as_srcs,
+        path = path,
     )
