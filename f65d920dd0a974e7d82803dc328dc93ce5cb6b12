@@ -158,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28795ee6_1d463c5d",
+        "filename": "tests/rules/gensrcs/expected_src1.out",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T21:33:51Z",
+      "side": 1,
+      "message": "Ack. Per [this comment](https://android-review.googlesource.com/c/platform/build/bazel/+/2063328/comments/0a0c4017_420c6428) I removed the files to keep the tests simple and not to test the execution of the actions.",
+      "parentUuid": "93292b61_19133898",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa1a2ba1_06aa7fca",
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "Why should we need that? It depends on how we run the tests.\n\nIf we run them by `b test //path/to/package/...` as in [ci/bp2build.sh](https://android-review.googlesource.com/c/platform/build/bazel/+/2063328/20/ci/bp2build.sh#73), then we\u0027re double-running the tests because `...` will include the test target and the test suite which includes the test target.\n\nIf we want to use `native.test_suite` though (which is probably a better idea because we might not want to call `b test` on all the underlying targets anyway), then we need to change `bp2build.sh` to call `b test //path/to/package:rule_tests` instead.",
       "parentUuid": "ed3b4c3e_b7fa6539",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c5ab9_7cc59890",
+        "filename": "tests/rules/gensrcs/gensrcs_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T21:33:51Z",
+      "side": 1,
+      "message": "I added `test_suite` and  changed `bp2build.sh` to run the specific test suite. We can revisit this later when we establish some convention for writing these tests.",
+      "parentUuid": "9137cacf_15da6fca",
       "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
