@@ -140,6 +140,24 @@
       "parentUuid": "490c2eb3_7ee68be0",
       "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d224318_16398d5c",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-19T19:56:43Z",
+      "side": 1,
+      "message": "I think the output would be more readable with the runtime on the same line as the event.\n\nThat is, instead of \n\n```\nlist_modules:\n\t0.005827129s\nparse_bp:\n\t3.126133499s\n```\n\nLets have:\n\n```\nlist_modules: 0.005827129s\nparse_bp: 3.126133499s\n```",
+      "parentUuid": "a9785947_1b81429d",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
