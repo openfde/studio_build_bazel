@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a70c727_62dad10d",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:36:56Z",
+      "side": 1,
+      "message": "Since we use `native.test_suite` to declare `flex_tests` which wraps all the tests, using `...` will run the tests twice. Two options to remove the redundant test run:\n1. Remove `native.test_suite`. `//build/bazel/rules/cc/...` is enough to get to the test targets.\n2. Be more specific here and reference the test suite target.",
+      "revId": "dcbe2e0d2aa5c5304826850a364c0d28c79cf741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2c67f4_3748d951",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:36:56Z",
+      "side": 1,
+      "message": "Nit: Since we probably don\u0027t need `flex_test_suite` more than once, we can remove `name` keyword at this level. Up to you.",
+      "revId": "dcbe2e0d2aa5c5304826850a364c0d28c79cf741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
