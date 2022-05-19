@@ -1,5 +1,7 @@
-load(":gensrcs_test.bzl", "gensrcs_tests_suite")
+load(":gensrcs_test.bzl", "gensrcs_test_suite")
+load(":filegroup_test.bzl", "filegroup_test_suite")
 
 exports_files(["lunch.bzl"])
 
-gensrcs_tests_suite(name = "gensrcs_tests")
+gensrcs_test_suite(name = "gensrcs_tests")
+filegroup_test_suite(name = "filegroup_tests")

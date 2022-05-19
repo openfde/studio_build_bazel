@@ -71,7 +71,7 @@ def _create_output_files():
         target_under_test = ":copycat",
     )
 
-def gensrcs_tests_suite(name):
+def gensrcs_test_suite(name):
     """Creates test targets for gensrcs.bzl"""
     _create_output_files()
     native.test_suite(
