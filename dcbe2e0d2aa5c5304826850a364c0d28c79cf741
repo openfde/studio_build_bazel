@@ -33,6 +33,24 @@
       "message": "Nit: Since we probably don\u0027t need `flex_test_suite` more than once, we can remove `name` keyword at this level. Up to you.",
       "revId": "dcbe2e0d2aa5c5304826850a364c0d28c79cf741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18350fbd_9ec3a1a5",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 20
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:43:27Z",
+      "side": 1,
+      "message": "Ignore my comment. 😊 go/buildifier-warnings#unnamed-macro",
+      "parentUuid": "9e2c67f4_3748d951",
+      "revId": "dcbe2e0d2aa5c5304826850a364c0d28c79cf741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
