@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a761d7_544df877",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-05-19T19:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da821839_cdf3ac1e",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0e72b8e_f4b687b0",
