@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1ceb73_ab7cf7d4",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8f2e598_04f4befe",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9de282fb_c1b05bb1",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beac5ce8_f8a0723b",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de282fb_c1b05bb1",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc705ea0_2da39085",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-05-19T15:11:44Z",
       "side": 1,
       "message": "License header",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f159f23d_a978f487",
+        "filename": "tests/rules/gensrcs/BUILD",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc705ea0_2da39085",
       "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93292b61_19133898",
+        "filename": "tests/rules/gensrcs/expected_src1.out",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "I doesn\u0027t have to be in a file. For instance, we can create a rule or use an existing one to generate the source files and pass them into `gensrcs`. However, I don\u0027t see any plus side of doing that. Is creating source files for testing generally a bad practice?\n\nIn fact, testing the rule against real files makes the target-under-test constructed similar to how it is in the real world (production BUILD files in AOSP). Does that make sense?\n\nTo me, having these source files are similar to having fixtures. They can be reused in multiple test targets. Thoughts?",
+      "parentUuid": "59de19b4_d3a533e4",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa1a2ba1_06aa7fca",
         "filename": "tests/rules/gensrcs/expected_src2.out",
         "patchSetId": 11
@@ -99,6 +171,24 @@
       "writtenOn": "2022-05-19T15:11:44Z",
       "side": 1,
       "message": "Same question as the other file",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9e5232_0baf8f86",
+        "filename": "tests/rules/gensrcs/expected_src2.out",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa1a2ba1_06aa7fca",
       "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +206,24 @@
       "writtenOn": "2022-05-19T15:11:44Z",
       "side": 1,
       "message": "Needs to have `native.test_suite`. See my CL https://android-review.googlesource.com/c/platform/build/bazel/+/2063328/18/rules/cc/flex_test.bzl#324.",
+      "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9137cacf_15da6fca",
+        "filename": "tests/rules/gensrcs/gensrcs_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T20:32:08Z",
+      "side": 1,
+      "message": "Why should we need that? It depends on how we run the tests.\n\nIf we run them by `b test //path/to/package/...` as in [ci/bp2build.sh](https://android-review.googlesource.com/c/platform/build/bazel/+/2063328/20/ci/bp2build.sh#73), then we\u0027re double-running the tests because `...` will include the test target and the test suite which includes the test target.\n\nIf we want to use `native.test_suite` though (which is probably a better idea because we might not want to call `b test` on all the underlying targets anyway), then we need to change `bp2build.sh` to call `b test //path/to/package:rule_tests` instead.",
+      "parentUuid": "ed3b4c3e_b7fa6539",
       "revId": "f65d920dd0a974e7d82803dc328dc93ce5cb6b12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
