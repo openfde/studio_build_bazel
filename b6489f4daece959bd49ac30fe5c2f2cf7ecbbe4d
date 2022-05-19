@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da821839_cdf3ac1e",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 18
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T16:32:24Z",
+      "side": 1,
+      "message": "\u003e We would be the first file outside of skylib itself (including in g3) to reference the individual toolchains.\n\nI agree.\n\n\u003e Granted, there aren\u0027t many instances of use of  register_unittest_toolchains  either, but there is at least a precedent of using it\n\nI can\u0027t any precedent of using it outside of `bazel_skylib`.\n\nI believe we should use `bazel_skylib_workspace()` instead. `bazel_skylib_workspace` is used in at least two other instances in AOSP and many outside of AOSP. This is actually suggested in Skylib\u0027s [README](\nhttps://github.com/bazelbuild/bazel-skylib#getting-started).",
+      "parentUuid": "aa6067c4_3003a512",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0e72b8e_f4b687b0",
         "filename": "rules/cc/BUILD.bazel",
         "patchSetId": 18
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Are you sure we should run them as part of the `bp2build` tests? I feel like we should create another one that runs tests just for rules. I say this because *eventually* (it will take at least a few years, but still) we will theoretically be getting rid of `bp2build` but we will still want to test the rules. I also think they are conceptually separate.",
       "parentUuid": "c0e72b8e_f4b687b0",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a1675c_20c64657",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T16:32:24Z",
+      "side": 1,
+      "message": "\u003e Are you sure we should run them as part of the  bp2build  tests?\n\nWell, `bp2build.sh` are already running tests in `//build/bazel/tests/...` and `//build/bazel/rules/apex/...`. Some of these tests are purely for Bazel rules. By \"purely\", I mean they\u0027re not related to bp2build or Soong at all.\n\nIt\u0027s true that `bp2build` will be gone one day. That doesn\u0027t mean the existing tests run by `bp2build` will be gone. It\u0027s probably good to having them together in one place to make migrating them out of bp2build easier down the road.\n\n\u003e I feel like we should create another one that runs tests just for rules.\n\nI agree with you. We can probably create `bazel_rules_tests.sh`. It makes sense to do that if we move [these tests](https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d74-75) over too.",
+      "parentUuid": "593ba87c_43bd770a",
       "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -106,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c1775a_b4ddc9a9",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T16:32:24Z",
+      "side": 1,
+      "message": "Thanks for your reply. That makes sense because `analysistest` should only be for analysis-time behavior. I probably have used `diff_test` wrongly in https://android.googlesource.com/platform/build/bazel/+/refs/changes/11/2097511/10/tests/rules/gensrcs.",
+      "parentUuid": "8be00b01_af04193f",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d05580d_3609ff95",
@@ -137,6 +191,24 @@
       "side": 1,
       "message": "We explicitly do not run the actual action as part of the test. This is intended by the creators of `unittest.bzl` and I think it makes sense. If we were to run the action, it would be testing the action (in this case flex and m4) itself, not just the rule. All we need to verify is that the rule gives the action what it wants.",
       "parentUuid": "5d05580d_3609ff95",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce31931_d43385ea",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-19T16:32:24Z",
+      "side": 1,
+      "message": "Thanks! Makes sense to me.",
+      "parentUuid": "da2e6e0d_2828873f",
       "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
