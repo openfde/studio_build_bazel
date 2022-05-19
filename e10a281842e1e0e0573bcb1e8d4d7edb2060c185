@@ -194,6 +194,24 @@
       "parentUuid": "519d1cad_003029ab",
       "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e87ef04_05dc9f03",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 52
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-19T22:50:17Z",
+      "side": 1,
+      "message": "Looks great! Thanks.",
+      "parentUuid": "4c05b324_c74a88fa",
+      "revId": "e10a281842e1e0e0573bcb1e8d4d7edb2060c185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
