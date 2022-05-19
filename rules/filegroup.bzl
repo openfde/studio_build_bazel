@@ -15,6 +15,7 @@ limitations under the License.
 """
 
 load("//build/bazel/rules/cc:cc_constants.bzl", "constants")
+load("@bazel_skylib//lib:paths.bzl", "paths")
 
 def extension(f):
     return f.split(".")[-1]
@@ -38,12 +39,44 @@ def group_files_by_ext(files):
             continue
     return cpp, c, asm
 
-# Filegroup is a macro because it needs to expand to language specific source
-# files for cc_library's srcs_as, srcs_c and srcs attributes.
-def filegroup(name, srcs = [], **kwargs):
+# _filegroup is equivalent to native.filegroup except it also supports
+# a path argument that copies files in the path to the current directory
+# before calling native.filegroup
+def _filegroup(name, srcs = [], path = None, **kwargs):
+    if not path:
+        native.filegroup(
+            name = name,
+            srcs = srcs,
+            **kwargs
+        )
+        return
+
+    moved_srcs = []
+    for src in srcs:
+        if not src.startswith(path):
+            fail("All srcs to a filegroup must start with the value of the path attribute, path: %s, src: %s" % (path, src))
+        moved_srcs.append(src[len(path):].lstrip('/'))
+
+    native.genrule(
+        name = name + "_moved_srcs",
+        srcs = srcs,
+        outs = moved_srcs,
+        tools = ["//build/bazel/rules:copy_many_files"],
+        cmd = "$(location //build/bazel/rules:copy_many_files) $(SRCS) -- $(OUTS)",
+    )
     native.filegroup(
         name = name,
+        srcs = [":" + name + "_moved_srcs"],
+        **kwargs
+    )
+
+# Filegroup is a macro because it needs to expand to language specific source
+# files for cc_library's srcs_as, srcs_c and srcs attributes.
+def filegroup(name, srcs = [], path = None, **kwargs):
+    _filegroup(
+        name = name,
         srcs = srcs,
+        path = path,
         **kwargs
     )
 
@@ -52,32 +85,36 @@ def filegroup(name, srcs = [], **kwargs):
     #
     # in srcs attribute of cc_library rule //foo/bar:baz:
     # '//foo/bar/some_other:baz2' does not produce any cc_library srcs files.
+    null_file_prefix = paths.join(path if path else "", name)
     native.genrule(
         name = name + "_null_cc",
-        outs = [name + "_null.cc"],
+        outs = [null_file_prefix + "_null.cc"],
         cmd = "touch $@",
     )
     native.genrule(
         name = name + "_null_c",
-        outs = [name + "_null.c"],
+        outs = [null_file_prefix + "_null.c"],
         cmd = "touch $@",
     )
     native.genrule(
         name = name + "_null_s",
-        outs = [name + "_null.S"],
+        outs = [null_file_prefix + "_null.S"],
         cmd = "touch $@",
     )
 
     cpp_srcs, c_srcs, as_srcs = group_files_by_ext(srcs)
-    native.filegroup(
+    _filegroup(
         name = name + "_cpp_srcs",
-        srcs = [name + "_null.cc"] + cpp_srcs,
+        srcs = [null_file_prefix + "_null.cc"] + cpp_srcs,
+        path = path,
     )
-    native.filegroup(
+    _filegroup(
         name = name + "_c_srcs",
-        srcs = [name + "_null.c"] + c_srcs,
+        srcs = [null_file_prefix + "_null.c"] + c_srcs,
+        path = path,
     )
-    native.filegroup(
+    _filegroup(
         name = name + "_as_srcs",
-        srcs = [name + "_null.S"] + as_srcs,
+        srcs = [null_file_prefix + "_null.S"] + as_srcs,
+        path = path,
     )

@@ -1,1 +1,7 @@
 exports_files(["lunch.bzl"])
+
+py_binary(
+    name = "copy_many_files",
+    srcs = ["copy_many_files.py"],
+    visibility = ["//visibility:public"],
+)
