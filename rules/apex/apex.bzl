@@ -400,7 +400,7 @@ _apex = rule(
             cfg = "host",
             doc = "The signapk tool.",
             executable = True,
-            default = "//build/make/tools/signapk",
+            default = "//build/make/tools/signapk:signapkdummy", # TODO(asmundak: use dummy
         ),
         "_x86_constraint": attr.label(
             default = Label("//build/bazel/platforms/arch:x86"),
