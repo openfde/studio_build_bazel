@@ -42,6 +42,7 @@ def _impl(rctx):
             "TARGET_PRODUCT": target_product,
             "TARGET_BUILD_VARIANT": target_build_variant,
             "TOP": str(build_dir.dirname.dirname.dirname),
+            "PATH": rctx.os.environ.get("PATH", "") + ":/usr/bin:/bin",
         },
         quiet = False,  # stream stdout so it shows progress
     )
