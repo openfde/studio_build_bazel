@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39fec0ce_959a83f7",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-20T09:25:57Z",
+      "side": 1,
+      "message": "This can potentially create a lot of actions. Maybe consider using a single cp -r in a custom rule with `ctx.actions.declare_directory? https://bazel.build/rules/lib/actions#declare_directory\n\ne.g. https://cs.android.com/android/platform/superproject/+/master:external/bazelbuild-rules_android/rules/utils.bzl;l\u003d218-228;drc\u003d9b6935e013dccdfb98c4adc25ced77d0e9a9a09b?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "492a10ffb8f0f30b38c10644fc6f100f0e1602ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
