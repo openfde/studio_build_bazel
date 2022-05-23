@@ -68,7 +68,8 @@ def cc_library_static(
         data = [],
         sdk_version = "",
         min_sdk_version = "",
-        use_version_lib = False):
+        use_version_lib = False,
+        native_coverage = True):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
@@ -104,6 +105,9 @@ def cc_library_static(
             "sdk_version_" + parse_sdk_version(min_sdk_version),
             "-sdk_version_default",
         ]
+
+    if not native_coverage:
+        toolchain_features += ["-coverage"]
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults

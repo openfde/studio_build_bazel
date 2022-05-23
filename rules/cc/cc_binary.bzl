@@ -56,6 +56,7 @@ def cc_binary(
         sdk_version = "",
         min_sdk_version = "",
         use_version_lib = False,
+        native_coverage = True,
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
 
@@ -78,6 +79,9 @@ def cc_binary(
             "sdk_version_" + parse_sdk_version(min_sdk_version),
             "-sdk_version_default",
         ]
+
+    if not native_coverage:
+        toolchain_features += ["-coverage"]
 
     system_dynamic_deps = []
     system_static_deps = []
@@ -123,6 +127,7 @@ def cc_binary(
         system_dynamic_deps = system_dynamic_deps,
         target_compatible_with = target_compatible_with,
         use_version_lib = use_version_lib,
+        native_coverage = native_coverage,
     )
 
     binary_dynamic_deps = add_lists_defaulting_to_none(

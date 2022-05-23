@@ -79,6 +79,7 @@ def cc_library_shared(
         inject_bssl_hash = False,
         sdk_version = "",
         min_sdk_version = "",
+        native_coverage = True,
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
@@ -100,6 +101,9 @@ def cc_library_shared(
             "sdk_version_" + parse_sdk_version(min_sdk_version),
             "-sdk_version_default",
         ]
+
+    if not native_coverage:
+        features = features + ["-coverage"]
 
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
@@ -130,6 +134,7 @@ def cc_library_shared(
         deps = deps + whole_archive_deps,
         features = features,
         use_version_lib = use_version_lib,
+        native_coverage = native_coverage,
         target_compatible_with = target_compatible_with,
     )
 
