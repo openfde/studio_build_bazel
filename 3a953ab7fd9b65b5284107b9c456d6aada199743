@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "585f1c39_56896248",
+        "filename": "rules/all_tests.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-23T14:47:42Z",
+      "side": 1,
+      "message": "That\u0027s a great question!\n\ntradical@ and I paired to discuss how to best manage these tests moving forward (go/roboleaf-rule-testing). Each approach has pros and cons and we were aiming for you to take a look so we can make some decision in this area. Nothing is silver bullet yet.\n\n1. `//build/bazel/rules:all` needs all of the test suites declared at `//build/bazel/rules` package which might be not the best fit for rules that are nest in subdirectories.\n\n2. `/...` works and the advantage is that we won\u0027t have to remember to add each test suite to it. Its con was that we wouldn\u0027t be able temporarily denylist/disable tests when we need to. However, I recently realized we can probably use the [test-tag-filters](https://bazel.build/docs/user-manual#test-tag-filters) attribute to achieve that.\n\n3. While `all_tests` requires to add each test suite manually, it makes the tests more deterministic. But that might not be needed given 2.\n\nI\u0027m gonna go ahead and remove `all_tests` from this CL. Once we finalize go/roboleaf-rule-testing, we can come back and put the tests in a more sustainable structure.",
+      "parentUuid": "7c9b857a_dafc1ec5",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "3a953ab7fd9b65b5284107b9c456d6aada199743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b404a06d_eb42f86a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-23T13:41:28Z",
       "side": 1,
       "message": "You could check out Bazel skylib\u0027s path functions: https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L192, there\u0027s a `paths.replace_extension` that may be useful here",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "3a953ab7fd9b65b5284107b9c456d6aada199743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc620ac0_e6ea6845",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-23T14:47:42Z",
+      "side": 1,
+      "message": "Done. Thank you!",
+      "parentUuid": "b404a06d_eb42f86a",
       "range": {
         "startLine": 31,
         "startChar": 8,
