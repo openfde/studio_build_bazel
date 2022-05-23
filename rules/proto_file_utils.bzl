@@ -19,13 +19,14 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 def _generate_and_declare_output_files(
         ctx,
         file_names,
+        root,
         type_dictionary):
     ret = {}
     for typ in type_dictionary:
         ret[typ] = []
 
     for name in file_names:
-        short_path = name.short_path
+        short_path = paths.relativize(name.path, root)
         for typ, ext in type_dictionary.items():
             # prefix with label.name to prevent collisions between targets
             # if proto compliation becomes an aspect, can prefix with output
@@ -110,6 +111,7 @@ def _generate_proto_action(
         out_files = _generate_and_declare_output_files(
             ctx,
             proto_srcs,
+            proto_info.proto_source_root,
             type_dictionary,
         )
 
@@ -124,7 +126,7 @@ def _generate_proto_action(
 
     args.add_all(["-I", proto_info.proto_source_root])
     args.add_all(["-I{0}={1}".format(f.short_path, f.path) for f in transitive_proto_srcs.to_list()])
-    args.add_all([f.short_path for f in proto_srcs])
+    args.add_all([f for f in proto_srcs])
 
     inputs = depset(
         direct = proto_srcs,
