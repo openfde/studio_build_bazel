@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9b857a_dafc1ec5",
+        "filename": "rules/all_tests.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T13:41:28Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this over `b test //build/bazel/rules:all` ?\n\nHaving to manually add each test suite, something is likely to be forgotten, whereas :all or /... will pick up all tests.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 66
+      },
+      "revId": "3a953ab7fd9b65b5284107b9c456d6aada199743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b404a06d_eb42f86a",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T13:41:28Z",
+      "side": 1,
+      "message": "You could check out Bazel skylib\u0027s path functions: https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L192, there\u0027s a `paths.replace_extension` that may be useful here",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "3a953ab7fd9b65b5284107b9c456d6aada199743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
