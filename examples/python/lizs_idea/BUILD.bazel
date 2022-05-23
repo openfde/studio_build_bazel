@@ -1,0 +1,20 @@
+load("//build/bazel/rules/python:py_proto.bzl", "py_proto_library")
+
+py_binary(
+    name = "lizs_idea_main",
+    imports = ["python"],
+    srcs = glob(["python/**/*.py"]),
+    main = "python/main.py",
+    deps = [":lizs_idea_py_protos"],
+)
+
+py_proto_library(
+    name = "lizs_idea_py_protos",
+    deps = [":lizs_idea_protos"],
+)
+
+proto_library(
+    name = "lizs_idea_protos",
+    srcs = glob(["proto/**/*.proto"]),
+    strip_import_prefix = "proto",
+)
