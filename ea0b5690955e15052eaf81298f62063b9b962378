@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac81ff3_8e390b95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T18:40:28Z",
+      "side": 1,
+      "message": "Adding Sam as he did the java proto implementation and may recall something helpful",
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca56c797_8b377581",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T18:40:28Z",
+      "side": 1,
+      "message": "These differences are likely related to `proto_info.proto_source_root` -- I think https://r.android.com/2103346 will help resolve this and allow you to use proto_file_utils.bzl.\n\nThe only other pieces that may be relevant is that `ctx.label.name` is prefixed to make output file names unique because multiple cc libraries the same package can contain the same proto file, but you could address that via `imports` or refactor the code to make it optional.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39163ed6_d7d652dc",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T18:40:28Z",
+      "side": 1,
+      "message": "even if it requires some refactoring, I\u0027d prefer to keep all the compilation in proto_file_utils.bzl as that\u0027ll make it easier to ensure we update all proto rules as Bazel\u0027s starlarkification of proto compile is completed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ef299f_f4754e57",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-23T18:40:28Z",
+      "side": 1,
+      "message": "this likely needs to be based on `proto_info.proto_source_root`, which should allow you to un-denylist `linker_config_proto`",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 82
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
