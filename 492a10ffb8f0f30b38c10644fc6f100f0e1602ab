@@ -46,6 +46,30 @@
       },
       "revId": "492a10ffb8f0f30b38c10644fc6f100f0e1602ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670a7d28_08646ca0",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "Right, yeah that\u0027s a valid concern.\n\nI just realized declare_directory would not work because it prevents dependents from referencing the individual file targets within the new filegroup.",
+      "parentUuid": "38cbd6e9_05dc46ff",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "492a10ffb8f0f30b38c10644fc6f100f0e1602ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

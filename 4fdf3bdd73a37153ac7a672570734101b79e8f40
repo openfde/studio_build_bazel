@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76f7453_85e9f588",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "Please add some Starlark analysis tests for this rule: https://bazel.build/rules/testing",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee633cf_ba149286",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "Do you know why --reflink\u003dauto is needed?",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bba1ed4_7bda7563",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "Do you need to call mkdir on this before cp?",
+      "range": {
+        "startLine": 64,
+        "startChar": 23,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddba6b3_69cec79f",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "Use src[DefaultInfo].files here directly to avoid allocating another list.",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba7a885_e5fc4bfa",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "omit the _rule suffix",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a28cfe5_e9c8f98f",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-05-23T11:35:01Z",
+      "side": 1,
+      "message": "`path` is a bit ambiguous, call it `strip_prefix` to be consistent with other rulesets? \n\nhttps://bazelbuild.github.io/rules_pkg/0.7.0/reference.html#pkg_tar-strip_prefix\nhttps://bazel.build/rules/lib/repo/http#http_archive-strip_prefix",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
