@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc7238a_e274de2f",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T15:49:43Z",
+      "side": 1,
+      "message": "What is the behavior if the user runs this on a terminal in which they have not run `lunch` ? We should make sure to give a helpful error.",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "40465921b9f12980060823c96080532cf0dc5a15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
