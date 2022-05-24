@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd0cf895_97f0f66e",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-24T21:40:14Z",
+      "side": 1,
+      "message": "nit: needs a license header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bcd3e5_09c16c7d",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-24T21:40:14Z",
+      "side": 1,
+      "message": "nit: USE_BAZEL_ANALYSIS",
+      "range": {
+        "startLine": 2,
+        "startChar": 33,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8149290_b23992ce",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-24T21:40:14Z",
+      "side": 1,
+      "message": "Any particular reason implemented here rather than as part of Soong integration tests (https://cs.android.com/android/platform/superproject/+/master:build/soong/tests/run_integration_tests.sh)?\n\nIf we don\u0027t move it there, can we add this to run with mixed_libc or mixed_droid?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79eae7c_3508325d",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-24T21:40:14Z",
+      "side": 1,
+      "message": "optional: would checking that the mtime changes on each of these be quicker?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
