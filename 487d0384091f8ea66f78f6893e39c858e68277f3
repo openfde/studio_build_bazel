@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3b86e2_1e18b08f",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T22:21:58Z",
+      "side": 1,
+      "message": "Hmm, we\u0027re pretty bad about this in other locations, too. Should **every file** should have a license header?",
+      "parentUuid": "dd0cf895_97f0f66e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4bcd3e5_09c16c7d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-24T21:40:14Z",
       "side": 1,
       "message": "nit: USE_BAZEL_ANALYSIS",
+      "range": {
+        "startLine": 2,
+        "startChar": 33,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae2571b_bfafe800",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T22:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4bcd3e5_09c16c7d",
       "range": {
         "startLine": 2,
         "startChar": 33,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1d3d6b9_bbc1aa48",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T22:21:58Z",
+      "side": 1,
+      "message": "AFAICT, all soong integration tests use a mock bazel, which wouldn\u0027t work for this particular test.\n\nThat said, I see your point that it\u0027d be good to lump this test in with a wider integration test suite.\n\nIf I try to lump this into the soong integration test suite (and invoke `USE_BAZEL_ANALYSIS\u003d1 run_soong`, I get:\n\n```\ninternal error: missing result for bazel target //build/bazel/examples/soong_config_variables:bp2build_foo_bp2build_cc_library_static|arm64_armv8-a|android. query output: [], cquery err: [WARNING: Bazel support \nfor the Android Platform is experimental and is undergoing development.\n```\n\nIf I also try to call `create_mock_bazel` beforehand, I get:\n\n```\nERROR: /tmp/st.DYf00/out/soong/workspace/prebuilts/clang/host/linux-x86/BUILD.bazel:628:21: no such package \u0027prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8\u0027: BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - /tmp/st.DYf00/out/soong/workspace/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8 and referenced by \u0027//prebuilts/clang/host/linux-x86:cc_toolchain_x86_64_linux_host_linker_files\u0027\n```\n\nIt seems that it might be more of an undertaking to incorporate real mixed builds into this integration test suite.\n\nFor now, maybe we keep this file as-is, but when spinning up the buildbot, we name it something like mixed_e2e, so that we can lump additional mixed builds e2e tests into that bot run?\n\nAlso note we need to avoid lumping any tests with mixed_libc.sh or mixed_droid.sh, as we care about the output metrics of those runs.",
+      "parentUuid": "c8149290_b23992ce",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c79eae7c_3508325d",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-24T21:40:14Z",
       "side": 1,
       "message": "optional: would checking that the mtime changes on each of these be quicker?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 66
+      },
+      "revId": "487d0384091f8ea66f78f6893e39c858e68277f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fccb2c_a2835bc7",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T22:21:58Z",
+      "side": 1,
+      "message": "That would be an effective regression test for b/233769696, but not b/233774464",
+      "parentUuid": "c79eae7c_3508325d",
       "range": {
         "startLine": 41,
         "startChar": 0,
