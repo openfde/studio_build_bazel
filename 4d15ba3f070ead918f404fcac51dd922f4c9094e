@@ -16,6 +16,24 @@
       "message": "Change exception to contain the metrics_file instead of the raw string `out/soong_build_metrics.pb`",
       "revId": "4d15ba3f070ead918f404fcac51dd922f4c9094e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbed8525_bd77c69c",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-05-24T19:02:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8139a1_1c13ca20",
+      "revId": "4d15ba3f070ead918f404fcac51dd922f4c9094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
