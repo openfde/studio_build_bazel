@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00a67b8_7e1f8c67",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76f7453_85e9f588",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee633cf_ba149286",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-23T11:35:01Z",
       "side": 1,
       "message": "Do you know why --reflink\u003dauto is needed?",
+      "range": {
+        "startLine": 61,
+        "startChar": 25,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39aee8e3_1003d05d",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "I copied this from http://cs/android-internal/external/bazelbuild-rules_android/rules/utils.bzl;l\u003d222;rcl\u003dce529d181ee413f664de974e3bcc543125fc0b19\n\nI think the intention behind it was to make it so that the copied file doesn\u0027t take any extra disk space on filesystems that support it. I use btrfs, which supports this, but was having issues getting raw numbers showing the difference because it seems like btrfs doesn\u0027t update the disk spaced used immediately. And apparently in the future it will be the default anyways: https://unix.stackexchange.com/a/152639",
+      "parentUuid": "cee633cf_ba149286",
       "range": {
         "startLine": 61,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "211381b8_22e33c96",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "No, if you use `ctx.actions.declare_file()`, bazel will automatically make all the folders that lead up to that file.\n\n(This was what I was confused about in the cc protos implementation when I asked on chat)",
+      "parentUuid": "6bba1ed4_7bda7563",
+      "range": {
+        "startLine": 64,
+        "startChar": 23,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ddba6b3_69cec79f",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-05-23T11:35:01Z",
       "side": 1,
       "message": "Use src[DefaultInfo].files here directly to avoid allocating another list.",
+      "range": {
+        "startLine": 66,
+        "startChar": 17,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f6497e_509ff273",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "But there is no `src` variable here. The list was because I needed to flatten 2d list: A list of targets, each of which contains a list of files in its DefaultInfo.\n\nHonestly it\u0027s a little confusing to me how filegroup allows targets. I take it it just ignores all non-DefaultInfo providers. But does it also ignore DefaultInfo. files_to_run, data_runfiles, and default_runfiles?",
+      "parentUuid": "0ddba6b3_69cec79f",
       "range": {
         "startLine": 66,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b9a525_a41c62c7",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba7a885_e5fc4bfa",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a28cfe5_e9c8f98f",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-05-23T11:35:01Z",
       "side": 1,
       "message": "`path` is a bit ambiguous, call it `strip_prefix` to be consistent with other rulesets? \n\nhttps://bazelbuild.github.io/rules_pkg/0.7.0/reference.html#pkg_tar-strip_prefix\nhttps://bazel.build/rules/lib/repo/http#http_archive-strip_prefix",
+      "range": {
+        "startLine": 83,
+        "startChar": 32,
+        "endLine": 83,
+        "endChar": 36
+      },
+      "revId": "4fdf3bdd73a37153ac7a672570734101b79e8f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dc4eea_e8b7e101",
+        "filename": "rules/filegroup.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-24T01:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a28cfe5_e9c8f98f",
       "range": {
         "startLine": 83,
         "startChar": 32,
