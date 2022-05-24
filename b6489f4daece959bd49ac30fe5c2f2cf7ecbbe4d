@@ -125,6 +125,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b14ed38_6f6bcd0b",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-05-24T14:45:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a1675c_20c64657",
+      "revId": "b6489f4daece959bd49ac30fe5c2f2cf7ecbbe4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0c4017_420c6428",
