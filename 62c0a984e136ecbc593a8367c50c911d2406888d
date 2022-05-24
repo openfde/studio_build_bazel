@@ -16,6 +16,24 @@
       "message": "Is an echo the standard verification used?",
       "revId": "62c0a984e136ecbc593a8367c50c911d2406888d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a767a3_73c9a22b",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-05-24T21:13:52Z",
+      "side": 1,
+      "message": "Oof. I forgot the exit code.\n\nWhen running this manually, I verified that the echo was emitted, but not the exit code. Fixed 😊",
+      "parentUuid": "1bb83414_0eadb43c",
+      "revId": "62c0a984e136ecbc593a8367c50c911d2406888d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
