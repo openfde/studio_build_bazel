@@ -21,6 +21,7 @@ load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
+load("//build/bazel/rules/apex:validation_aspect.bzl", "apex_validation_aspect")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
@@ -349,13 +350,13 @@ _apex = rule(
         "compressible": attr.bool(default = False),
         "native_shared_libs_32": attr.label_list(
             providers = [ApexCcInfo],
-            aspects = [apex_cc_aspect],
+            aspects = [apex_cc_aspect, apex_validation_aspect],
             cfg = shared_lib_transition_32,
             doc = "The libs compiled for 32-bit",
         ),
         "native_shared_libs_64": attr.label_list(
             providers = [ApexCcInfo],
-            aspects = [apex_cc_aspect],
+            aspects = [apex_cc_aspect, apex_validation_aspect],
             cfg = shared_lib_transition_64,
             doc = "The libs compiled for 64-bit",
         ),
@@ -366,8 +367,13 @@ _apex = rule(
                 [StrippedCcBinaryInfo, CcInfo],  # cc_binary (stripped)
             ],
             cfg = apex_transition,
+            aspects = [apex_validation_aspect],
         ),
-        "prebuilts": attr.label_list(providers = [PrebuiltFileInfo], cfg = apex_transition),
+        "prebuilts": attr.label_list(
+            providers = [PrebuiltFileInfo],
+            cfg = apex_transition,
+            aspects = [apex_validation_aspect],
+        ),
         "apex_output": attr.output(doc = "signed .apex output"),
         "capex_output": attr.output(doc = "signed .capex output"),
 

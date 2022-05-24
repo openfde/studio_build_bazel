@@ -200,11 +200,15 @@ def cc_object(
         system_dynamic_deps = None,
         sdk_version = "",
         min_sdk_version = "",
+        apex_available = ["//apex_available:platform"],
         **kwargs):
     "Build macro to correspond with the cc_object Soong module."
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
+
+    features = []
+    features += apex_available
 
     _cc_object(
         name = name,
@@ -216,5 +220,6 @@ def cc_object(
         includes_deps = static_stl_deps(stl) + system_dynamic_deps,
         sdk_version = sdk_version,
         min_sdk_version = min_sdk_version,
+        features = features,
         **kwargs
     )

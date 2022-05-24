@@ -15,6 +15,7 @@ limitations under the License.
 """
 
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcStubLibrariesInfo")
+load(":validation_aspect.bzl", "is_apex_direct_dep")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 ApexCcInfo = provider(
@@ -57,13 +58,6 @@ def has_cc_stubs(target, ctx):
 
     fail("cannot find a stub lib version for min_sdk_level %s (%s apex)\navailable versions: %s (%s)" %
          (min_sdk_version, apex_name, available_versions, target.label))
-
-# Check if this target is specified as a direct dependency of the APEX,
-# as opposed to a transitive dependency, as the transitivity impacts
-# the files that go into an APEX.
-def is_apex_direct_dep(target, ctx):
-    apex_direct_deps = ctx.attr._apex_direct_deps[BuildSettingInfo].value
-    return str(target.label) in apex_direct_deps
 
 def _apex_cc_aspect_impl(target, ctx):
     # Whether this dep is a direct dep of an APEX or makes a difference in dependency
