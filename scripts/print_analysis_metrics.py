@@ -43,7 +43,8 @@ def _add_subdicts_to_output(runtime_dict, event):
     last_parent_dict = last_dict
 
   time_in_seconds = event['real_time'] / 1_000_000_000
-  last_dict[''] = f'{time_in_seconds}s'
+  rounded_time = "{:.2f}".format(time_in_seconds)
+  last_dict[''] = f'{rounded_time}s'
 
 
 def _get_formatted_output(event, cumulative_output, indent_str, separator):
@@ -100,7 +101,7 @@ def main():
   for key, event_dict in output.items():
     total += float(event_dict[''][0:-1])
   print(''.join(formatted_output))
-  print('Total: ', total)
+  print('Total: ', '{:.2f}'.format(total))
 
 
 if __name__ == '__main__':
