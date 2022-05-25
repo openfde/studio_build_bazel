@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cb2a08_d0f3082a",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-25T00:53:20Z",
+      "side": 1,
+      "message": "See the other comment for specifics on proto_file_utils.bzl\n\nBut thanks for pointing out that this is actually relative to proto_source_root, I replaced this with a paths.relitavize().",
+      "parentUuid": "ca56c797_8b377581",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39163ed6_d7d652dc",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db0209c3_543111f5",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-25T00:53:20Z",
+      "side": 1,
+      "message": "I would prefer not to do that, as proto_file_utils seems very fragile and hard to adapt to the python usecase.\n\nThe folder it creates that you mentioned in the other comment is one such example.\n\nAnother is the fact it uses f.short_path as a -I argument to protoc, which won\u0027t work with the virtual import folder.\n\nWe can still ensure we update all proto rules to rules_proto with bazel queries on the reverse dependencies of proto_libraries.",
+      "parentUuid": "39163ed6_d7d652dc",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ef299f_f4754e57",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-05-23T18:40:28Z",
       "side": 1,
       "message": "this likely needs to be based on `proto_info.proto_source_root`, which should allow you to un-denylist `linker_config_proto`",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 82
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dbb862_822cde4a",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-25T00:53:20Z",
+      "side": 1,
+      "message": "Done, but it\u0027s kindof awkward given that you can have several proto_library dependencies, and if only 1 of them has `strip_import_prefix: \"\"`, then the import is added again, affecting all of them.",
+      "parentUuid": "30ef299f_f4754e57",
       "range": {
         "startLine": 74,
         "startChar": 12,
