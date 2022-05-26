@@ -26,12 +26,28 @@ def _gensrcs_impl(ctx):
         for tool in ctx.attr.tools
     ]
 
+    build_file_dirname = paths.dirname(ctx.build_file_path)
+
     out_files = []
     for in_file in ctx.files.srcs:
-        # an action for each pair of input and output file
+        relative_in_file_path = in_file.path[len(build_file_dirname) + 1:]
+        # generate out_file based on in_file's path relative to the BUILD file
+        # For example, with
+        # srcs = [
+        #     "files/src1.a"
+        #     "files/src2.a",
+        #     "src3.a"
+        # ]
+        # gensrcs will generate
+        # [
+        #     "files/src1.out_extension"
+        #     "files/src2.out_extension",
+        #     "src3.out_extension"
+        # ]
+
         out_file = ctx.actions.declare_file(
             paths.replace_extension(
-                in_file.basename,
+                relative_in_file_path,
                 "." + ctx.attr.output_extension,
             ),
         )
