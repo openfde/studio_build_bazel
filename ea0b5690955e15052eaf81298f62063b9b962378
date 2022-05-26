@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06fc590d_6ce203a2",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-26T17:41:02Z",
+      "side": 1,
+      "message": "I think we can make it less brittle and suit the usecase here, but we can do so as a followup when we are also changing other rules to make use of starlarkification later.",
+      "parentUuid": "db0209c3_543111f5",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ef299f_f4754e57",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Done, but it\u0027s kindof awkward given that you can have several proto_library dependencies, and if only 1 of them has `strip_import_prefix: \"\"`, then the import is added again, affecting all of them.",
       "parentUuid": "30ef299f_f4754e57",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 82
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc895b1_8537c4d5",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-26T17:41:02Z",
+      "side": 1,
+      "message": "To address this, rather than stripping off `proto_info.proto_source_root` when declaring files, you can use the basename only of the input file and the the sibling parameter with the input file as the arg to ensure the output directory structure matches the input directory structure (including the _virtual_import folder). Then here you can specify the import directory based on the value of `proto_info.proto_source_root`, to have the import path unique to the `proto_library` that is using `strip_import_prefix`",
+      "parentUuid": "60dbb862_822cde4a",
       "range": {
         "startLine": 74,
         "startChar": 12,
