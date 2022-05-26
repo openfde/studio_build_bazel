@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca2710a_713ea9f8",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-26T20:35:35Z",
+      "side": 1,
+      "message": "As an alternative to this, `ctx.actions.declare_file` allows you to provide a `sibling`, and it will place the new file in the same directory as the `sibling`. This should be useful here if the goal is to keep the directory structure intact.\n\nE.g.\n\nLines 33 - 53 could be replaced with\n```\nout_file \u003d ctx.actions.declare_file(\n            paths.replace_extension(\n                in_file.basename,\n                \".\" + ctx.attr.output_extension,\n            ),\n            sibling\u003din_file\n        )\n```",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4405c315_4936beeb",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-26T20:35:35Z",
+      "side": 1,
+      "message": "There is also [file.short_path](https://docs.bazel.build/versions/main/skylark/lib/File.html#short_path). Although I\u0027m not sure if that will change anything in this context.\n\nBut AIUI, [file.path](https://docs.bazel.build/versions/main/skylark/lib/File.html#path) can also contain configuration-specific directories that might differ from `build_file_dirname`.",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae161627_8f75ae11",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-05-26T20:35:35Z",
+      "side": 1,
+      "message": "This error message might be slightly misleading since we are checking that the path ends with the `EXPECTED_OUTS[i]` as opposed to *being* `EXPECTED_OUTS[i]`.",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
