@@ -22,6 +22,30 @@
       },
       "revId": "8fc8d1a2beb260a15886d7dea03dc09a124fda04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4dc3789_8a23ba10",
+        "filename": "examples/python/protobuf/test.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-26T19:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd483bdf_ea64f0ad",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "8fc8d1a2beb260a15886d7dea03dc09a124fda04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

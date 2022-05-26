@@ -205,6 +205,30 @@
       },
       "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75348c78_680d6eb4",
+        "filename": "rules/python/py_proto.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-05-26T19:15:46Z",
+      "side": 1,
+      "message": "I don\u0027t think this will work for libprotobuf-python (even when handcrafted) because then the generated python sources will be under a _virtual_imports folder, when they need to be in the same folder as the non-proto sources.",
+      "parentUuid": "2dc895b1_8537c4d5",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 82
+      },
+      "revId": "ea0b5690955e15052eaf81298f62063b9b962378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
