@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1a99d3_7ca38e2d",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-27T01:24:17Z",
+      "side": 1,
+      "message": "Thanks! This is cleaner.",
+      "parentUuid": "5ca2710a_713ea9f8",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4405c315_4936beeb",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7339530a_d8537157",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-27T01:24:17Z",
+      "side": 1,
+      "message": "Even though this is only relevant for generated files (i.e. out_file), thanks for bringing this up. I ended up using `short_path` to test `out_file` and it makes the test easier to understand.\n\n`in_file.path` is the same as `in_file.short_path` because `in_file.root.path` is empty. See https://bazel.build/rules/lib/File?hl\u003den#path.\n\nI also changed line to use `in_file.short_path` to be consistent with `out_file` although it doesn\u0027t make any difference in this context.",
+      "parentUuid": "4405c315_4936beeb",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae161627_8f75ae11",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-05-26T20:35:35Z",
       "side": 1,
       "message": "This error message might be slightly misleading since we are checking that the path ends with the `EXPECTED_OUTS[i]` as opposed to *being* `EXPECTED_OUTS[i]`.",
+      "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c18d0c_0d2086fb",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-05-27T01:24:17Z",
+      "side": 1,
+      "message": "I changed this to\n```\n        asserts.equals(\n            env,\n            expected \u003d EXPECTED_OUTS[i],\n            actual \u003d out_file.short_path[len(build_file_dirname) + 1:],\n        )\n```",
+      "parentUuid": "ae161627_8f75ae11",
       "revId": "cd92a18badc7944cd24f8d377f270383874df5b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
