@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6b872d_ca2f4c72",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-05-27T13:30:51Z",
+      "side": 1,
+      "message": "Could we specify the feature directly via`bp2build` instead, similar to `pack_relocations` and `allow_undefined_symbols` -- select statements aren\u0027t resolved in macros, so checking `not native_coverage` can be error-prone when a select may be used.\n\nOr also add a check as to whether native_coverage is a boolean",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "6b038cd8ae40eb4e307fe3ef0ab81f79964a9595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
