@@ -26,6 +26,12 @@ def _gensrcs_impl(ctx):
         for tool in ctx.attr.tools
     ]
 
+    build_file_dirname = paths.dirname(ctx.build_file_path)
+    command = command.replace(
+        "$(RULEDIR)",
+        ctx.var["GENDIR"] + "/" + build_file_dirname
+    )
+
     out_files = []
     for in_file in ctx.files.srcs:
         out_file = ctx.actions.declare_file(
