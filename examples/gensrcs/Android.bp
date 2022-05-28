@@ -1,0 +1,21 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+// Verify that command correctly reference the output file without using $(out)
+// If not reference correctly, Bazel will error
+// "output 'build/bazel/examples/gensrcs/dummy1.out' was not created"
+gensrcs {
+    name: "examples.gensrcs.copy_dummy1",
+    srcs: ["dummy1.txt"],
+    output_extension: "out",
+    cmd: "touch $(genDir)/dummy1.out",
+}
+
+// Verify $(genDir)/dummy/dummy2.out is equivalent to $(out)
+gensrcs {
+    name: "examples.gensrcs.copy_dummy2",
+    srcs: ["dummy/dummy2.txt"],
+    output_extension: "out",
+    cmd: "cat $(in) > $(out) && cat $(genDir)/dummy/dummy2.out",
+}
