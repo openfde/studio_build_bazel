@@ -16,6 +16,24 @@
       "message": "I ran into this version code complexity when working on b/215567981, I find these sdk version codes / release process really confusing, maybe this is something we could improve when switching to bazel?",
       "revId": "cf5eac63bbf1f63c52f8faffa688a646bfd81b67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cb3e4f_26722e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-01T08:10:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this is something Bazel (as a tool) can help with much, since Bazel itself is also subject to the branching architecture that contributes to this version code complexity. Maybe configuration might be simpler with Starlark, but I\u0027m not too optimistic about drastic improvements.",
+      "parentUuid": "caeefe3d_8e8fe255",
+      "revId": "cf5eac63bbf1f63c52f8faffa688a646bfd81b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
