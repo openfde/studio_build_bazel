@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89f9d073_dd5c7330",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-01T14:38:58Z",
+      "side": 1,
+      "message": "There is also `$(RULEDIR)` as well [1, 2]. That variable isn\u0027t used by bp2build at the moment, but since this rule is so semantically similar to `genrule`, we should maybe either support the same variables, or error on their usage. Just to prevent confusion when people use this rule on their own post-bp2build.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:build/soong/genrule/genrule.go;l\u003d887;drc\u003df874e4615307a6040ab6d7645f2daca3030b891d\n\n[2] https://docs.bazel.build/versions/main/be/make-variables.html#predefined_genrule_variables",
+      "revId": "c5183c2a688f3aa1fe9375e790a138b68ea8fc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
