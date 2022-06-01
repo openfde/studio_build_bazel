@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caeefe3d_8e8fe255",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-01T01:06:33Z",
+      "side": 1,
+      "message": "I ran into this version code complexity when working on b/215567981, I find these sdk version codes / release process really confusing, maybe this is something we could improve when switching to bazel?",
+      "revId": "cf5eac63bbf1f63c52f8faffa688a646bfd81b67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
