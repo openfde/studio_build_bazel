@@ -16,6 +16,24 @@
       "message": "There is also `$(RULEDIR)` as well [1, 2]. That variable isn\u0027t used by bp2build at the moment, but since this rule is so semantically similar to `genrule`, we should maybe either support the same variables, or error on their usage. Just to prevent confusion when people use this rule on their own post-bp2build.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:build/soong/genrule/genrule.go;l\u003d887;drc\u003df874e4615307a6040ab6d7645f2daca3030b891d\n\n[2] https://docs.bazel.build/versions/main/be/make-variables.html#predefined_genrule_variables",
       "revId": "c5183c2a688f3aa1fe9375e790a138b68ea8fc43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d4db82_bfb53c76",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-01T15:57:55Z",
+      "side": 1,
+      "message": "I considered `$(RULEDIR)` and actually converted `$(genDir)` in bp to `$(RULEDIR)` for consistency with `genrule`. See [Patch 3](https://android-review.googlesource.com/c/platform/build/bazel/+/2108410/3).\n\nHowever, I realized three reasons that make me stick with `GENDIR`:\n1. Not all genrule use `$(RULEDIR)`. From [1] above, we only convert to `$(RULEDIR)` if the module type is `cc_genrule`, `java_genrule`, and `java_genrule_host`. If the module type is `gennrule`, it\u0027s kept as `($GENDIR)` as declared in [line 885](https://cs.android.com/android/platform/superproject/+/master:build/soong/genrule/genrule.go;l\u003d885;drc\u003df874e4615307a6040ab6d7645f2daca3030b891d).\n2. \"Just to prevent confusion when people use this rule on their own post-bp2build.\" How can `$(genDir) -\u003e $(GENDIR)` be more confusing than `$(genDir) -\u003e $(RULEDIR)`?\n3. `$(GENDIR)` is provided by Bazel via `ctx.var` and it mimics exactly what it means in Soong, the base folder (excluding the path to the package) of the output.\n\nI think we\u0027re all aligned up to this point and my reply hasn\u0027t addressed your comment yet.\n------------------------------------------------------------------------------------------------------------\nI think the following might address your comment:\n\nIf `gensrcs`\u0027s `cmd` has an undefined variable (`$(RULEDIR)` or any variable), the command executor should error by default. In other words, `$(RULEDIR)` is no different than any other undefined variable. I don\u0027t see any reason why we should especially care for `$(RULEDIR)` when we don\u0027t support it. Does that make sense?\n\nRegarding supporting `$(RULEDIR)` in `gensrcs`, my concern with supporting something we don\u0027t need yet is backward compatibility. What if in the future, we think it\u0027s a bad idea to support it? It\u0027s hard to rollback after it\u0027s used. I think unless there\u0027s actually need for it, we don\u0027t need to address it.\n\nThere\u0027s also an escape hatch. Because of [this](https://groups.google.com/g/bazel-dev/c/5iq7n1soenA/m/xGM_M1NOCAAJ), `$GENDIR/path/to/package` is always evaluated to be the same as `$RULEDIR`. If we did the merge before the implementation of `RULEDIR`, we probably didn\u0027t need `RULEDIR` in the first place. More context: https://github.com/bazelbuild/bazel/issues/7248#issuecomment-458039586\n\nLet me know what you think.",
+      "parentUuid": "89f9d073_dd5c7330",
+      "revId": "c5183c2a688f3aa1fe9375e790a138b68ea8fc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
