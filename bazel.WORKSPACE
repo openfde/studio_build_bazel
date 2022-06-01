@@ -1,5 +1,6 @@
 load("//build/bazel/rules:soong_injection.bzl", "soong_injection_repository")
 load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
+load("//build/bazel/tools/jdk:local_java_repository.bzl", "local_java_repository")
 
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
@@ -82,4 +83,31 @@ bind(
 local_repository(
     name = "remote_coverage_tools",
     path = "build/bazel/rules/coverage/remote_coverage_tools",
+)
+
+# The following 2 repositories contain prebuilts that are necessary to the Java Rules.
+# They are vendored locally to avoid the need for CI bots to download them.
+local_repository(
+    name = "remote_java_tools",
+    path = "prebuilts/bazel/linux-x86_64/remote_java_tools"
+)
+
+local_repository(
+    name = "remote_java_tools_linux",
+    path = "prebuilts/bazel/linux-x86_64/remote_java_tools_linux"
+)
+
+local_repository(
+    name = "rules_java",
+    path = "build/bazel/rules/java/rules_java"
+)
+
+# override default local_java_repository: currently required to avoid build failures
+# due to unused modified JDKs provided with remote_java_tools.
+# TODO(b/196441639): delete this once references to modified JDKs are gone from Bazel.
+local_java_repository(
+java_home=DEFAULT_SYSTEM_JAVABASE,
+build_file="@bazel_tools//tools/jdk:jdk.BUILD",
+name = "local_jdk",
+version = "11",
 )
