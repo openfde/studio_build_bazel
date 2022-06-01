@@ -34,6 +34,24 @@
       "parentUuid": "89f9d073_dd5c7330",
       "revId": "c5183c2a688f3aa1fe9375e790a138b68ea8fc43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230275ae_f8aafc79",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-01T19:33:51Z",
+      "side": 1,
+      "message": "I agree with #2, and #3. For #1, I think I was considering this from a slightly different angle. For example, while not all genrules convert to `$(RULEDIR)` in bp2build, it is still an allowed variable for the Bazel `genrule` rule. So in the post-bp2build world, if a user wanted to replace a `genrule` target with an equivalent `gensrcs` target, they would have to replace instances of `$(RULEDIR)` with `$(GENDIR)/path/to/package` which removes some consistency between the two rules.\n\nHowever, I don\u0027t suppose there is any expectation for `gensrcs` and `genrule` to have identical semantics anyways, and, I think that your backwards compatibility argument is a good reason not to introduce additional functionality to `gensrcs` that isn\u0027t being used.\n\nPlus, I was forgetting that `$(RULEDIR)` will be undefined and cause an error on its own.\n\nSo I\u0027m convinced that not supporting `$(RULEDIR)` is the right move then.",
+      "parentUuid": "85d4db82_bfb53c76",
+      "revId": "c5183c2a688f3aa1fe9375e790a138b68ea8fc43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
