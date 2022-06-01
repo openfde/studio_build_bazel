@@ -20,9 +20,15 @@ build --experimental_platform_in_output_dir
 # Use toolchain resolution to find the cc toolchain.
 build --incompatible_enable_cc_toolchain_resolution
 
+# Prevent external repository download.
+build --experimental_repository_disable_download
+
 # Ensure that the host_javabase always use @local_jdk, the checked-in JDK.
 build --tool_java_runtime_version=local_jdk
 build --java_runtime_version=local_jdk
+build --tool_java_language_version=11
+build --java_language_version=11
+
 
 # Disable errorprone to continue making progress on java and android conversion
 # while we determine how errorprone will be handled in Bazel-only builds b/227504307.
