@@ -1,5 +1,6 @@
 load("//build/bazel/rules:soong_injection.bzl", "soong_injection_repository")
 load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
+load("//build/bazel/tools/jdk:local_java_repository.bzl", "local_java_repository")
 
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
@@ -82,4 +83,22 @@ bind(
 local_repository(
     name = "remote_coverage_tools",
     path = "build/bazel/rules/coverage/remote_coverage_tools",
+)
+
+local_repository(
+name = "remote_java_tools",
+path = "build/bazel/rules/java/remote_java_tools"
+)
+
+local_repository(
+name = "remote_java_tools_linux",
+path = "build/bazel/rules/java/remote_java_tools_linux"
+)
+
+# override defaults local_java_repository
+local_java_repository(
+java_home=DEFAULT_SYSTEM_JAVABASE,
+build_file="@bazel_tools//tools/jdk:jdk.BUILD",
+name = "local_jdk",
+version = "11",
 )

@@ -23,6 +23,8 @@ build --incompatible_enable_cc_toolchain_resolution
 # Ensure that the host_javabase always use @local_jdk, the checked-in JDK.
 build --tool_java_runtime_version=local_jdk
 build --java_runtime_version=local_jdk
+build --java_language_version=11
+build --tool_java_language_version=11
 
 # Disable errorprone to continue making progress on java and android conversion
 # while we determine how errorprone will be handled in Bazel-only builds b/227504307.
@@ -121,3 +123,5 @@ build:results --test_summary=detailed
 build:results --bes_backend=buildeventservice.googleapis.com
 build:results --bes_results_url=https://source.cloud.google.com/results/invocations
 build:results --show_progress_rate_limit=5
+
+# build --experimental_repository_disable_download
