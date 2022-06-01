@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3128adc_47a4a483",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-01T14:41:24Z",
+      "side": 1,
+      "message": "optional: you could use `ctx.label.package` here instead",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 59
+      },
+      "revId": "e4b89c93b37a215316d7bbdc537934873e505ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b00b542_1ca47627",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-01T14:41:24Z",
+      "side": 1,
+      "message": "optional: you could consider `paths.relativize` here instead which will make the path relative to the input directory",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "e4b89c93b37a215316d7bbdc537934873e505ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
