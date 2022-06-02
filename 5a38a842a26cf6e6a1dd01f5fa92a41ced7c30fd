@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f2aba0_24a7498c",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-02T15:23:21Z",
+      "side": 0,
+      "message": "Does this need a default value? I assume the test passes, but it seems like line 35 above would complain of an unset variable? Does Bazel just fill in string attributes with the default \"\" automatically?",
+      "revId": "5a38a842a26cf6e6a1dd01f5fa92a41ced7c30fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
