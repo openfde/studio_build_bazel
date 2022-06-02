@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0e8e82_a0308a68",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-02T16:18:04Z",
+      "side": 1,
+      "message": "Unless I\u0027m overlooking something,  it actually doesn\u0027t drop the `.` based on what I see in ninja actions. In the my comment, I wrote `src/rust/src/lib.` which includes `.`.\n\nLet me know if you think we should change the behavior of Soong to drop `.`.",
+      "parentUuid": "afd01eb1_7241d757",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "4214327525a9ebcd72fd625c89a08a48f60f0b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6ac97e27_89729319",
