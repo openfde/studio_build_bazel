@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d97f92_c17cb881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-02T16:22:43Z",
+      "side": 1,
+      "message": "cc-ing tradical@ for the tests. I really like we\u0027re able to test the rule like this.",
+      "revId": "4214327525a9ebcd72fd625c89a08a48f60f0b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd01eb1_7241d757",
