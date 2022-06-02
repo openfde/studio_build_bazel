@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd01eb1_7241d757",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-02T15:34:59Z",
+      "side": 1,
+      "message": "Soong also drops the `.` if output_extension is empty, as you noted https://android-review.googlesource.com/c/platform/build/soong/+/2098667/comments/c1c9ce98_2c4dde89",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "4214327525a9ebcd72fd625c89a08a48f60f0b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6ac97e27_89729319",
