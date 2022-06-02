@@ -16,6 +16,24 @@
       "message": "Was looking into if we could reduce the divergence to upstream cc_shared_library to only the additional collect_graph_structure_info_from_children divergence.\n\nChris, since you originally added both the transitive linking and the comment\n\n```\n# Propagate only includes from the root. Do not re-propagate linker inputs.\n```\n\nin https://r.android.com/1833077. That CL introduced the removal of linker inputs I believe due to concerns about transitive propagation of linker inputs.\n\nIn cc_library_shared, we\u0027re depending on cc_library_static, which prevents the transitive propagation, so I don\u0027t believe this should introduce any new transitive propagation, but if you spot any potential issues, let me know!",
       "revId": "60564342a532d8e08a0989aabd43f5e3b8b7dcb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7395a7bb_6d60a6f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-02T20:03:44Z",
+      "side": 1,
+      "message": "This passed on mixed_droid both clean and incremental.",
+      "parentUuid": "f66d019d_21d304e5",
+      "revId": "60564342a532d8e08a0989aabd43f5e3b8b7dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
