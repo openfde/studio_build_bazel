@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758ad8e7_58140213",
+        "filename": "tests/apex/apex_aapt2_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-03T17:35:07Z",
+      "side": 1,
+      "message": "These don\u0027t require prefixing with \":\" to indicate they\u0027re targets, not files?",
+      "revId": "81d91cf6655af9e35ebd19e8200d32c9970d5bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
