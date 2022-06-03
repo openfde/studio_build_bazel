@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277ae7c5_821637ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-03T19:02:44Z",
+      "side": 1,
+      "message": "In general, looks pretty good",
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fda929_9f268832",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-03T19:02:44Z",
+      "side": 1,
+      "message": "could we write analysis_test for this?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6b9fcb_6c879b82",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-03T19:02:44Z",
+      "side": 1,
+      "message": "I believe protos also store the transitive sources (and their transitive sources), is there a reason we chose a different pattern?\n\ncontext: http://go/hlazecast/blob/master/src/main/starlark/builtins_bzl/common/proto/proto_library.bzl#L165",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be9bdd6_bfe6ecb9",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-03T19:02:44Z",
+      "side": 1,
+      "message": "Are these only used by java aidl libraries?\n\nI seem to recall you thinking we may be able to drop this due to a dependency from the sdk?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be66ad2_7620777a",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-03T19:02:44Z",
+      "side": 1,
+      "message": "I believe cc also has to consider header files -- should we defer cc here until we specifically focus on it?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
