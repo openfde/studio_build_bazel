@@ -16,6 +16,24 @@
       "message": "These don\u0027t require prefixing with \":\" to indicate they\u0027re targets, not files?",
       "revId": "81d91cf6655af9e35ebd19e8200d32c9970d5bfd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1855000b_defe89ca",
+        "filename": "tests/apex/apex_aapt2_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-03T17:41:54Z",
+      "side": 1,
+      "message": "No, because files are also targets (file targets) that share the same namespace with rule targets in a package. If there\u0027s a file target named foo, there cannot be a rule target also named foo. This makes this reference unambiguously the genrule target.",
+      "parentUuid": "758ad8e7_58140213",
+      "revId": "81d91cf6655af9e35ebd19e8200d32c9970d5bfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
