@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f17f3842_9370e2f1",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "Ah, sorry, i was meaning in general to look at the patterns of proto_info and see if there are others we should adopt.\n\ne.g. the transitive_sources in proto_info contains both the transitive and direct sources, which may prevent the need to append both info.imports and info.srcs to `imports` each time.",
+      "parentUuid": "f1c193fc_305269af",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be9bdd6_bfe6ecb9",
         "filename": "rules/aidl/library.bzl",
         "patchSetId": 6
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Yes, these are only to be used by `java_aidl_library`. I think once we have the SDK dependencies set up that this can disappear. But it\u0027s necessary for now to get the `networkstack-aidl-interfaces` module to build.",
       "parentUuid": "6be9bdd6_bfe6ecb9",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d32463_534ee2ac",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "Can we add a TODO for that? Is there a separate sdk dependency from _sdk_dependency you have specified https://android-review.googlesource.com/c/platform/build/bazel/+/2100760?",
+      "parentUuid": "49f11c5f_f8828b59",
       "range": {
         "startLine": 84,
         "startChar": 0,

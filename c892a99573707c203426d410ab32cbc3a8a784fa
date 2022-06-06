@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b904cd2_ae88d000",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "perhaps transitive_srcs would be more clear?",
+      "range": {
+        "startLine": 19,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "c892a99573707c203426d410ab32cbc3a8a784fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cd820e_08b7d060",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "could we use a depset here instead?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "c892a99573707c203426d410ab32cbc3a8a784fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2870f7_08857dba",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "Why do we need to propagate flags transitively? If we do need to keep this, could we use a depset instead?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "c892a99573707c203426d410ab32cbc3a8a784fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab81290e_3d29e5b2",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-06T21:09:32Z",
+      "side": 1,
+      "message": "can you specify that these are expected to be relative to the package",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 41
+      },
+      "revId": "c892a99573707c203426d410ab32cbc3a8a784fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
