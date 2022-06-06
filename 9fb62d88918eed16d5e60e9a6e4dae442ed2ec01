@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a35745_ddcda729",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-06T18:46:37Z",
+      "side": 1,
+      "message": "Was it intentional to change the UID/GID to 0/2000?",
+      "revId": "9fb62d88918eed16d5e60e9a6e4dae442ed2ec01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d5f7e7_17a476aa",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-06T18:46:37Z",
+      "side": 1,
+      "message": "Consider using sorted() instead of sets.make here, to catch duplicate entries. (we did have a duplicated entry for / before my refactor cl)",
+      "revId": "9fb62d88918eed16d5e60e9a6e4dae442ed2ec01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
