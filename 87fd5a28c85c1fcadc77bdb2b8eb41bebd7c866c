@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea5a39b0_bc2ee079",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T19:06:41Z",
+      "side": 1,
+      "message": "It makes sense that both of these should reside in the same depset. However, in the code generation function, I iterate over just the direct `srcs`, and the transitive sources are only added to the action inputs rather than as arguments to the AIDL tool.\n\nIs there a way to access just the `direct` files of a depset? I only see `depset.to_list()` which returns `direct+transitive` sources.",
+      "parentUuid": "5d6b9fcb_6c879b82",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be9bdd6_bfe6ecb9",
         "filename": "rules/aidl/library.bzl",
         "patchSetId": 6
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49f11c5f_f8828b59",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T19:06:41Z",
+      "side": 1,
+      "message": "Yes, these are only to be used by `java_aidl_library`. I think once we have the SDK dependencies set up that this can disappear. But it\u0027s necessary for now to get the `networkstack-aidl-interfaces` module to build.",
+      "parentUuid": "6be9bdd6_bfe6ecb9",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9be66ad2_7620777a",
         "filename": "rules/aidl/library.bzl",
         "patchSetId": 6
@@ -100,6 +148,30 @@
       "writtenOn": "2022-06-03T19:02:44Z",
       "side": 1,
       "message": "I believe cc also has to consider header files -- should we defer cc here until we specifically focus on it?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6071e99f_1522721d",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T19:06:41Z",
+      "side": 1,
+      "message": "Sure, that\u0027s probably a good idea.",
+      "parentUuid": "9be66ad2_7620777a",
       "range": {
         "startLine": 110,
         "startChar": 0,
