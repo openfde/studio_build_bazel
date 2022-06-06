@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "935ec372_fcfdc615",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-06T18:55:42Z",
+      "side": 1,
+      "message": "Yes: https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l\u003d1061-1063;drc\u003da5ea2479d3e7311face6baf38dbd9d5059c9907a",
+      "parentUuid": "14a35745_ddcda729",
+      "revId": "9fb62d88918eed16d5e60e9a6e4dae442ed2ec01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8d5f7e7_17a476aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-06T18:46:37Z",
       "side": 1,
       "message": "Consider using sorted() instead of sets.make here, to catch duplicate entries. (we did have a duplicated entry for / before my refactor cl)",
+      "revId": "9fb62d88918eed16d5e60e9a6e4dae442ed2ec01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c834626_28be23eb",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-06T18:55:42Z",
+      "side": 1,
+      "message": "good call, done.",
+      "parentUuid": "a8d5f7e7_17a476aa",
       "revId": "9fb62d88918eed16d5e60e9a6e4dae442ed2ec01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
