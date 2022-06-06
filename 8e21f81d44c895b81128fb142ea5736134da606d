@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5659f6c1_f98c541c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-06T18:22:24Z",
+      "side": 1,
+      "message": "Making key mandatory seems fine, but it according to this comment/code I think certificate should be optional: http://cs/android-internal/build/soong/apex/apex.go;l\u003d838;rcl\u003d716f3cac5158b2cd85bee226437a5ae166630530",
+      "revId": "8e21f81d44c895b81128fb142ea5736134da606d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
