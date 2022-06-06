@@ -16,6 +16,24 @@
       "message": "Making key mandatory seems fine, but it according to this comment/code I think certificate should be optional: http://cs/android-internal/build/soong/apex/apex.go;l\u003d838;rcl\u003d716f3cac5158b2cd85bee226437a5ae166630530",
       "revId": "8e21f81d44c895b81128fb142ea5736134da606d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abc7591_a1ece32d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-06T18:39:31Z",
+      "side": 1,
+      "message": "It\u0027s different in bazel because we can\u0027t add dynamic label dependencies from within the rule implementation, so this change makes it clear that the apex rule statically depends on an explicit certificate, set externally.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l\u003d896-899;drc\u003da5ea2479d3e7311face6baf38dbd9d5059c9907a is where the DefaultAppCertificate is set, and we\u0027ll probably have to do this in the apex() macro (and reading from product config), similar to how file_contexts is handled: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d436-439;drc\u003d81d91cf6655af9e35ebd19e8200d32c9970d5bfd\n\nFiled b/235113890 to track making the default cert and cert dir customizable.",
+      "parentUuid": "5659f6c1_f98c541c",
+      "revId": "8e21f81d44c895b81128fb142ea5736134da606d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
