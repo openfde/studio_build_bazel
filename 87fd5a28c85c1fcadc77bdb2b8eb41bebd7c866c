@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1c193fc_305269af",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T19:59:55Z",
+      "side": 1,
+      "message": "I was thinking your comment was implying that both direct and transitive sources should be in the same depset, but after talking to cparsons@ on Chat it seems that\u0027s not feasible in this case.\n\nI don\u0027t think I understand what you mean by a different pattern here. The `imports` property is also collecting transitive sources (and their transitive sources) in what seems to be the same way as proto.",
+      "parentUuid": "ea5a39b0_bc2ee079",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be9bdd6_bfe6ecb9",
         "filename": "rules/aidl/library.bzl",
         "patchSetId": 6
