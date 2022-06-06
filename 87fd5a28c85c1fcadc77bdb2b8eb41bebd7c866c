@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d3cd32_cfcecf78",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T22:36:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71fda929_9f268832",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d6b9fcb_6c879b82",
@@ -136,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ca33f8_a964614d",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T22:36:56Z",
+      "side": 1,
+      "message": "Ah I see what you mean. I copied that pattern here as well now. So that `transitive_srcs` provides all of the information, and `srcs` is just a special field to specify which files specifically need code gen.\n\nWDYT?",
+      "parentUuid": "f17f3842_9370e2f1",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be9bdd6_bfe6ecb9",
@@ -197,6 +245,30 @@
       "side": 1,
       "message": "Can we add a TODO for that? Is there a separate sdk dependency from _sdk_dependency you have specified https://android-review.googlesource.com/c/platform/build/bazel/+/2100760?",
       "parentUuid": "49f11c5f_f8828b59",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "87fd5a28c85c1fcadc77bdb2b8eb41bebd7c866c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77e5d35_97889ef1",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T22:36:56Z",
+      "side": 1,
+      "message": "Done, and yes I\u0027ve used that property via `bazel_dependencies_java` here: https://android-review.googlesource.com/c/platform/packages/modules/NetworkStack/+/2097676.",
+      "parentUuid": "30d32463_534ee2ac",
       "range": {
         "startLine": 84,
         "startChar": 0,
