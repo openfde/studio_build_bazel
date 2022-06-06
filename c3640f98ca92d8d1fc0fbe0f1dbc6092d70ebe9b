@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5597d9d7_fb6c631a",
+        "filename": "rules/java/aidl_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T18:49:22Z",
+      "side": 1,
+      "message": "Maybe not. I was going to see if I need to export it for tests, but also not sure that I\u0027ll be able to test the aspect right now with [the tools that Trevor/Vinh put in place](https://docs.google.com/document/d/1ujBvi6etSV0Re0AmkJW4t2660zlmXda1jxMsJG9hFN8/edit#). \n\nContext on testing aspects: https://chat.google.com/room/AAAA3a_lTxQ/mGE_WKq5z1s",
+      "parentUuid": "1e277bc3_b40a3d9a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49f95d03_d782fcd9",
         "filename": "rules/java/aidl_library.bzl",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-03T19:19:20Z",
       "side": 1,
       "message": "should there also be a DefaultInfo return to return files here?\n\nDo we need to think about transitive dependencies here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57b3665_6160389a",
+        "filename": "rules/java/aidl_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-06T18:49:22Z",
+      "side": 1,
+      "message": "I assumed that transitive dependencies are handled as part of the JavaInfo merging. In this case, a `JavaInfo` for every target in the `deps` of the `java_aidl_library` rule will be merged s.t. the JARs of each `dep` are direct and the dependencies of each `dep` are transitive.\n\nIs this correct?\n\n\nI am not 100% up to speed on when/why we return DefaultInfo. I was under the assumption that we do not need to return `DefaultInfo` here because this rule doesn\u0027t actually have any output files (it essentially just re-exports existing JARs). However, I added one in the output of the aspect.\n\nWDYT?\n\nAlso, we can\u0027t return a DefaultInfo from an aspect, but we can return OutputGroupInfo. I\u0027m not sure of the difference between these two providers... Some context from the [Bazel aspect docs](https://docs.bazel.build/versions/main/skylark/aspects.html#aspect-implementation-1):\n\n\u003e It is an error if a target and an aspect that is applied to it each provide a provider with the same type, with the exceptions of OutputGroupInfo (which is merged, so long as the rule and aspect specify different output groups) and InstrumentedFilesInfo (which is taken from the aspect). This means that aspect implementations may never return DefaultInfo.",
+      "parentUuid": "49f95d03_d782fcd9",
       "range": {
         "startLine": 59,
         "startChar": 11,
