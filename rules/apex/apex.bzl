@@ -25,8 +25,13 @@ load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 ApexInfo = provider(
-    "ApexInfo has no field currently and is used by apex rule dependents to ensure an attribute is a target of apex rule.",
-    fields = {},
+    "ApexInfo exports metadata about this apex.",
+    fields = {
+        "provides_native_libs": "Labels of native shared libs that this apex provides.",
+        "requires_native_libs": "Labels of native shared libs that this apex requires.",
+        "unsigned_output": "Unsigned .apex file.",
+        "signed_output": "Signed .apex file.",
+    },
 )
 
 def _create_file_mapping(ctx):
@@ -40,35 +45,39 @@ def _create_file_mapping(ctx):
     # Dictionary mapping from the path of each dependency to it's path in the apex
     file_mapping = {}
 
-    def _add_libs_32_target(key):
+    def _add_libs_32_target(key, requires, provides):
         if len(ctx.split_attr.native_shared_libs_32.keys()) > 0:
-            _add_lib_file("lib", ctx.split_attr.native_shared_libs_32[key])
+            _add_lib_file("lib", ctx.split_attr.native_shared_libs_32[key], requires, provides)
 
-    def _add_libs_64_target(key_32, key_64):
-        _add_libs_32_target(key_32)
+    def _add_libs_64_target(key_32, key_64, requires, provides):
+        _add_libs_32_target(key_32, requires, provides)
         if len(ctx.split_attr.native_shared_libs_64.keys()) > 0:
-            _add_lib_file("lib64", ctx.split_attr.native_shared_libs_64[key_64])
+            _add_lib_file("lib64", ctx.split_attr.native_shared_libs_64[key_64], requires, provides)
 
-    def _add_lib_file(dir, libs):
+    def _add_lib_file(dir, libs, requires, provides):
         for dep in libs:
             apex_cc_info = dep[ApexCcInfo]
+            requires.append(apex_cc_info.requires_native_libs)
+            provides.append(apex_cc_info.provides_native_libs)
             for lib_file in apex_cc_info.transitive_shared_libs.to_list():
                 file_mapping[lib_file] = paths.join(dir, lib_file.basename)
-
 
     x86_constraint = ctx.attr._x86_constraint[platform_common.ConstraintValueInfo]
     x86_64_constraint = ctx.attr._x86_64_constraint[platform_common.ConstraintValueInfo]
     arm_constraint = ctx.attr._arm_constraint[platform_common.ConstraintValueInfo]
     arm64_constraint = ctx.attr._arm64_constraint[platform_common.ConstraintValueInfo]
 
+    requires = []
+    provides = []
+
     if ctx.target_platform_has_constraint(x86_constraint):
-        _add_libs_32_target("x86")
+        _add_libs_32_target("x86", requires, provides)
     elif ctx.target_platform_has_constraint(x86_64_constraint):
-        _add_libs_64_target("x86", "x86_64")
+        _add_libs_64_target("x86", "x86_64", requires, provides)
     elif ctx.target_platform_has_constraint(arm_constraint):
-        _add_libs_32_target("arm")
+        _add_libs_32_target("arm", requires, provides)
     elif ctx.target_platform_has_constraint(arm64_constraint):
-        _add_libs_64_target("arm", "arm64")
+        _add_libs_64_target("arm", "arm64", requires, provides)
 
     # Handle prebuilts
     for dep in ctx.attr.prebuilts:
@@ -96,20 +105,57 @@ def _create_file_mapping(ctx):
                     filename = dep.label.name
 
                 file_mapping[default_info.files_to_run.executable] = paths.join(directory, filename)
-        elif CcInfo in dep:
+        elif ApexCcInfo in dep:
             # cc_binary just takes the final executable from the runfiles.
             file_mapping[dep[DefaultInfo].files_to_run.executable] = paths.join("bin", dep.label.name)
+            # a cc_binary's transitive closure can also contribute to the list of provided
+            # or required libs
+            requires += [dep[ApexCcInfo].requires_native_libs]
+            provides += [dep[ApexCcInfo].provides_native_libs]
 
-    return file_mapping
+    # Deduplicate in depsets
+    requires_depset = depset([], transitive = requires)
+    provides_depset = depset([], transitive = provides)
+
+    return file_mapping, requires_depset, provides_depset
+
+def _add_so(label):
+    return label.name + ".so"
+
+def _add_apex_manifest_information(
+    ctx,
+    apex_toolchain,
+    requires_native_libs,
+    provides_native_libs):
+    apex_manifest_json = ctx.file.manifest
+    apex_manifest_full_json = ctx.actions.declare_file(ctx.attr.name + "_apex_manifest_full.json")
+
+    args = ctx.actions.args()
+    args.add(apex_manifest_json)
+    args.add_all(["-a", "requireNativeLibs"])
+    args.add_all(requires_native_libs, map_each = _add_so) # e.g. turn "//foo/bar:baz" to "baz.so"
+    args.add_all(["-a", "provideNativeLibs"])
+    args.add_all(provides_native_libs, map_each = _add_so)
+    # TODO: support other optional flags like -v name and -a jniLibs
+    args.add_all(["-o", apex_manifest_full_json])
+
+    ctx.actions.run(
+        inputs = [apex_manifest_json],
+        outputs = [apex_manifest_full_json],
+        executable = apex_toolchain.jsonmodify[DefaultInfo].files_to_run,
+        arguments = [args],
+        mnemonic = "ApexManifestModify",
+    )
+
+    return apex_manifest_full_json
 
 # conv_apex_manifest - Convert the JSON APEX manifest to protobuf, which is needed by apexer.
-def _convert_apex_manifest_json_to_pb(ctx, apex_toolchain):
-    apex_manifest_json = ctx.file.manifest
+def _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, apex_manifest_json):
     apex_manifest_pb = ctx.actions.declare_file(ctx.attr.name + "_apex_manifest.pb")
 
     ctx.actions.run(
         outputs = [apex_manifest_pb],
-        inputs = [ctx.file.manifest],
+        inputs = [apex_manifest_json],
         executable = apex_toolchain.conv_apex_manifest[DefaultInfo].files_to_run,
         arguments = [
             "proto",
@@ -176,9 +222,10 @@ def _run_apexer(ctx, apex_toolchain):
     android_jar = apex_toolchain.android_jar
     android_manifest = ctx.file.android_manifest
 
-    file_mapping = _create_file_mapping(ctx)
+    file_mapping, requires_native_libs, provides_native_libs = _create_file_mapping(ctx)
     canned_fs_config = _generate_canned_fs_config(ctx, file_mapping.values())
-    apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain)
+    full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
+    apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + '_apex_file_mapping.json')
     ctx.actions.write(file_mapping_file, json.encode({k.path: v for k,v in file_mapping.items()}))
@@ -275,7 +322,11 @@ def _run_apexer(ctx, apex_toolchain):
         mnemonic = "BazelApexerWrapper",
     )
 
-    return apex_output_file
+    return (
+        apex_output_file,
+        requires_native_libs,
+        provides_native_libs,
+    )
 
 # Sign a file with signapk.
 def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemonic):
@@ -335,21 +386,29 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
 
-    unsigned_apex_output_file = _run_apexer(ctx, apex_toolchain)
+    unsigned_apex, requires_native_libs, provides_native_libs = _run_apexer(ctx, apex_toolchain)
 
     apex_cert_info = ctx.attr.certificate[AndroidAppCertificateInfo]
     private_key = apex_cert_info.pk8
     public_key = apex_cert_info.pem
     signed_apex = ctx.outputs.apex_output
 
-    _run_signapk(ctx, unsigned_apex_output_file, signed_apex, private_key, public_key, "BazelApexSigning")
+    _run_signapk(ctx, unsigned_apex, signed_apex, private_key, public_key, "BazelApexSigning")
 
     if ctx.attr.compressible:
         compressed_apex_output_file = _run_apex_compression_tool(ctx, apex_toolchain, signed_apex, ctx.attr.name + ".capex.unsigned")
         signed_capex = ctx.outputs.capex_output
         _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
 
-    return [DefaultInfo(files = depset([signed_apex])), ApexInfo()]
+    return [
+        DefaultInfo(files = depset([signed_apex])),
+        ApexInfo(
+            signed_output = signed_apex,
+            unsigned_output = unsigned_apex,
+            requires_native_libs = requires_native_libs,
+            provides_native_libs = provides_native_libs,
+        ),
+    ]
 
 _apex = rule(
     implementation = _apex_rule_impl,
@@ -380,9 +439,10 @@ _apex = rule(
             providers = [
                 # The dependency must produce _all_ of the providers in _one_ of these lists.
                 [ShBinaryInfo],  # sh_binary
-                [StrippedCcBinaryInfo, CcInfo],  # cc_binary (stripped)
+                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo],  # cc_binary (stripped)
             ],
             cfg = apex_transition,
+            aspects = [apex_cc_aspect],
         ),
         "prebuilts": attr.label_list(providers = [PrebuiltFileInfo], cfg = apex_transition),
         "apex_output": attr.output(doc = "signed .apex output"),
