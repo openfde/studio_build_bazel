@@ -93,6 +93,30 @@
       },
       "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c14be2f_4d47c29e",
+        "filename": "rules/java/aidl_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-07T18:22:52Z",
+      "side": 1,
+      "message": "This isn\u0027t the aspect implementation, so we should be able to return a `DefaultInfo` , while this isn\u0027t a typical `java_library`, we should return the expected items from a `java_library`, which typically will output the jar as `DefaultInfo`.\n\nhttps://github.com/bazelbuild/bazel/blob/master/src/main/starlark/builtins_bzl/common/java/proto/java_proto_library.bzl\n\nThe java_proto_library implementation does include a `DefaultInfo` both with direct and indirect jars, and considers runfiles.\n\nIt may be that we only need the `DefaultInfo`, but it may also be worth reaching out to understand why transitive jars are propagated in the java_proto_library implementation",
+      "parentUuid": "f57b3665_6160389a",
+      "range": {
+        "startLine": 59,
+        "startChar": 11,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
