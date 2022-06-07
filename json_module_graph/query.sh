@@ -20,10 +20,14 @@ function print_usage() {
 
 JQARGS=""
 
-while getopts "C" arg; do
+while getopts "cC" arg; do
   case "$arg" in
     C)
       JQARGS="$JQARGS -C"
+      shift
+      ;;
+    c)
+      JQARGS="$JQARGS -c"
       shift
       ;;
     *)
