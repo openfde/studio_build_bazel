@@ -15,11 +15,12 @@
 load("//build/bazel/rules/android:android_app_certificate.bzl", "android_app_certificate")
 load("//build/bazel/rules:sh_binary.bzl", "sh_binary")
 load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
-load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared", "CcSharedLibraryInfo", "CcStubLibrariesInfo")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load(":apex.bzl", "apex")
 load(":apex_key.bzl", "apex_key")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load("@bazel_skylib//lib:new_sets.bzl", "sets")
 
 def _canned_fs_config_test(ctx):
     env = analysistest.begin(ctx)
@@ -399,6 +400,108 @@ def _test_apex_manifest_min_sdk_version_current():
 
     return test_name
 
+def _apex_inclusion_test(ctx):
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+    apexer_action = [a for a in actions if a.mnemonic == "BazelApexerWrapper"][0]
+    inputs = sets.make(apexer_action.inputs.to_list())
+    for target in ctx.attr.expected_included_impls:
+        print(target[CcSharedLibraryInfo])
+    for target in ctx.attr.expected_included_stubs:
+        print(target[CcStubLibrariesInfo])
+    # expected_included_stubs = sets.make(ctx.attr.expected_included_stubs)
+    # for i in sets.to_list(inputs):
+    #     print(i)
+
+    expected_included_stubs = sets.make()
+    asserts.true(
+        env,
+        sets.is_subset(expected_included_stubs, inputs)
+    )
+
+    return analysistest.end(env)
+
+apex_inclusion_test = analysistest.make(
+    _apex_inclusion_test,
+    attrs = {
+        "expected_included_stubs": attr.label_list(),
+        "expected_included_impls": attr.label_list(),
+        "expected_excluded_stubs": attr.label_list(),
+        "expected_excluded_impls": attr.label_list(),
+    }
+)
+
+def _test_apex_with_stubs():
+    name = "apex_with_stubs"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_mylib",
+        implementation_dynamic_deps = [
+            name + "_mylib2",
+            name + "_mylib3",
+        ],
+        stl = "none",
+        system_dynamic_deps = [],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_mylib2",
+        stubs_versions = ["1", "2", "3"],
+        system_dynamic_deps = [],
+        stl = "none",
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_mylib3",
+        stubs_versions = ["10", "11", "12"],
+        system_dynamic_deps = [],
+        implementation_dynamic_deps = [
+            name + "_mylib4",
+        ],
+        stl = "none",
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_mylib4",
+        system_dynamic_deps = [],
+        stl = "none",
+        tags = ["manual"],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [
+            name + "_mylib",
+            name + "_mylib3",
+        ],
+        target_compatible_with = ["//build/bazel/platforms/arch:arm"],
+    )
+
+    apex_inclusion_test(
+        name = test_name,
+        target_under_test = name,
+        # Inclusion tests
+        expected_included_stubs = [
+            name + "_mylib3", # direct stub
+        ],
+        expected_included_impls = [
+            name + "_mylib", # direct impl
+        ],
+        # Exclusion tests
+        expected_excluded_stubs = [
+            name + "_mylib2", # indirect stub
+        ],
+        expected_excluded_impls = [
+            name + "_mylib4", # indirect impl
+        ],
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -411,5 +514,6 @@ def apex_test_suite(name):
             _test_apex_manifest(),
             _test_apex_manifest_min_sdk_version(),
             _test_apex_manifest_min_sdk_version_current(),
+            _test_apex_with_stubs(),
         ],
     )

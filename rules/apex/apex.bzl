@@ -55,7 +55,6 @@ def _create_file_mapping(ctx):
             for lib_file in apex_cc_info.transitive_shared_libs.to_list():
                 file_mapping[lib_file] = paths.join(dir, lib_file.basename)
 
-
     x86_constraint = ctx.attr._x86_constraint[platform_common.ConstraintValueInfo]
     x86_64_constraint = ctx.attr._x86_64_constraint[platform_common.ConstraintValueInfo]
     arm_constraint = ctx.attr._arm_constraint[platform_common.ConstraintValueInfo]
