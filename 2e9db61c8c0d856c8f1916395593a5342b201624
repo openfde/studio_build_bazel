@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d5fc16_4ce645d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T17:43:48Z",
+      "side": 1,
+      "message": "I\u0027d request that you don\u0027t make huge relation chains for unrelated cls like this, it makes it simpler to review and the cls can be submitted faster if they\u0027re independent. ",
+      "revId": "2e9db61c8c0d856c8f1916395593a5342b201624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
