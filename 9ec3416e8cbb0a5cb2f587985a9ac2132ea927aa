@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d9af97b_0031bfd8",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "Make the add_libs functions just directly edit requires/provides like they do file_mapping. Or else make them also return file_mapping entries.",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d946244_7ce03f92",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "Change this to ApexCcInfo in dep",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53007893_b633ab4d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "label.name should already be a string: https://docs.bazel.build/versions/main/skylark/lib/Label.html#name",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a1325f_4d522048",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "Use add_all(requires_native_libs, map_each\u003dadd_so) in order to save memory. If you don\u0027t do this there\u0027s no reason to use an args object, you could just use a regular array.",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbe8886_9ea6264d",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "This TODO is done now, right?",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3dce1e_c0747c3a",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "This elif can just be collapsed into the previous. Like `elif ctx.rule.kind in [\"cc_shared_library\", \"cc_binary\"] and hasattr(ctx.rule.attr, \"dynamic_deps\")`",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b315c913_02d35d5f",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-07T18:18:56Z",
+      "side": 1,
+      "message": "Nit: Shouldn\u0027t you use \"json\" instead of \"pb\" in all of these usages?",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
