@@ -399,15 +399,20 @@ def main():
   )
   args = parser.parse_args()
 
-  if len(args.module) > 1 and args.mode != "report":
+  if args.module is None or len(args.module) == 0:
+    print("At least one module is required")
+    exit(1)
+  elif len(args.module) > 1 and args.mode != "report":
     print("Can only support one module with mode {}", args.mode)
+    exit(1)
 
   mode = args.mode
   use_queryview = args.use_queryview
   ignore_by_name = args.ignore_by_name
 
   report_infos = []
-  for top_level_module in args.module:
+  modules = set(args.module)
+  for top_level_module in modules:
     module_adjacency_list, converted = get_module_adjacency_list(
         top_level_module, use_queryview, ignore_by_name)
 
