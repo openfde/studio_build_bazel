@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d05d649c_34b67526",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T19:40:56Z",
+      "side": 1,
+      "message": "I believe you can still use a list, you just have to use .append() instead of +\u003d. You can\u0027t change the value of the variable, but you can mutate what it points to.",
+      "parentUuid": "b8284adf_4c936407",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d946244_7ce03f92",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 6
