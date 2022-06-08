@@ -16,6 +16,24 @@
       "message": "Can you provide a paste of the output in the description?",
       "revId": "06888bdb5a21d3f773341bb8a8db8e78714012b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8925ae2b_c40a4b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-06-08T20:47:04Z",
+      "side": 1,
+      "message": "One for a mixed-build and one for a non-mixed, if possible",
+      "parentUuid": "910798ed_186fa6f1",
+      "revId": "06888bdb5a21d3f773341bb8a8db8e78714012b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
