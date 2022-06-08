@@ -16,6 +16,24 @@
       "message": "I\u0027d request that you don\u0027t make huge relation chains for unrelated cls like this, it makes it simpler to review and the cls can be submitted faster if they\u0027re independent. ",
       "revId": "2e9db61c8c0d856c8f1916395593a5342b201624",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd01d28c_a3b59262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:07:09Z",
+      "side": 1,
+      "message": "Definitely.",
+      "parentUuid": "b5d5fc16_4ce645d8",
+      "revId": "2e9db61c8c0d856c8f1916395593a5342b201624",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
