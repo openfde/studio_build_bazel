@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5317fa8_6d6f683d",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T20:02:11Z",
+      "side": 1,
+      "message": "nit: this can be `if not ctx.attr.strip_flags:`",
+      "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "176b7775_727f29f5",
         "filename": "rules/cc/cc_binary_test.bzl",
         "patchSetId": 3
@@ -20,6 +37,57 @@
         "endLine": 41,
         "endChar": 52
       },
+      "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c396c0c_6ac87b1a",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T20:02:11Z",
+      "side": 1,
+      "message": "I would consider not sorting these, as the order of flags often matters.",
+      "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e6da76_05eb33f9",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T20:02:11Z",
+      "side": 1,
+      "message": "This can also be `or attrs.keep_symbols_list`.",
+      "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8207f2d3_13210192",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T20:02:11Z",
+      "side": 1,
+      "message": "Same here, `elif keep_symbols_list:`. Also I would prefer just inlining the variable and using `attrs.keep_symbols_list` in the two places it\u0027s used.",
       "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
