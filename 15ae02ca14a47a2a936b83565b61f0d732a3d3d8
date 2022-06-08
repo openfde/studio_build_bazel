@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176b7775_727f29f5",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-08T17:21:31Z",
+      "side": 1,
+      "message": "can you add a comment about this index as well?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "15ae02ca14a47a2a936b83565b61f0d732a3d3d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
