@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b21ac6_88dcc014",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T08:39:59Z",
+      "side": 1,
+      "message": "\\o/",
+      "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9573f6_95208fe8",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T08:39:59Z",
+      "side": 1,
+      "message": "No need to be done in this CL, but we can think about checking in these APEXes as goldens and delete make_injection altogether.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 108
+      },
+      "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
