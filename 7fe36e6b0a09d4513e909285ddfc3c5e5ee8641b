@@ -39,6 +39,30 @@
       },
       "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37793f52_6fd7c4d7",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-08T18:06:24Z",
+      "side": 1,
+      "message": "That would mean every time someone makes any kind of change to these apexes they need to update the golden :/ But I can see the appeal of removing it entirely.",
+      "parentUuid": "ed9573f6_95208fe8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 108
+      },
+      "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
