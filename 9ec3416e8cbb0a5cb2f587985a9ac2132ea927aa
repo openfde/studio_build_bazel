@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8284adf_4c936407",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T16:51:06Z",
+      "side": 1,
+      "message": "Switched requires and provides to also use a dict like file_mapping, which apparently doesn\u0027t trigger the unbound error.",
+      "parentUuid": "7abf3686_ba9d58df",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d946244_7ce03f92",
