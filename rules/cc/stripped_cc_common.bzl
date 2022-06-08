@@ -22,7 +22,7 @@ load("@rules_cc//cc:find_cc_toolchain.bzl", "find_cpp_toolchain")
 # Keep this consistent with soong/cc/strip.go#NeedsStrip.
 def needs_strip(attrs):
     force_disable = attrs.none
-    force_enable = attrs.all or attrs.keep_symbols or attrs.keep_symbols_and_debug_frame
+    force_enable = attrs.all or attrs.keep_symbols or attrs.keep_symbols_and_debug_frame or len(attrs.keep_symbols_list) > 0
     return force_enable and not force_disable
 
 # Keep this consistent with soong/cc/strip.go#strip and soong/cc/builder.go#transformStrip.
@@ -82,6 +82,7 @@ def _stripped_impl(ctx, prefix = "", extension = ""):
             "-d",
             d_file.path,
         ],
+        mnemonic = "CcStrip",
     )
     return out_file
 
