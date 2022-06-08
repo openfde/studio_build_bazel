@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abf3686_ba9d58df",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "It\u0027s not possible in Starlark (and Python, with UnboundLocalError. This will fail:\n\n```\nx \u003d 0\ndef add_one():\n  x +\u003d 1\nadd_one()\n```\n\nI updated the code to make it pass requires and provides by reference, so it looks a bit cleaner.",
+      "parentUuid": "8d9af97b_0031bfd8",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d946244_7ce03f92",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-07T18:18:56Z",
       "side": 1,
       "message": "Change this to ApexCcInfo in dep",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c68713_edc1fe6e",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d946244_7ce03f92",
       "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bd7a20_c57ec599",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53007893_b633ab4d",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7a1325f_4d522048",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-06-07T18:18:56Z",
       "side": 1,
       "message": "Use add_all(requires_native_libs, map_each\u003dadd_so) in order to save memory. If you don\u0027t do this there\u0027s no reason to use an args object, you could just use a regular array.",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c407240c_ab2151b4",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "Good idea, done.\n\nI was also already using the ability to specify Files directly, which will lazily deserialize the paths in the args object until the command is flattened, also saving memory.",
+      "parentUuid": "b7a1325f_4d522048",
       "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c8fd19_ce09bae0",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "yeah, done.",
+      "parentUuid": "2fbe8886_9ea6264d",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b3dce1e_c0747c3a",
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d69400_1841127e",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b3dce1e_c0747c3a",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b315c913_02d35d5f",
@@ -116,6 +224,24 @@
       "writtenOn": "2022-06-07T18:18:56Z",
       "side": 1,
       "message": "Nit: Shouldn\u0027t you use \"json\" instead of \"pb\" in all of these usages?",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9961df4f_752252ee",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-08T09:05:11Z",
+      "side": 1,
+      "message": "good catch.",
+      "parentUuid": "b315c913_02d35d5f",
       "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
