@@ -1,5 +1,7 @@
 load(":gensrcs_test.bzl", "gensrcs_tests_suite")
+load(":linker_config_test.bzl", "linker_config_test_suite")
 
 exports_files(["lunch.bzl"])
 
 gensrcs_tests_suite(name = "gensrcs_tests")
+linker_config_test_suite(name  = "linker_config_tests")
