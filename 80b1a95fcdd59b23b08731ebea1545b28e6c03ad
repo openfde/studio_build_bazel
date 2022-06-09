@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe277b7_03984ad6",
+        "filename": "rules/apis/api_domain_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-09T19:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b97d2978_ea068dca",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "80b1a95fcdd59b23b08731ebea1545b28e6c03ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e12751_962c5c5a",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be91b71f_3d8a4a21",
+        "filename": "rules/apis/api_domain_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-09T19:45:03Z",
+      "side": 1,
+      "message": "A minimal example for public API surface containing a _subset_ of libc contributions\n```\n{\n  \"name\": \"public\",\n  \"version\": 1,\n  \"api_domain\": \"system\",\n  \"cc_libraries\": [\n    {\n      \"name\": \"libc\",\n      \"api\": \"bionic/libc/libc.map.txt\",\n      \"headers\": [\n        {\n          \"arch\": \"\",\n          \"headers\": [\n            \"bionic/libc/kernel/android/uapi/linux/compiler.h\",\n            \"bionic/libc/kernel/android/uapi/linux/compiler_types.h\"\n          ],\n          \"name\": \"libc_kernel_android_uapi_headers\",\n          \"root\": \"bionic/libc/kernel/android/uapi\",\n          \"system\": true\n        },\n        {\n          \"arch\": \"\",\n          \"headers\": [\n            \"bionic/libc/kernel/android/scsi/scsi/scsi.h\",\n            \"bionic/libc/kernel/android/scsi/scsi/scsi_ioctl.h\",\n            \"bionic/libc/kernel/android/scsi/scsi/scsi_proto.h\",\n            \"bionic/libc/kernel/android/scsi/scsi/scsi_status.h\",\n            \"bionic/libc/kernel/android/scsi/scsi/sg.h\"\n          ],\n          \"name\": \"libc_kernel_android_scsi_headers\",\n          \"root\": \"bionic/libc/kernel/android/scsi\",\n          \"system\": true\n        },\n      ],\n    }\n  ],\n}\n```",
+      "parentUuid": "86e12751_962c5c5a",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "80b1a95fcdd59b23b08731ebea1545b28e6c03ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b424156_d62ee1f6",
         "filename": "rules/apis/api_domain_contribution_test.bzl",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-09T14:33:14Z",
       "side": 1,
       "message": "Can you write some tests that verify the structure of the json output with a set of cc_api_contributions?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "80b1a95fcdd59b23b08731ebea1545b28e6c03ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f68f7c_fff0e06c",
+        "filename": "rules/apis/api_domain_contribution_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-09T19:45:03Z",
+      "side": 1,
+      "message": "Good idea, I have added this test in Patchset 3",
+      "parentUuid": "3b424156_d62ee1f6",
       "range": {
         "startLine": 31,
         "startChar": 0,
