@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8efe3f17_e4fc7fa2",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T14:24:35Z",
+      "side": 1,
+      "message": "Also, defining the outgoing transition on the attr edge: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_aab.bzl;l\u003d223;drc\u003dd264f4bf6e73d5a4a1dc7d44fac3155009707cbe\n\nIn this case, it would be the cc_api_contribution -\u003e cc_api_headers edge.",
+      "parentUuid": "66d85f12_f4881e1b",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
