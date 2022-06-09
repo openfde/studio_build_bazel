@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c08956d_166691ce",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-09T17:55:07Z",
+      "side": 1,
+      "message": "I considered using Bazel\u0027s select for this, but I chose to depend on all 4 arch variants explicitly. The effect of this is that even I am building an x86 device in Multi-tree, the API export step will export the headers for x86_64, arm and arm64 to `out/orchestrator/combined/api_surfaces/`\n\nI would like to propose that we do this _by design_ for API export. This brings us one step closer to creating a snapshot of the \"API stuff\", which will eventually become the lightweight tree that gets shared with partners. If we decide to apply selects on the headers based on arch, we will end up with 4 lightweight trees, one for each arch.",
+      "parentUuid": "8efe3f17_e4fc7fa2",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "writtenOn": "2022-06-09T14:21:01Z",
       "side": 1,
       "message": "This looks very similar to the cc_includes rule available today, especially with the attributes: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_static.bzl;l\u003d312-332;drc\u003d52f54d8a1948b4e85daa7139f2144b348ea4dcbd\n\nCan you look at maybe making that rule export CcApiHeaderInfo as well, so we don\u0027t have two rules that do similar things and only return different providers?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc0dca37_180af029",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-09T17:55:07Z",
+      "side": 1,
+      "message": "Thank you, this is super useful and I can look into reusing `cc_includes` for this, since they are very similar.\n\nI think a precondition for this is how we handle arch specific information (thread https://android-review.googlesource.com/c/platform/build/bazel/+/2115941/comments/66d85f12_f4881e1b). \n- If we decide to use Bazel\u0027s select, little to no changes will be necessary. \n- If we decide to depend on all 4 arch variants explicitly, we might need to introduce an arch attribute to `_cc_includes`",
+      "parentUuid": "c3951b49_2cac0f31",
       "range": {
         "startLine": 50,
         "startChar": 0,
