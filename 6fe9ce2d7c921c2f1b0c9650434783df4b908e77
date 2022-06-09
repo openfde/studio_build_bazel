@@ -45,6 +45,76 @@
       },
       "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c5e4db_d662fcb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T14:21:01Z",
+      "side": 1,
+      "message": "Sorry for the delay!",
+      "parentUuid": "1268e16e_17032db1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d85f12_f4881e1b",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T14:21:01Z",
+      "side": 1,
+      "message": "Don\u0027t do this, because Bazel has support for this with configurable attributes:\n\n```\ncc_api_headers(\n  name \u003d \"libc_asm_headers\",\n  include_dir\u003d select({ \"//build/bazel/platforms/arch:arm\": \"asm-arm\", ... }\n  hdrs\u003d  select({ \"//build/bazel/platforms/arch:arm\": glob([\"asm-arm/**/*.h\"]), ... },\n  system \u003d True,\n)\n```\n\nThen cc_api_contribution can depend on this single target, instead of all 4 explicitly, using a 1:4 split configuration transition similar to how apex_aab splits a single apex dependency into 4 architectures.\n\nTransition: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_aab.bzl;l\u003d18-44;drc\u003dd264f4bf6e73d5a4a1dc7d44fac3155009707cbe\nMerging at the parent node: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_aab.bzl;l\u003d201-208;drc\u003dd264f4bf6e73d5a4a1dc7d44fac3155009707cbe",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3951b49_2cac0f31",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T14:21:01Z",
+      "side": 1,
+      "message": "This looks very similar to the cc_includes rule available today, especially with the attributes: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_static.bzl;l\u003d312-332;drc\u003d52f54d8a1948b4e85daa7139f2144b348ea4dcbd\n\nCan you look at maybe making that rule export CcApiHeaderInfo as well, so we don\u0027t have two rules that do similar things and only return different providers?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
