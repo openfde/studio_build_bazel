@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fb4327_ea868f85",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T07:19:44Z",
+      "side": 1,
+      "message": "Ack - if I use a list, I\u0027ll have to deduplicate it later anyway, because each dep can contribute shared dep labels with other deps. A dict is good here.",
+      "parentUuid": "d05d649c_34b67526",
+      "revId": "9ec3416e8cbb0a5cb2f587985a9ac2132ea927aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d946244_7ce03f92",
