@@ -63,6 +63,30 @@
       },
       "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d989ee_4e7e8782",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-09T14:47:00Z",
+      "side": 1,
+      "message": "Indeed, or we can keep it around with a huge disclaimer to not add dependencies for actual builds.",
+      "parentUuid": "37793f52_6fd7c4d7",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 108
+      },
+      "revId": "7fe36e6b0a09d4513e909285ddfc3c5e5ee8641b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
