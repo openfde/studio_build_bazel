@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8816994_e2c86faf",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "I think Soong does not use `-iquote` anywhere today https://source.corp.google.com/search?q\u003d%22iquote%22%20f:build%2Fsoong\u0026sq\u003dpackage:android$\n\nIf we need to support this in the future, we can add this metadata to the API surface",
+      "parentUuid": "23e946ea_93d51014",
+      "range": {
+        "startLine": 28,
+        "startChar": 78,
+        "endLine": 28,
+        "endChar": 92
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc160106_19a16496",
@@ -131,6 +155,30 @@
       "writtenOn": "2022-06-10T10:02:46Z",
       "side": 1,
       "message": "Why is this the path of the header and not the header itself?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a1dfd6_8bbe9fec",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "By header, do you mean the filename of the header?\nI think it should be the path because that information is used in Step 2b (API assembly) to write the ninja rules for copying the files from the respective inner tree to `out/orchestrator/combined/api_surfaces`\n\nThe proposed schema for this is in https://docs.google.com/document/d/1GqSE-IWmam2fJmeftXh6TyckZzuI_cwsU-ZclLHIK5E/edit#bookmark\u003did.u6re2wrp5ba.",
+      "parentUuid": "dc160106_19a16496",
       "range": {
         "startLine": 36,
         "startChar": 31,
@@ -166,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b84d73d8_bcb4bff0",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "This rule encapsulates headers only.\n\nI do agree that it makes sense to group the headers and .txt files together. But I think it is difficult to do in practice since authors of a single library `libfoo` that has a single `libfoo.map.txt` file can choose to have more their headers in more than one `\"include\"` directory\n\nAs an example, consider `libnativehelper` https://cs.android.com/android/platform/superproject/+/master:system/extras/module_ndk_libs/libnativehelper/Android.bp\n```\n.\n├── Android.bp\n├── include\n├── include_jni\n├── libnativehelper.map.txt\n└── NOTICE\n``` \nThe headers exported by `libnativehelper` are in two include directores, but the symbols are defined in a single .map.txt",
+      "parentUuid": "f0c39244_ab1722fd",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6065dd08_c9e912f2",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -177,6 +249,30 @@
       "writtenOn": "2022-06-10T10:02:46Z",
       "side": 1,
       "message": "Are these always going to be source files (i.e. not generated headers?)",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916f21d4_17bdfb39",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "For the NDK and LLNDK library headers (i.e. the native API surface), they are always source files. I verified this locally by writing a topdown mutator in Soong\n\nIf this constraint changes in the future, we can either\na) Use Bazel if that API domain has been converted to Bazel\nb) Use Soong if it is not possible to use Bazel to generate the API surface headers. And collate the build system results\n\nOption (b) is similar to the proposal for handling host tool contributions in https://docs.google.com/document/d/1NF21EbbdkhhjZSbhPka6Q94mgwKzQ-56kT64oAayCLU/edit#heading\u003dh.3dd0w6f0763r",
+      "parentUuid": "6065dd08_c9e912f2",
       "range": {
         "startLine": 57,
         "startChar": 9,
@@ -308,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97ab0afb_1caee44f",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "\u003e 1. What is the ratio between arch-dependent and arch-independent header files? ...\nI think bionic is the only library that exports arch-dependent header files. https://cs.android.com/search?q\u003df:map%5C.txt%20%23%5C%20(arm%7Carm64%7Cx86%7Cx86_64). So I think O(1) BUILD files would need to have this select logic\n\n\u003e 2. Is it possible that one needs to generate an architecture-dependent header file?\nAFAIK, this does not happen during the BUILD. The files are generated by some external tool and checked into the tree. \n\n\u003e 3. Do you ever expect there to be header files that depend on something other than the architecture? (e.g. which sanitizers are in effect; vendor snapshots at least \u003e contain provisions for CFI and non-CFI versions of libraries)\nI think the answer is no, but I am not sure. +joeo, please correct me if I am wrong about this one.\n\n\u003e 4. Do you expect things other than headers (e.g. .map.txt) files to be dependent \n\u003e on architecture...\nmap.txt does contain arch tags, but the file itself is not dependent on architecture. The `api` attribute does not need multiarch support during the export process\n\nFWIW, I did try to convert the implementation to split configuration transition, but ran into dependency issues. My proposal in go/multi-tree-api-export is to use a standalone Bazel invocation, but I noticed that package chain of `//build/bazel/platforms/arch:arm` has a dependency on the synthetic @soong_injection workspace. This requires running bp2build https://cs.android.com/android/platform/superproject/+/master:build/bazel/platforms/BUILD.bazel;l\u003d14\n\nIs this WAI?",
+      "parentUuid": "7b7037c6_23f3d1be",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -366,6 +486,30 @@
       "writtenOn": "2022-06-10T10:02:46Z",
       "side": 1,
       "message": "Why is are the .map.txt files specified at a different \"level\" than the .h files? Naively, I\u0027d think that they belong together because the symbols in these two must correspond to each other.",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5285f48_503130ed",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-10T21:05:18Z",
+      "side": 1,
+      "message": "This is similar to the discussion thread in https://android-review.googlesource.com/c/platform/build/bazel/+/2115941/comments/f0c39244_ab1722fd\n\nClosing this thread as dup, but keeping the other open",
+      "parentUuid": "8495c961_ab21f7e6",
       "range": {
         "startLine": 103,
         "startChar": 9,
