@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86f3356b_d186af84",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-10T02:35:32Z",
+      "side": 1,
+      "message": "You can still depend on all 4 arch variants using the 1:4 split transition. That\u0027s how we build a single apex_aab target containing all 4 architectures of an APEX dependency.\n\nConcretely, in the BUILD file and .bzl rules, you would apply the split transition on cc_api_contribution.hdrs, so there will be 4 configured targets instead of 1 target for each dep in the hdrs attribute. The cc_api_contribution rule is then responsible for collecting the headers from each configured target using ctx.split_attr.\n\nhttps://bazel.build/rules/config#user-defined-transitions \nhttps://bazel.build/rules/lib/ctx#split_attr",
+      "parentUuid": "8c08956d_166691ce",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
