@@ -34,6 +34,24 @@
       "parentUuid": "910798ed_186fa6f1",
       "revId": "06888bdb5a21d3f773341bb8a8db8e78714012b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8624c79b_99f503ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-06-10T00:19:14Z",
+      "side": 1,
+      "message": "Please see the updated commit message.  I don\u0027t have a mixed build handy, but the format shouldn\u0027t change.",
+      "parentUuid": "8925ae2b_c40a4b38",
+      "revId": "06888bdb5a21d3f773341bb8a8db8e78714012b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
