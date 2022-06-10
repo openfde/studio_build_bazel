@@ -97,6 +97,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23e946ea_93d51014",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "Can this also be `-iquote`?",
+      "range": {
+        "startLine": 28,
+        "startChar": 78,
+        "endLine": 28,
+        "endChar": 92
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc160106_19a16496",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "Why is this the path of the header and not the header itself?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c39244_ab1722fd",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "Does this rule encapsulate only headers? I thought that the idea is that in addition to the the headers, one will also have stub libraries (or .txt files from which the stub libraries can be generated from) \n\nNaively, I\u0027d think it makes sense to group the headers and the stub libraries / .txt files together because they belong together: each symbol a .h file defines must have a corresponding symbol in the stub library.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6065dd08_c9e912f2",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "Are these always going to be source files (i.e. not generated headers?)",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66d85f12_f4881e1b",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -192,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b7037c6_23f3d1be",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "`select({...})` would indeed be the \"official\" way of supporting this, but I am more inclined to allow for some deviation from the Bazel Way than Jin if it results in a more readable BUILD.bazel file.\n\nWhich approach is better depends on a number of things:\n\n1. What is the ratio between arch-dependent and arch-independent header files? This is important because you want BUILD.bazel files as readable as possible and to contain as little code duplication as possible.\n2. Is it possible that one needs to generate an architecture-dependent header file? If so, the pertinent `cc_api_headers` rule must know about the target architecture and then `select({...})` is more desirable because otherwise you\u0027d end up reimplementing the configuration machinery of Bazel.\n3. Do you ever expect there to be header files that depend on something other than the architecture? (e.g. which sanitizers are in effect; vendor snapshots at least contain provisions for CFI and non-CFI versions of libraries)\n4. Do you expect things other than headers (e.g. .map.txt) files to be dependent on architecture or e.g. sanitizer use? If so, you\u0027d also need to add multiarch support for the `api\u003d` attribute and that\u0027s beginning to look real ugly.\n\nI think the default answer should be to use Bazel\u0027s official machinery for architecture-dependent things, but I would accept something else if the resulting BUILD.bazel files are much nicer or there are other significant benefits.",
+      "parentUuid": "86f3356b_d186af84",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -232,6 +348,29 @@
         "startChar": 0,
         "endLine": 71,
         "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8495c961_ab21f7e6",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:02:46Z",
+      "side": 1,
+      "message": "Why is are the .map.txt files specified at a different \"level\" than the .h files? Naively, I\u0027d think that they belong together because the symbols in these two must correspond to each other.",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 12
       },
       "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
