@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a068bd_9bfd02c2",
+        "filename": "rules/apis/api_domain_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-10T10:06:25Z",
+      "side": 1,
+      "message": "I guess this means \"these are the .h files the system API domain contributes to the public API surface?\"",
+      "parentUuid": "be91b71f_3d8a4a21",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "80b1a95fcdd59b23b08731ebea1545b28e6c03ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b424156_d62ee1f6",
         "filename": "rules/apis/api_domain_contribution_test.bzl",
         "patchSetId": 1
