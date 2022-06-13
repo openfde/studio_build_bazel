@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5610c4d0_5d6826fb",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-13T12:57:55Z",
+      "side": 1,
+      "message": "filed a bug to do the rest of the renaming in bp2build. Thanks for making the changes to get the new Bazel checked in!",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "66cf913f0731fcf08574bc9d73f2d28b96815468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586d1e96_6f2e9989",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-13T12:57:55Z",
+      "side": 1,
+      "message": "i was going to ask you to update this to the new naming, but...it also looks entirely out of date....",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 43
+      },
+      "revId": "66cf913f0731fcf08574bc9d73f2d28b96815468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
