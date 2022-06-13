@@ -428,6 +428,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0abbec65_fca11e91",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-13T11:19:06Z",
+      "side": 1,
+      "message": "If you don\u0027t need product variables, you can create a standalone BUILD.bazel file containing platform() definitions with the same constraints but without the product_vars/dep chain to soong_injection.\n\ne.g. build/bazel/platforms/standalone/BUILD.bazel contains\n\n```\nplatform(\n    name \u003d \"android_x86_64\",\n    constraint_values \u003d [\n        \"//build/bazel/platforms/arch:x86_64\",\n        \"//build/bazel/platforms/os:android\",\n    ],\n)\n\n# and so on\n```\n\ninstead of using the `android_platform` macro in build/bazel/platforms/BUILD.bazel. This should cut the bp2build dependency.\n\nAnother way is to create a stub soong_injection directory in the multitree setup, and define @soong_injection to that dir with a local_repository definition in the multitree WORKSPACE file, or use the --override_repository bazel flag.",
+      "parentUuid": "97ab0afb_1caee44f",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3951b49_2cac0f31",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
