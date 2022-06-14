@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dbd0755_d5f27af2",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-14T07:49:10Z",
+      "side": 1,
+      "message": "The reason why I was surprised is that `header` has a strict superset of information `header.path` does, it\u0027s fewer characters and it allows one to depend on the header file in the targets that depend on `cc_api_header` as opposed to only being able put down the path in a file.\n\nI don\u0027t know what you are planning to do with `CcApiHeaderInfo`, but if access to the header files themselves is not necessary, feel free to put the path there. If do you do need access to them, though, you\u0027ll need the Artifacts themselves.\n\nI thought, though, that you\u0027d eventually create some Actions that have the headers on their inputs, for which their path is not enough.",
+      "parentUuid": "90a1dfd6_8bbe9fec",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0c39244_ab1722fd",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "This rule encapsulates headers only.\n\nI do agree that it makes sense to group the headers and .txt files together. But I think it is difficult to do in practice since authors of a single library `libfoo` that has a single `libfoo.map.txt` file can choose to have more their headers in more than one `\"include\"` directory\n\nAs an example, consider `libnativehelper` https://cs.android.com/android/platform/superproject/+/master:system/extras/module_ndk_libs/libnativehelper/Android.bp\n```\n.\n├── Android.bp\n├── include\n├── include_jni\n├── libnativehelper.map.txt\n└── NOTICE\n``` \nThe headers exported by `libnativehelper` are in two include directores, but the symbols are defined in a single .map.txt",
       "parentUuid": "f0c39244_ab1722fd",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a036af73_fb57c295",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-14T07:49:10Z",
+      "side": 1,
+      "message": "Ah, I see, that\u0027s quite unfortunate, at least for the purposes of this discussion here. Then I guess my mental model should be \"cc_api_contribution\" \u003d\u003d \"library\" and \"cc_api_headers\" \u003d\u003d \"headers of a library in a particular -I directory?\"",
+      "parentUuid": "b84d73d8_bcb4bff0",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -273,6 +321,30 @@
       "side": 1,
       "message": "For the NDK and LLNDK library headers (i.e. the native API surface), they are always source files. I verified this locally by writing a topdown mutator in Soong\n\nIf this constraint changes in the future, we can either\na) Use Bazel if that API domain has been converted to Bazel\nb) Use Soong if it is not possible to use Bazel to generate the API surface headers. And collate the build system results\n\nOption (b) is similar to the proposal for handling host tool contributions in https://docs.google.com/document/d/1NF21EbbdkhhjZSbhPka6Q94mgwKzQ-56kT64oAayCLU/edit#heading\u003dh.3dd0w6f0763r",
       "parentUuid": "6065dd08_c9e912f2",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad14693_676f5fa8",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-14T07:49:10Z",
+      "side": 1,
+      "message": "SGTM. I\u0027m a big believer in not preparing for scenarios that *might* happen so he assurance that all headers are source files is good enough for me now.\n\n(good job verifying that in Soong!)",
+      "parentUuid": "916f21d4_17bdfb39",
       "range": {
         "startLine": 57,
         "startChar": 9,
