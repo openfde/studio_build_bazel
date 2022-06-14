@@ -1,5 +1,4 @@
 load("//build/bazel/rules:soong_injection.bzl", "soong_injection_repository")
-load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
 
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
@@ -10,22 +9,6 @@ register_toolchains(
 # converted BUILD files), mostly .bzl files containing constants to support the
 # converted BUILD files.
 soong_injection_repository(name="soong_injection")
-
-# This is a repository rule to allow Bazel builds to depend on Soong-built
-# prebuilts for migration purposes.
-make_injection_repository(
-    name = "make_injection",
-    target_module_files = {
-        # For APEX comparisons
-        "com.android.tzdata": ["system/apex/com.android.tzdata.apex"],
-        "com.android.adbd": ["system/apex/com.android.adbd.capex"],
-        "build.bazel.examples.apex.minimal": ["system/product/apex/build.bazel.examples.apex.minimal.apex"],
-    },
-    watch_android_bp_files = [
-        "//:build/bazel/examples/apex/minimal/Android.bp", # for build.bazel.examples.apex.minimal
-        "//:packages/modules/adbd/apex/Android.bp", # for com.android.adbd
-    ],
-)
 
 local_repository(
     name = "rules_cc",
