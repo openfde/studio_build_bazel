@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab73c87_3b89f7f8",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-14T18:20:12Z",
+      "side": 0,
+      "message": "I still need this for build_image, can we keep it?",
+      "revId": "1e020a6c6ad636426f356e4aabd0b483fc61c0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
