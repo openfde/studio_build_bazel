@@ -1,0 +1,22 @@
+load(":test.bzl", "cc_api_headers", "cc_api_contribution")
+
+cc_api_headers(
+  name="libc_arch_specific_headers",
+  include_dir=select({
+    "//build/bazel/platforms/arch:arm": "asm-arm",
+    "//build/bazel/platforms/arch:arm64": "asm-arm64",
+  })
+)
+
+cc_api_headers(
+  name="libc_arch_agnostic_headers",
+  include_dir="include",
+)
+
+cc_api_contribution(
+  name="libc_api",
+  hdrs=[
+    "libc_arch_specific_headers",
+    "libc_arch_agnostic_headers",
+  ],
+)
