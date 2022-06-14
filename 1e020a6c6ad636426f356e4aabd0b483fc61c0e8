@@ -16,6 +16,24 @@
       "message": "I still need this for build_image, can we keep it?",
       "revId": "1e020a6c6ad636426f356e4aabd0b483fc61c0e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc7e99f_7db12aa2",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-14T23:27:36Z",
+      "side": 0,
+      "message": "Agh, it totally slipped my mind, sorry. How feasible is it to check in a prebuilt of build_image to prebuilts/? Alternatively, directly to build/bazel?\n\nThe kernel build tools do use the prebuilt build_image, so there\u0027s precedence: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:prebuilts/kernel-build-tools/build-prebuilts.sh;l\u003d32;drc\u003dde8c538ee2d06eb72741a5378b61a03ab3c4c6d0",
+      "parentUuid": "0ab73c87_3b89f7f8",
+      "revId": "1e020a6c6ad636426f356e4aabd0b483fc61c0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
