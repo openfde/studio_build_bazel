@@ -246,6 +246,8 @@ def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
         dep_name = dep["Name"]
         if dep_name in ignored or dep_name == module_name:
           continue
+        if dependency_analysis.ignore_json_dep(dep):
+          continue
         module_adjacency_list[module_info].add(dep_name)
         if dep_name not in visited:
           q.put(dep_name)
