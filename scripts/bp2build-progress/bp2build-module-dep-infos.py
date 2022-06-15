@@ -75,18 +75,16 @@ def _get_set_properties(module):
   return set_properties
 
 
-def _should_ignore(module, ignored_names):
-  return (dependency_analysis.is_windows_variation(module) or
-          module["Name"] in ignored_names or
-          dependency_analysis.ignore_kind(module["Type"]))
-
 def _update_infos(module_name, type_infos, module_graph_map, ignored_dep_names):
-  module = module_graph_map[module_name]
-  if _should_ignore(module, ignored_dep_names) or module_name in type_infos:
+  if module_name in ignored_dep_names or module_name in type_infos:
     return
+  # we didn't add modules that should be skipped to the graph
+  if not module_name in module_graph_map:
+    return
+  module = module_graph_map[module_name]
   for dep in module["Deps"]:
     dep_name = dep["Name"]
-    if dep_name == module_name:
+    if dependency_analysis.ignore_json_dep(dep, module_name, ignored_dep_names):
       continue
     _update_infos(dep_name, type_infos, module_graph_map, ignored_dep_names)
 
@@ -96,9 +94,7 @@ def _update_infos(module_name, type_infos, module_graph_map, ignored_dep_names):
     type_to_properties[module["Type"]].update(_get_set_properties(module))
   for dep in module["Deps"]:
     dep_name = dep["Name"]
-    if _should_ignore(module_graph_map[dep_name], ignored_dep_names):
-      continue
-    if dep_name == module_name:
+    if dependency_analysis.ignore_json_dep(dep, module_name, ignored_dep_names):
       continue
     for dep_type, dep_type_properties in type_infos[dep_name].type_to_properties.items():
       type_to_properties[dep_type].update(dep_type_properties)
@@ -113,22 +109,27 @@ def module_type_info_from_json(module_graph, module_type, ignored_dep_names):
 
      Dependency edges pointing to modules in ignored_dep_names are not followed.
   """
+  ignored = set()
   module_graph_map = dict()
   module_stack = []
   for module in module_graph:
     # Windows variants have incomplete dependency information in the json module graph.
     if dependency_analysis.is_windows_variation(module):
       continue
-    module_graph_map[module["Name"]] = module
+    name = module["Name"]
+    if dependency_analysis.ignore_kind(module["Type"]) or name in ignored_dep_names:
+      ignored.add(name)
+      continue
+    module_graph_map[name] = module
     if module["Type"] == module_type:
-      module_stack.append(module["Name"])
+      module_stack.append(name)
   # dictionary of module name to _ModuleTypeInfo.
   type_infos = {}
   for module_name in module_stack:
     # post-order traversal of the dependency graph builds the type_infos
     # dictionary from the leaves so that common dependencies are visited
     # only once.
-    _update_infos(module_name, type_infos, module_graph_map, ignored_dep_names)
+    _update_infos(module_name, type_infos, module_graph_map, ignored.union(ignored_dep_names))
 
   return {
       name: info

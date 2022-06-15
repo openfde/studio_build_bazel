@@ -215,11 +215,8 @@ def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
     name = module["Name"]
     if dependency_analysis.is_windows_variation(module):
       continue
-    if ignore_kind(module["Type"]) or name in ignore_by_name:
+    if dependency_analysis.ignore_kind(module["Type"]) or name in ignore_by_name:
       ignored.add(module["Name"])
-      continue
-    if dependency_analysis.is_windows_variation(module):
-      # ignore the windows variations of modules
       continue
     name_to_info[name] = _ModuleInfo(
         name=name,
@@ -243,18 +240,14 @@ def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
     module_adjacency_list[module_info] = set()
     for module in module_graph_map[module_name]:
       for dep in module["Deps"]:
-        dep_name = dep["Name"]
-        if dep_name in ignored or dep_name == module_name:
+        if dependency_analysis.ignore_json_dep(dep, module_name, ignored):
           continue
+        dep_name = dep["Name"]
         module_adjacency_list[module_info].add(dep_name)
         if dep_name not in visited:
           q.put(dep_name)
 
   return module_adjacency_list
-
-
-def ignore_kind(kind):
-  return kind in dependency_analysis.IGNORED_KINDS or "defaults" in kind
 
 
 def bazel_target_to_dir(full_target):
