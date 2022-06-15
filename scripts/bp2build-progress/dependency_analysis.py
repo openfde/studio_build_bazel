@@ -29,15 +29,7 @@ IGNORED_KINDS = set([
     "license_kind",
     "license",
     "cc_defaults",
-    "cc_prebuilt_object",
-    "cc_prebuilt_library_headers",
-    "cc_prebuilt_library_shared",
-    "cc_prebuilt_library_static",
-    "cc_prebuilt_library_static",
-    "cc_prebuilt_library",
     "java_defaults",
-    "ndk_prebuilt_static_stl",
-    "ndk_library",
 ])
 
 SRC_ROOT_DIR = os.path.abspath(__file__ + "/../../../../..")
@@ -135,3 +127,6 @@ def is_windows_variation(module):
 
 def ignore_kind(kind):
   return kind in IGNORED_KINDS or "defaults" in kind
+
+def ignore_json_dep(dep):
+  return dep["Tag"] == "android.prebuiltDependencyTag {BaseDependencyTag:{}}"
