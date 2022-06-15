@@ -34,6 +34,24 @@
       "parentUuid": "0ab73c87_3b89f7f8",
       "revId": "1e020a6c6ad636426f356e4aabd0b483fc61c0e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c6b02b_57a2cec2",
+        "filename": "rules/make_injection.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-06-15T17:14:07Z",
+      "side": 0,
+      "message": "I can look into it, but is there harm in keeping make_injection around? I thought it didn\u0027t run if nothing that was being built referenced it.\n\nI think it would be better to keep using make_injection to build build_image from source, so we don\u0027t have the possibility of desyncs and don\u0027t have to remember to delete the prebuilt later when build_image builds from source in bazel.",
+      "parentUuid": "6fc7e99f_7db12aa2",
+      "revId": "1e020a6c6ad636426f356e4aabd0b483fc61c0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
