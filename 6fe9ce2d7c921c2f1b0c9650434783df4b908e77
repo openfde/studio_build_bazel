@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2669834d_8bafc979",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-15T21:29:49Z",
+      "side": 1,
+      "message": "\u003e I thought, though, that you\u0027d eventually create some Actions that have the headers on their inputs, for which their path is not enough.\nAck. I think for now, these actions are described in ninja files (Build orchestrator Step 2-3). This _might_ need revisiting when every inner tree is pure Bazel, but for now path should be sufficient for API export and API domain analysis",
+      "parentUuid": "6dbd0755_d5f27af2",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c39244_ab1722fd",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Ah, I see, that\u0027s quite unfortunate, at least for the purposes of this discussion here. Then I guess my mental model should be \"cc_api_contribution\" \u003d\u003d \"library\" and \"cc_api_headers\" \u003d\u003d \"headers of a library in a particular -I directory?\"",
       "parentUuid": "b84d73d8_bcb4bff0",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f64f8a_42a53ee1",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-15T21:29:49Z",
+      "side": 1,
+      "message": "That is my mental model as well :)",
+      "parentUuid": "a036af73_fb57c295",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -522,6 +570,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07acd749_87a3c6c6",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-15T21:29:49Z",
+      "side": 1,
+      "message": "We followed up on this conversation in https://groups.google.com/a/google.com/g/roboleaf-team/c/yCNwBgdz78c/m/7Qxg3_JLAwAJ, and I think the consensus is to skip split transitions *for now* if that makes BUILD files easier to read\n\nWe can revisit this later if needed",
+      "parentUuid": "0abbec65_fca11e91",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 10
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3951b49_2cac0f31",
@@ -559,6 +631,30 @@
       "side": 1,
       "message": "Thank you, this is super useful and I can look into reusing `cc_includes` for this, since they are very similar.\n\nI think a precondition for this is how we handle arch specific information (thread https://android-review.googlesource.com/c/platform/build/bazel/+/2115941/comments/66d85f12_f4881e1b). \n- If we decide to use Bazel\u0027s select, little to no changes will be necessary. \n- If we decide to depend on all 4 arch variants explicitly, we might need to introduce an arch attribute to `_cc_includes`",
       "parentUuid": "c3951b49_2cac0f31",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c74d39_354205ea",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-15T21:29:49Z",
+      "side": 1,
+      "message": "Jin, I tried to incorporate `cc_includes` into this rule, but ran into issues.\n\nThe issue stems from the fact that `cc_includes` has a [transitive dependency](https://cs.android.com/android/platform/superproject/+/master:build/bazel/product_variables/constants.bzl;l\u003d4) on `@soong_injection`\n```\nrules/cc/cc_library_static.bzl -\u003e rules/cc/stl.bzl -\u003e product_variables/constants.bzl\n```\n\nI tried to prune this dependency by refactoring the code into a standalone `rules/cc/cc_standalone.bzl` file, but that revealed another transitive dependency on soong_injection\n- `create_ccinfo_for_includes` [depends on the toolchain](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_common.bzl;l\u003d85?q\u003dcreate_ccinfo_for_includes)\n- the toolchain [depends on soong_injection](https://cs.android.com/android/platform/superproject/+/master:prebuilts/clang/host/linux-x86/BUILD.bazel;l\u003d32)\n\nOne of the workarounds might be to create a stub soong_injection repository for mutli-tree. But I think that reusing `cc_includes` here might be an instance of code smell; since the API export step should not require any knowledge of the toolchain. (`cc_includes` will also require new attributes for API export related concepts like hdrs, system_hdrs, arch, but that is less of an issue imo)\n\nDo you have any thoughts on how we can reconcile this dependency on soong_injection?",
+      "parentUuid": "cc0dca37_180af029",
       "range": {
         "startLine": 50,
         "startChar": 0,
