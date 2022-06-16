@@ -16,6 +16,23 @@
       "message": "Small merge conflict resolution; otherwise same",
       "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc79cb7c_c20b5699",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-06-16T15:00:20Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this message. Perhaps the word \"that\" is extraneous? Also, under what circumstances is this case possible? I can\u0027t figure out how this would ever happen from the logic above.",
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
