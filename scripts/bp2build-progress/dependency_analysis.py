@@ -34,8 +34,25 @@ IGNORED_KINDS = set([
 
 SRC_ROOT_DIR = os.path.abspath(__file__ + "/../../../../..")
 
+LUNCH_ENV = {
+    # Use aosp_arm as the canonical target product.
+    "TARGET_PRODUCT": "aosp_arm",
+    "TARGET_BUILD_VARIANT": "userdebug",
+}
 
-def _build_with_soong(target):
+BANCHAN_ENV = {
+    # Use module_arm as the canonical banchan target product.
+    "TARGET_PRODUCT": "module_arm64",
+    "TARGET_BUILD_VARIANT": "eng",
+    # just needs to be non-empty, not the specific module for Soong
+    # analysis purposes
+    "TARGET_BUILD_APPS": "all",
+    "TARGET_BUILD_UNBUNDLED": "true",
+}
+
+
+def _build_with_soong(target, banchan_mode=False):
+  env = BANCHAN_ENV if banchan_mode else LUNCH_ENV
   subprocess.check_output(
       [
           "build/soong/soong_ui.bash",
@@ -44,19 +61,15 @@ def _build_with_soong(target):
           target,
       ],
       cwd=SRC_ROOT_DIR,
-      env={
-          # Use aosp_arm as the canonical target product.
-          "TARGET_PRODUCT": "aosp_arm",
-          "TARGET_BUILD_VARIANT": "userdebug",
-      },
+      env=env,
   )
 
 
-def get_queryview_module_info(module):
+def get_queryview_module_info(module, banchan_mode=False):
   """Returns the list of transitive dependencies of input module as built by queryview."""
-  _build_with_soong("queryview")
+  _build_with_soong("queryview", banchan_mode)
 
-  result = subprocess.check_output(
+  queryview_xml = subprocess.check_output(
       [
           "tools/bazel", "query", "--config=ci", "--config=queryview",
           "--output=xml",
@@ -64,12 +77,21 @@ def get_queryview_module_info(module):
       ],
       cwd=SRC_ROOT_DIR,
   )
-  return xml.etree.ElementTree.fromstring(result)
+  try:
+    ret = xml.etree.ElementTree.fromstring(queryview_xml)
+    return ret
+  except xml.etree.ElementTree.ParseError as err:
+    error_msg = """Could not parse XML:
+{xml}
+ParseError: {err}""".format(
+    xml=queryview_xml, err=err)
+    raise (Exception(error_msg))
+    exit(1)
 
 
-def get_json_module_info(module):
+def get_json_module_info(module, banchan_mode=False):
   """Returns the list of transitive dependencies of input module as provided by Soong's json module graph."""
-  _build_with_soong("json-module-graph")
+  _build_with_soong("json-module-graph", banchan_mode)
   # Run query.sh on the module graph for the top level module
   result = subprocess.check_output(
       [
@@ -127,6 +149,7 @@ def is_windows_variation(module):
 
 def ignore_kind(kind):
   return kind in IGNORED_KINDS or "defaults" in kind
+
 
 def ignore_json_dep(dep):
   return dep["Tag"] == "android.prebuiltDependencyTag {BaseDependencyTag:{}}"
