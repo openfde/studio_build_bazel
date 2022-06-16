@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f19793c9_c25d0bc7",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "this will change the target\u0027s name, we only need to change the output file path",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8932163_1f05687b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "any reason we moved this from the logic below? it makes it harder to track what diffs are from this change vs pre-existing logic?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a02cbbb_a782002e",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "is this how this is handled in Soong? In fact is soname even coming from Soong/bp2build?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc79cb7c_c20b5699",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 6
@@ -31,6 +100,75 @@
       "writtenOn": "2022-06-16T15:00:20Z",
       "side": 1,
       "message": "I don\u0027t fully understand this message. Perhaps the word \"that\" is extraneous? Also, under what circumstances is this case possible? I can\u0027t figure out how this would ever happen from the logic above.",
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fba6d1_3833d911",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "why do we need to pass suffix here? the suffix is only relevant for the final output/soname flag https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l\u003d78;drc\u003d5d069fb87645aa36502a9449f05476b901d88356",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e40330c_2bc4c3aa",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "This appears to be unused?",
+      "range": {
+        "startLine": 428,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 53
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68edb022_753dcc79",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-16T15:43:42Z",
+      "side": 1,
+      "message": "in Soong, it looks like the suffix only impacts shared libraries, not static",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 20
+      },
       "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
