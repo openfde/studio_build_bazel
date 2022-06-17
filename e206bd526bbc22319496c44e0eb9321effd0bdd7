@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f24156c_d0cc432b",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-17T21:35:39Z",
+      "side": 1,
+      "message": "I think these lines are redundant with what\u0027s already tested in _test_actions above.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "e206bd526bbc22319496c44e0eb9321effd0bdd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3654fefc_f9e4bdca",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-17T21:35:39Z",
+      "side": 1,
+      "message": "Where in the test do we validate against `Darwin`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 65,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "e206bd526bbc22319496c44e0eb9321effd0bdd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
