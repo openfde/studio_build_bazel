@@ -125,12 +125,10 @@ def is_windows_variation(module):
     module: an entry parsed from Soong's json-module-graph
   """
   dep_variations = module.get("Variations")
-  dep_variation_os = ""
-  if dep_variations != None:
-    for v in dep_variations:
-      if v["Mutator"] == "os":
-        dep_variation_os = v["Variation"]
-  return dep_variation_os == "windows"
+  if dep_variations == None:
+    return False
+  os_variations = [var["Variation"] for var in dep_variations if var["Mutator"] == "os"]
+  return "windows" in os_variations
 
 
 def ignore_kind(kind):
