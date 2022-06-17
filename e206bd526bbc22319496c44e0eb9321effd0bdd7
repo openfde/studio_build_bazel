@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ece4515_007bfd99",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-17T22:12:49Z",
+      "side": 1,
+      "message": "this was mostly to make sure that both inputs are correct in case the order changes, but updated to make it order independent.",
+      "parentUuid": "6f24156c_d0cc432b",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "e206bd526bbc22319496c44e0eb9321effd0bdd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3654fefc_f9e4bdca",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-17T21:35:39Z",
       "side": 1,
       "message": "Where in the test do we validate against `Darwin`?",
+      "range": {
+        "startLine": 160,
+        "startChar": 65,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "e206bd526bbc22319496c44e0eb9321effd0bdd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970fd3bf_81a1e531",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-17T22:12:49Z",
+      "side": 1,
+      "message": "this comment is somewhat obsolete -- the specific architectures don\u0027t matter here so much as the host_platform matching what only the target_compatible_with",
+      "parentUuid": "3654fefc_f9e4bdca",
       "range": {
         "startLine": 160,
         "startChar": 65,
