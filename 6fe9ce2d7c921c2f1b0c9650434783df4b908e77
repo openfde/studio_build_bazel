@@ -332,6 +332,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43edf9d_ef513852",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-06-17T11:28:43Z",
+      "side": 1,
+      "message": "Maybe it\u0027s worth writing this down in some convenient location (e.g. in the documentation off cc_api_{contribution,headers}?)",
+      "parentUuid": "17f64f8a_42a53ee1",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6065dd08_c9e912f2",
