@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df87045_0b5e7578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-17T01:15:03Z",
+      "side": 1,
+      "message": "apex_name will also be potentially used by apex_available, so I don\u0027t think it\u0027s the right time to special case it to extra_cflags. It could also be refactored to an aspect parameter like this CL, but that would restrict the names of apexes that can be created.",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "25c0d6dc3ef3ccb07e0f60bd0e23e8ebe37cff99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c221c13a_3a509da2",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-17T01:15:03Z",
+      "side": 1,
+      "message": "50 would be sufficient for practical reasons. The error message with 1000 is quite hard to read.\n\n```\ninvalid value in \u0027min_sdk_version\u0027 attribute: has to be one of \u0027current\u0027, \u00270\u0027, \u00271\u0027, \u00272\u0027, \u00273\u0027, \u00274\u0027, \u00275\u0027,  ..., \u00271000\u0027 instead of \u0027\u003cvalue\u003e\u0027\n```",
+      "range": {
+        "startLine": 152,
+        "startChar": 85,
+        "endLine": 152,
+        "endChar": 89
+      },
+      "revId": "25c0d6dc3ef3ccb07e0f60bd0e23e8ebe37cff99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
