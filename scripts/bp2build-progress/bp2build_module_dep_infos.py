@@ -41,13 +41,34 @@ _ModuleTypeInfo = collections.namedtuple(
         "type_to_properties",
         # [java modules only] list of source file extensions used by this module.
         "java_source_extensions",
-    ])
+    ],
+)
 
-_DependencyRelation = collections.namedtuple("_DependencyRelation", [
-    "transitive_dependency",
-    "top_level_module",
-])
+_DependencyRelation = collections.namedtuple(
+    "_DependencyRelation",
+    [
+      "transitive_dependency",
+      "top_level_module",
+    ],
+)
 
+class _ModuleKey:
+  """ModuleKey is a unique hashable label for a module
+
+  Modules are uniquely identified by their name combined with their full
+  variation specification.
+  We need to use a class here rather than a namedtuple because variations is a
+  list, and lists are not hashable.
+  """
+  def __init__(self, name, variations):
+    self.name = name
+    self.variations = variations
+  def __hash__(self):
+    return (self.name + str(self.variations)).__hash__()
+  def __repr__(self):
+    return f"_ModuleKey{{{self.name}, {self.variations}}}"
+  def __eq__(self, other):
+    return self.name == other.name and self.variations == other.variations
 
 def _get_java_source_extensions(module):
   out = set()
@@ -80,32 +101,49 @@ def _should_ignore(module, ignored_names):
           module["Name"] in ignored_names or
           dependency_analysis.ignore_kind(module["Type"]))
 
-def _update_infos(module_name, type_infos, module_graph_map, ignored_dep_names):
-  module = module_graph_map[module_name]
-  if _should_ignore(module, ignored_dep_names) or module_name in type_infos:
+def _update_infos(key, type_infos, module_graph_map, ignored_dep_names, path=[]):
+  module = module_graph_map[key]
+  if _should_ignore(module, ignored_dep_names) or key in type_infos:
     return
   for dep in module["Deps"]:
-    dep_name = dep["Name"]
-    if dep_name == module_name:
+    dep_key = _module_key(dep)
+    if dep_key == key:
       continue
-    _update_infos(dep_name, type_infos, module_graph_map, ignored_dep_names)
+
+    if dep_key in path:
+      print("cycle detected (results may not be reliable): ", path + [dep_key])
+      # put empty placeholder to satisfy later loop over dependencies
+      type_infos[dep_key] = _ModuleTypeInfo(
+          type_to_properties={},
+        java_source_extensions=set(),
+      )
+      continue
+
+    _update_infos(dep_key, type_infos, module_graph_map, ignored_dep_names, path + [dep_key])
 
   java_source_extensions = _get_java_source_extensions(module)
   type_to_properties = collections.defaultdict(set)
   if module["Type"]:
     type_to_properties[module["Type"]].update(_get_set_properties(module))
   for dep in module["Deps"]:
-    dep_name = dep["Name"]
-    if _should_ignore(module_graph_map[dep_name], ignored_dep_names):
+    dep_key = _module_key(dep)
+    if _should_ignore(module_graph_map[dep_key], ignored_dep_names):
       continue
-    if dep_name == module_name:
+    if dep_key == key:
       continue
-    for dep_type, dep_type_properties in type_infos[dep_name].type_to_properties.items():
+    for dep_type, dep_type_properties in type_infos[dep_key].type_to_properties.items():
       type_to_properties[dep_type].update(dep_type_properties)
-      java_source_extensions.update(type_infos[dep_name].java_source_extensions)
-  type_infos[module_name] = _ModuleTypeInfo(
+      java_source_extensions.update(type_infos[dep_key].java_source_extensions)
+  type_infos[key] = _ModuleTypeInfo(
       type_to_properties=type_to_properties,
       java_source_extensions=java_source_extensions)
+
+
+def _module_key(module):
+  return _ModuleKey(
+      name = module["Name"],
+      variations = module["Variations"],
+  )
 
 
 def module_type_info_from_json(module_graph, module_type, ignored_dep_names):
@@ -119,27 +157,54 @@ def module_type_info_from_json(module_graph, module_type, ignored_dep_names):
     # Windows variants have incomplete dependency information in the json module graph.
     if dependency_analysis.is_windows_variation(module):
       continue
-    module_graph_map[module["Name"]] = module
+    key = _module_key(module)
+    module_graph_map[key] = module
     if module["Type"] == module_type:
-      module_stack.append(module["Name"])
+      module_stack.append(key)
+
   # dictionary of module name to _ModuleTypeInfo.
   type_infos = {}
-  for module_name in module_stack:
+  for key in module_stack:
     # post-order traversal of the dependency graph builds the type_infos
     # dictionary from the leaves so that common dependencies are visited
     # only once.
-    _update_infos(module_name, type_infos, module_graph_map, ignored_dep_names)
+    _update_infos(key, type_infos, module_graph_map, ignored_dep_names, path=[key])
 
   return {
-      name: info
-      for name, info in type_infos.items()
-      if module_graph_map[name]["Type"] == module_type
+      key: info
+      for key, info in type_infos.items()
+      if module_graph_map[key]["Type"] == module_type
   }
+
+
+def _write_output(file_handle, type_infos):
+  writer = csv.writer(file_handle)
+  writer.writerow([
+      "module name",
+      "properties",
+      "java source extensions",
+  ])
+  for module, module_type_info in type_infos.items():
+    writer.writerow([
+        module.name,
+        ("[\"%s\"]" % '"\n"'.join([
+            "%s: %s" % (mtype, ",".join(properties)) for mtype, properties in
+            module_type_info.type_to_properties.items()
+        ]) if len(module_type_info.type_to_properties) else "[]"),
+        ("[\"%s\"]" % '", "'.join(module_type_info.java_source_extensions)
+         if len(module_type_info.java_source_extensions) else "[]"),
+    ] + module.variations)
 
 
 def main():
   parser = argparse.ArgumentParser(description="")
-  parser.add_argument("--module_type", "-m", help="name of Soong module type.")
+  parser.add_argument(
+      "--module_type",
+      "-m",
+      type=str,
+      required=True,
+      help="name of Soong module type.",
+  )
   parser.add_argument(
       "--ignore_by_name",
       type=str,
@@ -153,25 +218,13 @@ def main():
   ignore_by_name = args.ignore_by_name
 
   module_graph = dependency_analysis.get_json_module_type_info(module_type)
-  type_infos = module_type_info_from_json(module_graph, module_type,
-                                          ignore_by_name.split(","))
-  writer = csv.writer(sys.stdout)
-  writer.writerow([
-      "module name",
-      "properties",
-      "java source extensions",
-  ])
-  for module, module_type_info in type_infos.items():
-    writer.writerow([
-        module,
-        ("[\"%s\"]" % '"\n"'.join([
-            "%s: %s" % (mtype, ",".join(properties)) for mtype, properties in
-            module_type_info.type_to_properties.items()
-        ]) if len(module_type_info.type_to_properties) else "[]"),
-        ("[\"%s\"]" % '", "'.join(module_type_info.java_source_extensions)
-         if len(module_type_info.java_source_extensions) else "[]"),
-    ])
+  type_infos = module_type_info_from_json(
+      module_graph,
+      module_type,
+      ignore_by_name.split(",")
+  )
 
+  _write_output(sys.stdout, type_infos)
 
 if __name__ == "__main__":
   main()
