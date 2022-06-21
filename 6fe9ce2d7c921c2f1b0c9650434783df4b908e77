@@ -691,6 +691,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b70b062e_e0eb3c32",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-21T07:22:08Z",
+      "side": 1,
+      "message": "Thank you for looking into deduplicating the rules. \n\nThis is unfortunately a symptom of a much bigger general problem of `build/bazel/rules` rules being closely coupled with bp2build, `soong_injection`, and the clang toolchain. With your requirements of making the multitree API export step using a standalone, minimal Bazel environment, I think we\u0027d have to abandon the plan to reuse `cc_includes` for now, and deal with reconciliation later :(",
+      "parentUuid": "90c74d39_354205ea",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8495c961_ab21f7e6",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
