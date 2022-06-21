@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1be937_80ecda15",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-21T17:07:11Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s at the macro level: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d508-511;drc\u003d5fff661d81840c02c1a6097d387fccfb130998cc\n\nI updated the comment to reflect this.",
+      "parentUuid": "b20d8d26_defa6e93",
+      "range": {
+        "startLine": 215,
+        "startChar": 24,
+        "endLine": 215,
+        "endChar": 30
+      },
+      "revId": "b1b5fd6fa36cd4ab5f74fb889b6b1f5f18c42291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a70ecc39_58b72cfc",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-21T16:56:25Z",
       "side": 1,
       "message": "It\u0027s probably easier to just do it in one array literal:\n\n```\nargs \u003d [\n  \"cat\", ctx.file.file_contexts.path, \"\u003e\", file_contexts.path,\n  \"\u0026\u0026\", \"echo\", \"\u003e\u003e\", file_contexts.path,\n  ...\n]\n```\n\nYou might even want to consider putting it directly in the run_shell:\n\n```\ncommand \u003d \" \".join([\n   ...\n])\n```",
+      "revId": "b1b5fd6fa36cd4ab5f74fb889b6b1f5f18c42291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bd053b_7da4c686",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-21T17:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70ecc39_58b72cfc",
       "revId": "b1b5fd6fa36cd4ab5f74fb889b6b1f5f18c42291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
