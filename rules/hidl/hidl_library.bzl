@@ -1,0 +1,68 @@
+"""
+Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+HidlInfo = provider(fields = ["srcs", "transitive_srcs", "transitive_roots", "transitive_root_interfaces",
+                              "fq_name", "root", "root_interfaces"])
+
+def _hidl_library_rule_impl(ctx):
+    transitive_srcs = []
+    transitive_root_interfaces = []
+    transitive_roots = []
+
+    for dep in ctx.attr.deps:
+        transitive_srcs.append(dep[HidlInfo].transitive_srcs)
+        transitive_root_interfaces.append(dep[HidlInfo].transitive_root_interfaces)
+        transitive_roots.append(dep[HidlInfo].transitive_roots)
+
+    root_interfaces_path = ctx.attr.root_interfaces.files.to_list()[0].path
+    return [
+        DefaultInfo(files = depset(ctx.files.srcs)),
+        HidlInfo(
+            srcs = depset(ctx.files.srcs),
+            transitive_srcs = depset(
+                direct = ctx.files.srcs,
+                transitive = transitive_srcs,
+            ),
+            transitive_roots = depset(
+                direct = [ctx.attr.root + ":" + root_interfaces_path.partition("/current.txt")[0]],
+                transitive = transitive_roots,
+            ),
+            transitive_root_interfaces = depset(
+                direct = [ctx.attr.root_interfaces],
+                transitive = transitive_root_interfaces,
+            ),
+            fq_name = ctx.attr.fq_name,
+            root = ctx.attr.root,
+            root_interfaces = ctx.attr.root_interfaces,
+        ),
+    ]
+
+hidl_library = rule(
+    implementation = _hidl_library_rule_impl,
+    attrs = {
+        "srcs": attr.label_list(
+            allow_files = [".hal"],
+        ),
+        "deps": attr.label_list(
+            providers = [HidlInfo],
+            doc = "hidl_libraries that this one depends on"
+        ),
+        "fq_name": attr.string(),
+        "root": attr.string(),
+        "root_interfaces": attr.label(allow_single_file = ["current.txt"]),
+    },
+    provides = [HidlInfo],
+)
