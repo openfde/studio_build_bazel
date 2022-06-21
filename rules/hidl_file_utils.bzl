@@ -1,0 +1,60 @@
+"""
+Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+load("//build/bazel/rules/hidl:hidl_library.bzl", "HidlInfo")
+load("@bazel_skylib//lib:paths.bzl", "paths")
+
+LANGUAGE_CC_HEADERS = "c++-headers"
+LANGUAGE_CC_SOURCES = "c++-sources"
+
+def _generate_hidl_action(
+        hidl_info,
+        language,
+        ctx,
+        mnemonic = "HidlGen"):
+    """ Utility function for generating code for the given language from HIDL interface."""
+
+    root_interfaces = []
+    for root_interface in hidl_info.transitive_root_interfaces.to_list():
+        root_interfaces.append(root_interface.files.to_list()[0])
+
+    output_dir = ctx.actions.declare_directory("hidl_gen_dir_%s" % ctx.attr.name)
+
+    args = ctx.actions.args()
+
+    args.add_all(["-o", output_dir.path])
+    args.add_all(["-L", language])
+    for root in hidl_info.transitive_roots.to_list():
+        args.add_all(["-r", root])
+
+    args.add(hidl_info.fq_name)
+
+    inputs = depset(
+        direct = hidl_info.srcs.to_list() + hidl_info.transitive_srcs.to_list() + root_interfaces,
+    )
+
+    ctx.actions.run(
+        inputs = inputs,
+        executable = ctx.executable._hidl_gen,
+        outputs = [output_dir],
+        arguments = [args],
+        mnemonic = mnemonic,
+    )
+    return [output_dir]
+
+hidl_file_utils = struct(
+    generate_hidl_action = _generate_hidl_action,
+)
