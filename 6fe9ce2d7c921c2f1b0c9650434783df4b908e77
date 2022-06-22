@@ -737,6 +737,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e2aa31_e7467f38",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-22T07:22:04Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "b70b062e_e0eb3c32",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8495c961_ab21f7e6",

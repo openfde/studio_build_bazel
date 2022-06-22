@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf146d3_8bbffff8",
+        "filename": "rules/apis/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-22T07:22:04Z",
+      "side": 1,
+      "message": "Visibility for .bzl files is still work in progress. There\u0027s some hackery around using `native.package_name()` checks, but it\u0027s brittle.\n\nCreating STANDALONE_BAZEL\u003d1 tests is a good idea. I think we need a multi-tree CI presubmit anyway, that would be the place to put it (instead of bp2build-incremental).",
+      "parentUuid": "c015dce4_9855baa7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "57b44cff22dd15fefe914808b5b5c356e99b3c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f917f09b_1002172c",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 2
