@@ -16,6 +16,24 @@
       "message": "Based on [system/tools/aidl/aidl_api](https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/aidl_api/?q\u003dsystem%2Ftools%2Faidl%2Faidl_api%2F), I think we want to handle \"current\" the same way as \"v1\" and \"v2\" [versions](https://source.corp.google.com/aosp-master/system/tools/aidl/Android.bp;l\u003d347-350?q\u003daidl_interface%20include_dirs%20package:%5Eaosp-master$%20f:%5C.bp).\n\nI think `srcs` prop is for the aidl files that don\u0027t follow `/aidl_api/\u003cinterface name\u003e/\u003cversion number\u003e` folder naming convetion.",
       "revId": "01eeba003065f8f8ff9999d62094031093d9f784",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59262db8_97b9df9e",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-22T20:44:10Z",
+      "side": 1,
+      "message": "IIUC, I think that we can get away with ignoring \"current\" for now too because it seems to only be used in the generation of the API dump and ensuring that there are no breaking changes to the API. \n\nhttps://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_api.go;l\u003d463-466;drc\u003dace4000e4b264b7eaa3bf1cc430be849643f6df3\n\nAnd from what I can tell, the srcs provided to the code generation modules are only ever either the srcs property or a numerical version under the aidl_api directory\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface_backends.go;l\u003d330;drc\u003d45ddc8698b98f01f80f4060e35e959e2985f0b63\n\nI think it would make sense to lump the changes related to version/API verification into a separate topic for now.",
+      "parentUuid": "c9a3560a_127e583e",
+      "revId": "01eeba003065f8f8ff9999d62094031093d9f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
