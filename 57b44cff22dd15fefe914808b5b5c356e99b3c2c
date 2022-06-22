@@ -123,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "496e96b6_8a9197fc",
+        "filename": "rules/apis/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-22T22:26:26Z",
+      "side": 1,
+      "message": "Ack. I will be adding these tests in followup CLs",
+      "parentUuid": "1bf146d3_8bbffff8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "57b44cff22dd15fefe914808b5b5c356e99b3c2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f917f09b_1002172c",
