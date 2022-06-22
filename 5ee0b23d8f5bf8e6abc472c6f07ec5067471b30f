@@ -22,6 +22,52 @@
       },
       "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc15caa0_af681966",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-22T12:14:23Z",
+      "side": 1,
+      "message": "Can you include that this defaults to the current package?",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b6c44d_5c88e734",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-22T12:14:23Z",
+      "side": 1,
+      "message": "Can you add docs for arch?",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
