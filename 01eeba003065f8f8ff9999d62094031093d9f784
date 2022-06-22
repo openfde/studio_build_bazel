@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a3560a_127e583e",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-06-22T20:27:05Z",
+      "side": 1,
+      "message": "Based on [system/tools/aidl/aidl_api](https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/aidl_api/?q\u003dsystem%2Ftools%2Faidl%2Faidl_api%2F), I think we want to handle \"current\" the same way as \"v1\" and \"v2\" [versions](https://source.corp.google.com/aosp-master/system/tools/aidl/Android.bp;l\u003d347-350?q\u003daidl_interface%20include_dirs%20package:%5Eaosp-master$%20f:%5C.bp).\n\nI think `srcs` prop is for the aidl files that don\u0027t follow `/aidl_api/\u003cinterface name\u003e/\u003cversion number\u003e` folder naming convetion.",
+      "revId": "01eeba003065f8f8ff9999d62094031093d9f784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
