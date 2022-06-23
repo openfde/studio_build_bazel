@@ -16,6 +16,29 @@
       "message": "rant: the way query.sh expects a file for each command is such an annoying boiler-plate",
       "revId": "e1f451d0d75c90775565e346c5cb6ec788d2aa85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6213135_173ce7ba",
+        "filename": "json_module_graph/library.jq",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T23:47:50Z",
+      "side": 1,
+      "message": "nit: reverseDeps to be consistent with directDeps?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 9
+      },
+      "revId": "e1f451d0d75c90775565e346c5cb6ec788d2aa85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
