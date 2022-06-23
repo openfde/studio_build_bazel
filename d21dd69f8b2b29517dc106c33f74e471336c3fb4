@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffad097_0cdf56f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-23T17:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2035c163_174804fe",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "d21dd69f8b2b29517dc106c33f74e471336c3fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be02d748_2eb8d335",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2289a31_bdab4093",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-23T17:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be02d748_2eb8d335",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 58
+      },
+      "revId": "d21dd69f8b2b29517dc106c33f74e471336c3fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1bc8f45_5963fed0",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-06-20T04:21:44Z",
       "side": 1,
       "message": "Add the commit description here as a comment?",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 8
+      },
+      "revId": "d21dd69f8b2b29517dc106c33f74e471336c3fb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056febb3_9961fc1d",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-23T17:18:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1bc8f45_5963fed0",
       "range": {
         "startLine": 149,
         "startChar": 2,
