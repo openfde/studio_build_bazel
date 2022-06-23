@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8725c25_ef72fadc",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T18:41:22Z",
+      "side": 1,
+      "message": "Can you add something to the tune of \"modules are uniquely identified by their name combined with their full variation specification\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "e21b6b4890f00ddf8b35a3f354dbfc7f5875af57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a11d1e6_8b41cb13",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T18:41:22Z",
+      "side": 1,
+      "message": "let\u0027s make this one private or add a docstring",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 23
+      },
+      "revId": "e21b6b4890f00ddf8b35a3f354dbfc7f5875af57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c835e252_9470572f",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T18:41:22Z",
+      "side": 1,
+      "message": "docstring or private?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 42
+      },
+      "revId": "e21b6b4890f00ddf8b35a3f354dbfc7f5875af57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dfe52c_dc069334",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T18:41:22Z",
+      "side": 1,
+      "message": "I feel like this should be called with type_infos as the second argument?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 26
+      },
+      "revId": "e21b6b4890f00ddf8b35a3f354dbfc7f5875af57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
