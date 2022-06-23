@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51960653_653ec962",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-23T17:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "888b2dab_4de901cc",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "d05e76c5280a00542d7b975af997b6cacfbb13e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d49118d_64b4ac9b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-20T04:27:50Z",
       "side": 1,
       "message": "Why is this needed given that banchan only sets TARGET_BUILD_APPS and it implies TARGET_BUILD_UNBUNDLED?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/envsetup.sh;l\u003d924;drc\u003dcbc5cc8500f952eb064533cc237e357a0f3c5e07\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/core/envsetup.mk;l\u003d104-109;drc\u003db34c387441b9c3a54cdde8e1d9e6e3d68ef6b6b0",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 37
+      },
+      "revId": "d05e76c5280a00542d7b975af997b6cacfbb13e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06810fde_574bf45c",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-23T17:18:17Z",
+      "side": 1,
+      "message": "was debugging something and accidentally left it in, thanks!",
+      "parentUuid": "7d49118d_64b4ac9b",
       "range": {
         "startLine": 51,
         "startChar": 4,
