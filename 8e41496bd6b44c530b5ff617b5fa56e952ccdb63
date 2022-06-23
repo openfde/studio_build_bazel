@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5debde87_c08f0c5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "\\o/ nice. This adds clarity on what it takes for an e2e partition build with Bazel. I have some design comments.\n\nIt would be great to get a short doc summarizing the design decisions that went into this prototype, and what can be done for the next steps (e.g. improving product variable handling and keeping in sync with Makefile, InstallableInfo + aspects, and expanding to other dependency types, like regular prebuilts or shared libraries). ",
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8141cc4_f4821ca4",
+        "filename": "examples/partitions/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "should this be a more specific `apex_deps` attribute that only accept targets that provide ApexInfo?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d27;drc\u003dfca6f46fab7bc312ca91527274fbb6ebe407938b",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 8
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9ec124b_f4160415",
+        "filename": "product_config/product_config_repository_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "Let\u0027s figure out how to simplify this with soong_injection\u0027s product_variables.bzl. I understand that the variables are different, with soong_injection\u0027s variables post-processed with soong_config.mk. \n\nIt\u0027s useful to query information directly from ckati, but I\u0027m concerned with having two data flows for product variables now:\n\n1) ckati -\u003e soong_config.mk/soong.variables -\u003e bp2build -\u003e @soong_injection//product_config:product_variables.bzl -\u003e Bazel BUILD/.bzl\n2) ckati -\u003e @product_config//:product_config.bzl -\u003e Bazel BUILD/.bzl\n\nIMO we should progressively make 2) the source of truth for Bazel\u0027s configurability, because it takes Soong out of the equation, and directly connects ckati and Bazel.\n\nWhat do you (and also Wei, who worked on an earlier version of this) think? We can also revisit the discussions in http://go/bazel-product-config.",
+      "range": {
+        "startLine": 64,
+        "startChar": 25,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7f34c6_e03122e4",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "I don\u0027t think that the apex rule internals should be concerned with where it\u0027s installed. \n\nInstead, can you move this to a partition aspect applied from system_image.deps, and the aspect can read this apex\u0027s ApexInfo and return InstallableInfo? That way, we separate the concerns of the apex rule and the partition aspect visiting an apex target, where the former is responsible for just producing an apex, and latter has the knowledge on how to map apexes to their expected installation location.\n\nThis can be implemented similarly to the apex_cc_aspect/ApexCcInfo: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/cc.bzl;l\u003d144;drc\u003d07cfb72825f50a169454744e7ddd0346474e364a",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 77
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc51b49d_04f92403",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "When is this needed?",
+      "range": {
+        "startLine": 48,
+        "startChar": 65,
+        "endLine": 48,
+        "endChar": 83
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38a45c6_11bc430a",
+        "filename": "rules/partitions/system_image.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "This can be skylib\u0027s paths.basename.\n\nhttps://github.com/bazelbuild/bazel-skylib/blob/a501641daebdce8601ee6bbc6b5d177c688d3517/lib/paths.bzl#L22",
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720c7f87_86acd137",
+        "filename": "rules/partitions/system_image.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "How much of these can be automatically generated from build/make/core/Makefile? Did you handwrite these?\n\nI was wondering if we can have a set of handwritten starlark (i.e. the rule implementations) using functions converted from build/make/core/Makefile using mk2rbc to keep both implementations in sync.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3404b22_50ff3c39",
+        "filename": "rules/partitions/system_image.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "could \"system\" be parameterized as an attr, and generalize this rule handle other image types?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 113
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915b087f_de814865",
+        "filename": "rules/partitions/system_image.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-23T11:20:56Z",
+      "side": 1,
+      "message": "Since we\u0027re using the apexer wrapper only for the file_mapping and staging dir handling, let\u0027s rename it?",
+      "range": {
+        "startLine": 320,
+        "startChar": 8,
+        "endLine": 320,
+        "endChar": 58
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
