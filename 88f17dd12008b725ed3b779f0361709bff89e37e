@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79356fd9_3539483e",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T19:51:16Z",
+      "side": 1,
+      "message": "Can we just check \"module_name not in module_graph_map\" here and do away with the check below? Or just remove the ignored_dep_names check here if we want to keep them separate for readability, but it\u0027s definitely the case that if something is in ignored_dep_names, then it won\u0027t be in module_graph_map, and so even without this check we\u0027ll return in the check below",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "88f17dd12008b725ed3b779f0361709bff89e37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d4a684_beba0268",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-23T19:51:16Z",
+      "side": 1,
+      "message": "should we also continue if dep_name not in module_graph_map here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 80
+      },
+      "revId": "88f17dd12008b725ed3b779f0361709bff89e37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
