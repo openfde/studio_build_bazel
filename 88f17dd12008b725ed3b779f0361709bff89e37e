@@ -45,6 +45,52 @@
       },
       "revId": "88f17dd12008b725ed3b779f0361709bff89e37e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b430d91_42baf426",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T04:19:31Z",
+      "side": 1,
+      "message": "Deduplicate ignore logic with adjacency_list_from_json?",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 14
+      },
+      "revId": "88f17dd12008b725ed3b779f0361709bff89e37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64841aaf_3b8b3570",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T04:19:31Z",
+      "side": 1,
+      "message": "```\nTraceback (most recent call last):\n  File \"build/bazel/ci/../../../build/bazel/scripts/bp2build-progress/bp2build-progress.py\", line 428, in \u003cmodule\u003e\n    main()\n  File \"build/bazel/ci/../../../build/bazel/scripts/bp2build-progress/bp2build-progress.py\", line 411, in main\n    top_level_module, use_queryview, ignore_by_name)\n  File \"build/bazel/ci/../../../build/bazel/scripts/bp2build-progress/bp2build-progress.py\", line 368, in get_module_adjacency_list\n    module_graph, ignore_by_name, top_level_module)\n  File \"build/bazel/ci/../../../build/bazel/scripts/bp2build-progress/bp2build-progress.py\", line 299, in adjacency_list_from_queryview_xml\n    if ignore_kind(kind) or variant.startswith(\"windows\") or ignore:\nNameError: name \u0027ignore_kind\u0027 is not defined\n```",
+      "range": {
+        "startLine": 299,
+        "startChar": 7,
+        "endLine": 299,
+        "endChar": 18
+      },
+      "revId": "88f17dd12008b725ed3b779f0361709bff89e37e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
