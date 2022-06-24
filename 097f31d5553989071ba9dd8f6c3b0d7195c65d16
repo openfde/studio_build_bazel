@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5478df98_49a108ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "Generally looks good, second round of comments, mostly nits.",
+      "revId": "097f31d5553989071ba9dd8f6c3b0d7195c65d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56fd5a01_cb16ed4b",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "system/extras/ext4_utils/Android.bp for mkuserimg_mke2fs?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "097f31d5553989071ba9dd8f6c3b0d7195c65d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d190c5_50ddc721",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "nit: Can you add an experimental warning similar to make_injection to not depend on this because of the incrementality issue that soong_injection\u0027s product_variables doesn\u0027t have?\n\nAnd that this is currently used for the partition rule prototype, and more development is needed to consolidate product var handling.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "097f31d5553989071ba9dd8f6c3b0d7195c65d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8379ae5_590b3b69",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "nit: bug number",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 41
+      },
+      "revId": "097f31d5553989071ba9dd8f6c3b0d7195c65d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a1f4cc_5513b26a",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "What\u0027s with this comment block?\n\nOr add TODO with bug?",
+      "range": {
+        "startLine": 201,
+        "startChar": 3,
+        "endLine": 201,
+        "endChar": 32
+      },
+      "revId": "097f31d5553989071ba9dd8f6c3b0d7195c65d16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

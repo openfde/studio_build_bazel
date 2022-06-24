@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eb9e48_63fc3044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "90a3f5c5_3004495a",
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8141cc4_f4821ca4",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Any reason why? I was thinking of this as accepting any target with InstallableInfo.",
       "parentUuid": "c8141cc4_f4821ca4",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 8
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8383c9_bbe21036",
+        "filename": "examples/partitions/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "I was thinking of pre-grouping dep types to make the dep type -\u003e installation layout mapping simpler, but the partition_aspect implementation is superior to this.",
+      "parentUuid": "6e36acc5_bd71e30a",
       "range": {
         "startLine": 6,
         "startChar": 4,
@@ -177,6 +219,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cacd653_06488c42",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "Thanks!\n\n\u003e The apex internals are still concerned with where the apex gets installed, \n\nThat\u0027s not the case now, is it? The apex internals now just needs to provide a signed apex output file and metadata about the apex, and the partition aspect can take that and figure out where to put it in a partition. The apex rule no longer needs to know about partitions at all.",
+      "parentUuid": "7c604bc0_8089dc20",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 77
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc51b49d_04f92403",
@@ -214,6 +280,30 @@
       "side": 1,
       "message": "If an argument to `os.path.join` starts with a `/`, it will treat it as an absolute path, and discard all the arguments that came before it.\n\nIn theory I could instead just make sure that these paths don\u0027t start with a / in bazel, but there needs to be at least some kind of change to the script so that it never places files outside of the staging dir, even if it\u0027s input is malformed.",
       "parentUuid": "dc51b49d_04f92403",
+      "range": {
+        "startLine": 48,
+        "startChar": 65,
+        "endLine": 48,
+        "endChar": 83
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7d9fd2_5cfaf033",
+        "filename": "rules/apex/bazel_apexer_wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "Oh, I was asking about the situations/states where path_in_apex is an absolute path?",
+      "parentUuid": "dfb05d64_b4c905a4",
       "range": {
         "startLine": 48,
         "startChar": 65,
@@ -296,6 +386,30 @@
       "side": 1,
       "message": "This is largely handwritten. (A bunch of manual find+replacing) It may be possible to mk2rbc it in the future, but would require more work.\n\nSome things we\u0027d have to implement to autoconvert it:\n- having mk2rbc only run on a portion of the makefile instead of the whole thing\n- Implementing support for functions (mk2rbc doesn\u0027t support that currently)\n- Removing the init() function that mk2rbc always outputs currently\n\nIt also would probably not be the most idiomatic starlark when autoconverted, even at the API boundary, so that makes it less worthwhile to me.",
       "parentUuid": "720c7f87_86acd137",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "8e41496bd6b44c530b5ff617b5fa56e952ccdb63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c0b233_75e0f8da",
+        "filename": "rules/partitions/system_image.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-24T01:09:21Z",
+      "side": 1,
+      "message": "SGTM, let\u0027s refactor/automate if necessary as we go along then.",
+      "parentUuid": "85de0d88_28a6358b",
       "range": {
         "startLine": 45,
         "startChar": 0,
