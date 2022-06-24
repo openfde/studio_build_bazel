@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6711d7da_3b28867d",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-24T20:23:52Z",
+      "side": 1,
+      "message": "My recollection is that in some cases modules will have a direct dependency from one variant to another, but I\u0027d be surprised to find a dependency cycle from a module in a single variant to the module in the same variant. Were there any cases where there was a cycle from the same variant to itself?\n\ni ran into similar issues with https://android-review.googlesource.com/c/platform/build/bazel/+/2078207 -- these both seem to be doing similar graph traversal, it\u0027d be great if we could reuse logic between the two to build the module traversal...",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 57
+      },
+      "revId": "5352efc0351fe334959491f96857cbd0e9e69133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
