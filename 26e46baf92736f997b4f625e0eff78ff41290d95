@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa46ec9a_0ddf88a7",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-27T16:42:29Z",
+      "side": 1,
+      "message": "fyi for the future: we ran into some issues with include directories not including workspace information with the cc rules when the target was used as an external repo (http://b/230473999)",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "26e46baf92736f997b4f625e0eff78ff41290d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

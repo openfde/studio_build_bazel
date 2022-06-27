@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e00d1636_00957fb4",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-27T16:42:29Z",
+      "side": 1,
+      "message": "Some  what to indicate that the default is that the package directory will be specified as an include by default.\n\nAs is, there is no mechanism to specify that there _shouldn\u0027t_ be an include exported, is this a use case we need to support?",
+      "parentUuid": "3bb6d273_3ae3ede8",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3b6c44d_5c88e734",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 3

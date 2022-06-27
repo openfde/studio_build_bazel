@@ -811,6 +811,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f95ff805_89a3a202",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-27T16:42:29Z",
+      "side": 1,
+      "message": "\u003e \u003e It looks like the toolchain is entirely unused for cc_includes and create_ccinfo_for_includes, could we remove it?\n\u003e I think yes, but will this change in the future? IOW, I would not want Multi-tree API export becoming an impediment to other Roboleaf work\n\u003e \n\nI don\u0027t forsee this ever needing a toolchain\n\n\u003e \u003e Regardless, we should be able to still create a  CcInfo  which would be consistent with existing rules.\n\u003e By this, do you mean we should look at reusing `CcInfo` here and not create a custom provider? \n\u003e I think after the decision to not use split transitions, the delta is the `arch` property which is present in the custom `CcApiHeaderInfo` but not in `CcInfo` provider\n\nAt some point in the Bazel implementation we\u0027ll need to turn the information into `CcInfo` providers, using that structure throughout would be straightforward. To handle the delta of `arch`, we could embed the `CcInfo` in `CcApiHeaderInfo`. For consistency this would be nice, but we can defer this if necessary.",
+      "parentUuid": "91eb5d72_59f910fc",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8495c961_ab21f7e6",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 1
