@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c81a7c20_2922c353",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-27T18:16:35Z",
+      "side": 1,
+      "message": "\u003e As is, there is no mechanism to specify that there _shouldn\u0027t_ be an include exported, is this a use case we need to support?\nI am sorry I do not fully understand this. Can you give an example of this use case?\n\nMy understanding is that `cc_api_contribution` has a single use case - providing metadata for exporting files. An empty `include_dir` Bazel target still means we are exporting files; the current bazel package (actually a copy of it in multi-tree out/) will become the -I parameter in consuming inner trees",
+      "parentUuid": "e00d1636_00957fb4",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3b6c44d_5c88e734",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 3

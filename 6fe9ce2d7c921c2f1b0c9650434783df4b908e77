@@ -833,6 +833,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f12e322_01d018bd",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-27T18:16:35Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t forsee this ever needing a toolchain\nAck. I have created aosp/2137153 to remove the toolchain.\n\nIn the absence of a Multi-tree CI, I would like to defer refactoring _cc_info into a separate file for now.\n\n\u003e At some point in the Bazel implementation we\u0027ll need to turn the information into  CcInfo  providers, using that structure throughout would be straightforward. To handle the delta of  arch , we could embed the  CcInfo  in  CcApiHeaderInfo . For consistency this would be nice, but we can defer this if necessary.\nThat makes sense. I would like to propose that we defer this for now. I have created b/237292463 to track this",
+      "parentUuid": "f95ff805_89a3a202",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 1
+      },
+      "revId": "6fe9ce2d7c921c2f1b0c9650434783df4b908e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8495c961_ab21f7e6",
