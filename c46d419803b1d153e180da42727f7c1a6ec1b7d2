@@ -70,6 +70,30 @@
       },
       "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "365ebbdc_8a2572d5",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2022-06-28T01:30:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fb8eb32_4c6593d9",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
