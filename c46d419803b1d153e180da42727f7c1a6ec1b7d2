@@ -46,6 +46,30 @@
       },
       "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb8eb32_4c6593d9",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T01:23:34Z",
+      "side": 1,
+      "message": "```\nimport_common_external_repositories(\n    bazel_skylib \u003d True,\n    io_abseil_py \u003d True,\n)\n\nload(\"@bazel_skylib//:workspace.bzl\", \"bazel_skylib_workspace\")\n\nbazel_skylib_workspace()\n\nlocal_repository(\n    name \u003d \"rules_cc\",\n    path \u003d \"build/bazel/rules_cc\",\n)\n\n...\n```",
+      "parentUuid": "40fa932b_8788438b",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
