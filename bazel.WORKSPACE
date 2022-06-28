@@ -1,3 +1,4 @@
+load("//build/bazel_common_rules/workspace:external.bzl", "import_common_external_repositories")
 load("//build/bazel/rules:soong_injection.bzl", "soong_injection_repository")
 load("//build/bazel/rules:make_injection.bzl", "make_injection_repository")
 
@@ -38,14 +39,11 @@ make_injection_repository(
     ],
 )
 
+import_common_external_repositories()
+
 local_repository(
     name = "rules_cc",
     path = "build/bazel/rules_cc",
-)
-
-local_repository(
-    name = "bazel_skylib",
-    path = "external/bazel-skylib",
 )
 
 local_repository(
