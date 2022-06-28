@@ -22,6 +22,23 @@
       },
       "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0cc015_6f4b3d73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T23:18:48Z",
+      "side": 1,
+      "message": "why not use --bazelrc\u003d/dev/null?",
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
