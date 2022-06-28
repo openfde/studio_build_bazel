@@ -50,6 +50,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16784778_712a22aa",
+        "filename": "rules/java/aidl_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-28T18:17:26Z",
+      "side": 1,
+      "message": "Made private for now until we figure out how to test.",
+      "parentUuid": "5597d9d7_fb6c631a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89bf8c71_daf9f247",
+        "filename": "rules/java/aidl_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-28T18:17:26Z",
+      "side": 1,
+      "message": "Made private for now until we figure out how to test.",
+      "parentUuid": "5597d9d7_fb6c631a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 20
+      },
+      "revId": "c3640f98ca92d8d1fc0fbe0f1dbc6092d70ebe9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49f95d03_d782fcd9",
         "filename": "rules/java/aidl_library.bzl",
         "patchSetId": 4
