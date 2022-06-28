@@ -22,6 +22,30 @@
       },
       "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fa932b_8788438b",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2022-06-28T01:20:14Z",
+      "side": 1,
+      "message": "Sure I can add the parameters.\n\nWhat do you mean by \"move the bazel_skylib initialization statement right next to this.\"?",
+      "parentUuid": "be28c4d6_03dcbac5",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
