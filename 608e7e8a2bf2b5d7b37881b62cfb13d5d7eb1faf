@@ -81,6 +81,24 @@
       "parentUuid": "4a0cc015_6f4b3d73",
       "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5672b5c_5693af77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-28T23:47:43Z",
+      "side": 1,
+      "message": "I think using /dev/null will require relaxing this file existence check https://source.corp.google.com/android/build/bazel/bazel.sh;l\u003d160-165\n\nCan we do that? I agree that using /dev/null here is cleaner since we do not need to check in an empty file, but I am not sure if there are any workflows that rely on ANDROID_BAZEL_PATH being an actual file",
+      "parentUuid": "d4ee5f36_d02f2380",
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
