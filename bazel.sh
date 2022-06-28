@@ -131,8 +131,14 @@ EOF
 
 case "x${ANDROID_BAZELRC_PATH}" in
     x)
-        # Path not provided, use default.
+      # Path not provided, use default.
+      if [[ "${STANDALONE_BAZEL}" =~ ^(true|TRUE|1)$ ]]; then
+        # Standalone bazel has its own (empty) bazelrc file
+        # This is necessary since some configs in common.bazelrc depends on soong_injection
+        ANDROID_BAZELRC_PATH="${TOP}/build/bazel/standalone.bazelrc"
+      else
         ANDROID_BAZELRC_PATH="${TOP}/build/bazel"
+      fi
         ;;
     x/*)
         # Absolute path, take it as-is.
