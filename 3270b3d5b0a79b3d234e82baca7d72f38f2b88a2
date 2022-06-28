@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3e9cad_a4958337",
+        "filename": "rules/apis/api_domain_contribution_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T11:07:57Z",
+      "side": 1,
+      "message": "nit: it would be great to be more generous with linebreaks in this whole file for readability",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "3270b3d5b0a79b3d234e82baca7d72f38f2b88a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
