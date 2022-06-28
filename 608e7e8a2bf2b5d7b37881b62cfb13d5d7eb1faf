@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf3e981_f1d3e9e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-28T22:32:32Z",
+      "side": 1,
+      "message": "Are there other alternatives that do not have such limitations?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
