@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2645533e_0833bcc3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T23:24:20Z",
+      "side": 1,
+      "message": "I agree with STANDALONE_BAZEL not relying on the Roboleaf bazelrc in general.\n\nbazelrcs can also import other bazelrcs, so you can use that to share/split configs in the future.",
+      "parentUuid": "5bf3e981_f1d3e9e9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a0cc015_6f4b3d73",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-06-28T23:18:48Z",
       "side": 1,
       "message": "why not use --bazelrc\u003d/dev/null?",
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ee5f36_d02f2380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T23:24:20Z",
+      "side": 1,
+      "message": "(unresolved)",
+      "parentUuid": "4a0cc015_6f4b3d73",
       "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
