@@ -39,19 +39,21 @@ product_config(
 )
 # ! WARNING ! WARNING ! WARNING !
 
+load("//build/bazel_common_rules/workspace:external.bzl", "import_external_repositories")
+
+import_external_repositories()
+
+load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
+
+bazel_skylib_workspace(
+    bazel_skylib = True,
+    io_abseil_py = True,
+)
+
 local_repository(
     name = "rules_cc",
     path = "build/bazel/rules_cc",
 )
-
-local_repository(
-    name = "bazel_skylib",
-    path = "external/bazel-skylib",
-)
-
-load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
-
-bazel_skylib_workspace()
 
 local_repository(
     name = "rules_android",
