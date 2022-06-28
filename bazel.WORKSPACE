@@ -1,3 +1,4 @@
+load("//build/bazel_common_rules/workspace:external.bzl", "import_external_repositories")
 # This repository provides files that Soong emits during bp2build (other than
 # converted BUILD files), mostly .bzl files containing constants to support the
 # converted BUILD files.
@@ -39,19 +40,19 @@ product_config(
 )
 # ! WARNING ! WARNING ! WARNING !
 
+import_external_repositories()
+
 local_repository(
     name = "rules_cc",
     path = "build/bazel/rules_cc",
 )
 
-local_repository(
-    name = "bazel_skylib",
-    path = "external/bazel-skylib",
-)
-
 load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
-bazel_skylib_workspace()
+bazel_skylib_workspace(
+    bazel_skylib = True,
+    io_abseil_py = True,
+)
 
 local_repository(
     name = "rules_android",
