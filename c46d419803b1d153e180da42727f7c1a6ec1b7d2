@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be28c4d6_03dcbac5",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-28T01:15:28Z",
+      "side": 1,
+      "message": "can you parameterize this with the names of the repos, so it\u0027s easy to manage what\u0027s being loaded? e.g.\n\n```\nimport_common_external_repositories(\n    bazel_skylib \u003d True,\n    io_abseil_py \u003d True,\n)\n```\n\nand then move the bazel_skylib initialization statement right next to this.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c46d419803b1d153e180da42727f7c1a6ec1b7d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
