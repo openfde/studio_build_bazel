@@ -131,8 +131,14 @@ EOF
 
 case "x${ANDROID_BAZELRC_PATH}" in
     x)
-        # Path not provided, use default.
+      # Path not provided, use default.
+      if [[ "${STANDALONE_BAZEL}" =~ ^(true|TRUE|1)$ ]]; then
+        # Standalone bazel uses the empty /dev/null bazelrc
+        # This is necessary since some configs in common.bazelrc depend on soong_injection
+        ANDROID_BAZELRC_PATH=/dev/null
+      else
         ANDROID_BAZELRC_PATH="${TOP}/build/bazel"
+      fi
         ;;
     x/*)
         # Absolute path, take it as-is.
@@ -157,7 +163,7 @@ else
     exit 1
 fi
 
-if [ -n "$ANDROID_BAZELRC_PATH" -a -f "$ANDROID_BAZELRC_PATH" ]; then
+if [ "$ANDROID_BAZELRC_PATH" == "/dev/null" ] || [ -n "$ANDROID_BAZELRC_PATH" -a -f "$ANDROID_BAZELRC_PATH" ]; then
     export ANDROID_BAZELRC_PATH
 else
     >&2 echo "Couldn't locate bazelrc file for Bazel"
