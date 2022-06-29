@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17193403_6e531d9d",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-29T17:37:19Z",
+      "side": 1,
+      "message": "discussed offline between Liz, Sam and myself: the current setup wouldn\u0027t prevent someone from adding a headers-only lib to a deps attribute, which could potentially lead to an obscure bazel crash due to no output from the aidl compiler (in the case of building a java aidl library with unstructured parcelables only).\nThis is because there is no way to know if a dep is headers only or not since we put all .aidl files under \"srcs\" either way.\nWe discussed adding a \"is_header\" boolean attribute (akin to java\u0027s neverlink) that would be passed up via the AidlGenInfo provider, but instead Liz proposed adding a \"hdrs\" field that will point the aidl files that are used as headers only. This has the added benefit of allowing a combinations of srcs and hdrs in a single library, though we don\u0027t have a usecase for this today. We\u0027re leaning towards the latter.\nWe can then do away with the \"includes\" attribute entirely and use deps for everything, as the aspect can figure out what\u0027s a header vs a source based on the new attribute",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "8a5ed4621a92b6c5456416b1b3d1d243129719ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
