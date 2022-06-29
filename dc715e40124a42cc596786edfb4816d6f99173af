@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64cf0f6_3d3b7ab1",
+        "filename": "bazel.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-06-29T02:01:41Z",
+      "side": 1,
+      "message": "nit: dedupe this somehow with line 184?",
+      "range": {
+        "startLine": 135,
+        "startChar": 9,
+        "endLine": 135,
+        "endChar": 55
+      },
+      "revId": "dc715e40124a42cc596786edfb4816d6f99173af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
