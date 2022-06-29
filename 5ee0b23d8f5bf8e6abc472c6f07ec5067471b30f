@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9838f44a_427a25a1",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-29T01:07:41Z",
+      "side": 1,
+      "message": "I am going to resolve this for now, and we can improve the documentation later. This is the the first commit after all, and I think there will be plenty of opportunities to improve upon this",
+      "parentUuid": "c81a7c20_2922c353",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "5ee0b23d8f5bf8e6abc472c6f07ec5067471b30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b6c44d_5c88e734",
