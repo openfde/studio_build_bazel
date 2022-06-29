@@ -117,6 +117,24 @@
       "parentUuid": "c5672b5c_5693af77",
       "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe6ef99_c7c20a62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-06-29T01:28:04Z",
+      "side": 1,
+      "message": "Done, thanks Jin",
+      "parentUuid": "775ca4ed_6f7bce19",
+      "revId": "608e7e8a2bf2b5d7b37881b62cfb13d5d7eb1faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
