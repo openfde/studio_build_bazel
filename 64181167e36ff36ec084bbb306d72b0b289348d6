@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047bafe5_81a28aab",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-29T21:03:59Z",
+      "side": 1,
+      "message": "since this is turning out to be a combination of srcs and hdrs maybe we can call it something else? maybe transitive_aidl_files, though I don\u0027t love it",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "64181167e36ff36ec084bbb306d72b0b289348d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
