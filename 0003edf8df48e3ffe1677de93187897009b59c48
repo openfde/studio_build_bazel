@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54505cce_0d220a55",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-06-30T17:59:38Z",
+      "side": 1,
+      "message": "Are we sure we want this file to be statically named?",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe60878_20b594c7",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-06-30T17:59:38Z",
+      "side": 1,
+      "message": "I would recommend splitting this into two tests: One for verifying the action fields/output file, and one for verifying the command. See go/roboleaf-testing#what-to-test for more guidance.",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab2cf10_a0734630",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-06-30T17:59:38Z",
+      "side": 1,
+      "message": "function names in this file don\u0027t quite follow the guidance at go/roboleaf-testing.",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
