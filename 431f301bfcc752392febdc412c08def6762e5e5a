@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c4ab1c_2becd03a",
+        "filename": "rules/cc/cc_hidl_library_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "you might be able to use skylib paths.replace_extension here and other places (https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L240)",
+      "range": {
+        "startLine": 77,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 83
+      },
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac230d35_6c32314c",
+        "filename": "rules/cc/cc_hidl_library_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "can we make this explicit instead of having so much logic here? https://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

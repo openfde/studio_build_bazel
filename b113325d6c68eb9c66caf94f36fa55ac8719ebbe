@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d06f85f4_b3510fb9",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "Are these separate targets to match the graph structure in Soong?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e391ff_1b1a3894",
+        "filename": "rules/hidl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "can you add the copyright header here as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989cf093_6c2eef56",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "is this naming scheme to match Soong as well?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a08130_9185eddd",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "nit: There\u0027s a shorthand for this in the [ctx](https://docs.bazel.build/versions/main/skylark/lib/ctx.html#file): `ctx.file.root_interface_file`",
+      "range": {
+        "startLine": 30,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b678f4_22931a29",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "can you add a test about the transitive rotos as well?",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88537f3c_a23915e4",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "can you add a comment about this?\n\nSince it looks like you\u0027re getting the dirname, you could check out:\n* skylib [paths](http://go/gh/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl)\n* getting dirname directly from the file (https://docs.bazel.build/versions/main/skylark/lib/File.html#dirname)",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 98
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082afb47_211eca00",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "throughout, can you add more documentation?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e65367e_3e551d79",
+        "filename": "rules/hidl/hidl_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "rather than hard-coding this you can also consider using [`ctx.build_file_path`](https://docs.bazel.build/versions/main/skylark/lib/ctx.html#build_file_path)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6aa158_7b0198dd",
+        "filename": "rules/hidl/hidl_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "nit: in a test we want to tag the targets as \"manual\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 5
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3751f18_d9d37c64",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-06-30T14:50:19Z",
+      "side": 1,
+      "message": "can you add a comment about the `I` here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 19,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
