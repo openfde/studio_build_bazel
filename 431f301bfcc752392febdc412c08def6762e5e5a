@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee103d57_22f7b795",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "Can add a set of allowed languages here:\n```\n\"language\": attr.string(\n    mandatory \u003d True,\n    values \u003d [\"cc\", \"cpp\", etc.]\n),\n```\n(not sure what the actual languages are here).",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856cedab_f6b17833",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "Why do we return in this case? I assume we still want the codegen targets above? Maybe could add a comment?",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94c4ab1c_2becd03a",
         "filename": "rules/cc/cc_hidl_library_test.bzl",
         "patchSetId": 6
@@ -43,6 +77,74 @@
         "endLine": 80,
         "endChar": 52
       },
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73da33ae_53ac0a96",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "I ended up getting rid of the `_interface` suffix in AIDL because it was mainly used to differentiate module types at runtime in Soong, but for AIDL, we did not run into this problem in Bazel. Could we also leave it out here too?",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b4bd788_88ff5a13",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "What is `root` in this case? It seems like it is used as a bazel label (or at least just the package label), but the attr type is string?",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9b6dfd_f22e960a",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "Why only take the 0 element here? Wouldn\u0027t the `hidl_info.transitive_root_interface_files` list contain potentially many `root_interface_files`, and I thought that the ordering of a depset isn\u0027t necessarily deterministic.",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f6e2d7_8e434a6b",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-06-30T15:59:56Z",
+      "side": 1,
+      "message": "nit: I doubt that there is a performance advantage to specifying `transitive` here, but from a reader\u0027s perspective I wonder if there a reason that the `hidl_info.transitive_srcs` and `root_interface_files` are `direct` and not `transitive`?",
       "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
