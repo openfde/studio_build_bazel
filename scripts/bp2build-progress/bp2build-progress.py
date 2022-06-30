@@ -34,7 +34,6 @@ import collections
 import datetime
 import dependency_analysis
 import os.path
-import queue
 import subprocess
 import sys
 
@@ -211,6 +210,10 @@ def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
         kind=module["Type"],
         dirname=os.path.dirname(module["Blueprint"]))
     module_adjacency_list[module_info].update(deps_names)
+    # account for transitive deps
+    for dep in deps_names:
+      module_adjacency_list[module_info].update(
+          module_adjacency_list.get(dep, set()))
 
   dependency_analysis.module_graph_from_json(module_graph, ignore_by_name,
                                              filter_by_name,
@@ -238,7 +241,7 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
   name_with_variant_to_name = dict()
 
   module_graph_map = dict()
-  q = queue.Queue()
+  top_level_module_with_variants = set()
 
   for module in module_graph:
     ignore = False
@@ -271,7 +274,7 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
       ignored.add(name_with_variant)
     else:
       if name == top_level_module:
-        q.put(name_with_variant)
+        top_level_module_with_variants.add(name_with_variant)
       name_with_variant_to_name.setdefault(name_with_variant, name)
       name_to_info.setdefault(
           name,
@@ -285,18 +288,22 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
   # An adjacency list for all modules in the transitive closure, excluding ignored modules.
   module_adjacency_list = {}
   visited = set()
-  while not q.empty():
-    name_with_variant = q.get()
+
+  def queryview_module_graph_post_traversal(name_with_variant):
     module = module_graph_map[name_with_variant]
     if module.tag != "rule":
-      continue
+      return
+    if name_with_variant in ignored or name_with_variant in visited:
+      return
     visited.add(name_with_variant)
-    if name_with_variant in ignored:
-      continue
 
     name = name_with_variant_to_name[name_with_variant]
     module_info = name_to_info[name]
+
     module_adjacency_list.setdefault(module_info, set())
+
+    deps = set()
+
     for attr in module:
       if attr.tag != "rule-input":
         continue
@@ -305,9 +312,18 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
         continue
       dep_name = name_with_variant_to_name[dep_name_with_variant]
       if dep_name_with_variant not in visited:
-        q.put(dep_name_with_variant)
+        queryview_module_graph_post_traversal(dep_name_with_variant)
       if name != dep_name:
-        module_adjacency_list[module_info].add(dep_name)
+        deps.add(dep_name)
+
+    module_adjacency_list[module_info].update(deps)
+    for dep_name in deps:
+      dep_module_info = name_to_info[dep_name]
+      module_adjacency_list[module_info].update(
+          module_adjacency_list.get(dep_module_info, set()))
+
+  for name_with_variant in top_level_module_with_variants:
+    queryview_module_graph_post_traversal(name_with_variant)
 
   return module_adjacency_list
 
