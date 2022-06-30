@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "334e77f8_b8cfabd6",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-06-30T19:11:41Z",
+      "side": 1,
+      "message": "Agreed, I believe in Soong there is no uniqueness concern because this is output in a module-specific directory (https://cs.android.com/android/platform/superproject/+/master:build/soong/linkerconfig/linkerconfig.go;l\u003d89;drc\u003d8a195897d162e1392e8cb661a8e049d87e72eb92 -\u003e https://cs.android.com/android/platform/superproject/+/master:build/soong/android/paths.go;l\u003d1517;drc\u003d2d23d543ca57a5e1359498b7d30dfd2c8e6e5aaf -\u003e https://cs.android.com/android/platform/superproject/+/master:build/soong/android/paths.go;l\u003d1471;drc\u003d2d23d543ca57a5e1359498b7d30dfd2c8e6e5aaf) but in Bazel this would only be a package-specific directory (https://docs.bazel.build/versions/main/skylark/lib/actions.html#declare_file)... adding the target name should fix this",
+      "parentUuid": "54505cce_0d220a55",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fe60878_20b594c7",
         "filename": "rules/linker_config_test.bzl",
         "patchSetId": 5
