@@ -33,6 +33,24 @@
       "message": "Correct me if I\u0027m wrong, but it seems like the strategy here is to create a testing rule that calls the actual utility methods and tests it with an analysistest? Interesting approach, but I think it might be worth looking into using the `skylib:unittest.unittest` framework as this is what it\u0027s designed for. If you do, please document how you did it. If not, make sure the all the function names conform to the conventions set in go/roboleaf-testing.",
       "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd1db09_21ad239e",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-01T18:02:40Z",
+      "side": 1,
+      "message": "unfortunately, unit tests don\u0027t support testing select statements as they aren\u0027t iterable the way a list is, we have to actually evaluate the select statements as part of a rule.",
+      "parentUuid": "cf3a865b_6cb7d078",
+      "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
