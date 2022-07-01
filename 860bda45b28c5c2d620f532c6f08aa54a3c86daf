@@ -16,6 +16,24 @@
       "message": "As mentioned on your other CL in this topic, I don\u0027t think this belongs under linux-x86_64 specifically, as the contents are platform-independent",
       "revId": "860bda45b28c5c2d620f532c6f08aa54a3c86daf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce9f903_9272efe8",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-01T20:47:33Z",
+      "side": 1,
+      "message": "Created prebuilts/bazel/common and moved platform-independent prebuilts there.",
+      "parentUuid": "fc39c0f1_4ba2dbc2",
+      "revId": "860bda45b28c5c2d620f532c6f08aa54a3c86daf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
