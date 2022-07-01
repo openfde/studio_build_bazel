@@ -16,6 +16,23 @@
       "message": "I ran buildifier on the ones I changed significantly, it likely makes sense to do a bulk run of buildifier on the rest of our .bzl files independently so it\u0027s easier to review",
       "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3a865b_6cb7d078",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-01T17:13:13Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, but it seems like the strategy here is to create a testing rule that calls the actual utility methods and tests it with an analysistest? Interesting approach, but I think it might be worth looking into using the `skylib:unittest.unittest` framework as this is what it\u0027s designed for. If you do, please document how you did it. If not, make sure the all the function names conform to the conventions set in go/roboleaf-testing.",
+      "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
