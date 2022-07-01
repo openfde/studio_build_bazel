@@ -22,6 +22,30 @@
       },
       "revId": "7c15a10001c541c53d9f15735773e7fb728317ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f69b81_0fc66342",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-01T00:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c8ef785_927a28ac",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "7c15a10001c541c53d9f15735773e7fb728317ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
