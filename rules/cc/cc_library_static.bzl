@@ -68,7 +68,8 @@ def cc_library_static(
         sdk_version = "",
         min_sdk_version = "",
         use_version_lib = False,
-        tags = []):
+        tags = [],
+        native_coverage = False):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
@@ -107,6 +108,18 @@ def cc_library_static(
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
+
+    if native_coverage:
+        toolchain_features += select({
+            "//build/bazel/rules/cc:android_coverage_lib_flag": ["android_coverage_lib"],
+            "//conditions:default": [],
+        })
+
+        # TODO(b/233660582): deal with the cases where the default lib shouldn't be used
+        whole_archive_deps = whole_archive_deps + select({
+            "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
+            "//conditions:default": [],
+        })
 
     _cc_includes(
         name = exports_name,
@@ -148,14 +161,13 @@ def cc_library_static(
 
     # TODO(b/231574899): restructure this to handle other images
     copts += select({
-      "//build/bazel/rules/apex:non_apex": [],
-      "//conditions:default": [
-          "-D__ANDROID_APEX__",
-          # TODO(b/231322772): sdk_version/min_sdk_version if not finalized
-          "-D__ANDROID_APEX_MIN_SDK_VERSION__=10000",
-      ],
+        "//build/bazel/rules/apex:non_apex": [],
+        "//conditions:default": [
+            "-D__ANDROID_APEX__",
+            # TODO(b/231322772): sdk_version/min_sdk_version if not finalized
+            "-D__ANDROID_APEX_MIN_SDK_VERSION__=10000",
+        ],
     })
-
 
     native.cc_library(
         name = cpp_name,
