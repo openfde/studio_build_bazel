@@ -125,6 +125,7 @@ def cc_binary(
         target_compatible_with = target_compatible_with,
         use_version_lib = use_version_lib,
         tags = ["manual"],
+        native_coverage = True,
     )
 
     binary_dynamic_deps = add_lists_defaulting_to_none(

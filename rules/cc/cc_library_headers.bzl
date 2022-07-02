@@ -42,5 +42,6 @@ def cc_library_headers(
         stl = "none",
         sdk_version = sdk_version,
         min_sdk_version = min_sdk_version,
+        native_coverage = False,
         **kwargs
     )

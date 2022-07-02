@@ -100,6 +100,17 @@ def cc_library_shared(
             "-sdk_version_default",
         ]
 
+    native_coverage = True
+    if native_coverage:
+        features = features + select({
+            "//build/bazel/rules/cc:android_coverage_lib_flag": ["android_coverage_lib"],
+            "//conditions:default": [],
+        })
+        implementation_deps = implementation_deps + select({
+            "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
+            "//conditions:default": [],
+        })
+
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
     # the static-variant srcs are different than the shared-variant srcs.
@@ -131,6 +142,7 @@ def cc_library_shared(
         use_version_lib = use_version_lib,
         target_compatible_with = target_compatible_with,
         tags = ["manual"],
+        native_coverage = False,
     )
 
     stl_static, stl_shared = shared_stl_deps(stl)

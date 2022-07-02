@@ -13,8 +13,20 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:selects.bzl", "selects")
+
 load(":flex_test.bzl", "flex_test_suite")
 load(":cc_binary_test.bzl", "cc_binary_test_suite")
+
+config_setting(
+    name = "coverage_lib_flag",
+    values = { "collect_code_coverage": "True" }
+)
+
+selects.config_setting_group(
+    name = "android_coverage_lib_flag",
+    match_all = [":coverage_lib_flag", "//build/bazel/platforms/os:android_config_setting"],
+)
 
 flex_test_suite(name = "flex_tests")
 cc_binary_test_suite(name = "cc_binary_tests")
