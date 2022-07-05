@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025e1b68_dc304060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-05T05:54:30Z",
+      "side": 1,
+      "message": "Could use some tests. It\u0027s getting quite complex to visualize the control/data flow in my head.",
+      "revId": "ca78f30272045ecc40fb73321a3cd01c3d7f7a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "840da5a4_89254dde",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-05T05:54:30Z",
+      "side": 1,
+      "message": "This has an implicit dependency on module_graph_from_json being post-order, right? Can you add a comment to indicate it as such (or make it obvious by renaming/refactoring module_graph_from_json with that information at the callsite)",
+      "range": {
+        "startLine": 213,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 33
+      },
+      "revId": "ca78f30272045ecc40fb73321a3cd01c3d7f7a87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
