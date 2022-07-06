@@ -3,6 +3,172 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9764fe41_f68d76a2",
+        "filename": "rules/aidl/BUILD",
+        "patchSetId": 16
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Would you mind updating the CL description with how to run these tests in the `Test` tag?",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e649a966_7564274d",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Nit: Can we have doc comments for these attributes? It\u0027d be helpful to know the differences between them from the API perspective.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11f2bde_667a7a14",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Looking at the code, it seems to imply `mandatory` is explicitly set to `False` while implicitly being set (default) to `True` in other attributes (`srcs`, `hdrs`).\n\nhttps://bazel.build/rules/lib/attr#parameters_5. `mandatory` is already defaulted to `False` so we don\u0027t need to set it.\n\nIf we want to be more explicit, I think we should specify it for `srcs` and `hdrs` as well.",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6798604_0dd5df6e",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Nit: Is it more accurate to name this function `generate_aidl_bindings` to better describe what this function is actually doing under the hood?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb20bf88_3a794111",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Nit: Should it be either `AidlGenInfo` or `List[AidlGenInfo]`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b1c5bc_81543c35",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Do we use this yet? If not, should we also remove this code path and add a TODO to address it later?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1c48ee_a559161a",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "The caller of this function is from a single target, which should only returns one AidlGenInfo. Instead of accepting `[AidlGenInfo]` which always is always an array of 1 element, can we just accept `AidlGenInfo`?\n\nIf we decide to fix this, [this line from other CL](https://android.googlesource.com/platform/build/bazel/+/refs/changes/60/2100760/16/rules/java/aidl_library.bzl#22) will become\n\n```\naidl_gen_java_files \u003d aidl_file_utils.generate_aidl_actions(ctx, \"java\", target[AidlGenInfo])\n```\n\nThoughts?",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87953ce_85e9239b",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "Given that we `fail` when `lang` isn\u0027t `java`/`rust` at line 137, this code block is dead. \n\nWhen will this be useful? Am I misunderstanding anything?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 53
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d13e559_f349e18d",
         "filename": "rules/aidl/library_test.bzl",
         "patchSetId": 16
@@ -14,6 +180,41 @@
       "writtenOn": "2022-07-06T18:50:07Z",
       "side": 1,
       "message": "@tradical, @vinhdaitran: slightly different pattern here for reusing the same collection of targets for multiple tests",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e18e62e_f674f9c9",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "I\u0027m fine with this approach if this works for you.\n\nI also want to propose another approach to avoid having to redeclare the test names twice (once at `name` argument and once at `return`. Basically, we can make have a macro to generate the targets separately and reuse the macro for each test.\n\n```\nTEST_BASE_NAME \u003d \"transitive_srcs_contains_direct_and_transitive_srcs\"\n// other variables\n\ndef _generate_test_targets():\n  aidl_library(\n    name \u003d test_base_name\n    deps \u003d [\":\" + aidl_dep1]\n  )\n  aidl_library(\n    name \u003d aidl_dep1\n    deps \u003d [\":\" + aidl_dep2, \":\" + aidl_dep3]\n  )\n  aidl_library(\n    name \u003d aidl_dep2\n  )\n  aidl_library(\n    name \u003d aidl_dep3\n  )\n  \ndef _test_hdrs_are_only_in_transitive_srcs():\n  test_name \u003d \"hdrs_are_only_in_transitive_srcs\"\n  _generate_test_targets()\n  hdrs_are_only_in_transitive_srcs_test(\n    name \u003d test_name\n    target_under_test \u003d TEST_BASE_NAME\n  )\n  return test_name\n\ndef _test_empty_srcs_aggregates_deps():\n  test_name \u003d \"empty_srcs_aggregates_deps\"\n  _generate_test_targets()\n  empty_srcs_aggregates_deps_test(\n    name \u003d test_name\n    target_under_test \u003d ...\n  )\n  return test_name\n```\n\nI\u0027ll leave it up to you.",
+      "parentUuid": "3d13e559_f349e18d",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbe3c3b_9ef67c2f",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T22:05:44Z",
+      "side": 1,
+      "message": "If we decide to keep the tests as is, we can [this pattern](https://source.corp.google.com/piper///depot/google3/third_party/bazel_rules/rules_kotlin/tests/analysis/android_library_test.bzl;l\u003d1042;bpv\u003d1;bpt\u003d1?q\u003dfile:%5C.bzl%20%20analysistest\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental) to get the test names.\n\n```\nnative.test_suite(\n  name \u003d name,\n  tests \u003d _test_include_dirs_transitivity() + _test_transitive_srcs_contains_direct_and_transitive_srcs(),\n)\n```\n\nwith this approach, we don\u0027t need to declare `tests` variable and the for loops.",
       "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
