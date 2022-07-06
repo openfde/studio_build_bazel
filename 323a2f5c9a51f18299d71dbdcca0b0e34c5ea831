@@ -16,6 +16,24 @@
       "message": "how did you test this btw?",
       "revId": "323a2f5c9a51f18299d71dbdcca0b0e34c5ea831",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec74140_382dc9b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-06T15:53:21Z",
+      "side": 1,
+      "message": "I just re-ran the go/roboleaf-difftool commands and checked that the flag was now there. Updated commit message to reflect that.",
+      "parentUuid": "8a54aabd_cbd7382a",
+      "revId": "323a2f5c9a51f18299d71dbdcca0b0e34c5ea831",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
