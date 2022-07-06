@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d13e559_f349e18d",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-06T18:50:07Z",
+      "side": 1,
+      "message": "@tradical, @vinhdaitran: slightly different pattern here for reusing the same collection of targets for multiple tests",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
