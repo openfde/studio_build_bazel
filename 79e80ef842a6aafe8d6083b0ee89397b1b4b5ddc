@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84029f28_08208912",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-06T23:38:08Z",
+      "side": 1,
+      "message": "Just a question. Is there any reason we default to `[1]` here?\n\nSince we don\u0027t support unversioned aidl_interface yet, can we add a build error when `versions` isn\u0027t provided?\n\nWithout an intention, I find it odd to default to a particular version especially when we\u0027ll eventually need to support unversioned aidl interface later.\n\nWDYT?",
+      "revId": "79e80ef842a6aafe8d6083b0ee89397b1b4b5ddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
