@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a655ce52_e83deee8",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee103d57_22f7b795",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856cedab_f6b17833",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d67c51b_be4390a0",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "added comments",
+      "parentUuid": "856cedab_f6b17833",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c4ab1c_2becd03a",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "you might be able to use skylib paths.replace_extension here and other places (https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L240)",
+      "range": {
+        "startLine": 77,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 83
+      },
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afd9bf1_3d11b467",
+        "filename": "rules/cc/cc_hidl_library_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c4ab1c_2becd03a",
       "range": {
         "startLine": 77,
         "startChar": 54,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5078341_3ae680d0",
+        "filename": "rules/cc/cc_hidl_library_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac230d35_6c32314c",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 52
+      },
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73da33ae_53ac0a96",
@@ -94,6 +178,24 @@
       "writtenOn": "2022-06-30T15:59:56Z",
       "side": 1,
       "message": "I ended up getting rid of the `_interface` suffix in AIDL because it was mainly used to differentiate module types at runtime in Soong, but for AIDL, we did not run into this problem in Bazel. Could we also leave it out here too?",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670a163d_a3de9cf4",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "yes, this follows the naming pattern in soong, but even in bazel you can\u0027t have two targets with the same name right? the cc library will take the default name such as android.hardware.nfc@1.0, so the hidl_library target has to have a different name.",
+      "parentUuid": "73da33ae_53ac0a96",
       "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -117,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86f23b97_84b081b1",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "a root is something like android.hardware which should be the root for all interfaces in the format of android.hardware.*@*, it is not a label but just a string. The other related attr is root_interfaces_file which is a label. The pair is needed by hidl-gen to verify the interfaces (the ones defined in .hal files) specified in the hidl_library match the ones listed in the root_interfaces_file.",
+      "parentUuid": "8b4bd788_88ff5a13",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed9b6dfd_f22e960a",
         "filename": "rules/hidl_file_utils.bzl",
         "patchSetId": 6
@@ -128,6 +248,24 @@
       "writtenOn": "2022-06-30T15:59:56Z",
       "side": 1,
       "message": "Why only take the 0 element here? Wouldn\u0027t the `hidl_info.transitive_root_interface_files` list contain potentially many `root_interface_files`, and I thought that the ordering of a depset isn\u0027t necessarily deterministic.",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f78339a_09b16a3e",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "root_interface is a label attribute that allow single file, so there is only one file. I changed the hidl_library to store ctx.file.root_interface_file instead as hinted by Liz in another comment to simplify it a bit.",
+      "parentUuid": "ed9b6dfd_f22e960a",
       "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -145,6 +283,24 @@
       "writtenOn": "2022-06-30T15:59:56Z",
       "side": 1,
       "message": "nit: I doubt that there is a performance advantage to specifying `transitive` here, but from a reader\u0027s perspective I wonder if there a reason that the `hidl_info.transitive_srcs` and `root_interface_files` are `direct` and not `transitive`?",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cabe4cc5_0836eae1",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "made them transitive, actually this eliminates the need to create root_interface_files",
+      "parentUuid": "80f6e2d7_8e434a6b",
       "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac424cdf_a278dd17",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "yes, something like \"android.hidl.manager@1.0_genc++_headers\", and in some cases these are directly referenced by some cc libraries such as libhidlbase:\n\ncc_defaults {\n    name: \"libhidlbase-combined-impl\",\n\n    generated_sources: [\n        \"android.hidl.manager@1.0_genc++\",\n        \"android.hidl.manager@1.1_genc++\",\n        \"android.hidl.manager@1.2_genc++\",\n        \"android.hidl.base@1.0_genc++\",\n    ],\n    generated_headers: [\n        \"android.hidl.manager@1.0_genc++_headers\",\n        \"android.hidl.manager@1.1_genc++_headers\",\n        \"android.hidl.manager@1.2_genc++_headers\",\n        \"android.hidl.base@1.0_genc++_headers\",\n    ],\n    export_generated_headers: [\n        \"android.hidl.manager@1.0_genc++_headers\",\n        \"android.hidl.manager@1.1_genc++_headers\",\n        \"android.hidl.manager@1.2_genc++_headers\",\n        \"android.hidl.base@1.0_genc++_headers\",\n    ],\n}",
+      "parentUuid": "d06f85f4_b3510fb9",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04e391ff_1b1a3894",
         "filename": "rules/hidl/BUILD",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "can you add the copyright header here as well?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb9e77d_4d341e16",
+        "filename": "rules/hidl/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e391ff_1b1a3894",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4f8fa75_a0db14ba",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "yes, please see the reply to Sam\u0027s comment.",
+      "parentUuid": "989cf093_6c2eef56",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a08130_9185eddd",
         "filename": "rules/hidl/hidl_library.bzl",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "nit: There\u0027s a shorthand for this in the [ctx](https://docs.bazel.build/versions/main/skylark/lib/ctx.html#file): `ctx.file.root_interface_file`",
+      "range": {
+        "startLine": 30,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7183d7ef_3a4dd589",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a08130_9185eddd",
       "range": {
         "startLine": 30,
         "startChar": 55,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b990c4ed_319ed116",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b678f4_22931a29",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88537f3c_a23915e4",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "can you add a comment about this?\n\nSince it looks like you\u0027re getting the dirname, you could check out:\n* skylib [paths](http://go/gh/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl)\n* getting dirname directly from the file (https://docs.bazel.build/versions/main/skylark/lib/File.html#dirname)",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 98
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aceddda0_88e0a0eb",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88537f3c_a23915e4",
       "range": {
         "startLine": 40,
         "startChar": 16,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f104646_e6bb3d66",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082afb47_211eca00",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e65367e_3e551d79",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "rather than hard-coding this you can also consider using [`ctx.build_file_path`](https://docs.bazel.build/versions/main/skylark/lib/ctx.html#build_file_path)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c327e6_1c37ccf2",
+        "filename": "rules/hidl/hidl_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e65367e_3e551d79",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40a0c19_efea9a34",
+        "filename": "rules/hidl/hidl_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6aa158_7b0198dd",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 5
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3751f18_d9d37c64",
@@ -221,6 +437,30 @@
       "writtenOn": "2022-06-30T14:50:19Z",
       "side": 1,
       "message": "can you add a comment about the `I` here?",
+      "range": {
+        "startLine": 91,
+        "startChar": 19,
+        "endLine": 91,
+        "endChar": 45
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b3fd0_112b57e0",
+        "filename": "rules/hidl_file_utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-07T22:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3751f18_d9d37c64",
       "range": {
         "startLine": 91,
         "startChar": 19,
