@@ -211,3 +211,6 @@ JAVA_HOME="${ANDROID_BAZEL_JDK_PATH}" "${ANDROID_BAZEL_PATH}" \
   --bazelrc="${ANDROID_BAZELRC_PATH}" \
   "${ADDITIONAL_FLAGS[@]}" \
   "$@"
+
+
+bazel
