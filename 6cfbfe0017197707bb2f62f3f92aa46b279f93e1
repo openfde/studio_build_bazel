@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9941a21_e58a9e3c",
+        "filename": "rules/aidl/BUILD",
+        "patchSetId": 16
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9764fe41_f68d76a2",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e649a966_7564274d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-06T22:05:44Z",
       "side": 1,
       "message": "Nit: Can we have doc comments for these attributes? It\u0027d be helpful to know the differences between them from the API perspective.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d301a55_61c22cfa",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e649a966_7564274d",
       "range": {
         "startLine": 79,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8d5e03_591dffef",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11f2bde_667a7a14",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6798604_0dd5df6e",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-07-06T22:05:44Z",
       "side": 1,
       "message": "Nit: Is it more accurate to name this function `generate_aidl_bindings` to better describe what this function is actually doing under the hood?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d34aba_ba3117ce",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6798604_0dd5df6e",
       "range": {
         "startLine": 115,
         "startChar": 4,
@@ -104,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6794fdf0_bffdb5e7",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb20bf88_3a794111",
+      "range": {
+        "startLine": 124,
+        "startChar": 22,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b1c5bc_81543c35",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-07-06T22:05:44Z",
       "side": 1,
       "message": "Do we use this yet? If not, should we also remove this code path and add a TODO to address it later?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 19
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "617ecd60_fe87eacf",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done. I feel like it\u0027s probably fine without a TODO since we are erroring here and if we need it, it will be obvious where to make changes.",
+      "parentUuid": "a1b1c5bc_81543c35",
       "range": {
         "startLine": 134,
         "startChar": 0,
@@ -144,6 +276,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8ca00a_fbcdb226",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1c48ee_a559161a",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d87953ce_85e9239b",
@@ -157,6 +307,30 @@
       "writtenOn": "2022-07-06T22:05:44Z",
       "side": 1,
       "message": "Given that we `fail` when `lang` isn\u0027t `java`/`rust` at line 137, this code block is dead. \n\nWhen will this be useful? Am I misunderstanding anything?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 53
+      },
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01eaa2af_59872c31",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Well this code should work for Rust. I just wanted to make it clear that code that is used for Java won\u0027t work when new languages are added. But I guess that will become clear when those languages are added.\nBut, agreed: I think for now, best to delete unused code though.",
+      "parentUuid": "d87953ce_85e9239b",
       "range": {
         "startLine": 166,
         "startChar": 0,
@@ -202,6 +376,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79f320b4_b82bcb0b",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Yeah I think the separate function is probably better. I was trying to avoid having so many function definitions because it feels like boilerplate. But I don\u0027t love the many `name` definitions.\n\nI kind of split the difference in the latest patchset because I feel that two of the tests make sense to be next to each other.",
+      "parentUuid": "4e18e62e_f674f9c9",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fbe3c3b_9ef67c2f",
@@ -215,6 +407,24 @@
       "writtenOn": "2022-07-06T22:05:44Z",
       "side": 1,
       "message": "If we decide to keep the tests as is, we can [this pattern](https://source.corp.google.com/piper///depot/google3/third_party/bazel_rules/rules_kotlin/tests/analysis/android_library_test.bzl;l\u003d1042;bpv\u003d1;bpt\u003d1?q\u003dfile:%5C.bzl%20%20analysistest\u0026sq\u003dpackage:piper%20file:%2F%2Fdepot%2Fgoogle3%20-file:google3%2Fexperimental) to get the test names.\n\n```\nnative.test_suite(\n  name \u003d name,\n  tests \u003d _test_include_dirs_transitivity() + _test_transitive_srcs_contains_direct_and_transitive_srcs(),\n)\n```\n\nwith this approach, we don\u0027t need to declare `tests` variable and the for loops.",
+      "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaefd9e6_dab3ac3c",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fbe3c3b_9ef67c2f",
       "revId": "6cfbfe0017197707bb2f62f3f92aa46b279f93e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
