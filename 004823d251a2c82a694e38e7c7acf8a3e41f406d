@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2449bc_15a33873",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-08T12:17:03Z",
+      "side": 1,
+      "message": "Are we not doing this today because we don\u0027t need to yet, or because we don\u0027t have the test coverage for it, or because we\u0027re blocked for some other reason?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8244acfe_1f0a060a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-08T12:17:03Z",
+      "side": 1,
+      "message": "I think you have the wrong bug number within the fail messages?\nIf I understand correctly, we\u0027re not supporting those right now because we\u0027d be \"bypassing\" the API change checker that is unimplemented, but other than that there would be no problem in creating the \"current\" version of the library along with the versioned ones, is that right?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 84
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c9aed7_007aa25a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-08T12:17:03Z",
+      "side": 1,
+      "message": "versions must be sorted in ascending order then? Should we have a check for this or sort them?",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
