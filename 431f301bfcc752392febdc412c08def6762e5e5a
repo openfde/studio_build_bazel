@@ -200,6 +200,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f992629c_1fc63bbb",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:26:33Z",
+      "side": 1,
+      "message": "Ah yeah, I think I misunderstood the need for this suffix. I got some more context later from Liz and this makes sense now.",
+      "parentUuid": "670a163d_a3de9cf4",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b4bd788_88ff5a13",
@@ -231,6 +249,24 @@
       "side": 1,
       "message": "a root is something like android.hardware which should be the root for all interfaces in the format of android.hardware.*@*, it is not a label but just a string. The other related attr is root_interfaces_file which is a label. The pair is needed by hidl-gen to verify the interfaces (the ones defined in .hal files) specified in the hidl_library match the ones listed in the root_interfaces_file.",
       "parentUuid": "8b4bd788_88ff5a13",
+      "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214b35fb_7941f78f",
+        "filename": "rules/hidl/hidl_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:26:33Z",
+      "side": 1,
+      "message": "Ah I see. Thanks for clarifying.",
+      "parentUuid": "86f23b97_84b081b1",
       "revId": "431f301bfcc752392febdc412c08def6762e5e5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
