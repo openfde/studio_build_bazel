@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8a8fa1_08dac720",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:18:13Z",
+      "side": 1,
+      "message": "We don\u0027t have Bazel rules to support these other langauges yet.",
+      "parentUuid": "7a2449bc_15a33873",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8244acfe_1f0a060a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ac7d62_27a975c2",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:18:13Z",
+      "side": 1,
+      "message": "yes that\u0027s correct. However, it will also take some work in bp2build to support \"current\" as well because there is no \"current\" versioned module that\u0027s used as a dependency. Instead, if a module has the \"unstable\" property set, then a different set of sources are produced in the case that no version is requested.\n\nI think it would make sense to support that use case in a later CL that can be paired with a bp2build change. And I can double check that that pattern is correct then.\n\nAs for the bug numbers, I need to add a comment on that bug detailing the work left to be done for `aidl_interface`.",
+      "parentUuid": "8244acfe_1f0a060a",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 84
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c9aed7_007aa25a",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-08T12:17:03Z",
       "side": 1,
       "message": "versions must be sorted in ascending order then? Should we have a check for this or sort them?",
+      "range": {
+        "startLine": 90,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "004823d251a2c82a694e38e7c7acf8a3e41f406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16763b3_aa26f7ad",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-08T20:18:13Z",
+      "side": 1,
+      "message": "Yes, good point. They do check for this in Soong.\n\nDone.",
+      "parentUuid": "b8c9aed7_007aa25a",
       "range": {
         "startLine": 90,
         "startChar": 37,
