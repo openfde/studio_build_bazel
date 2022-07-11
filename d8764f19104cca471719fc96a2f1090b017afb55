@@ -51,6 +51,23 @@
       "parentUuid": "ec469846_0d58b583",
       "revId": "d8764f19104cca471719fc96a2f1090b017afb55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68381eb4_53b91d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-07-11T17:44:19Z",
+      "side": 1,
+      "message": "Bypass lint. Buildifier formats the apex.bzl in a wrong way. ",
+      "revId": "d8764f19104cca471719fc96a2f1090b017afb55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
