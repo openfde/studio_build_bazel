@@ -16,6 +16,41 @@
       "message": "let\u0027s resolve the lint errors in a separate CL, and fix CI first.",
       "revId": "d8764f19104cca471719fc96a2f1090b017afb55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811e83fe_3c6bc6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-11T13:58:14Z",
+      "side": 1,
+      "message": "agh",
+      "revId": "d8764f19104cca471719fc96a2f1090b017afb55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4890fad8_7b9099d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-11T13:58:14Z",
+      "side": 1,
+      "message": "agh, it looks like Lint needs Bypass+2, but I only have Bypass+1.",
+      "parentUuid": "ec469846_0d58b583",
+      "revId": "d8764f19104cca471719fc96a2f1090b017afb55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
