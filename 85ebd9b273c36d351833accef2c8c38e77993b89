@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30916d8_1c09e4f0",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-11T20:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2a0785_69338b91",
+      "revId": "85ebd9b273c36d351833accef2c8c38e77993b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7bec131_c4843b75",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-11T19:48:17Z",
       "side": 1,
       "message": "Ditto. Can we run `buildifier` to format the file before submitting?",
+      "revId": "85ebd9b273c36d351833accef2c8c38e77993b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81af0ad0_e5831338",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-11T20:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7bec131_c4843b75",
       "revId": "85ebd9b273c36d351833accef2c8c38e77993b89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
