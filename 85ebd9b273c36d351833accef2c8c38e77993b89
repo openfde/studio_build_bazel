@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2a0785_69338b91",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-11T19:48:17Z",
+      "side": 1,
+      "message": "Since this is a new file, can we run `buildifier` to fix the formatting issue?",
+      "revId": "85ebd9b273c36d351833accef2c8c38e77993b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bec131_c4843b75",
+        "filename": "rules/aidl/library_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-11T19:48:17Z",
+      "side": 1,
+      "message": "Ditto. Can we run `buildifier` to format the file before submitting?",
+      "revId": "85ebd9b273c36d351833accef2c8c38e77993b89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
