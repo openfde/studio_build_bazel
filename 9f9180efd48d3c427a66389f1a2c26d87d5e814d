@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8cbfc7e_1be776f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-12T17:09:57Z",
+      "side": 1,
+      "message": "Could you add some explanation as to why we\u0027re doing this?",
+      "revId": "9f9180efd48d3c427a66389f1a2c26d87d5e814d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77eac77a_27254f70",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-12T17:09:57Z",
+      "side": 1,
+      "message": "These will only be run if the apex_files output group is specifically requested, right?\n\nIf so, do we need to use signed_apex instead of apex_file below in order to not run these cps if not necessary?",
+      "revId": "9f9180efd48d3c427a66389f1a2c26d87d5e814d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
