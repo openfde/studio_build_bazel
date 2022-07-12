@@ -51,6 +51,24 @@
       "parentUuid": "cf3a865b_6cb7d078",
       "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2244369_7d00168b",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-12T21:35:33Z",
+      "side": 1,
+      "message": "Ack. I see now that you\u0027re reusing an implementation function for different configurations. I\u0027m thinking the naming could be better though...Maybe if we just appended `android` and `non_android` or `host` to the end of the implementation name it might be clearer. Your call though; just a suggestion.",
+      "parentUuid": "2fd1db09_21ad239e",
+      "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
