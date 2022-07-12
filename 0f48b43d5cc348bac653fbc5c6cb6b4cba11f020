@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbc555a_66aa5069",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-12T20:51:52Z",
+      "side": 1,
+      "message": "should this be converted via bp2build for binaries?",
+      "range": {
+        "startLine": 128,
+        "startChar": 7,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "0f48b43d5cc348bac653fbc5c6cb6b4cba11f020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
