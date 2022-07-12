@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34ccf7e5_ab838fc3",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-12T20:09:48Z",
+      "side": 1,
+      "message": "TL;DR, yes.\nLong story: Removing `noautodetect_server_javabase` affects [this local_java_repository](https://github.com/bazelbuild/bazel/blob/c6234b5d544f87848b1c2a66272c0520ee85d640/src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE.tmpl#L7-L12). With `noautodetect_server_javabase` set, it becomes a dummy `local_java_repository` that contains nothing and fails if something tries to build java targets. With the flag unset, it becomes a real `local_java_repository` that sets up the java toolchain properly and relies on the `remote_java_tools` and `remote_java_tools_linux` repos. These repos already have a definition [here](https://github.com/bazelbuild/bazel/blob/c6234b5d544f87848b1c2a66272c0520ee85d640/src/main/java/com/google/devtools/build/lib/bazel/rules/java/jdk.WORKSPACE.tmpl#L217-L226), that normally gets expanded with the right URL to download them. The definitions I\u0027m adding are just overrides to avoid the downloads, but combined with the flag change they do get used automatically.\nThat being said there will still be no java targets being built in mixed builds, but the setup above happens regardless.\nIn pure bazel world the repos used to be downloaded and after this change the local copies will be used.",
+      "parentUuid": "ebe65d44_62352f5d",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f75e8ddd_b784c814",
         "filename": "bazel.WORKSPACE",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-12T19:31:32Z",
       "side": 1,
       "message": "Why do we need a separate linux version? (Why aren\u0027t these contained tools part of the common dir?)",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3651a436_42a784b1",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-12T20:09:48Z",
+      "side": 1,
+      "message": "They contain C++ prebuilt binaries that are arch specific, remote_java_tools_windows and remote_java_tools_darwin also exist. I\u0027m not sure why they weren\u0027t all put in the same repo but I\u0027m just mimicking the structure that was set up with the java rules, and it seems fitting to put linux-specific prebuilts under prebuilts/bazel/linux...",
+      "parentUuid": "f75e8ddd_b784c814",
       "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
