@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe65d44_62352f5d",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-07-12T19:31:32Z",
+      "side": 1,
+      "message": "Are these actually automatically used as a result of removing the `noautodetect_server_javabase` flag, or am I missing something? (Are these used as part of this topic\u0027s changes or as a followup?)",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75e8ddd_b784c814",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-07-12T19:31:32Z",
+      "side": 1,
+      "message": "Why do we need a separate linux version? (Why aren\u0027t these contained tools part of the common dir?)",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
