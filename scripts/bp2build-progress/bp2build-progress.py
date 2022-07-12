@@ -43,8 +43,29 @@ _ModuleInfo = collections.namedtuple("_ModuleInfo", [
     "dirname",
 ])
 
+
+class _InputModule(
+    collections.namedtuple("_InputModule", [
+        "name",
+        "num_deps",
+        "num_unconverted_deps",
+    ])):
+
+  def __str__(self):
+    converted = self.num_deps - self.num_unconverted_deps
+    percent = converted / self.num_deps * 100
+    return "{name}: {percent}% ({converted}/{total}) converted".format(
+        name=self.name,
+        converted=converted,
+        total=self.num_deps,
+        percent=percent,
+    )
+
+
 _ReportData = collections.namedtuple("_ReportData", [
     "input_module",
+    "total_deps",
+    "unconverted_deps",
     "all_unconverted_modules",
     "blocked_modules",
     "dirs_with_unconverted_modules",
@@ -56,6 +77,8 @@ _ReportData = collections.namedtuple("_ReportData", [
 def combine_report_data(data):
   ret = _ReportData(
       input_module=set(),
+      total_deps=set(),
+      unconverted_deps=set(),
       all_unconverted_modules=collections.defaultdict(set),
       blocked_modules=collections.defaultdict(set),
       dirs_with_unconverted_modules=set(),
@@ -64,6 +87,8 @@ def combine_report_data(data):
   )
   for item in data:
     ret.input_module.add(item.input_module)
+    ret.total_deps.update(item.total_deps)
+    ret.unconverted_deps.update(item.unconverted_deps)
     for key, value in item.all_unconverted_modules.items():
       ret.all_unconverted_modules[key].update(value)
     for key, value in item.blocked_modules.items():
@@ -128,6 +153,9 @@ def generate_report_data(modules, converted, input_module):
   dirs_with_unconverted_modules = set()
   kind_of_unconverted_modules = set()
 
+  input_all_deps = set()
+  input_unconverted_deps = set()
+
   for module, deps in sorted(modules.items()):
     unconverted_deps = set(dep for dep in deps if dep not in converted)
     for dep in unconverted_deps:
@@ -144,8 +172,15 @@ def generate_report_data(modules, converted, input_module):
       dirs_with_unconverted_modules.add(module.dirname)
       kind_of_unconverted_modules.add(module.kind)
 
+    if module.name == input_module:
+      input_all_deps = deps
+      input_unconverted_deps = unconverted_deps
+
   return _ReportData(
-      input_module=input_module,
+      input_module=_InputModule(input_module, len(input_all_deps),
+                                len(input_unconverted_deps)),
+      total_deps=input_all_deps,
+      unconverted_deps=input_unconverted_deps,
       all_unconverted_modules=all_unconverted_modules,
       blocked_modules=blocked_modules,
       dirs_with_unconverted_modules=dirs_with_unconverted_modules,
@@ -158,7 +193,20 @@ def generate_report(report_data):
   report_lines = []
   input_modules = sorted(report_data.input_module)
 
-  report_lines.append("# bp2build progress report for: %s\n" % input_modules)
+  input_module_str = ", ".join([str(i) for i in input_modules])
+
+  report_lines.append("# bp2build progress report for: %s\n" % input_module_str)
+
+  num_total = len(report_data.total_deps)
+  num_unconverted = len(report_data.unconverted_deps)
+  num_converted = num_total - num_unconverted
+  percent_converted = num_converted / num_total * 100
+  report_lines.append(
+      "Percent converted: {percent} ({converted}/{total})".format(
+          percent=percent_converted, converted=num_converted, total=num_total))
+  report_lines.append(
+      "Total unique unconverted dependencies: {}".format(num_unconverted))
+
   report_lines.append("Ignored module types: %s\n" %
                       sorted(dependency_analysis.IGNORED_KINDS))
   report_lines.append("# Transitive dependency closure:")
@@ -169,7 +217,7 @@ def generate_report(report_data):
       report_lines.append("  " + module_string)
 
   report_lines.append("\n")
-  report_lines.append("# Unconverted deps of {}:\n".format(input_modules))
+  report_lines.append("# Unconverted deps of {}:\n".format(input_module_str))
   for count, dep in sorted(
       ((len(unconverted), dep)
        for dep, unconverted in report_data.all_unconverted_modules.items()),
