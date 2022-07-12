@@ -112,7 +112,8 @@ def cc_binary(
         copts = copts,
         cpp_std = cpp_std,
         cppflags = cppflags,
-        deps = deps + whole_archive_deps + stl_static + system_static_deps,
+        deps = deps + stl_static + system_static_deps,
+        whole_archive_deps = whole_archive_deps,
         dynamic_deps = dynamic_deps,
         features = toolchain_features,
         local_includes = local_includes,
@@ -158,6 +159,5 @@ def cc_binary(
         src = versioned_name,
         target_compatible_with = target_compatible_with,
         tags = tags,
-        **strip,
+        **strip
     )
-
