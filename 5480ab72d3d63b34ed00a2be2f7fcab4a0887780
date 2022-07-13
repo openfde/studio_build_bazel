@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e740f32e_7a130298",
+        "filename": "buildifier_hook.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-07-13T21:40:33Z",
+      "side": 1,
+      "message": "does it work if using \"command -v buildifier \u0026\u0026 .....\"?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "5480ab72d3d63b34ed00a2be2f7fcab4a0887780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
