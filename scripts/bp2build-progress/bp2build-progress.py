@@ -32,21 +32,30 @@ Example:
 import argparse
 import collections
 import datetime
-import dependency_analysis
 import os.path
 import subprocess
 import sys
 
-_ModuleInfo = collections.namedtuple("_ModuleInfo", [
-    "name",
-    "kind",
-    "dirname",
-])
+import bp2build_pb2
+import dependency_analysis
+
+
+class _ModuleInfo(
+    collections.namedtuple("_ModuleInfo", [
+        "name",
+        "kind",
+        "dirname",
+        "num_deps",
+    ])):
+
+  def __str__(self):
+    return "{name} [{kind}] [{dirname}]".format(
+        name=self.name, kind=self.kind, dirname=self.dirname)
 
 
 class _InputModule(
     collections.namedtuple("_InputModule", [
-        "name",
+        "module",
         "num_deps",
         "num_unconverted_deps",
     ])):
@@ -55,7 +64,7 @@ class _InputModule(
     converted = self.num_deps - self.num_unconverted_deps
     percent = converted / self.num_deps * 100
     return "{name}: {percent}% ({converted}/{total}) converted".format(
-        name=self.name,
+        name=self.module.name,
         converted=converted,
         total=self.num_deps,
         percent=percent,
@@ -80,7 +89,7 @@ def combine_report_data(data):
       total_deps=set(),
       unconverted_deps=set(),
       all_unconverted_modules=collections.defaultdict(set),
-      blocked_modules=collections.defaultdict(set),
+      blocked_modules=collections.defaultdict(dict),
       dirs_with_unconverted_modules=set(),
       kind_of_unconverted_modules=set(),
       converted=set(),
@@ -91,8 +100,11 @@ def combine_report_data(data):
     ret.unconverted_deps.update(item.unconverted_deps)
     for key, value in item.all_unconverted_modules.items():
       ret.all_unconverted_modules[key].update(value)
-    for key, value in item.blocked_modules.items():
-      ret.blocked_modules[key].update(value)
+    for module, blocked in item.blocked_modules.items():
+      if module in ret.blocked_modules and ret.blocked_modules[
+          module] != blocked:
+        raise Exception("depenedencies should match")
+      ret.blocked_modules[module] = blocked
     ret.dirs_with_unconverted_modules.update(item.dirs_with_unconverted_modules)
     ret.kind_of_unconverted_modules.update(item.kind_of_unconverted_modules)
     if len(ret.converted) == 0:
@@ -155,6 +167,7 @@ def generate_report_data(modules, converted, input_module):
 
   input_all_deps = set()
   input_unconverted_deps = set()
+  input_module_info = None
 
   for module, deps in sorted(modules.items()):
     unconverted_deps = set(dep for dep in deps if dep not in converted)
@@ -163,22 +176,20 @@ def generate_report_data(modules, converted, input_module):
 
     unconverted_count = len(unconverted_deps)
     if module.name not in converted:
-      report_entry = "{name} [{kind}] [{dirname}]: {unconverted_deps}".format(
-          name=module.name,
-          kind=module.kind,
-          dirname=module.dirname,
-          unconverted_deps=", ".join(sorted(unconverted_deps)))
-      blocked_modules[unconverted_count].add(report_entry)
+      if module in blocked_modules and blocked_modules[
+          module] != unconverted_deps:
+        raise Exception("depenedencies should match")
+      blocked_modules[module] = unconverted_deps
       dirs_with_unconverted_modules.add(module.dirname)
       kind_of_unconverted_modules.add(module.kind)
 
     if module.name == input_module:
+      input_module_info = module
       input_all_deps = deps
       input_unconverted_deps = unconverted_deps
 
   return _ReportData(
-      input_module=_InputModule(input_module, len(input_all_deps),
-                                len(input_unconverted_deps)),
+      input_module=_InputModule(input_module, len(input_all_deps), len(input_unconverted_deps)),
       total_deps=input_all_deps,
       unconverted_deps=input_unconverted_deps,
       all_unconverted_modules=all_unconverted_modules,
@@ -187,6 +198,27 @@ def generate_report_data(modules, converted, input_module):
       kind_of_unconverted_modules=kind_of_unconverted_modules,
       converted=converted,
   )
+
+
+def generate_proto(report_data, file_name):
+  message = bp2build_pb2.Bp2buildConversionProgress()
+  for m in report_data.input_module:
+    root_module = message.root_modules.add()
+    root_module.name = m.module.name
+    root_module.directory = m.module.dirname
+    root_module.type = m.module.kind
+  message.deps.add_list().extend(report_data.total_deps)
+  message.deps.add_list().extend(report_data.unconverted_deps)
+  for module, unconverted_deps in report_data.blocked_modules.items():
+    unconverted_module = message.unconverted.add()
+    unconverted_module.module.name = module.name
+    unconverted_module.module.directory = module.dirname
+    unconverted_module.module.type = module.kind
+    unconverted_module.unconverted_deps.add_list().extend(unconverted_deps)
+    unconverted_module.num_deps = module.num_deps
+
+  with open(file_name, 'w') as f:
+    f.write(message.SerializeToString())
 
 
 def generate_report(report_data):
@@ -211,10 +243,15 @@ def generate_report(report_data):
                       sorted(dependency_analysis.IGNORED_KINDS))
   report_lines.append("# Transitive dependency closure:")
 
-  for count, modules in sorted(report_data.blocked_modules.items()):
-    report_lines.append("\n%d unconverted deps remaining:" % count)
-    for module_string in sorted(modules):
-      report_lines.append("  " + module_string)
+  current_count = -1
+  for module, unconverted_deps in sorted(
+      report_data.blocked_modules.items(), key=lambda x: len(x[1])):
+    count = len(unconverted_deps)
+    if current_count != count:
+      report_lines.append("\n%d unconverted deps remaining:" % count)
+      current_count = count
+    report_lines.append("{module}: {deps}".format(
+        module=str(module), deps=[d for d in sorted(unconverted_deps)]))
 
   report_lines.append("\n")
   report_lines.append("# Unconverted deps of {}:\n".format(input_module_str))
@@ -262,7 +299,9 @@ def adjacency_list_from_json(module_graph, ignore_by_name, top_level_module):
       module_info = _ModuleInfo(
           name=name,
           kind=module["Type"],
-          dirname=os.path.dirname(module["Blueprint"]))
+          dirname=os.path.dirname(module["Blueprint"]),
+          num_deps=len(deps_names),
+      )
       name_to_info[name] = module_info
 
     module_adjacency_list[module_info].update(deps_names)
@@ -296,6 +335,7 @@ def adjacency_list_from_queryview_xml(module_graph, ignore_by_name,
           name=module.name,
           kind=module.kind,
           dirname=module.dirname,
+          num_deps=len(deps_names),
       )
       name_to_info[module.name] = module_info
 
@@ -347,7 +387,7 @@ Error:
 
 def main():
   parser = argparse.ArgumentParser(description="")
-  parser.add_argument("mode", help="mode: graph or report")
+  parser.add_argument("mode", help="mode: graph,proto, or report")
   parser.add_argument(
       "--module",
       "-m",
@@ -374,9 +414,16 @@ def main():
       required=False,
       help="whether to run Soong in a banchan configuration rather than lunch",
   )
+  parser.add_argument(
+      "--proto_file",
+      type=str,
+      default="",
+      required=False,
+      help="Path to write proto output",
+  )
   args = parser.parse_args()
 
-  if len(args.module) > 1 and args.mode != "report":
+  if len(args.module) > 1 and args.mode == "graph":
     print("Can only support one module with mode {}", args.mode)
 
   mode = args.mode
@@ -391,7 +438,7 @@ def main():
 
     if mode == "graph":
       generate_dot_file(module_adjacency_list, converted, top_level_module)
-    elif mode == "report":
+    elif mode in ("proto", "report"):
       report_infos.append(
           generate_report_data(module_adjacency_list, converted,
                                top_level_module))
@@ -401,6 +448,9 @@ def main():
   if mode == "report":
     combined_data = combine_report_data(report_infos)
     generate_report(combined_data)
+  elif mode == "proto":
+    combined_data = combine_report_data(report_infos)
+    generate_proto(combined_data, args.proto_file)
 
 
 if __name__ == "__main__":
