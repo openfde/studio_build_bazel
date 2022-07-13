@@ -87,6 +87,24 @@
       "parentUuid": "e2244369_7d00168b",
       "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e92016b_23985bd1",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-13T14:33:27Z",
+      "side": 1,
+      "message": "I guess I was just suggesting switching the words \"android\"/\u0027non-android\" with the word test, but now I remember that the tests actually won\u0027t work if we do that. LGTM.",
+      "parentUuid": "5cb7d97d_2cbb1473",
+      "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
