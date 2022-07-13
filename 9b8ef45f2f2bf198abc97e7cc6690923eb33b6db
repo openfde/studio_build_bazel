@@ -69,6 +69,24 @@
       "parentUuid": "2fd1db09_21ad239e",
       "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb7d97d_2cbb1473",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-13T14:29:43Z",
+      "side": 1,
+      "message": "There is only one implementation, so I\u0027m not sure how we\u0027d append the `android`/`non_android` to the name. The two test rules do distinguish between `android`/`non_android` as do the individual target names.",
+      "parentUuid": "e2244369_7d00168b",
+      "revId": "9b8ef45f2f2bf198abc97e7cc6690923eb33b6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
