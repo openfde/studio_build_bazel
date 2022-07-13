@@ -189,5 +189,6 @@ stripped_binary = rule(
         common_attrs,
         src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
     ),
+    executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
 )
