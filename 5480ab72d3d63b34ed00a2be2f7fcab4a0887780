@@ -22,6 +22,30 @@
       },
       "revId": "5480ab72d3d63b34ed00a2be2f7fcab4a0887780",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2756e85b_34941998",
+        "filename": "buildifier_hook.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-13T21:46:53Z",
+      "side": 1,
+      "message": "Unfortunately that doesn\u0027t work, because it will cause the exit code of the whole command to be nonzero, and the hook will fail and prevent you from uploading.\n\nI wanted to make it so it would skip running the hook if you don\u0027t have buildifier installed, and let you upload anyways. (Since gerrit will warn you about the buildifier issues then)",
+      "parentUuid": "e740f32e_7a130298",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 35
+      },
+      "revId": "5480ab72d3d63b34ed00a2be2f7fcab4a0887780",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
