@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278cccb9_1459566a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-13T03:55:08Z",
+      "side": 1,
+      "message": "Thanks! \n\nFailure is related:\n\n```\nERROR: /buildbot/src/android/master/out/soong/workspace/packages/modules/adb/apex/BUILD.bazel:12:5: Apexer packages/modules/adb/apex/com.android.adbd.apex.unsigned failed: (Exit 1): staging_dir_builder failed: error executing command (from target //packages/modules/adb/apex:com.android.adbd) bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/build/bazel/rules/staging_dir_builder bazel-out/android_x86-fastbuild/bin/packages/modules/adb/apex/com.android.adbd_apex_file_mapping.json ... (remaining 26 arguments skipped)\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nUsing tools from [\u0027prebuilts/sdk/tools/linux/bin\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/system/apex/apexer\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/external/avb\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/external/e2fsprogs/contrib/android\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/external/e2fsprogs/misc\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/external/e2fsprogs/resize\u0027, \u0027bazel-out/linux_x86_64-opt-exec-5AF4133A/bin/external/selinux/libselinux\u0027]\n\u0027bazel-out/android_x86-fastbuild/bin/packages/modules/adb/apex/com.android.adbd_apex_manifest.pb\u0027 is not a valid manifest file\n\u0027version\u0027 field is required.\n```\n\nI think https://android-review.googlesource.com/c/platform/build/soong/+/2149659 needs to be transliterated to the action in apex.bzl here: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d124-139;drc\u003dd8764f19104cca471719fc96a2f1090b017afb55\n\nIt\u0027s fine to duplicate the default manifest version constant in the apex.bzl file for now.",
+      "revId": "30b7e7b47d18576e757677bd35fd250a33e94b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
