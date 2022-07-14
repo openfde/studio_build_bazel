@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3205f3db_a103428f",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-07-14T15:35:28Z",
+      "side": 1,
+      "message": "nit:\ndirname, _ \u003d full_target.split(\":\", 1)\nreturn dirname[len(\"//\"):] #discard prefix",
+      "revId": "e39eaa2762177f513d2cb4d824fee8d255bd7df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2736fdd9_43da3329",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-07-14T15:35:28Z",
+      "side": 1,
+      "message": "nit: might as well say\nhas the same name as the *filegroup* ~module~",
+      "revId": "e39eaa2762177f513d2cb4d824fee8d255bd7df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ef9984_2b6c2fc9",
+        "filename": "scripts/bp2build-progress/dependency_analysis_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-07-14T15:35:28Z",
+      "side": 1,
+      "message": "nit: is there way to write this as an xml snippet and then parse it as an ElementTree?",
+      "revId": "e39eaa2762177f513d2cb4d824fee8d255bd7df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
