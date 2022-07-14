@@ -133,7 +133,7 @@ mkdir -p "${bp2build_progress_output_dir}"
 report_args=""
 for m in "${BP2BUILD_PROGRESS_MODULES[@]}"; do
   report_args="$report_args -m ""${m}"
-  "${bp2build_progress_script}" graph  -m "${m}" --use_queryview=true > "${bp2build_progress_output_dir}/${m}_graph.dot"
+  "${bp2build_progress_script}" graph  -m "${m}" --use-queryview > "${bp2build_progress_output_dir}/${m}_graph.dot"
 done
 
-"${bp2build_progress_script}" report ${report_args} --use_queryview=true > "${bp2build_progress_output_dir}/progress_report.txt"
+"${bp2build_progress_script}" report ${report_args} --use-queryview > "${bp2build_progress_output_dir}/progress_report.txt"
