@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72e683f_e79b8886",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:10:23Z",
+      "side": 1,
+      "message": "👍 mind filing a low priority cleanup bug that we could consider consolidating these once we are checking the BUILD file for `libhidlbase` in?",
+      "parentUuid": "ac424cdf_a278dd17",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 5
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e391ff_1b1a3894",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "yes, please see the reply to Sam\u0027s comment.",
       "parentUuid": "989cf093_6c2eef56",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "b113325d6c68eb9c66caf94f36fa55ac8719ebbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496f4c0e_075760d8",
+        "filename": "rules/hidl/hidl_interface.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:10:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4f8fa75_a0db14ba",
       "range": {
         "startLine": 30,
         "startChar": 4,

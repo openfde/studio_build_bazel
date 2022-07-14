@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f4812c_1a16250a",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:10:23Z",
+      "side": 1,
+      "message": "should we name this dynamic_deps or add a comment to indicate that these will be shared library deps?",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c71fdd_963c7966",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:10:23Z",
+      "side": 1,
+      "message": "this is an interesting pattern...",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 14
+      },
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd72499f_f4916180",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-14T15:10:23Z",
+      "side": 1,
+      "message": "Can you add a comment here also about these coming from libhidlbase?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
