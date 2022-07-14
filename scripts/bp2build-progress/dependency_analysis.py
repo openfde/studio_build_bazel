@@ -22,6 +22,7 @@ import os.path
 import subprocess
 import sys
 import xml.etree.ElementTree
+from typing import Set
 
 # This list of module types are omitted from the report and graph
 # for brevity and simplicity. Presence in this list doesn't mean
@@ -69,7 +70,6 @@ BANCHAN_ENV = {
 
 
 def _build_with_soong(target, banchan_mode=False):
-  env = BANCHAN_ENV if banchan_mode else LUNCH_ENV
   subprocess.check_output(
       [
           "build/soong/soong_ui.bash",
@@ -78,7 +78,7 @@ def _build_with_soong(target, banchan_mode=False):
           target,
       ],
       cwd=SRC_ROOT_DIR,
-      env=env,
+      env=BANCHAN_ENV if banchan_mode else LUNCH_ENV,
   )
 
 
@@ -97,12 +97,9 @@ def get_queryview_module_info(module, banchan_mode=False):
   try:
     return xml.etree.ElementTree.fromstring(queryview_xml)
   except xml.etree.ElementTree.ParseError as err:
-    error_msg = """Could not parse XML:
-{xml}
-ParseError: {err}""".format(
-    xml=queryview_xml, err=err)
-    print(error_msg, file=sys.stderr)
-    exit(1)
+    sys.exit(f"""Could not parse XML:
+{queryview_xml}
+ParseError: {err}""")
 
 
 def get_json_module_info(module, banchan_mode=False):
@@ -119,12 +116,9 @@ def get_json_module_info(module, banchan_mode=False):
   try:
     return json.loads(jq_json)
   except json.JSONDecodeError as err:
-    error_msg = """Could not decode json:
-{json}
-JSONDecodeError: {err}""".format(
-    json=jq_json, err=err)
-    print(error_msg, file=sys.stderr)
-    exit(1)
+    sys.exit(f"""Could not decode json:
+{jq_json}
+JSONDecodeError: {err}""")
 
 
 def module_graph_from_json(module_graph, ignore_by_name, filter_predicate,
@@ -174,18 +168,18 @@ def module_graph_from_json(module_graph, ignore_by_name, filter_predicate,
     json_module_graph_post_traversal(module_name)
 
 
-def get_bp2build_converted_modules():
+def get_bp2build_converted_modules() -> Set[str]:
   """ Returns the list of modules that bp2build can currently convert. """
   _build_with_soong("bp2build")
   # Parse the list of converted module names from bp2build
   with open(
       os.path.join(
           SRC_ROOT_DIR,
-          "out/soong/soong_injection/metrics/converted_modules.txt")) as f:
+          "out/soong/soong_injection/metrics/converted_modules.txt"), 'r') as f:
     # Read line by line, excluding comments.
     # Each line is a module name.
-    ret = [line.strip() for line in f.readlines() if not line.startswith("#")]
-  return set(ret)
+    ret = set(line.strip() for line in f if not line.strip().startswith("#"))
+  return ret
 
 
 def get_json_module_type_info(module_type):
@@ -218,8 +212,10 @@ def is_windows_variation(module):
   return dep_variation_os == "windows"
 
 
-def ignore_kind(kind, extra_kinds=set()):
-  return kind in IGNORED_KINDS or "defaults" in kind or kind in extra_kinds
+def ignore_kind(kind, queryview=False):
+  if queryview and kind in QUERYVIEW_IGNORE_KINDS:
+    return True
+  return kind in IGNORED_KINDS or "defaults" in kind
 
 
 def is_prebuilt_to_source_dep(dep):
