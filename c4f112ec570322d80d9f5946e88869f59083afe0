@@ -24,6 +24,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b4f23_d96ede95",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-07-14T17:19:47Z",
+      "side": 1,
+      "message": "Just curious, why are these `manual`? Does this have an implication for build success, or is it to indicate that these are specifically intermediate targets for the `cc_libraries` later?",
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "47c71fdd_963c7966",
