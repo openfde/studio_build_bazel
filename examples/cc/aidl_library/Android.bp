@@ -1,0 +1,16 @@
+filegroup {
+    name: "A1_aidl",
+    srcs: ["aidl/A1/IFoo.aidl"],
+
+}
+
+cc_library {
+    name: "foo",
+    srcs: [
+        ":A1_aidl"
+    ],
+    shared_libs: [
+        "libbinder",
+        "libutils",
+    ],
+}
