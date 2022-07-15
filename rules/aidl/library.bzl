@@ -35,7 +35,7 @@ def _aidl_library_rule_impl(ctx):
         transitive_srcs.append(info.transitive_srcs)
         transitive_include_dirs.append(info.transitive_include_dirs)
 
-    if ctx.attr.include_dir == None:
+    if ctx.attr.include_dir == "":
         direct_include_dir = ctx.label.package
     else:
         direct_include_dir = paths.join(ctx.label.package, ctx.attr.include_dir)
@@ -55,6 +55,9 @@ def _aidl_library_rule_impl(ctx):
             transitive_include_dirs = depset(
                 direct = [direct_include_dir],
                 transitive = transitive_include_dirs,
+                # construct with preorder so that direct_include_dir is
+                # the first element returned from to_list()
+                order = "preorder",
             ),
             flags = ctx.attr.flags,
         ),

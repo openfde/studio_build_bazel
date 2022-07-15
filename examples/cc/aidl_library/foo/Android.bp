@@ -1,0 +1,51 @@
+cc_library_static {
+    name: "A1_cc_library_static",
+    srcs: ["aidl/A1/IFoo.aidl"],
+    // every cc library with aidl srcs need libbinder and libutils
+    shared_libs: [
+        "libbinder", // has aidl srcs
+        "libutils", // doesn't have aidl srcs
+    ],
+    // export for foo_cc_library to use
+    // export all transitive aidl headers (which includes libbinder)
+    aidl: {
+        export_aidl_headers: true,
+    },
+}
+
+cc_library_shared {
+    name: "A1_cc_library_shared",
+    srcs: ["aidl/A1/IFoo.aidl"],
+    // every cc library with aidl srcs need libbinder and libutils
+    shared_libs: [
+        "libbinder", // has aidl srcs
+        "libutils", // doesn't have aidl srcs
+    ],
+}
+
+// TOOD: fix linker with libc
+cc_binary {
+    name: "foo_cc_binary",
+    srcs: ["aidl/A1/IFoo.aidl"],
+    // every cc library with aidl srcs need libbinder and libutils
+    shared_libs: [
+        "libbinder", // has aidl srcs
+        "libutils", // doesn't have aidl srcs
+    ],
+}
+
+
+// cc_library {
+//     name: "foo_cc_library",
+//     srcs: ["foo.cpp"],
+//     static_libs: [
+//         "vinh_cc_library",
+//     ],
+//     shared_libs: [
+//         // without libutils, we'll get
+//         // ld.lld: error: undefined symbol: android::RefBase::decStrong(void const*) const
+//         // because foo_cc_library doesn't have access to the cpp implementation of the headers
+//         // from libutils as even though vinh_cc_library puts libutils in export_shared_lib_headers
+//         // "libutils",
+//     ]
+// }
