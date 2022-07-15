@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "174f7048_edfa1ba5",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-15T17:46:37Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "34ccf7e5_ab838fc3",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75e8ddd_b784c814",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "They contain C++ prebuilt binaries that are arch specific, remote_java_tools_windows and remote_java_tools_darwin also exist. I\u0027m not sure why they weren\u0027t all put in the same repo but I\u0027m just mimicking the structure that was set up with the java rules, and it seems fitting to put linux-specific prebuilts under prebuilts/bazel/linux...",
       "parentUuid": "f75e8ddd_b784c814",
+      "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c945e16b_bcd7b6bd",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-07-15T17:46:37Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "3651a436_42a784b1",
       "revId": "d023e7313d545c7d28ff5ee348fba46fd7854a74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
