@@ -19,6 +19,7 @@ load(":cc_library_common_test.bzl", "cc_library_common_test_suites")
 load(":flex_test.bzl", "flex_test_suite")
 load(":stl_test.bzl", "stl_test_suite")
 load(":yasm_test.bzl", "yasm_test_suite")
+load(":aidl_library_test.bzl", "cc_aidl_library_test_suite")
 
 cc_library_common_test_suites("cc_library_common_tests")
 
@@ -31,3 +32,5 @@ stl_test_suite(name = "stl_tests")
 yasm_test_suite(name = "yasm_tests")
 
 cc_hidl_library_test_suite(name = "cc_hidl_library_tests")
+
+cc_aidl_library_test_suite(name = "cc_aidl_library_tests")
