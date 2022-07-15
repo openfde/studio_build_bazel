@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1c104d_51549545",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-15T19:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd890206_18676934",
+      "range": {
+        "startLine": 208,
+        "startChar": 6,
+        "endLine": 208,
+        "endChar": 26
+      },
+      "revId": "f6b3f88e484466535d5004e94b01fd53761a68b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41fb7ba_929c0e9b",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a134ec_57e6ebcd",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-15T19:33:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41fb7ba_929c0e9b",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 242,
+        "endChar": 47
+      },
+      "revId": "f6b3f88e484466535d5004e94b01fd53761a68b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38526723_8ce5e9f4",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-15T17:01:13Z",
       "side": 1,
       "message": "this could be\n\n```\nmodule_info \u003d name_to_info.setdefault(\n    module.name, \n    _ModuleInfo(\n       name\u003dmodule.name,\n       kind\u003dmodule.kind,\n       dirname\u003dmodule.dirname,\n    )\n)\n```\n\nsame for `adjacency_list_from_json`.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "f6b3f88e484466535d5004e94b01fd53761a68b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad37740_5457a165",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-15T19:33:10Z",
+      "side": 1,
+      "message": "oof thanks that was a brain fart.",
+      "parentUuid": "38526723_8ce5e9f4",
       "range": {
         "startLine": 243,
         "startChar": 4,
