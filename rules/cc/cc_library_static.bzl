@@ -244,6 +244,7 @@ def _cc_library_combiner_impl(ctx):
         ]),
     )
 
+    # print(linker_input)
     linking_context = cc_common.create_linking_context(linker_inputs = depset(direct = [linker_input]))
 
     archiver_path = cc_common.get_tool_for_action(
