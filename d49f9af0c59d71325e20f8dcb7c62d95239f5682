@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0241b07_33fa6e1f",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:00:56Z",
+      "side": 1,
+      "message": "Consider making it {percent:.1f} or something to round it to one decimal place.",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbdc570_90c73ca1",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:00:56Z",
+      "side": 1,
+      "message": "nit: remove square brackets for performance",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ce411f1_d7cd8b61",
         "filename": "scripts/bp2build-progress/bp2build-progress.py",
         "patchSetId": 2
@@ -14,6 +48,30 @@
       "writtenOn": "2022-07-18T13:21:45Z",
       "side": 1,
       "message": "nit: use f-strings?\n\nreport_lines.append(f\"Percent converted: {percent_converted}, ({num_converted}/{num_total})\")",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 79
+      },
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc130697_ca1d07fc",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:00:56Z",
+      "side": 1,
+      "message": "+1, and use it in _InputModule.__str__, and consider rewriting the rest of this function to use them as well.",
+      "parentUuid": "3ce411f1_d7cd8b61",
       "range": {
         "startLine": 205,
         "startChar": 6,
