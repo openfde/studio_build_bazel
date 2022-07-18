@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c84016c_977398f2",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:03:23Z",
+      "side": 1,
+      "message": "Consider using `@dataclasses.dataclass(frozen\u003dTrue)` instead of namedtuple. Same in the followup cl where you made _ModuleInfo a class.",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0241b07_33fa6e1f",
         "filename": "scripts/bp2build-progress/bp2build-progress.py",
         "patchSetId": 2
