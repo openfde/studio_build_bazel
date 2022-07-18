@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e271a6_6035cae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-18T17:57:12Z",
+      "side": 1,
+      "message": "Sorry for all the merge conflicts ",
+      "revId": "8e2142312657fd5e0a5805e19b842966d43bfaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c48322a_32b17998",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-18T17:57:12Z",
+      "side": 1,
+      "message": "is `_` to `-` an android pattern? Internally, flags are typically named with `_`",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "8e2142312657fd5e0a5805e19b842966d43bfaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
