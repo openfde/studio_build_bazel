@@ -39,6 +39,30 @@
       },
       "revId": "8e2142312657fd5e0a5805e19b842966d43bfaac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175214b0_073ccb65",
+        "filename": "scripts/bp2build-progress/bp2build-module-dep-infos.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T18:15:23Z",
+      "side": 1,
+      "message": "I prefer dashes because that\u0027s what you see everywhere outside of google. (ex: all the gnu coreutils) but I do admit that underscore is now pretty widespread across google.",
+      "parentUuid": "3c48322a_32b17998",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "8e2142312657fd5e0a5805e19b842966d43bfaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
