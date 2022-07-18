@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce411f1_d7cd8b61",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-07-18T13:21:45Z",
+      "side": 1,
+      "message": "nit: use f-strings?\n\nreport_lines.append(f\"Percent converted: {percent_converted}, ({num_converted}/{num_total})\")",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 79
+      },
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
