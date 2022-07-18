@@ -1,6 +1,171 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1858e15_54e24787",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "Nit: this wouldn\u0027t exceed the max line length if it was on the prior line, I\u0027d keep it there.",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8944e67_0e30a5b3",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "Nit: typo in dependencies.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77678fda_c9d1da38",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "Same here, and the typo",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34ba5bd_7b34bbb4",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "In google3, this would be a `PythonOptionalSuggestions: Use keyword-based initialization for constructing protos.`\n\nInstead, use \n```\nmessage.root_modules.add(\n    name \u003d m.module.name,\n    directory \u003d m.module.dirname,\n    type \u003d m.module.kind)\n```\n\nSame for unconverted_module below",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38705e91_cafb2551",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "use f strings",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d002fd2_94e14939",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "inconsistent indentation",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ace7ed_721d7854",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "How is this module.name different from the module[\"Name\"] used above?",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f72b90_598093be",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "Remove all of these. `type\u003dstr` and `required\u003dFalse` are the defaults, and your code already supports the default value of `None` for the `default` argument.",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947fcace_a66abafb",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "Why change this from \u003d\u003d? Even if you want to support shortenings like \"r\", \"re\", ect, you\u0027d have to update the instance below.",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1fa452b7_ac15f5e8",
@@ -14,6 +179,30 @@
       "writtenOn": "2022-07-15T19:32:22Z",
       "side": 1,
       "message": "I welcome better name ideas, I had none...",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a80ab8_921e1a00",
+        "filename": "scripts/bp2build-progress/bp2build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-18T14:33:28Z",
+      "side": 1,
+      "message": "What about this?\n\n```\nmessage Bp2buildConversionProgress {\n  message Module {\n    string name \u003d 1;\n    string directory \u003d 2;\n    string type \u003d 3;\n    repeated string unconverted_deps \u003d 4;\n    int64 num_deps \u003d 5;\n  }\n  \n  repeated Module modules \u003d 1;\n  repeated string root_modules \u003d 2;\n}\n```\n\nJust list all modules in the graph, and then separately name which ones are the root.",
+      "parentUuid": "1fa452b7_ac15f5e8",
       "range": {
         "startLine": 46,
         "startChar": 1,
