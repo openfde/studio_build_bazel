@@ -75,7 +75,6 @@ _ReportData = collections.namedtuple("_ReportData", [
     "all_unconverted_modules",
     "blocked_modules",
     "dirs_with_unconverted_modules",
-    "kind_of_unconverted_modules",
     "converted",
 ])
 
@@ -88,7 +87,6 @@ def combine_report_data(data):
       all_unconverted_modules=collections.defaultdict(set),
       blocked_modules=collections.defaultdict(dict),
       dirs_with_unconverted_modules=set(),
-      kind_of_unconverted_modules=set(),
       converted=set(),
   )
   for item in data:
@@ -103,7 +101,6 @@ def combine_report_data(data):
         raise Exception("dependencies should match")
       ret.blocked_modules[module] = blocked
     ret.dirs_with_unconverted_modules.update(item.dirs_with_unconverted_modules)
-    ret.kind_of_unconverted_modules.update(item.kind_of_unconverted_modules)
     if len(ret.converted) == 0:
       ret.converted.update(item.converted)
   return ret
@@ -148,7 +145,6 @@ def generate_report_data(modules, converted, input_module):
   all_unconverted_modules = collections.defaultdict(set)
 
   dirs_with_unconverted_modules = set()
-  kind_of_unconverted_modules = set()
 
   input_all_deps = set()
   input_unconverted_deps = set()
@@ -166,7 +162,6 @@ def generate_report_data(modules, converted, input_module):
         raise Exception("dependencies should match")
       blocked_modules[module] = unconverted_deps
       dirs_with_unconverted_modules.add(module.dirname)
-      kind_of_unconverted_modules.add(module.kind)
 
     if module.name == input_module:
       input_module_info = module
@@ -181,7 +176,6 @@ def generate_report_data(modules, converted, input_module):
       all_unconverted_modules=all_unconverted_modules,
       blocked_modules=blocked_modules,
       dirs_with_unconverted_modules=dirs_with_unconverted_modules,
-      kind_of_unconverted_modules=kind_of_unconverted_modules,
       converted=converted,
   )
 
@@ -220,10 +214,13 @@ def generate_report(report_data):
                       sorted(dependency_analysis.IGNORED_KINDS))
   report_lines.append("# Transitive dependency closure:")
 
+  kinds = collections.defaultdict(int)
+
   current_count = -1
   for module, unconverted_deps in sorted(
       report_data.blocked_modules.items(), key=lambda x: len(x[1])):
     count = len(unconverted_deps)
+    kinds[module.kind] += 1
     if current_count != count:
       report_lines.append("\n%d unconverted deps remaining:" % count)
       current_count = count
@@ -244,7 +241,7 @@ def generate_report(report_data):
 
   report_lines.append("\n")
   report_lines.append("# Kinds with unconverted modules:\n\n{}".format(
-      "\n".join(sorted(report_data.kind_of_unconverted_modules))))
+      "\n".join(["{}: {}".format(k, c) for k,c in sorted(kinds.items())])))
 
   report_lines.append("\n")
   report_lines.append("# Converted modules:\n\n%s" %
