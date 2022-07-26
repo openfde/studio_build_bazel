@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e4e0ad_fbc56f83",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "Using curr_dir should be unnecessary, you\u0027re already assuming you\u0027re at the root of the source tree.",
+      "revId": "fe0870b2a148dd880c36fc9b6a213144f7765659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b646c6e4_21864048",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "This can also root_modules and num_deps in the constructor of Bp2buildConversionProgress",
+      "revId": "fe0870b2a148dd880c36fc9b6a213144f7765659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927eaf0e_5b6799fb",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "Unused variable",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 22
+      },
+      "revId": "fe0870b2a148dd880c36fc9b6a213144f7765659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bfc3ca_334f179e",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "Remove this line",
+      "revId": "fe0870b2a148dd880c36fc9b6a213144f7765659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

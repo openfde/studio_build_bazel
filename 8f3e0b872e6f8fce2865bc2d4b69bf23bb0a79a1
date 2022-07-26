@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "327e0a91_97f4dea8",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "the `d for d in` part isn\u0027t doing anything, right? So the f string would be pretty short: `f\"{module}: {sorted(unconverted_deps)}\"`\n\nAlso the \"unconverted deps remaining\" line above is a good candidate for f strings.",
+      "parentUuid": "e4010197_a724d70a",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d002fd2_94e14939",
         "filename": "scripts/bp2build-progress/bp2build-progress.py",
         "patchSetId": 3
@@ -401,6 +419,30 @@
       "side": 1,
       "message": "modules only contains unconverted modules, which means we loose information about converted modules, but that\u0027s probably fine.\n\nkept the total number of deps as that was the only unrecoverable bit",
       "parentUuid": "11a80ab8_921e1a00",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b53f2d4_42fa3211",
+        "filename": "scripts/bp2build-progress/bp2build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T18:42:49Z",
+      "side": 1,
+      "message": "If you want, you can make Module represent both converted and unconverted modules, by adding a `bool converted;`. Then you could remove both `num_deps`, because they\u0027ll be countable, and `unconverted_deps` would just be `deps`.\n\nHowever this could make the proto pretty large, and proto\u0027s performance drops off with large files.\n\nYou could also consider making unconverted_deps/deps just direct dependencies, because transitive would be countable.",
+      "parentUuid": "ea7301a7_3451a135",
       "range": {
         "startLine": 46,
         "startChar": 1,
