@@ -16,7 +16,9 @@
 
 """Helpers pertaining to clang compile actions."""
 
+from abc import ABC, abstractmethod
 import collections
+import csv
 import difflib
 import pathlib
 import subprocess
@@ -140,24 +142,86 @@ def _process_includes(includes):
 # given a file, give a list of "information" about it
 ExtractInfo = Callable[[pathlib.Path], list[str]]
 
+class Diff(ABC):
+  @abstractmethod
+  def diff(left_path: pathlib.Path, right_path: pathlib.Path) -> list[str]:
+    """Returns a list of strings describing differences in `.o` files.
+    Returns the empty list if these files are deemed "similar enough".
 
-def _diff(left_path: pathlib.Path, right_path: pathlib.Path, tool_name: str,
-    tool: ExtractInfo) -> list[str]:
+    The given files must exist and must be object (.o) files.
+    """
+    pass
+
+class ContextDiff(Diff):
+  def __init__(self, tool, tool_name: str):
+    self.tool = tool
+    self.tool_name = tool_name
+
+  def diff(self, left_path: pathlib.Path, right_path: pathlib.Path) -> list[str]:
+    errors = []
+
+    left = self.tool(left_path)
+    right = self.tool(right_path)
+    comparator = difflib.context_diff(left, right)
+    difflines = list(comparator)
+    if difflines:
+      err = "\n".join(difflines)
+      errors.append(
+        f"{left_path}\ndiffers from\n{right_path}\nper {self.tool_name}:\n{err}")
+    return errors
+
+
+class BloatyDiff(Diff):
   """Returns a list of strings describing differences in `.o` files.
   Returns the empty list if these files are deemed "similar enough".
 
-  The given files must exist and must be object (.o) files."""
-  errors = []
+  The given files must exist and must be object (.o) files.
+  """
+  def __init__(self, tool_name, data_source):
+    self.tool_name = tool_name
+    self.data_source = data_source
 
-  left = tool(left_path)
-  right = tool(right_path)
-  comparator = difflib.context_diff(left, right)
-  difflines = list(comparator)
-  if difflines:
-    err = "\n".join(difflines)
-    errors.append(
-      f"{left_path}\ndiffers from\n{right_path}\nper {tool_name}:\n{err}")
-  return errors
+  def diff(self, left_path: pathlib.Path, right_path: pathlib.Path) -> list[str]:
+    diff_csv = subprocess.run(["bloaty",
+                                "--csv",
+                                "-n", "0",
+                                "-w",
+                                "-d",
+                                self.data_source,
+                                str(left_path),
+                                "--",
+                                str(right_path)],
+                               check=True, capture_output=True,
+                               encoding="utf-8").stdout.splitlines()
+
+    diffreader = csv.DictReader(diff_csv)
+    left_bigger = []
+    right_bigger = []
+    for row in diffreader:
+      name = row[self.data_source]
+      filesize = row["filesize"]
+      if int(filesize) < 0:
+        left_bigger.append(row)
+      elif int(filesize) > 0:
+        right_bigger.append(row)
+
+    def print_diff_row(row):
+      attrs = sorted({
+        k: v
+        for k, v in row.items()
+        if k != self.data_source
+      }.items())
+      return row[self.data_source] + ": { " + ", ".join(f"{a[0]}: {a[1]}" for a in attrs) + " }"
+
+    errors = []
+    if left_bigger:
+      left_bigger_str = "\t" + "\n\t".join(sorted(print_diff_row(row) for row in left_bigger))
+      errors.append(f"the following {self.data_source} are either unique or larger in\n{left_path}\n than those in\n{right_path}:\n{left_bigger_str}")
+    if right_bigger:
+      right_bigger_str = "\t" + "\n\t".join(sorted(print_diff_row(row) for row in right_bigger))
+      errors.append(f"the following {self.data_source} are either unique or larger in\n{right_path}\n than those in\n{left_path}:\n{right_bigger_str}")
+
+    return errors
 
 
 def _external_tool(*args) -> ExtractInfo:
@@ -165,6 +229,17 @@ def _external_tool(*args) -> ExtractInfo:
                                      check=True, capture_output=True,
                                      encoding="utf-8").stdout.splitlines()
 
+# TODO(usta) use bloaty as a data dependency
+def bloaty_differences(left_path: pathlib.Path, right_path: pathlib.Path) -> list[
+  str]:
+  """Returns differences in symbol and section tables.
+  Returns the empty list if these files are deemed "similar enough".
+
+  The given files must exist and must be object (.o) files."""
+  symbols = BloatyDiff("symbol tables", "symbols").diff(left_path, right_path)
+  sections = BloatyDiff("symbol tables", "sections").diff(left_path, right_path)
+  sections = BloatyDiff("symbol tables", "segments").diff(left_path, right_path)
+  return symbols + sections
 
 # TODO(usta) use nm as a data dependency
 def nm_differences(left_path: pathlib.Path, right_path: pathlib.Path) -> list[
@@ -173,7 +248,7 @@ def nm_differences(left_path: pathlib.Path, right_path: pathlib.Path) -> list[
   Returns the empty list if these files are deemed "similar enough".
 
   The given files must exist and must be object (.o) files."""
-  return _diff(left_path, right_path, "symbol tables", _external_tool("nm"))
+  return ContextDiff(_external_tool("nm"), "symbol tables").diff(left_path, right_path)
 
 
 # TODO(usta) use readelf as a data dependency
@@ -183,5 +258,4 @@ def elf_differences(left_path: pathlib.Path, right_path: pathlib.Path) -> list[
   Returns the empty list if these files are deemed "similar enough".
 
   The given files must exist and must be object (.o) files."""
-  return _diff(left_path, right_path, "elf headers",
-               _external_tool("readelf", "-h"))
+  return ContextDiff(_external_tool("readelf", "-h"), "elf headers").diff(left_path, right_path)

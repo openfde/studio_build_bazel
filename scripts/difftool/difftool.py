@@ -117,9 +117,10 @@ def _diff_fns(artifact_type: ArtifactType, level: DiffLevel) -> list[
   fns = []
 
   if artifact_type == ArtifactType.CC_OBJECT:
-    fns.append(clangcompile.nm_differences)
+    fns.append(clangcompile.bloaty_differences)
     if level >= DiffLevel.WARNING:
       fns.append(clangcompile.elf_differences)
+      fns.append(clangcompile.nm_differences)
   else:
     fns.append(literal_diff)
 
