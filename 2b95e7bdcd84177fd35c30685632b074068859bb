@@ -34,6 +34,24 @@
       "parentUuid": "4c60fb28_74456be4",
       "revId": "2b95e7bdcd84177fd35c30685632b074068859bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15abcf1d_a8ad3612",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-26T21:08:24Z",
+      "side": 1,
+      "message": "Could pyformat be reconfigured to allow these differences we want?\n\nIf you\u0027re going to run pyformat on your cls, consider making a follow cl adding it to PREUPLOAD.cfg so it gets run for everyone.",
+      "parentUuid": "d2c3b80c_bce59da5",
+      "revId": "2b95e7bdcd84177fd35c30685632b074068859bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
