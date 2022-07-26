@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3a1223_205ef17f",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c84016c_977398f2",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0241b07_33fa6e1f",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36625a42_e2aee54c",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0241b07_33fa6e1f",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bbdc570_90c73ca1",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-07-18T14:00:56Z",
       "side": 1,
       "message": "nit: remove square brackets for performance",
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bee270_a04d8b32",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbdc570_90c73ca1",
       "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -89,6 +143,30 @@
       "side": 1,
       "message": "+1, and use it in _InputModule.__str__, and consider rewriting the rest of this function to use them as well.",
       "parentUuid": "3ce411f1_d7cd8b61",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 79
+      },
+      "revId": "d49f9af0c59d71325e20f8dcb7c62d95239f5682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18483373_d9985ea0",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:04:41Z",
+      "side": 1,
+      "message": "Making this file consistent on a single type sgtm but out of scope for this change.",
+      "parentUuid": "dc130697_ca1d07fc",
       "range": {
         "startLine": 205,
         "startChar": 6,
