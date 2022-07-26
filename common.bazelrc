@@ -2,6 +2,7 @@
 #
 # Set default target platform for builds to rely on product config's arch and os variables
 build --platforms //build/bazel/platforms:android_target
+build --platform_mappings=build/bazel/platforms/platform_mappings
 
 # Configs to group/simplify target platform specific flags.
 build:android_x86_64 --platforms=//build/bazel/platforms:android_x86_64
