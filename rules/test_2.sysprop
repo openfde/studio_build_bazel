@@ -1,0 +1,24 @@
+owner: Platform
+module: "android.sysprop.PlatformProperties"
+prop {
+    api_name: "build_date"
+    type: String
+    prop_name: "ro.build.date"
+    scope: Public
+    access: Readonly
+}
+prop {
+    api_name: "date_utc"
+    type: Integer
+    prop_name: "ro.build.date_utc"
+    scope: Internal
+    access: Readonly
+}
+prop {
+    api_name: "device_status"
+    type: Enum
+    enum_values: "on|off|unknown"
+    prop_name: "device.status"
+    scope: Public
+    access: ReadWrite
+}
