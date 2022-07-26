@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "285dd402_4a344af6",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "this happened via pyformat, so I\u0027ll leave it",
+      "parentUuid": "d1858e15_54e24787",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8944e67_0e30a5b3",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-18T14:33:28Z",
       "side": 1,
       "message": "Nit: typo in dependencies.",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc758ab_a032e73d",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8944e67_0e30a5b3",
       "range": {
         "startLine": 106,
         "startChar": 25,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e695f218_df5e528b",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "similarly, pyformat changed it, so leaving as is. fixed the typo.",
+      "parentUuid": "77678fda_c9d1da38",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f34ba5bd_7b34bbb4",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-07-18T14:33:28Z",
       "side": 1,
       "message": "In google3, this would be a `PythonOptionalSuggestions: Use keyword-based initialization for constructing protos.`\n\nInstead, use \n```\nmessage.root_modules.add(\n    name \u003d m.module.name,\n    directory \u003d m.module.dirname,\n    type \u003d m.module.kind)\n```\n\nSame for unconverted_module below",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11f9138_03cb8354",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f34ba5bd_7b34bbb4",
       "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +170,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4010197_a724d70a",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "given the length of an fstring line with the deps calculation in it, i think this one is still a better fit for .format",
+      "parentUuid": "38705e91_cafb2551",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d002fd2_94e14939",
@@ -109,6 +205,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e54ed2_ee04493c",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d002fd2_94e14939",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20ace7ed_721d7854",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-07-18T14:33:28Z",
       "side": 1,
       "message": "How is this module.name different from the module[\"Name\"] used above?",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4854256_b666e007",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "i suspect this may have been an artifact of a copy/paste from below",
+      "parentUuid": "20ace7ed_721d7854",
       "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -149,6 +281,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f1767f_d0f6f648",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29f72b90_598093be",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "947fcace_a66abafb",
@@ -162,6 +318,24 @@
       "writtenOn": "2022-07-18T14:33:28Z",
       "side": 1,
       "message": "Why change this from \u003d\u003d? Even if you want to support shortenings like \"r\", \"re\", ect, you\u0027d have to update the instance below.",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba946d1a_e35cdb7c",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "i\u0027d been going to add proto as a separate mode but instead attached it to report mode but neglected to revert this part",
+      "parentUuid": "947fcace_a66abafb",
       "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -203,6 +377,30 @@
       "side": 1,
       "message": "What about this?\n\n```\nmessage Bp2buildConversionProgress {\n  message Module {\n    string name \u003d 1;\n    string directory \u003d 2;\n    string type \u003d 3;\n    repeated string unconverted_deps \u003d 4;\n    int64 num_deps \u003d 5;\n  }\n  \n  repeated Module modules \u003d 1;\n  repeated string root_modules \u003d 2;\n}\n```\n\nJust list all modules in the graph, and then separately name which ones are the root.",
       "parentUuid": "1fa452b7_ac15f5e8",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7301a7_3451a135",
+        "filename": "scripts/bp2build-progress/bp2build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T13:06:15Z",
+      "side": 1,
+      "message": "modules only contains unconverted modules, which means we loose information about converted modules, but that\u0027s probably fine.\n\nkept the total number of deps as that was the only unrecoverable bit",
+      "parentUuid": "11a80ab8_921e1a00",
       "range": {
         "startLine": 46,
         "startChar": 1,
