@@ -1,9 +1,14 @@
 load(":gensrcs_test.bzl", "gensrcs_tests_suite")
+load(":sysprop_library.bzl", "sysprop_library")
+load(":sysprop_library_test.bzl", "sysprop_library_test_suite")
+load("//build/bazel/rules/cc:cc_sysprop_library.bzl", "cc_sysprop_library_static")
 load(":linker_config_test.bzl", "linker_config_test_suite")
 
 exports_files(["lunch.bzl"])
 
 gensrcs_tests_suite(name = "gensrcs_tests")
+
+sysprop_library_test_suite(name = "sysprop_library_tests")
 
 py_binary(
     name = "staging_dir_builder",
@@ -40,3 +45,18 @@ sh_test(
 )
 
 linker_config_test_suite(name = "linker_config_tests")
+
+# TODO: Remove before submit
+sysprop_library(
+    name = "sysprop_test",
+    srcs = [
+        "test.sysprop",
+        "test_2.sysprop",
+    ],
+)
+
+cc_sysprop_library_static(
+    name = "cc_sysprop_test",
+    dep = ":sysprop_test",
+    min_sdk_version = "9",
+)
