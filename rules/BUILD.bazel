@@ -1,9 +1,12 @@
 load(":gensrcs_test.bzl", "gensrcs_tests_suite")
 load(":linker_config_test.bzl", "linker_config_test_suite")
+load(":sysprop_library_test.bzl", "sysprop_library_test_suite")
 
 exports_files(["lunch.bzl"])
 
 gensrcs_tests_suite(name = "gensrcs_tests")
+
+sysprop_library_test_suite(name = "sysprop_library_tests")
 
 py_binary(
     name = "staging_dir_builder",
