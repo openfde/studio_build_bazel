@@ -16,6 +16,24 @@
       "message": "I find it hard to read the arguments when they have type hints and have multiple arguments per line. Could we put one argument per line? Same comment for the other functions.",
       "revId": "2b95e7bdcd84177fd35c30685632b074068859bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c3b80c_bce59da5",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-26T21:01:31Z",
+      "side": 1,
+      "message": "yeah, pyformat really wanted them that way...adding defaults seemed to make it behave as desired...",
+      "parentUuid": "4c60fb28_74456be4",
+      "revId": "2b95e7bdcd84177fd35c30685632b074068859bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
