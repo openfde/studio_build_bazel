@@ -13,12 +13,15 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load(":flex_test.bzl", "flex_test_suite")
 load(":cc_binary_test.bzl", "cc_binary_test_suite")
+load(":cc_sysprop_library_test.bzl", "cc_sysprop_library_test_suite")
+load(":flex_test.bzl", "flex_test_suite")
 load(":stl_test.bzl", "stl_test_suite")
 
-flex_test_suite(name = "flex_tests")
+cc_sysprop_library_test_suite(name = "cc_sysprop_library_tests")
 
 cc_binary_test_suite(name = "cc_binary_tests")
+
+flex_test_suite(name = "flex_tests")
 
 stl_test_suite(name = "stl_tests")
