@@ -619,8 +619,6 @@ def _test_apex_manifest_dependencies_requires():
         name = name + "_libfoo",
         system_dynamic_deps = [],
         stl = "none",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         tags = ["manual"],
     )
 
@@ -645,8 +643,6 @@ def _test_apex_manifest_dependencies_provides():
 
     cc_library_shared(
         name = name + "_libfoo",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
@@ -681,8 +677,6 @@ def _test_apex_manifest_dependencies_selfcontained():
 
     cc_library_shared(
         name = name + "_libfoo",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
@@ -734,8 +728,6 @@ def _test_apex_manifest_dependencies_cc_binary():
 
     cc_library_shared(
         name = name + "_librequires",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_librequires.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
@@ -743,8 +735,6 @@ def _test_apex_manifest_dependencies_cc_binary():
 
     cc_library_shared(
         name = name + "_librequires2",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_librequires2.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
