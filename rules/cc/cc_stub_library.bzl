@@ -48,7 +48,7 @@ def _cc_stub_gen_impl(ctx):
 
     # TODO(b/207812332): This always parses and builds the stub library as a dependency of an APEX. Parameterize this
     # for non-APEX use cases.
-    ndkstubgen_args.add_all(["--apex", ctx.file.symbol_file])
+    ndkstubgen_args.add_all(["--systemapi", "--apex", ctx.file.symbol_file])
     ndkstubgen_args.add_all(outputs)
     ctx.actions.run(
         executable = ctx.executable._ndkstubgen,

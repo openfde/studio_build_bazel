@@ -17,6 +17,7 @@ limitations under the License.
 load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
+    "create_ccinfo_for_includes",
     "disable_crt_link",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
@@ -214,33 +215,6 @@ def cc_library_shared(
         tags = ["manual"],
     )
 
-    # Emit the stub version of this library (e.g. for libraries that are
-    # provided by the NDK)
-    stub_shared_libraries = []
-    if stubs_symbol_file and len(stubs_versions) > 0:
-        # TODO(b/193663198): This unconditionally creates stubs for every version, but
-        # that's not always true depending on whether this module is available
-        # on the host, ramdisk, vendor ramdisk. We currently don't have
-        # information about the image variant yet, so we'll create stub targets
-        # for all shared libraries with the stubs property for now.
-        #
-        # See: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=2316-2377;drc=3d3b35c94ed2a3432b2e5e7e969a3a788a7a80b5
-        for version in stubs_versions:
-            stubs_library_name = "_".join([name, version, "stubs"])
-            cc_stub_library_shared(
-                name = stubs_library_name,
-                stubs_symbol_file = stubs_symbol_file,
-                version = version,
-                target_compatible_with = target_compatible_with,
-                features = features,
-                tags = ["manual"],
-            )
-            stub_shared_libraries.append(stubs_library_name)
-    elif stubs_symbol_file or len(stubs_versions) > 0:
-        # TODO: add support for header_abi_checker.symbol_file and llndk symbol_file
-        # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l=1991-1996;drc=bbe77d66e7bee8bd1f0bc7e5492b5376b0207ef6
-        fail("stubs_symbol_file and stubs_versions must be defined together.")
-
     _cc_library_shared_proxy(
         name = name,
         shared = stripped_name,
@@ -248,15 +222,22 @@ def cc_library_shared(
         table_of_contents = toc_name,
         output_file = soname,
         target_compatible_with = target_compatible_with,
-        stub_shared_libraries = stub_shared_libraries,
+        stubs_symbol_file = stubs_symbol_file,
+        stubs_versions = stubs_versions,
         tags = tags,
     )
+
+CcStubLibrarySharedInfo = provider(
+    fields = {
+        "source_library": "The source library label of the cc_stub_library_shared",
+    },
+)
 
 # cc_stub_library_shared creates a cc_library_shared target, but using stub C source files generated
 # from a library's .map.txt files and ndkstubgen. The top level target returns the same
 # providers as a cc_library_shared, with the addition of a CcStubInfo
 # containing metadata files and versions of the stub library.
-def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_with, features, tags):
+def cc_stub_library_shared(name, stubs_symbol_file, version, export_includes, soname, source_library, deps, target_compatible_with, features, tags):
     # Call ndkstubgen to generate the stub.c source file from a .map.txt file. These
     # are accessible in the CcStubInfo provider of this target.
     cc_stub_gen(
@@ -290,12 +271,19 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
         stl = "none",
         system_dynamic_deps = [],
         tags = ["manual"],
+        export_includes = export_includes,
+        # deps is used to export includes that specified using "header_libs" in Android.bp, e.g. "libc_headers".
+        deps = deps,
     )
 
     # Create a .so for the stub library. This library is self contained, has
     # no deps, and doesn't link against crt.
+    if len(soname) == 0:
+        fail("For stub libraries 'soname' is mandatory and must be same as the soname of its source library.")
+    soname_flag = "-Wl,-soname," + soname
     native.cc_shared_library(
         name = name + "_so",
+        user_link_flags = [soname_flag],
         roots = [name + "_root"],
         features = disable_crt_link(features),
         target_compatible_with = target_compatible_with,
@@ -307,6 +295,10 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, target_compatible_w
         name = name,
         stub_target = name + "_files",
         library_target = name + "_so",
+        root_target = name + "_root",
+        source_library = source_library,
+        symbol_file = stubs_symbol_file,
+        version = version,
         tags = tags,
     )
 
@@ -315,6 +307,10 @@ def _cc_stub_library_shared_impl(ctx):
         ctx.attr.library_target[DefaultInfo],
         ctx.attr.library_target[CcSharedLibraryInfo],
         ctx.attr.stub_target[CcStubInfo],
+        ctx.attr.root_target[CcInfo],
+        CcStubLibrariesInfo(stubs_symbol_file = ctx.attr.symbol_file, stubs_versions = [ctx.attr.version]),
+        OutputGroupInfo(rule_impl_debug_files = depset()),
+        CcStubLibrarySharedInfo(source_library = ctx.attr.source_library),
     ]
 
 _cc_stub_library_shared = rule(
@@ -323,8 +319,35 @@ _cc_stub_library_shared = rule(
     attrs = {
         "stub_target": attr.label(mandatory = True),
         "library_target": attr.label(mandatory = True),
+        "root_target": attr.label(mandatory = True),
+        "source_library": attr.label(mandatory = True),
+        "symbol_file": attr.string(mandatory = True),
+        "version": attr.string(mandatory = True),
     },
 )
+
+def cc_stub_suite(name, source_library, versions, symbol_file, export_includes = [], soname = "", deps = [], data = [], target_compatible_with = [], features = [], tags = ["manual"]):
+    for version in versions:
+        cc_stub_library_shared(
+            # Use - as the seperator of name and version. "current" might be the version of some libraries.
+            name = name + "-" + version,
+            version = version,
+            stubs_symbol_file = symbol_file,
+            export_includes = export_includes,
+            soname = soname,
+            source_library = source_library,
+            deps = deps,
+            target_compatible_with = target_compatible_with,
+            features = features,
+            tags = tags,
+        )
+
+    native.alias(
+        # Use _ as the seperator of name and version in alias. So there is no
+        # duplicated name if "current" is one of the versions of a library.
+        name = name + "_current",
+        actual = name + "-" + versions[-1],
+    )
 
 def _swap_shared_linker_input(ctx, shared_info, new_output):
     old_library_to_link = shared_info.linker_input.libraries[0]
@@ -357,7 +380,8 @@ def _swap_shared_linker_input(ctx, shared_info, new_output):
 
 CcStubLibrariesInfo = provider(
     fields = {
-        "infos": "A list of dict, where each dict contains the CcStubInfo, CcSharedLibraryInfo and DefaultInfo of a version of a stub library.",
+        "stubs_symbol_file": "Symbol file of the stubs, string",
+        "stubs_versions": "Versions of the stubs, string_list",
     },
 )
 
@@ -377,15 +401,6 @@ def _cc_library_shared_proxy_impl(ctx):
 
     files = root_files + [ctx.outputs.output_file, ctx.files.table_of_contents[0]]
 
-    stub_library_infos = []
-    for stub_library in ctx.attr.stub_shared_libraries:
-        providers = {
-            "CcStubInfo": stub_library[CcStubInfo],
-            "CcSharedLibraryInfo": stub_library[CcSharedLibraryInfo],
-            "DefaultInfo": stub_library[DefaultInfo],
-        }
-        stub_library_infos.append(providers)
-
     return [
         DefaultInfo(
             files = depset(direct = files),
@@ -397,7 +412,7 @@ def _cc_library_shared_proxy_impl(ctx):
         # as cc_shared_library identifies which libraries can be linked dynamically based on the
         # linker_inputs of the roots
         ctx.attr.root[CcInfo],
-        CcStubLibrariesInfo(infos = stub_library_infos),
+        CcStubLibrariesInfo(stubs_symbol_file = ctx.attr.stubs_symbol_file, stubs_versions = ctx.attr.stubs_versions),
         ctx.attr.shared[OutputGroupInfo],
     ]
 
@@ -413,7 +428,8 @@ _cc_library_shared_proxy = rule(
             # allow_single_file = True,
             providers = [CcTocInfo],
         ),
-        "stub_shared_libraries": attr.label_list(providers = [CcStubInfo, CcSharedLibraryInfo]),
+        "stubs_symbol_file": attr.string(),
+        "stubs_versions": attr.string_list(),
     },
     fragments = ["cpp"],
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
