@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcStubLibrariesInfo")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcStubLibrariesInfo", "CcStubLibrarySharedInfo")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 ApexCcInfo = provider(
@@ -33,12 +33,12 @@ ApexCcInfo = provider(
 # provided from another APEX or the platform.  By omitting them from APEXes, we
 # ensure that there are no multiple copies of such libraries on a device.
 def has_cc_stubs(target, ctx):
-    if ctx.rule.kind != "_cc_library_shared_proxy":
-        # only _cc_library_shared_proxy contains merged CcStubLibrariesInfo providers
-        # (a provider aggregating CcStubInfo and CcSharedLibraryInfo)
+    if ctx.rule.kind != "_cc_library_shared_proxy" and ctx.rule.kind != "_cc_stub_library_shared":
+        # _cc_library_shared_proxy and _cc_stub_library_shared provides CcStubLibrariesInfo which
+        # contains the metadata of stub libraries: the symbol_file and versions.
         return False
 
-    if len(target[CcStubLibrariesInfo].infos) == 0:
+    if len(target[CcStubLibrariesInfo].stubs_versions) == 0:
         # Not all shared library targets have stubs
         return False
 
@@ -47,18 +47,16 @@ def has_cc_stubs(target, ctx):
     min_sdk_version = ctx.attr.min_sdk_version
     apex_name = ctx.attr._apex_name[BuildSettingInfo].value
 
-    available_versions = []
-
     # Check that the shared library has stubs built for (at least) the
     # min_sdk_version of the APEX
-    for stub_info in target[CcStubLibrariesInfo].infos:
-        stub_version = stub_info["CcStubInfo"].version
-        available_versions.append(stub_version)
-        if stub_version <= min_sdk_version:
+    for version in target[CcStubLibrariesInfo].stubs_versions:
+        # Allow version "current" here.
+        # There are some libraries with needed symbols defined in version "current".
+        if version <= min_sdk_version or version == "current":
             return True
 
     fail("cannot find a stub lib version for min_sdk_level %s (%s apex)\navailable versions: %s (%s)" %
-         (min_sdk_version, apex_name, available_versions, target.label))
+         (min_sdk_version, apex_name, target[CcStubLibrariesInfo].stubs_versions, target.label))
 
 # Check if this target is specified as a direct dependency of the APEX,
 # as opposed to a transitive dependency, as the transitivity impacts
@@ -87,7 +85,11 @@ def _apex_cc_aspect_impl(target, ctx):
             # propagate the libraries. Mark this target as required from the
             # system either via the system partition, or another APEX, and
             # propagate this list.
-            requires += [target.label]
+            source_library = target[CcStubLibrarySharedInfo].source_library
+
+            # If a stub library is in the "provides" of the apex, it doesn't need to be in the "requires"
+            if not (is_apex_direct_dep(source_library, ctx) and has_cc_stubs(source_library, ctx)):
+                requires += [target[CcStubLibrarySharedInfo].source_library.label]
             return [
                 ApexCcInfo(
                     transitive_shared_libs = depset(),
