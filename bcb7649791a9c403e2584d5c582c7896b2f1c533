@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1825525_01992728",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-27T14:54:18Z",
+      "side": 1,
+      "message": "My opinion would be to get rid of this comment, but it\u0027s not a hill I\u0027m going to die on.",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87f3116_9d0a43da",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-27T14:54:18Z",
+      "side": 1,
+      "message": "Please put this or something like it in the Stardoc docstring: https://github.com/bazelbuild/stardoc/blob/master/docs/writing_stardoc.md",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780483c5_04060588",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-27T14:54:18Z",
+      "side": 1,
+      "message": "I think in general these inline comments aren\u0027t that useful unless they convey some sort of nonobvious fact about the underlying code or details about an unusual decision. It might take just a little bit more work, but we usually rely on the code to speak for itself when possible.",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17914fbd_50ea7a9e",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-07-27T14:54:18Z",
+      "side": 1,
+      "message": "Nit: Please use snake case here as well.",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
