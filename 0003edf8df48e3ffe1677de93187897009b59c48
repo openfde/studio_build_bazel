@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cda1738_9673208e",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-27T03:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334e77f8_b8cfabd6",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe60878_20b594c7",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5bece3_16c21202",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-27T03:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe60878_20b594c7",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab2cf10_a0734630",
@@ -66,6 +102,24 @@
       "writtenOn": "2022-06-30T17:59:38Z",
       "side": 1,
       "message": "function names in this file don\u0027t quite follow the guidance at go/roboleaf-testing.",
+      "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2210ee4c_56cb968d",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-27T03:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aab2cf10_a0734630",
       "revId": "0003edf8df48e3ffe1677de93187897009b59c48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
