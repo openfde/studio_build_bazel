@@ -206,6 +206,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "184ce092_eaae7fab",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-28T20:04:43Z",
+      "side": 1,
+      "message": "I\u0027d accidentally changed the format of deps that previously used a join that changed",
+      "parentUuid": "327e0a91_97f4dea8",
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d002fd2_94e14939",
@@ -443,6 +461,30 @@
       "side": 1,
       "message": "If you want, you can make Module represent both converted and unconverted modules, by adding a `bool converted;`. Then you could remove both `num_deps`, because they\u0027ll be countable, and `unconverted_deps` would just be `deps`.\n\nHowever this could make the proto pretty large, and proto\u0027s performance drops off with large files.\n\nYou could also consider making unconverted_deps/deps just direct dependencies, because transitive would be countable.",
       "parentUuid": "ea7301a7_3451a135",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 45
+      },
+      "revId": "8f3e0b872e6f8fce2865bc2d4b69bf23bb0a79a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ca7a14_e676d575",
+        "filename": "scripts/bp2build-progress/bp2build.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-07-28T20:04:43Z",
+      "side": 1,
+      "message": "traversing graphs isn\u0027t really friendly to querying, so I\u0027d prefer to keep the transitive dependencies\n\nI\u0027m not sure there\u0027s much value to us in storing the dependencies that are converted, but if we have a use case, we could adjust.",
+      "parentUuid": "1b53f2d4_42fa3211",
       "range": {
         "startLine": 46,
         "startChar": 1,
