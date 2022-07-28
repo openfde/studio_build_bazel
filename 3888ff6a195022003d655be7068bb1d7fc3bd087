@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c4ef87_faea978f",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-28T22:08:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a72ce76_d90f6f7d",
+      "revId": "3888ff6a195022003d655be7068bb1d7fc3bd087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74c8559_38b15e40",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "EDITED: It feels limited for the callback to define expected value because it might be always be the same.",
       "parentUuid": "c74c8559_38b15e40",
+      "revId": "3888ff6a195022003d655be7068bb1d7fc3bd087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5316694_3df36093",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-28T22:08:00Z",
+      "side": 1,
+      "message": "Chatted with Trevor offline about alternative approaches to handle the scenario when users want to test some variant set of flags such as\n\n```\n--foo foo --bar --out_dir \u003cgendirs_to_package\u003e\n```\n\nOne alternative is\n\n```\ndef check_arg_value(args, target_arg_name, expected_val, predicate):\n for i in range(len(args))[1:]:\n    arg_name, arg_val \u003d args[i], args[i + 1]\n    if target_arg_name \u003d\u003d arg_name:\n      if not predicate(arg_value, expected_val):\n        return arg_value\n      else:\n        return None\n    else:\n      continue\n    return \"non-existent\"\n```\n\nThe users can use `check_arg_value` as\n\n```\ndef _test_impl(env):\n  arg_val \u003d check_arg_value(args, arg_name, expected_val)\n  asserts.true(\n    env,\n    arg_val is None,\n    message\n  )\n```\n\nBut with the current implementation, we can use nested function to achieve that we need.",
+      "parentUuid": "49bde311_fa11d528",
       "revId": "3888ff6a195022003d655be7068bb1d7fc3bd087",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
