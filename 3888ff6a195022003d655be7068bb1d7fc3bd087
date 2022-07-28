@@ -33,6 +33,24 @@
       "message": "Nit: I think it\u0027ll read better if `validation_func` accepts `expected_arg` here as well. It feels limited for the callback to define expected value because it might be always be generic.\n\nLet me know if this doesn\u0027t make sense.",
       "revId": "3888ff6a195022003d655be7068bb1d7fc3bd087",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bde311_fa11d528",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-28T19:52:45Z",
+      "side": 1,
+      "message": "EDITED: It feels limited for the callback to define expected value because it might be always be the same.",
+      "parentUuid": "c74c8559_38b15e40",
+      "revId": "3888ff6a195022003d655be7068bb1d7fc3bd087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
