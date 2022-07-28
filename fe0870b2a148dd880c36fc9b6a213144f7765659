@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b6aec4_abc47532",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-07-28T20:20:01Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t know that bazel run changes the directory.",
+      "parentUuid": "c6fcb969_0a84c2b7",
+      "revId": "fe0870b2a148dd880c36fc9b6a213144f7765659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b646c6e4_21864048",
