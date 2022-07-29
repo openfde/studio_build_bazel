@@ -1,0 +1,52 @@
+package(default_visibility = ["//visibility:public"])
+
+sh_test(
+    name = "ash_test",
+    srcs = ["a.sh"],
+    data = [":android_all"],
+)
+
+filegroup(
+    name = "android_all",
+
+    srcs = glob([
+        "*",
+        "art/**",
+        "bionic/**",
+        "bootable/**",
+        "build/**",
+        "cts/**",
+        "dalvik/**",
+        "developers/**",
+        "development/**",
+        "device/**",
+        "frameworks/**",
+        "hardware/**",
+        "kernel/**",
+        "libcore/**",
+        "libnativehelper/**",
+        "log/**",
+        "packages/**",
+        "pdk/**",
+        "platform_testing/**",
+        "prebuilts/**",
+        "sdk/**",
+        "system/**",
+        "test/**",
+        "toolchain/**",
+        "tools/**",
+        ],
+        exclude = [
+            "external/autotest/**",
+        ],
+    ) + [
+        "//build/make/tools:all",
+        "//build/blueprint:all",
+        "//prebuilts/build-tools:all",
+        "@golang-protobuf//:golang-protobuf",
+        "@starlark-go//:starlark-go",
+        "@go-cmp//:go-cmp",
+        "@googletest//:googletest",
+        "@robolectric-shadows//:robolectric-shadows",
+    ]
+)
