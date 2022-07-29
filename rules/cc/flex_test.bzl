@@ -14,7 +14,6 @@ limitations under the License.
 """
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
-load("//build/bazel/rules/test_common:args.bzl", "check_arg_value")
 load(":flex.bzl", "genlex")
 
 ROOT_PATH = "build/bazel/rules/cc/"
@@ -188,25 +187,24 @@ def _test_multiple_files_correct_type():
     )
     return test_name
 
-def _output_arg_validation_func(env, arg_name, actual_arg):
-    expected_value = "%s%s" % (ROOT_PATH, "foo.c")
-    asserts.true(
-        env,
-        actual_arg.endswith(expected_value),
-        "Expected value %s for arg %s but got %s for target foo" % (
-            expected_value,
-            arg_name,
-            actual_arg,
-        ),
-    )
-
 def _output_arg_test_impl(ctx):
     env = analysistest.begin(ctx)
 
     actions = analysistest.target_actions(env)
     actual_list = actions[0].argv
+    cli_string = " ".join(actions[0].argv)
+    expected_value = "-o %s/%sfoo.c" % (ctx.var["GENDIR"], ROOT_PATH)
 
-    check_arg_value(env, actual_list, "-o", _output_arg_validation_func)
+    asserts.true(
+        env,
+        expected_value in cli_string,
+        ("Argument -o not found or had unexpected value.\n" +
+         "Expected value: %s\n" +
+         "Command: %s") % (
+            expected_value,
+            cli_string,
+        ),
+    )
 
     return analysistest.end(env)
 
