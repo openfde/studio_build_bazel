@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d7d51e_80cabb79",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-29T20:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f4812c_1a16250a",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 18
+      },
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e69b4f23_d96ede95",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-14T17:19:47Z",
       "side": 1,
       "message": "Just curious, why are these `manual`? Does this have an implication for build success, or is it to indicate that these are specifically intermediate targets for the `cc_libraries` later?",
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9fc009_8b4ea337",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-29T20:26:58Z",
+      "side": 1,
+      "message": "I see this pattern in other places such as cc_library_shared, if these intermediate targets fail to build, the final target will fail as well, so it can get reflected in the build failure/success. Should the best practice be tagging the internal targets by \"manual\"?",
+      "parentUuid": "e69b4f23_d96ede95",
       "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -77,6 +119,30 @@
       "writtenOn": "2022-07-14T15:10:23Z",
       "side": 1,
       "message": "Can you add a comment here also about these coming from libhidlbase?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "c4f112ec570322d80d9f5946e88869f59083afe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a24dbb5_62c49696",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-07-29T20:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd72499f_f4916180",
       "range": {
         "startLine": 104,
         "startChar": 0,
