@@ -16,6 +16,24 @@
       "message": "Nit: I think it can be\n```\nfor i in range(len(actual_args, -1)):\n```",
       "revId": "d818f1a2504f7e4755921996b0549019e15074f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5619154e_d5c42ae5",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-07-29T15:54:15Z",
+      "side": 1,
+      "message": "I made a typo. It should be\n```\nfor i in range(1, len(actual_args) - 1):\n```\nif we want to skip the first and last elements.",
+      "parentUuid": "85edf3a1_b4fddbbc",
+      "revId": "d818f1a2504f7e4755921996b0549019e15074f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
