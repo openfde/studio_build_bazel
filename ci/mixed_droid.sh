@@ -17,7 +17,7 @@ build/soong/soong_ui.bash --make-mode \
   BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5" \
   TARGET_PRODUCT=aosp_arm64 \
   TARGET_BUILD_VARIANT=userdebug \
-  droid platform_tests \
+  droid platform_tests cts \
   dist DIST_DIR=$DIST_DIR
 
 # Verify there are artifacts under the out directory that originated from bazel.
