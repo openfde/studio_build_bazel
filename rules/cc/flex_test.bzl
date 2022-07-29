@@ -188,15 +188,16 @@ def _test_multiple_files_correct_type():
     )
     return test_name
 
-def _output_arg_validation_func(env, arg_name, actual_arg):
+def _output_arg_validation_func(env, arg_name, actual_arg, target_name):
     expected_value = "%s%s" % (ROOT_PATH, "foo.c")
     asserts.true(
         env,
         actual_arg.endswith(expected_value),
-        "Expected value %s for arg %s but got %s for target foo" % (
+        "Expected value %s for arg %s but got %s for target %s" % (
             expected_value,
             arg_name,
             actual_arg,
+            target_name,
         ),
     )
 
@@ -206,7 +207,7 @@ def _output_arg_test_impl(ctx):
     actions = analysistest.target_actions(env)
     actual_list = actions[0].argv
 
-    check_arg_value(env, actual_list, "-o", _output_arg_validation_func)
+    check_arg_value(env, actual_list, "-o", "foo", _output_arg_validation_func)
 
     return analysistest.end(env)
 
