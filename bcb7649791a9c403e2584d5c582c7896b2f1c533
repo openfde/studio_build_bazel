@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c884717e_6f8f7cbf",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-29T16:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1825525_01992728",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87f3116_9d0a43da",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-27T14:54:18Z",
       "side": 1,
       "message": "Please put this or something like it in the Stardoc docstring: https://github.com/bazelbuild/stardoc/blob/master/docs/writing_stardoc.md",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371cac10_a6b3b534",
+        "filename": "rules/linker_config.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-29T16:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87f3116_9d0a43da",
       "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "def7ab10_767d0294",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-29T16:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780483c5_04060588",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17914fbd_50ea7a9e",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-07-27T14:54:18Z",
       "side": 1,
       "message": "Nit: Please use snake case here as well.",
+      "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3987e497_47460de5",
+        "filename": "rules/linker_config_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-07-29T16:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17914fbd_50ea7a9e",
       "revId": "bcb7649791a9c403e2584d5c582c7896b2f1c533",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
