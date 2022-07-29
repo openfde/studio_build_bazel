@@ -8,6 +8,17 @@ if [[ -z ${DIST_DIR+x} ]]; then
   DIST_DIR="out/dist"
 fi
 
+# Run a legacy build of "cts"
+build/soong/soong_ui.bash --make-mode \
+  --mk-metrics \
+  BP2BUILD_VERBOSE=1 \
+  BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
+  BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5" \
+  TARGET_PRODUCT=aosp_arm64 \
+  TARGET_BUILD_VARIANT=userdebug \
+  cts \
+  dist DIST_DIR=$DIST_DIR
+
 # Run a mixed build of "droid"
 build/soong/soong_ui.bash --make-mode \
   --mk-metrics \
