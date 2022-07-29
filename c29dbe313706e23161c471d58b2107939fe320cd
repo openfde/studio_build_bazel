@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6128d0a5_7317fe1e",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f19793c9_c25d0bc7",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 29
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8932163_1f05687b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-06-16T15:43:42Z",
       "side": 1,
       "message": "any reason we moved this from the logic below? it makes it harder to track what diffs are from this change vs pre-existing logic?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 42
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169dae53_7c2c79e6",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8932163_1f05687b",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2374e9a2_e1a19528",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a02cbbb_a782002e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc79cb7c_c20b5699",
@@ -104,6 +176,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c23f097_bfe35380",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc79cb7c_c20b5699",
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74fba6d1_3833d911",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-06-16T15:43:42Z",
       "side": 1,
       "message": "why do we need to pass suffix here? the suffix is only relevant for the final output/soname flag https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l\u003d78;drc\u003d5d069fb87645aa36502a9449f05476b901d88356",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cef9b5_2297a25e",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74fba6d1_3833d911",
       "range": {
         "startLine": 119,
         "startChar": 8,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97565870_ef9c061f",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e40330c_2bc4c3aa",
+      "range": {
+        "startLine": 428,
+        "startChar": 1,
+        "endLine": 428,
+        "endChar": 53
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68edb022_753dcc79",
@@ -163,6 +301,30 @@
       "writtenOn": "2022-06-16T15:43:42Z",
       "side": 1,
       "message": "in Soong, it looks like the suffix only impacts shared libraries, not static",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "c29dbe313706e23161c471d58b2107939fe320cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d917f62_ca890526",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-07-29T19:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68edb022_753dcc79",
       "range": {
         "startLine": 33,
         "startChar": 8,
