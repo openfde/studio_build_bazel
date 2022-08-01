@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60244c99_e35ca703",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 21
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-01T21:21:15Z",
+      "side": 1,
+      "message": "it looks like this flag differs between the aidl_interface rules and .aidl sources in Java modules, we should make sure we can handle this once we migrate those -- can you add a bug/TODO?",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 32
+      },
+      "revId": "bcebac4766e1afd726343e7a2f923bea3fbe967d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
