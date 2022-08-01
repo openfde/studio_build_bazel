@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa44658c_6eb1680e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-01T15:12:03Z",
+      "side": 1,
+      "message": "can you add an analysis test for this?",
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b87b2b6f_82693c71",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-01T15:12:03Z",
+      "side": 1,
+      "message": "optional: Rather than all the logic here for checking constraints, you may be able to create a [toolchain](https://bazel.build/docs/toolchains) to provide these flags -- may be more code but might be more readable\n\nor a similar attr that gets only used in the macro that selects for these flags.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d709a5_64c8ae09",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-01T15:12:03Z",
+      "side": 1,
+      "message": "nit: srcs?",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
