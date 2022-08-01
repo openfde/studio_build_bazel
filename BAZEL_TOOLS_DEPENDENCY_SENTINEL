@@ -1,0 +1,3 @@
+// Dependencies to bazel tools are ignored in the ninja files.
+// However, any "depset" that had only bazel tools in it would become empty.
+// This file is added to such a depset making it non-empty.
