@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd97690e_ca5b13a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-02T00:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa44658c_6eb1680e",
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b87b2b6f_82693c71",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-01T15:12:03Z",
       "side": 1,
       "message": "optional: Rather than all the logic here for checking constraints, you may be able to create a [toolchain](https://bazel.build/docs/toolchains) to provide these flags -- may be more code but might be more readable\n\nor a similar attr that gets only used in the macro that selects for these flags.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47c1944_eab773ac",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-02T00:31:56Z",
+      "side": 1,
+      "message": "I tried, but I can\u0027t find a readable way to do this. There\u0027s so many different toolchain implementations I\u0027d have to make with all the dimensions we have here that it becomes quite complicated.\n\nIt might be simpler if I had 2 toolchains, one for the exec environment and one for the target, so I don\u0027t have to make all the combinations of each. But it\u0027s still quite a lot.\n\nOne thing I was thinking that could make it easier would be to separate out the libc constraint from the os constraint. That would cut down on the combinations a good bit, but would require more refactoring first.\n\nAnother option would be to just make a centralized \"configuration rule\" that this rule can depend on. The configuration rule would depend on all the constraints, and have a provider supplying the actual platform in a more easy to consume format. So if a rule wanted to know about a platform it could call `is_linux(ctx.attr.configuration_rule)`. But again, this seemed unsuitable for this cl.",
+      "parentUuid": "b87b2b6f_82693c71",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b10642_5583c28c",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-02T00:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7dede89_31f08b16",
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3d709a5_64c8ae09",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-08-01T15:12:03Z",
       "side": 1,
       "message": "nit: srcs?",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "810fd99f_dd958a8e",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-02T00:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d709a5_64c8ae09",
       "range": {
         "startLine": 70,
         "startChar": 16,
