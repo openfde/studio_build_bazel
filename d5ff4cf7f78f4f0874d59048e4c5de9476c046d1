@@ -22,6 +22,30 @@
       },
       "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38635030_8019fe74",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-02T18:44:29Z",
+      "side": 1,
+      "message": "They have to actually exist in order to add them to the `yasm` rule, yes. But `_write_file` doesn\u0027t actually write a file to a disk, it just declares a `genrule` to create that file, but the genrule is never run. The genrule always fails as well, to ensure that it is never run.",
+      "parentUuid": "54f3cad4_8940afd1",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
