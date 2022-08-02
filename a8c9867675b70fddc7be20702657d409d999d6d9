@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b827abae_bacdc1b3",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-02T18:51:43Z",
+      "side": 1,
+      "message": "Nit: We can also use `paths.join` to construct the string\n\n```\nexpected_value \u003d \"-o %s\" % paths.join(ctx.var[\"GENDIR\"], ROOT_PATH, \"foo.c\")\n```\n\nBut I think what you have is more deterministic anyway.\n\nhttps://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L70",
+      "revId": "a8c9867675b70fddc7be20702657d409d999d6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
