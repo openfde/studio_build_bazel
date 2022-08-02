@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f3cad4_8940afd1",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-08-02T18:41:25Z",
+      "side": 1,
+      "message": "do you have to actually create the files?",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
