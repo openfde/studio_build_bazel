@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "585b5f80_be26b4be",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-03T17:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a072cdb_4234e3c7",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f3cad4_8940afd1",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Suprising our other analysis tests did not declare the input files, e.g.\n\n* http://go/aocs/android/platform/superproject/+/master:build/bazel/rules/cc/flex_test.bzl\n* http://go/aocs/android/platform/superproject/+/master:build/bazel/rules/cc/cc_binary_test.bzl",
       "parentUuid": "38635030_8019fe74",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f32361_23198b0a",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-03T17:07:11Z",
+      "side": 1,
+      "message": "Actually, you\u0027re right, we don\u0027t need the genrule. I think I was confused because I didn\u0027t have `tags \u003d [\"manual\"]` temporarily while writing the test, and that was what was producing the missing file errors. Removed.",
+      "parentUuid": "39cc41d6_9512befe",
       "range": {
         "startLine": 68,
         "startChar": 4,
