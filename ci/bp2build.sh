@@ -110,6 +110,9 @@ HOST_INCOMPATIBLE_TARGETS=(
   # TODO(b/216626461): add support for host_ldlibs
   -//packages/modules/adb:all
   -//packages/modules/adb/pairing_connection:all
+
+  # BUG(b/217908237): bad target_incompatible_with and aspect interactions
+  -//frameworks/base/services/tests/servicestests/aidl/...
 )
 
 # Host-only builds and tests, relying on incompatible target skipping.
