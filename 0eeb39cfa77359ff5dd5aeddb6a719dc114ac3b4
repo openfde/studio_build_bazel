@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6974aba3_12d3907d",
+        "filename": "rules/cc/yasm.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-03T13:18:51Z",
+      "side": 1,
+      "message": "ack, thanks for looking into it.",
+      "parentUuid": "d47c1944_eab773ac",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "0eeb39cfa77359ff5dd5aeddb6a719dc114ac3b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7dede89_31f08b16",

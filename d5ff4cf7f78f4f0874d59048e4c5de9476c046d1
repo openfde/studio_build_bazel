@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a072cdb_4234e3c7",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-03T13:18:51Z",
+      "side": 1,
+      "message": "can you also print the flags here so it\u0027s easier to debug?",
+      "range": {
+        "startLine": 52,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54f3cad4_8940afd1",
         "filename": "rules/cc/yasm_test.bzl",
         "patchSetId": 3
@@ -38,6 +61,30 @@
       "side": 1,
       "message": "They have to actually exist in order to add them to the `yasm` rule, yes. But `_write_file` doesn\u0027t actually write a file to a disk, it just declares a `genrule` to create that file, but the genrule is never run. The genrule always fails as well, to ensure that it is never run.",
       "parentUuid": "54f3cad4_8940afd1",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "d5ff4cf7f78f4f0874d59048e4c5de9476c046d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39cc41d6_9512befe",
+        "filename": "rules/cc/yasm_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-03T13:18:51Z",
+      "side": 1,
+      "message": "Suprising our other analysis tests did not declare the input files, e.g.\n\n* http://go/aocs/android/platform/superproject/+/master:build/bazel/rules/cc/flex_test.bzl\n* http://go/aocs/android/platform/superproject/+/master:build/bazel/rules/cc/cc_binary_test.bzl",
+      "parentUuid": "38635030_8019fe74",
       "range": {
         "startLine": 68,
         "startChar": 4,
