@@ -46,6 +46,30 @@
       },
       "revId": "5352efc0351fe334959491f96857cbd0e9e69133",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8539fa0_6aae5872",
+        "filename": "scripts/bp2build-progress/bp2build_module_dep_infos.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-04T21:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3c189f_fedba269",
+      "range": {
+        "startLine": 112,
+        "startChar": 28,
+        "endLine": 112,
+        "endChar": 57
+      },
+      "revId": "5352efc0351fe334959491f96857cbd0e9e69133",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
