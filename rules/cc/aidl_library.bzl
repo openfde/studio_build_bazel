@@ -23,6 +23,59 @@ _SOURCES = "sources"
 _HEADERS = "headers"
 _OUT_DIR = "outdir"
 
+
+AidlStubInfo = provider(
+    "test",
+    fields = {
+        "srcs": "list of generated cpp",
+        "hdrs": "list of generated headers",
+        "out_dirs": "path to generated stub code",
+    },
+)
+
+def _aidl_aspect_impl(target, ctx):
+    """
+    Compile aidl stub code and propagate stub code generated from its deps
+
+    Args:
+        ctx:    (Context) Used to get the list of dep
+        target: (Target) Used to get AidlGenInfo of current target
+    Returns:
+        (AIdlStubInfo) Aidl stub code and out dirs generated from current targets and its deps
+    """
+    stub = _compile_aidl_srcs(
+        ctx,
+        target[AidlGenInfo],
+    )
+
+    srcs, hdrs, out_dirs = stub[_SOURCES], stub[_HEADERS], [stub[_OUT_DIR]]
+    for dep in ctx.rule.attr.deps:
+        stub_info = dep[AidlStubInfo]
+        srcs.extend(stub_info.srcs)
+        hdrs.extend(stub_info.hdrs)
+        out_dirs.extend(stub_info.out_dirs)
+
+    return [
+        AidlStubInfo(
+            srcs = srcs,
+            hdrs = hdrs,
+            out_dirs = out_dirs,
+        ),
+    ]
+
+_aidl_aspect = aspect(
+    implementation = _aidl_aspect_impl,
+    attr_aspects = ["deps"],
+    attrs = {
+        "_aidl": attr.label(
+            allow_single_file = True,
+            executable = True,
+            cfg = "exec",
+            default = Label("//prebuilts/build-tools:linux-x86/bin/aidl"),
+        ),
+    },
+)
+
 def cc_aidl_library(name, deps, target_compatible_with = []):
     """
     Generate AIDL stub code for C++ and wrap it in a cc_library_static target
@@ -60,19 +113,18 @@ def _cc_aidl_code_gen_impl(ctx):
         (DefaultInfo) Generated .cpp and .cpp.d files
         (CcInfo)      Generated headers and their include dirs
     """
-    generated_srcs, generated_hdrs, include_dirs = [], [], []
-
-    for aidl_info in [d[AidlGenInfo] for d in ctx.attr.deps]:
-        stub = _compile_aidl_srcs(ctx, aidl_info)
-        generated_srcs.extend(stub[_SOURCES])
-        generated_hdrs.extend(stub[_HEADERS])
-        include_dirs.extend([stub[_OUT_DIR]])
+    aidl_stubs = [d[AidlStubInfo] for d in ctx.attr.deps]
+    srcs, hdrs, include_dirs = [], [], []
+    for stub in aidl_stubs:
+        srcs.extend(stub.srcs)
+        hdrs.extend(stub.hdrs)
+        include_dirs.extend(stub.out_dirs)
 
     return [
-        DefaultInfo(files = depset(direct = generated_srcs + generated_hdrs)),
+        DefaultInfo(files = depset(direct = srcs)),
         create_ccinfo_for_includes(
             ctx,
-            hdrs = generated_hdrs,
+            hdrs = hdrs,
             absolute_includes = include_dirs,
         ),
     ]
@@ -82,7 +134,7 @@ cc_aidl_code_gen = rule(
     attrs = {
         "deps": attr.label_list(
             providers = [AidlGenInfo],
-            # aspects = [aidl_aspect],
+            aspects = [_aidl_aspect],
         ),
         "_aidl": attr.label(
             allow_single_file = True,
