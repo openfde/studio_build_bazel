@@ -84,6 +84,8 @@ cc_binary {
         "build.bazel.examples.apex.minimal_compressed"
     ],
 
+    shared_libs: ["build.bazel.examples.apex.minimal_dummy_cc_lib"],
+
     // Because the APEX sets these
     product_specific: true,
     min_sdk_version: "30",
@@ -99,10 +101,6 @@ apex_defaults {
 
     key: "build.bazel.examples.apex.minimal.key",
     min_sdk_version: "30",
-
-    native_shared_libs: [
-       "build.bazel.examples.apex.minimal_dummy_cc_lib",
-    ],
 
     prebuilts: [
        "build.bazel.examples.apex.minimal_dummy_named_prebuilt_etc",
