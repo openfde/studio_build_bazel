@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a40c13_5d106682",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-04T17:42:39Z",
+      "side": 1,
+      "message": "Nit: For consistency, can we rename this to `cc_library_common_test_suite` and gives me a name?\n\nThat way, it\u0027s easier to know the individual target to run by looking at the BUILD file\n\nFor example\n\n```\nbazel test //build/bazel/rules/cc:cc_library_common_tests\n```",
+      "revId": "cf4e5d52c9be8f60f6be4fd7bb046f55c804f1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
