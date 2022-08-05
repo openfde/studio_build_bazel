@@ -88,6 +88,24 @@
       "parentUuid": "5be66080_963d5681",
       "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a92932_91744a66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-05T23:00:04Z",
+      "side": 1,
+      "message": "Nevermind, I\u0027m wrong about these points. Fix is at: aosp/2175612",
+      "parentUuid": "9926b7ed_9612b9cc",
+      "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
