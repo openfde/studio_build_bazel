@@ -16,6 +16,24 @@
       "message": "I learned some interesting things after doing some testing with this cl:\n\nThe bazel-built minimal apex is missing it\u0027s lib64 folder that is present in the soong-built one. That lib64 folder is supposed to contain libc++.so and the dummy lib .so. So when you try to run the bazel-built apex it crashes when trying to find libc++.so.\n\nI\u0027m still not sure why libc++.so is not there, but as for the dummy lib, we have some code that looks like it\u0027s supposed to include it, by passing it up via ApexCcInfo.transitive_shared_libs. However transitive_shared_libs is always set to an empty depset. Even if we were to populate transitive_shared_libs, we wouldn\u0027t be able to include it in the apex because the apex rule doesn\u0027t directly depend on the dummy lib, so it wouldn\u0027t show up in bazel\u0027s sandbox. runtime_libs will hit this same issue.\n\nI talked with Wei about why this wasn\u0027t an issue for the adbd apex. We looked into it a little, and discovered adbd dynamically links against libcrypto. With the soong-built adbd, libcrypto is inside the apex. We weren\u0027t able to look at the bazel-built adbd apex due to some bugs, but we suspect that libcrypto is not there, which made us wonder how adbd was working in prior tests. We found out that libcrypt is also present in /system/lib and /system/lib64, so our theory is that it\u0027s not present in the bazel-built apex, but adbd is able to fall back and find the preexisting libcrypt in /system/lib64.\n\n",
       "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dc48d6_10db62d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:22:09Z",
+      "side": 1,
+      "message": "I can\u0027t reproduce the missing lib64 files:\n\nlibcrypto.so is in the bazel-built adbd apex: \n\n$ /google/data/ro/projects/android/fetch_artifact --bid 8907752 --target bp2build-incremental \u0027mainline_modules_android_arm64/com.android.adbd.apex\u0027\n$ deapexer list com.android.adbd.apex\n./apex_manifest.pb\n./bin/adbd\n./etc/init.rc\n./lib/libadb_pairing_auth.so\n./lib/libadb_pairing_connection.so\n./lib/libadb_pairing_server.so\n./lib/libadbconnection_client.so\n./lib/libbase.so\n./lib/libc++.so\n./lib/libcrypto.so\n./lib/libcrypto_utils.so\n./lib/libcutils.so\n./lib64/libadb_pairing_auth.so\n./lib64/libadb_pairing_connection.so\n./lib64/libadb_pairing_server.so\n./lib64/libadbconnection_client.so\n./lib64/libbase.so\n./lib64/libc++.so\n./lib64/libcrypto.so\n./lib64/libcrypto_utils.so\n./lib64/libcutils.so\n\ndid you build the minimal apex with --config\u003dandroid_arm64?\n\n$ b build //build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal --config\u003dandroid_arm64\n$ deapexer list bazel-bin/build/bazel/examples/apex/minimal/build.bazel.examples.apex.minimal.apex\n./apex_manifest.pb\n./bin/build.bazel.examples.apex.cc_binary\n./etc/build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir\n./etc/dummy_sub_dir/build.bazel.examples.apex.minimal_dummy_unnamed_prebuilt_etc\n./etc/dummy_sub_dir/dummy_prebuilt_etc_data_1_renamed\n./lib/build.bazel.examples.apex.minimal_dummy_cc_lib.so\n./lib/libc++.so\n./lib64/build.bazel.examples.apex.minimal_dummy_cc_lib.so\n./lib64/libc++.so",
+      "parentUuid": "0a2105cb_56c1cfab",
+      "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
