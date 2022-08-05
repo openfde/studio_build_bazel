@@ -70,6 +70,24 @@
       "parentUuid": "e264c7ad_756dda49",
       "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9926b7ed_9612b9cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-05T18:55:09Z",
+      "side": 1,
+      "message": "That\u0027s one issue, yeah. Another is that `transitive_shared_libs` is only ever set to an empty depset: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/cc.bzl;l\u003d93;drc\u003d07cfb72825f50a169454744e7ddd0346474e364a\n\nAnd then the bigger issue is that even if `transitive_shared_libs` was filled out and used, I think we\u0027d hit bazel sandboxing issues.",
+      "parentUuid": "5be66080_963d5681",
+      "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
