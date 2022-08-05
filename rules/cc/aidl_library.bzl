@@ -63,6 +63,10 @@ def _cc_aidl_code_gen_impl(ctx):
     generated_srcs, generated_hdrs, include_dirs = [], [], []
 
     for aidl_info in [d[AidlGenInfo] for d in ctx.attr.deps]:
+        # Error : <target //build/bazel/examples/cc/aidl_library:A2> (rule 'aidl_library')
+        # doesn't have provider 'AidlGenInfo'
+        print(aidl_info.srcs.to_list()[1].AidlGenInfo)
+
         stub = _compile_aidl_srcs(ctx, aidl_info)
         generated_srcs.extend(stub[_SOURCES])
         generated_hdrs.extend(stub[_HEADERS])
@@ -82,7 +86,6 @@ cc_aidl_code_gen = rule(
     attrs = {
         "deps": attr.label_list(
             providers = [AidlGenInfo],
-            # aspects = [aidl_aspect],
         ),
         "_aidl": attr.label(
             allow_single_file = True,

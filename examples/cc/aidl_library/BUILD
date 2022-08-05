@@ -7,8 +7,17 @@ load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
 
 aidl_library(
+    name = "A2",
+    srcs = ["aidl/A2/IBar.aidl"],
+    include_dir = "aidl",
+)
+
+aidl_library(
     name = "A1",
-    srcs = ["aidl/A1/IFoo.aidl"],
+    srcs = [
+        "aidl/A1/IFoo.aidl",
+        ":A2",
+    ],
     include_dir = "aidl",
 )
 
