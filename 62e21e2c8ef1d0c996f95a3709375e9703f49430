@@ -34,6 +34,24 @@
       "parentUuid": "0a2105cb_56c1cfab",
       "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e264c7ad_756dda49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-05T01:30:23Z",
+      "side": 1,
+      "message": "At TOT I get what you get. After this cl, I get:\n\n```\n$ b build //build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal --config\u003dandroid_arm64 \u0026\u0026 deapexer list bazel-bin/build/bazel/examples/apex/minimal/build.bazel.examples.apex.minimal.apex\n...\nINFO: Build completed successfully, 1 total action\n./apex_manifest.pb\n./bin/build.bazel.examples.apex.cc_binary\n./etc/build.bazel.examples.apex.minimal_dummy_prebuilt_etc_without_subdir\n./etc/dummy_sub_dir/build.bazel.examples.apex.minimal_dummy_unnamed_prebuilt_etc\n./etc/dummy_sub_dir/dummy_prebuilt_etc_data_1_renamed\n```\n\n\nThis is because I moved the dummy shared lib from the apex rule\u0027s `native_shared_libs` to the cc_binary\u0027s `shared_libs`. However this works in soong.\n\n\nI haven\u0027t looked into adbd closely, but I\u0027ll check that out tommorrow.",
+      "parentUuid": "b1dc48d6_10db62d6",
+      "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
