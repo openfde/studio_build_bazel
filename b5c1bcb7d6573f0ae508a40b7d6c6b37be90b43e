@@ -1,0 +1,441 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160bf75f_17798a85",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "can you add the licensing headers throughout?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2035c64_9086dcb9",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "cc/gen.go is using [.rel](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/gen.go;l\u003d209-211;drc\u003def9c900ec3d5bc720fb61f6a360fdd8614ebfff2), not the path, we should make sure we\u0027re creating the correct output paths or header files will not be accessible.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced221af_89f6265b",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": ".append is more efficient than +\u003d as it avoids a list allocation (https://github.com/bazelbuild/buildtools/blob/master/WARNINGS.md#prefer-using-append-to-adding-a-single-element-list)",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faeba5b7_41a74011",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "can you file a bug/add a todo about exporting public in the future?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27232c7e_d494d3c9",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "given that we\u0027re using `src_file.path` throughout, dirname is probably not the right choice for these as path may include multiple subdirectories",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47a01b0_942dfb22",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "src_file.path for clarity?",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1742f8_04e0c7b0",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "nit: sysprop_cc as this is hard to read as is",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd19add_a152edaa",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "similarly, can you add a todo about this?",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3efa6f7_c297fbb9",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "maybe sysprop gen or something as this isn\u0027t a library",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16813360_f05f9ef3",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "this appears unused -- we can drop it?",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d001be6_75fbaf02",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "sysprop_library automatically adds dependencies on a few libraries that i don\u0027t see here: https://cs.android.com/android/platform/superproject/+/master:build/soong/sysprop/sysprop_library.go;l\u003d476-478;drc\u003d2594e41a070d22d372d7f3eb2949fe337f96a160",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c9399f_d93c4d81",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "rather than hard-coding this, you can determine this based on `ctx.build_file_path` or `ctx.label` which would be resilient to path changes",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ad8080_1ad4fe5f",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "https://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html \n\nthe amount of logic in this makes it hard to tell what the path should be and identify whether we\u0027re doing the right thing",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ccdc37_a59165d0",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "this repetition of root path and name look like they\u0027ll cause issues. For example,  [this module](https://cs.android.com/android/platform/superproject/+/master:system/apex/apexd/sysprop/Android.bp;drc\u003d8ef978dfe0fd1890c75941dbdf008868d38f30b8):\n\nthe full path for these in Soong would be\n\n* `\u003cgendir\u003e/sysprop/ApexProperties.sysprop.cpp`\n* `\u003cgendir\u003e/sysprop/include/ApexProperties.sysprop.h`\n* `\u003cgendir\u003e/sysprop/public/include/ApexProperties.sysprop.h`\n  \n which allows users to reference them like [`#include \u003cApexProperties.sysprop.h\u003e`](https://cs.android.com/android/platform/superproject/+/master:system/core/init/service.cpp;l\u003d44;drc\u003ddf40ed1be1b2e28c3ed693f3176ed26d3ada6a49).\n \nWith the paths being generated, users wouldn\u0027t be able to `#include \u003cApexProperties.sysprop.h\u003e` but they should be able to",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d211f718_abbc083c",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "you may be able to use [ctx.bin_dir](https://bazel.build/rules/lib/ctx#bin_dir) here instead",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91fce4b2_5891eca3",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "the headers will also change after this",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7831ef9f_2a7e88bc",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "i\u0027m not sure what different value we get by having tests for a single file and multiple files here",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 55
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f28b8d5_7b0eeaa7",
+        "filename": "rules/sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "it\u0027d probably be useful to contain some more generic information,\ne.g\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/sysprop/sysprop_library.go;l\u003d15;drc\u003d2594e41a070d22d372d7f3eb2949fe337f96a160\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/sysprop/sysprop_library.go;l\u003d363-366;drc\u003dbf153d1f189e9995a7b32abd4a38026e3947b32e\n\nor similar to proto_library https://docs.bazel.build/versions/main/be/protocol-buffer.html#proto_library",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddfc0c72_dca4bf03",
+        "filename": "rules/sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-05T15:26:09Z",
+      "side": 1,
+      "message": "Let\u0027s omit this entirely for now as it will need to be designed separately and may not end up as a string",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
