@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c4765e_62c688f3",
+        "filename": "platforms/platform_helper.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:05:01Z",
+      "side": 1,
+      "message": "Also mention that this works using the implicit nature of child targets inheriting their parent\u0027s configuration?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "df36b625ce389070f78f1b361253d6136b932c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407e445a_6f8c5609",
+        "filename": "platforms/platform_helper.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:05:01Z",
+      "side": 1,
+      "message": "Even with the underscore, it can be confused with https://bazel.build/rules/lib/PlatformInfo\n\nPerhaps call it _AndroidPlatformHelperInfo?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "df36b625ce389070f78f1b361253d6136b932c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47328e9_5bf32975",
+        "filename": "platforms/platform_helper.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:05:01Z",
+      "side": 1,
+      "message": "nit about helper being a generic term (along with utilities): platform_determiner? platform_getter? what_is_my_platform?",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "df36b625ce389070f78f1b361253d6136b932c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85e2f31_5a890119",
+        "filename": "platforms/platform_helper.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:05:01Z",
+      "side": 1,
+      "message": "Add a doc param.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "df36b625ce389070f78f1b361253d6136b932c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb68831_0c623add",
+        "filename": "platforms/platform_helper.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T01:05:01Z",
+      "side": 1,
+      "message": "You can group these is_* functions in a public struct, and make the functions private. Downstream bzl files can then just load the struct and call the fields on it, instead of loading every function.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "df36b625ce389070f78f1b361253d6136b932c2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
