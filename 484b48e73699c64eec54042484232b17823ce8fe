@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f36068_e9f34a35",
+        "filename": "examples/apex/minimal/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T08:47:22Z",
+      "side": 0,
+      "message": "Can you keep the usage of native_shared_libs, with a different dummy lib?",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "484b48e73699c64eec54042484232b17823ce8fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

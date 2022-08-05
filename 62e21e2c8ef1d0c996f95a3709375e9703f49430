@@ -52,6 +52,24 @@
       "parentUuid": "b1dc48d6_10db62d6",
       "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be66080_963d5681",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-05T08:47:22Z",
+      "side": 1,
+      "message": "Ah, ok. It\u0027s most definitely related to code in _apex_cc_aspect_impl. I did some digging and found the likely root cause:\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d112-121;drc\u003d8fac2a129104edd0163ce4fb280833df3c30e1bf\n\nWe\u0027re not calling _add_lib_file here, so the ApexCcInfo.transitive_shared_libs for `binaries` with ApexCcInfo are silently dropped from the file_mapping.",
+      "parentUuid": "e264c7ad_756dda49",
+      "revId": "62e21e2c8ef1d0c996f95a3709375e9703f49430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
