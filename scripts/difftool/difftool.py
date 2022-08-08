@@ -66,6 +66,7 @@ class DiffLevel(enum.Enum):
   WARNING = 2
   INFO = 3
   FINE = 4
+  DEBUG = 5
 
   def __lt__(self, other):
     if self.__class__ is other.__class__:
@@ -91,6 +92,7 @@ class ArtifactType(enum.Enum):
   AUTO_INFER_FROM_SUFFIX = 0
   CC_OBJECT = 1
   CC_SHARED_LIBRARY = 2
+  CC_OBJECT_DEBUG = 3
   OTHER = 99
 
 
@@ -124,10 +126,14 @@ def _diff_fns(artifact_type: ArtifactType, level: DiffLevel) -> list[
   DiffFunction]:
   fns = []
 
-  if artifact_type == ArtifactType.CC_OBJECT:
+  if artifact_type in [ArtifactType.CC_OBJECT, ArtifactType.CC_OBJECT_DEBUG]:
     fns.append(clangcompile.nm_differences)
     if level >= DiffLevel.WARNING:
       fns.append(clangcompile.elf_differences)
+      if level >= DiffLevel.DEBUG:
+        fns.append(clangcompile.bloaty_differences_compileunits)
+      else:
+        fns.append(clangcompile.bloaty_differences)
   else:
     fns.append(literal_diff)
 
