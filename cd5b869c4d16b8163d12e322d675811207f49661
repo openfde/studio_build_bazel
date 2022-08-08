@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dc41c9_eedfc73a",
+        "filename": "examples/apex/minimal/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-08T18:52:17Z",
+      "side": 1,
+      "message": "Done, although for some reason this works for me even without the --config flag. Which doesn\u0027t make much sense, because the default should be an arm build, which wouldn\u0027t be able to be installed on the emulator. I guess it\u0027s probably because I had lunched an x86 product.",
+      "parentUuid": "5b5f215f_e54784ea",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "cd5b869c4d16b8163d12e322d675811207f49661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2ad4d4_edc1e7df",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43732327_6330cb01",
+        "filename": "examples/apex/minimal/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-08T18:52:17Z",
+      "side": 1,
+      "message": "Done. Yeah this is a longstanding issue, I think it also applied to Make before soong was a thing.",
+      "parentUuid": "9d2ad4d4_edc1e7df",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "cd5b869c4d16b8163d12e322d675811207f49661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f16aad70_3b53a730",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-08-08T10:02:55Z",
       "side": 1,
       "message": "technically not running the apex -- this is running the binary that apexd mounted from the apex.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "cd5b869c4d16b8163d12e322d675811207f49661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc6a478_d8f5f0a7",
+        "filename": "examples/apex/minimal/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-08T18:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16aad70_3b53a730",
       "range": {
         "startLine": 37,
         "startChar": 0,
