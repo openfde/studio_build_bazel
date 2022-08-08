@@ -145,7 +145,8 @@ def collect_commands(ninja_file_path: pathlib.Path,
 
 
 def file_differences(left_path: pathlib.Path, right_path: pathlib.Path,
-    level=DiffLevel.SEVERE) -> list[str]:
+                     level=DiffLevel.SEVERE,
+                     file_type=None) -> list[str]:
   """Returns differences between the two given files.
   Returns the empty list if these files are deemed "similar enough"."""
 
@@ -157,13 +158,14 @@ def file_differences(left_path: pathlib.Path, right_path: pathlib.Path,
   if errors:
     return errors
 
-  left_type = _artifact_type(left_path)
-  right_type = _artifact_type(right_path)
-  if left_type != right_type:
-    errors += ["file types differ: %s and %s" % (left_type, right_type)]
-    return errors
+  if file_type is None:
+    file_type = _artifact_type(left_path)
+    right_type = _artifact_type(right_path)
+    if file_type != right_type:
+      errors += ["file types differ: %s and %s" % (file_type, right_type)]
+      return errors
 
-  for fn in _diff_fns(left_type, level):
+  for fn in _diff_fns(file_type, level):
     errors += fn(left_path, right_path)
 
   return errors
@@ -253,6 +255,9 @@ def main():
   parser.add_argument("--right_file", "-r", dest="right_file", default=None,
                       help="the output file (relative to execution root) " +
                            "for the 'right' build invocation.")
+  parser.add_argument("--file_type", dest="file_type", default=None,
+                      help="the type of file being diffed (overrides automatic " +
+                      "filetype resolution)")
   parser.add_argument("--allow_missing_file",
                       action=argparse.BooleanOptionalAction,
                       default=False,
@@ -288,7 +293,15 @@ def main():
     if not right_path.is_file():
       raise RuntimeError("Expected file %s was not found. " % right_path)
 
-  file_diff_errors = file_differences(left_path, right_path, level)
+  file_type = None
+  if args.file_type == "object":
+    file_type = ArtifactType.CC_OBJECT
+  elif args.file_type == "shared_library":
+    file_type = ArtifactType.CC_SHARED_LIBRARY
+  elif args.file_type:
+    raise RuntimeError("file_type argument not recognized: %s" % args.file_type)
+
+  file_diff_errors = file_differences(left_path, right_path, level, file_type)
 
   if file_diff_errors:
     for err in file_diff_errors:
