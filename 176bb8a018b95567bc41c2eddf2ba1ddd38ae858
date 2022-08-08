@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c6025c9_2c5adf40",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-08T21:54:14Z",
+      "side": 1,
+      "message": "this check is unexpected -- stubs version numbers can be completely arbitrary and don\u0027t have to correspond to min_sdk_version\n\nafaik https://r.android.com/1609533 removed any relationship between stubs version and min_sdk_version",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65523852_fff96a75",
         "filename": "rules/apex/transition.bzl",
         "patchSetId": 2
@@ -95,6 +118,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01a82b6c_8ba29e47",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-08T21:54:14Z",
+      "side": 1,
+      "message": "we should be able to delete these now?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64e561d2_27564183",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 2
@@ -111,6 +157,29 @@
         "startChar": 6,
         "endLine": 226,
         "endChar": 40
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01decfa9_8524aca7",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-08T21:54:14Z",
+      "side": 1,
+      "message": "why do we need a reference to the source library in a stub library?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 83
       },
       "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -180,6 +249,29 @@
         "startChar": 28,
         "endLine": 311,
         "endChar": 68
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2479bf28_84601a55",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-08T21:54:14Z",
+      "side": 1,
+      "message": "why do we need to provide stubs info in the proxy implementation?",
+      "range": {
+        "startLine": 415,
+        "startChar": 8,
+        "endLine": 415,
+        "endChar": 118
       },
       "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
