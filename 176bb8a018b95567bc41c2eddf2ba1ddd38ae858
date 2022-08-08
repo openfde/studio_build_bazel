@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb10b8f_206f3200",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "Add a summary one-liner before this paragraph? The current message renders quite badly on gerrit.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc816037_edbf48f2",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "As mentioned in the other CL, can this be replaced entirely by android-in_apex, since android-in_apex is more specific than this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65523852_fff96a75",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "nit: extract these to a common list and factor them into shared_lib_transition_{32, 64}\u0027s outputs",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1046276f_03b41bc0",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "can these be:\n\n1) android-in_apex\n2) android-non_apex\n3) linux_bionic\n4) conditions_default\n\n?",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e561d2_27564183",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this the source lib? Why is this still needed?",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381ab711_1b36dbc3",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "This is just the label without the suffix right? Can this be dynamically generated instead of being parameterized by the cc_stubs_suite and cc_stub_library_shared macro?\n\nI think this is also ultimately used as the requires/provides field values, so only really the soname is required, right? Can remove quite a bit of plumbing around source_library if you can dynamically generate this.",
+      "range": {
+        "startLine": 299,
+        "startChar": 25,
+        "endLine": 299,
+        "endChar": 39
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4bd3aa_3c567858",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "Change this from a list to a string? And rename it stub_version",
+      "range": {
+        "startLine": 311,
+        "startChar": 70,
+        "endLine": 311,
+        "endChar": 84
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7dad23e_279a2452",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-08T15:18:14Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 311,
+        "startChar": 28,
+        "endLine": 311,
+        "endChar": 68
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
