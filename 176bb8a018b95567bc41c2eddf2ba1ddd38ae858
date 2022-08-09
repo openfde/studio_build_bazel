@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb12ca7c_87cbb31c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bb10b8f_206f3200",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc816037_edbf48f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-08T15:18:14Z",
       "side": 1,
       "message": "As mentioned in the other CL, can this be replaced entirely by android-in_apex, since android-in_apex is more specific than this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc37528c_2f7651dd",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc816037_edbf48f2",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bb4908_ff0b3c61",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Thanks for pointing out this. I didn\u0027t know that we can always link to the latest version of a stub library. This also means in the bp2build converter we can always use the \"current\" alias which points to the latest version of a stub library. Also the version check here is removed.",
+      "parentUuid": "1c6025c9_2c5adf40",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65523852_fff96a75",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-08T15:18:14Z",
       "side": 1,
       "message": "nit: extract these to a common list and factor them into shared_lib_transition_{32, 64}\u0027s outputs",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8baf076a_83c07a91",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65523852_fff96a75",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7476e08_4ef3a078",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1046276f_03b41bc0",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a82b6c_8ba29e47",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-08-08T21:54:14Z",
       "side": 1,
       "message": "we should be able to delete these now?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 28
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14314306_9e774b53",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "I replaced these two attributes with a new attribute \"has_stubs\" which indicates if a shared library has stubs or not, which is needed in apex/cc.bzl for calculating provideNativeLibs in apex manifest file.",
+      "parentUuid": "01a82b6c_8ba29e47",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b161017_a08d94ce",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Since APEXs will link to the latest version of stub libraries (see Liz\u0027s comments below), these two attributes are replaced with a new attribute \"has_stubs\" which indicates if a shared library has stubs or not.",
+      "parentUuid": "64e561d2_27564183",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 226,
+        "endChar": 40
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01decfa9_8524aca7",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2def3761_21334fc5",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "It is used in apex/cc.bzl for calculating the \"requireNativeLibs\" property in apex manifest file.",
+      "parentUuid": "01decfa9_8524aca7",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 83
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381ab711_1b36dbc3",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-08-08T15:18:14Z",
       "side": 1,
       "message": "This is just the label without the suffix right? Can this be dynamically generated instead of being parameterized by the cc_stubs_suite and cc_stub_library_shared macro?\n\nI think this is also ultimately used as the requires/provides field values, so only really the soname is required, right? Can remove quite a bit of plumbing around source_library if you can dynamically generate this.",
+      "range": {
+        "startLine": 299,
+        "startChar": 25,
+        "endLine": 299,
+        "endChar": 39
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8894662c_248eea97",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Yes, this is used for generating provideNativeLibs and requireNativeLibs in apex manifest file, and the logic in apex.bzl needs a target label. So far I don\u0027t know a way of dynamically generating this. But I will review the apex.bzl and see if it can be simplified so labels are not needed and cc library deps just need to provide some information like soname.",
+      "parentUuid": "381ab711_1b36dbc3",
       "range": {
         "startLine": 299,
         "startChar": 25,
@@ -254,6 +470,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e498c0ab_2fedeb1b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "This is not needed any more. By default a _cc_stub_library_shared has stubs, so the new has_stubs attribute is always true.",
+      "parentUuid": "8a4bd3aa_3c567858",
+      "range": {
+        "startLine": 311,
+        "startChar": 70,
+        "endLine": 311,
+        "endChar": 84
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a079a215_4bdb0f14",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7dad23e_279a2452",
+      "range": {
+        "startLine": 311,
+        "startChar": 28,
+        "endLine": 311,
+        "endChar": 68
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2479bf28_84601a55",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-08-08T21:54:14Z",
       "side": 1,
       "message": "why do we need to provide stubs info in the proxy implementation?",
+      "range": {
+        "startLine": 415,
+        "startChar": 8,
+        "endLine": 415,
+        "endChar": 118
+      },
+      "revId": "176bb8a018b95567bc41c2eddf2ba1ddd38ae858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2716517_1bfe13f9",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 1,
+      "message": "See my upper comments.",
+      "parentUuid": "2479bf28_84601a55",
       "range": {
         "startLine": 415,
         "startChar": 8,

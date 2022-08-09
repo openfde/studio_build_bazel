@@ -16,6 +16,24 @@
       "message": "For clarification, why did this have to be moved to a separate cc_stub_suite() macro?",
       "revId": "87f10b5dc133eb3f7e9293fe06a08e3363176847",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8cdc62_b2de8211",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-09T21:47:39Z",
+      "side": 0,
+      "message": "Please see Liz\u0027s design doc. its go link doesn\u0027t work, so the full URL: https://docs.google.com/document/d/1uHTJ_6VsBBEDAyaJB4Am4mHe40y-mbsWVfntUCIvQ-I/edit?resourcekey\u003d0-M1jm1qZtTpDM8q6OimG9cg#heading\u003dh.b6g6icwox34t.",
+      "parentUuid": "83bd4289_a79c0a65",
+      "revId": "87f10b5dc133eb3f7e9293fe06a08e3363176847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
