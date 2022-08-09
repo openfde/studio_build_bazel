@@ -199,6 +199,7 @@ def generate_proto(report_data, file_name):
         num_deps=module.num_deps,
     )
 
+  print(f"writing to {file_name}")
   with open(file_name, "wb") as f:
     f.write(message.SerializeToString())
 
@@ -431,6 +432,8 @@ def main():
     generate_report(combined_data)
     if args.proto_file:
       generate_proto(combined_data, args.proto_file)
+    else:
+      print(f"not writing to protos")
 
 
 if __name__ == "__main__":
