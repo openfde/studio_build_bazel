@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4a48746_33dcfa86",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T08:04:16Z",
+      "side": 1,
+      "message": "Use `choices\u003d[\"auto\", \"object\", \"shared_library\"]` and `default\u003d\u0027auto\u0027`?\n\nOr even better:\n\n```\nFILE_TYPE_CHOICES \u003d {\n   \"auto\": ArtifactType.AUTO_INFER_FROM_SUFFIX,\n   \"object\": ArtifactType.CC_OBJECT,\n   \"shared_library\": ArtifactType.CC_SHARED_LIBRARY,\n}\n\n...\n\nparser.add_argument(.., choices\u003dFILE_TYPE_CHOICES.keys(), ..)\n```",
+      "range": {
+        "startLine": 258,
+        "startChar": 23,
+        "endLine": 258,
+        "endChar": 34
+      },
+      "revId": "c9efb451f7e6636963e430c3bc5e0b7af14e6949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
