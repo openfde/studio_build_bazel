@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c407fc2b_e205c1db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T11:07:27Z",
+      "side": 1,
+      "message": "As chatted offline, it\u0027ll be good to write down a design on whether/how we\u0027ll use https://github.com/bazelbuild/rules_license/blob/main/rules/license.bzl instead of a fork / something from scratch.",
+      "revId": "4a5202f78d8f45fe1d35cdf343512162f7a232c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
