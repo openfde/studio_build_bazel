@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e600fd_480cc474",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T09:51:35Z",
+      "side": 1,
+      "message": "Can you add some comments on why this and __eq__ excludes the addr and attr?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02adae0f_76f821ac",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T09:51:35Z",
+      "side": 1,
+      "message": "Would be helpful to see concrete examples of nm output as comments.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2b6170_ecad1bd9",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T09:51:35Z",
+      "side": 1,
+      "message": "what is this print for? presumably these are metadata lines? maybe omit?",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812f0d47_c2a3b5df",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T09:51:35Z",
+      "side": 1,
+      "message": "can this be improved slightly like a venn diagram: left_only, both, right_only?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
