@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d717a7_5117e5ae",
+        "filename": "scripts/difftool/diffs/bloaty.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T10:03:42Z",
+      "side": 1,
+      "message": "Can you add some README to describe what\u0027s expected of this tool?\n\nI haven\u0027t used bloaty before, so it\u0027s quite difficult to review and ascertain the right behavior.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "04d25456192b24de6c25cc0d9985baf577d66591",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
