@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472e2e20_925544ea",
+        "filename": "examples/apex/minimal/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T10:55:59Z",
+      "side": 1,
+      "message": "lunching still doesn\u0027t make sense, because the b command isn\u0027t influenced by $TARGET_PRODUCT for --platforms.",
+      "parentUuid": "07dc41c9_eedfc73a",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "cd5b869c4d16b8163d12e322d675811207f49661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2ad4d4_edc1e7df",
