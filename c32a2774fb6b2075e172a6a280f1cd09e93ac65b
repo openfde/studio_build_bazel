@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7390ab6e_a7b86f2d",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "Can you add new apex_native_libs_requires_provides_test tests that depend on the stub libraries to check their expected requires/provides libs?",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 39
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058a518f_c9f31e34",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "When would this be true? Aren\u0027t all stubs cc_stub_library_shared now? I was expecting this to be simplified to `return ctx.rule.kind \u003d\u003d \"cc_stub_library_shared\"`",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada75e94_375aff45",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s right to check the source library here. When we\u0027re in this clause, it means that we\u0027re dealing with a stub lib dependency that isn\u0027t a direct dep of the apex, which means it should always be a required dep.\n\n`is_direct_dep` will need to be changed to check the stub lib labels, not source labels. has_cc_stubs will just check that the current rule kind is a cc stub shared library. Finally, the cc stub shared library do not need to propagate information about the source library, since it\u0027s no longer used.",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 82
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebee7340_96febb4a",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "I still don\u0027t understand why this is necessary - Shouldn\u0027t this always be the source library? i.e. the select statement will now make the dependencies direct edges to the stub libs targets, not the source targets.",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10948383_b40c37b9",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "cc_library_shared_proxy shouldn\u0027t be returning this provider anymore, because it\u0027ll always be a source lib.",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 60
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89070288_2ecb14b0",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-10T17:24:54Z",
+      "side": 1,
+      "message": "should these be parameterized as cc_stub_gen attributes? I can imagine cc_stub_gen to be reused for other apis, like ndk and lldnk",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
