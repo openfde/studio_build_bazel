@@ -34,6 +34,24 @@
       "parentUuid": "43adb5fa_25fa23b8",
       "revId": "f50a26c183710a13a89f0e35d3b6281c94124e8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d561ab6f_b9c7e8b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-11T18:13:38Z",
+      "side": 1,
+      "message": "Do we want to do that? We translate soong\u0027s `required` property to `data` already. So if we also translated `runtime_libs` to `data` we wouldn\u0027t be able to differentiate between them, which might be important for the mixed builds handler which has to separate them back out again when going from bazel -\u003e soong.",
+      "parentUuid": "f5d2df20_3f2f14f2",
+      "revId": "f50a26c183710a13a89f0e35d3b6281c94124e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
