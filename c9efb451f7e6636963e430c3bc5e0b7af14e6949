@@ -22,6 +22,30 @@
       },
       "revId": "c9efb451f7e6636963e430c3bc5e0b7af14e6949",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0c850f3_9850b7ed",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-11T14:49:07Z",
+      "side": 1,
+      "message": "Good suggestion. Thanks!",
+      "parentUuid": "c4a48746_33dcfa86",
+      "range": {
+        "startLine": 258,
+        "startChar": 23,
+        "endLine": 258,
+        "endChar": 34
+      },
+      "revId": "c9efb451f7e6636963e430c3bc5e0b7af14e6949",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
