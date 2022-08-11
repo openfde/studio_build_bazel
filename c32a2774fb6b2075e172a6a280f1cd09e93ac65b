@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69c7636e_0992d15e",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-11T05:43:34Z",
+      "side": 1,
+      "message": "Chatted offline: has_cc_stubs check here is redundant because we\u0027re already in the stub lib context, and by definition every stub lib\u0027s corresponding source lib has stubs.\n\nThe remaining question is whether we need the full target to check if it\u0027s in the direct deps of the apex (Wei suggested that we can just simplify this to soname checks, instead of the full target label).",
+      "parentUuid": "ada75e94_375aff45",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 82
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebee7340_96febb4a",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 4
@@ -83,6 +107,30 @@
       "writtenOn": "2022-08-10T17:24:54Z",
       "side": 1,
       "message": "I still don\u0027t understand why this is necessary - Shouldn\u0027t this always be the source library? i.e. the select statement will now make the dependencies direct edges to the stub libs targets, not the source targets.",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e205928f_7978466d",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-11T05:43:34Z",
+      "side": 1,
+      "message": "Chatted offline - this is necessary to determine if the direct source lib deps of an apex has stubs.",
+      "parentUuid": "ebee7340_96febb4a",
       "range": {
         "startLine": 224,
         "startChar": 8,
@@ -116,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff23194_22938e41",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-11T05:43:34Z",
+      "side": 1,
+      "message": "chatted offline: the source lib still needs to provide information on whether it has stubs or not)",
+      "parentUuid": "10948383_b40c37b9",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 60
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89070288_2ecb14b0",
@@ -129,6 +201,30 @@
       "writtenOn": "2022-08-10T17:24:54Z",
       "side": 1,
       "message": "should these be parameterized as cc_stub_gen attributes? I can imagine cc_stub_gen to be reused for other apis, like ndk and lldnk",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62875e73_1ccfe13c",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-11T05:43:34Z",
+      "side": 1,
+      "message": "chatted offline: these should be not parameterized as attributes, because they should be automatically inferred based on the configuration of this rule at build time (e.g. if this rule is in the apex configuration, add --apex, likewise for future llndk configs)",
+      "parentUuid": "89070288_2ecb14b0",
       "range": {
         "startLine": 51,
         "startChar": 29,
