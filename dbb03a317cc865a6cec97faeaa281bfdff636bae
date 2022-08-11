@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7eb18e7_a4365f5a",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-11T14:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e600fd_480cc474",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02adae0f_76f821ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-10T09:51:35Z",
       "side": 1,
       "message": "Would be helpful to see concrete examples of nm output as comments.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c3549f_e14fe6f0",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-11T14:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02adae0f_76f821ac",
       "range": {
         "startLine": 36,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406d2a82_db68f6a1",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-11T14:48:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a2b6170_ecad1bd9",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812f0d47_c2a3b5df",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-10T09:51:35Z",
       "side": 1,
       "message": "can this be improved slightly like a venn diagram: left_only, both, right_only?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "dbb03a317cc865a6cec97faeaa281bfdff636bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23935a73_a9dac916",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-11T14:48:48Z",
+      "side": 1,
+      "message": "Yeah this was actually a bug because `left_symbols` overrode the definition a few lines above (so the diffs were always empty).\n\nI don\u0027t think both is necessary here because it implies there is no diff.",
+      "parentUuid": "812f0d47_c2a3b5df",
       "range": {
         "startLine": 58,
         "startChar": 4,
