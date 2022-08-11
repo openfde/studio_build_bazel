@@ -239,6 +239,7 @@ def _run_apexer(ctx, apex_toolchain):
     pubkey = apex_key_info.public_key
     android_jar = apex_toolchain.android_jar
     android_manifest = ctx.file.android_manifest
+    dynamic_common_lib_apex = ctx.attr.dynamic_common_lib_apex
 
     file_mapping, requires_native_libs, provides_native_libs = _create_file_mapping(ctx)
     canned_fs_config = _generate_canned_fs_config(ctx, file_mapping.values())
@@ -252,22 +253,27 @@ def _run_apexer(ctx, apex_toolchain):
     # Outputs
     apex_output_file = ctx.actions.declare_file(ctx.attr.name + ".apex.unsigned")
 
+    run_apexer_files = apex_toolchain.run_apexer[DefaultInfo].files_to_run
     apexer_files = apex_toolchain.apexer[DefaultInfo].files_to_run
 
     # Arguments
     args = ctx.actions.args()
     args.add(file_mapping_file.path)
-    args.add(apexer_files.executable.path)
+    args.add(run_apexer_files.executable.path)
+    if dynamic_common_lib_apex:
+        args.add_all(["--is_dynamic_common_lib_apex", "true"])
+    args.add_all(["--apexer", apexer_files.executable.path])
     if ctx.attr._apexer_verbose[BuildSettingInfo].value:
         args.add("--verbose")
-    args.add("--force")
-    args.add("--include_build_info")
     args.add_all(["--canned_fs_config", canned_fs_config.path])
     args.add_all(["--manifest", apex_manifest_pb.path])
     args.add_all(["--file_contexts", file_contexts.path])
-    args.add_all(["--key", privkey.path])
-    args.add_all(["--pubkey", pubkey.path])
     args.add_all(["--payload_type", "image"])
+    args.add_all(["--key", privkey.path])
+    args.add("--")
+    args.add("--force")
+    args.add("--include_build_info")
+    args.add_all(["--pubkey", pubkey.path])
     args.add_all(["--target_sdk_version", "10000"])
     args.add_all(["--payload_fs_type", "ext4"])
 
@@ -325,6 +331,7 @@ def _run_apexer(ctx, apex_toolchain):
         inputs.append(android_manifest)
 
     tools = [
+        run_apexer_files,
         apexer_files,
         avbtool_files,
         e2fsdroid_files,
@@ -448,6 +455,7 @@ _apex = rule(
         "updatable": attr.bool(default = True),
         "installable": attr.bool(default = True),
         "compressible": attr.bool(default = False),
+        "dynamic_common_lib_apex": attr.bool(default = False),
         "native_shared_libs_32": attr.label_list(
             providers = [ApexCcInfo],
             aspects = [apex_cc_aspect],
