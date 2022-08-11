@@ -42,6 +42,7 @@ apex_toolchain(
     jsonmodify = "//build/soong/scripts:jsonmodify",
     mke2fs = "//external/e2fsprogs/misc:mke2fs",
     resize2fs = "//external/e2fsprogs/resize:resize2fs",
+    run_apexer = "//system/apex/tools:run_apexer",
     sefcontext_compile = "//external/selinux/libselinux:sefcontext_compile",
     soong_zip = "//prebuilts/build-tools:linux-x86/bin/soong_zip",
 )
