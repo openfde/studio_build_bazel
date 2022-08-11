@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bdb7115_7774147c",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-11T15:11:37Z",
+      "side": 1,
+      "message": "you can make this stricter:\n\n^(\\w+)?\\s+([a-zA-Z])\\s(\\S+)$\n\n- match start and end of line\n- first capture group should be word chars, not just any non-whitespace chars\n- one or more spaces for the first break\n- exactly one space for the second break",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "06d8842b4295f8ee2c062943ff58ae0cffa39028",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
