@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cf76a3_9b2ff974",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-12T18:04:31Z",
+      "side": 1,
+      "message": "if this remains necessary, it may be preferable to be a dependency on the stubs library such that if the stubs library is removed at some point this also has to be updated -- may also help cross abi checks for stubs . -- though this is only possible if we remove the source_target from the stubs targets.",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "9beab67339e06576e854aa0b421f3e7bad424970",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ecd3ea9_38d0e10e",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-12T18:04:31Z",
+      "side": 1,
+      "message": "Yeah, it looks like [Soong](https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex.go;l\u003d2262;drc\u003d2334d7a010dd1ba0b908373d2954ef84d9313a93) is just tracking soname\n\nshould we also add some error checking if a direct dep is a stubs library?",
+      "parentUuid": "69c7636e_0992d15e",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 82
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebee7340_96febb4a",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 4
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "chatted offline: these should be not parameterized as attributes, because they should be automatically inferred based on the configuration of this rule at build time (e.g. if this rule is in the apex configuration, add --apex, likewise for future llndk configs)",
       "parentUuid": "89070288_2ecb14b0",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c0942c_3baba88a",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-12T18:04:31Z",
+      "side": 1,
+      "message": "though it may make sense to tool-chainify these when resolving the TODO",
+      "parentUuid": "62875e73_1ccfe13c",
       "range": {
         "startLine": 51,
         "startChar": 29,
