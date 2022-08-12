@@ -16,6 +16,40 @@
       "message": "I think you\u0027ll have an easier time if you preserve the notion of namespaces. That is, the generic ones should be in licenses/generic/BUILD and the spdx ones in licenses/spdx/BUILD.  That will make it easier to understand what you have later on. That is, once you get a weird custom one, you can put it in liceses/customs/BUILD and never worry about a name clash with SPDX.",
       "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de73fad_5778c888",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-08-12T14:59:21Z",
+      "side": 1,
+      "message": "Do you use these map keys as identifiers in your code?\nSince they map 1:1 to SPDX ids, perhaps we can add that map to ruls_license. We can auto-generate it when we update the list.",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9a5c67_9d5d5bff",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-08-12T14:59:21Z",
+      "side": 1,
+      "message": "Let me see if I understand what you are doing here.\nThis seems to be just for handling SPDX licenses that are not in rules_license yet.\n\nYou might need this in the future, but our first response should be to increase the SPDX coverage in rules_licenses. We can work together on keeping rules_license releelasee in close sync.",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
