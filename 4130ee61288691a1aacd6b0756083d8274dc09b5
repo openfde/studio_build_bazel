@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb3761c_57609f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-08-12T14:38:13Z",
+      "side": 1,
+      "message": "I think you\u0027ll have an easier time if you preserve the notion of namespaces. That is, the generic ones should be in licenses/generic/BUILD and the spdx ones in licenses/spdx/BUILD.  That will make it easier to understand what you have later on. That is, once you get a weird custom one, you can put it in liceses/customs/BUILD and never worry about a name clash with SPDX.",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
