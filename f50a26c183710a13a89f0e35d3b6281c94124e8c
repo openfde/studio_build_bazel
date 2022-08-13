@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a20e92_609595fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-13T00:02:18Z",
+      "side": 1,
+      "message": "I filed a bug for the mixed builds support: b/242358351",
+      "parentUuid": "1a30b6b7_8fa3ade1",
+      "revId": "f50a26c183710a13a89f0e35d3b6281c94124e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f48a789b_5d4831ce",
@@ -103,6 +121,30 @@
       "writtenOn": "2022-08-12T15:59:52Z",
       "side": 1,
       "message": "this also needs license header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "f50a26c183710a13a89f0e35d3b6281c94124e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71190d4f_9b78f506",
+        "filename": "examples/apex/minimal/dummy_cc_lib_3.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-13T00:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f48a789b_5d4831ce",
       "range": {
         "startLine": 1,
         "startChar": 0,
