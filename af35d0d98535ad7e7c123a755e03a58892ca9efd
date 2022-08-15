@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c758a3_e172d247",
+        "filename": "examples/aidl/aidl_api/example-dep-aidl-interfaces/current/a/b/AB.aidl",
+        "patchSetId": 34
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-15T20:08:17Z",
+      "side": 1,
+      "message": "[Discussed offline] New files of this type should have license headers as of b/172476424. Done.",
+      "parentUuid": "4c2baa67_cef1ef94",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "af35d0d98535ad7e7c123a755e03a58892ca9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e70c480_17c729d2",
