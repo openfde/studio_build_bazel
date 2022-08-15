@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfdbdf5_790ef248",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-15T22:18:02Z",
+      "side": 1,
+      "message": "Per Chris, I\u0027ve moved to the side of getting rid of the separator, at least for now. I see his point from before that it might be more straightforward to write a separate utility for this, as well.",
+      "parentUuid": "1be91a99_a4701fa9",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72273ac7_8848f7bd",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-15T21:59:11Z",
       "side": 1,
       "message": "This is incorrect...\n\nThis mistake (and the fact that tests still pass despite it) is an indication that we\u0027re over-engineering a solution here. Consider YAGNI.\nI strongly cautioned against this in our previous meeting about this. Don\u0027t introduce over-generalized test-helper utility functions for \"cases that might be\". Keep it simple. You can create functions to avoid some repetition or add clarity, but don\u0027t just write helpers *anticipating* a use case.\n\nI\u0027d recommend removing \"separator\" from this function for now, and introducing it only once you need it.",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f7125c_cefed75d",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-15T22:18:02Z",
+      "side": 1,
+      "message": "I will proceed with that approach, though note that we already know that Vinh will need this functionality for `aidl`, so it\u0027s not YAGNI. That\u0027s why I included it to begin with.",
+      "parentUuid": "72273ac7_8848f7bd",
       "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
