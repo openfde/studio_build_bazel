@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98e80135_528e6cc8",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-15T21:43:54Z",
+      "side": 1,
+      "message": "How `args.add` is called is what determines whether this is necessary and that is an implementation detail of the rule. I didn\u0027t want the test to be aware of that detail, and doing it everywhere also suggests consistency. What do you think?",
+      "parentUuid": "4275670a_4ae51680",
+      "revId": "712928f2260264821a7d1957c08a01765b230fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f652e083_c79fa25f",
         "filename": "rules/test_common/args.bzl",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-15T21:14:30Z",
       "side": 1,
       "message": "It looks like separator isn\u0027t actually used here...",
+      "revId": "712928f2260264821a7d1957c08a01765b230fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64a5401_14efa041",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-15T21:43:54Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "f652e083_c79fa25f",
       "revId": "712928f2260264821a7d1957c08a01765b230fef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
