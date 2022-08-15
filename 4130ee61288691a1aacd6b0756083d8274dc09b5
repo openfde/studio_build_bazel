@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded68c73_85e85252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-08-15T18:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fb3761c_57609f2e",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9de73fad_5778c888",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3af1e15_9b498423",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-08-15T18:02:19Z",
+      "side": 1,
+      "message": "These keys are referenced by the license modules, e.g., https://cs.android.com/android/platform/superproject/+/master:external/selinux/Android.bp\nThe ones listed here do not have counterparts in the @rules_license//licenses/rules:",
+      "parentUuid": "9de73fad_5778c888",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd9a5c67_9d5d5bff",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-12T14:59:21Z",
       "side": 1,
       "message": "Let me see if I understand what you are doing here.\nThis seems to be just for handling SPDX licenses that are not in rules_license yet.\n\nYou might need this in the future, but our first response should be to increase the SPDX coverage in rules_licenses. We can work together on keeping rules_license releelasee in close sync.",
+      "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3656e087_b2c186fc",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-08-15T18:02:19Z",
+      "side": 1,
+      "message": "Certainly, the less special handling is needed for Android builds the better. Once  @rules_license//licenses/rules: provides BSD, CC-BY, etc. targets, I\u0027ll remove the mappings for them.",
+      "parentUuid": "bd9a5c67_9d5d5bff",
       "revId": "4130ee61288691a1aacd6b0756083d8274dc09b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
