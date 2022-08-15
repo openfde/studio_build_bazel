@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4275670a_4ae51680",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T21:14:30Z",
+      "side": 1,
+      "message": "Do we truly need is_arg_present for these? Isn\u0027t `\"foo_opt\" in actual_args` sufficient?\n\nSure, `is_arg_present` may be useful in a place where joining the args via string delimiter is helpful, but that\u0027s not in any of these places, right?",
+      "revId": "712928f2260264821a7d1957c08a01765b230fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f652e083_c79fa25f",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T21:14:30Z",
+      "side": 1,
+      "message": "It looks like separator isn\u0027t actually used here...",
+      "revId": "712928f2260264821a7d1957c08a01765b230fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
