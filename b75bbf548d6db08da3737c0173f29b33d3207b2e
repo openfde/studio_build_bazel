@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b8eced_55b7ac6f",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-15T14:23:17Z",
+      "side": 1,
+      "message": "Do you think it\u0027s better to localize this function implementation to the language instead of generalizing it for reusability?\n\nI found it hard to reuse or add onto this function to support cc binding so I ended up implementing it separately in https://android-review.googlesource.com/c/platform/build/bazel/+/2155318/9/rules/cc/aidl_library.bzl#43. I did that for a few reasons:\n* Beside using different flags (e.g. args), we also need to generate totally different set of files\n* For cc, we need a split between `.cpp` and `.h` files because the cc library can then decide whether to export the `.h` later to other targets that depend on it.\n\nIf needed, we can do that in a follow-up CL if you prefer.\n\nWDYT?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "b75bbf548d6db08da3737c0173f29b33d3207b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
