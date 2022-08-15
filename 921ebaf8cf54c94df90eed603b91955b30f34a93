@@ -16,6 +16,23 @@
       "message": "We should highlight that separator can only be \" \" at this point. \n\nWith command like `program --test\u003dTest --foo Bar`, this will break because `actual_args` is `[\"program --test\", \"Test --foo Bar\"]`.\n\nAnother example, `--test\u003dTest --foo\u003dFoo --bar\u003dBar` \u003d\u003e `[-test, Test --foo, Foo --bar, Bar]`",
       "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72273ac7_8848f7bd",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T21:59:11Z",
+      "side": 1,
+      "message": "This is incorrect...\n\nThis mistake (and the fact that tests still pass despite it) is an indication that we\u0027re over-engineering a solution here. Consider YAGNI.\nI strongly cautioned against this in our previous meeting about this. Don\u0027t introduce over-generalized test-helper utility functions for \"cases that might be\". Keep it simple. You can create functions to avoid some repetition or add clarity, but don\u0027t just write helpers *anticipating* a use case.\n\nI\u0027d recommend removing \"separator\" from this function for now, and introducing it only once you need it.",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

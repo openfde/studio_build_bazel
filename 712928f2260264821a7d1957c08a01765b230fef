@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa9c452b_1a96185e",
+        "filename": "rules/cc/flex_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T21:59:11Z",
+      "side": 1,
+      "message": "`\"foo_opt\" in actual_args` is plenty succinct and clear, and it\u0027s perfectly acceptable (and expected) for a test writer to understand the implementation details of the rule under test.\n\nAs we discussed in our last meeting, I would thus avoid writing a generalized `is_arg_present` at all. The test writer should know the form of the real arguments, and of the argument they are expecting.",
+      "parentUuid": "98e80135_528e6cc8",
+      "revId": "712928f2260264821a7d1957c08a01765b230fef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f652e083_c79fa25f",
         "filename": "rules/test_common/args.bzl",
         "patchSetId": 5
