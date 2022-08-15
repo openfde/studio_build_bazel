@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d10cf7c_f2e51976",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T22:22:37Z",
+      "side": 1,
+      "message": "2022*",
+      "revId": "f4be140ff3f6237f7f4e948ffa230cafe010b430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca05e4fe_4772bb04",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T22:22:37Z",
+      "side": 1,
+      "message": "Not `int[]`",
+      "revId": "f4be140ff3f6237f7f4e948ffa230cafe010b430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a660e351_c635e5e8",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T22:22:37Z",
+      "side": 1,
+      "message": "nit: If the arg isn\u0027t present, this is an implicit `returns None`, right? Mind making that explicit for clarity?",
+      "revId": "f4be140ff3f6237f7f4e948ffa230cafe010b430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

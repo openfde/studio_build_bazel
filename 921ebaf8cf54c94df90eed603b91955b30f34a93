@@ -69,6 +69,24 @@
       "parentUuid": "72273ac7_8848f7bd",
       "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bcb5839_fdffc517",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-15T22:22:37Z",
+      "side": 1,
+      "message": "Can you point me to where this will be necessary for Vinh, then? \nI\u0027m happy to be shown counter-evidence.",
+      "parentUuid": "d2f7125c_cefed75d",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
