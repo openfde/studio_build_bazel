@@ -16,6 +16,24 @@
       "message": "Does this not give any error? Even though this is mentioned in the design doc,`aidl_library` implementation in aosp/2062869 doesn\u0027t have the attribute yet. I also don\u0027t see it added in this CL.\n\nLet me know if I missed some context.",
       "revId": "d34a61bab8ce4aae1b09c3cfb6f2ceec040fde3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da8672b_cfb18018",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-15T17:22:49Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. Missed this in the changes.",
+      "parentUuid": "3fe5cf94_52a4b83c",
+      "revId": "d34a61bab8ce4aae1b09c3cfb6f2ceec040fde3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

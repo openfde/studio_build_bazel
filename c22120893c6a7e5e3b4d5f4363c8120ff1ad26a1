@@ -16,6 +16,24 @@
       "message": "Nit: Instead of creating the temporary module as suggested the CL description for end-to-end testing, we can check in the tests in `build/bazel/examples` so that we can verify it\u0027s buildable by CI without having to download the CL, add the test, and run it locally.\n\nExamples:\n* https://cs.android.com/android/platform/superproject/+/master:build/bazel/examples/python/library/Android.bp\n* https://cs.android.com/android/platform/superproject/+/master:build/bazel/examples/apex/minimal/Android.bp\n\nI\u0027ll leave it up for you to decide whether we need to do this though. ",
       "revId": "c22120893c6a7e5e3b4d5f4363c8120ff1ad26a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39615b2e_f820e09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-15T17:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4172d0d_b116bda2",
+      "revId": "c22120893c6a7e5e3b4d5f4363c8120ff1ad26a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
