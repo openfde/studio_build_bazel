@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3071f8_9434dc49",
+        "filename": "examples/aidl/Android.bp",
+        "patchSetId": 34
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-08-15T17:30:09Z",
+      "side": 1,
+      "message": "will bp2build conversion of this run as part of CI?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "af35d0d98535ad7e7c123a755e03a58892ca9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cfc4cfe_ddd75de1",
+        "filename": "examples/aidl/aidl_api/example-dep-aidl-interfaces/current/a/b/AB.aidl",
+        "patchSetId": 34
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-08-15T17:30:09Z",
+      "side": 1,
+      "message": "license?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "af35d0d98535ad7e7c123a755e03a58892ca9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e70c480_17c729d2",
+        "filename": "examples/aidl/src/Test.java",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-08-15T17:30:09Z",
+      "side": 1,
+      "message": "license",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "af35d0d98535ad7e7c123a755e03a58892ca9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003d7f35_f19854f1",
+        "filename": "examples/aidl/src/a/b/AB.aidl",
+        "patchSetId": 34
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-08-15T17:30:09Z",
+      "side": 1,
+      "message": "nit: this is probably 2022, here and in a few other files",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "af35d0d98535ad7e7c123a755e03a58892ca9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
