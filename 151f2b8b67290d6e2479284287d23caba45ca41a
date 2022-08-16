@@ -16,6 +16,24 @@
       "message": "Why not `b` instead of `bazel --config\u003dbp2build`?",
       "revId": "151f2b8b67290d6e2479284287d23caba45ca41a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe72da2_8218cc19",
+        "filename": "scripts/bp2build-progress/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-16T20:51:18Z",
+      "side": 1,
+      "message": "`b` doesn\u0027t work when calling `bazel run` with args because we append `--config\u003dbp2build` to the end of args: https://cs.android.com/android/platform/superproject/+/master:build/make/envsetup.sh;l\u003d1849;drc\u003dd2655af162714be5de1c0a7f96a52bbd4e5b3eea -- filed http://b/242759256 for that",
+      "parentUuid": "c80dcaba_79cefd33",
+      "revId": "151f2b8b67290d6e2479284287d23caba45ca41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
