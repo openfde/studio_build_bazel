@@ -87,6 +87,24 @@
       "parentUuid": "d2f7125c_cefed75d",
       "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47c2206_6135f340",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-16T14:36:13Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/build/bazel/+/2155318/28/rules/cc/aidl_library.bzl#172\n\nYou can see this code uses both spaces and `\u003d` to separate argument names from their values. It also has a case where multiple instances of the same argument can be specified, for which I would want to write a separate function that returns a list; i.e., `get_multi_arg_value`.",
+      "parentUuid": "8bcb5839_fdffc517",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
