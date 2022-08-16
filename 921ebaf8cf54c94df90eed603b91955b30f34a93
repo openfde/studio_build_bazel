@@ -105,6 +105,24 @@
       "parentUuid": "8bcb5839_fdffc517",
       "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde9496c_cac1c9da",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-16T15:03:42Z",
+      "side": 1,
+      "message": "But then can\u0027t Vinh simply test, for example:\n\n`\"-I foo\" in actual_args`\n`--lang\u003dcpp` in actual_args`\n\netc?\n\nThere\u0027s no reason for a generalized function to do this -- Vinh as the rule writer should know the format of each of these flag args, and it\u0027s clear enough when reading the test.",
+      "parentUuid": "d47c2206_6135f340",
+      "revId": "921ebaf8cf54c94df90eed603b91955b30f34a93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
