@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80dcaba_79cefd33",
+        "filename": "scripts/bp2build-progress/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-16T20:47:51Z",
+      "side": 1,
+      "message": "Why not `b` instead of `bazel --config\u003dbp2build`?",
+      "revId": "151f2b8b67290d6e2479284287d23caba45ca41a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
