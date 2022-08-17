@@ -1,5 +1,74 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63074d57_9924b36d",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-17T15:47:36Z",
+      "side": 1,
+      "message": "extra line?",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d973f62d_9a4c93dc",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-17T15:47:36Z",
+      "side": 1,
+      "message": "Could probably leave this out of the docs since it\u0027s a very general attribute. Or if you\u0027d rather keep, it needs a docstring too",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20cfd715_6542f58c",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-17T15:47:36Z",
+      "side": 1,
+      "message": "Are these always used? Maybe a TODO to not hardcode these? We could create a separate target that wraps these, or if they\u0027re always needed, some documentation as to why they are needed.",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a474b4_64cf1c8e",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-17T15:47:36Z",
+      "side": 1,
+      "message": "no longer needed?",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
