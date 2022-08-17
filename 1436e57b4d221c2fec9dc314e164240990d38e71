@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8563df_5d01f283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-17T20:40:59Z",
+      "side": 1,
+      "message": "Just a question. How would other folks know about the new utilities so that they can use it?",
+      "revId": "1436e57b4d221c2fec9dc314e164240990d38e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907452af_32d5bf60",
+        "filename": "rules/test_common/paths.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-17T20:40:59Z",
+      "side": 1,
+      "message": "Nit: out \u003d\u003e output?",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "1436e57b4d221c2fec9dc314e164240990d38e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
