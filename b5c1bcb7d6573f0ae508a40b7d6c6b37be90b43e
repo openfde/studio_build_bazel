@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de127fe4_a882330d",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "160bf75f_17798a85",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2035c64_9086dcb9",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "cc/gen.go is using [.rel](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/gen.go;l\u003d209-211;drc\u003def9c900ec3d5bc720fb61f6a360fdd8614ebfff2), not the path, we should make sure we\u0027re creating the correct output paths or header files will not be accessible.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db2e6850_bc1e0bd6",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Is this related to your comment above? I\u0027m not entirely sure what this means that is not conveyed by the comment about having the wrong paths.",
+      "parentUuid": "f2035c64_9086dcb9",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec04300c_abd7ee54",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced221af_89f6265b",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 43
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faeba5b7_41a74011",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "can you file a bug/add a todo about exporting public in the future?",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e04973_eece69dd",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faeba5b7_41a74011",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5feedf7_6e2d92da",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Is this about having the package directory in the path name? I addressed that and also switched to `short_path`. Do those changes address your concern here?",
+      "parentUuid": "27232c7e_d494d3c9",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e47a01b0_942dfb22",
         "filename": "rules/cc/cc_sysprop_library.bzl",
         "patchSetId": 5
@@ -129,6 +249,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "src_file.path for clarity?",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5c955d_e5f2cd31",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47a01b0_942dfb22",
       "range": {
         "startLine": 42,
         "startChar": 17,
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b466a67_32057175",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd19add_a152edaa",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3efa6f7_c297fbb9",
@@ -208,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62770ce5_e97a26e1",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3efa6f7_c297fbb9",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16813360_f05f9ef3",
@@ -221,6 +413,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "this appears unused -- we can drop it?",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 15
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197bad40_d43e3d08",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16813360_f05f9ef3",
       "range": {
         "startLine": 83,
         "startChar": 11,
@@ -256,6 +472,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f14e825a_d07d1480",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "I didn\u0027t see dependencies being added at that link. Can you elaborate, or is this perhaps a mispaste?",
+      "parentUuid": "6d001be6_75fbaf02",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63c9399f_d93c4d81",
         "filename": "rules/cc/cc_sysprop_library_test.bzl",
         "patchSetId": 5
@@ -267,6 +507,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "rather than hard-coding this, you can determine this based on `ctx.build_file_path` or `ctx.label` which would be resilient to path changes",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446474f0_8c3ec085",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c9399f_d93c4d81",
       "range": {
         "startLine": 5,
         "startChar": 0,
@@ -323,6 +587,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebc30e9_ecf38c00",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ccdc37_a59165d0",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b44129_6cba3242",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ad8080_1ad4fe5f",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d211f718_abbc083c",
@@ -336,6 +648,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "you may be able to use [ctx.bin_dir](https://bazel.build/rules/lib/ctx#bin_dir) here instead",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c8a44a_dff5ca27",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d211f718_abbc083c",
       "range": {
         "startLine": 95,
         "startChar": 8,
@@ -371,6 +707,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1883a4_ae632d1d",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Not entirely sure what is meant by this. Regardless, is that something that should be mentioned in this particular comment?",
+      "parentUuid": "91fce4b2_5891eca3",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7831ef9f_2a7e88bc",
         "filename": "rules/cc/cc_sysprop_library_test.bzl",
         "patchSetId": 5
@@ -382,6 +742,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "i\u0027m not sure what different value we get by having tests for a single file and multiple files here",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 55
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a060ba38_8fd87e2e",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7831ef9f_2a7e88bc",
       "range": {
         "startLine": 165,
         "startChar": 0,
@@ -415,6 +799,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d314f9_4e714e1c",
+        "filename": "rules/sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f28b8d5_7b0eeaa7",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddfc0c72_dca4bf03",
@@ -428,6 +836,30 @@
       "writtenOn": "2022-08-05T15:26:09Z",
       "side": 1,
       "message": "Let\u0027s omit this entirely for now as it will need to be designed separately and may not end up as a string",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60fd022_1953e303",
+        "filename": "rules/sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-17T23:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddfc0c72_dca4bf03",
       "range": {
         "startLine": 20,
         "startChar": 8,
