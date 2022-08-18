@@ -496,6 +496,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "928f2cc0_8adea201",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T14:19:53Z",
+      "side": 1,
+      "message": "Discussed offline. Here\u0027s the actual link\nhttp://go/aocs/android/platform/superproject/+/master:build/soong/sysprop/sysprop_library.go;l\u003d472-474;drc\u003d2594e41a070d22d372d7f3eb2949fe337f96a160",
+      "parentUuid": "f14e825a_d07d1480",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63c9399f_d93c4d81",
         "filename": "rules/cc/cc_sysprop_library_test.bzl",
         "patchSetId": 5
