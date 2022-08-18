@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb08fa3_8b954801",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-18T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63074d57_9924b36d",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d973f62d_9a4c93dc",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-17T15:47:36Z",
       "side": 1,
       "message": "Could probably leave this out of the docs since it\u0027s a very general attribute. Or if you\u0027d rather keep, it needs a docstring too",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c7169d_a6b48e2d",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-18T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d973f62d_9a4c93dc",
       "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c7b0cf_f0b090d3",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-18T14:36:50Z",
+      "side": 1,
+      "message": "`libbinder_headers` is always needed because the generated headers from aidl_code_gen include the headers in libbinder_headers. I just added a comment to document why.\n\n\n`libutils` isn\u0027t needed because it\u0027s a static library.",
+      "parentUuid": "20cfd715_6542f58c",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a474b4_64cf1c8e",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-17T15:47:36Z",
       "side": 1,
       "message": "no longer needed?",
+      "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fa3c9c_38dbfa1a",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 28
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-18T14:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a474b4_64cf1c8e",
       "revId": "477f5fbc6244aa078fd09b133a2db1952bd06f2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
