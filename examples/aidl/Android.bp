@@ -73,6 +73,6 @@ java_library {
     name: "example-aidl-test",
     sdk_version: "system_current",
     min_sdk_version: "29",
-    srcs: ["src/Test.java"],
+    srcs: ["src/android/Test.java"],
     static_libs: ["example-aidl-latest"],
 }
