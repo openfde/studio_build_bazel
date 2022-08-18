@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1825ef_6469abd1",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2e6850_bc1e0bd6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced221af_89f6265b",
@@ -542,6 +566,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b58c55_971f506d",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928f2cc0_8adea201",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c9399f_d93c4d81",
@@ -791,6 +839,30 @@
       "side": 1,
       "message": "ah was just meaning that the comment could mention headers along with includes",
       "parentUuid": "8e1883a4_ae632d1d",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 60
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73f574a_ba7cc491",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095ea603_7d98dc0a",
       "range": {
         "startLine": 140,
         "startChar": 0,

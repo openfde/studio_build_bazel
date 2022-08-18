@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3f1e92_4d787c1b",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cebb31c_5370fa79",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "91c17e563a5671934a4ff1a8d811cb5023d1c35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16008722_4d826a26",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e3ca95_f56d84e5",
+        "filename": "rules/cc/cc_sysprop_library_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16008722_4d826a26",
+      "range": {
+        "startLine": 161,
+        "startChar": 10,
+        "endLine": 162,
+        "endChar": 60
+      },
+      "revId": "91c17e563a5671934a4ff1a8d811cb5023d1c35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f3c12a_38431eea",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-18T20:47:12Z",
       "side": 1,
       "message": "needs copyright header",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 4
+      },
+      "revId": "91c17e563a5671934a4ff1a8d811cb5023d1c35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be550645_2ade0ea1",
+        "filename": "rules/test_common/paths.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-18T21:45:06Z",
+      "side": 1,
+      "message": "This is being added in another CL (with the copyright header). It won\u0027t look like this when we\u0027re done.",
+      "parentUuid": "d3f3c12a_38431eea",
       "range": {
         "startLine": 1,
         "startChar": 0,
