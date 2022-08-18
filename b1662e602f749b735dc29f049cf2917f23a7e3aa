@@ -22,6 +22,23 @@
       },
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3648b91_07aa2a82",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-08-18T20:49:17Z",
+      "side": 1,
+      "message": "Do you think doing this mapping inside bp2build results in a cleaner set of BUILD files?  I think if we can have this one-time conversion done then after the BUILD files get checked in, we\u0027ll have less cleanup to do.\n\nThis comment is separate from any discussion (on the side thread) about whether there is a centralized list of licenses.",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
