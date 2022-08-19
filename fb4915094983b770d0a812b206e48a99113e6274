@@ -16,6 +16,23 @@
       "message": "delmerico@\n\n\nhttps://android-review.googlesource.com/c/platform/build/bazel/+/2155318/31..33\n\nI slighted updated the implementation of `cc_aidl_code_gen` rule to create only one action for all aidl files per aidl_library instead of one action for each aidl file for better efficiency. \n\nI also added some test.\n\nPTAL\n",
       "revId": "fb4915094983b770d0a812b206e48a99113e6274",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c2bfbe_67f11561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T16:30:10Z",
+      "side": 1,
+      "message": "eakammer@: Adding you as a reviewer as well since @delmerico is OOO till next Tuesday.",
+      "revId": "fb4915094983b770d0a812b206e48a99113e6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
