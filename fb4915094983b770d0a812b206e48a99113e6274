@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "395af487_99a018c3",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 33
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T20:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59708585_a63426c7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 60
+      },
+      "revId": "fb4915094983b770d0a812b206e48a99113e6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f72070aa_0d23a057",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-08-19T19:12:54Z",
       "side": 1,
       "message": "The pattern we name those files is not consistent, cc_hidl_library.bzl, aidl_library.bzl, cc_proto.bzl, maybe others can chime in which one makes more sense.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "fb4915094983b770d0a812b206e48a99113e6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2af566_5319a577",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 33
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T20:49:03Z",
+      "side": 1,
+      "message": "Done. I changed it to `cc_aidl_library.bzl` to be more consistent with most of the files in `rules/cc`.\n\nWe probably need a broader effort to get the whole repo on a same page. For example, we have `rules/java/aidl_library.bzl` for `java_aidl_library` which influenced what I had originally.",
+      "parentUuid": "f72070aa_0d23a057",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4577c48b_8f56c591",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 33
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T20:49:03Z",
+      "side": 1,
+      "message": "Yes, this allows the converted cc modules with AIDL srcs to be able to use the generated headers. Hence, we need to add the generated headers to `deps` not `implementation_deps` so that this target re-exports the generated headers.\n\n```\ncc_aidl_library(\n  name \u003d \"foo\",\n  deps \u003d [\":foo_aidl_library\"]\n)\ncc_library_shared(\n  name \u003d \"bar\",\n  // include headers generated from AIDL files in  foo_aidl_library\n  srcs \u003d [\"program.cpp\"], \n  whole_archive_deps \u003d [\":foo\"],\n)\n```\n\nI [just changed the rule implementation](https://android-review.googlesource.com/c/platform/build/bazel/+/2155318/33..34/rules/cc/aidl_library.bzl) a little bit to use `includes` instead of `absolute_includes` so that the include dirs are more correct. Let me know if this is easier to understand.",
+      "parentUuid": "cce61e0e_c2f1be87",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "fb4915094983b770d0a812b206e48a99113e6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc83b960_c1cd0efd",
         "filename": "rules/cc/aidl_library.bzl",
         "patchSetId": 33
@@ -117,6 +189,30 @@
       "writtenOn": "2022-08-19T19:12:54Z",
       "side": 1,
       "message": "nit: alternatively you can have this method to return .cpp and .h files separately so that you don\u0027t have to loop it again",
+      "range": {
+        "startLine": 162,
+        "startChar": 16,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "fb4915094983b770d0a812b206e48a99113e6274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6720e045_8964be47",
+        "filename": "rules/cc/aidl_library.bzl",
+        "patchSetId": 33
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T20:49:03Z",
+      "side": 1,
+      "message": "Done. https://android-review.googlesource.com/c/platform/build/bazel/+/2155318/34..35",
+      "parentUuid": "dc83b960_c1cd0efd",
       "range": {
         "startLine": 162,
         "startChar": 16,
