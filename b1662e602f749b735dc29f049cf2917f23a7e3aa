@@ -57,6 +57,24 @@
       "parentUuid": "f3648b91_07aa2a82",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa3f55e_f326eef1",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-08-19T17:45:28Z",
+      "side": 1,
+      "message": "Given that the above-mentioned feature is not implemented yet, what are you suggesting here?",
+      "parentUuid": "4d1432e7_c83dd487",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
