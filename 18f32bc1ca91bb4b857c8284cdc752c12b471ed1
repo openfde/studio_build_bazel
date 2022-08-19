@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ab269d_db182bf1",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-19T15:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cc823b8_fcdd2cff",
+      "revId": "18f32bc1ca91bb4b857c8284cdc752c12b471ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b61d3d6e_480195dd",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-19T15:34:42Z",
       "side": 1,
       "message": "nit \"$LIBC_OUTPUT_FILE is expected as a file not a symlink\"",
+      "revId": "18f32bc1ca91bb4b857c8284cdc752c12b471ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af62f8b_e63bd6bc",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-19T15:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b61d3d6e_480195dd",
       "revId": "18f32bc1ca91bb4b857c8284cdc752c12b471ed1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
