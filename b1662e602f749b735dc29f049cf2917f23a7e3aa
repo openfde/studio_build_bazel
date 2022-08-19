@@ -111,6 +111,24 @@
       "parentUuid": "433c1707_64326f09",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febe1056_4a2bbb1b",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-08-19T18:24:26Z",
+      "side": 1,
+      "message": "With every respect, I object to the mapping mentioned in the first 6 words of this thread. Where would you prefer I object?",
+      "parentUuid": "30c44219_c8dc69f0",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
