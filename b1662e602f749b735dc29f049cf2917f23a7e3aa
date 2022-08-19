@@ -93,6 +93,24 @@
       "parentUuid": "5aa3f55e_f326eef1",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c44219_c8dc69f0",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-08-19T18:16:33Z",
+      "side": 1,
+      "message": "Bob, I specifically said in this comment that it is about where this mapping goes -- in bp2build or starlark, not the overall design of license_kinds.  Please stop polluting all discussion with your unrelated design questions.  Ask them somewhere else.\n\nSasha -- what do you think about my question -- in bp2build or starlark?",
+      "parentUuid": "433c1707_64326f09",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
