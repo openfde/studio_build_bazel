@@ -75,6 +75,24 @@
       "parentUuid": "4d1432e7_c83dd487",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433c1707_64326f09",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-08-19T18:05:00Z",
+      "side": 1,
+      "message": "I suggest you handle license_kind the same way as license. It\u0027s even easier than license because all the properties have the same cardinality in both systems.\n\nThere is no point going to additional efforts to use a different source of truth from the one we already have when `license_kinds: []` are going to become less and less necessary. The other source of truth may declare a bunch more licenses that we don\u0027t care about because they don\u0027t appear in Android, but it omits the conditions which are ultimately the only thing OSPO does care about.\n\nThis change does not handle license_kind definitions that already exist in the Android code base, and the ones it doesn\u0027t handle are exactly the only ones that will eventually remain. To my mind, that\u0027s a dead-end path. Let\u0027s not go down it.",
+      "parentUuid": "5aa3f55e_f326eef1",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
