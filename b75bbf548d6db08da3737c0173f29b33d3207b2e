@@ -46,6 +46,30 @@
       },
       "revId": "b75bbf548d6db08da3737c0173f29b33d3207b2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066ccaff_87b97065",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-19T16:25:16Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/build/bazel/+/2155318/comments/d962f72f_09165096\n\nAIDL accepts multiple AIDL files in one command. So technically, we only need one action per aidl_library target instead of per AIDL file. Just noting this so that you handle that in the follow-up CL.",
+      "parentUuid": "f844cb05_0a6f93ac",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "b75bbf548d6db08da3737c0173f29b33d3207b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
