@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc823b8_fcdd2cff",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-19T15:34:42Z",
+      "side": 1,
+      "message": "nit: doesn\u0027t find itself take --name with regex support?",
+      "revId": "18f32bc1ca91bb4b857c8284cdc752c12b471ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61d3d6e_480195dd",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-19T15:34:42Z",
+      "side": 1,
+      "message": "nit \"$LIBC_OUTPUT_FILE is expected as a file not a symlink\"",
+      "revId": "18f32bc1ca91bb4b857c8284cdc752c12b471ed1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
