@@ -129,6 +129,23 @@
       "parentUuid": "30c44219_c8dc69f0",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab631b05_fdef7d33",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-08-22T18:40:46Z",
+      "side": 1,
+      "message": "It may not be relevant for this PR, but you will save everyone a lot of mental gymnastics going forward if the all the SPDX licenses are at\n//build/bazel/rules/license/spdx:* rather than //build/bazel/rules_license:*.\nThat makes \"generic\" and \"spdx\" distinct namespaces, so that if you need to add a new class of things, it can go in a distinct place.",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
