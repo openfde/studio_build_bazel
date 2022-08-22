@@ -16,6 +16,7 @@ limitations under the License.
 
 load(
     ":cc_library_common.bzl",
+    "common_features",
     "create_ccinfo_for_includes",
     "is_external_directory",
     "parse_sdk_version",
@@ -77,7 +78,7 @@ def cc_library_static(
     c_name = "%s_c" % name
     asm_name = "%s_asm" % name
 
-    toolchain_features = []
+    toolchain_features = common_features
     toolchain_features += features
 
     if is_external_directory(native.package_name()):

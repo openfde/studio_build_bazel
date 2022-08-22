@@ -35,6 +35,11 @@ system_static_deps_defaults = select({
     "//conditions:default": [],
 })
 
+common_features = select({
+    constants.ArchVariantToConstraints["arm"]: ["arm"],
+    "//conditions:default": [],
+})
+
 def add_lists_defaulting_to_none(*args):
     """Adds multiple lists, but is well behaved with a `None` default."""
     combined = None

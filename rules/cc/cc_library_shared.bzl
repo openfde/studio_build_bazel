@@ -17,6 +17,7 @@ limitations under the License.
 load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
+    "common_features",
     "disable_crt_link",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
@@ -88,6 +89,8 @@ def cc_library_shared(
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
+
+    features = common_features + features
 
     # Force crtbegin and crtend linking unless explicitly disabled (i.e. bionic
     # libraries do this)

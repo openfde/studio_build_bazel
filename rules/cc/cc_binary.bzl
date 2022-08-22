@@ -25,6 +25,7 @@ load(":cc_library_static.bzl", "cc_library_static")
 load(":stl.bzl", "stl_deps")
 load(":stripped_cc_common.bzl", "stripped_binary")
 load(":versioned_cc_common.bzl", "versioned_binary")
+load(":cc_library_common.bzl", "common_features")
 
 def cc_binary(
         name,
@@ -63,13 +64,13 @@ def cc_binary(
     root_name = name + "_root"
     unstripped_name = name + "_unstripped"
 
-    toolchain_features = []
+    toolchain_features = common_features
     toolchain_features += features
 
     if linkshared:
-        toolchain_features.extend(["dynamic_executable", "dynamic_linker"])
+        toolchain_features += ["dynamic_executable", "dynamic_linker"]
     else:
-        toolchain_features.extend(["-dynamic_executable", "-dynamic_linker", "static_executable", "static_flag"])
+        toolchain_features += ["-dynamic_executable", "-dynamic_linker", "static_executable", "static_flag"]
 
     if not use_libcrt:
         toolchain_features += ["-use_libcrt"]
