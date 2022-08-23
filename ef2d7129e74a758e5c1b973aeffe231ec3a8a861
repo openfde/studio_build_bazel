@@ -94,6 +94,30 @@
       },
       "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5a86cb_6820da5d",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-23T21:21:25Z",
+      "side": 1,
+      "message": "As alluded to in https://android-review.googlesource.com/c/platform/build/bazel/+/1999871/comments/8a02cbbb_a782002e, `soname` is not a property in Soong, and thus isn\u0027t something we\u0027re migrating, we could just delete the parameter `soname` entirely and not maintain this complexity.",
+      "parentUuid": "1ac785f9_1bed4f7e",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
