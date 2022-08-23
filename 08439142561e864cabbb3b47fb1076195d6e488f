@@ -176,6 +176,30 @@
       },
       "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fca7396_2ac37ed0",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-23T21:33:17Z",
+      "side": 1,
+      "message": "I think the complexity it unnecessary given the suffix is technically an extension and `extension` isn\u0027t being used for `out_file`.\n\nCan you make arguments in favor of adding another argument?",
+      "parentUuid": "52cbc3e2_49291790",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
