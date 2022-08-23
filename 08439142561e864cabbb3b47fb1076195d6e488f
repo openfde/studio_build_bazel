@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4764d9a_e3136876",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-23T20:47:28Z",
+      "side": 1,
+      "message": "The logic I used was that if `soname` was specified, then as the user was being explicit it\u0027s up to them to either include `.so` or not. Given they\u0027ve also specified `suffix`, they understand that it will come after their `soname`.",
+      "parentUuid": "58bc7bcc_32e1c185",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f3abf7d_1c24b044",
         "filename": "rules/cc/stripped_cc_common.bzl",
         "patchSetId": 9
@@ -72,6 +96,30 @@
       "writtenOn": "2022-08-23T20:06:40Z",
       "side": 1,
       "message": "I think extension isn\u0027t for suffix because extension is usually referred as file extension.\n\nI think we should we just append the suffix to the existing `name` attribute when declaring the `stripped_libary` instance.",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f34566_06ab9b1e",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-23T20:47:28Z",
+      "side": 1,
+      "message": "Do you mean `stripped_binary` here? And if I understand you correctly, ¿you\u0027re advocating for the `name` attribute to have the suffix? However that\u0027s not what we need. The target name should remain unchanged; it\u0027s the filename that matters.\n\nI realize `extension` is being overloaded here, but thought it wasn\u0027t egregious.",
+      "parentUuid": "6f3abf7d_1c24b044",
       "range": {
         "startLine": 177,
         "startChar": 4,
