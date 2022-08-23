@@ -70,6 +70,30 @@
       },
       "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac785f9_1bed4f7e",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T21:11:18Z",
+      "side": 1,
+      "message": "Typo fixed: Otherwise, we need to consider that all other attributes can possibly be None just like what you would assume soname and we would need to program defensively for all of them.",
+      "parentUuid": "59b46a10_8d733263",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
