@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485c9730_bf2cca15",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T20:06:40Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be needed because `soname` is defaulted to `\"\"`. It\u0027s either \"\" or a non-empty string. So `len(soname)` should be enough.\n\n```\nif len(soname) \u003e 0:\n  soname \u003d name + suffix + \".so\"\nelse:\n  soname +\u003d suffix\n```\n\nThoughts?",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

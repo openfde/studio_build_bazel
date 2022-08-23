@@ -34,6 +34,52 @@
       "parentUuid": "a62d722b_1c518fe0",
       "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bc7bcc_32e1c185",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T20:06:40Z",
+      "side": 1,
+      "message": "Should we need `+ \".so\"` here too?",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f3abf7d_1c24b044",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T20:06:40Z",
+      "side": 1,
+      "message": "I think extension isn\u0027t for suffix because extension is usually referred as file extension.\n\nI think we should we just append the suffix to the existing `name` attribute when declaring the `stripped_libary` instance.",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
