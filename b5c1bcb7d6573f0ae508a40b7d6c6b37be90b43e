@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f2d33ef_7dee671f",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-23T19:37:25Z",
+      "side": 1,
+      "message": "Can we submit this CL while the tests are being implemented?",
+      "parentUuid": "04265135_99a442e0",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e47a01b0_942dfb22",
         "filename": "rules/cc/cc_sysprop_library.bzl",
         "patchSetId": 5
