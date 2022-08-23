@@ -16,6 +16,24 @@
       "message": "Why not do this for `cc_library_static`?",
       "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d0801_d8ea0a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-23T19:15:37Z",
+      "side": 1,
+      "message": "We haven\u0027t found a need yet; just `_shared` and `_binary`.",
+      "parentUuid": "a62d722b_1c518fe0",
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
