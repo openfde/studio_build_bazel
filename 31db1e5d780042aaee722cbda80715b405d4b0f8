@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9e938c_6396ad8c",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-23T17:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e087041_72a0ba40",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "31db1e5d780042aaee722cbda80715b405d4b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69aea063_e304dbf2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-12T21:01:47Z",
       "side": 1,
       "message": "is there a cl to add this to CI?",
+      "range": {
+        "startLine": 4,
+        "startChar": 54,
+        "endLine": 4,
+        "endChar": 76
+      },
+      "revId": "31db1e5d780042aaee722cbda80715b405d4b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7d6534_e8c6ae15",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-23T17:45:00Z",
+      "side": 1,
+      "message": "Pending - ideally I\u0027d want to make the 2nd build itself a null build.",
+      "parentUuid": "69aea063_e304dbf2",
       "range": {
         "startLine": 4,
         "startChar": 54,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f84163_60aa8984",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-23T17:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdabb67e_150871ab",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "31db1e5d780042aaee722cbda80715b405d4b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc3249e_1444d062",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-12T21:01:47Z",
       "side": 1,
       "message": "is there any significance to 4?",
+      "range": {
+        "startLine": 63,
+        "startChar": 24,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "31db1e5d780042aaee722cbda80715b405d4b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4322c6fa_e5826ce5",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-23T17:45:00Z",
+      "side": 1,
+      "message": "yes (4 though not 3)\nrun 1 -\u003e full build\nrun 2 -\u003e expect a \"smaller\" build (due to some yet-to-find-and-fix bugs)\nrun 3 -\u003e null build\n\nNote, however now what I am doing is effectively\n\n1. do something specific to a cuj\n2. run `droid dist`\n3. undo changes made in (1)\n4. run `droid dist`",
+      "parentUuid": "acc3249e_1444d062",
       "range": {
         "startLine": 63,
         "startChar": 24,
