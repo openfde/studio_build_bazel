@@ -46,6 +46,30 @@
       },
       "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b46a10_8d733263",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T21:09:26Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s possible or make sense though. Default values are there so that \"if  soname  was explicitly passed in as  None\" never happen or has no effect at all.\n\nOtherwise, we need to consider that all other attributes can possible be None just like you would assume `soname` would be and we would program defensively for all of them.\n\nThoughts?",
+      "parentUuid": "4f92b294_b1ea09d5",
+      "range": {
+        "startLine": 166,
+        "startChar": 16,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "ef2d7129e74a758e5c1b973aeffe231ec3a8a861",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

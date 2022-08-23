@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54466a85_d1148c37",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T21:09:26Z",
+      "side": 1,
+      "message": "With how this is implemented, when `suffix` is defined, soname will never end with `.so` unless `suffix` ends with `.so`.\n\nGiven\n```\nsoname \u003d \"foo.so\"\nsuffix \u003d \"-36\"\n```\nShouldn\u0027t we want the resulted soname to be `foo-36.so` instead of `foo.so-36`?\n\n\nThis is what we\u0027re currently have\n```\n(name \u003d \"foo\", soname \u003d \"\", suffix \u003d \"-36\") \u003d\u003e \"foo-36.so\"\n```\n\nShould we also want to produce \n```\n(name \u003d \"foo\", soname \u003d \"bar\", suffix \u003d \"-36\") \u003d\u003e \"bar-36\"\n(name \u003d \"foo\", soname \u003d \"bar.so\", suffix \u003d \"-36\") \u003d\u003e \"bar-36.so\"\n```\n?\n\nIf not, there\u0027s no way the resulted soname can end with `.so` if `soname` is passed in. Sure, suffix can end with `.so` to get that\n```\n(name \u003d \"foo\", soname \u003d \"bar\", suffix \u003d \"-36.so\") \u003d\u003e \"bar-36.so\"\n```\nbut then, we\u0027ll have this case\n```\n(name \u003d \"foo\", soname \u003d \"\", suffix \u003d \"-36.so\") \u003d\u003e \"foo-36.so.so\"\n```\n\nWDYT?",
+      "parentUuid": "b4764d9a_e3136876",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f3abf7d_1c24b044",
         "filename": "rules/cc/stripped_cc_common.bzl",
         "patchSetId": 9
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "Do you mean `stripped_binary` here? And if I understand you correctly, ¿you\u0027re advocating for the `name` attribute to have the suffix? However that\u0027s not what we need. The target name should remain unchanged; it\u0027s the filename that matters.\n\nI realize `extension` is being overloaded here, but thought it wasn\u0027t egregious.",
       "parentUuid": "6f3abf7d_1c24b044",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cbc3e2_49291790",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T21:09:26Z",
+      "side": 1,
+      "message": "should we extend `_stripped_impl` to accept another argument?",
+      "parentUuid": "64f34566_06ab9b1e",
       "range": {
         "startLine": 177,
         "startChar": 4,
