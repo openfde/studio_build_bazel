@@ -200,6 +200,30 @@
       },
       "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079f2769_2d9ff6a6",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-23T21:46:26Z",
+      "side": 1,
+      "message": "`extension` is correctly used in in [other place](https://source.corp.google.com/aosp-master/build/bazel/rules/cc/stripped_cc_common.bzl;l\u003d142?q\u003d_stripped_impl%20package:%5Eaosp-master$\u0026m\u003d100\u0026type\u003dcs) in the same file.\n\nThe argument is that `extension` becomes an overloaded term. The file [in this comment](https://source.corp.google.com/aosp-master/build/bazel/rules/cc/stripped_cc_common.bzl;l\u003d46?q\u003d_stripped_impl%20package:%5Eaosp-master$\u0026m\u003d100\u0026type\u003dcs) also as `extension` referred as file extension.\n\nSince `_stripped_impl` already has `prefix`, it makes more sense to add `suffix` argument in parallel to `prefix` on that axis. Just like `prefix`, `suffix` doesn\u0027t always need to be set.\n\n```\n\ndef _stripped_impl(ctx, prefix \u003d \"\", suffix \u003d \"\", extension \u003d \"\"):\n    out_file \u003d ctx.actions.declare_file(prefix + ctx.attr.name + suffix + extension)\n```\n\nThis ensures that we can still use `extension` for file extension if we need to. So I think the flexibility and consistency weigh a little more than the said complexity here.",
+      "parentUuid": "7fca7396_2ac37ed0",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
