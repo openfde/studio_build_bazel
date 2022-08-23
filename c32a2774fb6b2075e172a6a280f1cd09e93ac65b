@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff3e8ce_08cc5261",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-23T21:29:16Z",
+      "side": 1,
+      "message": "This is for the direct dependencies of a APEX, which are for APIs provided by the APEX.",
+      "parentUuid": "058a518f_c9f31e34",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 99
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ada75e94_375aff45",
@@ -118,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd41f8c_e0a0ad31",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-23T21:29:16Z",
+      "side": 1,
+      "message": "Removed has_cc_stubs check on source_library.\n\nChecking soname will need changes in apex transition and apex cc aspect since currently we pass/require redundant information in them. I will do that in other CLs. \n\nNot sure what error checking should be added. When a direct dep has stubs, it means the the dep\u0027s source variant is provided by the APEX and the APEX owner needs to make sure that is the intended implementation",
+      "parentUuid": "4ecd3ea9_38d0e10e",
+      "range": {
+        "startLine": 66,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 82
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebee7340_96febb4a",
@@ -155,6 +203,30 @@
       "side": 1,
       "message": "Chatted offline - this is necessary to determine if the direct source lib deps of an apex has stubs.",
       "parentUuid": "ebee7340_96febb4a",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 30
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3479297b_f964b888",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-23T21:29:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e205928f_7978466d",
       "range": {
         "startLine": 224,
         "startChar": 8,
@@ -273,6 +345,30 @@
       "side": 1,
       "message": "though it may make sense to tool-chainify these when resolving the TODO",
       "parentUuid": "62875e73_1ccfe13c",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82545388_d07f9f84",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-23T21:29:16Z",
+      "side": 1,
+      "message": "Will take care of this later in other CLs.",
+      "parentUuid": "c6c0942c_3baba88a",
       "range": {
         "startLine": 51,
         "startChar": 29,
