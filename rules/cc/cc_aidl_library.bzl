@@ -18,6 +18,7 @@ load("//build/bazel/rules/aidl:library.bzl", "AidlGenInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load(":cc_library_common.bzl", "create_ccinfo_for_includes")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 
 _SOURCES = "sources"
 _HEADERS = "headers"
@@ -25,22 +26,40 @@ _INCLUDE_DIR = "include_dir"
 
 def cc_aidl_library(
         name,
-        lang = "cpp",
         deps = [],
         implementation_deps = [],
         dynamic_deps = [],
+        lang = None,
         **kwargs):
     """
     Generate AIDL stub code for C++ and wrap it in a cc_library_static target
 
     Args:
         name:               (String) name of the cc_library_static target
-        deps:               (list[AidlGenInfo]) list of all aidl_libraries that this
-                            this cc_aidl_library depends on
-        lang:               (String) AIDL backend
-        implementation_deps (list[CcInfo]) internal dependencies of the created cc_library_static target
-        dynamic_deps        (list[CcInfo]) dynamic dependencies of the created cc_library_static target
+        deps:               (list[AidlGenInfo]) list of all aidl_libraries that this cc_aidl_library depends on
+        implementation_deps (list[CcInfo]) internal cpp/ndk dependencies of the created cc_library_static target
+        dynamic_deps        (list[CcInfo])  INTERNAL, DO NOT USE. This must only be used from within the aidl_interface macro
+                            Dynamic dependencies of the created cc_library_static and cc_library_shared targets
+        lang:               (String) INTERNAL, DO NOT USE. This must only be used from within the aidl_interface macro
+                            Lang to be passed into --lang flag of aidl generator
     """
+
+    # Basic checks to prevent improper use of lang attribute
+    if lang == None:
+        if len(dynamic_deps) > 0:
+            fail("Incompatible use of dynamic_deps attribute. Dynamic deps should only be used within aidl_interface macro")
+    elif lang == "cpp":
+        # aidl_interace set these dynamic deps explicitly for cpp backend
+        if "//frameworks/native/libs/binder:libbinder" not in dynamic_deps or \
+           "//system/core/libutils:libutils" not in dynamic_deps:
+            fail("Incompatible use of lang attribute")
+    elif lang == "ndk":
+        # aidl_interace set these dynamic deps explicitly for ndk backend
+        if "//frameworks/native/libs/binder/ndk:libbinder_ndk" not in dynamic_deps:
+            fail("Incompatible use of lang attribute")
+    else:
+        fail("lang {} is unsupported. Allowed lang: ndk, cpp")
+
     aidl_code_gen = name + "_aidl_code_gen"
     _cc_aidl_code_gen(
         name = aidl_code_gen,
@@ -49,7 +68,8 @@ def cc_aidl_library(
         **kwargs
     )
 
-    if lang == "cpp":
+    if lang == None:
+        # lang is unset if cc_aidl_library is called in BUILD files
         cc_library_static(
             name = name,
             srcs = [":" + aidl_code_gen],
@@ -60,14 +80,23 @@ def cc_aidl_library(
             # //frameworks/native/libs/binder:libbinder_headers
             implementation_deps = [
                 "//frameworks/native/libs/binder:libbinder_headers",
-            ] + implementation_deps,
+            ],
             deps = [aidl_code_gen],
             dynamic_deps = dynamic_deps,
             **kwargs
         )
-    elif lang == "ndk":
-        cc_library_static(
+    elif lang == "cpp" or lang == "ndk":
+        # lang is set when cc_aidl_library is called within aidl_interface macro
+        cc_library_shared(
             name = name,
+            srcs = [":" + aidl_code_gen],
+            implementation_deps = implementation_deps,
+            deps = [aidl_code_gen],
+            dynamic_deps = dynamic_deps,
+            **kwargs
+        )
+        cc_library_static(
+            name = name + "_bp2build_cc_library_static",
             srcs = [":" + aidl_code_gen],
             implementation_deps = implementation_deps,
             deps = [aidl_code_gen],
@@ -123,7 +152,8 @@ _cc_aidl_code_gen = rule(
 )
 
 def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
-    """Declare stub files that AIDL compiles to for cc
+    """
+    Declare stub files that AIDL compiles to for cc
 
     Args:
       ctx:                   (Context) Used to register declare_file actions.
@@ -177,7 +207,8 @@ def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
     return ret
 
 def _compile_aidl_srcs(ctx, aidl_info, lang):
-    """Compile AIDL stub code for direct AIDL srcs
+    """
+    Compile AIDL stub code for direct AIDL srcs
 
     Args:
       ctx:        (Context) Used to register declare_file actions
