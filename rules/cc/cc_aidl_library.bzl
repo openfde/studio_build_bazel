@@ -48,7 +48,6 @@ def cc_aidl_library(
         lang = lang,
         **kwargs
     )
-
     if lang == "cpp":
         cc_library_static(
             name = name,
@@ -123,19 +122,23 @@ _cc_aidl_code_gen = rule(
 )
 
 def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
-    """Declare stub files that AIDL compiles to for cc
+    """
+    Declare stub files that AIDL compiles to for cc
 
     Args:
       ctx:                   (Context) Used to register declare_file actions.
       aidl_file:             (File) The aidl file
       direct_include_dir     (String) The path to given aidl file minus the aidl package namespace
-    #   lang                   (String) AIDL backend
+      lang                   (String) AIDL backend
     Returns:
       (list[File]) List of declared stub files
     """
     ret = {}
     ret[_SOURCES], ret[_HEADERS] = [], []
     short_basename = paths.replace_extension(aidl_file.basename, "")
+
+    # aidl file path relative to direct include dir
+    short_path = paths.relativize(aidl_file.path, direct_include_dir)
 
     # aidl file path relative to direct include dir
     short_path = paths.relativize(aidl_file.path, direct_include_dir)
@@ -177,7 +180,8 @@ def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
     return ret
 
 def _compile_aidl_srcs(ctx, aidl_info, lang):
-    """Compile AIDL stub code for direct AIDL srcs
+    """
+    Compile AIDL stub code for direct AIDL srcs
 
     Args:
       ctx:        (Context) Used to register declare_file actions
