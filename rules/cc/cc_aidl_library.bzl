@@ -18,6 +18,7 @@ load("//build/bazel/rules/aidl:library.bzl", "AidlGenInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load(":cc_library_common.bzl", "create_ccinfo_for_includes")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 
 _SOURCES = "sources"
 _HEADERS = "headers"
@@ -25,7 +26,7 @@ _INCLUDE_DIR = "include_dir"
 
 def cc_aidl_library(
         name,
-        lang = "cpp",
+        lang = None,
         deps = [],
         implementation_deps = [],
         dynamic_deps = [],
@@ -48,8 +49,7 @@ def cc_aidl_library(
         lang = lang,
         **kwargs
     )
-
-    if lang == "cpp":
+    if lang == None:
         cc_library_static(
             name = name,
             srcs = [":" + aidl_code_gen],
@@ -65,9 +65,19 @@ def cc_aidl_library(
             dynamic_deps = dynamic_deps,
             **kwargs
         )
-    elif lang == "ndk":
-        cc_library_static(
+        # lang attr is set by aidl_interface macro
+
+    elif lang == "cpp" or lang == "ndk":
+        cc_library_shared(
             name = name,
+            srcs = [":" + aidl_code_gen],
+            implementation_deps = implementation_deps,
+            deps = [aidl_code_gen],
+            dynamic_deps = dynamic_deps,
+            **kwargs
+        )
+        cc_library_static(
+            name = name + "_bp2build_cc_library_static",
             srcs = [":" + aidl_code_gen],
             implementation_deps = implementation_deps,
             deps = [aidl_code_gen],
@@ -123,7 +133,8 @@ _cc_aidl_code_gen = rule(
 )
 
 def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
-    """Declare stub files that AIDL compiles to for cc
+    """
+    Declare stub files that AIDL compiles to for cc
 
     Args:
       ctx:                   (Context) Used to register declare_file actions.
@@ -177,7 +188,8 @@ def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
     return ret
 
 def _compile_aidl_srcs(ctx, aidl_info, lang):
-    """Compile AIDL stub code for direct AIDL srcs
+    """
+    Compile AIDL stub code for direct AIDL srcs
 
     Args:
       ctx:        (Context) Used to register declare_file actions
