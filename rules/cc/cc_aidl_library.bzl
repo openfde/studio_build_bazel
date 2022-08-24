@@ -23,7 +23,7 @@ _SOURCES = "sources"
 _HEADERS = "headers"
 _INCLUDE_DIR = "include_dir"
 
-def cc_aidl_library(name, deps, **kwargs):
+def cc_aidl_library(name, deps, implementation_deps = [], **kwargs):
     """
     Generate AIDL stub code for C++ and wrap it in a cc_library_static target
 
@@ -48,7 +48,7 @@ def cc_aidl_library(name, deps, **kwargs):
         # //frameworks/native/libs/binder:libbinder_headers
         implementation_deps = [
             "//frameworks/native/libs/binder:libbinder_headers",
-        ],
+        ] + implementation_deps,
         deps = [aidl_code_gen],
         **kwargs
     )
@@ -122,8 +122,9 @@ def _declare_stub_files(ctx, aidl_file):
 
     headers = [short_basename + ".h"]
 
+    # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/gen.go;bpv=1;bpt=1?q=cc%2Fgen.go
     # Strip prefix I before creating basenames for bp and bn headers
-    if short_basename.startswith("I"):
+    if len(short_basename) > 2 and short_basename.startswith("I") and short_basename[1].upper() == short_basename[1]:
         short_basename = short_basename.removeprefix("I")
     headers.extend([
         "Bp" + short_basename + ".h",
@@ -174,6 +175,7 @@ def _compile_aidl_srcs(ctx, aidl_info):
         ret[_HEADERS].extend(files[_HEADERS])
 
     args = ctx.actions.args()
+    args.add_all(aidl_info.flags)
     args.add_all([
         "--ninja",
         "--lang=cpp",
