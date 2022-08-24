@@ -308,6 +308,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ccd2b9_022a9687",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-24T13:13:14Z",
+      "side": 1,
+      "message": "Yes, we don\u0027t need to block this CL on soong tests.",
+      "parentUuid": "7f2d33ef_7dee671f",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "b5c1bcb7d6573f0ae508a40b7d6c6b37be90b43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e47a01b0_942dfb22",
