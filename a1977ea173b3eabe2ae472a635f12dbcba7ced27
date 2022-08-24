@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efad59f5_210b6bbb",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-24T20:26:11Z",
+      "side": 1,
+      "message": "All cc modules with AIDL depends on `libbinder` which [already exports libbinder_headers](https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/binder/Android.bp;l\u003d150) so we don\u0027t need to do that.",
+      "parentUuid": "c817e0d4_fb079d92",
+      "revId": "a1977ea173b3eabe2ae472a635f12dbcba7ced27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc7f3780_25bbcd19",
         "filename": "rules/cc/cc_aidl_library.bzl",
         "patchSetId": 37
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-24T19:43:51Z",
       "side": 1,
       "message": "Is this guaranteed to be preorder? Should we make some assertion here? Maybe we could make this slightly more clear by writing something like (for easier reading at quittin time 😋)\n```\n# transitive_include_dirs is traversed in preorder so the directory for this target is first in the list\n```",
+      "revId": "a1977ea173b3eabe2ae472a635f12dbcba7ced27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc66942d_32cd6b7c",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 37
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-24T20:26:11Z",
+      "side": 1,
+      "message": "It\u0027s not guaranteed unless you set `order \u003d \"preorder\"` to depset. I probably should have scoped [this](https://android-review.googlesource.com/c/platform/build/bazel/+/2194187/1/rules/aidl/library.bzl#78) in this CL. I used to have it but then reverted it to not conflict with aosp/2062869. I\u0027ll put it back to make this more clear.\n\nThe reason this is working without `order \u003d \"\"` is because `transitive_include_dirs` for aidl_library with direct sources. We only need it `aidl_library` created from `aidl_interface` because it passes in the transitive `deps`.\n\nIdeally, I think we should just make `AidlGenInfo` separate the direct include dir and transitive include dir.\n\n[Here](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/library.bzl;l\u003d65-79?q\u003dbuild%2Fbazel%2Frules%2Faidl%2Flibrary.bzl), instead of \n\n```\nAidlGenInfo(\n    srcs \u003d depset(srcs),\n    hdrs \u003d depset(hdrs),\n    transitive_srcs \u003d depset(\n        direct \u003d srcs + hdrs,\n        transitive \u003d transitive_srcs,\n    ),\n    transitive_include_dirs \u003d depset(\n        direct \u003d [include_path],\n        transitive \u003d transitive_include_dirs,\n        // which is cross-reference knowledge\n        // \u003clanguage_\u003eaidl_library needs to know to achieve direct_incldue_dir\n        order \u003d \"preorder\" \n    ),\n    flags \u003d ctx.attr.flags,\n),\n```\n\nWe can do\n```\nAidlGenInfo(\n    srcs \u003d depset(srcs),\n    hdrs \u003d depset(hdrs),\n    // For `srcs` or `hdrs` specifically\n    include_dir \u003d include_path \n    transitive_srcs \u003d depset(\n        // (Optional) Remove srcs/hdrs which can be retrieved by using AidlGenInfo.srcs/hdrs\n        transitive \u003d transitive_srcs,\n    ),\n    transitive_include_dirs \u003d depset(\n        // For transitive_srcs\n        transitive \u003d transitive_include_dirs,\n    ),\n    flags \u003d ctx.attr.flags,\n),\n```\n\nso that we dont\u0027 need to set `preorder` to `order` and requires the upstream rules to know that knowledge. Thoughts? If you\u0027re cool with this approach, I can follow-up in a different CL. `proto_library` has similar pattern with `proto_path` and `transitive_proto_path`.",
+      "parentUuid": "cc7f3780_25bbcd19",
       "revId": "a1977ea173b3eabe2ae472a635f12dbcba7ced27",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
