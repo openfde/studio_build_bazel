@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcd6208_212d51d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-24T14:44:40Z",
+      "side": 1,
+      "message": "My shell-fu is pretty weak, but overall LGTM",
+      "revId": "bbc8f61cc43e1c1ea9853ae3d384f9a17f9c8e8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6257a7d2_c958e8f8",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-24T14:44:40Z",
+      "side": 1,
+      "message": "Can you improve the documentation a bit here? It looks like there\u0027s a bit of a multi-function contract with respect to `loop-i.log` files, and it would help with the harsh readability of shell if this were explained in plain english 😊",
+      "revId": "bbc8f61cc43e1c1ea9853ae3d384f9a17f9c8e8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fac1f79_54ec99a1",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-24T14:44:40Z",
+      "side": 1,
+      "message": "This technique only applies if we can guarantee that the out directory was clean before the last build -- bazel-out artifacts may linger from previous builds without a clean step",
+      "revId": "bbc8f61cc43e1c1ea9853ae3d384f9a17f9c8e8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c75b3a2_f44dbea8",
+        "filename": "ci/incremental_mixed_build.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-24T14:44:40Z",
+      "side": 1,
+      "message": "What does \"mostly\" mean here? :)",
+      "revId": "bbc8f61cc43e1c1ea9853ae3d384f9a17f9c8e8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
