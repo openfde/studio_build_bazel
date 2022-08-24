@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3be99fe_60afc22b",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-24T19:20:27Z",
+      "side": 1,
+      "message": "Nit: Can we have some Starlark tests for this?",
+      "revId": "61748d8f43cfadc007765488da4e2a49da367e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
