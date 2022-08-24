@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c602d0_22bda4b6",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-24T19:17:12Z",
+      "side": 1,
+      "message": "I\u0027ve gone ahead and removed `soname` as an argument, so we needn\u0027t consider the case of a passed-in arbitrary `soname`.",
+      "parentUuid": "54466a85_d1148c37",
+      "range": {
+        "startLine": 171,
+        "startChar": 18,
+        "endLine": 171,
+        "endChar": 24
+      },
+      "revId": "08439142561e864cabbb3b47fb1076195d6e488f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f3abf7d_1c24b044",
