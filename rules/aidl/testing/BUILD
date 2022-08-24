@@ -19,7 +19,6 @@ load("//build/bazel/rules/aidl:library.bzl", "aidl_library")
 load("//build/bazel/rules:gensrcs.bzl", "gensrcs")
 
 test_scope = [
-    "//build/bazel/rules/aidl/testing:aidl_interface_test",
     "//build/bazel/rules/aidl/testing:aidl_interface_test-java",
     "//build/bazel/rules/aidl/testing:aidl_interface_test-V1",
     "//build/bazel/rules/aidl/testing:aidl_interface_test-V1-java",
