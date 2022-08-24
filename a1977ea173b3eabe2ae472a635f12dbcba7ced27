@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c817e0d4_fb079d92",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-24T19:43:51Z",
+      "side": 1,
+      "message": "Can we include that dependency here as an export so that it\u0027s not required of all rdeps?",
+      "revId": "a1977ea173b3eabe2ae472a635f12dbcba7ced27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7f3780_25bbcd19",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 37
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-24T19:43:51Z",
+      "side": 1,
+      "message": "Is this guaranteed to be preorder? Should we make some assertion here? Maybe we could make this slightly more clear by writing something like (for easier reading at quittin time 😋)\n```\n# transitive_include_dirs is traversed in preorder so the directory for this target is first in the list\n```",
+      "revId": "a1977ea173b3eabe2ae472a635f12dbcba7ced27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
