@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e77ecd_4de0e19a",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-24T05:23:08Z",
+      "side": 1,
+      "message": "Updated existing test cases to cover stub libraries.",
+      "parentUuid": "7390ab6e_a7b86f2d",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 39
+      },
+      "revId": "c32a2774fb6b2075e172a6a280f1cd09e93ac65b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058a518f_c9f31e34",
