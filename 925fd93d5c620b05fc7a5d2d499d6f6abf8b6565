@@ -46,6 +46,30 @@
       },
       "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0b70fc_762c28f3",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-08-25T23:56:17Z",
+      "side": 1,
+      "message": "alternatively you can tailor the feature based on the arch info, there are some examples in get_features() already, I am not sure if it is ideal to have one feature essentially as a flag that represents the current arch and control the other feature and both have select clause on the arch, maybe other people can chime in.",
+      "parentUuid": "7286926b_b4a2c5ad",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
