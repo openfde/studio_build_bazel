@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4999e773_08600323",
+        "filename": "rules/sysprop_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-08-25T23:02:54Z",
+      "side": 1,
+      "message": "copyright info for this one and the test file? also for hidl and aidl there separated dirs under rules, maybe follow that pattern?",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "c3d4c8a24264a4bf09eb5adc8f10f16d13900c5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
