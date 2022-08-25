@@ -22,6 +22,30 @@
       },
       "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7286926b_b4a2c5ad",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-25T22:19:29Z",
+      "side": 1,
+      "message": "See comment on the other cl. You can do that too, but then people have to remember to specify thumb on all their cc modules.",
+      "parentUuid": "16caafc6_e1ae4019",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
