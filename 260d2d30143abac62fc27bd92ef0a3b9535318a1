@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a224ee_ba5d8089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-25T19:31:09Z",
+      "side": 1,
+      "message": "The CL is still missing tests as I\u0027m figuring out how to macro test (potentially check in a minimal part of golden test or running `bazel query --out build` directly in a script) in a separate scope.",
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
