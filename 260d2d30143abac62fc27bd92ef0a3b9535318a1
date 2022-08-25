@@ -16,6 +16,57 @@
       "message": "The CL is still missing tests as I\u0027m figuring out how to macro test (potentially check in a minimal part of golden test or running `bazel query --out build` directly in a script) in a separate scope.",
       "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bbd4501_f030ff83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-25T20:18:21Z",
+      "side": 1,
+      "message": "LGTM, modulo Presubmit failures",
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb65a5d_269d6ea7",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-25T20:18:21Z",
+      "side": 1,
+      "message": "May want to remove the extraneous parameters: `;bpv\u003d1;bpt\u003d1?q\u003dcc%2Fgen.go`.",
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2266853c_f7b9ed17",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-25T20:18:21Z",
+      "side": 1,
+      "message": "Instead of `short_basename[1].upper() \u003d\u003d short_basename[1]` you could say `short_basename[1].isupper()`",
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
