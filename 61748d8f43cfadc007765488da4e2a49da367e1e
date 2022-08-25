@@ -16,6 +16,24 @@
       "message": "Nit: Can we have some Starlark tests for this?",
       "revId": "61748d8f43cfadc007765488da4e2a49da367e1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f911c4_22a54172",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-25T18:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3be99fe_60afc22b",
+      "revId": "61748d8f43cfadc007765488da4e2a49da367e1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
