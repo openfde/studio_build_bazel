@@ -22,6 +22,30 @@
       },
       "revId": "06d8842b4295f8ee2c062943ff58ae0cffa39028",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53def0d2_4c61e72e",
+        "filename": "scripts/difftool/diffs/nm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-25T20:19:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bdb7115_7774147c",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 50
+      },
+      "revId": "06d8842b4295f8ee2c062943ff58ae0cffa39028",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
