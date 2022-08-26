@@ -70,13 +70,6 @@ BUILD_TARGETS_LIST=(
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 
-TEST_TARGETS_LIST=(
-  //build/bazel/tests/...
-  //build/bazel/rules/...
-  //build/bazel/scripts/...
-)
-TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
-
 ###########
 # Iterate over various architectures supported in the platform build and perform:
 # 1) builds for all build and test targets
@@ -86,7 +79,7 @@ TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
 
 for platform in android_x86 android_x86_64 android_arm android_arm64; do
   # Use a loop to prevent unnecessarily switching --platforms because that drops the Bazel analysis cache.
-  tools/bazel --max_idle_secs=5 test ${FLAGS} --config=${platform} -k -- ${BUILD_TARGETS} ${TEST_TARGETS}
+  tools/bazel --max_idle_secs=5 build ${FLAGS} --config=${platform} -k -- ${BUILD_TARGETS}
   tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules ${FLAGS} --config=${platform} -- --dist_dir="${DIST_DIR}/mainline_modules_${platform}"
 done
 
@@ -112,9 +105,17 @@ HOST_INCOMPATIBLE_TARGETS=(
   -//packages/modules/adb/pairing_connection:all
 )
 
+TEST_TARGETS_LIST=(
+  //build/bazel/tests/...
+  //build/bazel/rules/...
+  //build/bazel/scripts/...
+)
+TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
+
 # Host-only builds and tests, relying on incompatible target skipping.
-tools/bazel --max_idle_secs=5 test ${FLAGS} --config=linux_x86_64 \
+tools/bazel --max_idle_secs=5 build ${FLAGS} --config=linux_x86_64 \
   -- ${BUILD_TARGETS} ${TEST_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}"
+tools/bazel --max_idle_secs=5 test ${FLAGS} --config=linux_x86_64 -k -- ${TEST_TARGETS}
 
 ###################
 # bp2build-progress
