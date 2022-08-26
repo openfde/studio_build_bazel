@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d6b7738_75c77f88",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-26T22:07:29Z",
+      "side": 1,
+      "message": "Rather  than focusing on the output of an action via mnemonic here, the important thing to test is what users of these binaries/libraries will access, which is what is accessible via providers.\n\n[linker_config_test](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/linker_config_test.bzl;l\u003d48;drc\u003d6c179a7ccf348cd51f252c58557e2f74efd7df82) has an example of accessing providers in a unit test.\n\nIf you are accessing in `DefaultInfo.files` is accessible just via `\u003ctarget\u003e.files` rather than `target[\u0027DefaultInfo\u0027].files`",
+      "parentUuid": "b2eca524_28f6ebab",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "660c36e1_53b9f26c",
         "filename": "rules/cc/cc_binary_test.bzl",
         "patchSetId": 13
