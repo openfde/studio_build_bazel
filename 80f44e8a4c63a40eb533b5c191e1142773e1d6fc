@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6211cd_9e9270d4",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-26T08:15:29Z",
+      "side": 1,
+      "message": "This doesn\u0027t explain why the original non-stub libc check is failing?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "80f44e8a4c63a40eb533b5c191e1142773e1d6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
