@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d51404d1_269e8fb0",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-26T15:28:44Z",
+      "side": 1,
+      "message": "Please suffix with `_impl`, like it says in go/roboleaf-testing.",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8a3d846_2b9193f5",
         "filename": "rules/cc/cc_binary_test.bzl",
         "patchSetId": 13
@@ -14,6 +31,24 @@
       "writtenOn": "2022-08-25T22:42:56Z",
       "side": 1,
       "message": "Is there a better way to test this than relying on \"Symlink\" string which isn\u0027t discoverable in our code?\n\nAlso, I think using \"Symlink\" to test `suffix` attribute doesn\u0027t seem to be appropriate because we symlink/not based on [something different](https://android.googlesource.com/platform/build/bazel/+/refs/changes/71/1999871/13/rules/cc/stripped_cc_common.bzl#50).",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2eca524_28f6ebab",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-26T15:28:44Z",
+      "side": 1,
+      "message": "Yeah I\u0027m a little confused here. From looking at the code, I\u0027m not entirely sure how there is a relationship between whether we use symlink and the presence of a suffix. Seems fragile to rely on this.\n\nI also feel like maybe we should be testing the behavior in both the stripped and unstripped cases, but I could see that getting out of hand if we were to do that for every test case. Your call on that one.",
+      "parentUuid": "b8a3d846_2b9193f5",
       "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +83,41 @@
       "writtenOn": "2022-08-25T22:42:56Z",
       "side": 1,
       "message": "Resulted `actions` is the implementation of the rule. If we want to reuse the same function for two tests, I think we should split what\u0027s defined by the rule users.\n\n```\nif len(ctx.attr.suffix) \u003d\u003d 0:\n...\nelse\n...\n```",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3310d10_ad69c5b9",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-26T15:28:44Z",
+      "side": 1,
+      "message": "I kind of don\u0027t like this particular style of function reuse and think it would be cleaner if we just had two separate test implementation functions. I don\u0027t think it would be very much duplication. You could even create a function that fetches the actions from the context. I am willing to second what Vinh suggested, though, if there is strong disagreement.\n\nI also want to point out that having an incorrect length of `suffix_actions` could result in unclear or unexpected behavior here, which I think is a good reason not to use it as a condition for which test logic to choose. In fact, we should be asserting that we have the correct number of actions, in my opinion.",
+      "parentUuid": "b9772f50_71317c1d",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2d4a0a_b5296126",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-26T15:28:44Z",
+      "side": 1,
+      "message": "I think everything discussed on the `cc_binary` tests should also apply here:\n- suffix with `_impl`\n- Reconsider use of Symlink\n- Reconsidering how/if we reuse the single test function here.",
       "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
