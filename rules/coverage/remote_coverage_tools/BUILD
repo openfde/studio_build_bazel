@@ -7,3 +7,8 @@ filegroup(
     name = "coverage_report_generator",
     srcs = ["coverage_report_generator.sh"],
 )
+
+filegroup(
+    name = "lcov_merger",
+    srcs = ["stub.sh"],
+)
