@@ -80,10 +80,10 @@ def cc_library_shared(
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
-    shared_root_name = name + "_root"
-    unstripped_name = name + "_unstripped"
-    stripped_name = name + "_stripped"
-    toc_name = name + "_toc"
+    shared_root_name = name + "__internal_root"
+    unstripped_name = name + "__internal_unstripped"
+    stripped_name = name + "__internal_stripped"
+    toc_name = name + "__internal_toc"
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
