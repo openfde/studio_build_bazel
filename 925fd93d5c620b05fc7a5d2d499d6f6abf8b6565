@@ -70,6 +70,30 @@
       },
       "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6870e7f_8c1ca96d",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-26T01:08:58Z",
+      "side": 1,
+      "message": "Oh I didn\u0027t realize that was available already. Done.",
+      "parentUuid": "1a0b70fc_762c28f3",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "925fd93d5c620b05fc7a5d2d499d6f6abf8b6565",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
