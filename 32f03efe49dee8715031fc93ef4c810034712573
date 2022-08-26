@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7a5589_56f58682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-26T21:14:39Z",
+      "side": 1,
+      "message": "Alright, I renamed things to `*_impl` and implemented the cc_binary \"strip is True\" suffix test, adapting the implementation for both mnemonics.\n\nIn looking at the available actions and their fields, the only reliable difference to distinguish the one using the suffix is indeed the mnemonic.\n\nThanks the recommendations!",
+      "revId": "32f03efe49dee8715031fc93ef4c810034712573",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
