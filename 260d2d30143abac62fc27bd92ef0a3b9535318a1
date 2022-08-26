@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bed83052_1158084a",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-26T14:41:24Z",
+      "side": 1,
+      "message": "Also, could we include the commit hash if we\u0027re going to check in a link: \n\n```\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/cc/gen.go;drc\u003def9c900ec3d5bc720fb61f6a360fdd8614ebfff2\n```",
+      "parentUuid": "cfb65a5d_269d6ea7",
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2266853c_f7b9ed17",
         "filename": "rules/cc/cc_aidl_library.bzl",
         "patchSetId": 3
