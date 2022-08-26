@@ -1,0 +1,10 @@
+py_library(
+    name = "diffs",
+    srcs = [
+        "diff.py",
+        "context.py",
+        "nm.py",
+        "bloaty.py",
+    ],
+    visibility = ["//build/bazel/scripts/difftool:__subpackages__"],
+)

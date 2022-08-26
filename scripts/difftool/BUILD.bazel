@@ -22,6 +22,9 @@ py_library(
         "clangcompile.py",
         "commands.py",
     ],
+    deps = [
+        "//build/bazel/scripts/difftool/diffs",
+    ],
 )
 
 py_test(
