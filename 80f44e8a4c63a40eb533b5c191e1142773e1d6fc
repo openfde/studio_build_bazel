@@ -46,6 +46,30 @@
       },
       "revId": "80f44e8a4c63a40eb533b5c191e1142773e1d6fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c28663_77f73ba3",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-26T08:48:06Z",
+      "side": 1,
+      "message": "Huh, I didn\u0027t realized libc was taken out. Can you add a TODO to ensure that we check that those other TARGETS are created once your allowlist change is reverted?",
+      "parentUuid": "d948157d_a950b57c",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "80f44e8a4c63a40eb533b5c191e1142773e1d6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
