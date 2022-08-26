@@ -22,6 +22,30 @@
       },
       "revId": "80f44e8a4c63a40eb533b5c191e1142773e1d6fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d948157d_a950b57c",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-08-26T08:29:35Z",
+      "side": 1,
+      "message": "It looks all the listed targets in TARGETS except APEXs are not converted after I added some modules to the DoNotConvertList in allowlist.go. APEXs use the stub lib of libc, so only when both libc.so and its stub lib do not exist the error should be reported.",
+      "parentUuid": "db6211cd_9e9270d4",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "80f44e8a4c63a40eb533b5c191e1142773e1d6fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
