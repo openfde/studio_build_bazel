@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ca5165_5522cf81",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T19:02:06Z",
+      "side": 0,
+      "message": "delmerico@\n\nIs there any use of this alias?\n\nThis change is to reserve the name for the unversioned aidl_library so that `\u003clanguague_\u003e_aidl_library` target has the name of `name-\u003cbackend\u003e` as in line 173.\n\nLet me know if you have any objection.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
