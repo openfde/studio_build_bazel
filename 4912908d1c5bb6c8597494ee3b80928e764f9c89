@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1af1af2_a04da7f9",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "If we do end up testing with actions, I would want to see these in separate test implementations. In particular, I would want the `-o` argument in `CcStrip` to also be verified. That said, I really like Liz\u0027s idea to test the provider instead.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83610a1f_2fce124a",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "I feel like this is getting pretty weird. Breaking it all out into separate test implementation functions would simplify this logic greatly.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca67379_6322f41f",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "I think this can be implied by the fact that it is not marked as required and that its default value is empty string. I\u0027m guessing what you wanted to achieve here is to explain the `if` check below, but honestly it didn\u0027t really clarify it for me personally.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a8c19e_51b19804",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "So there being no action implies that `suffix` was empty/not set? That seems odd, especially given the comment above.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29219c0_f974083e",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "I\u0027m honestly having trouble thinking of what behavior we should confirm if suffix is empty/not set. Do we even really need this test?",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200b5743_64e2aced",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-29T18:02:39Z",
+      "side": 1,
+      "message": "I think the code here speaks for itself.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
