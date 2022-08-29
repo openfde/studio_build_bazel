@@ -34,6 +34,24 @@
       "parentUuid": "86fc30d2_835360bb",
       "revId": "764d5d7505818dbf70eee1f395593d756c16fc91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860c742b_a5286066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-29T12:21:00Z",
+      "side": 1,
+      "message": "Right this is just the minimal implementation for now. We still need to handle unstable interfaces, API checking, etc. But that\u0027ll be coming in later CLs.",
+      "parentUuid": "0e56444b_6a30f10a",
+      "revId": "764d5d7505818dbf70eee1f395593d756c16fc91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
