@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd3bf13_1d05b52e",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T19:26:50Z",
+      "side": 0,
+      "message": "I don\u0027t think I agree and here is my argument:\n\n\u003e It could not be a no-op in a handwritten BUILD file\n\nYes and no. It\u0027s a no-op in the sense that `aidl_interface` macro doesn\u0027t have any logic to handle/build the `srcs` arg yet. Not until [this upcoming change](https://android-review.googlesource.com/c/platform/build/bazel/+/2197657/1/rules/aidl/interface.bzl#101). That\u0027s why [this CL](https://android-review.googlesource.com/c/platform/build/bazel/+/2197657/1/rules/aidl/interface.bzl#101) adds this check back because it then makes sense to enforce specifying at least one of `versions`, `versions_with_info`, and `srcs` because we have code to use the `srcs` arg.\n\nI understand that\n\n```\naidl_interface(\n  name \u003d \"foo\",\n  # unset versions\n  # unset srcs\n)\n```\n\ndoesn\u0027t make sense. But \n\n```\naidl_interface(\n  name \u003d \"foo\",\n  # unset versions\n  srcs \u003d [\"Foo.aidl\"]\n)\n```\n\nalso doesn\u0027t make sense because we don\u0027t create any target for these srcs yet.\n\nSpeaking of the world without bp2build, I think we should explicitly error when handwritten BUILD uses something we don\u0027t support yet (e.g. `srcs` in this context). This ensures that when we do support `srcs` (either for API validation or for building), we don\u0027t have to fix any potential invalid AIDL srcs that had previously been added to the no-op `srcs`. This is the risk that I\u0027m concerned here.\n\nIn other words, if we don\u0027t have any logic for `srcs` yet\n```\naidl_inteface(\n  name \u003d \"foo\"\n  srcs \u003d \"SomeInvalidFile.aidl\"\n)\n```\nis silently built and we absolutely don\u0027t want that. Because we don\u0027t want to fix this bad BUILD when we add logic to support `srcs`. Whoever add `SomeInvalidFile.aidl` later should fix it when they add it.\n\n@eakammer, feel free can chime in if I\u0027m missing out something here.\n\nWDYT?",
+      "parentUuid": "8aad8350_60638ccb",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
