@@ -18,6 +18,7 @@ limitations under the License.
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("//build/bazel/rules/cc:cc_constants.bzl", "constants")
+load("//build/bazel/rules/cc:cc_library_headers.bzl", "cc_library_headers")
 
 """A Bazel provider that encapsulates the headers presented to an API surface"""
 CcApiHeaderInfo = provider(
@@ -57,7 +58,7 @@ e.g.
 ├── include_other <-- cc_api_headers
 ├── libfoo.map.txt
 """
-cc_api_headers = rule(
+_cc_api_headers = rule(
     implementation = _cc_api_header_impl,
     attrs = {
         "include_dir": attr.string(
@@ -80,6 +81,44 @@ cc_api_headers = rule(
         ),
     },
 )
+
+"""Used in api_header macros to prevent name collision with the base cc_header module"""
+
+def api_target_name(name):
+    return name + "_api"
+
+def cc_api_headers(
+        name,
+        include_dir = "",
+        hdrs = [],
+        system = False,
+        arch = None,
+        **kwargs):
+    if not include_dir:
+        include_select = []
+    elif not arch:
+        include_select = [include_dir]
+    else:
+        include_select = select({
+            "//build/bazel/platforms/arch:%s" % (arch): [include_dir],
+        })
+
+    cc_library_headers(
+        name = name,
+        hdrs = [],  # TODO(b/186116353): Header inputs to cc_library_headers are not fully specified currently
+        export_includes = include_select if not system else [],
+        export_system_includes = include_select if system else [],
+        **kwargs
+    )
+
+    _cc_api_headers(
+        name = api_target_name(name),
+        include_dir = include_dir,
+        hdrs = hdrs,
+        system = system,
+        arch = arch,
+        **kwargs
+    )
 
 """A Bazel provider that encapsulates the contributions of a CC library to an API surface"""
 CcApiContributionInfo = provider(
@@ -104,7 +143,7 @@ def _cc_api_contribution_impl(ctx):
         ),
     ]
 
-cc_api_contribution = rule(
+_cc_api_contribution = rule(
     implementation = _cc_api_contribution_impl,
     attrs = {
         "library_name": attr.string(
@@ -123,3 +162,17 @@ cc_api_contribution = rule(
         ),
     },
 )
+
+def cc_api_contribution(
+        name,
+        library_name = "",
+        api = None,
+        hdrs = [],
+        **kwargs):
+    _cc_api_contribution(
+        name = name,
+        library_name = library_name,
+        api = api,
+        hdrs = [api_target_name(hdr) for hdr in hdrs],
+        **kwargs
+    )

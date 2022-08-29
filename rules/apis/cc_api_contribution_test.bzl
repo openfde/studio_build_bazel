@@ -15,7 +15,7 @@ limitations under the License.
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load(":cc_api_contribution.bzl", "CcApiContributionInfo", "CcApiHeaderInfo", "cc_api_contribution", "cc_api_headers")
+load(":cc_api_contribution.bzl", "CcApiContributionInfo", "CcApiHeaderInfo", "api_target_name", "cc_api_contribution", "cc_api_headers")
 
 def _empty_include_dir_test_impl(ctx):
     env = analysistest.begin(ctx)
@@ -35,7 +35,7 @@ def _empty_include_dir_test():
     )
     empty_include_dir_test(
         name = test_name,
-        target_under_test = subject_name,
+        target_under_test = api_target_name(subject_name),
     )
     return test_name
 
@@ -65,8 +65,39 @@ def _nonempty_include_dir_test():
     )
     nonempty_include_dir_test(
         name = test_name,
-        target_under_test = subject_name,
+        target_under_test = api_target_name(subject_name),
         expected_include_dir = include_dir,
+    )
+    return test_name
+
+def _api_headers_macro_provides_ccinfo_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target_under_test = analysistest.target_under_test(env)
+    asserts.true(env, CcInfo in target_under_test)
+    asserts.true(env, ctx.attr.expected_include_dir in target_under_test[CcInfo].compilation_context.includes.to_list())
+    return analysistest.end(env)
+
+api_headers_macro_provides_ccinfo_test = analysistest.make(
+    impl = _api_headers_macro_provides_ccinfo_test_impl,
+    attrs = {
+        "expected_include_dir": attr.string(),
+    },
+)
+
+def _api_headers_macro_provides_ccinfo_test():
+    test_name = "api_headers_macro_provides_ccinfo_test"
+    subject_name = test_name + "_subject"
+    include_dir = "my/include"
+    cc_api_headers(
+        name = subject_name,
+        include_dir = include_dir,
+        hdrs = ["my/include/hdr.h"],
+        tags = ["manual"],
+    )
+    api_headers_macro_provides_ccinfo_test(
+        name = test_name,
+        target_under_test = subject_name,
+        expected_include_dir = "build/bazel/rules/apis/" + include_dir,
     )
     return test_name
 
@@ -158,6 +189,7 @@ def cc_api_test_suite(name):
         tests = [
             _empty_include_dir_test(),
             _nonempty_include_dir_test(),
+            _api_headers_macro_provides_ccinfo_test(),
             _api_path_is_relative_to_workspace_root_test(),
             _empty_library_name_gets_label_name_test(),
             _nonempty_library_name_preferred_test(),
