@@ -144,6 +144,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7b892a_2ca3f67a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-29T20:20:31Z",
+      "side": 0,
+      "message": "Just thought about this a little more. Is the point that you\u0027re making that the error message on line 89 is unclear because it would tell someone who wrote\n```\naidl_interface(\n  name \u003d \"foo\",\n  # unset versions\n  # unset srcs\n)\n```\nthat they should specify `versions or srcs`? Then, say, they specify `srcs` only to be presented with an error message saying that `srcs` isn\u0027t supported?\n\nI agree this is a bad UX, but it is also a temporary one, and when I wrote this code, I just wanted to be sure that the semantic check for `versions || srcs` isn\u0027t forgotten in subsequent changes because I think it is important.",
+      "parentUuid": "00e9cf3c_9e638851",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
