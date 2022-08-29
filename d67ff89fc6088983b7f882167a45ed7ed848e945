@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2cdb275_1731d799",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-29T16:02:58Z",
+      "side": 0,
+      "message": "It wasn\u0027t an oversight but two different contexts. The check on line 91 is meant to be removed once \"current\"/\"unstable\" `srcs` are supported. But the check on line 88 should still fail if neither `versions` nor `srcs` are provided (otherwise it would just be an empty module).\n\nIn other words, at the time of writing it was an error to provide the `srcs` attribute in any context, but it is also an error to not provide any source at all.",
+      "parentUuid": "a5e7938a_7d40b2b6",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
