@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e7938a_7d40b2b6",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T14:29:36Z",
+      "side": 0,
+      "message": "delmerico@ \n\nLet me know if I misunderstood. I think there was an oversight here. At line 95, we fail the build if srcs !\u003d None. But here, we fail the build if srcs \u003d\u003d None and versions \u003d\u003d None",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088813e_6f319fbc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T14:29:36Z",
+      "side": 0,
+      "message": "This is moved to `create_aidl_binding_for_backends` function.",
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
