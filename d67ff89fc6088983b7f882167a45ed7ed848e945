@@ -194,6 +194,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f3841eee_0ef485bb",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T21:03:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "15ba448d_8d20bc65",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b088813e_6f319fbc",
         "filename": "rules/aidl/interface.bzl",
         "patchSetId": 7
