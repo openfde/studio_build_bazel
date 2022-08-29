@@ -168,6 +168,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ba448d_8d20bc65",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T20:30:00Z",
+      "side": 0,
+      "message": "\u003e  I\u0027ve been getting the line numbers mixed up by looking at the two sides of the diff, but when I say line 91 or line 95 I really mean\n\n```\nif srcs !\u003d None:\n        #TODO(b/229251008) support \"current\" development version srcs\n        fail(\"srcs attribute not currently supported. See b/229251008\")\n```\n\nNow we\u0027re on the same page. 😄\n\n\u003e  it would have made more sense to just not have included the  srcs  attribute at all\n\n👍\n\n\u003e Although since you\u0027re adding  srcs  support in the next CL, it seems simpler to just leave it as it is.\n\n👍",
+      "parentUuid": "00e9cf3c_9e638851",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
