@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e9cf3c_9e638851",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-29T20:17:20Z",
+      "side": 0,
+      "message": "\u003e we should explicitly error when handwritten BUILD uses something we don\u0027t support yet\nI agree, and this is why there is a check on line 91 [1]. Lines 88 and 91 together explicitly disallow someone from using `srcs` because it\u0027s not implemented yet. Therefore,\n```\naidl_inteface(\n  name \u003d \"foo\"\n  srcs \u003d \"SomeInvalidFile.aidl\"\n)\n```\ndoes produce an error (from line 91) because `srcs !\u003d None`.\n\nIn hindsight, it would have made more sense to just not have included the `srcs` attribute at all, so if you are proposing deleting it here and re-adding it in subsequent CL, then feel free. Although since you\u0027re adding `srcs` support in the next CL, it seems simpler to just leave it as it is.\n\nIf that is not what you\u0027re proposing, then I don\u0027t understand what problem this change is solving.\n\n[1] I\u0027ve been getting the line numbers mixed up by looking at the two sides of the diff, but when I say line 91 or line 95 I really mean\n```\nif srcs !\u003d None:\n        #TODO(b/229251008) support \"current\" development version srcs\n        fail(\"srcs attribute not currently supported. See b/229251008\")\n\n```",
+      "parentUuid": "1cd3bf13_1d05b52e",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
