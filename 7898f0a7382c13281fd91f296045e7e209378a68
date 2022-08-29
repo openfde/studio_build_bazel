@@ -16,6 +16,24 @@
       "message": "Optional: Just add `diffs/bloaty.py`, ect into `srcs` and remove the other build file.",
       "revId": "7898f0a7382c13281fd91f296045e7e209378a68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c278b02_1d12cf3c",
+        "filename": "scripts/difftool/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-29T14:55:09Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d13b898d_53d63c44",
+      "revId": "7898f0a7382c13281fd91f296045e7e209378a68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
