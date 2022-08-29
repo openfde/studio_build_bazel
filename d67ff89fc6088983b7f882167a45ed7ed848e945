@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aad8350_60638ccb",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-29T17:39:26Z",
+      "side": 0,
+      "message": "I think that the check on line 88 should always be there though (even in the post-bp2build world) because some sources must be provided. It may be no-op from a bp2build perspective, but it could not be a no-op in a handwritten BUILD file, so I don\u0027t see any reason to remove it.\n\nLine 95 can certainly be removed since that was only there as a placeholder until the TODO was worked on.",
+      "parentUuid": "6a002012_f814b3ec",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
