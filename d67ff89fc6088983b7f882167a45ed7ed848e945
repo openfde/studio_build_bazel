@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a002012_f814b3ec",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T16:20:25Z",
+      "side": 0,
+      "message": "They\u0027re for different, but not totally unrelated, contexts, correct?\n\nHere, we say we must provide either versioned or unversioned AIDL srcs. But then we fail it if unversioned is provided at line 95. (Or at least that\u0027s how I read it)\n\nEven if they\u0027re for different contexts, I think code itself makes `srcs \u003d\u003d None` on this line is a no-op because there\u0027s no possibility `srcs` is anything other than None (given the implementations for bp2build and Bazel we\u0027ve had so far).\n\nIn [next CL](https://android-review.googlesource.com/c/platform/build/bazel/+/2197657), I\u0027m lifting all these checks for `srcs`/`include_dir` arg out to unblock building aidl_interface with cpp backends that use `srcs` prop.\n\nChatted with eakammer@ last week that we want to decouple/rescope the AIDL API validation part of `srcs` prop (b/229251008#comment3) out of the Bazel-build part so that we can start building these aidl_interface modules.\n\nLet me know if you have any objection or see any risk with removing this check here in this CL.",
+      "parentUuid": "c2cdb275_1731d799",
+      "range": {
+        "startLine": 88,
+        "startChar": 28,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b088813e_6f319fbc",
