@@ -39,6 +39,23 @@
       "message": "This is moved to `create_aidl_binding_for_backends` function.",
       "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7183fcaa_49d62b8c",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-29T15:57:00Z",
+      "side": 0,
+      "message": "Logic here is moved to create_aidl_binding_for_backends function to reusability.",
+      "revId": "d67ff89fc6088983b7f882167a45ed7ed848e945",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
