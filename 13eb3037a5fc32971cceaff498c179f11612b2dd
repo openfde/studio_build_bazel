@@ -16,6 +16,24 @@
       "message": "-1 because I don\u0027t think stub libraries are required to be built with `-fno-builtin`. Please see the mentioned bug for more discussion. I believe the problem has more to do with Android.bp -\u003e Bazel conversion missing some functionality.",
       "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83874797_77dcc093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-30T12:39:30Z",
+      "side": 1,
+      "message": "Soong actually adds -fno-builtin unconditionally for all stub lib compiles, so this is fine: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/ndk_library.go;l\u003d286-289;drc\u003d6e9facf491e12c560511be75bb3d0beeef8ce5dd",
+      "parentUuid": "b49531d7_2e902989",
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
