@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637cb131_b456d81a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-30T15:19:42Z",
+      "side": 1,
+      "message": "optional: should we verify that the `stability` argument is valid here?",
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1029e3_0300cb5c",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-30T15:19:42Z",
+      "side": 1,
+      "message": "is the `#` supposed to be on this line?",
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90155cc9_c7daca35",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-30T15:19:42Z",
+      "side": 1,
+      "message": "This URL requires a corp Google acct. Maybe https://android.googlesource.com/platform/system/tools/aidl/+/7c93337add97ce36f0a35c6705f3a67a441f2ae7 would be better since we\u0027re in AOSP?",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 120
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802ffa6c_4b4ed015",
+        "filename": "rules/cc/cc_aidl_library_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-30T15:19:42Z",
+      "side": 1,
+      "message": "Ahh fancy. I\u0027ll remember this function.",
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
