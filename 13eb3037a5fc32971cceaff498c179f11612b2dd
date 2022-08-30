@@ -34,6 +34,29 @@
       "parentUuid": "b49531d7_2e902989",
       "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebcbf55_d4bd9a2c",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-30T15:04:51Z",
+      "side": 1,
+      "message": "Just remembered: a better way to do this is to apply the `-fno-builtin` flag with the `stub_library` feature: https://cs.android.com/android/kernel/superproject/+/common-android-mainline:prebuilts/clang/host/linux-x86/cc_toolchain_features.bzl;l\u003d750-765;drc\u003d39fe7d81bb9e1d7e43886bc7905393acc1147f65",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 86
+      },
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
