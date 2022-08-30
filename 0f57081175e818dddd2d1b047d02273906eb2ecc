@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48726922_75270974",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-08-30T12:27:06Z",
+      "side": 1,
+      "message": "oh interesting, mind sharing the need to make these changes with the team?",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "0f57081175e818dddd2d1b047d02273906eb2ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
