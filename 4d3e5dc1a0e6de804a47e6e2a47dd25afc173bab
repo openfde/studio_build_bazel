@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a092f272_645960e9",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-30T15:22:25Z",
+      "side": 1,
+      "message": "Do we want to eliminate the versions attribute altogether here? It seems like versions_with_info is strictly a superset of the information.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "637cb131_b456d81a",
         "filename": "rules/aidl/interface.bzl",
         "patchSetId": 11
