@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ca1382_3a064fd7",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T15:37:40Z",
+      "side": 1,
+      "message": "cc: jiyong@\n\nI was curious about this as well and I agree with your instinct here.\n\n\u003e versions_with_info is strictly a superset of the information.\n\nIn theory, this is right. Also right from quick look at the existing Android.bp files. But I can\u0027t find any code that validates this (e.g. enforcing the theory in real Android.bp files).\n\nWe probably can just default to `versions_with_info` in bp2build if `versions_with_info` is set. If only `versions` is set, create `versions_with_info` in bp2build using information from `versions` and `imports` where each version is mapped to all the `imports`. This way, we can also eliminate `deps` attribute as well.\n\njiyong@, let us know if there\u0027s anything else we should watch out here.",
+      "parentUuid": "a092f272_645960e9",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "637cb131_b456d81a",
         "filename": "rules/aidl/interface.bzl",
         "patchSetId": 11
