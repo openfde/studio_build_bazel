@@ -34,6 +34,24 @@
       "parentUuid": "86a4f73e_63dd24df",
       "revId": "a63f32306fa4d5144c10eaaf4013a518020983ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51927c2f_5e1537b4",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-08-30T20:09:40Z",
+      "side": 1,
+      "message": "fair enough",
+      "parentUuid": "25269ea9_a35d0b6d",
+      "revId": "a63f32306fa4d5144c10eaaf4013a518020983ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
