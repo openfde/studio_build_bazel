@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49531d7_2e902989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2022-08-30T01:17:50Z",
+      "side": 1,
+      "message": "-1 because I don\u0027t think stub libraries are required to be built with `-fno-builtin`. Please see the mentioned bug for more discussion. I believe the problem has more to do with Android.bp -\u003e Bazel conversion missing some functionality.",
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
