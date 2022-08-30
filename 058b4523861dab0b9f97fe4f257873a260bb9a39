@@ -16,6 +16,24 @@
       "message": "Follow-up CL will scope direct include dir out of transitive include dirs so that we don\u0027t need to do this. b/243825300",
       "revId": "058b4523861dab0b9f97fe4f257873a260bb9a39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20400e8a_30426002",
+        "filename": "rules/aidl/library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T22:11:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7736ec7f_de3d9fd1",
+      "revId": "058b4523861dab0b9f97fe4f257873a260bb9a39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

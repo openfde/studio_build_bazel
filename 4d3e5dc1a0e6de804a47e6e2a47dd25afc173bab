@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e341b4_8ba81a1b",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T22:11:08Z",
+      "side": 1,
+      "message": "Eluded from https://android-review.googlesource.com/c/platform/system/tools/aidl/+/2194059/comments/fd4320ba_7cbce353, I think we should do the clean up in a separate Gerrit topic if necessary.\n\nb/244349745",
+      "parentUuid": "29ca1382_3a064fd7",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637cb131_b456d81a",
@@ -61,6 +85,24 @@
       "writtenOn": "2022-08-30T15:19:42Z",
       "side": 1,
       "message": "optional: should we verify that the `stability` argument is valid here?",
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ada732_c4ffc48b",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T22:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637cb131_b456d81a",
       "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f742ef_8ffdabf8",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T22:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb1029e3_0300cb5c",
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90155cc9_c7daca35",
@@ -95,6 +155,30 @@
       "writtenOn": "2022-08-30T15:19:42Z",
       "side": 1,
       "message": "This URL requires a corp Google acct. Maybe https://android.googlesource.com/platform/system/tools/aidl/+/7c93337add97ce36f0a35c6705f3a67a441f2ae7 would be better since we\u0027re in AOSP?",
+      "range": {
+        "startLine": 167,
+        "startChar": 15,
+        "endLine": 167,
+        "endChar": 120
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96befa8a_6eeec69d",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T22:11:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90155cc9_c7daca35",
       "range": {
         "startLine": 167,
         "startChar": 15,
