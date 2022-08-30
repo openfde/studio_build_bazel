@@ -16,6 +16,24 @@
       "message": "Instead of reverting everything, can we just revert the part (e.g. `examples/aidl`) that\u0027s failing tradefed branch. Because\n\n1. We want to minimize git overhead (conflicts) we have to deal with.\n2. I have two pending CLs that rely on `aidl_interface` macro directly\n3. The issue is fixed faster if we just have to fix `build/bazel` repo but not `build/soong`.\n",
       "revId": "44a3a761db76541ee6dbdeeac552ab8524a3c1d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3b2cce_85358d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T14:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517698bd_84f95d6f",
+      "revId": "44a3a761db76541ee6dbdeeac552ab8524a3c1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
