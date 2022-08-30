@@ -51,6 +51,7 @@ import dependency_analysis
 class _ModuleInfo:
   name: str
   kind: str
+  created_by: str
   dirname: str
   num_deps: int = 0
 
@@ -114,24 +115,33 @@ def combine_report_data(data):
   return ret
 
 
+def is_converted(module_info, converted):
+  if module_info.name in converted:
+    return True
+  if module_info.created_by:
+    return module_info.created_by in converted
+  return False
+
+
 # Generate a dot file containing the transitive closure of the module.
 def generate_dot_file(modules: Dict[_ModuleInfo, Set[str]],
                       converted: Set[str]):
   # Check that all modules in the argument are in the list of converted modules
-  all_converted = lambda modules: all(m in converted for m in modules)
+  all_converted = lambda modules: all(
+      is_converted(m, converted) for m in modules)
 
   dot_entries = []
 
   for module, deps in modules.items():
-    if module.name in converted:
+    if is_converted(module, converted):
       # Skip converted modules (nodes)
       continue
 
     dot_entries.append(
         f'"{module.name}" [label="{module.name}\\n{module.kind}" color=black, style=filled, '
         f"fillcolor={'yellow' if all_converted(deps) else 'tomato'}]")
-    dot_entries.extend(
-        f'"{module.name}" -> "{dep}"' for dep in deps if dep not in converted)
+    dot_entries.extend(f'"{module.name}" -> "{dep}"' for dep in deps
+                       if not is_converted(dep, converted))
 
   print("""
 digraph mygraph {{
@@ -160,12 +170,14 @@ def generate_report_data(modules, converted, input_module):
   input_module_info = None
 
   for module, deps in sorted(modules.items()):
-    unconverted_deps = set(dep for dep in deps if dep not in converted)
+    unconverted_deps = set(
+        dep.name for dep in deps if not is_converted(dep, converted))
     for dep in unconverted_deps:
       all_unconverted_modules[dep].add(module)
 
     unconverted_count = len(unconverted_deps)
-    if module.name not in converted:
+
+    if not is_converted(module, converted):
       if module in blocked_modules and blocked_modules[
           module] != unconverted_deps:
         diffs = unconverted_deps ^ blocked_modules[module]
@@ -287,16 +299,19 @@ def adjacency_list_from_json(
         name,
         _ModuleInfo(
             name=name,
+            created_by=module["CreatedBy"],
             kind=module["Type"],
             dirname=os.path.dirname(module["Blueprint"]),
             num_deps=len(deps_names),
         ))
     module_info = name_to_info[name]
 
-    module_adjacency_list[module_info].update(deps_names)
-    if collect_transitive_dependencies:
-      for dep in deps_names:
-        dep_module_info = name_to_info[dep]
+    # ensure module_info added to adjacency list even with no deps
+    module_adjacency_list[module_info].update(set())
+    for dep in deps_names:
+      dep_module_info = name_to_info[dep]
+      module_adjacency_list[module_info].add(dep_module_info)
+      if collect_transitive_dependencies:
         module_adjacency_list[module_info].update(
             module_adjacency_list.get(dep_module_info, set()))
 
@@ -331,10 +346,12 @@ def adjacency_list_from_queryview_xml(
         ))
     module_info = name_to_info[module.name]
 
-    module_adjacency_list[module_info].update(deps_names)
-    if collect_transitive_dependencies:
-      for dep in deps_names:
-        dep_module_info = name_to_info[dep]
+    # ensure module_info added to adjacency list even with no deps
+    module_adjacency_list[module_info].update(set())
+    for dep in deps_names:
+      dep_module_info = name_to_info[dep]
+      module_adjacency_list[module_info].add(dep_module_info)
+      if collect_transitive_dependencies:
         module_adjacency_list[module_info].update(
             module_adjacency_list.get(dep_module_info, set()))
 
