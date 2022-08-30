@@ -16,6 +16,24 @@
       "message": "well technically this script only tested for `--bazel-mode-dev`",
       "revId": "a63f32306fa4d5144c10eaaf4013a518020983ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25269ea9_a35d0b6d",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-30T17:14:28Z",
+      "side": 1,
+      "message": "Sort of -- it tests that bazel mode isn\u0027t run if neither flag is present, and that bazel mode is run if --bazel-mode-dev is present.\n\nI wanted to avoid bloating this test by another 50%. Think it\u0027s fine as-is?",
+      "parentUuid": "86a4f73e_63dd24df",
+      "revId": "a63f32306fa4d5144c10eaaf4013a518020983ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
