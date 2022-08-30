@@ -22,6 +22,30 @@
       },
       "revId": "0f57081175e818dddd2d1b047d02273906eb2ecc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1badc893_38a82993",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-08-30T14:28:17Z",
+      "side": 1,
+      "message": "Pinged to leafies. LMK if you\u0027d like me to describe this issue in another forum.",
+      "parentUuid": "48726922_75270974",
+      "range": {
+        "startLine": 90,
+        "startChar": 43,
+        "endLine": 90,
+        "endChar": 46
+      },
+      "revId": "0f57081175e818dddd2d1b047d02273906eb2ecc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
