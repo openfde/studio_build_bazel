@@ -81,6 +81,30 @@
       },
       "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8dcd57f_037e685f",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1052399
+      },
+      "writtenOn": "2022-08-30T17:21:15Z",
+      "side": 1,
+      "message": "This missing flag did not break builds before because until the newer tested compiler, clang was issuing only warning or no warning at all.",
+      "parentUuid": "af07d76c_fff3c533",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 86
+      },
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
