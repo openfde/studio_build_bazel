@@ -22,6 +22,30 @@
       },
       "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b2a616_97cc5f62",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-30T21:10:20Z",
+      "side": 0,
+      "message": "Example. For [av-types-aidl](https://source.corp.google.com/aosp-master/frameworks/av/Android.bp;l\u003d38?q\u003dav-types-aidl%20package:%5Eaosp-master$\u0026m\u003d100\u0026type\u003dcs), this change is to allow having\n\n```\naidl_library(\n  name \u003d \"av-types-aidl\",\n  srcs \u003d [\"...\"],\n)\ncc_aidl_library(\n  name \u003d \"av-types-aidl-cpp\",\n  deps \u003d [\"av-types-aidl\"]\n)\n```\n\n`\u003caidl_interface-name\u003e-\u003cbackend\u003e` is referenced by other modules as `libs`.",
+      "parentUuid": "46ca5165_5522cf81",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
