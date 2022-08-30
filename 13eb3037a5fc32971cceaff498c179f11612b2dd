@@ -57,6 +57,30 @@
       },
       "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af07d76c_fff3c533",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1010056
+      },
+      "writtenOn": "2022-08-30T16:04:47Z",
+      "side": 1,
+      "message": "How did this get missed when porting from Soong -\u003e Bazel? It seems quite important, and I\u0027m more deeply concerned that flags are (or will be) mismatched now. I thought the policy was to ensure that the command line arguments would be identical during the porting.",
+      "parentUuid": "4ebcbf55_d4bd9a2c",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 86
+      },
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
