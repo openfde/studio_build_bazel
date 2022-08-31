@@ -56,7 +56,7 @@ def aidl_interface(
         strip_import_prefix = "",
         srcs = None,
         flags = None,
-        backends = _allowed_backends,
+        backends = [],
         stability = None,
         # TODO: Remove versions after aidl_interface module type deprecates
         # versions prop in favor of versions_with_info prop
