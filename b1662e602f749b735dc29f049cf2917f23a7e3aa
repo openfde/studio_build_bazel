@@ -151,6 +151,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "653fc3e2_44b80f65",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-08-31T19:05:46Z",
+      "side": 1,
+      "message": "\u003e Bob, I don\u0027t think we should block this initial check-in of Starlark and bp2build code on unstarted and undefined projects.\n\nYou are not being blocked on an unstarted and undefined project. You are being blocked for not having the conditions which are an absolute requirement for the correct functioning of the license compliance code.\n\nThis change is going down a completely unproductive path. The unstarted project was cited merely to demonstrate how futile the effort to change the source of truth really is. This approach goes to extra effort to make something that does not function in the short term and that will get deleted entirely in the long term.\n\nForget about the license_kind declarations on github. The source of truth is currently in build/soong/licenses/Android.bp; you can convert the existing source of truth from the Soong modules to the bazel rules that you need. They have identical properties to facilitate that very conversion.",
+      "parentUuid": "68ae510c_51a744f5",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab631b05_fdef7d33",
         "filename": "rules/license/license.bzl",
         "patchSetId": 6
