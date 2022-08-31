@@ -1,0 +1,21 @@
+aidl_library(
+  name = "foo-V1",
+  tags = ["manual"],
+  srcs = ["//build/bazel/rules/aidl/golden_test:aidl_api/foo/1/Foo.aidl"],
+  strip_import_prefix = "aidl_api/foo/1",
+  flags = ["--structured", "--version=1"],
+)
+
+aidl_library(
+  name = "foo-V2",
+  tags = ["manual"],
+  srcs = ["//build/bazel/rules/aidl/golden_test:aidl_api/foo/2/Foo.aidl"],
+  strip_import_prefix = "aidl_api/foo/2",
+  flags = ["--structured", "--version=1", "--version=2"],
+)
+
+alias(
+  name = "foo-latest",
+  tags = ["manual"],
+  actual = "//build/bazel/rules/aidl/golden_test:foo-V2",
+)
