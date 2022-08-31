@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44107357_e6901c8d",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1af1af2_a04da7f9",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83610a1f_2fce124a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-29T18:02:39Z",
       "side": 1,
       "message": "I feel like this is getting pretty weird. Breaking it all out into separate test implementation functions would simplify this logic greatly.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ba80af_4a947ce4",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83610a1f_2fce124a",
       "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc00989_03bfbaf5",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca67379_6322f41f",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88a8c19e_51b19804",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-08-29T18:02:39Z",
       "side": 1,
       "message": "So there being no action implies that `suffix` was empty/not set? That seems odd, especially given the comment above.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e586e7dd_6cc07cb0",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a8c19e_51b19804",
       "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2022-08-29T18:02:39Z",
       "side": 1,
       "message": "I think the code here speaks for itself.",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860a1207_ca2ed82d",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200b5743_64e2aced",
       "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

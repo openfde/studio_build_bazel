@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84a7fa0_cf59ea15",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e0acb8_344c6b1d",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "660c36e1_53b9f26c",
@@ -177,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ca4a18_c2bd323a",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3310d10_ad69c5b9",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad2d4a0a_b5296126",
@@ -190,6 +226,24 @@
       "writtenOn": "2022-08-26T15:28:44Z",
       "side": 1,
       "message": "I think everything discussed on the `cc_binary` tests should also apply here:\n- suffix with `_impl`\n- Reconsider use of Symlink\n- Reconsidering how/if we reuse the single test function here.",
+      "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "311e8401_bf9a7620",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad2d4a0a_b5296126",
       "revId": "fcbc7173afa6d1f1b16a63114f061acccf59a175",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

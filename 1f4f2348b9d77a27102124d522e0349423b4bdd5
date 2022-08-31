@@ -16,6 +16,23 @@
       "message": "Finally uploaded and verified",
       "revId": "1f4f2348b9d77a27102124d522e0349423b4bdd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58eb3c46_3841e2f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T15:33:51Z",
+      "side": 1,
+      "message": "Cleaning out dealt-with / prior-patchset comments",
+      "revId": "1f4f2348b9d77a27102124d522e0349423b4bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
