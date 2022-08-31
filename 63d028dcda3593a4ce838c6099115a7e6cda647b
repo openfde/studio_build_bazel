@@ -33,6 +33,23 @@
       "message": "We\u0027ll need to call this script from `soong_integration_tests` if we want to pursue this approach.",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aeeef9c_308006f0",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-08-31T20:41:30Z",
+      "side": 1,
+      "message": "Your home is hardcoded here. Also, if TOP won\u0027t be a string literal but instead be parameterized, it\u0027d be safer to treat it with quotes when used below, to guard against e.g. spaces in TOP: `\"$TOP\"`",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
