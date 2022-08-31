@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beac8882_aa3e906d",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-31T17:42:36Z",
+      "side": 1,
+      "message": "Why isn\u0027t this change equivalent to what we had before?",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23bb2d7_e74b5085",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-08-31T17:42:36Z",
+      "side": 1,
+      "message": "nit: +\u003d",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
