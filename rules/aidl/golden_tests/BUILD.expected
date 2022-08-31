@@ -1,0 +1,38 @@
+aidl_library(
+  name = "aidl_interface_test-V1",
+  tags = ["manual"],
+  generator_name = "aidl_interface_test",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:10:15",
+  srcs = [],
+  deps = ["//build/bazel/rules/aidl/golden_tests:aidl_library_test"],
+  strip_import_prefix = "aidl_api/aidl_interface_test/1",
+  flags = ["--structured"],
+)
+
+aidl_library(
+  name = "aidl_interface_test-V2",
+  tags = ["manual"],
+  generator_name = "aidl_interface_test",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:10:15",
+  srcs = [],
+  deps = ["//build/bazel/rules/aidl/golden_tests:aidl_library_test"],
+  strip_import_prefix = "aidl_api/aidl_interface_test/2",
+  flags = ["--structured"],
+)
+
+alias(
+  name = "aidl_interface_test-latest",
+  tags = ["manual"],
+  generator_name = "aidl_interface_test",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:10:15",
+  actual = "//build/bazel/rules/aidl/golden_tests:aidl_interface_test-V2",
+)
+
+aidl_library(
+  name = "aidl_library_test",
+  tags = ["manual"],
+  srcs = ["//build/bazel/rules/aidl/golden_tests:Test.aidl"],
+)
