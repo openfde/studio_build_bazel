@@ -158,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45577d3f_2180b457",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-08-31T16:27:27Z",
+      "side": 1,
+      "message": "Discussed offline. Leaving as is",
+      "parentUuid": "f29219c0_f974083e",
+      "revId": "4912908d1c5bb6c8597494ee3b80928e764f9c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "200b5743_64e2aced",
