@@ -1,0 +1,66 @@
+aidl_library(
+  name = "foo-V1",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  srcs = [],
+  strip_import_prefix = "aidl_api/foo/1",
+  flags = ["--structured"],
+)
+
+java_aidl_library(
+  name = "foo-V1-java",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  deps = ["//build/bazel/rules/aidl/golden_tests:foo-V1"],
+)
+
+aidl_library(
+  name = "foo-V2",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  srcs = [],
+  strip_import_prefix = "aidl_api/foo/2",
+  flags = ["--structured"],
+)
+
+java_aidl_library(
+  name = "foo-V2-java",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  deps = ["//build/bazel/rules/aidl/golden_tests:foo-V2"],
+)
+
+alias(
+  name = "foo-java",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  actual = "//build/bazel/rules/aidl/golden_tests:foo-V2-java",
+)
+
+alias(
+  name = "foo-latest",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  actual = "//build/bazel/rules/aidl/golden_tests:foo-V2",
+)
+
+alias(
+  name = "foo-latest-java",
+  tags = ["manual"],
+  generator_name = "foo",
+  generator_function = "aidl_interface",
+  generator_location = "build/bazel/rules/aidl/golden_tests/BUILD:4:15",
+  actual = "//build/bazel/rules/aidl/golden_tests:foo-V2-java",
+)
