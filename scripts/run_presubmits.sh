@@ -22,4 +22,8 @@ echo run_integration_tests.sh
 build/soong/tests/run_integration_tests.sh
 echo
 
+echo run_macro_tests.sh
+build/bazel/ci/run_macro_tests.sh
+echo
+
 echo "All Tests Passed! You Are Awesome!"
