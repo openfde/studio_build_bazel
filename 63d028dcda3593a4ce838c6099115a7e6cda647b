@@ -16,6 +16,23 @@
       "message": "We can also remove all the lines starting with `generator_` if we want to.",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cb2b64_d1229ab2",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-31T20:21:59Z",
+      "side": 1,
+      "message": "We\u0027ll need to call this script from `soong_integration_tests` if we want to pursue this approach.",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
