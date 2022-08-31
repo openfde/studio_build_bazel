@@ -10,16 +10,20 @@ fi
 echo "Running presubmit scripts..."
 echo
 
-echo bp2build.sh
-build/bazel/ci/bp2build.sh
-echo
+# echo bp2build.sh
+# build/bazel/ci/bp2build.sh
+# echo
 
-echo mixed_libc.sh
-build/bazel/ci/mixed_libc.sh
-echo
+# echo mixed_libc.sh
+# build/bazel/ci/mixed_libc.sh
+# echo
 
-echo run_integration_tests.sh
-build/soong/tests/run_integration_tests.sh
+# echo run_integration_tests.sh
+# build/soong/tests/run_integration_tests.sh
+# echo
+
+echo run_macro_tests.sh
+build/bazel/ci/run_macro_tests.sh
 echo
 
 echo "All Tests Passed! You Are Awesome!"
