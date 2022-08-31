@@ -1,0 +1,64 @@
+"""Copyright (C) 2022 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
+
+load(
+    ":cc_library_common.bzl",
+    "add_lists_defaulting_to_none",
+    "parse_sdk_version",
+    "system_dynamic_deps_defaults",
+    "system_static_deps_defaults",
+)
+load(":stripped_cc_common.bzl", "strip_attrs", "stripped_impl")
+
+PrebuiltBinaryInfo = provider(
+    "Info needed for prebuilt_binary modules",
+    fields = {
+        "src": "Source file of this prebuilt",
+        "check_elf_file": "Whether to run check_elf_file on this binary",
+    },
+)
+
+def _prebuilt_binary_impl(ctx):
+    src = ctx.attr.src
+    print("src:\n%s" % src)
+
+    # TODO: inject new deps
+    deps = depset([Label("//build/make/tools:check_elf_file")], transitive = [depset([src.label])])
+    out = stripped_impl(ctx)
+    return [
+        PrebuiltBinaryInfo(
+            src = out,
+            check_elf_file = ctx.attr.check_elf_file,
+        ),
+        DefaultInfo(
+            files = depset([out]),
+            executable = out,
+        ),
+    ]
+
+prebuilt_binary = rule(
+    implementation = _prebuilt_binary_impl,
+    attrs = dict(
+        strip_attrs,  # HACK: inlining strip_attrs
+        src = attr.label(
+            mandatory = True,
+            allow_single_file = True,
+        ),
+        check_elf_file = attr.bool(default = True),
+    ),
+    executable = True,
+    provides = [PrebuiltBinaryInfo],
+    toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
+)
