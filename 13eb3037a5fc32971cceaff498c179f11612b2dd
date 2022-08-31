@@ -105,6 +105,30 @@
       },
       "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f06387_4f78c7ea",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-31T06:19:26Z",
+      "side": 1,
+      "message": "Stephen: we have multiple approaches to ensure correctness for the migration. If you look at the link above, there\u0027s a call to `_generated_constants.StubLibraryCompilerFlags`, which are flags exported during the bp2build process to keep them in sync, and this is done for other types of flags: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/config/global.go;l\u003d334-341;drc\u003dbe1e2eb36738b8fa5faf920a3fac8df9d0da4c94\n\nFor properties in Android.bp files, they\u0027re directly mapped to BUILD attributes.\n\nHowever, there are still cases where we miss a flag or two, so we developed go/roboleaf-difftool to compare action graphs, and creating `diffoscope` reports to analyze and minimize recursive diffs.",
+      "parentUuid": "f8dcd57f_037e685f",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 86
+      },
+      "revId": "13eb3037a5fc32971cceaff498c179f11612b2dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
