@@ -169,6 +169,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ee3acee_a2d13aae",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-08-31T19:13:18Z",
+      "side": 1,
+      "message": "P.S. Let\u0027s also not forget the additional source of truth from license_kind modules declared in other projects for proprietary licenses. After the unstarted project completes, those are the only license_kind declarations that will remain, and this change makes no allowance for them at all.",
+      "parentUuid": "653fc3e2_44b80f65",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab631b05_fdef7d33",
         "filename": "rules/license/license.bzl",
         "patchSetId": 6
