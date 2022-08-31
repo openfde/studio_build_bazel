@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32540fc8_62fd8142",
+        "filename": "rules/aidl/golden_tests/BUILD.expected",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-08-31T20:09:41Z",
+      "side": 1,
+      "message": "[native.glob](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/interface.bzl;l\u003d170?q\u003daidl%2Finterface.bzl) doesn\u0027t seem to work with `bazel query --output build` (probably a bug) but we can dig deeper to understand why after we\u0027re onboard with this approach of testing macro.",
+      "revId": "f6b5cfe31b300dd20344bfd887656206e071f01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
