@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b8d9d7_6b2d54e9",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-08-31T17:55:01Z",
+      "side": 1,
+      "message": "The name is confusing, but I am also not sure what else to call it",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 27
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
