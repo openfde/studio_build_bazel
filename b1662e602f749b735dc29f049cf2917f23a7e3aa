@@ -133,6 +133,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68ae510c_51a744f5",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-31T12:28:41Z",
+      "side": 1,
+      "message": "Bob, I don\u0027t think we should block this initial check-in of Starlark and bp2build code on unstarted and undefined projects. We are taking the approach of small iteration steps to reach to a MVP, and if you think that the design here is imperfect, that\u0027s fine, but I would rather us have something concrete to get started with.\n\nI would appreciate it a lot if you can unblock this CL with your vote.\n\nJoe, I agree that this mapping would be nicer done in bp2build, but we can move it into bp2build in a follow-up.",
+      "parentUuid": "febe1056_4a2bbb1b",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab631b05_fdef7d33",
         "filename": "rules/license/license.bzl",
         "patchSetId": 6
@@ -144,6 +162,24 @@
       "writtenOn": "2022-08-22T18:40:46Z",
       "side": 1,
       "message": "It may not be relevant for this PR, but you will save everyone a lot of mental gymnastics going forward if the all the SPDX licenses are at\n//build/bazel/rules/license/spdx:* rather than //build/bazel/rules_license:*.\nThat makes \"generic\" and \"spdx\" distinct namespaces, so that if you need to add a new class of things, it can go in a distinct place.",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af4342c_a27b5082",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-08-31T12:28:41Z",
+      "side": 1,
+      "message": "+1 that makes sense to me.",
+      "parentUuid": "ab631b05_fdef7d33",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
