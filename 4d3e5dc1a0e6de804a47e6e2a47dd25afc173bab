@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3e32a8_9f6f437a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-31T01:34:14Z",
+      "side": 1,
+      "message": "Yes, your understanding is correct. versions can be omitted in favor of versions_with_info.",
+      "parentUuid": "99e341b4_8ba81a1b",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 0
+      },
+      "revId": "4d3e5dc1a0e6de804a47e6e2a47dd25afc173bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637cb131_b456d81a",
