@@ -46,6 +46,30 @@
       },
       "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176442c9_1f998637",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-08-31T20:41:15Z",
+      "side": 0,
+      "message": "Discussed with vinhdaitrain@ offline:\n\nI think it is correct to remove the alias here and have it point to the unstable/unversioned aidl_library instead.\n\nIt\u0027s not super simple because the unversioned references in `aidl_interface.imports` sometimes refer to the [latest stable version](https://android.googlesource.com/platform/system/tools/aidl/+/e88d9a9b14eafb064a234d555a5cd96de97ca9e2/build/aidl_interface.go#979).\n\nThat was my reasoning for making this alias so that these deps would just fall through to the `latest` version. However, since we now support `unstable` interfaces, we probably need to be more nuanced in our parsing of deps since it could refer to the unstable version or the latest stable version.",
+      "parentUuid": "96b2a616_97cc5f62",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "260d2d30143abac62fc27bd92ef0a3b9535318a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
