@@ -134,6 +134,24 @@
       "parentUuid": "00c44c6b_3d0426df",
       "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "672d4caf_c78a696a",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-01T18:59:12Z",
+      "side": 1,
+      "message": "Actually I cut of the quote too late, the full quote is more interesting: `If a function parameter\u0027s default value is a mutable expression, modifications to the value during one call may be observed by subsequent calls. Beware of this when using lists or dicts as default values. If the function becomes frozen, its parameters\u0027 default values become frozen too.`",
+      "parentUuid": "67ad4a39_a27eacc6",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
