@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307125ce_49c9c373",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-01T12:21:40Z",
+      "side": 1,
+      "message": "this is a bit odd to be user-facing, but hopefully with bzl visibility we can hide this from users in the long term",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "192d25704e3361ae98ad154fc5acd3402b97a76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709e76c3_681f2ddf",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-01T12:21:40Z",
+      "side": 1,
+      "message": "do we want `tags \u003d [\"manual\"]` here as well?",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "192d25704e3361ae98ad154fc5acd3402b97a76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b4fa425_ce919c32",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-01T12:21:40Z",
+      "side": 1,
+      "message": "can you add a bug/todo for us to better share these flags with Soong?",
+      "range": {
+        "startLine": 23,
+        "startChar": 49,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e23bb2d7_e74b5085",
         "filename": "rules/cc/cc_test.bzl",
         "patchSetId": 13
