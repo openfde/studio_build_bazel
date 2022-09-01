@@ -116,6 +116,24 @@
       "parentUuid": "e23bb2d7_e74b5085",
       "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ad4a39_a27eacc6",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-01T18:56:13Z",
+      "side": 1,
+      "message": "Values are only frozen at the end of the starlark file they\u0027re defined in, if they\u0027re passed to a function from another file, that file receives them as mutable values. (We heavily rely on this in the autoconverted product config) Also, libcrypto_utils_test doesn\u0027t even set `deps`.\n\nApparently this is the reason: `Beware of this when using lists or dicts as default values. If the function becomes frozen, its parameters\u0027 default values become frozen too.` https://github.com/bazelbuild/starlark/blob/master/spec.md",
+      "parentUuid": "00c44c6b_3d0426df",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
