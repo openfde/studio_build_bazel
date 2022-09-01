@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a5fc146_8a55946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-01T16:04:38Z",
+      "side": 1,
+      "message": "How hard would it be to make this into a rule?",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7557728_2c041734",
         "filename": "rules/aidl/golden_tests/BUILD.expected",
         "patchSetId": 3
@@ -14,6 +31,24 @@
       "writtenOn": "2022-08-31T20:10:37Z",
       "side": 1,
       "message": "We can also remove all the lines starting with `generator_` if we want to.",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ec547d_ed054055",
+        "filename": "rules/aidl/golden_tests/BUILD.expected",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-01T16:04:38Z",
+      "side": 1,
+      "message": "Can you elaborate on that? Since the test expects them to be completely equal, wouldn\u0027t that mean we\u0027d need to change something in the macro implementation to make it match?",
+      "parentUuid": "e7557728_2c041734",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +83,57 @@
       "writtenOn": "2022-08-31T20:41:30Z",
       "side": 1,
       "message": "Your home is hardcoded here. Also, if TOP won\u0027t be a string literal but instead be parameterized, it\u0027d be safer to treat it with quotes when used below, to guard against e.g. spaces in TOP: `\"$TOP\"`",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa125a6_fcd8e69f",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-01T16:04:38Z",
+      "side": 1,
+      "message": "Are we sure we want to do this from within the script, instead of relying on the caller to do it?",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88a64ad_48006fcc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-01T16:04:38Z",
+      "side": 1,
+      "message": "Why this?",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf02cc89_8cdff518",
+        "filename": "rules/aidl/testing/interface_macro_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-01T16:04:38Z",
+      "side": 1,
+      "message": "What is this about?",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
