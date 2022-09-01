@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ef899b_95f8ceeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-09-01T14:15:38Z",
+      "side": 1,
+      "message": "Not blocking this CL of course but I\u0027ve thought before that it would be nice to audit what actually is a \"build\" flag vs what we\u0027ve only scoped to build because building was all we were doing",
+      "revId": "5d96214b1d457984cf5c48af0734e9fb90bb92f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
