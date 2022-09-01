@@ -36,22 +36,26 @@ def _cc_proto_sources_gen_rule_impl(ctx):
     srcs = []
     hdrs = []
     includes = []
+    proto_infos = []
+
     for dep in ctx.attr.deps:
         proto_info = dep[ProtoInfo]
+        proto_infos.append(proto_info)
         if proto_info.proto_source_root == ".":
             includes.append(paths.join(ctx.label.name, ctx.label.package))
         includes.append(ctx.label.name)
-        outs = _generate_cc_proto_action(
-            proto_info = proto_info,
-            protoc = ctx.executable._protoc,
-            ctx = ctx,
-            is_cc = True,
-            out_flags = out_flags,
-            plugin_executable = plugin_executable,
-            out_arg = out_arg,
-        )
-        srcs.extend(outs[_SOURCES_KEY])
-        hdrs.extend(outs[_HEADERS_KEY])
+
+    outs = _generate_cc_proto_action(
+        proto_infos = proto_infos,
+        protoc = ctx.executable._protoc,
+        ctx = ctx,
+        is_cc = True,
+        out_flags = out_flags,
+        plugin_executable = plugin_executable,
+        out_arg = out_arg,
+    )
+    srcs.extend(outs[_SOURCES_KEY])
+    hdrs.extend(outs[_HEADERS_KEY])
 
     return [
         DefaultInfo(files = depset(direct = srcs + hdrs)),
@@ -94,7 +98,7 @@ def _src_extension(is_cc):
     return "c"
 
 def _generate_cc_proto_action(
-        proto_info,
+        proto_infos,
         protoc,
         ctx,
         plugin_executable,
@@ -106,7 +110,7 @@ def _generate_cc_proto_action(
         _HEADERS_KEY: ".pb.h",
     }
     return proto_file_utils.generate_proto_action(
-        proto_info,
+        proto_infos,
         protoc,
         ctx,
         type_dictionary,
