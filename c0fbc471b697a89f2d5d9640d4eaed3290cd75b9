@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d25a707_053405fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-01T13:23:17Z",
+      "side": 1,
+      "message": "Huh, I wonder why this didn\u0027t appear when just running\n```\nb test --test_output\u003dall //build/bazel/rules/aidl/..\n```",
+      "revId": "c0fbc471b697a89f2d5d9640d4eaed3290cd75b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
