@@ -68,6 +68,11 @@ BUILD_TARGETS_LIST=(
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 
+ANDROID_TEST_TARGETS_LIST=(
+  //build/bazel/...
+)
+ANDROID_TEST_TARGETS="${ANDROID_TEST_TARGETS_LIST[@]}"
+
 ###########
 # Iterate over various architectures supported in the platform build and perform:
 # 1) builds for build targets
@@ -80,34 +85,17 @@ for platform in android_x86 android_x86_64 android_arm android_arm64; do
   #
   # 1. Build every target in $BUILD_TARGETS
   tools/bazel --max_idle_secs=5 build ${FLAGS} --config=${platform} -k -- ${BUILD_TARGETS}
-  # 2. Dist mainline modules.
+  # 2. Test every target that is compatible with an android target platform (e.g. analysis_tests, sh_tests, diff_tests).
+  tools/bazel --max_idle_secs=5 test ${FLAGS} --build_tests_only --config=${platform} -k -- ${ANDROID_TEST_TARGETS}
+  # 3. Dist mainline modules.
   tools/bazel --max_idle_secs=5 run //build/bazel/ci/dist:mainline_modules ${FLAGS} --config=${platform} -- --dist_dir="${DIST_DIR}/mainline_modules_${platform}"
 done
-
 
 #########
 # Host-only builds and tests
 #########
 
-# TEST_TARGETS_LIST=(
-#   //build/bazel/tests/...
-#   //build/bazel/rules/...
-#   //build/bazel/scripts/...
-# )
-# TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
-
 HOST_INCOMPATIBLE_TARGETS=(
-  # TODO(b/217756861): Apex toolchain is incompatible with host arches but apex modules do
-  # not have this restriction
-  -//build/bazel/examples/apex/...
-  -//build/bazel/examples/partitions/...
-  -//build/bazel/ci/dist/...
-  -//build/bazel/rules/apex/...
-  -//build/bazel/tests/apex/...
-  -//build/bazel/tests/partitions/...
-  -//packages/modules/adb/apex:com.android.adbd
-  -//system/timezone/apex:com.android.tzdata
-
   # TODO(b/216626461): add support for host_ldlibs
   -//packages/modules/adb:all
   -//packages/modules/adb/pairing_connection:all
@@ -116,7 +104,7 @@ HOST_INCOMPATIBLE_TARGETS=(
 # We can safely build and test all targets on the host linux config, and rely on
 # incompatible target skipping for tests that cannot run on the host.
 tools/bazel --max_idle_secs=5 test ${FLAGS} --build_tests_only=false -k --config=linux_x86_64 \
-  -- ${BUILD_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}" # ${TEST_TARGETS}
+  -- ${BUILD_TARGETS} "${HOST_INCOMPATIBLE_TARGETS[@]}"
 
 ###################
 # bp2build-progress
