@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2602d987_2f5e4fb8",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-01T12:35:28Z",
+      "side": 1,
+      "message": "Yeah it is. I can refactor it so that the common bits are extracted out, in a follow up.",
+      "parentUuid": "307125ce_49c9c373",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "192d25704e3361ae98ad154fc5acd3402b97a76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709e76c3_681f2ddf",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-01T12:21:40Z",
       "side": 1,
       "message": "do we want `tags \u003d [\"manual\"]` here as well?",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "192d25704e3361ae98ad154fc5acd3402b97a76b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c36bc1_640a8ada",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-01T12:35:28Z",
+      "side": 1,
+      "message": "Nope, these should be tested with ... target patterns.",
+      "parentUuid": "709e76c3_681f2ddf",
       "range": {
         "startLine": 149,
         "startChar": 7,
