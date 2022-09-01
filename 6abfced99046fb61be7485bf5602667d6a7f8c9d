@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8ec059_83440485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-01T20:53:17Z",
+      "side": 1,
+      "message": "LGTM, modulo Presubmit choking on MakeBazelTarget",
+      "revId": "6abfced99046fb61be7485bf5602667d6a7f8c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee54425c_e2e67b08",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-01T20:53:17Z",
+      "side": 1,
+      "message": "Depending on your tastes, this may read better as:\n```\nif ctx.attr.filename !\u003d \"\":\n  if ctx.attr.filename_from_src:\n    fail(...)\n  filename \u003d ctx.attr.filename\nelif .....\nelse .....\n```",
+      "revId": "6abfced99046fb61be7485bf5602667d6a7f8c9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
