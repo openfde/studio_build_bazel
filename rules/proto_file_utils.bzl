@@ -38,7 +38,7 @@ def _generate_and_declare_output_files(
     return ret
 
 def _generate_jar_proto_action(
-        proto_info,
+        proto_infos,
         protoc,
         ctx,
         out_flags = [],
@@ -50,7 +50,7 @@ def _generate_jar_proto_action(
     jar_file = ctx.actions.declare_file(jar_name)
 
     _generate_proto_action(
-        proto_info = proto_info,
+        proto_infos = proto_infos,
         protoc = protoc,
         ctx = ctx,
         out_flags = out_flags,
@@ -70,7 +70,7 @@ def _generate_jar_proto_action(
     return srcjar_file
 
 def _generate_proto_action(
-        proto_info,
+        proto_infos,
         protoc,
         ctx,
         type_dictionary = None,
@@ -82,7 +82,7 @@ def _generate_proto_action(
     """ Utility function for creating proto_compiler action.
 
     Args:
-      proto_info: ProtoInfo
+      proto_infos: A list of ProtoInfo.
       protoc: proto compiler executable.
       ctx: context, used for declaring new files only.
       type_dictionary: a dictionary of types to output extensions
@@ -95,8 +95,22 @@ def _generate_proto_action(
     Returns:
       Dictionary with declared files grouped by type from the type_dictionary.
     """
-    proto_srcs = proto_info.direct_sources
-    transitive_proto_srcs = proto_info.transitive_imports
+
+    proto_srcs = []
+    proto_source_root = ""
+    transitive_proto_srcs_list = []
+    transitive_proto_path_list = []
+
+    for proto_info in proto_infos:
+        if proto_source_root != proto_info.proto_source_root:
+            if proto_source_root == "":
+                proto_source_root = proto_info.proto_source_root
+            else:
+                fail("The source roots of the protos are different %s %s" %
+                     proto_source_root, proto_info.proto_source_root)
+        proto_srcs.extend(proto_info.direct_sources)
+        transitive_proto_srcs_list.append(proto_info.transitive_imports)
+        transitive_proto_path_list.append(proto_info.transitive_proto_path)
 
     protoc_out_name = paths.join(ctx.bin_dir.path, ctx.label.package)
     if output_file:
@@ -121,13 +135,14 @@ def _generate_proto_action(
     else:
         args.add("{}={}:{}".format(out_arg, ",".join(out_flags), protoc_out_name))
 
-    args.add_all(["-I", proto_info.proto_source_root])
-    args.add_all(["-I{0}={1}".format(f.short_path, f.path) for f in transitive_proto_srcs.to_list()])
+    args.add_all(["-I", proto_source_root])
+    args.add_all(["-I{0}={1}".format(f.short_path, f.path) for t in transitive_proto_srcs_list for f in t.to_list()])
+    args.add_all(["-I" + path for t in transitive_proto_path_list for path in t.to_list()])
     args.add_all([f.short_path for f in proto_srcs])
 
     inputs = depset(
         direct = proto_srcs,
-        transitive = [transitive_proto_srcs],
+        transitive = transitive_proto_srcs_list,
     )
 
     outputs = []
