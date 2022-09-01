@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e281b36_621a10df",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-01T02:17:40Z",
+      "side": 1,
+      "message": "Good question, in hindsight this wasn\u0027t clear.\n\n```\nbazel test --build_tests_only\u003dfalse ${build_targets} ${test_targets}\n```\n\nThis builds and tests every target in both sets, which is an overapproximation of intended test targets.\n\n```\nbazel build ${build_targets}\nbazel test --build_tests_only ${test_targets}\n```\n\nFirst line builds every target in the build set, and second line builds and tests test-only targets in the test set. There are now cc_test targets that are built for android_arm that can\u0027t be invoked with `bazel test`. Having tradefed_device_test integration in the future could fix this, though.\n\nI added some comments in this script for clarity.",
+      "parentUuid": "beac8882_aa3e906d",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e23bb2d7_e74b5085",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-31T17:42:36Z",
       "side": 1,
       "message": "nit: +\u003d",
+      "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c44c6b_3d0426df",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-01T02:17:40Z",
+      "side": 1,
+      "message": "Not possible - according to https://bazel.build/rules/language#mutability, deps and copts were created from the calling BUILD file context and thus frozen in this .bzl context, which means it can\u0027t be mutated using `+\u003d`, `.append` or `.extend`:\n\n```\nERROR: Traceback (most recent call last):\n\tFile \"/usr/local/google/home/jingwen/aosp/master/out/soong/workspace/system/core/libcrypto_utils/tests/BUILD.bazel\", line 9, column 8, in \u003ctoplevel\u003e\n\t\tcc_test(\n\tFile \"/usr/local/google/home/jingwen/aosp/master/out/soong/workspace/build/bazel/rules/cc/cc_test.bzl\", line 52, column 14, in cc_test\n\t\tdeps +\u003d _gtest_deps\nError: trying to mutate a frozen list value\n```",
+      "parentUuid": "e23bb2d7_e74b5085",
       "revId": "06d56ee7c3f7596d4c99f68c7c140571bdbdc543",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
