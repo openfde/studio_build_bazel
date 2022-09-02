@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39be0b1c_83b07b2b",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-02T19:08:09Z",
+      "side": 1,
+      "message": "Just curious, why did you have to make this change?",
+      "revId": "535151bffc506c75dcd41a5bf68fd503b5ba287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
