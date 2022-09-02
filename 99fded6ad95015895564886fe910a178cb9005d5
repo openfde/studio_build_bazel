@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6194e441_899c8083",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-02T23:14:18Z",
+      "side": 1,
+      "message": "From CI: `_ModuleInfo.__init__() missing 1 required positional argument: \u0027created_by\u0027`\n\nThis should probably be type hinted as `Optional[str]` and have a default value of `None` so you don\u0027t have to pass it in the queryview xml version.",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ee430a_2bf9a2a5",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-02T23:14:18Z",
+      "side": 1,
+      "message": "Optional: Make this a method on _ModuleInfo. (Type hint converted if you do that)",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d109e3e_30422521",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-02T23:14:18Z",
+      "side": 1,
+      "message": "Is it possible for there to be recursively created_by modules?",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
