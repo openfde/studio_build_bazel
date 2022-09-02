@@ -1,0 +1,141 @@
+#!/bin/bash
+# Copyright (C) 2022 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+
+# TODO: Copied from envsetup.sh Move to common importable file
+function gettop
+{
+    local TOPFILE=build/make/core/envsetup.mk
+    if [ -n "$TOP" -a -f "$TOP/$TOPFILE" ] ; then
+        # The following circumlocution ensures we remove symlinks from TOP.
+        (cd "$TOP"; PWD= /bin/pwd)
+    else
+        if [ -f $TOPFILE ] ; then
+            # The following circumlocution (repeated below as well) ensures
+            # that we record the true directory name and not one that is
+            # faked up with symlink names.
+            PWD= /bin/pwd
+        else
+            local HERE=$PWD
+            local T=
+            while [ \( ! \( -f $TOPFILE \) \) -a \( "$PWD" != "/" \) ]; do
+                \cd ..
+                T=`PWD= /bin/pwd -P`
+            done
+            \cd "$HERE"
+            if [ -f "$T/$TOPFILE" ]; then
+                echo "$T"
+            fi
+        fi
+    fi
+}
+
+function getoutdir
+{
+    local out_dir="${OUT_DIR-}"
+    if [ -z "${out_dir}" ]; then
+        if [ "${OUT_DIR_COMMON_BASE-}" ]; then
+            out_dir="${OUT_DIR_COMMON_BASE}/$(basename ${T})"
+        else
+            out_dir="out"
+        fi
+    fi
+    if [[ "${out_dir}" != /* ]]; then
+        out_dir="${T}/${out_dir}"
+    fi
+    echo "${out_dir}"
+}
+
+T=$(gettop)
+
+#
+# Argument Parsing
+#
+
+# We insert the config arguments right after the bazel command, so while we
+# are looping through the arguments, split it at the command, which is the first
+# non -- argument
+bazel_pre_command_args=()
+bazel_command=
+bazel_post_command_args=()
+
+skip_soong_tests=--skip-soong-tests
+skip_soong_entirely=
+
+for arg in "$@"; do
+    if [[ $arg = "--run-soong-tests" ]]; then
+        # We invert the sense of --skip-soong-tests for speed when doing bp2build, so
+        # if you do want the tests, pass --run-soong-tests
+        skip_soong_tests=
+
+    elif [[ $arg =~ ^--config=(android_x86_64|android_x86|android_arm64|android_arm|linux_x86_64)$ ]] ; then
+        1>&2 echo "Invalid --config flag passed: $arg"
+        1>&2 echo "Run lunch instead."
+        exit 1
+
+    elif [[ $bazel_command ]] ; then
+        bazel_post_command_args+=("$arg")
+
+    elif [[ $arg =~ ^- ]] ; then
+        bazel_pre_command_args+=("$arg")
+
+    else
+        bazel_command=$arg
+    fi
+done
+
+
+# If there are no args, show help.
+if [[ ! ( "$bazel_pre_command_args" || $bazel_command || bazel_post_command_args ) ]]; then
+    $T/build/bazel/bazel.sh help
+fi
+
+# Run bp2build: Have Soong generate a synthetic bazel workspace (out/soong/workspace)
+# with all of the auto-converted BUILD, bzl, etc. files.
+$T/build/soong/soong_ui.bash --build-mode --all-modules --dir=$T \
+        bp2build $skip_soong_tests USE_BAZEL_ANALYSIS= \
+    || return 1
+
+# Figure out which --platform flag to pass to bazel: As it stands now, our bazel
+# build is not able to look the product config variables and choose a correct
+# platform, so we do that here and pass it explicitly to bazel.  We do it by
+# looking at soong.variables. This is the same as get_build_var TARGET_ARCH and
+# TARGET_2ND_ARCH, but faster because we know that soong just computed and stored
+# these in the previous soong_ui.bash invocation.
+arches=$(python3 -c "import json; vars=json.load(open('$(getoutdir)/soong/soong.variables')); print(vars['DeviceArch'] + ':' + vars['DeviceSecondaryArch']);")
+
+case $arches in
+    arm:)
+        arch_flag=--config=android_arm
+    ;;
+    arm64:arm)
+        arch_flag=--config=android_arm64
+    ;;
+    x86:)
+        arch_flag=--config=android_x86
+    ;;
+    x86_64:x86)
+        arch_flag=--config=android_x86_64
+    ;;
+    *)
+        1>&2 echo "Unsupported build architecture: $arches"
+        exit 1
+    ;;
+esac
+
+# Run bazel
+$T/build/bazel/bazel.sh ${bazel_pre_command_args[@]} $bazel_command --config=bp2build $arch_flag "${bazel_post_command_args[@]}"
+exit $?
+
