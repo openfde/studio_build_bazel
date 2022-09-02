@@ -16,6 +16,24 @@
       "message": "Is this a set difference operation? Python is wild...",
       "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb3c0ff_1aaa2ffa",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T18:56:55Z",
+      "side": 1,
+      "message": "symmetric difference, yeah -- can change it to `blocked.symmetric_difference(...)` if that\u0027s preferable",
+      "parentUuid": "11a06433_f03f0424",
+      "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
