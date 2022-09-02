@@ -39,14 +39,10 @@ function gettop
 
 AOSP_ROOT=`gettop`
 
-# Generate BUILD files into out/soong/bp2build
-"${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 bp2build --skip-soong-tests
-
 BUILD_FLAGS_LIST=(
   --color=no
   --curses=no
   --show_progress_rate_limit=5
-  --config=bp2build
 )
 BUILD_FLAGS="${BUILD_FLAGS_LIST[@]}"
 
@@ -63,10 +59,11 @@ BUILD_TARGETS_LIST=(
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 
 echo "Building APEXes with Bazel..."
-${AOSP_ROOT}/tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_x86 -k ${BUILD_TARGETS}
-${AOSP_ROOT}/tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_x86_64 -k ${BUILD_TARGETS}
-${AOSP_ROOT}/tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_arm -k ${BUILD_TARGETS}
-${AOSP_ROOT}/tools/bazel --max_idle_secs=5 build ${BUILD_FLAGS} --platforms //build/bazel/platforms:android_arm64 -k ${BUILD_TARGETS}
+TARGET_BUILD_VARIANT=eng
+for TARGET_PRODUCT in module_arm module_x86 module_arm64 module_x86_64 ; do
+    export TARGET_PRODUCT
+    build/bazel/bin/b --max_idle_secs=5 build ${BUILD_FLAGS} -k ${BUILD_TARGETS}
+done
 
 set +x
 echo

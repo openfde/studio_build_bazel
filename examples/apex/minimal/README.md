@@ -3,6 +3,7 @@ Instructions for building/running the minimal apex
 You need an android device/emulator to run it on, an easy option is:
 
 ```
+source build/envsetup.sh
 lunch sdk_phone_x86_64-userdebug
 m
 emulator
@@ -15,7 +16,7 @@ m build.bazel.examples.apex.minimal && adb install out/target/product/emulator_x
 
 To build and install with bazel:
 ```
-b build --config=android_x86_64 //build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal && adb install bazel-bin/build/bazel/examples/apex/minimal/build.bazel.examples.apex.minimal.apex && adb reboot
+b build //build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal && adb install bazel-bin/build/bazel/examples/apex/minimal/build.bazel.examples.apex.minimal.apex && adb reboot
 ```
 
 The first time you try to install the apex, you will probably get this error:
