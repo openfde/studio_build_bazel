@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13e591d9_c492fc96",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T16:11:29Z",
+      "side": 1,
+      "message": "in general, you\u0027ll want to use a [depset](https://bazel.build/rules/lib/depset) over a list when accumulating data in Bazel.",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12c40cd_2a5a5311",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T16:11:29Z",
+      "side": 1,
+      "message": "do we need a separate macro -- can we support multiple include_dirs, deps, etc for `cc_api_header` ?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6992721a_82e0d698",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T16:11:29Z",
+      "side": 1,
+      "message": "In other parts of the Bazel cc rules, we\u0027ve just used `deps` for dependencies that are exported.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68b8d9d7_6b2d54e9",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 5
