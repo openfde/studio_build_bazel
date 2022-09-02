@@ -34,6 +34,24 @@
       "parentUuid": "11a06433_f03f0424",
       "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95ae4b0_e1dcea9c",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-02T19:13:04Z",
+      "side": 1,
+      "message": "No it\u0027s fine with me; I think it\u0027s pretty clear from context what\u0027s going on here. I had a vague recollection of this operator being introduced to Python at some point, but it\u0027s surprisingly hard to google.",
+      "parentUuid": "3bb3c0ff_1aaa2ffa",
+      "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
