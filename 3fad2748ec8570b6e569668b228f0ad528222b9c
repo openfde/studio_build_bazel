@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a06433_f03f0424",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-02T18:54:01Z",
+      "side": 1,
+      "message": "Is this a set difference operation? Python is wild...",
+      "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
