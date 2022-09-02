@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900b1ece_745473df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T18:06:43Z",
+      "side": 1,
+      "message": "can you add more context here about why we need the power set of arch features?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 3
+      },
+      "revId": "b55fcc72485541c25c3a07939e8c51c94db35841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631b837f_3abe43c3",
+        "filename": "platforms/arch/variants/constants.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-02T18:06:43Z",
+      "side": 1,
+      "message": "can you add a [unit test](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_common_test.bzl;l\u003d21;drc\u003d98a980ec6110a042fa616665c88cacc57212017e) for this?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "b55fcc72485541c25c3a07939e8c51c94db35841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
