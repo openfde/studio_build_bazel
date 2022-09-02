@@ -52,6 +52,24 @@
       "parentUuid": "3bb3c0ff_1aaa2ffa",
       "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4ef691_16167f3a",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-02T19:15:44Z",
+      "side": 1,
+      "message": "Oh I\u0027m probably thinking of https://peps.python.org/pep-0584/ anyways",
+      "parentUuid": "a95ae4b0_e1dcea9c",
+      "revId": "3fad2748ec8570b6e569668b228f0ad528222b9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
