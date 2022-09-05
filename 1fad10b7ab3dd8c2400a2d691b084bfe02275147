@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5016de77_93c7d897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-05T15:08:46Z",
+      "side": 1,
+      "message": "Can you split up the scriptification of `b` from the product config changes? I think there\u0027s more refinement to be done with the latter, but the former SGTM",
+      "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
