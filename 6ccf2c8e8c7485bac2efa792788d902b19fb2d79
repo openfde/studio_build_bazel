@@ -16,6 +16,23 @@
       "message": "Can you please also update https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh?",
       "revId": "6ccf2c8e8c7485bac2efa792788d902b19fb2d79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77ac38d_bc656788",
+        "filename": "examples/apex/minimal/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-06T21:32:12Z",
+      "side": 1,
+      "message": "Isn\u0027t this still required?",
+      "revId": "6ccf2c8e8c7485bac2efa792788d902b19fb2d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
