@@ -41,3 +41,8 @@ selective_local_repository(
         "BUILD.bazel",
     ],
 )
+
+# CC toolchains
+register_toolchains(
+    "//build/bazel/toolchains/cc:linux_clang_x64_toolchain",
+)
