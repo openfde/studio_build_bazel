@@ -46,6 +46,30 @@
       },
       "revId": "f56eaabf7e4dd90d2eab73395cbb29a4377fe911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6b637f_0b343c5d",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-06T07:44:21Z",
+      "side": 1,
+      "message": "*file target within this package.",
+      "parentUuid": "607ba467_90d0f2f0",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "f56eaabf7e4dd90d2eab73395cbb29a4377fe911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
