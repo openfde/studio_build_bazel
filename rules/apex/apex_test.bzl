@@ -78,6 +78,22 @@ canned_fs_config_test = analysistest.make(
     },
 )
 
+canned_fs_config_no_32_libs_test = analysistest.make(
+    _canned_fs_config_test,
+    attrs = {
+        "expected_entries": attr.string_list(
+            doc = "Expected lines in the canned_fs_config.txt",
+        ),
+        "_platform_utils": attr.label(
+            default = Label("//build/bazel/platforms:platform_utils"),
+        ),
+    },
+    config_settings = {
+        #  expected value of type 'int' for //build/bazel/rules/apex:include_32_libs_for_64, but got "False" (string)
+        "@//build/bazel/rules/apex:include_32_libs_for_64": 0,
+    },
+)
+
 def _test_canned_fs_config_basic():
     name = "apex_canned_fs_config_basic"
     test_name = name + "_test"
@@ -209,6 +225,45 @@ def _test_canned_fs_config_native_shared_libs_arm64():
             "/lib64/apex_canned_fs_config_native_shared_libs_arm64_lib2_cc.so 1000 1000 0644",
             "/lib64/libc++.so 1000 1000 0644",
             "/lib 0 2000 0755",
+            "/lib64 0 2000 0755",
+            "",  # ends with a newline
+        ],
+        target_compatible_with = ["//build/bazel/platforms/arch:arm64"],
+    )
+
+    return test_name
+
+def _test_canned_fs_config_native_shared_libs_arm64_no_32_libs():
+    name = "apex_canned_fs_config_native_shared_libs_arm64_no_32_libs"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_lib_cc",
+        srcs = [name + "_lib.cc"],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_lib2_cc",
+        srcs = [name + "_lib2.cc"],
+        tags = ["manual"],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_lib_cc"],
+        native_shared_libs_64 = [name + "_lib2_cc"],
+    )
+
+    canned_fs_config_no_32_libs_test(
+        name = test_name,
+        target_under_test = name,
+        expected_entries = [
+            "/ 1000 1000 0755",
+            "/apex_manifest.json 1000 1000 0644",
+            "/apex_manifest.pb 1000 1000 0644",
+            "/lib64/apex_canned_fs_config_native_shared_libs_arm64_no_32_libs_lib2_cc.so 1000 1000 0644",
+            "/lib64/libc++.so 1000 1000 0644",
             "/lib64 0 2000 0755",
             "",  # ends with a newline
         ],
@@ -1003,6 +1058,7 @@ def apex_test_suite(name):
             _test_canned_fs_config_binaries(),
             _test_canned_fs_config_native_shared_libs_arm(),
             _test_canned_fs_config_native_shared_libs_arm64(),
+            _test_canned_fs_config_native_shared_libs_arm64_no_32_libs(),
             _test_canned_fs_config_prebuilts(),
             _test_canned_fs_config_prebuilts_sort_order(),
             _test_canned_fs_config_runtime_deps(),
