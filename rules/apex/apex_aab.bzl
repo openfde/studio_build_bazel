@@ -14,31 +14,40 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load(":apex.bzl", "ApexInfo")
 
 def _arch_transition_impl(settings, attr):
     """Implementation of arch_transition.
     Four archs are included for mainline modules: x86, x86_64, arm and arm64.
     """
-    return {
-        "x86": {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86",
-        },
-        "x86_64": {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86_64",
-        },
-        "arm": {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm",
-        },
-        "arm64": {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm64",
-        },
-    }
+
+    if settings["//build/bazel/rules/apex:multi_arch_aab"]:
+        return {
+            "x86": {
+                "//command_line_option:platforms": "//build/bazel/platforms:android_x86",
+            },
+            "x86_64": {
+                "//command_line_option:platforms": "//build/bazel/platforms:android_x86_64",
+            },
+            "arm": {
+                "//command_line_option:platforms": "//build/bazel/platforms:android_arm",
+            },
+            "arm64-v8a": {
+                "//command_line_option:platforms": "//build/bazel/platforms:android_arm64",
+            },
+        }
+    else:
+        return {}
 
 # Multi-arch transition.
 arch_transition = transition(
     implementation = _arch_transition_impl,
-    inputs = [],
+    inputs = [
+        "//build/bazel/rules/apex:multi_arch_aab",
+        "//command_line_option:platforms",
+    ],
     outputs = [
         "//command_line_option:platforms",
     ],
@@ -46,7 +55,7 @@ arch_transition = transition(
 
 # Arch to ABI map
 _arch_abi_map = {
-    "arm64": "arm64-v8a",
+    "arm64-v8a": "arm64-v8a",
     "arm": "armeabi-v7a",
     "x86_64": "x86_64",
     "x86": "x86",
@@ -124,7 +133,7 @@ def _apex_base_file(ctx, arch, module_name, apex_proto_file):
     )
     return base_file
 
-def _build_bundle_config(ctx, arch, module_name):
+def _build_bundle_config(ctx, arches, module_name):
     """Create bundle_config.json as configuration for running bundletool."""
     file_content = {
         "compression": {
@@ -133,7 +142,13 @@ def _build_bundle_config(ctx, arch, module_name):
                 "apex_manifest.*",
             ],
         },
-        "apex_config": {},
+        "apex_config": {
+            "supported_abi_set": [
+                {
+                    "abi": arches,
+                },
+            ],
+        },
     }
     bundle_config_file = ctx.actions.declare_file("/".join([module_name, "bundle_config.json"]))
     ctx.actions.write(bundle_config_file, json.encode(file_content))
@@ -202,8 +217,43 @@ def _apex_aab_impl(ctx):
     apex_base_files = []
     bundle_config_file = None
     module_name = ctx.attr.mainline_module[0].label.name
-    for arch in ctx.split_attr.mainline_module:
-        signed_apex = ctx.split_attr.mainline_module[arch][ApexInfo].signed_output
+    arches = []
+
+    if len(ctx.split_attr.mainline_module) > 1:
+        for arch in ctx.split_attr.mainline_module:
+            signed_apex = ctx.split_attr.mainline_module[arch][ApexInfo].signed_output
+            arches.append(arch)
+
+            # Forward the individual files for all variants in an additional output group,
+            # so dependents can easily access the multi-arch base APEX files by building
+            # this target with --output_groups=apex_files.
+            #
+            # Copy them into an arch-specific directory, since they have the same basename.
+            prefixed_signed_apex_file = ctx.actions.declare_file(
+                "mainline_modules_" + arch + "/" + signed_apex.basename,
+            )
+            ctx.actions.run_shell(
+                inputs = [signed_apex],
+                outputs = [prefixed_signed_apex_file],
+                command = " ".join(["cp", signed_apex.path, prefixed_signed_apex_file.path]),
+            )
+            prefixed_signed_apex_files.append(prefixed_signed_apex_file)
+
+            proto_convert_file = _apex_proto_convert(ctx, arch, module_name, signed_apex)
+            base_file = _apex_base_file(ctx, arch, module_name, proto_convert_file)
+            apex_base_files.append(base_file)
+    else:
+        signed_apex = ctx.attr.mainline_module[0][ApexInfo].signed_output
+        if platforms.is_target_x86(ctx.attr._platform_utils):
+            arch = "x86"
+        elif platforms.is_target_x86_64(ctx.attr._platform_utils):
+            arch = "x86_64"
+        elif platforms.is_target_arm(ctx.attr._platform_utils):
+            arch = "arm"
+        elif platforms.is_target_arm64(ctx.attr._platform_utils):
+            arch = "arm64-v8a"
+
+        arches.append(arch)
 
         # Forward the individual files for all variants in an additional output group,
         # so dependents can easily access the multi-arch base APEX files by building
@@ -224,9 +274,7 @@ def _apex_aab_impl(ctx):
         base_file = _apex_base_file(ctx, arch, module_name, proto_convert_file)
         apex_base_files.append(base_file)
 
-        # It is assumed that the bundle config is the same for all products.
-        if bundle_config_file == None:
-            bundle_config_file = _build_bundle_config(ctx, arch, module_name)
+    bundle_config_file = _build_bundle_config(ctx, arches, module_name)
 
     merged_base_file = _merge_base_files(ctx, module_name, apex_base_files)
     bundle_file = _apex_bundle(ctx, module_name, merged_base_file, bundle_config_file)
@@ -280,6 +328,13 @@ apex_aab = rule(
             cfg = "exec",
             executable = True,
             default = "//prebuilts/bundletool",
+        ),
+        "_multi_arch_aab": attr.label(
+            default = "//build/bazel/rules/apex:multi_arch_aab",
+            doc = "If enabled, build the aab with all supported architectures instead of the default",
+        ),
+        "_platform_utils": attr.label(
+            default = Label("//build/bazel/platforms:platform_utils"),
         ),
     },
 )
