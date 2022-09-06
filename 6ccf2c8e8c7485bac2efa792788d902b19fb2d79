@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e366fe8e_412a76fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-09-06T21:50:49Z",
+      "side": 1,
+      "message": "I had started to, but I think it would be better to rewrite that one to do a single build with all four varaints and build the aab.  I think that can be done in a followup cl. WDYT?",
+      "parentUuid": "c09d0470_52850e80",
+      "revId": "6ccf2c8e8c7485bac2efa792788d902b19fb2d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e77ac38d_bc656788",
         "filename": "examples/apex/minimal/README.md",
         "patchSetId": 1
