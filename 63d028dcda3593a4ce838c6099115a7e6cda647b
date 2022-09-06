@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c8049c7_0648ccf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-06T14:37:44Z",
+      "side": 1,
+      "message": "Discussed offline. Not feasible for now.",
+      "parentUuid": "2a5fc146_8a55946f",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7557728_2c041734",
         "filename": "rules/aidl/golden_tests/BUILD.expected",
         "patchSetId": 3
@@ -100,6 +118,24 @@
       "writtenOn": "2022-09-01T16:04:38Z",
       "side": 1,
       "message": "Are we sure we want to do this from within the script, instead of relying on the caller to do it?",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf343d6_0153f5af",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-06T14:37:44Z",
+      "side": 1,
+      "message": "Discussed offline. This will be removed.",
+      "parentUuid": "daa125a6_fcd8e69f",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
