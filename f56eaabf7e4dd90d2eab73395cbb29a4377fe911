@@ -22,6 +22,30 @@
       },
       "revId": "f56eaabf7e4dd90d2eab73395cbb29a4377fe911",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607ba467_90d0f2f0",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-06T07:42:56Z",
+      "side": 1,
+      "message": "When it comes to file inputs like this aab file, it works with and without the colon. But it can be ambiguous if this `golden` attribute is a string or a label, so the colon helps to make it explicit that this is actually a label to a file target.",
+      "parentUuid": "b816d86b_9a15b5c9",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "f56eaabf7e4dd90d2eab73395cbb29a4377fe911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
