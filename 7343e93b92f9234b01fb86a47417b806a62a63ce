@@ -16,6 +16,24 @@
       "message": "These targets aren\u0027t present from bazel query anymore because they\u0027re reserved for `aidl_library` with files in srcs attribute.",
       "revId": "7343e93b92f9234b01fb86a47417b806a62a63ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9037e868_aea25b07",
+        "filename": "rules/aidl/testing/interface_macro_produces_all_targets.sh",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-06T15:02:40Z",
+      "side": 0,
+      "message": "I\u0027m currently figuring out alternative approach to make these tests a bit easier to read. aosp/2201601 (WIP)",
+      "parentUuid": "0759013b_7168950a",
+      "revId": "7343e93b92f9234b01fb86a47417b806a62a63ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
