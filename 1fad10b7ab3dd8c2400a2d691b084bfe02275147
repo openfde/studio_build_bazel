@@ -16,6 +16,74 @@
       "message": "Can you split up the scriptification of `b` from the product config changes? I think there\u0027s more refinement to be done with the latter, but the former SGTM",
       "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b66012_4fcd16a6",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-06T00:35:00Z",
+      "side": 1,
+      "message": "How are you going to be able to build for host with this new setup if you deny `--config\u003dlinux_x86_64` and then `arch_flag` is never set to that?",
+      "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e88c25d_d3fcb608",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-06T00:35:00Z",
+      "side": 1,
+      "message": "We had logic like this before, but Jin pointed out you could have a bazel command like `bazel --some-startup-flag flag-value build //foo`. In that case you\u0027d assign bazel_command to `flag-value` instead of `foo`. Could you keep it based on looking for `--` like what we updated the `b` command to?",
+      "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb6d501_775818db",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-06T00:35:00Z",
+      "side": 1,
+      "message": "If you\u0027re going to add a dependency on python, you might as well make the whole script a python script.",
+      "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ed831e_db6426fa",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-06T00:35:00Z",
+      "side": 1,
+      "message": "Is there even a reason to pass `arch_flag` now? If you don\u0027t pass `--config`, it will already take the arch from the product.",
+      "revId": "1fad10b7ab3dd8c2400a2d691b084bfe02275147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
