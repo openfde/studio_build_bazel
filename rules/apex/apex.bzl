@@ -66,15 +66,21 @@ def _create_file_mapping(ctx):
     native_shared_libs_32 = dicts.add({"x86": [], "arm": []}, ctx.split_attr.native_shared_libs_32)
     native_shared_libs_64 = dicts.add({"x86_64": [], "arm64": []}, ctx.split_attr.native_shared_libs_64)
 
+    # If enabled, when building for 64 bit target platforms, include the 32 bit libs with the 64 bit ones.
+    # See b/245256167 for more context.
+    include_32_libs_for_64 = ctx.attr._include_32_libs_for_64[BuildSettingInfo].value
+
     if platforms.is_target_x86(ctx.attr._platform_utils):
         _add_lib_files("lib", native_shared_libs_32["x86"])
     elif platforms.is_target_x86_64(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["x86"])
+        if include_32_libs_for_64:
+            _add_lib_files("lib", native_shared_libs_32["x86"])
         _add_lib_files("lib64", native_shared_libs_64["x86_64"])
     elif platforms.is_target_arm(ctx.attr._platform_utils):
         _add_lib_files("lib", native_shared_libs_32["arm"])
     elif platforms.is_target_arm64(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["arm"])
+        if include_32_libs_for_64:
+            _add_lib_files("lib", native_shared_libs_32["arm"])
         _add_lib_files("lib64", native_shared_libs_64["arm64"])
 
     # Handle prebuilts
@@ -489,6 +495,10 @@ _apex = rule(
         "_apexer_verbose": attr.label(
             default = "//build/bazel/rules/apex:apexer_verbose",
             doc = "If enabled, make apexer log verbosely.",
+        ),
+        "_include_32_libs_for_64": attr.label(
+            default = "//build/bazel/rules/apex:include_32_libs_for_64",
+            doc = "If enabled, when building for 64 bit target platforms, also include 32 bit libs for compatibility reasons.",
         ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],

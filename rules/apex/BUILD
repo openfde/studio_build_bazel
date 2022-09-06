@@ -75,6 +75,13 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
+# TODO(b/245256167): integrate this with the module_arm64only product.
+bool_flag(
+    name = "include_32_libs_for_64",
+    build_setting_default = True,
+    visibility = ["//visibility:public"],
+)
+
 toolchain_type(name = "apex_toolchain_type")
 
 apex_toolchain(
