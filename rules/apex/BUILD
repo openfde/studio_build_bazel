@@ -75,6 +75,12 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
+bool_flag(
+    name = "multi_arch_aab",
+    build_setting_default = True,
+    visibility = ["//visibility:public"],
+)
+
 toolchain_type(name = "apex_toolchain_type")
 
 apex_toolchain(
