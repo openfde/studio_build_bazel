@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4039d1_eb678790",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-09-07T09:58:10Z",
+      "side": 1,
+      "message": "nit: this is default when supported_abi_set is missing.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "7be19f51d0d37fe63e6d113db8e6e7c9f0445f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
