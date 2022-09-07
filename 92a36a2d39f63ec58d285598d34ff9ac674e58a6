@@ -22,6 +22,30 @@
       },
       "revId": "92a36a2d39f63ec58d285598d34ff9ac674e58a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623939a0_cc7b8e35",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-07T08:28:47Z",
+      "side": 1,
+      "message": "thanks! That fixed the bundletool action.",
+      "parentUuid": "de352a53_6463eabf",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "92a36a2d39f63ec58d285598d34ff9ac674e58a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
