@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f728f2ec_5f33e5b0",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-07T21:01:06Z",
+      "side": 1,
+      "message": "Can we update the json module graph to just output `value` and remove `values`? They seem to be mutually exclusive. If we did that, then instead of `JsonModuleProps` we could just use a regular python dictionary of prop names -\u003e their values.\n\nIf you decide not to do that, at least prefer `@dataclasses.dataclass(frozen\u003dTrue)`.\n\n`You should avoid collections.namedtuple unless you specifically want to define a tuple. It defines \"too much\" -- ...` go/python-tips/019\n\n\nAn intermediate solution between these two would be to figure out which of value/values is set, and then use that to return a regular dictionary instead of JsonModuleProps.",
+      "revId": "b98cfd1b9b4c09cb91e0a085cda950654f2b52b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17750fd4_b8657f46",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-07T21:01:06Z",
+      "side": 1,
+      "message": "Either call this `get_set_properties` or rename `get_set_property_names` to `get_property_names`",
+      "revId": "b98cfd1b9b4c09cb91e0a085cda950654f2b52b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
