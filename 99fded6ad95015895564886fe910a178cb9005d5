@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6445dcb_c7bdf2f6",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6194e441_899c8083",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "99ee430a_2bf9a2a5",
         "filename": "scripts/bp2build-progress/bp2build-progress.py",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-02T23:14:18Z",
       "side": 1,
       "message": "Optional: Make this a method on _ModuleInfo. (Type hint converted if you do that)",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832cf559_6c2bfb57",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "99ee430a_2bf9a2a5",
       "revId": "99fded6ad95015895564886fe910a178cb9005d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-02T23:14:18Z",
       "side": 1,
       "message": "Is it possible for there to be recursively created_by modules?",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a4ce8d5_8484a61f",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "I think it is possible, but not sure whether it\u0027s used in practice -- will file a bug for us to check and consider having this handle that case.",
+      "parentUuid": "1d109e3e_30422521",
       "revId": "99fded6ad95015895564886fe910a178cb9005d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec309f3f_e9994c7a",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628ac808_a9bfe9c2",
+      "range": {
+        "startLine": 143,
+        "startChar": 46,
+        "endLine": 143,
+        "endChar": 49
+      },
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c21a640_a19c3b9b",
@@ -92,6 +170,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7065b0_59517eda",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c21a640_a19c3b9b",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b863973c_031e904c",
@@ -105,6 +201,24 @@
       "writtenOn": "2022-09-07T00:56:33Z",
       "side": 1,
       "message": "Since this doesn\u0027t work on the queryview version, should we switch bp2build.sh to use the json version? It improves the media.swcodec graph quite a bit.",
+      "revId": "99fded6ad95015895564886fe910a178cb9005d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c9b29c_6df99946",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-07T20:26:05Z",
+      "side": 1,
+      "message": "Yeah, I was going to swap it in a followup after resolving the last feature difference I can recall between json and queryview, have it in a followup.",
+      "parentUuid": "b863973c_031e904c",
       "revId": "99fded6ad95015895564886fe910a178cb9005d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
