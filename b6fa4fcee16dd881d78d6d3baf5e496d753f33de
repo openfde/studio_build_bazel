@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8194536e_ee0331d8",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-07T17:32:15Z",
+      "side": 1,
+      "message": "Are depsets used for providers as well? I ran into issues getting it to work since the elements of a depset cannot be mutable",
+      "parentUuid": "13e591d9_c492fc96",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d12c40cd_2a5a5311",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 5
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b702088_366584bc",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-07T17:32:15Z",
+      "side": 1,
+      "message": "I initially created `cc_api_headers` to support `ndk_headers`, which have a 1:1 mapping to each include directory\n\nAs a contrived example,\n```\n├── Android.bp\n└── include\n    ├── a.h\n    ├── b.h\n    └── subinclude\n        ├── a.h\n        └── b.h\n\n$ cat Android.bp\nndk_headers {\n  from: \"include\",\n  srcs: [\"include/**/*.h]\n}\nndk_headers {\n  from: \"include/subinclude\",\n  srcs: [\"include/subinclude/a.h\"] # b.h not listed here\n}\n\n$ cat vendor.c (compiles with -Iinclude/subinclude -Iinclude multit-tree equivalent)\n# include \"subinclude/b.h\" # should work\n# include \"a.h\" # should be the bottom level a.h\n# include \"b.h\" # should be the upper level b.h (since it is not listed as srcs of the latter ndk_headers)\n```\n\nIf we change `cc_api_header` and allow it to list multiple include_dirs and hdrs, `include \"b.h\"` might get the wrong header\n\nI am not sure whether a real example of this edge case exists today though. Since the BUILD files are not ready to be checked-in yet, do you think it would be ok to cleanup this rule later when we are further along in getting the API export working?",
+      "parentUuid": "d12c40cd_2a5a5311",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6992721a_82e0d698",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-02T16:11:29Z",
       "side": 1,
       "message": "In other parts of the Bazel cc rules, we\u0027ve just used `deps` for dependencies that are exported.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5f01905_0e9f2e8f",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-07T17:32:15Z",
+      "side": 1,
+      "message": "Should all `deps` be exported? In Soong, there is `header_libs` that are used locally by the module and `export_header_lib_headers` that are provided to its rdeps.",
+      "parentUuid": "6992721a_82e0d698",
       "range": {
         "startLine": 119,
         "startChar": 8,
