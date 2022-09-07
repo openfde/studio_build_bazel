@@ -34,6 +34,24 @@
       "parentUuid": "39be0b1c_83b07b2b",
       "revId": "535151bffc506c75dcd41a5bf68fd503b5ba287b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3d4e34_760b0e07",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-07T23:46:40Z",
+      "side": 1,
+      "message": "Actually I have to add the removed line back because it was here to handle the strip_import_prefix field.",
+      "parentUuid": "0c244569_bf1f9465",
+      "revId": "535151bffc506c75dcd41a5bf68fd503b5ba287b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
