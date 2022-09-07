@@ -16,7 +16,7 @@ fi
 
 # Generate BUILD files into out/soong/bp2build
 AOSP_ROOT="$(dirname $0)/../../.."
-"${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 --skip-soong-tests bp2build dist
+"${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 --skip-soong-tests bp2build dist queryview
 
 # Dist the entire workspace of generated BUILD files, rooted from
 # out/soong/bp2build. This is done early so it's available even if builds/tests
@@ -123,12 +123,32 @@ tools/bazel --max_idle_secs=5 test ${FLAGS} --build_tests_only=false -k --config
 # bp2build-progress
 ###################
 
+function get_soong_names_from_queryview() {
+  names=$( echo "${1}" \
+    | grep "name=\"soong_module_name\"" \
+    | sed -e "s/.*value=\"//g" \
+    | sed -e "s/\"\/>$//" \
+    | sort -u )
+  echo "${names[@]}"
+}
+
 # Generate bp2build progress reports and graphs for these modules into the dist
 # dir so that they can be downloaded from the CI artifact list.
 BP2BUILD_PROGRESS_MODULES=(
-  com.android.neuralnetworks
-  com.android.media.swcodec
 )
+
+# Only apexes/apps that specify updatable=1 are mainline modules, the other are
+# "just" apexes/apps. Often this is not specified in the process of becoming a
+# mainline module as enables a number of validations.
+# Ignore defaults and test rules.
+QUERYVIEW_APEX_NAMES=$( tools/bazel query --config=queryview "attr(updatable, 1, //...) - kind(\"_defaults rule\", //...) - kind(\"apex_test_ rule\", //...)" --output=xml )
+APEX_NAMES=( $(get_soong_names_from_queryview "${QUERYVIEW_APEX_NAMES}") )
+BP2BUILD_PROGRESS_MODULES+=( "${APEX_NAMES[@]}" )
+
+QUERYVIEW_HOST_SDK_NAMES=$( tools/bazel query --config=queryview "kind(\"android_sdk_repo_host rule\", //...)" --output=xml )
+HOST_SDK_NAMES=( $(get_soong_names_from_queryview "${QUERYVIEW_APEX_NAMES}") )
+BP2BUILD_PROGRESS_MODULES+=( "${HOST_SDK_NAMES[@]}" )
+
 bp2build_progress_script="//build/bazel/scripts/bp2build-progress:bp2build-progress"
 bp2build_progress_output_dir="${DIST_DIR}/bp2build-progress"
 mkdir -p "${bp2build_progress_output_dir}"
