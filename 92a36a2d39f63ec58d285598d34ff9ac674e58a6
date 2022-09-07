@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de352a53_6463eabf",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-09-07T00:32:39Z",
+      "side": 1,
+      "message": "Bundletool validates if input base contains any of expected abi set. It requires the input has 4 ABIs. To build an app bundle with a single ABI, bundle_config should declare the \"supported_abi_set\" explicitly.\n\nFor example, \n\n```\n{\n    ..\n    \"apex_config\": {\n        \"supported_abi_set\": [\n            {\n                \"abi\": [\"arm64\"]\n            }\n        ]\n    }\n}\n```\n\n(see cr/468228737)",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "92a36a2d39f63ec58d285598d34ff9ac674e58a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
