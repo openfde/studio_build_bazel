@@ -123,6 +123,8 @@ tools/bazel --max_idle_secs=5 test ${FLAGS} --build_tests_only=false -k --config
 # bp2build-progress
 ###################
 
+"${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 --skip-soong-tests queryview
+
 # Generate bp2build progress reports and graphs for these modules into the dist
 # dir so that they can be downloaded from the CI artifact list.
 BP2BUILD_PROGRESS_MODULES=(
