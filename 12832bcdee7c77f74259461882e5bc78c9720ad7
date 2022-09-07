@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000028730235",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2209455?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d969d06e_78f77545",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_sysprop_library.bzl",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "        tags \u003d [\"manual\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8b7df066_fbf205f0",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-07T14:30:14Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_sysprop_library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "12832bcdee7c77f74259461882e5bc78c9720ad7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
