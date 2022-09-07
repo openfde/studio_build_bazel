@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ceb1226_e84469db",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-07T20:35:01Z",
+      "side": 1,
+      "message": "The type should still be Optional[str] if you\u0027re passing None in the queryview code, though you could not set a default value if you want to require passing None. Type checking in soong would be nice to have...",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "3db0fe0c13943e7313f9d7bed5f9e586501d1e83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
