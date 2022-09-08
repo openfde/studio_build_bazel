@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000028794753",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2197657?revision\u003d14",
+      "fixSuggestions": [
+        {
+          "fixId": "6b82df6a_df9718e9",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 181,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": "    doc \u003d \"This rule generates AIDL stub C++ code for the direct srcs in each \" +\n          \"AidlGenInfo in deps attribute using transitive srcs and transitive_include_dirs.\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ee44ac3d_c9e56b7e",
+        "filename": "rules/cc/cc_aidl_code_gen.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-08T15:00:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_aidl_code_gen.bzl` to format the file, or apply the suggested fix.",
+      "revId": "7a7e4c26b1311b3c91f6cc304f59e2c5427e32ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
