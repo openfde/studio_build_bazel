@@ -69,6 +69,24 @@
       "parentUuid": "3affe0d7_1730ee36",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5761b4_38937e36",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-08T20:24:45Z",
+      "side": 1,
+      "message": "nit: This script should remain short and thus asking for a \"--help\" feels wrong. However that means the discovery of MIXED_DROID_xxx flags happens from reading the script. If a build failed, shouldn\u0027t we get the failing command (verbatim from failure log) and use it?\nAs for making it *very* clear that one is affecting the target product, the banner text that lists the product vars aren\u0027t too bad?",
+      "parentUuid": "4e2a15be_5cd717db",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
