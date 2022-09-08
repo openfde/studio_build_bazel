@@ -22,6 +22,30 @@
       },
       "revId": "03578dab503fe96a2d7a88c86996977198cabd8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217a642d_20dd4cd7",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-08T16:07:29Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "d5b275d7_9aca58e9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "revId": "03578dab503fe96a2d7a88c86996977198cabd8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
