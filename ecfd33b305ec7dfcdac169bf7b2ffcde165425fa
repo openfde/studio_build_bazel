@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33bf3a6c_ab578b3e",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T18:22:43Z",
+      "side": 1,
+      "message": "cc yudiliu@\n\nhidl has similar problem. Currently, `cc_hidl_library` [creates both variants]. However, we should only need both static and shared variants when it\u0027s created from hidl_interface. If it\u0027s converted from cc modules, the cc modules determine whether the upstream module is static or not.",
+      "parentUuid": "e81dd546_0f9adfa9",
+      "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9508a506_a6a01516",
         "filename": "rules/cc/cc_aidl_library.bzl",
         "patchSetId": 11
