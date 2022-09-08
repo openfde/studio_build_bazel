@@ -68,6 +68,24 @@
       "parentUuid": "7e261c50_9e37d91d",
       "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a6cbdb_a7b9d2d5",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T14:05:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d977c0_c9922932",
+      "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
