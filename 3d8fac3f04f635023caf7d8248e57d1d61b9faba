@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f4ccb43_218f3eed",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-08T21:18:30Z",
+      "side": 1,
+      "message": "for java we don\u0027t support this filegroup approach on the soong side yet, so it shouldn\u0027t matter, but I changed it to match the cc module logic on the bazel side, one step closer to support similar mechanism for java.",
+      "parentUuid": "9f7048fe_6ddc5936",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "3d8fac3f04f635023caf7d8248e57d1d61b9faba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fa02bf9_05d0265a",
         "filename": "rules/proto_file_utils.bzl",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10b3f430_752a3533",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-08T21:18:30Z",
+      "side": 1,
+      "message": "as we talked offline right now external/protobuf is only used in include_dirs which will only be used as import and won\u0027t be built, added a todo to add this logic as a lower priority task.",
+      "parentUuid": "5fa02bf9_05d0265a",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "3d8fac3f04f635023caf7d8248e57d1d61b9faba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a228a73d_20c935c8",
         "filename": "rules/proto_file_utils.bzl",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-06T18:12:53Z",
       "side": 1,
       "message": "Are we correctly handling cases where `strip_import_prefix` is specified? Bazel starlark rules do https://github.com/bazelbuild/bazel/blob/master/src/main/starlark/builtins_bzl/common/proto/proto_common.bzl#L90-L95.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 91
+      },
+      "revId": "3d8fac3f04f635023caf7d8248e57d1d61b9faba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ee7027_8c9b10d5",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-08T21:18:30Z",
+      "side": 1,
+      "message": "put the removed line back, it was there to handle the strip_import_prefix",
+      "parentUuid": "a228a73d_20c935c8",
       "range": {
         "startLine": 139,
         "startChar": 0,
