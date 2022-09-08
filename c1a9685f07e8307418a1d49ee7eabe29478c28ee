@@ -51,6 +51,24 @@
       "parentUuid": "027d8189_035f7027",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2a15be_5cd717db",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-08T18:16:16Z",
+      "side": 1,
+      "message": "Because it will each TARGET_PRODUCT from lunch.\n\nSo if I `lunch aosp_cf_x86_64_phone-userdebug`, but then want to verify mixed_droid.sh failures from ab/aosp-master-bazel, what I run will instead be for x86_64. This would be a major shift on mixed_droid usage.\n\nI want it to be *very* clear that one is affecting the target product of mixed_droid.",
+      "parentUuid": "3affe0d7_1730ee36",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
