@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1884023_a295b08d",
+        "filename": "rules/cc/cc_aidl_code_gen.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T15:46:29Z",
+      "side": 1,
+      "message": "Moved over from cc_aidl_library.bzl",
+      "revId": "7a7e4c26b1311b3c91f6cc304f59e2c5427e32ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

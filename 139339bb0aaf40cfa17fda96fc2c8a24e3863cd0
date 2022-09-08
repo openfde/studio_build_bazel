@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65a424b_1da1d26b",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T15:46:29Z",
+      "side": 1,
+      "message": "delmerico@\n\nThis is probably something as easy as adding a dependency when building java backend with vintf stability.",
+      "revId": "139339bb0aaf40cfa17fda96fc2c8a24e3863cd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

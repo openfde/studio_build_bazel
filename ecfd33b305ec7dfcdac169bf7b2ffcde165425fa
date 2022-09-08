@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e81dd546_0f9adfa9",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T15:46:29Z",
+      "side": 1,
+      "message": "I agree that the previous implementation isn\u0027t totally clear. I decided to split the function into two so that the code is more declarative.\n\nNow we have\n\n```\n# rules/cc:cc_aidl_library.bzl\ncc_aidl_library(name, deps \u003d [], **kawrgs):\n  cc_aidl_code_gen(lang \u003d \"cpp\")\n  cc_library_static()\n```\nand\n\n```\n# rules/aidl:interface.bzl\n_cc_aidl_libraries(lang)\n  cc_aidl_code_gen(lang)\n  cc_library_static()\n  cc_library_shared()\n```\n\n\nPTAL: https://android-review.googlesource.com/c/platform/build/bazel/+/2197657/12..16\n\nWith this approach, we won\u0027t have to create one-off attribute specific to serve aidl_interface.\n\n`cc_aidl_code_gen` is now a rule used in `cc_aidl_library` and `aidl_interface` macros.",
+      "parentUuid": "9210f18f_a212cbb2",
+      "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9508a506_a6a01516",
         "filename": "rules/cc/cc_aidl_library.bzl",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-08T13:43:30Z",
       "side": 1,
       "message": "Maybe \"lang should not be set\"? Since it\u0027s not guaranteed that it is unset in BUILD files",
+      "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "717edd0d_acb913f4",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T15:46:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9508a506_a6a01516",
       "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
