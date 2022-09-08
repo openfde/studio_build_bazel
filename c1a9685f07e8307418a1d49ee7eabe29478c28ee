@@ -16,6 +16,24 @@
       "message": "I think a user would prefer the familiar TARGET_PRODUCT variable itself as an explicit override.",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3affe0d7_1730ee36",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-08T15:57:30Z",
+      "side": 1,
+      "message": "+1 yeah why does this need a new variable?",
+      "parentUuid": "027d8189_035f7027",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
