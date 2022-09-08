@@ -46,6 +46,30 @@
       },
       "revId": "7be19f51d0d37fe63e6d113db8e6e7c9f0445f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7781a566_f2cdfa6d",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-08T18:00:12Z",
+      "side": 1,
+      "message": "It would still be nice to have the change removing _build_bundle_config from the arch loop.",
+      "parentUuid": "e7c632b2_b60ff546",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "7be19f51d0d37fe63e6d113db8e6e7c9f0445f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
