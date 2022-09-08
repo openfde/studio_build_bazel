@@ -7,15 +7,32 @@ if [[ -z ${DIST_DIR+x} ]]; then
   echo "DIST_DIR not set. Using out/dist. This should only be used for manual developer testing."
   DIST_DIR="out/dist"
 fi
+if [[ -z ${MIXED_DROID_MODE+x} ]]; then
+  echo "MIXED_DROID_MODE not set. Using 'dev'."
+  MIXED_DROID_MODE="dev"
+fi
+if [[ -z ${MIXED_DROID_PRODUCT+x} ]]; then
+  echo "MIXED_DROID_PRODUCT not set. Using aosp_arm64"
+  MIXED_DROID_PRODUCT="aosp_arm64"
+fi
+
+if [ "$MIXED_DROID_MODE" == "dev" ]; then
+  MIXED_BUILD_FLAG="--bazel-mode-dev"
+elif [ "$MIXED_DROID_MODE" == "prod" ]; then
+  MIXED_BUILD_FLAG="--bazel-mode"
+else
+  echo "MIXED_BUILD_FLAG value $MIXED_BUILD_FLAG invalid. Must be either 'dev' or 'prod'"
+  exit 1
+fi
 
 # Run a mixed build of "droid"
 build/soong/soong_ui.bash --make-mode \
   --mk-metrics \
-  --bazel-mode-dev \
+  ${MIXED_BUILD_FLAG} \
   BP2BUILD_VERBOSE=1 \
   BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
   BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5" \
-  TARGET_PRODUCT=aosp_arm64 \
+  TARGET_PRODUCT=${MIXED_DROID_PRODUCT} \
   TARGET_BUILD_VARIANT=userdebug \
   droid platform_tests \
   dist DIST_DIR=$DIST_DIR
