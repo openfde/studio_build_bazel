@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72f84550_056fa7bc",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-08T15:58:59Z",
+      "side": 1,
+      "message": "one might prefer to simply tag --bazel-mode-dev (or -dev or -d) and --bazel-mode (or -prod or -p) instead?\nI am suggesting -d and -p because single letter options are readily available in shell script options",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027d8189_035f7027",
         "filename": "ci/mixed_droid.sh",
         "patchSetId": 3
