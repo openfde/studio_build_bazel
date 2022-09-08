@@ -50,6 +50,24 @@
       "message": "Is this line supposed to be missing the `+ implementation_deps` now?",
       "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d977c0_c9922932",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T14:05:20Z",
+      "side": 1,
+      "message": "Yeah, it was there to support aidl_interface deps. Since the next `elif` block is for aidl_interface, we don\u0027t need it here anymore.\n\nAny deps other than `libbinder_headers` should be declared at the the cc rules/macros. The generated binding code should not have any dependency other than `libbinder_headers`.",
+      "parentUuid": "7e261c50_9e37d91d",
+      "revId": "ecfd33b305ec7dfcdac169bf7b2ffcde165425fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "087adc02_225877fd",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "effb258c_3ec9a692",
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34cdc778_e10710cc",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fc4441_ceb58dc5",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34cdc778_e10710cc",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609d6976_35a1f8af",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-09-08T13:43:30Z",
       "side": 1,
       "message": "Can we use the open source link?\n```\nhttps://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface_backends.go;l\u003d111;drc\u003def9f1352a1a8fec7bb134b1c713e13fc3ccee651\n```",
+      "range": {
+        "startLine": 201,
+        "startChar": 14,
+        "endLine": 201,
+        "endChar": 158
+      },
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7954627_f0b333fc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609d6976_35a1f8af",
       "range": {
         "startLine": 201,
         "startChar": 14,
