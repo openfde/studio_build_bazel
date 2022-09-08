@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "091c1f27_be79f46a",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-08T21:34:39Z",
+      "side": 1,
+      "message": "I want to keep \"dev\" as default, because otherwise I\u0027ll need to also (two-phase) update our CI definition.\n\nI\u0027m amenable to allowing -p as an option to specify prod mode instead, but I also then feel like it\u0027s more necessary to write a --help, because -p is not very descriptive.\n\nWDYT, is this important?",
+      "parentUuid": "72f84550_056fa7bc",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027d8189_035f7027",
         "filename": "ci/mixed_droid.sh",
         "patchSetId": 3
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "nit: This script should remain short and thus asking for a \"--help\" feels wrong. However that means the discovery of MIXED_DROID_xxx flags happens from reading the script. If a build failed, shouldn\u0027t we get the failing command (verbatim from failure log) and use it?\nAs for making it *very* clear that one is affecting the target product, the banner text that lists the product vars aren\u0027t too bad?",
       "parentUuid": "4e2a15be_5cd717db",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a5a50f_8c794dc9",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-08T21:34:39Z",
+      "side": 1,
+      "message": "\u003e the discovery of MIXED_DROID_xxx flags happens from reading the script\n\nI\u0027m OK with that. I don\u0027t think this is something that users will typically want to run with non-default flags without following a prescribed pattern; they\u0027ll want to run this to verify postsubmit will continue to pass after they submit their CL, or to reproduce a failing postsubmit.\nUsers will have to get used to copying the script+flagset (instead of just invoking the script) when they want to do this.\n\n\u003e the banner text that lists the product vars aren\u0027t too bad\n\nI\u0027m not concerned that it\u0027s unclear that TARGET_PRODUCT is set by `lunch`; I\u0027m saying that it will be unclear and errorprone for someone running mixed_droid.sh post-`lunch`: they can no longer easily (in that terminal session) run `mixed_droid.sh` to verify postsubmit locally without manually unsetting TARGET_PRODUCT.",
+      "parentUuid": "4c5761b4_38937e36",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
