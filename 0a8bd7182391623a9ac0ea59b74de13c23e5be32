@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effb258c_3ec9a692",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-08T13:43:30Z",
+      "side": 1,
+      "message": "can we add a bug number here?",
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34cdc778_e10710cc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-08T13:43:30Z",
+      "side": 1,
+      "message": "nit: This variable seems unused. Could we just have\n```\naidl_library_name \u003d name + \"-V\" + version\nstrip_import_prefix \u003d \"aidl_api/{}/{}\".format(name, version)\nsrcs \u003d native.glob([strip_import_prefix + \"/**/*.aidl\"])\n```",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 22
+      },
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609d6976_35a1f8af",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-08T13:43:30Z",
+      "side": 1,
+      "message": "Can we use the open source link?\n```\nhttps://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface_backends.go;l\u003d111;drc\u003def9f1352a1a8fec7bb134b1c713e13fc3ccee651\n```",
+      "range": {
+        "startLine": 201,
+        "startChar": 14,
+        "endLine": 201,
+        "endChar": 158
+      },
+      "revId": "0a8bd7182391623a9ac0ea59b74de13c23e5be32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
