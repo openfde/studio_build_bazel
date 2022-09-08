@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a13070_d797324b",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-08T13:09:18Z",
+      "side": 1,
+      "message": "can we instead do this on the first iteration or something such that we don\u0027t lose useful debugging data if builds/tests fail?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 82
+      },
+      "revId": "e9f45a3d4c5fb38141b03c88d757c83ab9f27d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
