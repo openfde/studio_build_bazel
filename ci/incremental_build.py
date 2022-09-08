@@ -23,6 +23,7 @@ import csv
 import dataclasses
 import datetime
 import functools
+import json
 import logging
 import os
 import re
@@ -35,14 +36,22 @@ from pathlib import Path
 from typing import Callable
 from typing import Final
 from typing import Mapping
+from typing import Optional
+from typing import TypeVar
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
-"""This file path is relative to the source tree root"""
+SUMMARY_CSV: Final[str] = 'summary.csv'
+TIP: Final[str] = (
+    f'TIP: For a quick look at key data points in {SUMMARY_CSV} try:\n'
+    '  tail -n +2 summary.csv | \\\n'  # skip the header row
+    '  column -t -s, -J \\\n'  # load as json
+    '    -N "$(head -n 1 summary.csv)" | \\\n'  # first row is the header
+    '  jq -r ".table[] | [.time, .explanations, .logfile, .build_type] | @tsv"'
+    # display the selected attributes as a table'
+)
 
+# the following variables capture user input, see respective help messages
 repeat_count: int
-"""Repeating a build should be a no-op but that has not been the case.
-This instructs a build to be repeated such that we can detect anomalies"""
-
 log_dir: Path
 
 
@@ -51,7 +60,9 @@ def get_top(d: Path = Path('.').absolute()) -> Path:
   """Get the path to the root of the Android source tree"""
   logging.debug('Checking if Android source tree root is %s', d)
   if d.parent == d:
-    raise RuntimeError('Unable to find ROOT source directory')
+    sys.exit('Unable to find ROOT source directory, specifically,'
+             f'{INDICATOR_FILE} not found anywhere. '
+             'Try `m nothing` and `repo sync`')
   if d.joinpath(INDICATOR_FILE).is_file():
     logging.info('Android source tree root = %s', d)
     return d
@@ -75,7 +86,7 @@ def repeat(fn: Callable[[...], None]):
 class Cuj:
   name: str
   do_hook: Callable[[], None]
-  undo_hook: Callable[[], None]
+  undo_hook: Optional[Callable[[], None]]
 
 
 def count_explanations(process_log_file: Path) -> int:
@@ -88,6 +99,25 @@ def count_explanations(process_log_file: Path) -> int:
       if pattern.match(line):
         explanations += 1
   return explanations
+
+
+def read_metrics(pb_file: Path, proto: Path) -> list[Mapping[str, any]]:
+  """
+  :returns timing related metrics from :param pb_file
+  :param proto is the protobuf schema for the data being read
+  """
+  cmd = 'printproto --proto2  --raw_protocol_buffer ' \
+        '--message=soong_build_metrics.MetricsBase ' \
+        f'--proto="{proto}" ' \
+        '--multiline ' \
+        '--json --json_accuracy_loss_reaction=ignore ' \
+        f'"{pb_file}" ' \
+        '| jq ".. | objects | select(.real_time)" ' \
+        '| jq -s .'
+  metrics: list[Mapping[str, any]] = json.loads(
+      subprocess.check_output(cmd, shell=True))
+  metrics.sort(key=lambda v: v["start_time"])
+  return metrics
 
 
 @repeat
@@ -107,6 +137,11 @@ def build(
     ninja_args += ' '
   ninja_args += '-d explain --quiet'
 
+  soong_ui_ninja_args = os.environ.get('SOONG_UI_NINJA_ARGS') or ''
+  if soong_ui_ninja_args != '':
+    soong_ui_ninja_args += ' '
+  soong_ui_ninja_args += '-d explain --quiet'
+
   pattern = re.compile(r'(?:^|\s)-n\b')
   if not allow_dry_run and pattern.search(ninja_args):
     logging.warning('ignoring "-n"')
@@ -123,6 +158,7 @@ def build(
     cmd += '--bazel-mode'
   cmd += ' '.join(targets)
   overrides: Mapping[str, str] = {'NINJA_ARGS': ninja_args,
+                                  'SOONG_UI_NINJA_ARGS': soong_ui_ninja_args,
                                   'TARGET_BUILD_VARIANT': 'userdebug',
                                   'TARGET_PRODUCT': 'aosp_arm64'
                                   }
@@ -162,20 +198,96 @@ def build(
   else:
     build_type = 'soong'
 
-  summary = {
-      'logfile': process_log_file.name,
-      'build type': build_type,
-      'targets': ' '.join(targets),
-      'time': elapsed,
-      'explanations': count_explanations(process_log_file)}
-  with open(log_dir.joinpath('summary.csv'), 'a') as stream:
-    writer = csv.DictWriter(stream, fieldnames=summary.keys())
-    if stream.tell() == 0:  # file's empty
+  write_summary(
+      logfile=process_log_file,
+      build_type=build_type,
+      targets=' '.join(targets),
+      time=elapsed,
+      explanations=count_explanations(process_log_file))
+
+
+T = TypeVar('T')
+
+
+def merge(list_a: list[T], list_b: list[T], acc: list[T] = None) -> list[T]:
+  """
+  Merges two lists while maintaining order assuming the two have a
+  consistent ordering, i.e. for any two elements present in both lists,
+  their order is the same in both (i.e. the same element comes first)
+  merge([],[]) -> []
+  merge([],[1,2]) -> [1,2]
+  merge([1, 5, 3], [2, 5, 9, 3]) -> [1, 2, 5, 9, 3]
+  """
+  if acc is None:
+    acc = []
+  if len(list_a) == 0:
+    acc.extend(list_b)
+    return acc
+  a = list_a[0]
+  if a not in list_b:
+    acc.append(a)
+    return merge(list_a[1:], list_b, acc)
+  i = list_b.index(a)
+  acc.extend(list_b[:i + 1])
+  return merge(list_a[1:], list_b[i + 1:], acc)
+
+
+def write_summary(**kwargs):
+  """
+  writes the :param kwargs combined with metrics from `out/soong_metrics`
+  to summary.csv
+  """
+  headers_for_run: list[str] = [k for k in kwargs]
+  row: dict[str, any] = kwargs
+
+  soong_metrics = get_out_dir().joinpath("soong_metrics")
+  logfile: Path = kwargs["logfile"]
+  # preserve metrics data otherwise overwritten in subsequent builds
+  # we are basing the filename on logfile name for easy association
+  copy_to = logfile.name.removesuffix('.log') + '.pb'
+  shutil.copyfile(soong_metrics,
+                  log_dir.joinpath(copy_to))
+
+  for m in read_metrics(
+      pb_file=soong_metrics,
+      proto=get_top().joinpath(
+          "build/soong/ui/metrics/metrics_proto/metrics.proto")):
+    # read exiting metrics file
+    key = f'{m["name"]}/{m["description"]}'
+    headers_for_run.append(key)
+    row[key] = datetime.timedelta(microseconds=m["real_time"] / 1000)
+
+  summary_csv = log_dir.joinpath('summary.csv')
+  summary_csv_is_new = not summary_csv.exists()
+  rows: list[dict[str, any]] = []
+  if summary_csv.exists():
+    with open(summary_csv, mode='r', newline='') as f:
+      reader = csv.DictReader(f)
+      headers_in_summary_csv: list[str] = reader.fieldnames or []
+      if headers_in_summary_csv != headers_for_run:
+        # an example of why the headers would differ: unlike a mixed build,
+        # a legacy build wouldn't have bp2build metrics
+        summary_csv_is_new = True
+        headers_for_run = merge(headers_in_summary_csv, headers_for_run)
+        rows = [r for r in reader]
+        # read current rows to rewrite later
+        f.truncate()
+  rows.append(row)
+  with open(summary_csv, mode='a+', newline='') as f:
+    writer = csv.DictWriter(f, headers_for_run)
+    if summary_csv_is_new:
       writer.writeheader()
-    writer.writerow(summary)
+    writer.writerows(rows)
 
 
 def touch(p: Path, parents: bool = False):
+  """
+  Used as an approximation for file edits in CUJs.
+  This works because Ninja determines freshness based on Modify timestamp.
+  :param p: file to be `touch`-ed
+  :param parents: if true, create the parent directories as needed
+  """
+
   def mtime():
     logging.debug('mtime(%s)= %s', p,
                   datetime.datetime.fromtimestamp(p.stat().st_mtime))
@@ -233,12 +345,14 @@ def get_out_dir() -> Path:
   return Path(out_dir) if out_dir else get_top().joinpath('out')
 
 
+@functools.cache
 def get_log_file(cuj_name: str, suffix: int = 0) -> Path:
   """
   Creates a file for logging output for the given cuj_name. A numeric
   subscript is appended to the filename to distinguish different runs.
   """
-  f = log_dir.joinpath(f'{cuj_name.replace(" ", "_")}_{suffix}.log')
+  f = log_dir.joinpath(
+      f'{cuj_name.replace(" ", "_").replace("/", "_")}_{suffix}.log')
   f.parent.mkdir(parents=True, exist_ok=True)
   if f.exists():
     return get_log_file(cuj_name, suffix + 1)
@@ -248,35 +362,57 @@ def get_log_file(cuj_name: str, suffix: int = 0) -> Path:
 
 @functools.cache
 def get_cujs() -> list[Cuj]:
-  def noop():
-    logging.debug('do nothing')
-
   unreferenced = get_top().joinpath(
       'bionic/libc/arch-common/bionic/unreferenced-test-file.c')
   unreferenced_in_unreferenced = get_top().joinpath(
       'unreferenced/unreferenced-test-file.c')
-  return [Cuj('noop', noop, noop), Cuj(
+  android_manifest = get_top().joinpath('art/artd/tests/AndroidManifest.xml')
+  android_manifest_bak = android_manifest.parent.joinpath(
+      "AndroidManifest.xml.bak")
+  existing_source_file = get_top().joinpath('bionic/libc/bionic/icu.cpp')
+  blueprint_file = get_top().joinpath('external/scrypt/sources.bp')
+  glob_match = get_top().joinpath('libcore/benchmarks/src/benchmarks/Foo.java')
+  return [Cuj(
+      'noop',
+      do_hook=lambda: logging.debug('d nothing'),
+      undo_hook=None
+  ), Cuj(
       'touch root Android.bp',
       do_hook=lambda: touch(get_top().joinpath('Android.bp')),
-      undo_hook=noop
+      undo_hook=None
   ), Cuj(
-      'new empty Android.bp',
+      'new some_directory/Android.bp',
       do_hook=lambda: touch(get_top().joinpath('some_directory/Android.bp'),
                             parents=True),
       undo_hook=lambda: shutil.rmtree(get_top().joinpath('some_directory'))
   ), Cuj(
-      'new unreferenced c file',
+      f'new {unreferenced.relative_to(get_top())}',
       do_hook=lambda: create_c_file(unreferenced),
       undo_hook=unreferenced.unlink
   ), Cuj(
-      'new unreferenced c file in unreferenced dir',
+      f'new {unreferenced_in_unreferenced.relative_to(get_top())}',
       do_hook=lambda: create_c_file(unreferenced_in_unreferenced, parents=True),
       undo_hook=unreferenced_in_unreferenced.unlink
   ), Cuj(
-      'touch AndroidManifest.xml',
-      do_hook=lambda: touch(
-          get_top().joinpath('packages/apps/DevCamera/AndroidManifest.xml')),
-      undo_hook=noop
+      f'touch {existing_source_file.relative_to(get_top())}',
+      do_hook=lambda: touch(existing_source_file),
+      undo_hook=None
+  ), Cuj(
+      f'touch glob-matching {glob_match.relative_to(get_top())}',
+      do_hook=lambda: touch(glob_match),
+      undo_hook=None
+  ), Cuj(
+      f'rename {blueprint_file.relative_to(get_top())}',
+      do_hook=lambda: touch(android_manifest_bak),
+      undo_hook=None
+  ), Cuj(
+      f'rename {android_manifest.relative_to(get_top())}',
+      do_hook=lambda: android_manifest.rename(android_manifest_bak),
+      undo_hook=lambda: android_manifest_bak.rename(android_manifest)
+  ), Cuj(
+      f'touch {android_manifest.relative_to(get_top())}',
+      do_hook=lambda: touch(android_manifest),
+      undo_hook=None
   )]
 
 
@@ -294,21 +430,22 @@ def get_user_input(cujs: list[Cuj]) -> argparse.Namespace:
 
   p.add_argument('-r', '--repeat', type=validate_int_in_range(0, 10), default=1,
                  help='The number of times to repeat the build invocation. '
-                      'If 0, then will not repeat (i.e. do exactly once). '
-                      'Defaults to %(default)d')
+                      'If 0, do not repeat (i.e. do exactly once). '
+                      'Defaults to %(default)d\n'
+                      'TIP: Repetitions should ideally be null builds.')
 
   log_levels = dict(getattr(logging, '_levelToName')).values()
   p.add_argument('-v', '--verbosity', choices=log_levels, default='INFO',
-                 help='Log level, defaults to %(default)s')
+                 help='Log level, defaults to %(default)s\n'
+                      'TIP: specify a directory outside of the source tree')
 
   p.add_argument('-l', '--log-dir', type=str, default=None,
-                 help='Directory to collect logs in, '
-                      'defaults to $OUT_DIR/timing_logs. '
-                      'There is also a summary.csv file generated there.\n'
-                      'Try `cat summary.csv | column -t -s,` to view it.')
+                 help='Directory to collect logs in, defaults to '
+                      f'$OUT_DIR/timing_logs. There is also a {SUMMARY_CSV} '
+                      f'file generated there.\n{TIP}')
 
-  p.add_argument('--bazel-mode-dev', action=argparse.BooleanOptionalAction)
-  p.add_argument('--bazel-mode', action=argparse.BooleanOptionalAction)
+  p.add_argument('--bazel-mode-dev', default=False, action='store_true')
+  p.add_argument('--bazel-mode', default=False, action='store_true')
 
   p.add_argument('targets', nargs='*',
                  action=ValidateTargets,
@@ -343,14 +480,17 @@ def get_user_input(cujs: list[Cuj]) -> argparse.Namespace:
 
 def main():
   """
-  Runs the provided targets under various CUJs while timing them. In pseudocode:
-
-    time m droid dist
+  Run provided target(s) under various CUJs and collect metrics.
+  In pseudocode:
+    time m <target>
+    collect metrics
     for each cuj:
         make relevant changes
-        time m droid dist
+        time m <target>
+        collect metrics
         revert those changes
-        time m droid dist
+        time m <target>
+        collect metrics
   """
   cujs = get_cujs()
   options = get_user_input(cujs)
@@ -365,14 +505,13 @@ def main():
     logging.info('START "%s"', cuj.name)
     cuj.do_hook()
     build(options, cuj.name, allow_dry_run=True)
-    logging.info('Revert change from "%s"', cuj.name)
-    cuj.undo_hook()
-    build(options, cuj.name + ' undo', allow_dry_run=False)
+    if cuj.undo_hook:
+      logging.info('Revert change from "%s"', cuj.name)
+      cuj.undo_hook()
+      build(options, cuj.name + ' undo', allow_dry_run=False)
     logging.info('DONE "%s"\n\n', cuj.name)
 
-  logging.info(
-      f'TIP: run `cat {log_dir.joinpath("summary.csv")} '
-      f'| column -t -s,` to view the results')
+  logging.info(TIP)
 
 
 if __name__ == '__main__':
