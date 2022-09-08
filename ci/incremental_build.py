@@ -23,6 +23,7 @@ import csv
 import dataclasses
 import datetime
 import functools
+import json
 import logging
 import os
 import re
@@ -35,9 +36,13 @@ from pathlib import Path
 from typing import Callable
 from typing import Final
 from typing import Mapping
+from typing import Optional
+from typing import TypeVar
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
 """This file path is relative to the source tree root"""
+
+SUMMARY_CSV = 'summary.csv'
 
 repeat_count: int
 """Repeating a build should be a no-op but that has not been the case.
@@ -51,7 +56,7 @@ def get_top(d: Path = Path('.').absolute()) -> Path:
   """Get the path to the root of the Android source tree"""
   logging.debug('Checking if Android source tree root is %s', d)
   if d.parent == d:
-    raise RuntimeError('Unable to find ROOT source directory')
+    sys.exit('Unable to find ROOT source directory')
   if d.joinpath(INDICATOR_FILE).is_file():
     logging.info('Android source tree root = %s', d)
     return d
@@ -75,7 +80,7 @@ def repeat(fn: Callable[[...], None]):
 class Cuj:
   name: str
   do_hook: Callable[[], None]
-  undo_hook: Callable[[], None]
+  undo_hook: Optional[Callable[[], None]]
 
 
 def count_explanations(process_log_file: Path) -> int:
@@ -88,6 +93,26 @@ def count_explanations(process_log_file: Path) -> int:
       if pattern.match(line):
         explanations += 1
   return explanations
+
+
+def read_metrics(logfile_name: str) -> list[Mapping[str, any]]:
+  soong_metrics = get_out_dir().joinpath("soong_metrics")
+  shutil.copyfile(soong_metrics,
+                  log_dir.joinpath(f'soong_metrics-{logfile_name}.pb'))
+  proto = get_top().joinpath(
+    "build/soong/ui/metrics/metrics_proto/metrics.proto")
+  cmd = 'printproto --proto2  --raw_protocol_buffer ' \
+        '--message=soong_build_metrics.MetricsBase ' \
+        f'--proto="{str(proto)}" ' \
+        '--multiline ' \
+        '--json --json_accuracy_loss_reaction=ignore ' \
+        f'"{get_out_dir()}/soong_metrics" ' \
+        '| jq ".. | objects | select(.real_time)" ' \
+        '| jq -s .'
+  metrics: list[Mapping[str, any]] = json.loads(
+      subprocess.check_output(cmd, shell=True))
+  metrics.sort(key=lambda v: v["start_time"])
+  return metrics
 
 
 @repeat
@@ -107,6 +132,11 @@ def build(
     ninja_args += ' '
   ninja_args += '-d explain --quiet'
 
+  soong_ui_ninja_args = os.environ.get('SOONG_UI_NINJA_ARGS') or ''
+  if soong_ui_ninja_args != '':
+    soong_ui_ninja_args += ' '
+  soong_ui_ninja_args += '-d explain --quiet'
+
   pattern = re.compile(r'(?:^|\s)-n\b')
   if not allow_dry_run and pattern.search(ninja_args):
     logging.warning('ignoring "-n"')
@@ -123,6 +153,7 @@ def build(
     cmd += '--bazel-mode'
   cmd += ' '.join(targets)
   overrides: Mapping[str, str] = {'NINJA_ARGS': ninja_args,
+                                  'SOONG_UI_NINJA_ARGS': soong_ui_ninja_args,
                                   'TARGET_BUILD_VARIANT': 'userdebug',
                                   'TARGET_PRODUCT': 'aosp_arm64'
                                   }
@@ -162,17 +193,69 @@ def build(
   else:
     build_type = 'soong'
 
-  summary = {
-      'logfile': process_log_file.name,
-      'build type': build_type,
-      'targets': ' '.join(targets),
-      'time': elapsed,
-      'explanations': count_explanations(process_log_file)}
-  with open(log_dir.joinpath('summary.csv'), 'a') as stream:
-    writer = csv.DictWriter(stream, fieldnames=summary.keys())
-    if stream.tell() == 0:  # file's empty
+  write_summary(
+      logfile=process_log_file,
+      build_type=build_type,
+      targets=' '.join(targets),
+      time=elapsed,
+      explanations=count_explanations(process_log_file))
+
+
+T = TypeVar('T')
+
+
+def merge(list_a: list[T], list_b: list[T], acc: list[T] = None) -> list[T]:
+  """
+  Merges two lists while maintaining order assuming the two have a
+  consistent ordering, i.e. for any two elements present in both lists,
+  their order is tha same in both (i.e. the same element comes   first)
+  merge([],[]) -> []
+  merge([],[1,2]) -> [1,2]
+  merge([1, 5, 3], [2, 5, 9, 3]) -> [1, 2, 5, 9, 3]
+  """
+  if acc is None:
+    acc = []
+  if len(list_a) == 0:
+    acc.extend(list_b)
+    return acc
+  a = list_a[0]
+  if a not in list_b:
+    acc.append(a)
+    return merge(list_a[1:], list_b, acc)
+  i = list_b.index(a)
+  acc.extend(list_b[:i + 1])
+  return merge(list_a[1:], list_b[i + 1:], acc)
+
+
+def write_summary(logfile: Path, **kwargs):
+  headers: list[str] = [k for k in kwargs]
+  headers.append('logfile')
+  row: dict[str, any] = kwargs
+  row['logfile'] = logfile.name
+
+  for m in read_metrics(logfile.name):
+    key = f'{m["name"]}/{m["description"]}'
+    headers.append(key)
+    row[key] = datetime.timedelta(microseconds=m["real_time"] / 1000)
+
+  summary_csv = log_dir.joinpath('summary.csv')
+  write_header = not summary_csv.exists()
+  rows: list[dict[str, any]] = []
+  if summary_csv.exists():
+    with open(summary_csv, mode='r', newline='') as f:
+      reader = csv.DictReader(f)
+      current_headers: list[str] = reader.fieldnames or []
+      write_header = current_headers != headers
+      if write_header:
+        headers = merge(current_headers, headers)
+        rows = [r for r in reader]
+        summary_csv.unlink()
+  rows.append(row)
+  with open(summary_csv, mode='a+', newline='') as f:
+    writer = csv.DictWriter(f, headers)
+    if write_header:
       writer.writeheader()
-    writer.writerow(summary)
+    writer.writerows(rows)
 
 
 def touch(p: Path, parents: bool = False):
@@ -248,35 +331,52 @@ def get_log_file(cuj_name: str, suffix: int = 0) -> Path:
 
 @functools.cache
 def get_cujs() -> list[Cuj]:
-  def noop():
-    logging.debug('do nothing')
-
   unreferenced = get_top().joinpath(
       'bionic/libc/arch-common/bionic/unreferenced-test-file.c')
   unreferenced_in_unreferenced = get_top().joinpath(
       'unreferenced/unreferenced-test-file.c')
-  return [Cuj('noop', noop, noop), Cuj(
+  android_manifest = get_top().joinpath('art/artd/tests/AndroidManifest.xml')
+  android_manifest_bak = android_manifest.parent.joinpath(
+      "AndroidManifest.xml.bak")
+  existing_source_file = get_top().joinpath('libc/bionic/icu.cpp')
+  blueprint_file = get_top().joinpath('external/scrypt/sources.bp')
+  return [Cuj(
+      'noop',
+      do_hook=lambda: logging.debug('d nothign'),
+      undo_hook=None
+  ), Cuj(
       'touch root Android.bp',
       do_hook=lambda: touch(get_top().joinpath('Android.bp')),
-      undo_hook=noop
+      undo_hook=None
   ), Cuj(
-      'new empty Android.bp',
+      'new Android.bp',
       do_hook=lambda: touch(get_top().joinpath('some_directory/Android.bp'),
                             parents=True),
       undo_hook=lambda: shutil.rmtree(get_top().joinpath('some_directory'))
   ), Cuj(
-      'new unreferenced c file',
+      'new unreferenced file in referenced dir',
       do_hook=lambda: create_c_file(unreferenced),
       undo_hook=unreferenced.unlink
   ), Cuj(
-      'new unreferenced c file in unreferenced dir',
+      'new unreferenced file in unreferenced dir',
       do_hook=lambda: create_c_file(unreferenced_in_unreferenced, parents=True),
       undo_hook=unreferenced_in_unreferenced.unlink
   ), Cuj(
-      'touch AndroidManifest.xml',
-      do_hook=lambda: touch(
-          get_top().joinpath('packages/apps/DevCamera/AndroidManifest.xml')),
-      undo_hook=noop
+      f'touch {str(existing_source_file)}',
+      do_hook=lambda: touch(existing_source_file),
+      undo_hook=None
+  ), Cuj(
+      f'rename {str(blueprint_file)}',
+      do_hook=lambda: touch(android_manifest_bak),
+      undo_hook=None
+  ), Cuj(
+      f'rename {str(android_manifest)}',
+      do_hook=lambda: android_manifest.rename(android_manifest_bak),
+      undo_hook=lambda: android_manifest_bak.rename(android_manifest)
+  ), Cuj(
+      f'touch {str(android_manifest)}',
+      do_hook=lambda: touch(android_manifest),
+      undo_hook=None
   )]
 
 
@@ -304,8 +404,12 @@ def get_user_input(cujs: list[Cuj]) -> argparse.Namespace:
   p.add_argument('-l', '--log-dir', type=str, default=None,
                  help='Directory to collect logs in, '
                       'defaults to $OUT_DIR/timing_logs. '
-                      'There is also a summary.csv file generated there.\n'
-                      'Try `cat summary.csv | column -t -s,` to view it.')
+                      f'There is also a {SUMMARY_CSV} file generated there.\n'
+                      'TIP:\n  '
+                      'tail -n +2  summary.csv | '
+                      '  column -t -s, -J -N "$(head -n 1 summary.csv)" | '
+                      '  jq -r ".table[] | [.time, .logfile] | @tsv"'
+                 )
 
   p.add_argument('--bazel-mode-dev', action=argparse.BooleanOptionalAction)
   p.add_argument('--bazel-mode', action=argparse.BooleanOptionalAction)
@@ -365,14 +469,15 @@ def main():
     logging.info('START "%s"', cuj.name)
     cuj.do_hook()
     build(options, cuj.name, allow_dry_run=True)
-    logging.info('Revert change from "%s"', cuj.name)
-    cuj.undo_hook()
-    build(options, cuj.name + ' undo', allow_dry_run=False)
+    if cuj.undo_hook:
+      logging.info('Revert change from "%s"', cuj.name)
+      cuj.undo_hook()
+      build(options, cuj.name + ' undo', allow_dry_run=False)
     logging.info('DONE "%s"\n\n', cuj.name)
 
-  logging.info(
-      f'TIP: run `cat {log_dir.joinpath("summary.csv")} '
-      f'| column -t -s,` to view the results')
+  logging.info('TIP: Run the following to view the summary results:\n'
+               f'cd {log_dir} && cat {SUMMARY_CSV} | '
+               f'column -t -s, -N "$(head -n 1 {SUMMARY_CSV})" -J')
 
 
 if __name__ == '__main__':
