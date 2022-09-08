@@ -107,7 +107,7 @@ function build_once {
     --skip-soong-tests \
     NINJA_ARGS="$ninja_args" \
     TARGET_BUILD_VARIANT=userdebug \
-    TARGET_PRODUCT=aosp_coral \
+    TARGET_PRODUCT=aosp_arm64 \
     "${targets[@]}") 2>&1 | tee --append "$log_file" | output
   local -r exitStatus="${PIPESTATUS[0]}"
   if [[ $exitStatus -ne 0 ]]; then
@@ -206,4 +206,5 @@ for ((i = 0; i < ${#cujs[@]}; i++)); do
   build_once "$cuj" "out/run-$this_run-$cuj.log"
   echo "undo $cuj"
   eval "$cuj undo"
+  echo "" #add a new line for easy demarcation
 done
