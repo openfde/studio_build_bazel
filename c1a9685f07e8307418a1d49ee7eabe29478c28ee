@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027d8189_035f7027",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-08T15:56:20Z",
+      "side": 1,
+      "message": "I think a user would prefer the familiar TARGET_PRODUCT variable itself as an explicit override.",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
