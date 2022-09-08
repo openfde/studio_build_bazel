@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e0a06e_b5fcbf1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-08T19:42:35Z",
+      "side": 1,
+      "message": "I filed b/245770285 which is inter-related to this but in cc_library_shared macro.",
+      "revId": "7c2ea28bfb0ae04b7b0341a1152bebe122e38727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
