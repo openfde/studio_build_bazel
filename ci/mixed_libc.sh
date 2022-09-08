@@ -7,6 +7,10 @@ if [[ -z ${DIST_DIR+x} ]]; then
   echo "DIST_DIR not set. Using out/dist. This should only be used for manual developer testing."
   DIST_DIR="out/dist"
 fi
+if [[ -z ${TARGET_PRODUCT+x} ]]; then
+  echo "TARGET_PRODUCT not set. Have you run lunch?"
+  exit 1
+fi
 
 #TODO(b/241283350): once the bug is fixed and the TODO(b/241283350) in allowlist.go is cleaned, check the following targets are converted in bp2build.
 TARGETS=(
@@ -26,7 +30,6 @@ build/soong/soong_ui.bash --make-mode \
   BP2BUILD_VERBOSE=1 \
   BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
   BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5" \
-  TARGET_PRODUCT=aosp_arm64 \
   TARGET_BUILD_VARIANT=userdebug \
   "${TARGETS[@]}" \
   dist DIST_DIR=$DIST_DIR
