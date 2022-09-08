@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73661a4_0dfef9dc",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-08T12:42:57Z",
+      "side": 1,
+      "message": "we also use the json graph in sql where it\u0027s nice to distinguish between value/values, updated this get rid of JsonModuleProps.",
+      "parentUuid": "f728f2ec_5f33e5b0",
+      "revId": "b98cfd1b9b4c09cb91e0a085cda950654f2b52b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17750fd4_b8657f46",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-07T21:01:06Z",
       "side": 1,
       "message": "Either call this `get_set_properties` or rename `get_set_property_names` to `get_property_names`",
+      "revId": "b98cfd1b9b4c09cb91e0a085cda950654f2b52b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aacb0d1_f4c662fe",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-08T12:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17750fd4_b8657f46",
       "revId": "b98cfd1b9b4c09cb91e0a085cda950654f2b52b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
