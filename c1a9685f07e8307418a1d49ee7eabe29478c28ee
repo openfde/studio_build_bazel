@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b26d39a7_50de6431",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-09T17:06:03Z",
+      "side": 1,
+      "message": "I think the current mode is probably the best. A --help might be warranted regardless.\n\nMaybe there\u0027s a shorthand for --bazel-mode that could be added later but I don\u0027t have a strong enough opinion.",
+      "parentUuid": "3bdfde02_e8b46231",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027d8189_035f7027",
         "filename": "ci/mixed_droid.sh",
         "patchSetId": 3
