@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a5dc03f_d71b5def",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-09T15:53:51Z",
+      "side": 1,
+      "message": "-p would not be intuitive and I would suggest a --help in a follow-up. \n-d wouldn\u0027t suggest dev to me, and I don\u0027t love the idea of one of them getting a shorthand but not the other.",
+      "parentUuid": "091c1f27_be79f46a",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027d8189_035f7027",
         "filename": "ci/mixed_droid.sh",
         "patchSetId": 3
