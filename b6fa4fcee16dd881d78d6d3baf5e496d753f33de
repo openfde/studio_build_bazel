@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af57f436_7a23aa1e",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-09T18:07:47Z",
+      "side": 1,
+      "message": "When I update the code snippet to\n```\nreturn [\n  info,\n  CcApiHeaderInfoList(\n    headers_list \u003d depset([info]),\n  ),\n]\n```\nI run into the following error\n```\n\"\u003cpath\u003e/build/bazel/rules/apis/cc_api_contribution.bzl\" line 50, column 34, in _cc_api_header_impl                                                  \n                headers_list \u003d depset([info]),                                                                                                                                                                                                \nError in depset: depset elements must not be mutable values\n```\n\nI think in the example you linked above, the type of the elements in the depset is `File` and not `struct`. The former is immutable(?), but the latter is mutable\n\nI have left a TODO comment to rewrite the code so that we get the faster union operations that depsets provide",
+      "parentUuid": "f3c0990c_1af261f5",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d12c40cd_2a5a5311",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 5
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Yeah, we can clean this up later, it\u0027d be nice to write/update a doc where we have some examples of how `cc_api_library_headers` will be depended on, as from reading this, even by having these in separate `cc_api_headers` it reads like the issue would be hit if depending on the `cc_api_headers`.\n\nGiven that Soong doesn\u0027t have sandboxing of inputs, the issue you\u0027re describing would be relevant today.\n\nBazel should be helpful here once we fully specify headers and can enable sandboxing as it will prevent acces of \"b.h\".",
       "parentUuid": "7b702088_366584bc",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19233195_41f43d8b",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-09T18:07:47Z",
+      "side": 1,
+      "message": "+1 to Bazel sandboxing.\n\nI think this hypothetical issue is relevant to Soong today, but might get solved in Multi-tree Soong builds since only the relevant .h files get copied to the Multi-tree out directory in the appropriate include roots",
+      "parentUuid": "3fbf95ea_500d54b4",
       "range": {
         "startLine": 113,
         "startChar": 4,
@@ -216,6 +264,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6862b1d5_058ef3f5",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-09T18:07:47Z",
+      "side": 1,
+      "message": "This makes sense. I have updated it to `deps` to make it consistent with the other Bazel cc rules",
+      "parentUuid": "eae74ad8_444fa728",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 26
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "45694550_20de3c76",
         "filename": "rules/apis/cc_api_contribution.bzl",
         "patchSetId": 5
@@ -227,6 +299,30 @@
       "writtenOn": "2022-09-09T15:09:58Z",
       "side": 1,
       "message": "optional, you could use `header_deps.extend(export_header_libs)` here instead.",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 38
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "379540e8_3923b0b5",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-09T18:07:47Z",
+      "side": 1,
+      "message": "Done, your suggestion is cleaner imo",
+      "parentUuid": "45694550_20de3c76",
       "range": {
         "startLine": 145,
         "startChar": 8,
@@ -320,6 +416,30 @@
       "writtenOn": "2022-09-09T15:09:58Z",
       "side": 1,
       "message": "nit: a few places in this test the lines are too long",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 128
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878eac14_c89349db",
+        "filename": "rules/apis/cc_api_contribution_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-09T18:07:47Z",
+      "side": 1,
+      "message": "I have split this into multiple statements to improve readability",
+      "parentUuid": "ce983cdb_41055828",
       "range": {
         "startLine": 78,
         "startChar": 4,
