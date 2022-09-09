@@ -90,6 +90,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17af3c0_dfbfaa21",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-09T20:39:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a5dc03f_d71b5def",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027d8189_035f7027",
@@ -211,6 +229,24 @@
       "side": 1,
       "message": "Sure, they could either:\n\n1. Set TARGET_PRODUCT\u003daosp_arm64  \n2. Unset TARGET_PRODUCT  \n3. `lunch aosp_arm64`\n\n(1) and (2) will break future builds (or have them build something that doesn\u0027t make sense, because they will be using a TARGET_PRODUCT that doesn\u0027t match their other variables).\n\nI think it may be a nice feature to control mixed_droid in a single session apart from one\u0027s normal builds. (I can retain x86_64 for builds i use with `m`, but can run mixed_droid.sh in session to very normal postsubmit)",
       "parentUuid": "c5a9e09c_1bddf1c2",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ee4a25_f697e854",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-09T20:39:11Z",
+      "side": 1,
+      "message": "PTAL. I have updated the scripts after our offline conversation. mixed_{libc,droid}.sh will now fail if TARGET_PRODUCT is missing.\n\nI thus can\u0027t submit this until my separate change to update our CI configuration goes through, but PTAL anyway 😊",
+      "parentUuid": "605cc8f0_6f87a82d",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
