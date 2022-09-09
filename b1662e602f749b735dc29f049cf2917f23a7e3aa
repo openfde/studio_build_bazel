@@ -187,6 +187,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e2a8e24_d51e5bf0",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-09T06:51:10Z",
+      "side": 1,
+      "message": "Thanks Bob, and for the offline clarification as well.\n\nSasha, can you make the requested changes to implement a bp2build converter for the modules in build/soong/licenses/Android.bp, and reference those within the bp2build convert for the license module, instead of the ones in rules_license? Also ensure that the `conditions` property is converted as well.",
+      "parentUuid": "2ee3acee_a2d13aae",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab631b05_fdef7d33",
         "filename": "rules/license/license.bzl",
         "patchSetId": 6
