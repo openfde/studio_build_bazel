@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba2b0970_b3b89abc",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-09T15:20:22Z",
+      "side": 1,
+      "message": "Since this logic is also in prebuilt_file should I move it into a function in prebuilt_file which I load here? and then have tests for it both prebuilt_xml and prebuilt_file (which i am working on adding for a different bug) Or would it be enough to have that testing in just prebuilt_file?",
+      "parentUuid": "f33b932b_46acfe23",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79da1c3b_c22e0ba0",
         "filename": "rules/prebuilt_xml.bzl",
         "patchSetId": 2
