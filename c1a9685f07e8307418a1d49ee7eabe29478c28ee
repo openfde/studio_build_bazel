@@ -123,6 +123,24 @@
       "parentUuid": "4c5761b4_38937e36",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a9e09c_1bddf1c2",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-09T15:51:58Z",
+      "side": 1,
+      "message": "whyd one need to unset? as opposed to just setting it for the command in the commandline?",
+      "parentUuid": "94a5a50f_8c794dc9",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
