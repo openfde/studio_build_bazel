@@ -249,6 +249,24 @@
       "parentUuid": "605cc8f0_6f87a82d",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477e4b6f_c707f4ed",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-09T20:41:17Z",
+      "side": 1,
+      "message": "also why single out only TARGET_PRODUCT in that case?\ne.g. If I have done `lunch armv8-eng` and then I do a `./build/soong/soong_ui.bash --make-mode TARGET_PRODUCT\u003daosp_arm64 droid` I will be building `aosp_arm64-eng` as opposed to",
+      "parentUuid": "605cc8f0_6f87a82d",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

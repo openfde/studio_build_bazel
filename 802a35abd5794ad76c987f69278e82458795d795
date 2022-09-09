@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d932a3_b4f5d415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-09T20:41:17Z",
+      "side": 1,
+      "message": "I wished it were easy to add --bazel-mode and --bazel-mode-dev but I understand it\u0027s non-trivial.",
+      "revId": "802a35abd5794ad76c987f69278e82458795d795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
