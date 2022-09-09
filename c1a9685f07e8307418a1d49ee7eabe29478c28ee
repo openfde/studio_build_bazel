@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bdfde02_e8b46231",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-09T16:22:16Z",
+      "side": 1,
+      "message": "yeah i think -d -p was a bad suggestion on my part. but i made that only because --options arent easily availabe in our shell script i think",
+      "parentUuid": "8a5dc03f_d71b5def",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "027d8189_035f7027",
         "filename": "ci/mixed_droid.sh",
         "patchSetId": 3
