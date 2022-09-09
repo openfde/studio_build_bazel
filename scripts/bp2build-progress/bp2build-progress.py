@@ -91,37 +91,6 @@ _ReportData = collections.namedtuple("_ReportData", [
 ])
 
 
-def combine_report_data(data):
-  ret = _ReportData(
-      input_module=set(),
-      total_deps=set(),
-      unconverted_deps=set(),
-      all_unconverted_modules=collections.defaultdict(set),
-      blocked_modules=collections.defaultdict(dict),
-      dirs_with_unconverted_modules=set(),
-      kind_of_unconverted_modules=set(),
-      converted=set(),
-  )
-  for item in data:
-    ret.input_module.add(item.input_module)
-    ret.total_deps.update(item.total_deps)
-    ret.unconverted_deps.update(item.unconverted_deps)
-    for key, value in item.all_unconverted_modules.items():
-      ret.all_unconverted_modules[key].update(value)
-    for module, blocked in item.blocked_modules.items():
-      if module in ret.blocked_modules and ret.blocked_modules[
-          module] != blocked:
-        diffs = blocked ^ ret.blocked_modules[module]
-        raise Exception(
-            f"Combining: dependencies should match {module} diffs: {diffs}")
-      ret.blocked_modules[module] = blocked
-    ret.dirs_with_unconverted_modules.update(item.dirs_with_unconverted_modules)
-    ret.kind_of_unconverted_modules.update(item.kind_of_unconverted_modules)
-    if len(ret.converted) == 0:
-      ret.converted.update(item.converted)
-  return ret
-
-
 # Generate a dot file containing the transitive closure of the module.
 def generate_dot_file(modules: Dict[_ModuleInfo, Set[_ModuleInfo]],
                       converted: Set[str]):
@@ -152,7 +121,9 @@ digraph mygraph {{
 
 
 # Generate a report for each module in the transitive closure, and the blockers for each module
-def generate_report_data(modules, converted, input_module):
+def generate_report_data(modules: Dict[_ModuleInfo, Set[_ModuleInfo]],
+                         converted: Set[str],
+                         input_modules_names: Set[str]) -> _ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
   blocked_modules = collections.defaultdict(set)
@@ -166,7 +137,7 @@ def generate_report_data(modules, converted, input_module):
 
   input_all_deps = set()
   input_unconverted_deps = set()
-  input_module_info = None
+  input_modules = set()
 
   for module, deps in sorted(modules.items()):
     unconverted_deps = set(
@@ -187,23 +158,18 @@ def generate_report_data(modules, converted, input_module):
     unconverted_count = len(unconverted_deps)
 
     if not module.is_converted(converted):
-      if module in blocked_modules and blocked_modules[
-          module] != unconverted_deps:
-        diffs = unconverted_deps ^ blocked_modules[module]
-        raise Exception(
-            f"Generating: dependencies should match {module} diffs: {diffs}")
-      blocked_modules[module] = unconverted_deps
+      blocked_modules[module].update(unconverted_deps)
       dirs_with_unconverted_modules.add(module.dirname)
       kind_of_unconverted_modules.add(module.kind)
 
-    if module.name == input_module:
-      input_module_info = module
-      input_all_deps = deps
-      input_unconverted_deps = unconverted_deps
+    if module.name in input_modules_names:
+      input_module = _InputModule(module, len(deps), len(unconverted_deps))
+      input_modules.add(input_module)
+      input_all_deps.update(deps)
+      input_unconverted_deps.update(unconverted_deps)
 
   return _ReportData(
-      input_module=_InputModule(input_module_info, len(input_all_deps),
-                                len(input_unconverted_deps)),
+      input_module=input_modules,
       total_deps=input_all_deps,
       unconverted_deps=input_unconverted_deps,
       all_unconverted_modules=all_unconverted_modules,
@@ -291,12 +257,12 @@ def generate_report(report_data):
 def adjacency_list_from_json(
     module_graph: ...,
     ignore_by_name: List[str],
-    top_level_module: str,
+    top_level_modules: List[str],
     collect_transitive_dependencies: bool = True
 ) -> Dict[_ModuleInfo, Set[_ModuleInfo]]:
 
   def filter_by_name(json):
-    return json["Name"] == top_level_module
+    return json["Name"] in top_level_modules
 
   module_adjacency_list = collections.defaultdict(set)
   name_to_info = {}
@@ -334,12 +300,12 @@ def adjacency_list_from_json(
 def adjacency_list_from_queryview_xml(
     module_graph: xml.etree.ElementTree,
     ignore_by_name: List[str],
-    top_level_module: str,
+    top_level_modules: List[str],
     collect_transitive_dependencies: bool = True
 ) -> Dict[_ModuleInfo, Set[_ModuleInfo]]:
 
   def filter_by_name(module):
-    return module.name == top_level_module
+    return module.name in top_level_modules
 
   module_adjacency_list = collections.defaultdict(set)
   name_to_info = {}
@@ -374,7 +340,7 @@ def adjacency_list_from_queryview_xml(
 
 
 def get_module_adjacency_list(
-    top_level_module: str,
+    top_level_modules: List[str],
     use_queryview: bool,
     ignore_by_name: List[str],
     collect_transitive_dependencies: bool = True,
@@ -384,15 +350,14 @@ def get_module_adjacency_list(
   try:
     if use_queryview:
       module_graph = dependency_analysis.get_queryview_module_info(
-          top_level_module, banchan_mode)
+          top_level_modules, banchan_mode)
       module_adjacency_list = adjacency_list_from_queryview_xml(
-          module_graph, ignore_by_name, top_level_module,
+          module_graph, ignore_by_name, top_level_modules,
           collect_transitive_dependencies)
     else:
-      module_graph = dependency_analysis.get_json_module_info(
-          top_level_module, banchan_mode)
+      module_graph = dependency_analysis.get_json_module_info(banchan_mode)
       module_adjacency_list = adjacency_list_from_json(
-          module_graph, ignore_by_name, top_level_module,
+          module_graph, ignore_by_name, top_level_modules,
           collect_transitive_dependencies)
   except subprocess.CalledProcessError as err:
     sys.exit(f"""Error running: '{' '.join(err.cmd)}':"
@@ -444,30 +409,26 @@ def main():
   ignore_by_name = args.ignore_by_name.split(",")
   banchan_mode = args.banchan
 
-  report_infos = []
-  for top_level_module in args.module:
-    module_adjacency_list = get_module_adjacency_list(
-        top_level_module,
-        use_queryview,
-        ignore_by_name,
-        collect_transitive_dependencies=mode != "graph",
-        banchan_mode=banchan_mode)
-    converted = dependency_analysis.get_bp2build_converted_modules()
+  converted = dependency_analysis.get_bp2build_converted_modules()
+  modules = set(args.module)
 
-    if mode == "graph":
-      generate_dot_file(module_adjacency_list, converted)
-    elif mode == "report":
-      report_infos.append(
-          generate_report_data(module_adjacency_list, converted,
-                               top_level_module))
-    else:
-      raise RuntimeError("unknown mode: %s" % mode)
+  module_adjacency_list = get_module_adjacency_list(
+      args.module,
+      use_queryview,
+      ignore_by_name,
+      collect_transitive_dependencies=mode != "graph",
+      banchan_mode=banchan_mode)
 
-  if mode == "report":
-    combined_data = combine_report_data(report_infos)
-    generate_report(combined_data)
+  if mode == "graph":
+    generate_dot_file(module_adjacency_list, converted)
+  elif mode == "report":
+    report_data = generate_report_data(module_adjacency_list, converted,
+                                       modules)
+    generate_report(report_data)
     if args.proto_file:
-      generate_proto(combined_data, args.proto_file)
+      generate_proto(report_data, args.proto_file)
+  else:
+    raise RuntimeError("unknown mode: %s" % mode)
 
 
 if __name__ == "__main__":
