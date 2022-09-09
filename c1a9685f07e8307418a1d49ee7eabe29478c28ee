@@ -159,6 +159,24 @@
       "parentUuid": "94a5a50f_8c794dc9",
       "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605cc8f0_6f87a82d",
+        "filename": "ci/mixed_droid.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-09T15:56:44Z",
+      "side": 1,
+      "message": "Sure, they could either:\n\n1. Set TARGET_PRODUCT\u003daosp_arm64  \n2. Unset TARGET_PRODUCT  \n3. `lunch aosp_arm64`\n\n(1) and (2) will break future builds (or have them build something that doesn\u0027t make sense, because they will be using a TARGET_PRODUCT that doesn\u0027t match their other variables).\n\nI think it may be a nice feature to control mixed_droid in a single session apart from one\u0027s normal builds. (I can retain x86_64 for builds i use with `m`, but can run mixed_droid.sh in session to very normal postsubmit)",
+      "parentUuid": "c5a9e09c_1bddf1c2",
+      "revId": "c1a9685f07e8307418a1d49ee7eabe29478c28ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
