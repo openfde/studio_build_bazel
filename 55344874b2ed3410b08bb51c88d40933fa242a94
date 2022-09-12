@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a336abd3_f7048430",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1889e60a_5d0a8b47",
+      "revId": "55344874b2ed3410b08bb51c88d40933fa242a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2d33c40_735f8bf4",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e6c4cd_ff39ecd8",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d33c40_735f8bf4",
+      "revId": "55344874b2ed3410b08bb51c88d40933fa242a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08ab791c_e2f7ccc8",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-10T01:23:56Z",
       "side": 1,
       "message": "nit: `queries \u003d [f\u0027deps(attr(\"soong_module_name\", \"^{module}$\", //...))\u0027 for module in modules]`.\n\nOptionally this could be inlined into the `.join()` too, in which case the `[]` can be dropped.",
+      "revId": "55344874b2ed3410b08bb51c88d40933fa242a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c463505_55611c97",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ab791c_e2f7ccc8",
       "revId": "55344874b2ed3410b08bb51c88d40933fa242a94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
