@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b798e087_276a5c72",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "Should we just skip any module type with \".go_android/soong\" in it?",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5bda11_74e4a8b2",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "Nit: The functionality might be more obvious if it was named something like `add_created_by_modules_to_converted_set`. And/or add a docstring.",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bfeace_161895ef",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "`modules_by_name \u003d {m.name: m for m in module_adjacency_list.keys()}`",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8344b86_61aebc9f",
+        "filename": "scripts/bp2build-progress/bp2build-progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5a2c51_281833da",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "Could you add a comment explaining why we want to do this? It seems misleading to return the created_by modules as deps, because they are not necessarily deps in the ninja graph, right?",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e311cfe2_c383fa70",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "nit: remove double space",
+      "range": {
+        "startLine": 210,
+        "startChar": 15,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab52f9bd_9558ad01",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-12T18:15:57Z",
+      "side": 1,
+      "message": "Remove, this if statement isn\u0027t necessary.",
+      "revId": "af59b8db9d2587b81666526bc5eb17e1fd0febe9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
