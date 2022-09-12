@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f4789c_dc0ea11c",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4daef65_481ecae7",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11639d8f_9d3f4aec",
@@ -72,6 +96,30 @@
       "writtenOn": "2022-09-12T12:32:57Z",
       "side": 1,
       "message": "also --config\u003dci?",
+      "range": {
+        "startLine": 137,
+        "startChar": 44,
+        "endLine": 137,
+        "endChar": 50
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5fa96d_09043d62",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11639d8f_9d3f4aec",
       "range": {
         "startLine": 137,
         "startChar": 44,
@@ -105,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e181b23b_68524992",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:36:37Z",
+      "side": 1,
+      "message": "I was considering limiting the modules we graph to only apexes, but the bulk of slowness of the graphs is the mainline modules -- instead using a regex now",
+      "parentUuid": "eab155df_4b03096f",
+      "range": {
+        "startLine": 142,
+        "startChar": 67,
+        "endLine": 142,
+        "endChar": 98
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372537a4_65fb93be",
@@ -118,6 +190,30 @@
       "writtenOn": "2022-09-12T12:32:57Z",
       "side": 1,
       "message": "Isn\u0027t there only 2 modules of this kind? Hardcode instead of making another call?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4cd760e_4f20b235",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-12T15:36:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372537a4_65fb93be",
       "range": {
         "startLine": 147,
         "startChar": 0,
