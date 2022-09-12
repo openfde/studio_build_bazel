@@ -16,6 +16,116 @@
       "message": "On my machine, added `time` to the report and got:\n\n```\nreal    2m29.776s\n```\n\ndo we want to limit how many we get graphs for?",
       "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04933fd6_1c7ae76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T12:32:57Z",
+      "side": 1,
+      "message": "That\u0027s not too bad, but I think it\u0027s worth just breaking bp2build-progress this out of this script and into its own build target.",
+      "parentUuid": "184252a6_f9cfeced",
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4daef65_481ecae7",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T12:32:57Z",
+      "side": 1,
+      "message": "the awk version may be clearer here:\n\n```\ntools/bazel query --config\u003dqueryview //... --output\u003dxml | \\\n  awk -F\u0027\"\u0027 \u0027$2 ~ /soong_module_name/ { print $4 }\u0027| \\\n  sort -u\n```\n   \nPrint the 4th element (delimited by \") for lines where the 2nd element contains \"soong_module_name\".",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11639d8f_9d3f4aec",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T12:32:57Z",
+      "side": 1,
+      "message": "also --config\u003dci?",
+      "range": {
+        "startLine": 137,
+        "startChar": 44,
+        "endLine": 137,
+        "endChar": 50
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab155df_4b03096f",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T12:32:57Z",
+      "side": 1,
+      "message": "The multiple queries can be unioned together to avoid multiple bazel calls.",
+      "range": {
+        "startLine": 142,
+        "startChar": 67,
+        "endLine": 142,
+        "endChar": 98
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372537a4_65fb93be",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T12:32:57Z",
+      "side": 1,
+      "message": "Isn\u0027t there only 2 modules of this kind? Hardcode instead of making another call?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "0849511bc293f2d27adf0e682e2a6c67f0c15b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
