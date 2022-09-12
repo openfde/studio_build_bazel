@@ -94,6 +94,30 @@
       },
       "revId": "7be19f51d0d37fe63e6d113db8e6e7c9f0445f1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d0fc63_0319b03a",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-12T05:20:30Z",
+      "side": 1,
+      "message": "The Soong counterpart doesn\u0027t specify these, so the golden aab\u0027s BundleConfig will differ. I\u0027ll just submit this change for the loop simplification.",
+      "parentUuid": "fb01c974_6ea80f83",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 14
+      },
+      "revId": "7be19f51d0d37fe63e6d113db8e6e7c9f0445f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
