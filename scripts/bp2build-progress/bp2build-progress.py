@@ -47,6 +47,14 @@ import bp2build_pb2
 import dependency_analysis
 
 
+_KINDS_TO_SKIP_IN_REPORTING = frozenset({
+    "hidl_interface.go_android/soong/hidl.hidlGenFactory__loadHookModule",  # implementation detail of hidl_interface
+    "hidl_package_root",  # not being converted, contents converted as part of hidl_interface
+    "aidl_interface.go_android/soong/aidl.wrapLibraryFactory.func1__topDownMutatorModule", # implementation detail of aidl_interface
+    "aidl_gen_rule.go_android/soong/aidl.aidlGenFactory__loadHookModule", # implementation detail of aidl_interface
+})
+
+
 @dataclasses.dataclass(frozen=True, order=True)
 class _ModuleInfo:
   name: str
@@ -64,6 +72,11 @@ class _ModuleInfo:
     if self.created_by:
       return self.created_by in converted
     return False
+
+  def is_converted_or_skipped(self, converted: Set[str]):
+    if self.kind in _KINDS_TO_SKIP_IN_REPORTING:
+      return True
+    return self.is_converted(converted)
 
 
 @dataclasses.dataclass(frozen=True, order=True)
@@ -170,7 +183,7 @@ def generate_report_data(modules, converted, input_module):
 
   for module, deps in sorted(modules.items()):
     unconverted_deps = set(
-        dep.name for dep in deps if not dep.is_converted(converted))
+        dep.name for dep in deps if not dep.is_converted_or_skipped(converted))
 
     # replace deps count with transitive deps rather than direct deps count
     module = _ModuleInfo(
@@ -186,7 +199,7 @@ def generate_report_data(modules, converted, input_module):
 
     unconverted_count = len(unconverted_deps)
 
-    if not module.is_converted(converted):
+    if not module.is_converted_or_skipped(converted):
       if module in blocked_modules and blocked_modules[
           module] != unconverted_deps:
         diffs = unconverted_deps ^ blocked_modules[module]
