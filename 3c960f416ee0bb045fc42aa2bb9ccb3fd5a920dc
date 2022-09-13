@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b14211_65935f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-13T22:54:13Z",
+      "side": 1,
+      "message": "\"--bazel-mod and --bazel-mod-prod\" in the CL commit: s/mod/mode/\n\nFYI this is just first wave of comments in the first few minutes of looking at this, I\u0027ll take a deeper look tomorrow.",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234c8795_c1d0bec0",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-13T22:54:13Z",
+      "side": 1,
+      "message": "Please add a file-level doc (either docstring or comment) for this file. Doesn\u0027t have to be much.",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66f63270_6603f097",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-13T22:54:13Z",
+      "side": 1,
+      "message": "Rephrase. Might I recommend:\n\n\"If this file is present relative to a directory D, that directory D is the root of the Android source tree.\"",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f45a246_fba2bb63",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-13T22:54:13Z",
+      "side": 1,
+      "message": "Nit: add the space to the above string constants (when you first define cmd) instead",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1ce324_beda3bf3",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-13T22:54:13Z",
+      "side": 1,
+      "message": "Improve the usage description",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
