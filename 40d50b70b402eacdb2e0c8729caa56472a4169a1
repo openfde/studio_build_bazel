@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e897b8eb_d6ee361e",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Please add a test that confirms that the resulting provider contains the output files. See Alex\u0027s [suffix work](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_binary_test.bzl;l\u003d183) for an example similar to your use case.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f57a918b_ca79f7b0",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Please name the file `\u003crule_filename\u003e_test.bzl`. In this case, `rscript_to_cpp_test.bzl`. Alternatively, you could rename the rule file `rscript.bzl`. Either one works for me.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a567e8_a59b5f27",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "I\u0027ll leave this one to your discretion, but I would consider separating out a test for the parts of the command line that vary based on config and a test that handles the rest of the command line.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf0e386_fbe63618",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Relying on the order of the arguments in the test results in brittle tests. For arguments (like this one) that are set to a value, use [get_arg_value](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/test_common/args.bzl;l\u003d17). For boolean flag args, just check that they are present somewhere in the list.\n\nExample of the former:\n```\nasserts.equals(env, get_arg_value(args, \"-o\"), \u003cexpected_value\u003e, \u003cfailure_message\u003e)\n```\n\nExample of the latter:\n```\nasserts.true(env, \"-reflect-c++\" in args, \u003cfailure_message\u003e)\n```",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3298d48b_cc231ce3",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Please follow 80 character line length limit throughout.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca26804_e1d4f2c6",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "I think what you\u0027ve done with `indx` is clever here, but in general it can be kind of confusing to use a more or less global variable for different purposes like this. In this case, it also means that you\u0027ve got iteration happening on the same variable on multiple layers of abstraction, which compounds confusion. I like the thought process, but I would encourage a more declarative approach. This is especially true in tests, where a bit more verbosity is often encouraged if it leads to easier to read tests. Tests should read like a description of what the code under test is doing...They are often used as a source of information about behavior.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c554b30_6b42d13e",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Failure messages should be a full statement. For example: \"User defined flags did not match expected\"",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8675c4a8_b6f16d78",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "This is pretty hard to read and I think is likely to be brittle. However, `get_arg_value` will not work here. If I\u0027m not mistaken, `-I` is a repeated flag right? I would love to see a utility in `test_common/args.bzl` that returns a list of all values of a repeated flag...There are already cases in the near future that will need this logic.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96ef655_c8b9d45f",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "I would hard code the expected inputs, rather than pulling them out of the `inputs` data structure like this. Test them one at a time on separate lines, rather than as a whole list at once.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf15b416_baa847cd",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "You don\u0027t need this (in any of the copies of this test)...You can just reference `USER_FLAGS` directly. These attributes should only be used when their values will vary across tests...i.e., when you have several tests with the exact same implementation that vary only by a particular value or set of values.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd2e28e_9a83e9e6",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "I would separate this into a test for inputs and a test for outputs.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3fa139_dcf1814c",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Should be named `_\u003crule_name\u003e_impl`. In this case, `_rscript_to_cpp_impl`.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bfb9102_550bdd9a",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Looks like this should be suffixed with `rs/` based on https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/rs.go;l\u003d92",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0cb90a_ce0ea4a6",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T20:39:49Z",
+      "side": 1,
+      "message": "Did you mean to leave this print?",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
