@@ -139,6 +139,7 @@ def cc_sysprop_library_shared(
 
     cc_library_shared(
         name = name,
+        srcs = [":" + sysprop_gen_name],
         min_sdk_version = min_sdk_version,
         deps = sysprop_deps + [sysprop_gen_name],
         dynamic_deps = sysprop_dynamic_deps,
@@ -153,6 +154,7 @@ def cc_sysprop_library_static(
     sysprop_gen_name = _cc_gen_sysprop_common(name, dep)
     cc_library_static(
         name = name,
+        srcs = [":" + sysprop_gen_name],
         min_sdk_version = min_sdk_version,
         deps = sysprop_deps + [sysprop_gen_name],
         dynamic_deps = sysprop_dynamic_deps,
