@@ -16,6 +16,24 @@
       "message": "This pattern is used in [cc_proto_library](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_proto.bzl;l\u003d137?q\u003dcc_proto_library), [cc_aidl_library](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_aidl_library.bzl;l\u003d41), and [cc_hidl_library](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_hidl_library.bzl;l\u003d111).",
       "revId": "f3ea4a997b6be8c5b164896a85ccac07051e277c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f278cca_d1294935",
+        "filename": "rules/cc/cc_sysprop_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-13T17:22:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "786385f8_ab1c47b8",
+      "revId": "f3ea4a997b6be8c5b164896a85ccac07051e277c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
