@@ -227,6 +227,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9ff79d_390ae1b8",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-14T21:50:16Z",
+      "side": 1,
+      "message": "Now all SPDX and legacy license_kinds are mapped to the labels in the //build/soong/licenses package.",
+      "parentUuid": "5e2a8e24_d51e5bf0",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab631b05_fdef7d33",
@@ -258,6 +276,24 @@
       "side": 1,
       "message": "+1 that makes sense to me.",
       "parentUuid": "ab631b05_fdef7d33",
+      "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31939808_2d0d6130",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-14T21:50:16Z",
+      "side": 1,
+      "message": "The license kinds are now mapped to the labels in the //build/soong/licenses package.",
+      "parentUuid": "8af4342c_a27b5082",
       "revId": "b1662e602f749b735dc29f049cf2917f23a7e3aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
