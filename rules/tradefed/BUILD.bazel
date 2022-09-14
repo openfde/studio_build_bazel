@@ -1,0 +1,5 @@
+exports_files(
+    [   'config_cc_host.tpl',
+        'config_cc.tpl',
+    ]
+)
