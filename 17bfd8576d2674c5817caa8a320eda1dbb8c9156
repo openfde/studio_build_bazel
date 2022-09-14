@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8794c5a6_abbdcb20",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-14T05:09:51Z",
+      "side": 1,
+      "message": "Yes and yes. Added comments.",
+      "parentUuid": "478d30b2_9861bf38",
+      "revId": "17bfd8576d2674c5817caa8a320eda1dbb8c9156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab93e681_e686dbb9",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-13T17:01:42Z",
       "side": 1,
       "message": "I beleive if you just remove the `+` you can keep `% version` after the second string. That at least works in python:\n\n```\n\u003e\u003e\u003e (\"Unknown sdk version: %s, could not be parsed as \"\n...  \"an integer and/or is not a recognized codename\" % 5)\n\u0027Unknown sdk version: 5, could not be parsed as an integer and/or is not a recognized codename\u0027\n```",
+      "revId": "17bfd8576d2674c5817caa8a320eda1dbb8c9156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b0af34_2c0f042a",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-14T05:09:51Z",
+      "side": 1,
+      "message": "implicit string concatenation is not allowed in Starlark: b/1400179 and b/7611601",
+      "parentUuid": "ab93e681_e686dbb9",
       "revId": "17bfd8576d2674c5817caa8a320eda1dbb8c9156",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
