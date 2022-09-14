@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9714e4b5_8f916df9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "This is a really great CL. I\u0027m finding it much easier to read, and I anticipate it will be a lot easier to extend. Thanks for rewriting this! ",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "234c8795_c1d0bec0",
@@ -54,6 +71,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da9d9a0b_d8e2cd7a",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "Brief comment?\n`# Function decorator to log the runtime of the decorated function`",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23e9149_0a3485f9",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "Optional: Do we want a slightly more descriptive name here, perhaps a name that varies by CUJ? Or is the output clear enough to know what\u0027s being timed?\n\nIs fn_name actually useful, then?\nMaybe we can base the name off of the wrapped function name?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f45a246_fba2bb63",
         "filename": "ci/incremental_build.py",
         "patchSetId": 3
@@ -71,6 +122,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe020af0_adb5aae8",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "Do we want to include the `env` map in the `cmd` output? For easier debugging...",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c343049_5f7d9116",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "super nit: `# TODO(usta):` format. Just a good habit for consistency",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809ba16b_0a4c5547",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "when envsetup.sh* needn\u0027t be sourced",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2e7fe7_31cb983d",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "This is slightly inconsistent with `touch` as a CUJ. Perhaps it should take the Path param, like `touch` does?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b209d5d1_2d87d310",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "nit: I might find this slightly more readable if we specify the parameter names here (`do_hook` and `undo_hook`, specifically)",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3378809c_1761d8c3",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "Hmm, I notice this CUJ actually creates a new directory, as well as creating an unreferenced c header file. I wonder if there\u0027s a difference?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "971307d0_1b9bff49",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "This seems a little overkill, as we\u0027re only doing this in one place. Can we just call {cuj_list.splitlines()} below?   (Frankly, I\u0027m not sure if this works as intended without trying it myself)",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d1ce324_beda3bf3",
         "filename": "ci/incremental_build.py",
         "patchSetId": 3
@@ -82,6 +252,74 @@
       "writtenOn": "2022-09-13T22:54:13Z",
       "side": 1,
       "message": "Improve the usage description",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d233369_5dd3f895",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "nit: `--repeat\u003d1` makes it seem like the function will run twice. Perhaps rename this?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9c9170_a6b17752",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "I can\u0027t find a good place to get these constants. You can probably kill the comment :)",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd0c6572_bacdce65",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "`-l` or `--log` is generally used for toggling logging on/off, or specifying a log file. Perhaps we want `-v` or `--verbosity` ?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceba901f_37502cd4",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-14T15:15:54Z",
+      "side": 1,
+      "message": "Isn\u0027t this what validate_int_in_range does?",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
