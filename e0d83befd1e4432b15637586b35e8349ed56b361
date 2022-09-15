@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125f000c_9705d305",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-09-15T15:06:25Z",
+      "side": 1,
+      "message": "These functions are unused. I don\u0027t think we need them.",
+      "revId": "e0d83befd1e4432b15637586b35e8349ed56b361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
