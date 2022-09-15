@@ -16,6 +16,24 @@
       "message": "These functions are unused. I don\u0027t think we need them.",
       "revId": "e0d83befd1e4432b15637586b35e8349ed56b361",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35cd8d6b_e100cd51",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-15T15:12:20Z",
+      "side": 1,
+      "message": "Unfortunately, the unit testing framework requires the declaration of such a function. Otherwise, yes, I would\u0027ve preferred to just go with the parameterization directly.",
+      "parentUuid": "125f000c_9705d305",
+      "revId": "e0d83befd1e4432b15637586b35e8349ed56b361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
