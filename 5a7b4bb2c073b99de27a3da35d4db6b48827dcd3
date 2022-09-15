@@ -16,6 +16,24 @@
       "message": "Is every kind of license in a single flat BUILD file? This puts legacy_notice in the same places as the real SPDX licenses. The only way to disambiguate is by the name.\n\nI think you are going to head off semantic confusion some time in the future if you adopt a little better namespacing of the license id\u0027s.  That is, keep SPDX known licenses in an SPDX space, legacy ones in another, and strange and special licenses, which might be private from a hardware vendor in another. So my suggestion is that you want //build/soong/licenses/spdx: //build/soong/license/legacy: and //build/soong/licenses/special:.\n\nBut... I\u0027m guessing that ship sailed a long time ago and //build/soong/licenses exists and is popupulated already. So I\u0027ll give a +1 now, and you can think about it later on.",
       "revId": "5a7b4bb2c073b99de27a3da35d4db6b48827dcd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1396aa_89ebcb39",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-09-15T12:44:17Z",
+      "side": 1,
+      "message": "The plan is to delete all of them with the possible exceptions of legacy_unencumbered and legacy_proprietary making the issue of namespaces moot.",
+      "parentUuid": "56b728da_6dc55ec9",
+      "revId": "5a7b4bb2c073b99de27a3da35d4db6b48827dcd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
