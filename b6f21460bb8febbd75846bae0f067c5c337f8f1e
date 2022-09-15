@@ -95,6 +95,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17aa2f5a_d4bc4ed1",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-15T20:09:26Z",
+      "side": 1,
+      "message": "nit: Might be nice to add a mnemonic labeling this, like \"XMLValidation\"",
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f33b932b_46acfe23",
         "filename": "rules/prebuilt_xml.bzl",
         "patchSetId": 2
