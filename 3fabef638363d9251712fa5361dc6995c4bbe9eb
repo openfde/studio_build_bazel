@@ -33,6 +33,29 @@
       "message": "Joe suggested to move Liz and Yu to reviewers",
       "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8dba416_f7241632",
+        "filename": "rules/apis/api_domain.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-16T18:58:33Z",
+      "side": 1,
+      "message": "just curious: this has to be sorted? also if there is no match from cc[CcApiContributionInfo].api_surfaces it will still write a file with empty cc_libraries?",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
