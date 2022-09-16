@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d24d7c_e75a9983",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:43:54Z",
+      "side": 1,
+      "message": "It looks like some args are missing: https://cs.android.com/android/platform/superproject/+/master:build/make/core/check_elf_file.mk;drc\u003d751a987bccc252b5b8855124d8a37cb660ead463",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471016f5_0ead96aa",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:43:54Z",
+      "side": 1,
+      "message": "why are we providing this given that we\u0027ve acted on it already?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbebb50_24767fe1",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:43:54Z",
+      "side": 1,
+      "message": "https://bazel.build/extending/rules#validation_actions\n\nValidation actions have to be part of the Validtions Output Group: https://bazel.build/extending/rules#using_the_validations_output_group to ever be run",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4698396_0f1d0941",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:43:54Z",
+      "side": 1,
+      "message": "Please add a unit test related to the validation actions truly being validation actions",
+      "range": {
+        "startLine": 18,
+        "startChar": 45,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d215990_b4325aaf",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:43:54Z",
+      "side": 1,
+      "message": "common_strip_attrs also includes: `keep_symbols`, `keep_symbols_and_debug_frame`, and `keep_symbols_list` that have no coverage in this testing",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
