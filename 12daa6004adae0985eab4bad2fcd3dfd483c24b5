@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ce3243_9f50d697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-16T22:29:30Z",
+      "side": 1,
+      "message": "People will need to set use_version_lib and also explicitly provide libbuildversion in the build file after soong is gone, I am ok with it though.",
+      "revId": "12daa6004adae0985eab4bad2fcd3dfd483c24b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
