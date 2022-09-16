@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3876a4ca_a5717a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "Thanks Kevin! Initial pass, general architectural and starlark comments..",
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6c541d_8008f838",
+        "filename": "rules/tradefed/config_cc_host.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "Is there a reason why we can\u0027t depend on //:build/make/core/native_host_test_config_template.xml and //:build/make/core/native_test_config_template.xml and avoid these dupe files?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaab5caf_c2f8d00d",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "can this be inferred from the test label?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21017257_737917de",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "can this be inferred from the test dep?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50e3834_ab58c7bc",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "add `providers \u003d [CcInfo]` to ensure that (at least) only rules that provide CcInfo can be used as the test dep here",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7816ee8_2a0900d8",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "use skylib\u0027s dicts.add instead: https://cs.android.com/android/platform/superproject/+/master:external/bazel-skylib/lib/dicts.bzl;l\u003d41-43;drc\u003daeefb6531aa30f678f0d8d40c6b5bf095408cdb5",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201a6281_d6866f44",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "I was expecting the runfiles from the `ctx.attr.test` cc_test dep to be merged here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba30272a_1f7277d6",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "Could you flatten the tradefed_test_config_impl function into this rule, so the final dep graph would just be a tradefed_deviceless_test -\u003e cc_test? Seems odd to have a \"2-in-1\" rule impl.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a38f86_10b8e4e1",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "Can you please write analysis tests for new rules? There are a number of examples in https://cs.android.com/search?q\u003d%22analysistest.make%22%20f:build%2Fbazel\u0026sq\u003d\n\nYou can run them with `b test //build/bazel/rules/...`",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a24313_2030e64e",
+        "filename": "rules/tradefed/tradefed_test_config.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "attr.string() can take a `values` param so you don\u0027t need the checks at line 47 or _allowed_types.\n\nhttps://bazel.build/rules/lib/attr#string",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a0d53e_b1e828e9",
+        "filename": "rules/tradefed/tradefed_test_config.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T07:47:03Z",
+      "side": 1,
+      "message": "Why does it need to be its own rule given the function impl is already part of tradefed_deviceless_test? Shouldn\u0027t the config file generation be an implementation detail of the tradefed_deviceless_test rule?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
