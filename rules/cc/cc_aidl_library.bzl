@@ -17,7 +17,7 @@ limitations under the License.
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_aidl_code_gen.bzl", "cc_aidl_code_gen")
 
-def cc_aidl_library(name, deps = [], **kwargs):
+def cc_aidl_library(name, deps = [], dynamic_deps = [], **kwargs):
     """
     Generate AIDL stub code for C++ and wrap it in a cc_library_static target
 
@@ -47,7 +47,7 @@ def cc_aidl_library(name, deps = [], **kwargs):
         implementation_deps = [
             "//frameworks/native/libs/binder:libbinder_headers",
         ],
+        dynamic_deps = dynamic_deps,
         deps = [aidl_code_gen],
-        # dynamic_deps = dynamic_deps,
         **kwargs
     )
