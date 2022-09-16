@@ -64,10 +64,15 @@ TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
 # Iterate over various products supported in the platform build.
 ###########
 
-product_prefix="aosp_"
-for arch in arm arm64 x86 x86_64; do
+PRODUCTS=(
+  aosp_arm
+  aosp_arm64
+  aosp_x86
+  aosp_x86_64
+  aosp_cf_arm64_phone-userdebug
+)
+for product in "${PRODUCTS[@]}"; do
   # Re-run product config and bp2build for every TARGET_PRODUCT.
-  product=${product_prefix}${arch}
   "${AOSP_ROOT}/build/soong/soong_ui.bash" --make-mode BP2BUILD_VERBOSE=1 TARGET_PRODUCT=${product} --skip-soong-tests bp2build dist
   # Remove the ninja_build output marker file to communicate to buildbot that this is not a regular Ninja build, and its
   # output should not be parsed as such.
@@ -96,6 +101,8 @@ for arch in arm arm64 x86 x86_64; do
   # 2. Test every target that is compatible with an android target platform (e.g. analysis_tests, sh_tests, diff_tests).
   tools/bazel ${STARTUP_FLAGS[@]} test ${FLAGS} --build_tests_only --config=android -k -- ${TEST_TARGETS}
   # 3. Dist mainline modules.
+  # TODO(b/245830103): Mainline module builds should use module_* products.
+  arch=$(${AOSP_ROOT}/build/soong/soong_ui.bash --dumpvar-mode TARGET_ARCH)
   tools/bazel ${STARTUP_FLAGS[@]} run //build/bazel/ci/dist:mainline_modules ${FLAGS} --config=android -- --dist_dir="${DIST_DIR}/mainline_modules_${arch}"
 done
 
