@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174c485c_4adce8a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-16T02:23:22Z",
+      "side": 1,
+      "message": "on ab/aosp-master-bazel, this change reduced the bp2build-incremental wall time from ~36 mins to ~14 mins.\n\n(ab/9051540 -\u003e ab/9051687)",
+      "revId": "810dfb4bfc0aeec1be3df0a529226937fe671a35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
