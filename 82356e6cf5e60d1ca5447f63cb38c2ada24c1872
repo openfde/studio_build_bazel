@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b767e6b2_779d60f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-16T15:02:12Z",
+      "side": 1,
+      "message": "Making changes in response to feedback. Checking with some verification and clarification questions.",
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d24d7c_e75a9983",
@@ -37,6 +54,30 @@
       "writtenOn": "2022-09-16T12:43:54Z",
       "side": 1,
       "message": "why are we providing this given that we\u0027ve acted on it already?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93aed1b1_e6cf7a64",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-16T15:02:12Z",
+      "side": 1,
+      "message": "I was providing it so that client code could see whether checking had been set or not. It\u0027s to mirror what\u0027s being exposed Soong-side in `bazelPrebuiltBinaryAttributes`. But that symmetry is mistaken, as you point out that we\u0027re dealing with the validation in Bazel, and it\u0027s response need not expose this detail. I thus take it I should just remove `check_elf_file` from the cquery and `PrebuiltBinaryInfo`. Yes? (Making sure I\u0027ve interpreted correctly.)",
+      "parentUuid": "471016f5_0ead96aa",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -106,6 +147,30 @@
       "writtenOn": "2022-09-16T12:43:54Z",
       "side": 1,
       "message": "common_strip_attrs also includes: `keep_symbols`, `keep_symbols_and_debug_frame`, and `keep_symbols_list` that have no coverage in this testing",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc5bcbb_f835112c",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-16T15:02:12Z",
+      "side": 1,
+      "message": "I was only setting `none` and `all` to trigger whether stripping was done or not. I wasn\u0027t thinking to test all of `strip_attrs` as part of the `CcPrebuiltBinaryInfo` work. But as I\u0027m adding a new unit test file, I\u0027m guessing ¿you mean for completeness of the new file itself I should cover all the strip cases as well? I ask only because the same underlying functionality is covered in the test cases for `cc_binary`, though that\u0027s ofc its own separate rule.",
+      "parentUuid": "9d215990_b4325aaf",
       "range": {
         "startLine": 76,
         "startChar": 0,
