@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0e89e2_845f0333",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T18:30:30Z",
+      "side": 1,
+      "message": "note: stripping only happens for non-host architectures for prebuilt binaries in Soong: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/prebuilt.go;l\u003d645;drc\u003d329a03196fa6e49f7d04e2e3a18a9a08c9f215aa",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "7bcea8088f5457f49dc04c583cb2c830cf4212ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

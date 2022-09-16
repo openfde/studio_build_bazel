@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf229414_eaaef543",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T18:30:30Z",
+      "side": 1,
+      "message": "\u003e I was providing it so that client code could see whether checking had been set or not. It\u0027s to mirror what\u0027s being exposed Soong-side in `bazelPrebuiltBinaryAttributes`. \n\nI\u0027m not sure what you mean by `It\u0027s to mirror what\u0027s being exposed Soong-side in `bazelPrebuiltBinaryAttributes`. ` Can you clarify?\n\n\u003e But that symmetry is mistaken, as you point out that we\u0027re dealing with the validation in Bazel, and it\u0027s response need not expose this detail. I thus take it I should just remove `check_elf_file` from the cquery and `PrebuiltBinaryInfo`. Yes? (Making sure I\u0027ve interpreted correctly.)\n\nThe providers should only be used to communicate information that is needed downstream, given that we will have run `check_elf_file` here, nothing downstream needs to know about it. So yes, we should remove `check_elf_file` from `PrebuiltBinaryInfo`. We should also consider whether we need a separate provider for the output file which is also provided by DefaultInfo.",
+      "parentUuid": "93aed1b1_e6cf7a64",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bbebb50_24767fe1",
         "filename": "rules/cc/cc_prebuilt_binary.bzl",
         "patchSetId": 8
@@ -195,6 +219,30 @@
       "side": 1,
       "message": "I was only setting `none` and `all` to trigger whether stripping was done or not. I wasn\u0027t thinking to test all of `strip_attrs` as part of the `CcPrebuiltBinaryInfo` work. But as I\u0027m adding a new unit test file, I\u0027m guessing ¿you mean for completeness of the new file itself I should cover all the strip cases as well? I ask only because the same underlying functionality is covered in the test cases for `cc_binary`, though that\u0027s ofc its own separate rule.",
       "parentUuid": "9d215990_b4325aaf",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "82356e6cf5e60d1ca5447f63cb38c2ada24c1872",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "770e625c_beee2cfe",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T18:30:30Z",
+      "side": 1,
+      "message": "Given that we don\u0027t have unit testing coverage of `stripped_impl` directly, only `stripped_binary`, it\u0027d be preferable to test all potential configurations.",
+      "parentUuid": "4fc5bcbb_f835112c",
       "range": {
         "startLine": 76,
         "startChar": 0,
