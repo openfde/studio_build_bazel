@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13b1904_2917e2cf",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:50:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af57f436_7a23aa1e",
+      "range": {
+        "startLine": 50,
+        "startChar": 27,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12c40cd_2a5a5311",
@@ -393,6 +417,30 @@
       "writtenOn": "2022-09-09T15:09:58Z",
       "side": 1,
       "message": "depset may also be useful here as transitive is a list of depsets, which may let you simplify",
+      "range": {
+        "startLine": 166,
+        "startChar": 14,
+        "endLine": 166,
+        "endChar": 111
+      },
+      "revId": "b6fa4fcee16dd881d78d6d3baf5e496d753f33de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2135cb0_84f3f613",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-16T12:50:28Z",
+      "side": 1,
+      "message": "irrelevant.",
+      "parentUuid": "7db5b32f_2101a721",
       "range": {
         "startLine": 166,
         "startChar": 14,
