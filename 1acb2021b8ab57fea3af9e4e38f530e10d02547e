@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b8b653_ad060504",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-16T17:57:43Z",
+      "side": 1,
+      "message": "Maybe we can do it this time, but in general, it seems infeasible add every product that has issues to this loop. We\u0027d be building the whole tree hundreds of times if we did it for every product. Should we make a separate test that just does whole-tree analysis but not execution for all products?",
+      "revId": "1acb2021b8ab57fea3af9e4e38f530e10d02547e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca723461_d3d52fcd",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-16T17:57:43Z",
+      "side": 1,
+      "message": "We don\u0027t need b/245830103 to be completed to do this. Since we\u0027re already lunching the products, we\u0027d just need to change aosp_arm to module_arm or whatever it\u0027s called in the PRODUCTS list above.\n\nAlso, some mainline modules will be disted twice now that cuttlefish is in the PRODUCTS list. Consider making a separate loop after this one that just does the disting of mainline modules",
+      "revId": "1acb2021b8ab57fea3af9e4e38f530e10d02547e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
