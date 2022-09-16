@@ -1,0 +1,6 @@
+python_binary_host {
+	name: "grpc_test_cole",
+	main: "main.py",
+	srcs: ["main.py"],
+    libs: ["py-grpc"],
+}
