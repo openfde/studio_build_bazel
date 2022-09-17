@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "47a08d25_2b897d17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d870e6_aa8b6547",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3876a4ca_a5717a8d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "838af38f_587338c8",
+        "filename": "rules/tradefed/config_cc_host.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "yeah I think we could.\nI need to figure out how to add this line to //build/make/core/ BUILD file there to make those files available to this rule:\n```\nexports_files(\n    glob([\"*.xml\"]),\n)\n```\nI\u0027ll likely follow up with this in another CL if that works.",
+      "parentUuid": "5e6c541d_8008f838",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaab5caf_c2f8d00d",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 4
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-16T07:47:03Z",
       "side": 1,
       "message": "can this be inferred from the test label?",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d3b8cb_3133be11",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "not sure it can yet; I\u0027m seeing things like this generated in atest bazel mode.\n\n```\ntradefed_deviceless_test(\n    name \u003d \"adb_test_host\",\n    module_name \u003d \"adb_test\",\n    test \u003d \"//packages/modules/adb:adb_test\",\n)\ntradefed_deviceless_test(\n    name \u003d \"fastdeploy_test_host\",\n    module_name \u003d \"fastdeploy_test\",\n    test \u003d \"//packages/modules/adb:fastdeploy_test\",\n)\n```",
+      "parentUuid": "aaab5caf_c2f8d00d",
       "range": {
         "startLine": 24,
         "startChar": 4,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca2dedd0_a7911a5a",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "yeah possibly from a mix of provider type and if its a deviceless vs host driven vs. device driven test.\nI\u0027ll follow up on this as I fill in the tradefed rule more if that works.",
+      "parentUuid": "21017257_737917de",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b50e3834_ab58c7bc",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 4
@@ -123,6 +219,30 @@
       "writtenOn": "2022-09-16T07:47:03Z",
       "side": 1,
       "message": "add `providers \u003d [CcInfo]` to ensure that (at least) only rules that provide CcInfo can be used as the test dep here",
+      "range": {
+        "startLine": 26,
+        "startChar": 12,
+        "endLine": 26,
+        "endChar": 25
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81833d47_1f8574cb",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50e3834_ab58c7bc",
       "range": {
         "startLine": 26,
         "startChar": 12,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28046b51_040492ad",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7816ee8_2a0900d8",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "201a6281_d6866f44",
@@ -169,6 +313,30 @@
       "writtenOn": "2022-09-16T07:47:03Z",
       "side": 1,
       "message": "I was expecting the runfiles from the `ctx.attr.test` cc_test dep to be merged here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 15,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25548e6f_0fa50dea",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201a6281_d6866f44",
       "range": {
         "startLine": 59,
         "startChar": 15,
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7653b495_07019a5e",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba30272a_1f7277d6",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 55
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a38f86_10b8e4e1",
@@ -215,6 +407,30 @@
       "writtenOn": "2022-09-16T07:47:03Z",
       "side": 1,
       "message": "Can you please write analysis tests for new rules? There are a number of examples in https://cs.android.com/search?q\u003d%22analysistest.make%22%20f:build%2Fbazel\u0026sq\u003d\n\nYou can run them with `b test //build/bazel/rules/...`",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 24
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f121c21_ca0d6da5",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a38f86_10b8e4e1",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796e6c40_1d78559a",
+        "filename": "rules/tradefed/tradefed_test_config.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a24313_2030e64e",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a0d53e_b1e828e9",
@@ -261,6 +501,30 @@
       "writtenOn": "2022-09-16T07:47:03Z",
       "side": 1,
       "message": "Why does it need to be its own rule given the function impl is already part of tradefed_deviceless_test? Shouldn\u0027t the config file generation be an implementation detail of the tradefed_deviceless_test rule?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c182692_00bdcdbb",
+        "filename": "rules/tradefed/tradefed_test_config.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-09-17T07:56:52Z",
+      "side": 1,
+      "message": "good point; made the config generation a function",
+      "parentUuid": "29a0d53e_b1e828e9",
       "range": {
         "startLine": 64,
         "startChar": 0,
