@@ -19,10 +19,12 @@ limitations under the License.
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 
 # Keep this consistent with soong/cc/strip.go#NeedsStrip.
-def needs_strip(attrs):
+def needs_strip(ctx):
+    attrs = ctx.attr
     force_disable = attrs.none
+    default_enable = ctx.target_platform_has_constraint(attrs._android_constraint[platform_common.ConstraintValueInfo])
     force_enable = attrs.all or attrs.keep_symbols or attrs.keep_symbols_and_debug_frame or attrs.keep_symbols_list
-    return force_enable and not force_disable
+    return (default_enable or force_enable) and not force_disable
 
 # Keep this consistent with soong/cc/strip.go#strip and soong/cc/builder.go#transformStrip.
 def get_strip_args(attrs):
@@ -46,7 +48,7 @@ def get_strip_args(attrs):
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/builder.go;l=131-146;drc=master
 def _stripped_impl(ctx, prefix = "", suffix = "", extension = ""):
     out_file = ctx.actions.declare_file(prefix + ctx.attr.name + suffix + extension)
-    if not needs_strip(ctx.attr):
+    if not needs_strip(ctx):
         ctx.actions.symlink(
             output = out_file,
             target_file = ctx.files.src[0],
@@ -135,6 +137,9 @@ common_attrs = {
     "_cc_toolchain": attr.label(
         default = Label("@local_config_cc//:toolchain"),
         providers = [cc_common.CcToolchainInfo],
+    ),
+    "_android_constraint": attr.label(
+        default = Label("//build/bazel/platforms/os:android"),
     ),
 }
 
