@@ -16,6 +16,24 @@
       "message": "There is no need to revert. Please take a look at go/aog/2219364, it fixes the failure.",
       "revId": "04a0988c8fdb77826b1bcaac6b4e5e74b92d3f2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46486b2_21d4843f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-19T00:44:13Z",
+      "side": 1,
+      "message": "OK, I will hold off if you verify go/aog/2219364 fixes the failure. I\u0027ve commented in that CL the test you need to run.\n\nIn the future, please don\u0027t submit such large changes at the end of the day on Friday. If I was able to notice the breakage during normal work hours (or able to quickly grok the scope of your changes), I would\u0027ve sooner reached out to you for a fixforward than made CLs to revert your change.",
+      "parentUuid": "09a21921_f401cbc4",
+      "revId": "04a0988c8fdb77826b1bcaac6b4e5e74b92d3f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
