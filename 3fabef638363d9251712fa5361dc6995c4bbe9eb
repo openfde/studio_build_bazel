@@ -56,6 +56,30 @@
       },
       "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e0c34d_d53f189a",
+        "filename": "rules/apis/api_domain.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-09-19T19:49:43Z",
+      "side": 1,
+      "message": "\u003e just curious: this has to be sorted?\n\nI was thinking that the sorted depset of this rule could be written to a .d file for the build orchestrator. But this is probably unnecessary complexity at this point, so I have removed the sorted clause from here\n\n\n\u003e also if there is no match from cc[CcApiContributionInfo].api_surfaces it will still write a file with empty cc_libraries?\n\nI think that should be ok since we will never have an API surface that does not have any cc_libraries (or java_libraries)\n\nThe alternative to not create a .json file if the API surface is empty might require the build orchestrator to distinguish whether that was caused by\n1. Empty API surface (no cc_libraries/java_libraries)\n2. A silent error in the inner tree\u0027s Bazel invocation",
+      "parentUuid": "d8dba416_f7241632",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
