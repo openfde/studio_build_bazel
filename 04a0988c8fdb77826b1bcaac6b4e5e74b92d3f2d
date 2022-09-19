@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a21921_f401cbc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-19T00:16:18Z",
+      "side": 1,
+      "message": "There is no need to revert. Please take a look at go/aog/2219364, it fixes the failure.",
+      "revId": "04a0988c8fdb77826b1bcaac6b4e5e74b92d3f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
