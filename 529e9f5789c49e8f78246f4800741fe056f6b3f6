@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5f9d838_dd124afa",
+        "filename": "rules/tradefed/config_cc_host.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-19T07:41:55Z",
+      "side": 1,
+      "message": "Yeah, you can check in a BUILD file at build/make/core/BUILD with those lines, then add the directory to this allowlist: https://cs.android.com/android/platform/superproject/+/master:build/soong/android/allowlists/allowlists.go;l\u003d301;drc\u003d31327e9a2dde519082c23ef7fb9dacdf6b571d7c",
+      "parentUuid": "838af38f_587338c8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaab5caf_c2f8d00d",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 4
@@ -161,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61bd6a9e_73c58dd0",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-19T07:41:55Z",
+      "side": 1,
+      "message": "yeah, when would the module_name be different from the label that comes after `:`? If it\u0027s always the same, then `module_name` is just an implementation detail that doesn\u0027t need to be an user-facing attribute.",
+      "parentUuid": "d1d3b8cb_3133be11",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21017257_737917de",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 4
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "yeah possibly from a mix of provider type and if its a deviceless vs host driven vs. device driven test.\nI\u0027ll follow up on this as I fill in the tradefed rule more if that works.",
       "parentUuid": "21017257_737917de",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c59b6a_dd5d7b61",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-19T07:41:55Z",
+      "side": 1,
+      "message": "ack, please add a TODO for follow up simplification",
+      "parentUuid": "ca2dedd0_a7911a5a",
       "range": {
         "startLine": 25,
         "startChar": 4,
