@@ -80,6 +80,30 @@
       },
       "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea05d56_d4a74497",
+        "filename": "rules/apis/api_domain.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-19T23:08:07Z",
+      "side": 1,
+      "message": "sorry I didn\u0027t explain clearly: so it loops thru the three api surface types and write three files no matter what are provided in cc[CcApiContributionInfo].api_surfaces]? for example, if it only contributes puiblic api do you need to write a file for system and vendor as well with empty cc_libraries?",
+      "parentUuid": "90e0c34d_d53f189a",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
