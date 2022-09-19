@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4922f130_2aaf982f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-19T23:06:50Z",
+      "side": 1,
+      "message": "Typo on \"function\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "e125b13ebfa60a1067f03858cd11ba0343db1271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c60646_a20523b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-09-19T23:06:50Z",
+      "side": 1,
+      "message": "LGTM, pending presubmit verification",
+      "revId": "e125b13ebfa60a1067f03858cd11ba0343db1271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
