@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7420a244_aa122045",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-19T21:40:59Z",
+      "side": 1,
+      "message": "nit: I would inline this variable.",
+      "revId": "715ad70fd06ab5838eb58ba396f2c07244324ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
