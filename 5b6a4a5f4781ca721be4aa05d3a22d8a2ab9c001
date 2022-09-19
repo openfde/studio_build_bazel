@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257fb563_83845eb0",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2022-09-19T17:58:19Z",
+      "side": 1,
+      "message": "I see you can set the type to either cc or cc_host ? Is there any documentation overall on how to write these rules? Some comments would be helpful.",
+      "revId": "5b6a4a5f4781ca721be4aa05d3a22d8a2ab9c001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f5a87a_f588a997",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2022-09-19T17:58:19Z",
+      "side": 1,
+      "message": "Could use some more verbose comments (e.g. Generate TradeFed config)",
+      "revId": "5b6a4a5f4781ca721be4aa05d3a22d8a2ab9c001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a78301_f62f0b3f",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2022-09-19T17:58:19Z",
+      "side": 1,
+      "message": "Same here (Generate script to run TradeFed)",
+      "revId": "5b6a4a5f4781ca721be4aa05d3a22d8a2ab9c001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df17cb92_4fec9498",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2022-09-19T17:58:19Z",
+      "side": 1,
+      "message": "Usually, comments start with a capital letter and end with periods. The Starlark style guide doesn\u0027t seem to mention this, but see https://google.github.io/styleguide/pyguide.html#386-punctuation-spelling-and-grammar",
+      "revId": "5b6a4a5f4781ca721be4aa05d3a22d8a2ab9c001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae5552b_4317e84d",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2022-09-19T17:58:19Z",
+      "side": 1,
+      "message": "Maybe add a comment here explaining that this will be replaced with a TradeFed call in a future CL ?",
+      "revId": "5b6a4a5f4781ca721be4aa05d3a22d8a2ab9c001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
