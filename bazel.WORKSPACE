@@ -58,9 +58,12 @@ local_repository(
     path = "external/bazelbuild-rules_android",
 )
 
+load("//prebuilts/clang/host/linux-x86:cc_toolchain_config.bzl", "cc_register_toolchains")
+
+cc_register_toolchains()
+
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
-    "//prebuilts/clang/host/linux-x86:all",
 
     # For Starlark Android rules
     "//prebuilts/sdk:android_default_toolchain",
