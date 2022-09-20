@@ -25,20 +25,34 @@ def _gensrcs_impl(ctx):
         tool[DefaultInfo].files_to_run
         for tool in ctx.attr.tools
     ]
+
+    # <GENDIR>/<package-dir>/<target-label-name>
     command = command.replace(
         "$(GENDIR)",
-        ctx.var["GENDIR"],
+        paths.join(
+            ctx.var["GENDIR"],
+            ctx.label.package,
+            ctx.label.name,
+        ),
     )
 
     out_files = []
     for in_file in ctx.files.srcs:
-        out_file = ctx.actions.declare_file(
+        # <target-label-name>/<path-to-in_file>/out_file
+        # where path-to-in_file is relative to the workspace
+        out_file_path = paths.join(
+            ctx.label.name,
+            paths.dirname(in_file.short_path),
             paths.replace_extension(
                 in_file.basename,
                 "." + ctx.attr.output_extension,
             ),
-            sibling = in_file,
         )
+
+        # out_file is at output_file_path that is relative to <GENDIR>/<package-dir>
+        # Hence, the fullpath to out_file is
+        # <GENDIR>/<package-dir>/<target-label-name>/<path-to-in_file>/out_file
+        out_file = ctx.actions.declare_file(out_file_path)
         shell_command = command \
             .replace("$(SRC)", in_file.path) \
             .replace("$(OUT)", out_file.path)
