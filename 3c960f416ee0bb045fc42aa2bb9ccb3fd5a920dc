@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a80411_95c7cecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b14211_65935f81",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "234c8795_c1d0bec0",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-13T22:54:13Z",
       "side": 1,
       "message": "Please add a file-level doc (either docstring or comment) for this file. Doesn\u0027t have to be much.",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c1887f_d7142dfe",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234c8795_c1d0bec0",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acf761d_ed7316ba",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66f63270_6603f097",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9d9a0b_d8e2cd7a",
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e80555_4023ced1",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da9d9a0b_d8e2cd7a",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23e9149_0a3485f9",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "Optional: Do we want a slightly more descriptive name here, perhaps a name that varies by CUJ? Or is the output clear enough to know what\u0027s being timed?\n\nIs fn_name actually useful, then?\nMaybe we can base the name off of the wrapped function name?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e51c60_553b40be",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done. CUJ name is being logged so yep just using fn.__name__ instead",
+      "parentUuid": "c23e9149_0a3485f9",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +212,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6203348_a94fe213",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "I didn\u0027t want to add it in two different strings :-)\nAside: the reason I am having to use a string command as opposed to list[string] seems to be because of the `shell\u003dTrue` arg I pass to subprocess.run(), which in turn I needed for `source build/envsetup.sh` to work.",
+      "parentUuid": "0f45a246_fba2bb63",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe020af0_adb5aae8",
         "filename": "ci/incremental_build.py",
         "patchSetId": 3
@@ -133,6 +241,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "Do we want to include the `env` map in the `cmd` output? For easier debugging...",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfec3b6d_9ad10a67",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "I avoided that because env can be pretty large (e.g. mine had 70+ variables)\nI can add a logger.debug()",
+      "parentUuid": "fe020af0_adb5aae8",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -154,6 +280,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c318139d_324194b4",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c343049_5f7d9116",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "809ba16b_0a4c5547",
@@ -167,6 +311,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "when envsetup.sh* needn\u0027t be sourced",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d82ac0e_e71c0291",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809ba16b_0a4c5547",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -188,6 +350,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c830a2e6_01d2afeb",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2e7fe7_31cb983d",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b209d5d1_2d87d310",
@@ -205,6 +385,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1927a17d_78563578",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b209d5d1_2d87d310",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3378809c_1761d8c3",
@@ -218,6 +416,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "Hmm, I notice this CUJ actually creates a new directory, as well as creating an unreferenced c header file. I wonder if there\u0027s a difference?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4349c7a8_75decfa0",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3378809c_1761d8c3",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -241,6 +457,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "032892cb_7386ac24",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "it doesn\u0027t work - the default formatter ignores new lines.\nBut instead of creating this class, using the available RawTextHelpFormatter now.",
+      "parentUuid": "971307d0_1b9bff49",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d1ce324_beda3bf3",
         "filename": "ci/incremental_build.py",
         "patchSetId": 3
@@ -252,6 +486,24 @@
       "writtenOn": "2022-09-13T22:54:13Z",
       "side": 1,
       "message": "Improve the usage description",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d289f769_b77d008e",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1ce324_beda3bf3",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -273,6 +525,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff31b8f_4fa4abf3",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d233369_5dd3f895",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e9c9170_a6b17752",
@@ -286,6 +556,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "I can\u0027t find a good place to get these constants. You can probably kill the comment :)",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efd023d_7a675b7e",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e9c9170_a6b17752",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -307,6 +595,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5c82c0_deb25880",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd0c6572_bacdce65",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceba901f_37502cd4",
@@ -320,6 +626,24 @@
       "writtenOn": "2022-09-14T15:15:54Z",
       "side": 1,
       "message": "Isn\u0027t this what validate_int_in_range does?",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55b4507_03f59cb9",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T04:26:31Z",
+      "side": 1,
+      "message": "Yep - deleted this!",
+      "parentUuid": "ceba901f_37502cd4",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
