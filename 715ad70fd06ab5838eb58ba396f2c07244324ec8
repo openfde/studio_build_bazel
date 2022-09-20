@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "234aebc7_594ef125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-20T04:35:46Z",
+      "side": 1,
+      "message": "```\nFAIL: //build/bazel/rules/cc:cc_binary_strip_default_test (see /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/execroot/__main__/bazel-out/android_target-fastbuild/testlogs/build/bazel/rules/cc/cc_binary_strip_default_test/test.log)\nINFO: From Testing //build/bazel/rules/cc:cc_binary_strip_default_test:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Test output for //build/bazel/rules/cc:cc_binary_strip_default_test:\nIn test _cc_binary_strip_test from //build/bazel/rules/cc:cc_binary_test.bzl: expected to not find an action with CcStrip mnemonic in [action \u0027CcStrip build/bazel/rules/cc/cc_binary_strip_default\u0027, action \u0027Creating source manifest for //build/bazel/rules/cc:cc_binary_strip_default\u0027, action \u0027Creating runfiles tree bazel-out/android_target-fastbuild/bin/build/bazel/rules/cc/cc_binary_strip_default.runfiles\u0027, runfiles for //build/bazel/rules/cc:cc_binary_strip_default]\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nINFO: Elapsed time: 23.619s, Critical Path: 2.83s\nINFO: 151 processes: 300 linux-sandbox.\nINFO: Build completed, 1 test FAILED, 151 total actions\n```\n\nThe test needs to be updated.",
+      "revId": "715ad70fd06ab5838eb58ba396f2c07244324ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7420a244_aa122045",
         "filename": "rules/cc/stripped_cc_common.bzl",
         "patchSetId": 1
