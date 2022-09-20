@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f38cf3f_2587f33c",
+        "filename": "product_config/product_config_repository_rule.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-20T18:04:46Z",
+      "side": 1,
+      "message": "The reason this is needed is because of this line:\n```\nandroid_products_makefiles :\u003d $(file \u003c$(OUT_DIR)/.module_paths/AndroidProducts.mk.list) \\\n  $(SRC_TARGET_DIR)/product/AndroidProducts.mk\n```\n\n`AndroidProducts.mk.list` hasn\u0027t been generated for this out dir, so the only products that were available where the ones listed in `$(SRC_TARGET_DIR)/product/AndroidProducts.mk`\n\nI think to fix this we should add a mode to soong_ui.bash that just runs the file finder, but this is probably ok for this cl. Maybe update the comment with this explanation?",
+      "revId": "e76e0874a134160f3e9adeab8e02edb07eb41579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
