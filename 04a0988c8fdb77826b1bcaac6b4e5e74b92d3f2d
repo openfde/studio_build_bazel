@@ -34,6 +34,23 @@
       "parentUuid": "09a21921_f401cbc4",
       "revId": "04a0988c8fdb77826b1bcaac6b4e5e74b92d3f2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634713e0_b171c36d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-09-20T21:41:35Z",
+      "side": 1,
+      "message": "The breakage is fixed.",
+      "revId": "04a0988c8fdb77826b1bcaac6b4e5e74b92d3f2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
