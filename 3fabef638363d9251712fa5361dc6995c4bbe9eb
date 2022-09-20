@@ -128,6 +128,30 @@
       },
       "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dca2bbd_34149ca6",
+        "filename": "rules/apis/api_domain.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-09-20T18:44:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc652a00_5053659d",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "3fabef638363d9251712fa5361dc6995c4bbe9eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
