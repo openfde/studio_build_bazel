@@ -301,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b888748_d7d8046b",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-20T15:09:16Z",
+      "side": 1,
+      "message": "What about just including the env that we\u0027re adding on top of os.environ, then?\n\nAfter all, if one wants to reproduce the command, they\u0027ll need to pass these new variables. (but nothing else from os.environ",
+      "parentUuid": "727aa84e_3e433a57",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c343049_5f7d9116",
         "filename": "ci/incremental_build.py",
         "patchSetId": 3
@@ -558,6 +576,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7d1ce324_beda3bf3",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c295c7c_a70f9f19",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-20T15:09:16Z",
+      "side": 1,
+      "message": "I still think this is a bit lacking. We don\u0027t need to necessarily improve documentation *here*, but we should improve it somewhere. If we want to explain the purpose of this script to the team (when to use it, what it tells us, etc), it\u0027d be nice to just be able to point to a link :) Either a README, a doc, or help text. WDYT?",
+      "parentUuid": "d289f769_b77d008e",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

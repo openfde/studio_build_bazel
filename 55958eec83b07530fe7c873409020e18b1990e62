@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d6c073_5a09ba41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-20T15:09:16Z",
+      "side": 1,
+      "message": "Looking really good! Only minor comments",
+      "revId": "55958eec83b07530fe7c873409020e18b1990e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f299c07b_fc42b704",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-20T15:09:16Z",
+      "side": 1,
+      "message": "Trailing whitespace (ping for visibility)",
+      "revId": "55958eec83b07530fe7c873409020e18b1990e62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
