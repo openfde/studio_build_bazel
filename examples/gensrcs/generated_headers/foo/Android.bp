@@ -1,0 +1,41 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+gensrcs {
+    name: "foo-protoc-gen-headers",
+
+    tools: [
+        "aprotoc",
+        "protoc-gen-cppstream",
+    ],
+
+    tool_files: [
+        ":libprotobuf-internal-protos",
+    ],
+
+    cmd: "mkdir -p $(genDir) " +
+        "&& $(location aprotoc) " +
+        "  --plugin=$(location protoc-gen-cppstream) " +
+        "  --cppstream_out=$(genDir) " +
+        "  -Iexternal/protobuf/src " +
+        "  -I . " +
+        "  $(in)",
+
+    srcs: [
+        "foo.proto",
+    ],
+
+    output_extension: "proto.h",
+}
+
+cc_library_shared {
+    name: "foo-cc_library_shared",
+    srcs: [
+        "foo.cpp"
+    ],
+    generated_headers: [
+        "foo-protoc-gen-headers",
+        "bar-protoc-gen-headers"
+    ],
+}
