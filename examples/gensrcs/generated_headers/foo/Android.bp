@@ -1,0 +1,54 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+gensrcs {
+    name: "foo-protoc-gen-headers",
+
+    tools: [
+        "aprotoc",
+        "protoc-gen-cppstream",
+    ],
+
+    tool_files: [
+        ":libprotobuf-internal-protos",
+    ],
+
+    cmd: "mkdir -p $(genDir) " +
+        "&& $(location aprotoc) " +
+        "  --plugin=$(location protoc-gen-cppstream) " +
+        "  --cppstream_out=$(genDir) " +
+        "  -Iexternal/protobuf/src " +
+        "  -I . " +
+        "  $(in)",
+
+    srcs: [
+        "foo.proto",
+    ],
+
+    output_extension: "proto.h",
+}
+
+/** Generated BUILD
+cc_library_shared(
+    name = "foo-cc_library_shared",
+    absolute_includes = ["build/bazel/examples/gensrcs/generated_headers/bar"],
+    local_includes = ["."],
+    srcs = [
+        "foo.cpp",
+        ":foo-protoc-gen-headers",
+        "//build/bazel/examples/gensrcs/generated_headers/bar:bar-protoc-gen-headers",
+    ],
+    target_compatible_with = ["//build/bazel/platforms/os:android"],
+)
+**/
+cc_library_shared {
+    name: "foo-cc_library_shared",
+    srcs: [
+        "foo.cpp"
+    ],
+    generated_headers: [
+        "foo-protoc-gen-headers",
+        "bar-protoc-gen-headers"
+    ],
+}
