@@ -27,9 +27,9 @@ SRCS = [
 OUTPUT_EXTENSION = "out"
 
 EXPECTED_OUTS = [
-    "texts/src1.out",
-    "texts/src2.out",
-    "src3.out",
+    "build/bazel/rules/texts/src1.out",
+    "build/bazel/rules/texts/src2.out",
+    "build/bazel/rules/src3.out",
 ]
 
 # ==== Check the actions created by gensrcs ====
