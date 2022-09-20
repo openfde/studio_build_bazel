@@ -317,6 +317,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d8d11c_06d8c9e7",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T15:50:04Z",
+      "side": 1,
+      "message": "I added a `logger.debug(env)`\nAnd also adding a `logger.info(reduced_env)`",
+      "parentUuid": "8b888748_d7d8046b",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c343049_5f7d9116",
@@ -594,6 +612,24 @@
       "side": 1,
       "message": "I still think this is a bit lacking. We don\u0027t need to necessarily improve documentation *here*, but we should improve it somewhere. If we want to explain the purpose of this script to the team (when to use it, what it tells us, etc), it\u0027d be nice to just be able to point to a link :) Either a README, a doc, or help text. WDYT?",
       "parentUuid": "d289f769_b77d008e",
+      "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fb3682_e9ee4727",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-20T15:50:04Z",
+      "side": 1,
+      "message": "Maybe will add a README if needed (with example usage). But for now:\n\n```\n$ ./build/bazel/ci/incremental_build.py -h\nusage: incremental_build.py [-h] -c [CUJS ...] [-n REPEAT] [-v {CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET}] [targets ...]\n\nA tool for running builds (soong or b) and measuring the time taken.\n\nRuns the provided targets under various CUJs while timing them. In pseudocode:\n\n  time m droid dist\n  for each cuj:\n      make relevant changes\n      time m droid dist\n      revert those changes\n      time m droid dist\n\npositional arguments:\n  targets               Targets to run, defaults to [\u0027droid\u0027, \u0027dist\u0027]\n\noptions:\n  -h, --help            show this help message and exit\n  -c [CUJS ...], --cujs [CUJS ...]\n                        The index number for the CUJ(s):\n                        0: noop\n                        1: touch root Android.bp\n                        2: new empty Android.bp\n                        3: new unreferenced c file\n  -n REPEAT, --repeat REPEAT\n                        The number of times to repeat the build invocation. If 0, then will not repeat (i.e. do exactly once). Defaults to 1\n  -v {CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET}, --verbosity {CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET}\n                        Log level, defaults to INFO\n```",
+      "parentUuid": "3c295c7c_a70f9f19",
       "revId": "3c960f416ee0bb045fc42aa2bb9ccb3fd5a920dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
