@@ -37,6 +37,30 @@ def _impl(rctx):
     if res.return_code != 0:
         fail("mkdir " + str(output_file.dirname) + " failed to run\n" + res.stderr)
 
+    # TODO(b/247773786) Run a dumpvars-mode step. Is this the "build_build_var_cache" step?:
+    # Why is this necessary to make aosp_barbet.mk discoverable?
+    res = rctx.execute(["mkdir", "tmp"])  # needed by soong_ui.bash step
+    res = rctx.execute(
+        [
+            "build/soong/soong_ui.bash",
+            "--dumpvars-mode",
+            "--vars",
+            "TARGET_PRODUCT",
+        ],
+        environment = {
+            "OUT_DIR": str(rctx.path("out")),
+            "TMPDIR": str(rctx.path("tmp")),
+            "BUILD_DATETIME_FILE": str(rctx.path("out/build_date.txt")),
+            "CALLED_FROM_SETUP": "true",
+            "TARGET_PRODUCT": rctx.os.environ.get("TARGET_PRODUCT", "aosp_arm"),
+            "TARGET_BUILD_VARIANT": rctx.os.environ.get("TARGET_BUILD_VARIANT", "eng"),
+            "RBC_DUMP_CONFIG_FILE": str(output_file),
+        },
+        working_directory = workspace_root,
+    )
+    if res.return_code != 0:
+        fail(res.stderr)
+
     res = rctx.execute([
         "prebuilts/build-tools/linux-x86/bin/ckati",
         "-f",
