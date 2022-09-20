@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24797ff0_5e228414",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-20T12:22:05Z",
+      "side": 1,
+      "message": "You have a good point. I\u0027ll split this change out by itself into a separate presubmit that does something like a multiproduct_kati.",
+      "parentUuid": "34b8b653_ad060504",
+      "revId": "1acb2021b8ab57fea3af9e4e38f530e10d02547e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca723461_d3d52fcd",
         "filename": "ci/bp2build.sh",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-16T17:57:43Z",
       "side": 1,
       "message": "We don\u0027t need b/245830103 to be completed to do this. Since we\u0027re already lunching the products, we\u0027d just need to change aosp_arm to module_arm or whatever it\u0027s called in the PRODUCTS list above.\n\nAlso, some mainline modules will be disted twice now that cuttlefish is in the PRODUCTS list. Consider making a separate loop after this one that just does the disting of mainline modules",
+      "revId": "1acb2021b8ab57fea3af9e4e38f530e10d02547e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98db1e6_efe12646",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-20T12:22:05Z",
+      "side": 1,
+      "message": "ack - I can change this to a separate module_* loop in a follow up.",
+      "parentUuid": "ca723461_d3d52fcd",
       "revId": "1acb2021b8ab57fea3af9e4e38f530e10d02547e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
