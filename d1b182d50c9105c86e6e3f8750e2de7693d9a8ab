@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1461d845_142ceba3",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-21T17:31:19Z",
+      "side": 1,
+      "message": "this will result in different paths than Soong gensrcs which could cause issues for `#include`s. Can we add some tests to Soong for `gensrcs` that also exercise srcs from other directories to verify the Soong behavior in that case then determine a path for support in Bazel?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
