@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461e0fb6_0ba2680c",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-21T15:13:51Z",
+      "side": 1,
+      "message": "can we merge this with the two above to /... ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
