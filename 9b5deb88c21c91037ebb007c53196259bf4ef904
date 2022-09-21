@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a753431e_e24bd54f",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-21T17:14:29Z",
+      "side": 1,
+      "message": "I don\u0027t think we support bp2building blueprint_go_libraries, right?",
+      "revId": "9b5deb88c21c91037ebb007c53196259bf4ef904",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
