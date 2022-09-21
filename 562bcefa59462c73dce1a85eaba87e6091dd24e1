@@ -22,6 +22,23 @@
       },
       "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128a83ac_14edc39d",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-21T17:15:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we support bp2building blueprint_go_binaries, right?",
+      "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
