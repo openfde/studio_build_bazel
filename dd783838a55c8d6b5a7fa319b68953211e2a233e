@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecedcd1_dd49cb78",
+        "filename": "ci/bp2build.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-22T02:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bd8826_c68c825a",
+      "revId": "dd783838a55c8d6b5a7fa319b68953211e2a233e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4139ed9_4f02a361",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-21T22:31:05Z",
       "side": 1,
       "message": "Undefined?",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "dd783838a55c8d6b5a7fa319b68953211e2a233e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2896cbc9_26f066bf",
+        "filename": "ci/bp2build.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-22T02:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4139ed9_4f02a361",
       "range": {
         "startLine": 95,
         "startChar": 3,
