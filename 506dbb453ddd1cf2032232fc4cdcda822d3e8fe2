@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "972018f8_8e3ecb43",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-22T18:23:55Z",
+      "side": 1,
+      "message": "Oh gotcha, yeah looks good now. I guess I was thinking that this rule was going to perform some action with `filename`. But I see that it\u0027s just to pass thru to PrebuiltFileInfo.",
+      "parentUuid": "5c58b4ab_91cef3d0",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 79
+      },
+      "revId": "506dbb453ddd1cf2032232fc4cdcda822d3e8fe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86d4c83a_761b472d",
