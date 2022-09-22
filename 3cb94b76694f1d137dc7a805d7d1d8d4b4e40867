@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2802d29_46ff4e18",
+        "filename": "rules/prebuilt_xml_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T19:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e30823_da28f6ab",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 94
+      },
+      "revId": "3cb94b76694f1d137dc7a805d7d1d8d4b4e40867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94586bc_ae8c87d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-22T16:55:13Z",
       "side": 1,
       "message": "nit: `_test_prebuilt_xml_PrebuiltFileInfo` or similar naming scheme for this test given that it focuses on the provider values, not actions?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 35
+      },
+      "revId": "3cb94b76694f1d137dc7a805d7d1d8d4b4e40867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49df2ef7_911ce412",
+        "filename": "rules/prebuilt_xml_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T19:54:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e94586bc_ae8c87d0",
       "range": {
         "startLine": 120,
         "startChar": 4,
