@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8927cfa1_b0d6cd4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-22T04:29:40Z",
+      "side": 1,
+      "message": "Thanks for improving the dev experience of this script. Can we use Python instead? It\u0027s a lot easier to read and maintain than makefiles.",
+      "revId": "4f04655e7088a893aef12dc62c72339e33ac177b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
