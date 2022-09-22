@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e855ec72_ce86bae8",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-22T11:31:22Z",
+      "side": 1,
+      "message": "Not yet, there are build errors in //prebuilts/sdk/... and //prebuilts/build-tools/... I\u0027ll file bugs to follow up there.",
+      "parentUuid": "461e0fb6_0ba2680c",
+      "range": {
+        "startLine": 45,
+        "startChar": 14,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "128a83ac_14edc39d",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-21T17:15:30Z",
       "side": 1,
       "message": "I don\u0027t think we support bp2building blueprint_go_binaries, right?",
+      "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af85e50_a7eca112",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-22T11:31:22Z",
+      "side": 1,
+      "message": "Yeah we\u0027re not doing that, but the merged BUILD file in the other CL adds the alias for this to work. This means that we can easily remove the alias when the source build works in the future, without changing all the other callsites.",
+      "parentUuid": "128a83ac_14edc39d",
       "revId": "562bcefa59462c73dce1a85eaba87e6091dd24e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
