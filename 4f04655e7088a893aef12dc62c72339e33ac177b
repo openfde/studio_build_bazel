@@ -34,6 +34,24 @@
       "parentUuid": "8927cfa1_b0d6cd4b",
       "revId": "4f04655e7088a893aef12dc62c72339e33ac177b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e494ad_d95e1516",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-22T23:14:46Z",
+      "side": 1,
+      "message": "Yeah I think being able to run a single step makes sense, and I\u0027d like that too, but this introduces Make code that we now need to maintain for CI, and presumably you\u0027ll want to replace bp2build.sh with this, given that there\u0027s no code reuse. I think a python-based task runner will be much more maintainable down the road.",
+      "parentUuid": "53ccf2b2_fa99f798",
+      "revId": "4f04655e7088a893aef12dc62c72339e33ac177b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
