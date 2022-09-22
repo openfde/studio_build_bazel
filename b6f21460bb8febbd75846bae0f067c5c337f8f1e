@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f499669_9b7bc5e9",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71c778f_0e53a5bc",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7558afa_f200c02d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-09T15:12:00Z",
       "side": 1,
       "message": "I believe this should be covered by `allow_single_file`",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3744504_0e261cdb",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7558afa_f200c02d",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "313af840_daa9ff42",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be922fc2_818b4b15",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef7d442e_d23098eb",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4879b2f5_3b6a335d",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7d442e_d23098eb",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17aa2f5a_d4bc4ed1",
@@ -106,6 +202,24 @@
       "writtenOn": "2022-09-15T20:09:26Z",
       "side": 1,
       "message": "nit: Might be nice to add a mnemonic labeling this, like \"XMLValidation\"",
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf90a75d_5f8dd25a",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17aa2f5a_d4bc4ed1",
       "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -181,6 +295,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bc947e_f68dfcbf",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Will be doing this in the cl adding tests for prebuilt_file",
+      "parentUuid": "88b7e398_4594318c",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79da1c3b_c22e0ba0",
@@ -204,6 +342,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1067cd4_8a4d0fbc",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79da1c3b_c22e0ba0",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d7f32b_c535fb14",
@@ -217,6 +379,30 @@
       "writtenOn": "2022-09-09T15:12:00Z",
       "side": 1,
       "message": "rather than basing this on the number of args, can we add an attribute to our test implementation for which schema flag/file we should expect here?\n\nGenerally, we want to minimize how much logic is in the test:\nhttps://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html\n\nIn particular, if we forgot to specify `--schema` or `--dtdvalid` and the schema at all, this test would continue to pass, because we\u0027d have have 9 args and skip this if statement entirely.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 68
+      },
+      "revId": "b6f21460bb8febbd75846bae0f067c5c337f8f1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085e6bc0_5c27489c",
+        "filename": "rules/prebuilt_xml_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5d7f32b_c535fb14",
       "range": {
         "startLine": 37,
         "startChar": 3,

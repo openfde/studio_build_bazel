@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c58b4ab_91cef3d0",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "This Validation_output file is unrelated to the filename variable. Used for Bazels Validation Actions https://docs.bazel.build/versions/main/skylark/rules.html#validations-output-group. \n\nDon\u0027t want to rename filename, this is the name used in prebuilt_file  and want to be consistent between prebuilt_file and prebuilt_xml.  Does adding the docstring make it clear enough?",
+      "parentUuid": "1a89e964_f6f3f4bf",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 79
+      },
+      "revId": "506dbb453ddd1cf2032232fc4cdcda822d3e8fe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86d4c83a_761b472d",
         "filename": "rules/prebuilt_xml.bzl",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-21T15:34:34Z",
       "side": 1,
       "message": "Can we add a doc for these?",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "506dbb453ddd1cf2032232fc4cdcda822d3e8fe2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3209b20_d06215fb",
+        "filename": "rules/prebuilt_xml.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2022-09-22T15:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d4c83a_761b472d",
       "range": {
         "startLine": 96,
         "startChar": 9,
