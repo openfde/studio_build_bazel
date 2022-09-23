@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae9f18ac_f50c2a05",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-23T17:20:55Z",
+      "side": 1,
+      "message": "radical@\n\nI thought about this a little more. I think it\u0027s better to also include the target name to avoid collision when two targets in the same package use the same input file to generate the same output file such as\n\n```\npackage-dir/BUILD\n\ngensrcs(\n  name \u003d \"foo\",\n  srcs \u003d [\"//baz:input.txt\"],\n  output_extension \u003d \"out\",\n)\ngensrcs(\n  name \u003d \"bar\",\n  srcs \u003d [\"//baz:input.txt\"],\n  output_extension \u003d \"out\",\n)\n```\n\nSo instead of \n```\nbazel-bin/package-dir/baz/input.out\nbazel-bin/package-dir/baz/input.out\n```\nwhich is conflicted, https://android-review.googlesource.com/c/platform/build/bazel/+/2223377/1..4/rules/gensrcs.bzl#35 results to \n\n```\nbazel-bin/package-dir/foo/baz/input.out\nbazel-bin/package-dir/bar/baz/input.out\n```\n\nPTAL.",
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1461d845_142ceba3",
         "filename": "rules/gensrcs_test.bzl",
         "patchSetId": 4
@@ -14,6 +31,30 @@
       "writtenOn": "2022-09-21T17:31:19Z",
       "side": 1,
       "message": "this will result in different paths than Soong gensrcs which could cause issues for `#include`s. Can we add some tests to Soong for `gensrcs` that also exercise srcs from other directories to verify the Soong behavior in that case then determine a path for support in Bazel?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812e7e71_ac678790",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-23T17:20:55Z",
+      "side": 1,
+      "message": "I updated the path to be `package/\u003cpath-to-file\u003e/file` so that the upstream target can rely on `local_includes \u003d [\".\"]` (converted by bp2build) for include path within the same package. If the file is in external-package, bp2build generates `absolute_includes: [\"external-package\"]` attribute so that the #include dir is correctly resolved.\n\nI added some sample modules in `build/bazel/examples/gensrcs/generated_headers` to validate that it works in Bazel-only build for both scenarios (external and non-external packages).\n\nPTAL.\n\nb/248554581 and b/248555356 are to fix issues in mixed-build.",
+      "parentUuid": "1461d845_142ceba3",
       "range": {
         "startLine": 58,
         "startChar": 16,
