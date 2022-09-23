@@ -413,6 +413,22 @@ def is_prebuilt_to_source_dep(dep):
   # used to build.
   return dep["Tag"] == "android.prebuiltDependencyTag {BaseDependencyTag:{}}"
 
+def _is_java_auto_dep(dep):
+  # Soong adds a number of dependencies automatically for Java deps, making it
+  # difficult to understand the actual dependencies, remove the
+  # non-user-specified deps
+  tag = dep["Tag"]
+  if not tag:
+    return False
+  return tag.startswith("java.dependencyTag") and (
+      "name:proguard-raise" in tag or
+      "name:bootclasspath" in tag or
+      "name:system modules" in tag or
+      "name:framework-res" in tag or
+      "name:sdklib" in tag or
+      "name:java9lib" in tag) or (
+          tag.startswith("java.usesLibraryDependencyTag")
+      )
 
 def ignore_json_dep(dep, module_name, ignored_keys):
   """Whether to ignore a json dependency based on heuristics.
@@ -423,6 +439,8 @@ def ignore_json_dep(dep, module_name, ignored_keys):
     ignored_names: a set of _ModuleKey to ignore
   """
   if is_prebuilt_to_source_dep(dep):
+    return True
+  if _is_java_auto_dep(dep):
     return True
   name = dep["Name"]
   return _ModuleKey(name,
