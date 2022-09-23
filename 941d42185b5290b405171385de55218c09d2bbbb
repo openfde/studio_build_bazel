@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fecf226_0af1b08f",
+        "filename": "examples/gensrcs/generated_headers/bar/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-23T22:32:49Z",
+      "side": 1,
+      "message": "PTAL aosp/2230567 for the Soong tests",
+      "parentUuid": "32b4ff11_33482e5f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd628c12_ab875fbf",
         "filename": "examples/gensrcs/generated_headers/foo/Android.bp",
         "patchSetId": 7
