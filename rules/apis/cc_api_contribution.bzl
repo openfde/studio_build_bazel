@@ -95,10 +95,14 @@ CcApiHeaderInfoList = provider(
 )
 
 def _cc_api_library_headers_impl(ctx):
-    hdrs_list = [dep[CcApiHeaderInfo] for dep in ctx.attr.hdrs]
+    hdrs_info = []
+    for hdr in ctx.attr.hdrs:
+        for hdr_info in hdr[CcApiHeaderInfoList].headers_list:
+            hdrs_info.append(hdr_info)
+
     return [
         CcApiHeaderInfoList(
-            headers_list = hdrs_list,
+            headers_list = hdrs_info,
         ),
     ]
 
@@ -107,7 +111,7 @@ _cc_api_library_headers = rule(
     attrs = {
         "hdrs": attr.label_list(
             mandatory = True,
-            providers = [CcApiHeaderInfo],
+            providers = [CcApiHeaderInfoList],
         ),
     },
 )
@@ -123,10 +127,18 @@ def cc_api_library_headers(
     header_deps = []
     for include in export_includes:
         _name = name + "_" + include
+
+        # export_include = "." causes the following error in glob
+        # Error in glob: segment '.' not permitted
+        # Skip this special char
+        include_is_root = include == "." or include == "./"
+        glob_paths = [] if include_is_root else [include]
+        glob_paths.append("**/*.h")
+
         cc_api_headers(
             name = _name,
             include_dir = include,
-            hdrs = native.glob([paths.join(include, "**/*.h")]),
+            hdrs = native.glob([paths.join(*glob_paths)]),
             system = False,
             arch = arch,
         )
@@ -203,7 +215,7 @@ cc_api_contribution = rule(
         ),
         "api": attr.label(
             mandatory = True,
-            allow_single_file = [".map.txt"],
+            allow_single_file = [".map.txt", ".map"],
             doc = ".map.txt file of the library",
         ),
         "hdrs": attr.label_list(
