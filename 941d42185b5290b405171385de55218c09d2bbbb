@@ -140,6 +140,30 @@
       },
       "revId": "941d42185b5290b405171385de55218c09d2bbbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a807e6_f5f16dbe",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T21:19:41Z",
+      "side": 1,
+      "message": "the test name shows up in test results, a useful name is easier to debug, perhaps instead `gensrcs_output_paths` or similar?\n\nCurrently it shows up as\n\n```\n//build/bazel/rules:actions_test                                         PASSED in 0.1s\n```\n\nsomething that connects it back to gensrcs would help debugging the test.",
+      "parentUuid": "c3963fee_a824622c",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
