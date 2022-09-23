@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08db57ac_41ead612",
+        "filename": "examples/gensrcs/generated_headers/bar/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:00:45Z",
+      "side": 1,
+      "message": "In addition to the integration tests here, can we introduce unit tests to Soong that handle cases like this:\n\n* non-root bp file\n* srcs from other directories",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd628c12_ab875fbf",
+        "filename": "examples/gensrcs/generated_headers/foo/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:00:45Z",
+      "side": 1,
+      "message": "this is documented in bp2build test cases where it will get updates if we make any changes to the converter -- do we need this here as well?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27eb6412_92cd4f0f",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:00:45Z",
+      "side": 1,
+      "message": "perhaps `gensrcs_actions` ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

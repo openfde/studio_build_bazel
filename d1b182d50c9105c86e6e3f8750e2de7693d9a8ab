@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45c4ac34_c64238cd",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:00:45Z",
+      "side": 1,
+      "message": "Let\u0027s not make changes to include the target name as that introduces a difference from Bazel\u0027s `genrule`.\n\nAs discussed if we have instances of this in the migration, we can introduce an attribute like `output_dir` to resolve the issue and allow users to resolve the issue in the future.",
+      "parentUuid": "ae9f18ac_f50c2a05",
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1461d845_142ceba3",
         "filename": "rules/gensrcs_test.bzl",
         "patchSetId": 4
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I updated the path to be `package/\u003cpath-to-file\u003e/file` so that the upstream target can rely on `local_includes \u003d [\".\"]` (converted by bp2build) for include path within the same package. If the file is in external-package, bp2build generates `absolute_includes: [\"external-package\"]` attribute so that the #include dir is correctly resolved.\n\nI added some sample modules in `build/bazel/examples/gensrcs/generated_headers` to validate that it works in Bazel-only build for both scenarios (external and non-external packages).\n\nPTAL.\n\nb/248554581 and b/248555356 are to fix issues in mixed-build.",
       "parentUuid": "1461d845_142ceba3",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafe31b1_49c33d19",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:00:45Z",
+      "side": 1,
+      "message": "Ack. As mentioned above, it\u0027d be nice to see something like those additions as Soong unit tests as well.",
+      "parentUuid": "812e7e71_ac678790",
       "range": {
         "startLine": 58,
         "startChar": 16,
