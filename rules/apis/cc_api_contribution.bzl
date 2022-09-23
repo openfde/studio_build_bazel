@@ -95,10 +95,14 @@ CcApiHeaderInfoList = provider(
 )
 
 def _cc_api_library_headers_impl(ctx):
-    hdrs_list = [dep[CcApiHeaderInfo] for dep in ctx.attr.hdrs]
+    hdrs_info = []
+    for hdr in ctx.attr.hdrs:
+        for hdr_info in hdr[CcApiHeaderInfoList].headers_list:
+            hdrs_info.append(hdr_info)
+
     return [
         CcApiHeaderInfoList(
-            headers_list = hdrs_list,
+            headers_list = hdrs_info,
         ),
     ]
 
@@ -107,7 +111,7 @@ _cc_api_library_headers = rule(
     attrs = {
         "hdrs": attr.label_list(
             mandatory = True,
-            providers = [CcApiHeaderInfo],
+            providers = [CcApiHeaderInfoList],
         ),
     },
 )
