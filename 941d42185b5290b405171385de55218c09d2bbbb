@@ -164,6 +164,30 @@
       },
       "revId": "941d42185b5290b405171385de55218c09d2bbbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b8d466_17beca9d",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-23T21:23:37Z",
+      "side": 1,
+      "message": "ohh that\u0027s correct. yeah, it should be `gensrcs_output_paths`. I\u0027ll change it.",
+      "parentUuid": "c9a807e6_f5f16dbe",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
