@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b4ff11_33482e5f",
+        "filename": "examples/gensrcs/generated_headers/bar/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-23T19:38:11Z",
+      "side": 1,
+      "message": "these files also need copyright headers",
+      "parentUuid": "08db57ac_41ead612",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "941d42185b5290b405171385de55218c09d2bbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd628c12_ab875fbf",
         "filename": "examples/gensrcs/generated_headers/foo/Android.bp",
         "patchSetId": 7
