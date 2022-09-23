@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92f6ea84_79dfd7d4",
+        "filename": "rules/gensrcs.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-23T21:15:14Z",
+      "side": 1,
+      "message": "I believe this comment was on the old patchset. This comment was a few days ago but somehow I managed to submit it today.\n\nThe recent patchset removed the target name.",
+      "parentUuid": "45c4ac34_c64238cd",
+      "revId": "d1b182d50c9105c86e6e3f8750e2de7693d9a8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1461d845_142ceba3",
         "filename": "rules/gensrcs_test.bzl",
         "patchSetId": 4
