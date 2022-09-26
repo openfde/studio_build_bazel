@@ -1,0 +1,155 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000029636871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2233006?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a2c3efd5_ead620d7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/aidl/interface_test.bzl",
+              "range": {
+                "startLine": 94,
+                "startChar": 0,
+                "endLine": 95,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/aidl/interface_test.bzl",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 107,
+                "endChar": 0
+              },
+              "replacement": "        \"expected to have min_sdk_version flag\",\n"
+            },
+            {
+              "path": "rules/aidl/interface_test.bzl",
+              "range": {
+                "startLine": 137,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b1b3105a_dfd8d259",
+        "filename": "rules/aidl/interface_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-26T21:00:24Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/aidl/interface_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "391de6ef14fe61024988fbfcb980929b2a37140c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000029636871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2233006?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "145f7ebf_18f156cc",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/aidl/testing/BUILD",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    java_config \u003d {\n        \"enabled\": True,\n    },\n"
+            },
+            {
+              "path": "rules/aidl/testing/BUILD",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "53242ce6_0f99291e",
+        "filename": "rules/aidl/testing/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-26T21:00:24Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/aidl/testing/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "391de6ef14fe61024988fbfcb980929b2a37140c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000029636871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2233006?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "720901e9_a4025d9a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 161,
+                "startChar": 0,
+                "endLine": 161,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "39cb7bdf_a89cf832",
+        "filename": "rules/cc/cc_aidl_code_gen.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-26T21:00:24Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_aidl_code_gen.bzl` to format the file, or apply the suggested fix.",
+      "revId": "391de6ef14fe61024988fbfcb980929b2a37140c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
