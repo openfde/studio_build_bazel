@@ -40,6 +40,9 @@ aidl_interface(
         "1",
         "2",
     ],
+    java_config = {
+        "enabled": True,
+    },
     deps = [":aidl_library_test"],
 )
 
