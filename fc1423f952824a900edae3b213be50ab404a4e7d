@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3e2fd1_912f213b",
+        "filename": "product_config/product_config_repository_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-27T16:49:59Z",
+      "side": 0,
+      "message": "I copied this from make_injection, maybe change it there too? https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/make_injection.bzl;l\u003d26;drc\u003da66188cc9af8d52e4638bbd5c7136b052c1cfe0b",
+      "revId": "fc1423f952824a900edae3b213be50ab404a4e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
