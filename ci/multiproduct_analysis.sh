@@ -5,7 +5,16 @@ OUT_DIR=$(realpath ${OUT_DIR:-${AOSP_ROOT}/out})
 
 source "$(dirname $0)/target_lists.sh"
 
-read -ra PRODUCTS <<<"$(${AOSP_ROOT}/build/soong/soong_ui.bash --dumpvar-mode all_named_products)"
+# read -ra PRODUCTS <<<"$(${AOSP_ROOT}/build/soong/soong_ui.bash --dumpvar-mode all_named_products)"
+
+PRODUCTS=(
+  aosp_raven_car
+  gsi_x86
+  mini_arm64
+  armv8
+  uml
+  silvermont
+)
 
 FAILED_PRODUCTS=()
 
@@ -38,7 +47,12 @@ for product in "${PRODUCTS[@]}"; do
   rm -f out/ninja_build
 
   STARTUP_FLAGS=(
-    --max_idle_secs=5
+    # Keep the Bazel server alive, package cache hot and reduce excessive I/O
+    # and wall time by ensuring that max_idle_secs is longer than bp2build which
+    # runs in every loop. bp2build takes ~20 seconds to run, so set this to a
+    # minute to account for resource contention, but still ensure that the bazel
+    # server doesn't stick around after.
+    --max_idle_secs=60
   )
 
   tools/bazel ${STARTUP_FLAGS[@]} build --nobuild --config=bp2build --config=linux_x86_64 -k -- ${BUILD_TARGETS} || \
