@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000029682691",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2233006?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "ed9cbb7d_9f6a4686",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/aidl/testing/BUILD",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    java_config \u003d {\n        \"enabled\": True,\n    },\n"
+            },
+            {
+              "path": "rules/aidl/testing/BUILD",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e3294aa3_87359e87",
+        "filename": "rules/aidl/testing/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-27T15:34:12Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/aidl/testing/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "f641d29ebfac7fc3e3054cc4ad5e4f970cb92450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
