@@ -16,6 +16,108 @@
       "message": "Please help to review my change, thanks!",
       "revId": "bea3798af861e792c40c80a102ea64051c44593d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46f295e_f9e565c0",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Can you copy the comment from Soong here:\n```\n// TODO(b/149785767): only give access to specific file with AID_* constants\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb742a95_0889c6fe",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Can you copy the comment from Soong here:\n```\n// The architecture doesn\u0027t matter here, but asm/types.h is included by linux/types.h.\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc39fc60_58eb5845",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Will this list need to change if the default features of the CC toolchain changes?",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85323e3_996d670f",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Do we need to do the [filename validation](https://cs.android.com/android/platform/superproject/+/master:build/soong/bpf/bpf.go;l\u003d169-171;drc\u003d4877c72b47a3523bf308eebca8bd8476610e6155) that Soong does on the Bazel side too?",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26e0efe_dc0ee011",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Can use [`paths.join`](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L70) here.\n\n```\nload(\"@bazel_skylib//lib:paths.bzl\", \"paths\")\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8da2e9_7e7d8d7b",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-27T19:21:58Z",
+      "side": 1,
+      "message": "Is the `action_count` is related to whether the `btf` attribute is set. Could we make this if statement:\n```\nif target.attr.btf:\n    asserts.true(\n         env, ctx.attr.action_count \u003d\u003d 2\n    )\n    \n    # test \u0027unstripped\u0027 is correctly added\n    ...\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
