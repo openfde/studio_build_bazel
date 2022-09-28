@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f95894_ebecf7cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-28T22:07:42Z",
+      "side": 1,
+      "message": "The out/timing_metrics dir will look something like this:\ninitial_build_0.log \u003c-- the capture textual log\ninitial_build_0.pb \u003c-- the copied soong_metrics file\nnew_bionic_libc_arch-common_bionic_unreferenced-test-file.c_0.log\nnew_bionic_libc_arch-common_bionic_unreferenced-test-file.c_0.pb",
+      "revId": "4944d6eb1513e7333bd01c8bdb60d225bea428c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
