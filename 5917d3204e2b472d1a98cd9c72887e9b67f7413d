@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4567caf9_4ac08dad",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-28T22:20:07Z",
+      "side": 1,
+      "message": "Uh oh, we\u0027re sneaking shell-like code into our python script... \n\n;)\n\nThat\u0027s fine, but mind giving this a comment stating what it\u0027s supposed to do?",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15339b15_bbf77793",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-28T22:20:07Z",
+      "side": 1,
+      "message": "nit: maybe offer how a user might fix this?",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f44dfe_af175ee0",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-28T22:20:07Z",
+      "side": 1,
+      "message": "Food for thought but optional. Do you think we can reconcile any common code between this and build/bazel/scripts/print_analysis_metrics.py ?",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33f0933_18946b66",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-28T22:20:07Z",
+      "side": 1,
+      "message": "nit: be consistent with proto var above -- do the joinpath and add it to its own var. Makes it a little easier to read.",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d041695_5443c2c8",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-28T22:20:07Z",
+      "side": 1,
+      "message": "I\u0027m frankly quite confused reading this code as-is, as the format of the logfile is inferred and not documented in this script. If I stared at this for longer, I might be able to reverse engineer the \n\nStill, new code should be quickly readable. Would you mind adding some more extensive documentation / commenting on:\n\n1. What we\u0027re doing here with \"header\"s\n2. The format of the read metrics, and the expected output of the summary csv.\n\nThe documentation of the `merge()` function above is fantastic, but I found myself immediately asking, \"wow, why do we need that for summary creation?\" and I\u0027m hoping more documentation will immediately grant the answer :)",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
