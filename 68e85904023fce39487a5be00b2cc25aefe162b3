@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5684bb76_d49e064b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-28T14:05:41Z",
+      "side": 1,
+      "message": "Thanks for fixing this. I ran into this as well when trying to allowlist com.android.media.swcodec (WIP: aos/2236433).",
+      "revId": "68e85904023fce39487a5be00b2cc25aefe162b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
