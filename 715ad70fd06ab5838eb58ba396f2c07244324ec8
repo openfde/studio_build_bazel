@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e821f54_a2d84a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-28T02:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234aebc7_594ef125",
+      "revId": "715ad70fd06ab5838eb58ba396f2c07244324ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7420a244_aa122045",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-19T21:40:59Z",
       "side": 1,
       "message": "nit: I would inline this variable.",
+      "revId": "715ad70fd06ab5838eb58ba396f2c07244324ec8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3671ed93_d75779d9",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-09-28T02:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7420a244_aa122045",
       "revId": "715ad70fd06ab5838eb58ba396f2c07244324ec8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
