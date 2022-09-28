@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a47ecc2_b1f61791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "Overall, looks good!",
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b104b71b_f8927bd6",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "nit:  you can use [`paths.join`](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L70) from skylib throughout",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399d3994_781761dc",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "Given that you\u0027re adding unstripped above, this comment may be more useful there. In the end, the directories are not super important as the file\u0027s basename is all that is used when installiing.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a17d065_d4ae5319",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "This check should be unnecessary",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1946075d_2a06392a",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "Whether `unstripped` is in the path seems like more of an implementation detail, which we don\u0027t want to test: https://testing.googleblog.com/2013/08/testing-on-toilet-test-behavior-not.html.\n\nThe important pieces is that when btf is set: we add `-g` (covered in your test cases) and perform stripping actions (only implicitly covered by there being a second action).\n\nInstead, can we check that when we expect stripping, the second action is performing stripping?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "311d8735_cdbc9660",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "Rather than checking the output of the action, we could check the output from our `DefaultInfo` as that\u0027s the relevant piece to consumers of the rule.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfd4575_4c8324f9",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "moving these to the top may make it easier to see that these are no nested within the action_count expectation",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134366fb_9e573cb2",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "nit: test names should be `\u003ctest_case\u003e_test`, not `test_\u003ctest_case\u003e` (see go/roboleaf-testing#test-case)",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 86,
+        "endChar": 35
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4eba03f_c15ecc8e",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "nit: btf_false, not bpf_false",
+      "range": {
+        "startLine": 106,
+        "startChar": 9,
+        "endLine": 106,
+        "endChar": 12
+      },
+      "revId": "aa6c538e53e3ba1ffafcb6b303f2ff40dad33eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

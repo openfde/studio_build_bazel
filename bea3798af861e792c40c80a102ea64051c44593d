@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be87e00d_61009b93",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "+1 can you also add a test for that case?",
+      "parentUuid": "f85323e3_996d670f",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f26e0efe_dc0ee011",
         "filename": "rules/bpf/bpf.bzl",
         "patchSetId": 6
@@ -116,6 +134,24 @@
       "writtenOn": "2022-09-27T19:21:58Z",
       "side": 1,
       "message": "Is the `action_count` is related to whether the `btf` attribute is set. Could we make this if statement:\n```\nif target.attr.btf:\n    asserts.true(\n         env, ctx.attr.action_count \u003d\u003d 2\n    )\n    \n    # test \u0027unstripped\u0027 is correctly added\n    ...\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b068619_78c8ef25",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-28T14:32:23Z",
+      "side": 1,
+      "message": "We shouldn\u0027t test based on the target\u0027s attr, but perhaps rather than naming the attr in our test `action_count`, something like `btf` or `expect_strip` may provide clarity to the test reader/maintainer",
+      "parentUuid": "3c8da2e9_7e7d8d7b",
       "revId": "bea3798af861e792c40c80a102ea64051c44593d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
