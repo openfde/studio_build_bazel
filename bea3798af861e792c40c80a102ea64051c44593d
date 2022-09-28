@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da78f742_157c8c76",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46f295e_f9e565c0",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb742a95_0889c6fe",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644442ed_c6bd4222",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb742a95_0889c6fe",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc39fc60_58eb5845",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-09-27T19:21:58Z",
       "side": 1,
       "message": "Will this list need to change if the default features of the CC toolchain changes?",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3932e92_7c41d469",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Most likely. The features in this list need to be disabled to prevent unexpected command args from appearing when command is executed. This is similar to how `cc_object` handles the disabled features: https://source.corp.google.com/aosp-master/build/bazel/rules/cc/cc_object.bzl;l\u003d63-73?q\u003dcc_object\u0026sq\u003dpackage:%5Eaosp-master$\n\nBTW is there a good way to \u0027monitor\u0027 the changes in cc toolchain?",
+      "parentUuid": "bc39fc60_58eb5845",
       "revId": "bea3798af861e792c40c80a102ea64051c44593d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -104,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30e5197_68711d1f",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Done and done. File name validation has been added at the beginning of rule implementation and the corresponding test case has been added too.",
+      "parentUuid": "be87e00d_61009b93",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26e0efe_dc0ee011",
@@ -117,6 +189,24 @@
       "writtenOn": "2022-09-27T19:21:58Z",
       "side": 1,
       "message": "Can use [`paths.join`](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L70) here.\n\n```\nload(\"@bazel_skylib//lib:paths.bzl\", \"paths\")\n```",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f629a0ce_fbdb852f",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f26e0efe_dc0ee011",
       "revId": "bea3798af861e792c40c80a102ea64051c44593d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -152,6 +242,24 @@
       "side": 1,
       "message": "We shouldn\u0027t test based on the target\u0027s attr, but perhaps rather than naming the attr in our test `action_count`, something like `btf` or `expect_strip` may provide clarity to the test reader/maintainer",
       "parentUuid": "3c8da2e9_7e7d8d7b",
+      "revId": "bea3798af861e792c40c80a102ea64051c44593d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0194aa5_cb64d232",
+        "filename": "rules/bpf/bpf_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-09-28T22:15:26Z",
+      "side": 1,
+      "message": "Good point. I used `expect_strip` and updated the test.",
+      "parentUuid": "0b068619_78c8ef25",
       "revId": "bea3798af861e792c40c80a102ea64051c44593d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
