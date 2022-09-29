@@ -23,7 +23,7 @@ load(
 )
 load(":cc_library_static.bzl", "cc_library_static")
 load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
-load(":stl.bzl", "stl_deps")
+load(":stl.bzl", "stl_deps", "stl_flags")
 load(":stripped_cc_common.bzl", "stripped_shared_library")
 load(":versioned_cc_common.bzl", "versioned_shared_library")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
@@ -103,6 +103,9 @@ def cc_library_shared(
             "-sdk_version_default",
         ]
 
+    flags_for_stl = stl_flags(stl, True)
+    linkopts = linkopts + flags_for_stl.linkopts
+    cppflags = cppflags + flags_for_stl.cppflags
     stl = stl_deps(stl, True)
 
     # The static library at the root of the shared library.

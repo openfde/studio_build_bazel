@@ -21,7 +21,7 @@ load(
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
 )
-load(":stl.bzl", "stl_deps")
+load(":stl.bzl", "stl_deps", "stl_flags")
 load("@bazel_skylib//lib:collections.bzl", "collections")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("//build/bazel/product_variables:constants.bzl", "constants")
@@ -62,6 +62,7 @@ def cc_library_static(
         srcs_as = [],
         asflags = [],
         features = [],
+        linkopts = [],
         alwayslink = None,
         target_compatible_with = [],
         # TODO(b/202299295): Handle data attribute.
@@ -120,6 +121,9 @@ def cc_library_static(
         tags = ["manual"],
     )
 
+    flags_for_stl = stl_flags(stl, False)
+    linkopts = linkopts + flags_for_stl.linkopts
+    cppflags = cppflags + flags_for_stl.cppflags
     stl = stl_deps(stl, False)
 
     _cc_includes(
@@ -146,6 +150,7 @@ def cc_library_static(
             ("toolchains", ["//build/bazel/platforms:android_target_product_vars"]),
             ("alwayslink", alwayslink),
             ("target_compatible_with", target_compatible_with),
+            ("linkopts", linkopts)
         ],
     )
 
