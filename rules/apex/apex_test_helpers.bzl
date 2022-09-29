@@ -16,13 +16,13 @@ load("//build/bazel/rules/android:android_app_certificate.bzl", "android_app_cer
 load(":apex_key.bzl", "apex_key")
 load(":apex.bzl", "ApexInfo", "apex")
 
+file_contexts_name = "test_file_contexts"
+manifest_name = "test_manifest"
+key_name = "test_key"
+certificate_name = "test_certificate"
+
 # Set up test-local dependencies required for every apex.
 def setup_apex_required_deps():
-    file_contexts_name = "test_file_contexts"
-    manifest_name = "test_manifest"
-    key_name = "test_key"
-    certificate_name = "test_certificate"
-
     # Use the same shared common deps for all test apexes.
     if not native.existing_rule(file_contexts_name):
         native.genrule(
@@ -66,18 +66,18 @@ def setup_apex_required_deps():
 
 def test_apex(
         name,
-        file_contexts = None,
-        key = None,
-        manifest = None,
-        certificate = None,
+        file_contexts = file_contexts_name,
+        key = key_name,
+        manifest = manifest_name,
+        certificate = certificate_name,
         **kwargs):
     names = setup_apex_required_deps()
     apex(
         name = name,
-        file_contexts = file_contexts or names.file_contexts_name,
-        key = key or names.key_name,
-        manifest = manifest or names.manifest_name,
-        certificate = certificate or names.certificate_name,
+        file_contexts = file_contexts,
+        key = key,
+        manifest = manifest,
+        certificate = certificate,
         tags = ["manual"],
         **kwargs
     )
