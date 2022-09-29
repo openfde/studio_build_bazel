@@ -14,6 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+
 AndroidAppCertificateInfo = provider(
     "Info needed for Android app certificates",
     fields = {
@@ -46,4 +49,34 @@ def android_app_certificate(
         pem = certificate + ".x509.pem",
         pk8 = certificate + ".pk8",
         **kwargs
+    )
+
+def _default_cert_prod_var():
+    return product_vars["DefaultAppCertificate"]
+
+def _default_app_certificate_package():
+    default_cert = _default_cert_prod_var()
+    if default_cert:
+        return "//" + paths.dirname(default_cert)
+
+    # if product variable is not set, default to Soong default:
+    return "//build/make/target/product/security"
+
+def _default_app_certificate():
+    default_cert = _default_cert_prod_var()
+    if default_cert:
+        return default_cert
+    return _default_app_certificate_package() + ":testkey"
+
+def android_app_certificate_with_default_cert(name, cert_name = None):
+    if cert_name:
+        # if a specific certificate name is given, check the default directory
+        # for that certificate
+        certificate = _default_app_certificate_package() + ":" + cert_name
+    else:
+        certificate = _default_app_certificate()
+
+    android_app_certificate(
+        name = name,
+        certificate = certificate,
     )
