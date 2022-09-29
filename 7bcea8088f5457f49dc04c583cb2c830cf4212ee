@@ -46,6 +46,30 @@
       },
       "revId": "7bcea8088f5457f49dc04c583cb2c830cf4212ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e3bcd48_34b81205",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-29T15:10:55Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear to be done?\n\nCan we add unit testing of the stripping on device/not? Check out [`config_settings`](http://go/gh/bazelbuild/bazel-skylib/blob/main/lib/unittest.bzl#L221); and a few cases in our codebase: https://cs.android.com/search?q\u003df:bzl%20analysistest%20config_settings%20f:%5Ebuild%2Fbazel%2Frules\u0026sq\u003d",
+      "parentUuid": "a4a78d22_7302abaf",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "7bcea8088f5457f49dc04c583cb2c830cf4212ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
