@@ -22,7 +22,7 @@ load(
     "system_static_deps_defaults",
 )
 load(":cc_library_static.bzl", "cc_library_static")
-load(":stl.bzl", "stl_deps")
+load(":stl.bzl", "stl_deps", "stl_flags")
 load(":stripped_cc_common.bzl", "stripped_binary")
 load(":versioned_cc_common.bzl", "versioned_binary")
 
@@ -96,6 +96,9 @@ def cc_binary(
     else:
         system_static_deps = system_deps
 
+    flags_for_stl = stl_flags(stl, linkshared)
+    linkopts = linkopts + flags_for_stl.linkopts
+    cppflags = cppflags+ flags_for_stl.cppflags
     stl = stl_deps(stl, linkshared, is_binary = True)
 
     # The static library at the root of the cc_binary.
