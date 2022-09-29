@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097efcf0_d6369d3a",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-09-29T06:41:32Z",
+      "side": 1,
+      "message": "Is there a reason why this isn\u0027t in common.bazelrc as a `startup --nohome_rc` entry?\n\nThe other flags are here because there\u0027s no easy way to handle paths in bazelrc.\n\nhttps://bazel.build/run/bazelrc#option-defaults",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "c5afd2d17a3c548b5b19f7dea07306c7967b3323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
