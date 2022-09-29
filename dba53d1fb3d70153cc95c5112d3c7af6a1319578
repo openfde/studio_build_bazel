@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000029840079",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2236984?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "32b0f220_c19ee3b7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/stl_test.bzl",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "        is_shared,\n        is_binary,\n        stl,\n        android_deps,\n        non_android_deps):\n"
+            },
+            {
+              "path": "rules/cc/stl_test.bzl",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 250,
+                "endChar": 0
+              },
+              "replacement": "                stl \u003d \"\",\n                is_shared \u003d True,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"system\",\n                is_shared \u003d True,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++\",\n                is_shared \u003d True,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++_static\",\n                is_shared \u003d True,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"\",\n                is_shared \u003d False,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"system\",\n                is_shared \u003d False,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++\",\n                is_shared \u003d False,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++_static\",\n                is_shared \u003d False,\n                is_binary \u003d False,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"\",\n                is_shared \u003d True,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _ANDROID_BINARY_STATIC_DEP, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"system\",\n                is_shared \u003d True,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _ANDROID_BINARY_STATIC_DEP, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++\",\n                is_shared \u003d True,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _ANDROID_BINARY_STATIC_DEP, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++_static\",\n                is_shared \u003d True,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP + _ANDROID_BINARY_STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"\",\n                is_shared \u003d False,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP + _ANDROID_BINARY_STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"system\",\n                is_shared \u003d False,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP + _ANDROID_BINARY_STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++\",\n                is_shared \u003d False,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _ANDROID_BINARY_STATIC_DEP, shared \u003d _SHARED_DEP),\n                non_android_deps \u003d struct(static \u003d None, shared \u003d _SHARED_DEP),\n            ) +\n            _test_stl(\n                stl \u003d \"libc++_static\",\n                is_shared \u003d False,\n                is_binary \u003d True,\n                android_deps \u003d struct(static \u003d _ANDROID_STATIC_DEPS + _STATIC_DEP + _ANDROID_BINARY_STATIC_DEP, shared \u003d None),\n                non_android_deps \u003d struct(static \u003d _STATIC_DEP, shared \u003d None),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "88786cd3_8725df2c",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-09-29T19:17:13Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/stl_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "dba53d1fb3d70153cc95c5112d3c7af6a1319578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
