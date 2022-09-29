@@ -1078,6 +1078,55 @@ def _test_min_sdk_version_failure_transitive():
 
     return test_name
 
+def _min_sdk_version_apex_inherit_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    actions = ctx.attr.cc_target.actions
+    link_actions = [a for a in actions if a.mnemonic == "CppLink"]
+    asserts.true(
+        env,
+        len(link_actions) == 1,
+        "Cc link action not found: %s" % actions,
+    )
+
+    argv = link_actions[0].argv
+
+    return analysistest.end(env)
+
+min_sdk_version_apex_inherit_test = analysistest.make(
+    _min_sdk_version_apex_inherit_test_impl,
+    attrs = {
+        "apex_min": attr.string(),
+        "cc_target": attr.label(),
+    },
+)
+
+def _test_min_sdk_version_apex_inherit():
+    name = "min_sdk_version_apex_inherit"
+    test_name = name + "_test"
+    cc_name = name + "_lib_cc"
+
+    cc_library_shared(
+        name = cc_name,
+        srcs = [name + "_lib.cc"],
+        tags = ["manual"],
+        min_sdk_version = "apex_inherit",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [cc_name],
+        min_sdk_version = "30",
+    )
+
+    min_sdk_version_apex_inherit_test(
+        name = test_name,
+        target_under_test = name,
+        apex_min = "30",
+        cc_target = cc_name + "_unstripped",
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1104,5 +1153,6 @@ def apex_test_suite(name):
             _test_default_apex_manifest_version(),
             _test_min_sdk_version_failure(),
             _test_min_sdk_version_failure_transitive(),
+            _test_min_sdk_version_apex_inherit(),
         ],
     )
