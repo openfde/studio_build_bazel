@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d35ab2_ddc0371f",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-29T19:22:44Z",
+      "side": 1,
+      "message": "How does this work? DefaultAppCertificate corresponds to `PRODUCT_DEFAULT_DEV_CERTIFICATE` an example value of `PRODUCT_DEFAULT_DEV_CERTIFICATE` is `vendor/google/certs/devkeys/devkey`, where there exists `vendor/google/certs/devkeys/devkey.pk8` and `vendor/google/certs/devkeys/devkey.x509.pem`, with no Android.bp module representing them. In this case, those certificates need to be used, but instead we\u0027ll resolve it to `//vendor/google/certs/devkeys:testkey`, which doesn\u0027t exist.",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
