@@ -22,6 +22,30 @@
       },
       "revId": "c5afd2d17a3c548b5b19f7dea07306c7967b3323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae45f9d_c25a01a7",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-29T15:17:29Z",
+      "side": 1,
+      "message": "frankly, it seemed a little backwards (and perhaps incorrect!) to put a --nohome_rc startup option in a `bazelrc` which is supposed to be assessed *after* the home rc is checked.\n\nhttps://bazel.build/run/bazelrc#bazelrc-file-locations\n\nSpecifically, \"Bazel looks for optional configuration files in the following locations, in the order shown below\"\n\nI don\u0027t even want Bazel to *read* the HOME directory, if possible.",
+      "parentUuid": "097efcf0_d6369d3a",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "c5afd2d17a3c548b5b19f7dea07306c7967b3323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
