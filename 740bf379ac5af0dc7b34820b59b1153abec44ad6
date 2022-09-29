@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315d19ed_50073d59",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-29T19:24:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c398209_ccde20cc",
+      "revId": "740bf379ac5af0dc7b34820b59b1153abec44ad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26843a68_da307227",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-29T14:57:33Z",
       "side": 1,
       "message": "I made this change based on my observation of the generated BUILD files. We always use \"_stub_libs_current\" target in android-in_apex config setting for `liblog`.",
+      "revId": "740bf379ac5af0dc7b34820b59b1153abec44ad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04e931b_fdb09965",
+        "filename": "rules/cc/cc_hidl_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-29T19:24:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26843a68_da307227",
       "revId": "740bf379ac5af0dc7b34820b59b1153abec44ad6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
