@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a7720e_21269ded",
+        "filename": "tool.bazelrc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-09-29T19:48:53Z",
+      "side": 1,
+      "message": "hah, I thought this was going to be flipped in 6.0 but now I guess it\u0027s scheduled for 7.0. Glad we can enable it here!",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "6df273c391c04a47effb9961cecdfa412120fc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
