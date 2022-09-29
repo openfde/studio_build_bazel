@@ -14,6 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+
 AndroidAppCertificateInfo = provider(
     "Info needed for Android app certificates",
     fields = {
@@ -46,4 +49,56 @@ def android_app_certificate(
         pem = certificate + ".x509.pem",
         pk8 = certificate + ".pk8",
         **kwargs
+    )
+
+# Get the package name of the default app certificate for signing android binary
+# and apex containers. The DefaultAppCertificate product variable is a
+# root-relative path to the key, e.g. a/b/c/key, so this will return //a/b/c if
+# it's defined.
+def _default_app_certificate_package():
+    default_cert = product_vars.get("DefaultAppCertificate")
+    if default_cert:
+        return "//" + paths.dirname(default_cert)
+
+    # if product variable is not set, default to Soong default:
+    return "//build/make/target/product/security"
+
+# Set up the android_app_certificate dependency pointing to the .pk8 and
+# .x509.pem files in the source tree.
+#
+# Every caller who use this function will have their own android_app_certificate
+# target, even if the underlying certs are shared by many.
+#
+# If cert_name is used, then it will be looked up from the app certificate
+# package as determined by the DefaultAppCertificate variable, or the hardcoded
+# directory.
+#
+# Otherwise, if the DefaultAppCertificate variable is used, then an
+# android_app_certificate target will be created to point to the path value, and
+# the .pk8 and .x509.pem suffixes are added automatically.
+#
+# Finally (cert_name not used AND DefaultAppCertificate not specified), use the
+# testkey.
+def android_app_certificate_with_default_cert(name, cert_name = None):
+    if cert_name:
+        # if a specific certificate name is given, check the default directory
+        # for that certificate
+        certificate = _default_app_certificate_package() + ":" + cert_name
+    else:
+        default_cert = product_vars.get("DefaultAppCertificate")
+        if default_cert:
+            # This assumes that there is a BUILD file marking the directory of
+            # the default cert as a package.
+            certificate = "".join([
+                "//",
+                paths.dirname(default_cert),
+                ":",
+                paths.basename(default_cert),
+            ])
+        else:
+            certificate = "//build/make/target/product/security:testkey"
+
+    android_app_certificate(
+        name = name,
+        certificate = certificate,
     )
