@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839ec4f2_897c11b8",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-29T14:52:14Z",
+      "side": 1,
+      "message": "[apex](http://cs/aosp-master/build/bazel/rules/apex/apex.bzl;l\u003d88;rcl\u003d507a017c6d2bd9468b0dddf4efe09506fd20bfd2) assumes the filename is a string instead of File object.",
+      "revId": "0e45cb661a825c690e008c92e7cad84ed04e998f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
