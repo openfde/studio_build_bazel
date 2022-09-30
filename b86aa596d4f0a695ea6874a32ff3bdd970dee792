@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718a22ca_5e5de58f",
+        "filename": "rules/prebuilt_file_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-30T13:40:46Z",
+      "side": 1,
+      "message": "consider using `ctx.label.package` or `analysistest.target_under_test(env).label.package` rather than hard-coding the path prefix",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 44
+      },
+      "revId": "b86aa596d4f0a695ea6874a32ff3bdd970dee792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
