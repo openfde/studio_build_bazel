@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "178a79a7_03e40d87",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "Maybe comment that this is a subset of PerfInfo ? https://cs.android.com/android/platform/superproject/+/master:build/soong/ui/metrics/metrics_proto/metrics.proto;l\u003d143;drc\u003dc75e1297a381daa6471845419387f7b66d288b15\n\nIdeally we would depend on this from this script, to ensure that major changes to the underlying proto would require an update of this script, but as a manually run script that\u0027s probably overkill.",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "718e0c07_52909aab",
         "filename": "ci/incremental_build.py",
         "patchSetId": 9
@@ -14,6 +31,40 @@
       "writtenOn": "2022-09-30T21:11:35Z",
       "side": 1,
       "message": "I don\u0027t love this description. \"Converts it\" sounds like it should be part of the first sentence.",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49fc7151_0899b60f",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "Optional: do we want to move this jq expression (jq function?) into it\u0027s own checked in file?",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5deda7a1_af3fe446",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "do we want any sort of failfast validation in case there are missing expected fields?",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -48,6 +99,63 @@
       "writtenOn": "2022-09-30T21:11:35Z",
       "side": 1,
       "message": "Is there a limit on the length?\nIf this can be more than 5 elements or so, I think it\u0027s preferable to do this iteratively",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa1b3e3_5c00a15c",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "I\u0027ve not seem `:param foo` used in the midst of doc (I\u0027m accustomed to seeing it as a param description, such as\n\n```\nBlah blah lorem ipsum\n\n:param kwargs blah blah blah\n```\n\nDoes this have an effect for doc rendering?",
+      "range": {
+        "startLine": 272,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 19
+      },
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c20279_6ddc1893",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "nit: Keep ordering consistent with touch,delete_create?",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a04025_156dfa75",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "I\u0027m going to steal this for my release_bazel script. Thanks ;)",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

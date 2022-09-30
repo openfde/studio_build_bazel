@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0608408_3130feb2",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "awesome, thank you 😊",
+      "parentUuid": "31dbb721_d63a3b52",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15339b15_bbf77793",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "lol. I had the same thought. In fact I thought even at that time that we should heavily rely on jq and in fact the script here is looking at the entire soong_metrics file instead of only a part of it. I will log a bug for reconciliation.",
       "parentUuid": "67f44dfe_af175ee0",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25344dc1_8ea24b15",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-09-30T21:12:26Z",
+      "side": 1,
+      "message": "Sounds great, feel free to resolve when you\u0027ve filed the bug 😊",
+      "parentUuid": "b946f2dd_08ab7da3",
       "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
