@@ -52,6 +52,24 @@
       "parentUuid": "0bd808cc_87f3fc4c",
       "revId": "0e45cb661a825c690e008c92e7cad84ed04e998f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c5d4ef_c5ff72ee",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-09-30T15:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6364d474_429a6845",
+      "revId": "0e45cb661a825c690e008c92e7cad84ed04e998f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
