@@ -70,6 +70,24 @@
       "parentUuid": "e2b4a95b_7ed5b4a4",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb357ed_fc5795a1",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-30T20:08:45Z",
+      "side": 1,
+      "message": "I think (but I\u0027m not certain) that this could still work as is. The call to `android_app_certificate` on line 79 does expect a filename (with no extension), and it would expand (from lines 47 - 52) into\n\n```\n    _android_app_certificate(\n        name \u003d name,\n        pem \u003d \"//vendor/google/certs/devkeys/devkey.x509.pem\",\n        pk8 \u003d \"//vendor/google/certs/devkeys/devkey.pk8\",\n    )\n```\nso we don\u0027t need the license target necessarily.\n\n\nI\u0027m not positive how Bazel would handle this; i.e. if it would require that the paths be written as \n```\n\"//vendor/google/certs/devkeys:devkey.x509.pem\"\n\"//vendor/google/certs/devkeys:devkey.pk8\"\n```\nBut the question of where to put the colon would still stand.\n\nAnd in either case, I am not sure if a package would be required to exist somewhere, or if it would be handled by the `bp2build_all` filegroup; and we don\u0027t necessarily want to rely on that.\n\nMaybe an integration test in the examples folder would be warranted if we do find out that the current implementation works.",
+      "parentUuid": "eb9d4ee1_71f2fa44",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
