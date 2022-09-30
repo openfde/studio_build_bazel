@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31dbb721_d63a3b52",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-30T14:15:43Z",
+      "side": 1,
+      "message": "This is just a TIP - mostly so that I don\u0027t have to open the csv in a spreadsheet but just look at a couple of key columns.\nAdded explanation.",
+      "parentUuid": "4567caf9_4ac08dad",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15339b15_bbf77793",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-28T22:20:07Z",
       "side": 1,
       "message": "nit: maybe offer how a user might fix this?",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a1448c_347618c2",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-30T14:15:43Z",
+      "side": 1,
+      "message": "Added a bit more description but this is an \"assume-unreachable\" code",
+      "parentUuid": "15339b15_bbf77793",
       "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b946f2dd_08ab7da3",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-30T14:15:43Z",
+      "side": 1,
+      "message": "lol. I had the same thought. In fact I thought even at that time that we should heavily rely on jq and in fact the script here is looking at the entire soong_metrics file instead of only a part of it. I will log a bug for reconciliation.",
+      "parentUuid": "67f44dfe_af175ee0",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b33f0933_18946b66",
         "filename": "ci/incremental_build.py",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-28T22:20:07Z",
       "side": 1,
       "message": "nit: be consistent with proto var above -- do the joinpath and add it to its own var. Makes it a little easier to read.",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8962dada_e6f156f1",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-30T14:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33f0933_18946b66",
       "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2022-09-28T22:20:07Z",
       "side": 1,
       "message": "I\u0027m frankly quite confused reading this code as-is, as the format of the logfile is inferred and not documented in this script. If I stared at this for longer, I might be able to reverse engineer the \n\nStill, new code should be quickly readable. Would you mind adding some more extensive documentation / commenting on:\n\n1. What we\u0027re doing here with \"header\"s\n2. The format of the read metrics, and the expected output of the summary csv.\n\nThe documentation of the `merge()` function above is fantastic, but I found myself immediately asking, \"wow, why do we need that for summary creation?\" and I\u0027m hoping more documentation will immediately grant the answer :)",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01efe166_e031bc64",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-09-30T14:15:43Z",
+      "side": 1,
+      "message": "Done - summary.csv was useful only for local usage (i.e. I\u0027d load it in a spreadsheet). Maybe I should hide it behind a --summarize flag?",
+      "parentUuid": "2d041695_5443c2c8",
       "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
