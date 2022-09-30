@@ -22,6 +22,30 @@
       },
       "revId": "d37763a38599d32a1e9db3bd823e30937100f62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca870fc1_ef830f1d",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-09-30T00:34:22Z",
+      "side": 1,
+      "message": "It does. You can\u0027t use a label from a subpackage unless the subpackage explicitly exposes it. So the BUILD files essentially hides content in the subdirectories from other BUILD files (clang.BUILD).\n\nAlso, roboleaf\u0027s BUILD files are inconsistent among platforms (e.g. they don\u0027t exist in Windows clang directories). So it would easier to get rid of them all together.",
+      "parentUuid": "69f8733b_e0318a90",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "d37763a38599d32a1e9db3bd823e30937100f62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
