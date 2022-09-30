@@ -34,6 +34,24 @@
       "parentUuid": "71d35ab2_ddc0371f",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b4a95b_7ed5b4a4",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-09-30T14:07:10Z",
+      "side": 1,
+      "message": "I think I agree with Jin here, but I have a related question.\n\nI know this is just a copy paste from another file, but will this work for certs that are out of package?\n\nSay `default_cert !\u003d None`, should `_default_app_certificate` be returning (e.g.) `//vendor/google/certs/devkeys/devkey` on line 68 instead of `vendor/google/certs/devkeys/devkey`?",
+      "parentUuid": "dd4d3984_93963979",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
