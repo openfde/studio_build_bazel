@@ -52,6 +52,24 @@
       "parentUuid": "dd4d3984_93963979",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9d4ee1_71f2fa44",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-09-30T19:54:40Z",
+      "side": 1,
+      "message": "Sorry, yes, we will end up returning `vendor/google/certs/devkeys/devkey`. But even if we added `//` to it per Sam\u0027s point, that still wouldn\u0027t work, because there is no `//vendor/google/certs/devkeys/devkey` package with a license target `devkey` in it.\n\nFor this to work I think we need to have more bp2build support to generate a certificate target for the .pk8/.x509.pem pair, or make the `android_app_certificate` call below accept the .pk8/.x509.pem files. (however that would be difficult because we wouldn\u0027t know where to put colons in the path)\n\nAlternatively, maybe we should just remove this functionality for now because it doesn\u0027t work, and nothing in AOSP sets PRODUCT_DEFAULT_DEV_CERTIFICATE?\n\n+1 to inlining the functions too.",
+      "parentUuid": "e2b4a95b_7ed5b4a4",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
