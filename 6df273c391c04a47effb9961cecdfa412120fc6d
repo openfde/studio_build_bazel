@@ -22,6 +22,30 @@
       },
       "revId": "6df273c391c04a47effb9961cecdfa412120fc6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e119b6_bdce9325",
+        "filename": "tool.bazelrc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-09-30T17:41:32Z",
+      "side": 1,
+      "message": "Yeah I guess there are just so many repos still using cc_toolchain_suite it will take a while to convert to platform based resolution.",
+      "parentUuid": "81a7720e_21269ded",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 51
+      },
+      "revId": "6df273c391c04a47effb9961cecdfa412120fc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
