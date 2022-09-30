@@ -16,6 +16,29 @@
       "message": "Going to add tests in a follow up CL. Since I\u0027ll be adding a lot of cases, I want to try and find a way to do a more table-driven test style.",
       "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85d219d_de149907",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-30T17:20:22Z",
+      "side": 1,
+      "message": "rather than having separate stl_deps and stl_flags, can we rename stl_deps and extend the struct to also return the flags?",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
