@@ -39,6 +39,52 @@
       },
       "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dfdd8d_1a04c549",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-30T18:09:25Z",
+      "side": 1,
+      "message": "\"\" is how Soong refers to \"none\" -- can we drop it here?",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2317e44_e75fb856",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-09-30T18:09:25Z",
+      "side": 1,
+      "message": "could you merge these and drop the bionic case in the first?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
