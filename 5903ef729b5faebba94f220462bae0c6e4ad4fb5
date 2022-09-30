@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718e0c07_52909aab",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-30T21:11:35Z",
+      "side": 1,
+      "message": "I don\u0027t love this description. \"Converts it\" sounds like it should be part of the first sentence.",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d313657_91612d42",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-30T21:11:35Z",
+      "side": 1,
+      "message": "is there no library function of joining the \"-d explain quiet\" and the string with \" \"?",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10d9626_b80b70aa",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-09-30T21:11:35Z",
+      "side": 1,
+      "message": "Is there a limit on the length?\nIf this can be more than 5 elements or so, I think it\u0027s preferable to do this iteratively",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
