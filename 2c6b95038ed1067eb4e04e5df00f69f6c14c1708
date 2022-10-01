@@ -16,6 +16,24 @@
       "message": "Drive by: since you\u0027re reverting the min_sdk_version back to a build setting + transition, can you also revert the usage of the aspect parameter for min_sdk_version to use the new build setting?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/cc.bzl;l\u003d182;drc\u003d1291bb2ef23e74e2a49150ecfca987b2c6c76938",
       "revId": "2c6b95038ed1067eb4e04e5df00f69f6c14c1708",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5b0d1b_fc616a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-01T00:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b549a19_a1672993",
+      "revId": "2c6b95038ed1067eb4e04e5df00f69f6c14c1708",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
