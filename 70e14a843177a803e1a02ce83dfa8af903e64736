@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f490b4_7f94fb0e",
+        "filename": "rules/apex/apex_test_helpers.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-03T13:26:35Z",
+      "side": 1,
+      "message": "Yes and refactored this file to not use the variables at all.",
+      "parentUuid": "0cb46f1f_70e2a48a",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "70e14a843177a803e1a02ce83dfa8af903e64736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd7409c9_be8c4ffe",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-30T14:07:10Z",
       "side": 1,
       "message": "Same with unused variable?",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "70e14a843177a803e1a02ce83dfa8af903e64736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "151a2d81_4e5d3a38",
+        "filename": "rules/apex/apex_test_helpers.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-03T13:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7409c9_be8c4ffe",
       "range": {
         "startLine": 74,
         "startChar": 4,

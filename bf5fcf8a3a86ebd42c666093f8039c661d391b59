@@ -88,6 +88,24 @@
       "parentUuid": "eb9d4ee1_71f2fa44",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "307444f4_6e55f0fb",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-03T13:26:35Z",
+      "side": 1,
+      "message": "Thanks both! \n\n\u003e +1 to inlining the functions too.\n\nInlined.\n\n\n\u003e Say default_cert !\u003d None, should _default_app_certificate be returning (e.g.) //vendor/google/certs/devkeys/devkey on line 68 instead of vendor/google/certs/devkeys/devkey?\n\n\u003e Alternatively, maybe we should just remove this functionality for now because it doesn\u0027t work, and nothing in AOSP sets PRODUCT_DEFAULT_DEV_CERTIFICATE?\n\nIt\u0027s used internally, though.\n\nI made it such that we\u0027ll always create a local android_app_certificate that points to the file targets represented by default_cert, with the assumption that there exists a BUILD file in that directory, so we always place the colon last. If the BUILD file doesn\u0027t exist, then we\u0027ll either (ask to) add an Android.bp file or BUILD with exports_files in that directory to satisfy the condition.\n\nI was experimenting around with making bp2build product a new product variable that places the colon at the right directory, as well as a new repository rule to do the same thing, but they seem overkill for something that we can just fix with checking in a BUILD file.\n\n\u003e Maybe an integration test in the examples folder would be warranted if we do find out that the current implementation works.\n\nYeah we already have it, and we should be able to see results with `multiproduct_analysis` + `PRODUCT_DEFAULT_DEV_CERTIFICATE` when I enable it in internal master later: \n\n```\n$ b cquery --output\u003dbuild //build/bazel/examples/apex/minimal:build.bazel.examples.apex.override.minimal_app_certificate\n_android_app_certificate(\n  name \u003d \"build.bazel.examples.apex.override.minimal_app_certificate\",\n  generator_name \u003d \"build.bazel.examples.apex.override.minimal\",\n  generator_function \u003d \"apex\",\n  generator_location \u003d \"build/bazel/examples/apex/minimal/BUILD.bazel:165:5\",\n  pem \u003d \"//build/make/target/product/security:testkey.x509.pem\",\n  pk8 \u003d \"//build/make/target/product/security:testkey.pk8\",\n)\n```",
+      "parentUuid": "8fb357ed_fc5795a1",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
