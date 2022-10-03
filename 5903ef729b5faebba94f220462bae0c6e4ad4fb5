@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49683c5c_fed27db4",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-03T19:07:32Z",
+      "side": 1,
+      "message": "The comment seems more like a TODO. Prefer:\n\n\"\"\"\nA subset of the soong_build_metrics.PerfInfo protobuf message.\n\"\"\"",
+      "parentUuid": "950c12ba_2b677f92",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "718e0c07_52909aab",
         "filename": "ci/incremental_build.py",
         "patchSetId": 9
