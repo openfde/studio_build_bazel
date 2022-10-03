@@ -106,6 +106,24 @@
       "parentUuid": "8fb357ed_fc5795a1",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845f7f19_5cbe45bb",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-03T18:00:04Z",
+      "side": 1,
+      "message": "Nit: I would even inline _default_app_certificate_package:\n```\n    default_cert \u003d product_vars.get(\"DefaultAppCertificate\")\n    if cert_name and default_cert:\n        certificate \u003d  \"//\" + paths.dirname(default_cert) + \":\" + cert_name\n    elif cert_name:\n        certificate \u003d _default_cert_package + \":\" + cert_name\n    elif default_cert:\n        # This assumes that there is a BUILD file marking the directory of\n        # the default cert as a package.\n        certificate \u003d \"\".join([\n            \"//\",\n            paths.dirname(default_cert),\n            \":\",\n            paths.basename(default_cert),\n        ])\n    else:\n        certificate \u003d _default_cert_package + \":testkey\"\n```",
+      "parentUuid": "307444f4_6e55f0fb",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
