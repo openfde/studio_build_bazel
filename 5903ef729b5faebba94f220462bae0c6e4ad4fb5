@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950c12ba_2b677f92",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "Yep. I actually looked into protoc generated python code but it depends on google.protobuf (obviously we\u0027d need to use Bazel for dep management but I decided to save that for a different day)\nRenaming this to PerfInfo and adding a comment regarding protoc.",
+      "parentUuid": "178a79a7_03e40d87",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "718e0c07_52909aab",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-30T21:11:35Z",
       "side": 1,
       "message": "I don\u0027t love this description. \"Converts it\" sounds like it should be part of the first sentence.",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40eb4528_3cbc9d47",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718e0c07_52909aab",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1919dd76_706029c9",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "I was avoiding having to import anything in these scripts so far.",
+      "parentUuid": "49fc7151_0899b60f",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5deda7a1_af3fe446",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-30T21:12:26Z",
       "side": 1,
       "message": "do we want any sort of failfast validation in case there are missing expected fields?",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c303fe_ca247093",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "This was a result of using object_hook; modified to code to now instead use dict first and then manually parse the dict.",
+      "parentUuid": "5deda7a1_af3fe446",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab3a8663_b43762e1",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "I could kill this line and simply have `soong_ui_ninja_args +\u003d \u0027 -d explain --quiet\u0027`\n(note the extra leading space in the string literal.)\nbut I think the way it currently is is fine?",
+      "parentUuid": "8d313657_91612d42",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f10d9626_b80b70aa",
         "filename": "ci/incremental_build.py",
         "patchSetId": 9
@@ -99,6 +189,24 @@
       "writtenOn": "2022-09-30T21:11:35Z",
       "side": 1,
       "message": "Is there a limit on the length?\nIf this can be more than 5 elements or so, I think it\u0027s preferable to do this iteratively",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af6745e_af8ae55f",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "Thanks GVR for no intentions to have TCO in python :-)\nUsing iteration now. (header count currently around 30 so not really a deep stack even with a recursive fn)",
+      "parentUuid": "f10d9626_b80b70aa",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +224,30 @@
       "writtenOn": "2022-09-30T21:12:26Z",
       "side": 1,
       "message": "I\u0027ve not seem `:param foo` used in the midst of doc (I\u0027m accustomed to seeing it as a param description, such as\n\n```\nBlah blah lorem ipsum\n\n:param kwargs blah blah blah\n```\n\nDoes this have an effect for doc rendering?",
+      "range": {
+        "startLine": 272,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 19
+      },
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddd6b0b_ad4b7a85",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "I was aiming for IDE help in refactoring (i.e. were I to rename it).\nRendering of course depends on the renderer (e.g. pdoc shows :param) - removing.",
+      "parentUuid": "aaa1b3e3_5c00a15c",
       "range": {
         "startLine": 272,
         "startChar": 14,
@@ -145,6 +277,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e0dfed28_99c893ca",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c20279_6ddc1893",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "25a04025_156dfa75",
         "filename": "ci/incremental_build.py",
         "patchSetId": 9
@@ -156,6 +306,24 @@
       "writtenOn": "2022-09-30T21:12:26Z",
       "side": 1,
       "message": "I\u0027m going to steal this for my release_bazel script. Thanks ;)",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81edd6b4_ec0272f4",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-03T18:58:44Z",
+      "side": 1,
+      "message": "Glad to be of service.. As you can see I added a --skip-repo-status (probably should rename to --skip-repo-status-check) partly because it was taking too long before trying to figure out what a fail-fast version would be. But the --skip-repo-status still makes sense for non-interactive usecase (after all we are in the \"ci\" directory)",
+      "parentUuid": "25a04025_156dfa75",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
