@@ -53,6 +53,18 @@ py_binary(
     ],
 )
 
+py_test(
+    name = "bp2build_progress_test",
+    srcs = ["bp2build_progress_test.py"],
+    python_version = "PY3",
+    deps = [
+        ":dependency_analysis",
+        ":bp2build_progress",
+        ":soong_module_json",
+        ":queryview_xml",
+    ],
+)
+
 py_binary(
     name = "bp2build_module_dep_infos",
     srcs = ["bp2build_module_dep_infos.py"],
