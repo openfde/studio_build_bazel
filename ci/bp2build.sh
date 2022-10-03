@@ -113,7 +113,7 @@ APEX_VNDK_QUERY="kind(\"apex_vndk rule\", //...)"
 
 BP2BUILD_PROGRESS_MODULES+=( $(get_soong_names_from_queryview "${APEX_QUERY}"" + ""${APEX_VNDK_QUERY}" ) )
 
-bp2build_progress_script="//build/bazel/scripts/bp2build-progress:bp2build-progress"
+bp2build_progress_script="//build/bazel/scripts/bp2build-progress:bp2build_progress"
 bp2build_progress_output_dir="${DIST_DIR}/bp2build-progress"
 mkdir -p "${bp2build_progress_output_dir}"
 
