@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9fd9ae3_b9d2da32",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-03T09:35:50Z",
+      "side": 1,
+      "message": "Instead of creating this aspect which can be brittle and sensitive to the impl details of the apex_cc_aspect, why not augment the apex_cc_aspect to return the apex_min bit of information in ApexCcInfo (or ApexCcTestInfo)?",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1110,
+        "endChar": 30
+      },
+      "revId": "ed44f96e512552cc1697eb3bb6ac42edf0604330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
