@@ -22,6 +22,30 @@
       },
       "revId": "ed44f96e512552cc1697eb3bb6ac42edf0604330",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1610d5_50298473",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-03T17:15:35Z",
+      "side": 1,
+      "message": "would that be even more sensitive to the impl details of apex_cc_apex? also I am not sure it is a good idea to mingle the test logic into the real aspect impl, test should independently validate the code under test.",
+      "parentUuid": "a9fd9ae3_b9d2da32",
+      "range": {
+        "startLine": 1110,
+        "startChar": 4,
+        "endLine": 1110,
+        "endChar": 30
+      },
+      "revId": "ed44f96e512552cc1697eb3bb6ac42edf0604330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
