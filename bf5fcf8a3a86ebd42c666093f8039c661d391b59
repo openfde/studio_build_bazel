@@ -124,6 +124,24 @@
       "parentUuid": "307444f4_6e55f0fb",
       "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6070be17_10b51dea",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-04T00:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845f7f19_5cbe45bb",
+      "revId": "bf5fcf8a3a86ebd42c666093f8039c661d391b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
