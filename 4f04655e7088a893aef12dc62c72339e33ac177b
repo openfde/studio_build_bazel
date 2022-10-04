@@ -70,6 +70,24 @@
       "parentUuid": "03e494ad_d95e1516",
       "revId": "4f04655e7088a893aef12dc62c72339e33ac177b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8611d6_a99980d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-04T22:34:34Z",
+      "side": 1,
+      "message": "Pivoting to use make feels like a step in the wrong direction here.\n\n+1 to python being more readable and maintainable, if we\u0027re going to rewrite this at all.\n\nIf you wanted a small change to incorporate the improvements in your CL description, there are ways to do that in-place in shell. (You could refactor to take an argument or an environment variable to do only a subset of the verification)\n\nshell is arguably more readable than make (up for debate, it\u0027s not clearly *less* readable), and it has the added benefit that it\u0027s easy to incrementally emulate/debug command-by-command right on the terminal.\n\nDo we have any cases where a makefile is run directly as part of busytown CI? I did a little codesearching and couldn\u0027t find any. (Sometimes makefiles are a dependency, but not the root executable).\n\nI also think that we have more experience on the team with shell than we do with make.",
+      "parentUuid": "2a239f68_1294043e",
+      "revId": "4f04655e7088a893aef12dc62c72339e33ac177b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
