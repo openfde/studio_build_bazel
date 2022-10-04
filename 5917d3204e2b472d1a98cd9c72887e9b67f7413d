@@ -228,6 +228,24 @@
       "parentUuid": "2d041695_5443c2c8",
       "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d778530c_d7af5b09",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-04T13:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01efe166_e031bc64",
+      "revId": "5917d3204e2b472d1a98cd9c72887e9b67f7413d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

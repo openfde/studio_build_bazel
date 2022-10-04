@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9377747_f585633b",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-04T13:32:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49683c5c_fed27db4",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "718e0c07_52909aab",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "I could kill this line and simply have `soong_ui_ninja_args +\u003d \u0027 -d explain --quiet\u0027`\n(note the extra leading space in the string literal.)\nbut I think the way it currently is is fine?",
       "parentUuid": "8d313657_91612d42",
+      "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d059947_e01db950",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-04T13:32:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab3a8663_b43762e1",
       "revId": "5903ef729b5faebba94f220462bae0c6e4ad4fb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
