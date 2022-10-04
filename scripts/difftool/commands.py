@@ -13,8 +13,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License."""
-
 """Helper functions and types for command processing for difftool."""
+
+import collections
 
 
 class CommandInfo:
@@ -52,7 +53,8 @@ def parse_flag_groups(args, custom_flag_group=None):
   group abiding by the above convention, or None to use non-custom logic.
   This may be required to accurately parse arg groups. For example, `-a b` may
   be either a one-arg group `-a` followed by a positonal group `b`, or a two-arg
-  group `-a b`."""
+  group `-a b`.
+  """
   flag_groups = []
 
   i = 0
@@ -72,7 +74,7 @@ def parse_flag_groups(args, custom_flag_group=None):
 
     # Look for a two-arg group if there are at least 2 elements left.
     if i < len(args) - 1:
-      g = two_arg_group(args[i], args[i+1])
+      g = two_arg_group(args[i], args[i + 1])
       if g is not None:
         flag_groups += [g]
         i += 2
@@ -107,7 +109,8 @@ def two_arg_group(a, b):
 
   Returns:
     A tuple of the two args without hyphens if they belong to a single
-    flag, or None if they do not. """
+    flag, or None if they do not.
+  """
   if a.startswith("-") and (not b.startswith("-")):
     return (remove_hyphens(a), b)
   else:
@@ -122,7 +125,8 @@ def one_arg_group(x):
 
   Returns:
     A tuple of `(key, value)` of the flag group, if the arg comprises a
-    complete flag group, or None if it does not."""
+    complete flag group, or None if it does not.
+  """
   tokens = x.split("=")
   if len(tokens) == 2:
     return (remove_hyphens(tokens[0]), tokens[1])
@@ -143,3 +147,56 @@ def flag_repr(x):
   else:
     return x
 
+
+def expand_rsp(arglist):
+  expanded_command = []
+  for arg in arglist:
+    if len(arg) > 4 and arg[-4:] == ".rsp":
+      if arg[0] == "@":
+        arg = arg[1:]
+      with open(arg) as f:
+        expanded_command.extend([f for l in f.readlines() for f in l.split()])
+    else:
+      expanded_command.append(arg)
+  return expanded_command
+
+
+def separate_includes(arglist):
+  expanded_arglist = []
+  for arg in arglist:
+    if len(arg) > 2 and arg[:2] == "-I":
+      expanded_arglist.append(arg[:2])
+      expanded_arglist.append(arg[2:])
+    else:
+      expanded_arglist.append(arg)
+  return expanded_arglist
+
+
+def compare_args(args1, args2):
+  arglist1 = collections.defaultdict(int)
+  arglist2 = collections.defaultdict(int)
+  for arg in args1:
+    arglist1[arg] += 1
+  for arg in args2:
+    arglist2[arg] += 1
+
+  right_diffs = []
+  left_diffs = []
+  for k, v in arglist1.items():
+    if k not in arglist2 or arglist2[k] != v:
+      if not check_args(k):
+        right_diffs.append(k)
+  for k, v in arglist2.items():
+    if k not in arglist1 or arglist1[k] != v:
+      if not check_args(k):
+        left_diffs.append(k)
+
+  return left_diffs, right_diffs
+
+
+def check_args(arg):
+  if len(arg) > 9 and "bazel-out" == arg[:9]:
+    return True
+  if len(arg) > 24 and "out/soong/.intermediates" == arg[:24]:
+    return True
+  return False
