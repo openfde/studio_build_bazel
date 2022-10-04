@@ -39,6 +39,7 @@ its analysis.
 import argparse
 import enum
 import functools
+import json
 import os
 import pathlib
 import re
@@ -143,8 +144,26 @@ def _diff_fns(artifact_type: ArtifactType,
   return fns
 
 
-def collect_commands(ninja_file_path: pathlib.Path,
-                     output_file_path: pathlib.Path) -> list[str]:
+def collect_commands_bazel(target: str, config: str, mnemonic: str):
+  bazel_tool_path = pathlib.Path("tools/bazel").resolve().absolute()
+  bazel_proc = subprocess.run(
+      [
+          bazel_tool_path,
+          "aquery",
+          "--config=bp2build",
+          "--output=jsonproto",
+          f"--config={config}",
+          f"\"{target}\"",
+      ],
+      capture_output=True,
+      encoding="utf-8",
+  )
+  actions_json = json.loads(bazel_proc.stdout)
+  return [a for a in actions_json["actions"] if a["mnemonic"] == mnemonic]
+
+
+def collect_commands_ninja(ninja_file_path: pathlib.Path,
+                           output_file_path: pathlib.Path) -> list[str]:
   """Returns a list of all command lines required to build the file at given
 
   output_file_path_string, as described by the ninja file present at
@@ -153,14 +172,24 @@ def collect_commands(ninja_file_path: pathlib.Path,
 
   ninja_tool_path = pathlib.Path(
       "prebuilts/build-tools/linux-x86/bin/ninja").resolve()
-  wd = os.getcwd()
-  os.chdir(ninja_file_path.parent.absolute())
   result = subprocess.check_output([
-      str(ninja_tool_path), "-f", ninja_file_path.name, "-t", "commands",
+      str(ninja_tool_path), "-f", ninja_file_path, "-t", "commands",
       str(output_file_path)
   ]).decode("utf-8")
-  os.chdir(wd)
   return result.splitlines()
+
+
+def collect_commands(ninja_file_path: pathlib.Path,
+                     output_file_path: pathlib.Path) -> list[str]:
+  wd = os.getcwd()
+  try:
+    print(ninja_file_path.name, ninja_file_path)
+    os.chdir(ninja_file_path.parent.absolute())
+    return collect_commands_ninja(ninja_file_path.name, output_file_path)
+  except Exception as e:
+    raise e
+  finally:
+    os.chdir(wd)
 
 
 def file_differences(
@@ -270,7 +299,7 @@ def main():
   parser.add_argument(
       "left_dir",
       help="the 'left' directory to compare build outputs " +
-      "from. This must be the target of an invocation " + "of collect.py.")
+      "from. This must be the target of an invocation of collect.py.")
   parser.add_argument(
       "--left_file",
       "-l",
@@ -281,7 +310,7 @@ def main():
   parser.add_argument(
       "right_dir",
       help="the 'right' directory to compare build outputs " +
-      "from. This must be the target of an invocation " + "of collect.py.")
+      "from. This must be the target of an invocation of collect.py.")
   parser.add_argument(
       "--right_file",
       "-r",
@@ -301,7 +330,7 @@ def main():
       action=argparse.BooleanOptionalAction,
       default=False,
       help="allow a missing output file; this is useful to " +
-      "compare actions even in the absence of " + "an output file.")
+      "compare actions even in the absence of an output file.")
   args = parser.parse_args()
 
   level = args.level

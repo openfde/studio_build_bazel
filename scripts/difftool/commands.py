@@ -15,6 +15,8 @@
 # limitations under the License."""
 """Helper functions and types for command processing for difftool."""
 
+import collections
+
 
 class CommandInfo:
   """Contains information about an action commandline."""
@@ -144,3 +146,57 @@ def flag_repr(x):
     return f"-{x[0]} {x[1]}"
   else:
     return x
+
+
+def expand_rsp(arglist):
+  expanded_command = []
+  for arg in arglist:
+    if len(arg) > 4 and arg[-4:] == ".rsp":
+      if arg[0] == "@":
+        arg = arg[1:]
+      with open(arg) as f:
+        expanded_command.extend([f for l in f.readlines() for f in l.split()])
+    else:
+      expanded_command.append(arg)
+  return expanded_command
+
+
+def separate_includes(arglist):
+  expanded_arglist = []
+  for arg in arglist:
+    if len(arg) > 2 and arg[:2] == "-I":
+      expanded_arglist.append(arg[:2])
+      expanded_arglist.append(arg[2:])
+    else:
+      expanded_arglist.append(arg)
+  return expanded_arglist
+
+
+def compare_args(args1, args2):
+  arglist1 = collections.defaultdict(int)
+  arglist2 = collections.defaultdict(int)
+  for arg in args1:
+    arglist1[arg] += 1
+  for arg in args2:
+    arglist2[arg] += 1
+
+  right_diffs = []
+  left_diffs = []
+  for k, v in arglist1.items():
+    if k not in arglist2 or arglist2[k] != v:
+      if not check_args(k):
+        right_diffs.append(k)
+  for k, v in arglist2.items():
+    if k not in arglist1 or arglist1[k] != v:
+      if not check_args(k):
+        left_diffs.append(k)
+
+  return left_diffs, right_diffs
+
+
+def check_args(arg):
+  if len(arg) > 9 and "bazel-out" == arg[:9]:
+    return True
+  if len(arg) > 24 and "out/soong/.intermediates" == arg[:24]:
+    return True
+  return False
