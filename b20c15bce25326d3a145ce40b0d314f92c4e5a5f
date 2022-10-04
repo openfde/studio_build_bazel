@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8c82ace_ce00ae20",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-04T18:10:54Z",
+      "side": 1,
+      "message": "I feel like this could be interpreted to mean \"if true, the STL should be linked statically\", which I think is the opposite of the truth, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55dfdd8d_1a04c549",
         "filename": "rules/cc/stl.bzl",
         "patchSetId": 5
