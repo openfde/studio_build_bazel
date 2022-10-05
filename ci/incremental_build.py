@@ -41,18 +41,21 @@ from typing import TypeVar
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
 SUMMARY_CSV: Final[str] = 'summary.csv'
-TIP: Final[str] = (
-    f'TIP: For a quick look at key data points in {SUMMARY_CSV} try:\n'
-    '  tail -n +2 summary.csv | \\\n'  # skip the header row
-    '  column -t -s, -J \\\n'  # load as json
-    '    -N "$(head -n 1 summary.csv)" | \\\n'  # first row is the header
-    '  jq -r ".table[] | [.time, .ninja_explains, .logfile] | @tsv"'
-    # display the selected attributes as a table'
-)
 
 # the following variables capture user input, see respective help messages
 repeat_count: int
 log_dir: Path
+
+
+def _get_tip(dir: Path) -> str:
+  return (
+      f'TIP: For a quick look at key data points in {SUMMARY_CSV} try:\n'
+      f'  tail -n +2 {dir}/{SUMMARY_CSV} | \\\n'  # skip the header row
+      '  column -t -s, -J \\\n'  # load as json
+      f'    -N "$(head -n 1 {dir}/{SUMMARY_CSV}" | \\\n'  # row 1 = header
+      '  jq -r ".table[] | [.time, .ninja_explains, .logfile] | @tsv"'
+      # display the selected attributes as a table'
+  )
 
 
 @functools.cache
@@ -69,15 +72,10 @@ def get_top(d: Path = Path('.').absolute()) -> Path:
   return get_top(d.parent)
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class Cuj:
   name: str
-  do: Callable[[], None]
-  undo: Optional[Callable[[], None]]
-
-  def with_prefix(self, prefix: str) -> 'Cuj':
-    self.name = f'{prefix} {self.name}'
-    return self
+  action: Callable[[], None]
 
 
 def _count_explanations(process_log_file: Path) -> int:
@@ -99,13 +97,9 @@ class PerfInfoOrEvent:
   `soong_build_bp2build_metrics.Event`
   """
   name: str
-  real_time: datetime.timedelta
+  real_time: int
   start_time: int
   description: str = ''  # Bp2BuildMetrics#Event doesn't have description
-
-  def __post_init__(self):
-    if isinstance(self.real_time, int):
-      self.real_time = datetime.timedelta(microseconds=self.real_time / 1000)
 
 
 def read_perf_info(
@@ -176,7 +170,7 @@ def build(
   if options.bazel_mode_dev:
     cmd += '--bazel-mode-dev '
   if options.bazel_mode:
-    cmd += '--bazel-mode'
+    cmd += '--bazel-mode '
   cmd += ' '.join(targets)
   overrides: Mapping[str, str] = {'NINJA_ARGS': ninja_args,
                                   'SOONG_UI_NINJA_ARGS': soong_ui_ninja_args,
@@ -218,12 +212,11 @@ def build(
           # TODO(usta): `shell=False` when `source build/envsetup.sh` not needed
           stdout=f,
           stderr=f)
-      elapsed = datetime.timedelta(
-        microseconds=(time.time_ns() - start) / 1000)
+      elapsed = time.time_ns() - start
 
     if p.returncode != 0:
       logging.error(
-          f'subprocess yielded {p.returncode} see {process_log_file}')
+          f'Subprocess returned {p.returncode}. See "{process_log_file}"')
 
     _write_summary(
         start,
@@ -238,40 +231,19 @@ def build(
 T = TypeVar('T')
 
 
-def merge(list_a: list[T], list_b: list[T]) -> list[T]:
-  """
-  Merges two lists while maintaining order assuming the two have a
-  consistent ordering, i.e. for any two elements present in both lists,
-  their order is the same in both (i.e. the same element comes first)
-  merge([],[]) -> []
-  merge([],[1,2]) -> [1,2]
-  merge([1, 5, 3], [2, 5, 9, 3]) -> [1, 2, 5, 9, 3]
-  """
-  j = 0
+def _union(list_a: list[T], list_b: list[T]) -> list[T]:
   acc = []
-  for i in range(0, len(list_a)):
-    if j == len(list_b):
-      acc.extend(list_a[i:])
-      break
-    a = list_a[i]
-    try:
-      k = list_b.index(a, j)
-      acc.extend(list_b[j:k + 1])
-      j = k + 1
-    except ValueError:
-      acc.append(a)
-  acc.extend(list_b[j:])
+  acc.extend(list_a)
+  acc.extend([b for b in list_b if b not in list_a])
   return acc
 
 
 # run with pytest
-def test_merge():
-  assert merge([], []) == []
-  assert merge([1, 2], []) == [1, 2]
-  assert merge([1, 2], [3, 4]) == [1, 2, 3, 4]
-  assert merge([1, 5, 9], [3, 5, 7]) == [1, 3, 5, 9, 7]
-  assert merge([1, 2, 3], [5, 7]) == [1, 2, 3, 5, 7]
-  assert merge([1, 2, 3], [5, 7, 1]) == [5, 7, 1, 2, 3]
+def test_union():
+  assert _union([], []) == []
+  assert _union([1, 2], []) == [1, 2]
+  assert _union([1, 2], [3, 4]) == [1, 2, 3, 4]
+  assert _union([1, 5, 9], [3, 5, 7]) == [1, 5, 9, 3, 7]
 
 
 def _write_summary(start_nanos: int, **row):
@@ -312,7 +284,7 @@ def _write_summary(start_nanos: int, **row):
       headers_for_run.append(key)
       row[key] = m.real_time
 
-  summary_csv = log_dir.joinpath('summary.csv')
+  summary_csv = log_dir.joinpath(SUMMARY_CSV)
   append_to_file = summary_csv.exists()
   rows: list[dict[str, any]] = []
   if append_to_file:
@@ -322,11 +294,11 @@ def _write_summary(start_nanos: int, **row):
       if headers_in_summary_csv != headers_for_run:
         # an example of why the headers would differ: unlike a mixed build,
         # a legacy build wouldn't have bp2build metrics
-        logging.debug('headers differ:\n%s\n%s',
+        logging.debug('Headers differ:\n%s\n%s',
                       headers_in_summary_csv, headers_for_run)
         append_to_file = False  # to be re-written
-        headers_for_run = merge(headers_in_summary_csv, headers_for_run)
-        logging.debug('merged headers:\n%s', headers_for_run)
+        headers_for_run = _union(headers_for_run, headers_in_summary_csv)
+        logging.debug('Merged headers:\n%s', headers_for_run)
         rows = [r for r in reader]  # read current rows to rewrite later
   rows.append(row)
   with open(summary_csv, mode='a' if append_to_file else 'w',
@@ -406,12 +378,11 @@ def touch_file(p: Path, parents: bool = False):
 
 @functools.cache
 def _get_cujs() -> list[Cuj]:
-  def touch(p: str):
-    return Cuj(name=f'touch {p}',
-               do=lambda: touch_file(get_top().joinpath(p)),
-               undo=None)
+  def touch(p: str) -> Cuj:
+    return Cuj(f'touch {p}',
+               lambda: touch_file(get_top().joinpath(p)))
 
-  def new(p: str, content: Optional[str] = None):
+  def create_and_delete(p: str, content: str) -> list[Cuj]:
     file = Path(p)
     if file.is_absolute():
       raise SystemExit(f'expected relative paths: {p}')
@@ -426,9 +397,8 @@ def _get_cujs() -> list[Cuj]:
 
     def do():
       touch_file(file, parents=True)
-      if content:
-        with open(file, mode="w") as f:
-          f.write(content)
+      with open(file, mode="w") as f:
+        f.write(content)
 
     def undo():
       if shallowest_missing_dir:
@@ -436,38 +406,32 @@ def _get_cujs() -> list[Cuj]:
       else:
         file.unlink(missing_ok=False)
 
-    return Cuj(name=f'new {p}', do=do, undo=undo)
+    return [Cuj(f'create {p}', do), Cuj(f'delete {p}', undo)]
 
-  def delete_create(p: str):
+  def touch_delete_create(p: str) -> list[Cuj]:
     original = get_top().joinpath(p)
     copied = get_out_dir().joinpath(f'{original.name}.bak')
 
-    return Cuj(name=f'delete and create {p}',
-               do=lambda: original.rename(copied),
-               undo=lambda: copied.rename(original))
+    return [touch(p),
+            Cuj(f'delete {p}', lambda: original.rename(copied)),
+            Cuj(f'create {p}', lambda: copied.rename(original))]
 
+  symlinked_dir = 'bionic/libc/bionic'
+  globbed_file_under_symlink = 'libcore/benchmarks/src/benchmarks/Foo.java'
   return [
-      Cuj(name='noop',
-          do=lambda: logging.debug('d nothing'),
-          undo=None),
+      Cuj('noop', lambda: logging.debug('d nothing')),
       touch('Android.bp'),
-      new('some_directory/Android.bp', '// empty test file'),
-      new('unreferenced/unreferenced-file.c', '''
-          #include <stdio.h>
-          int main(){
-            printf("Hello World");
-            return 0;
-          }
-        '''),
-      new('bionic/libc/arch-common/bionic/unreferenced.c'),
-      touch('bionic/libc/bionic/icu.cpp'),
-      delete_create('bionic/libc/bionic/icu.cpp'),
-      touch('libcore/benchmarks/src/benchmarks/Foo.java').with_prefix(
-          'globbed'),
-      delete_create('libcore/benchmarks/src/benchmarks/Foo.java').with_prefix(
-          'globbed'),
-      touch('art/artd/tests/AndroidManifest.xml'),
-      delete_create('art/artd/tests/AndroidManifest.xml'),
+      *create_and_delete('bionic/Android.bp', '//safe to delete'),
+      *create_and_delete(f'{symlinked_dir}/Android.bp', '//safe to delete'),
+      *create_and_delete('bionic/BUILD', '//safe to delete'),
+      *create_and_delete(f'{symlinked_dir}/BUILD', '//safe to delete'),
+      *create_and_delete('bionic/unreferenced/test.txt', 'safe to delete'),
+      *create_and_delete('bionic/libc/test.txt', 'safe to delete'),
+      *create_and_delete(f'{symlinked_dir}/test.txt', 'safe to delete'),
+      *touch_delete_create('bionic/libc/version_script.txt'),
+      *touch_delete_create('art/artd/tests/AndroidManifest.xml'),
+      *touch_delete_create(f'{symlinked_dir}/icu.cpp'),
+      *touch_delete_create(globbed_file_under_symlink),
   ]
 
 
@@ -498,7 +462,7 @@ def _get_user_input(cujs: list[Cuj]) -> argparse.Namespace:
   p.add_argument('-l', '--log-dir', type=str, default=None,
                  help='Directory to collect logs in, defaults to '
                       f'$OUT_DIR/timing_logs. There is also a {SUMMARY_CSV} '
-                      f'file generated there.\n{TIP}')
+                      f'file generated there.\n{_get_tip(Path("<log_dir>"))}')
 
   p.add_argument('--bazel-mode-dev', default=False, action='store_true')
   p.add_argument('--bazel-mode', default=False, action='store_true')
@@ -589,15 +553,11 @@ def main():
       logging.debug('Ignoring cuj "%s"', cuj.name)
       continue
     logging.info('START "%s"', cuj.name)
-    cuj.do()
+    cuj.action()
     build(options, cuj.name, allow_dry_run=True)
-    if cuj.undo:
-      logging.info('Revert change from "%s"', cuj.name)
-      cuj.undo()
-      build(options, cuj.name + ' undo', allow_dry_run=False)
     logging.info('DONE "%s"\n\n', cuj.name)
 
-  logging.info(TIP)
+  logging.info(_get_tip(log_dir))
 
 
 if __name__ == '__main__':
