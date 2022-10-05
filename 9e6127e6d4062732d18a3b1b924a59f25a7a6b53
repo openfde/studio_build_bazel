@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9ac94d_154ff3bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-10-05T23:01:49Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I have updated an existing test for this dependency",
+      "parentUuid": "f346c87b_a1c6cf0a",
+      "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f97e4e_73dee056",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-05T17:41:17Z",
       "side": 1,
       "message": "nit: if order doesn\u0027t matter you can also use set: https://github.com/bazelbuild/bazel-skylib/blob/main/lib/sets.bzl",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a42d6bb_842f9c1a",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-10-05T23:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f97e4e_73dee056",
       "range": {
         "startLine": 197,
         "startChar": 4,
