@@ -14,6 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+load("//build/bazel/rules/android:android_app_certificate.bzl", "default_cert_directory")
+
 ApexKeyInfo = provider(
     "Info needed to sign APEX bundles",
     fields = {
@@ -23,14 +27,66 @@ ApexKeyInfo = provider(
 )
 
 def _apex_key_rule_impl(ctx):
+    public_key = ctx.file.public_key
+    private_key = ctx.file.private_key
+
+    public_keyname = paths.replace_extension(public_key.basename, "")
+    private_keyname = paths.replace_extension(private_key.basename, "")
+    if public_keyname != private_keyname:
+        fail("public_key %s (keyname:%s) and private_key %s (keyname:%s) do not have same keyname" % (
+            ctx.attr.public_key.label,
+            public_keyname,
+            ctx.attr.private_key.label,
+            private_keyname,
+        ))
+
     return [
         ApexKeyInfo(public_key = ctx.file.public_key, private_key = ctx.file.private_key),
     ]
 
-apex_key = rule(
+_apex_key = rule(
     implementation = _apex_key_rule_impl,
     attrs = {
         "public_key": attr.label(mandatory = True, allow_single_file = True),
         "private_key": attr.label(mandatory = True, allow_single_file = True),
     },
 )
+
+# Keep consistent with the ApexKeyDir product config lookup:
+# https://cs.android.com/android/platform/superproject/+/master:build/soong/android/config.go;l=831-841;drc=652335ea7c2f8f281a1b93a1e1558960b6ad1b6f
+def _get_apex_key_package(callsite_package, default_cert):
+    if not default_cert or paths.dirname(default_cert) == default_cert_directory:
+        return "//" + callsite_package
+    else:
+        return "//" + paths.dirname(default_cert)
+
+def _get_key_label(label, name, default_cert):
+    if label and name:
+        fail("Cannot use both {public,private}_key_name and {public,private}_key attributes together. Use only one of them.")
+
+    if label:
+        return label
+    else:
+        apex_key_package = _get_apex_key_package(native.package_name(), default_cert)
+        return apex_key_package + ":" + name
+
+def apex_key(
+        name,
+        public_key = None,
+        private_key = None,
+        public_key_name = None,
+        private_key_name = None,
+
+        # For testing only.
+        # default_cert is lifted into a parameter to make it testable in
+        # analysis tests.
+        _default_cert = product_vars.get("DefaultAppCertificate"),  # path/to/some/cert
+        **kwargs):
+    # The keys are labels that point to either a file, or a target that provides
+    # a single file (e.g. a filegroup or rule that provides the key itself only).
+    _apex_key(
+        name = name,
+        public_key = _get_key_label(public_key, public_key_name, _default_cert),
+        private_key = _get_key_label(private_key, private_key_name, _default_cert),
+        **kwargs
+    )
