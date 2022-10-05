@@ -16,6 +16,40 @@
       "message": "LGTM",
       "revId": "83943d31abb86f73b5144387b02cabf41f522352",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678df3ec_94292e1e",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-05T21:49:06Z",
+      "side": 1,
+      "message": "nit: Could you reorder the params so it matches the order they\u0027re passed in when the function is called? i.e., put `stl` first. I personally would prefer you also not specify the param names in the call (unless there\u0027s a precedent for it somewhere), too, but I\u0027m not gonna die on that hill.",
+      "revId": "83943d31abb86f73b5144387b02cabf41f522352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50a3cdf_765d13fc",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-05T21:49:06Z",
+      "side": 1,
+      "message": "Please follow 79 character limit throughout. I know it\u0027s not as strict for Starlark as it is for Python, but I still think it\u0027s valuable to follow it as often as possible.",
+      "revId": "83943d31abb86f73b5144387b02cabf41f522352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
