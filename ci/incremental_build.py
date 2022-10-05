@@ -170,7 +170,7 @@ def build(
   if options.bazel_mode_dev:
     cmd += '--bazel-mode-dev '
   if options.bazel_mode:
-    cmd += '--bazel-mode'
+    cmd += '--bazel-mode '
   cmd += ' '.join(targets)
   overrides: Mapping[str, str] = {'NINJA_ARGS': ninja_args,
                                   'SOONG_UI_NINJA_ARGS': soong_ui_ninja_args,
