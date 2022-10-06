@@ -81,6 +81,30 @@
       },
       "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a9e9e0_8b7ab98f",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-06T17:08:42Z",
+      "side": 1,
+      "message": "what I meant was to make hdrs_info a set, so you no longer need seen to track if an element has been added, you can just cal hdrs_info.insert() and it will take care of the dedup stuff, then use to_list() later when you need a list.",
+      "parentUuid": "8a42d6bb_842f9c1a",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
