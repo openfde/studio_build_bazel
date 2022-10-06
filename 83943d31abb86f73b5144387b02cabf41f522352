@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2631d19f_e9dc9f26",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:54:04Z",
+      "side": 1,
+      "message": "Reordered args.\n\nI prefer to have the argument names in this case since it helps the test be verbose. And in the next commit the number of arguments increases significantly, so I think it\u0027s helpful having some names to distinguish similar args.",
+      "parentUuid": "678df3ec_94292e1e",
+      "revId": "83943d31abb86f73b5144387b02cabf41f522352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50a3cdf_765d13fc",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-05T21:49:06Z",
       "side": 1,
       "message": "Please follow 79 character limit throughout. I know it\u0027s not as strict for Starlark as it is for Python, but I still think it\u0027s valuable to follow it as often as possible.",
+      "revId": "83943d31abb86f73b5144387b02cabf41f522352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69549dc3_4c0125d5",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:54:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50a3cdf_765d13fc",
       "revId": "83943d31abb86f73b5144387b02cabf41f522352",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
