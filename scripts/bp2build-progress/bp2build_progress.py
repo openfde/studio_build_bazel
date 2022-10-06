@@ -444,6 +444,12 @@ def main():
       "-o",
       help="Path to write output, if omitted, writes to stdout",
   )
+  parser.add_argument(
+      "--ignore-converted",
+      "-i",
+      action="store_true",
+      help="Ignored converted files to see full dependencies post-migration.",
+  )
   args = parser.parse_args()
 
   if len(args.module) > 1 and args.mode == "graph":
@@ -457,7 +463,10 @@ def main():
   banchan_mode = args.banchan
   modules = set(args.module)
 
-  converted = dependency_analysis.get_bp2build_converted_modules()
+  if args.ignore_converted:
+    converted = set()
+  else:
+    converted = dependency_analysis.get_bp2build_converted_modules()
 
   module_adjacency_list = get_module_adjacency_list(
       modules,
