@@ -16,6 +16,24 @@
       "message": "Same comments as the previous CL",
       "revId": "f3eedc06a6258aa09655a679fdf32ff5f9404f73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a24137_9bbcce42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:54:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dbd0817_74c12f6a",
+      "revId": "f3eedc06a6258aa09655a679fdf32ff5f9404f73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
