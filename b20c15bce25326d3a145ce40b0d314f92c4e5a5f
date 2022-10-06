@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad5e632_578b0592",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d85d219d_de149907",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8c82ace_ce00ae20",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-04T18:10:54Z",
       "side": 1,
       "message": "I feel like this could be interpreted to mean \"if true, the STL should be linked statically\", which I think is the opposite of the truth, right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 68
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d1aaf0_041ca874",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8c82ace_ce00ae20",
       "range": {
         "startLine": 92,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65db2faa_8bd83684",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55dfdd8d_1a04c549",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2317e44_e75fb856",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-09-30T18:09:25Z",
       "side": 1,
       "message": "could you merge these and drop the bionic case in the first?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 11
+      },
+      "revId": "b20c15bce25326d3a145ce40b0d314f92c4e5a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6837e8b5_930f980f",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-06T15:40:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2317e44_e75fb856",
       "range": {
         "startLine": 133,
         "startChar": 0,
