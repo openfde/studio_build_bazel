@@ -105,6 +105,30 @@
       },
       "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544033ee_f9884095",
+        "filename": "rules/apis/cc_api_contribution.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-10-06T17:49:31Z",
+      "side": 1,
+      "message": "That makes sense, and also makes the code cleaner imo. I have updated the implementation",
+      "parentUuid": "93a9e9e0_8b7ab98f",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "9e6127e6d4062732d18a3b1b924a59f25a7a6b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
