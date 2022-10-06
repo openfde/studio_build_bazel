@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed6642b_04a87e7e",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-06T04:40:34Z",
+      "side": 1,
+      "message": "since the tip is displayed with \"--help\" at which point log_dir won\u0027t have been set, converted this to a function instead of a constant.",
+      "revId": "fd08ce0d97392e65e1f34fa854821bfdc1645b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f97a7a6_1bf6b8bd",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-06T04:40:34Z",
+      "side": 1,
+      "message": "let\u0027s keep the fidelity and not worry about encoding/decoding timedelta",
+      "revId": "fd08ce0d97392e65e1f34fa854821bfdc1645b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ab19c8_6c736c0e",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-06T04:40:34Z",
+      "side": 1,
+      "message": "merge wouldn\u0027t work because what I needed is a topological sort of events but once they become headers in a CSV the event ordering graph is lost.",
+      "revId": "fd08ce0d97392e65e1f34fa854821bfdc1645b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

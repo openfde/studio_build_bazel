@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9734440_a4088822",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-06T04:40:34Z",
+      "side": 1,
+      "message": "instead of just a do and undo, model a cuj as comprised of steps",
+      "revId": "29aa6adf2c9f53339302d1447949d5444a82b3d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
