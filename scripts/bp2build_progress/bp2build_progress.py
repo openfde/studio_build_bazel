@@ -91,11 +91,12 @@ class ReportData:
   dirs_with_unconverted_modules: Set[str]
   kind_of_unconverted_modules: Set[str]
   converted: Set[str]
+  show_converted: bool
 
 
 # Generate a dot file containing the transitive closure of the module.
 def generate_dot_file(modules: Dict[ModuleInfo, Set[ModuleInfo]],
-                      converted: Set[str]):
+                      converted: Set[str], show_converted: bool):
   # Check that all modules in the argument are in the list of converted modules
   all_converted = lambda modules: all(
       m.is_converted(converted) for m in modules)
@@ -103,15 +104,23 @@ def generate_dot_file(modules: Dict[ModuleInfo, Set[ModuleInfo]],
   dot_entries = []
 
   for module, deps in sorted(modules.items()):
+
     if module.is_converted(converted):
-      # Skip converted modules (nodeps)
-      continue
+      if show_converted:
+        color = "dodgerblue"
+      else:
+        continue
+    elif all_converted(deps):
+      color = "yellow"
+    else:
+      color = "tomato"
 
     dot_entries.append(
         f'"{module.name}" [label="{module.name}\\n{module.kind}" color=black, style=filled, '
-        f"fillcolor={'yellow' if all_converted(deps) else 'tomato'}]")
-    dot_entries.extend(f'"{module.name}" -> "{dep.name}"' for dep in sorted(deps)
-                       if not dep.is_converted(converted))
+        f"fillcolor={color}]")
+    dot_entries.extend(
+        f'"{module.name}" -> "{dep.name}"' for dep in sorted(deps)
+        if show_converted or not dep.is_converted(converted))
 
   return """
 digraph mygraph {{
@@ -128,9 +137,10 @@ def write_file(data, output_file_name):
 
 
 # Generate a report for each module in the transitive closure, and the blockers for each module
-def generate_report_data(modules: Dict[ModuleInfo,
-                                       Set[ModuleInfo]], converted: Set[str],
-                         input_modules_names: Set[str]) -> ReportData:
+def generate_report_data(modules: Dict[ModuleInfo, Set[ModuleInfo]],
+                         converted: Set[str],
+                         input_modules_names: Set[str],
+                         show_converted: bool = False) -> ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
   blocked_modules = collections.defaultdict(set)
@@ -147,8 +157,11 @@ def generate_report_data(modules: Dict[ModuleInfo,
   input_modules = set()
 
   for module, deps in sorted(modules.items()):
+    converted_items = set() if show_converted else converted
     unconverted_deps = set(
-        dep.name for dep in deps if not dep.is_converted_or_skipped(converted))
+        dep.name
+        for dep in deps
+        if not dep.is_converted_or_skipped(converted_items))
 
     # replace deps count with transitive deps rather than direct deps count
     module = ModuleInfo(
@@ -164,7 +177,7 @@ def generate_report_data(modules: Dict[ModuleInfo,
 
     unconverted_count = len(unconverted_deps)
 
-    if not module.is_converted_or_skipped(converted):
+    if not module.is_converted_or_skipped(converted_items):
       blocked_modules[module].update(unconverted_deps)
       dirs_with_unconverted_modules.add(module.dirname)
       kind_of_unconverted_modules.add(module.kind)
@@ -183,6 +196,7 @@ def generate_report_data(modules: Dict[ModuleInfo,
       dirs_with_unconverted_modules=dirs_with_unconverted_modules,
       kind_of_unconverted_modules=kind_of_unconverted_modules,
       converted=converted,
+      show_converted=show_converted,
   )
 
 
@@ -206,9 +220,15 @@ def generate_proto(report_data, file_name):
 
 def generate_report(report_data):
   report_lines = []
-  input_module_str = ", ".join(str(i) for i in sorted(report_data.input_modules))
+  input_module_str = ", ".join(
+      str(i) for i in sorted(report_data.input_modules))
 
   report_lines.append("# bp2build progress report for: %s\n" % input_module_str)
+
+  if report_data.show_converted:
+    report_lines.append(
+        "# progress report includes data both for converted and unconverted modules"
+    )
 
   total = len(report_data.total_deps)
   unconverted = len(report_data.unconverted_deps)
@@ -440,6 +460,12 @@ def main():
       default="-",
       help="Path to write output, if omitted, writes to stdout",
   )
+  parser.add_argument(
+      "--show-converted",
+      "-s",
+      action="store_true",
+      help="Show bp2build-converted modules in addition to the unconverted dependencies to see full dependencies post-migration. By default converted dependencies are not shown",
+  )
   args = parser.parse_args()
 
   if len(args.module) > 1 and args.mode == "graph":
@@ -465,11 +491,12 @@ def main():
   converted = add_created_by_to_converted(converted, module_adjacency_list)
 
   if mode == "graph":
-    dot_file = generate_dot_file(module_adjacency_list, converted)
+    dot_file = generate_dot_file(module_adjacency_list, converted,
+                                 args.show_converted)
     write_file(dot_file, args.out_file)
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
-                                       modules)
+                                       modules, args.show_converted)
     report = generate_report(report_data)
     write_file(report, args.out_file)
     if args.proto_file:
