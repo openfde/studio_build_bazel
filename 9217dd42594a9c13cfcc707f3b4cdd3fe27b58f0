@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0c2677_ced2e27d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-06T16:36:33Z",
+      "side": 1,
+      "message": "There are three issues that the new patches try to solve:\n1. undefined symbols problem for stub libs.\n2. duplicated symbols problem for cc objects\n3. double exporting libprofile-clang-extras from shared libs\n\nFor the first two I have put comments in the code and disable the coverage for them. For stub libs this makes sense, for cc objects ideally we should also collect coverage, but I am having trouble to do so, for details please see the related comments in the code. We only use cc objects in a few places such as libc and a couple places under /external I think this should be ok because we don\u0027t need to collect coverage for those targets anyways.\n\nFor the third one I got confirmations from @ccross@android.com and @pirama@google.com that nothing in the libprofile-clang-extras needs to be exported, so link them as implementation deps in cc_library_shared should be ok, this solves the the third issue.",
+      "revId": "9217dd42594a9c13cfcc707f3b4cdd3fe27b58f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

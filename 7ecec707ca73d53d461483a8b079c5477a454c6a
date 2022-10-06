@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66db521d_c3da3cc1",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-06T16:36:33Z",
+      "side": 1,
+      "message": "\u003e File is not formatted. Run `buildifier rules/cc/BUILD.bazel` to format the file, or apply the suggested fix.\n\nPlease fix.",
+      "parentUuid": "bbb1cd15_b4c8c27e",
+      "revId": "7ecec707ca73d53d461483a8b079c5477a454c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
