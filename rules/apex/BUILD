@@ -106,6 +106,7 @@ apex_toolchain(
     e2fsdroid = "//external/e2fsprogs/contrib/android:e2fsdroid",
     jsonmodify = "//build/soong/scripts:jsonmodify",
     mke2fs = "//external/e2fsprogs/misc:mke2fs",
+    notice_generator = "//build/tools/compliance/cmd:bazel_notice_gen",
     resize2fs = "//external/e2fsprogs/resize:resize2fs",
     sefcontext_compile = "//external/selinux/libselinux:sefcontext_compile",
     soong_zip = "//build/soong/zip/cmd:soong_zip",
