@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4269cd22_ed1ae845",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "oversight from earliest versions (where all tests were under the same impl)",
+      "parentUuid": "4049de82_303116c2",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5e3903_63b90db9",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-07T15:00:59Z",
       "side": 1,
       "message": "The convention is to prefix this with `_test`, here and throughout. I just realized that an update to the guide accidentally made this less explicit...I\u0027ll fix it soon.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f88f76d_c95ceee7",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "(unintentional) thoughto; thanks!",
+      "parentUuid": "2c5e3903_63b90db9",
       "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67106f9d_61845566",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3e75b84_1ca11671",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "781ac2ae_7c1d7f80",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-10-07T15:00:59Z",
       "side": 1,
       "message": "just `asserts.false`.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf32b443_dfa725a1",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "781ac2ae_7c1d7f80",
       "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4ca173_b532e515",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "Trying to keep the convention.\n\nUsing `dict` allows one to slip in a parent dict. And -- though not my reason -- in terms of length, an investment of 4 characters (`dict`) over having to use `\"\"` pays off after 2 elements.",
+      "parentUuid": "7e5d853e_cfab454a",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7329cb1_07e8f6d3",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-10-07T15:00:59Z",
       "side": 1,
       "message": "What is this for? I don\u0027t see it used anywhere in the test.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd5c87b_c456d8d1",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "Dead code; thanks!",
+      "parentUuid": "a7329cb1_07e8f6d3",
       "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +245,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "169da06c_95544001",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "It\u0027s (correctly imo) `none` to mirror the attribute name, as all the others do.",
+      "parentUuid": "0d19f94b_d8c5876a",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77319e75_9aa71e40",
@@ -150,6 +276,30 @@
       "writtenOn": "2022-10-07T15:00:59Z",
       "side": 1,
       "message": "Nit: I don\u0027t think we need this comment.",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 62
+      },
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbe250b_f1475ac4",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T15:36:34Z",
+      "side": 1,
+      "message": "How about `NB: We\u0027re intentionally reusing the stripping`? I want to make sure the reader doesn\u0027t wonder if this is a typo, and that it wasn\u0027t intended to be a specific impl for this test rule.",
+      "parentUuid": "77319e75_9aa71e40",
       "range": {
         "startLine": 203,
         "startChar": 41,
