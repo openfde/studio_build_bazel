@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcc7b25_411f150c",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-07T14:36:04Z",
+      "side": 1,
+      "message": "Should this be 1?",
+      "revId": "e323850fa0ed27625a413ad752e1a215ddd3ce13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0abb516_893eed71",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-07T14:36:04Z",
+      "side": 1,
+      "message": "typo: \"target\"",
+      "revId": "e323850fa0ed27625a413ad752e1a215ddd3ce13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
