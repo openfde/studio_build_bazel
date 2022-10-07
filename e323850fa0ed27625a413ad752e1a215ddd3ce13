@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55047ed_861085d4",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-07T14:37:51Z",
+      "side": 1,
+      "message": "... It sure should be. I\u0027m embarrassed. \n\nI foolishly added this last-minute and didn\u0027t retest. Thanks :\u0027)",
+      "parentUuid": "cfcc7b25_411f150c",
+      "revId": "e323850fa0ed27625a413ad752e1a215ddd3ce13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0abb516_893eed71",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-07T14:36:04Z",
       "side": 1,
       "message": "typo: \"target\"",
+      "revId": "e323850fa0ed27625a413ad752e1a215ddd3ce13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3338efa_0bc14c70",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-07T14:37:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0abb516_893eed71",
       "revId": "e323850fa0ed27625a413ad752e1a215ddd3ce13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
