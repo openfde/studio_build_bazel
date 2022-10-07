@@ -23,6 +23,7 @@ load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCerti
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/platforms:transitions.bzl", "default_android_transition")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
+load("//build/bazel/rules/license:license_aspect.bzl", "RuleLicensedDependentsInfo", "license_aspect", "license_map", "license_map_notice_files", "license_map_to_json")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
@@ -278,6 +279,38 @@ def _generate_apex_backing_file(ctx, backing_libs):
     )
     return backing_file
 
+def _generate_notices(ctx, apex_toolchain):
+    notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
+    tools = [notice_generator]
+
+    licensed_dependents = []
+    licensed_dependents.extend(ctx.attr.binaries)
+    licensed_dependents.extend(ctx.attr.prebuilts)
+    licensed_dependents.extend(ctx.attr.native_shared_libs_32)
+    licensed_dependents.extend(ctx.attr.native_shared_libs_64)
+
+    licensees = license_map(ctx, licensed_dependents)
+
+    # TODO(asmundak): should we extend it with license info for self
+    # (the case when APEX itself has applicable_licenses attribute)?
+    tools.extend(license_map_notice_files(licensees))
+    licenses_file = ctx.actions.declare_file(ctx.attr.name + "_licenses.json")
+    ctx.actions.write(licenses_file, "[\n%s\n]\n" % ",\n".join(license_map_to_json(licensees)))
+
+    # Run HTML notice file generator.
+    notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
+    notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
+    args = ctx.actions.args()
+    args.add_all(["-o", notice_file, licenses_file])
+    ctx.actions.run(
+        inputs = [licenses_file],
+        outputs = [notice_file],
+        executable = notice_generator,
+        tools = tools,
+        arguments = [args],
+    )
+    return notice_file
+
 # apexer - generate the APEX file.
 def _run_apexer(ctx, apex_toolchain):
     # Inputs
@@ -291,6 +324,7 @@ def _run_apexer(ctx, apex_toolchain):
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
+    notices_file = _generate_notices(ctx, apex_toolchain)
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
     ctx.actions.write(file_mapping_file, json.encode({k: v.path for k, v in file_mapping.items()}))
@@ -325,6 +359,7 @@ def _run_apexer(ctx, apex_toolchain):
     args.add_all(["--payload_type", "image"])
     args.add_all(["--target_sdk_version", "10000"])
     args.add_all(["--payload_fs_type", "ext4"])
+    args.add_all(["--assets_dir", notices_file.dirname])
 
     # Override the package name, if it's expicitly specified
     if ctx.attr.package_name:
@@ -376,6 +411,7 @@ def _run_apexer(ctx, apex_toolchain):
         canned_fs_config,
         apex_manifest_pb,
         file_contexts,
+        notices_file,
         privkey,
         pubkey,
         android_jar,
@@ -546,14 +582,14 @@ _apex = rule(
         "installable": attr.bool(default = True),
         "compressible": attr.bool(default = False),
         "native_shared_libs_32": attr.label_list(
-            providers = [ApexCcInfo],
-            aspects = [apex_cc_aspect],
+            providers = [ApexCcInfo, RuleLicensedDependentsInfo],
+            aspects = [apex_cc_aspect, license_aspect],
             cfg = shared_lib_transition_32,
             doc = "The libs compiled for 32-bit",
         ),
         "native_shared_libs_64": attr.label_list(
-            providers = [ApexCcInfo],
-            aspects = [apex_cc_aspect],
+            providers = [ApexCcInfo, RuleLicensedDependentsInfo],
+            aspects = [apex_cc_aspect, license_aspect],
             cfg = shared_lib_transition_64,
             doc = "The libs compiled for 64-bit",
         ),
@@ -562,11 +598,16 @@ _apex = rule(
                 # The dependency must produce _all_ of the providers in _one_ of these lists.
                 [ShBinaryInfo],  # sh_binary
                 [StrippedCcBinaryInfo, CcInfo, ApexCcInfo],  # cc_binary (stripped)
+                [RuleLicensedDependentsInfo],
             ],
             cfg = apex_transition,
-            aspects = [apex_cc_aspect],
+            aspects = [license_aspect],
         ),
-        "prebuilts": attr.label_list(providers = [PrebuiltFileInfo], cfg = apex_transition),
+        "prebuilts": attr.label_list(
+            providers = [PrebuiltFileInfo],
+            cfg = apex_transition,
+            aspects = [license_aspect],
+        ),
         "apex_output": attr.output(doc = "signed .apex output"),
         "capex_output": attr.output(doc = "signed .capex output"),
 
@@ -590,6 +631,9 @@ _apex = rule(
         "_apexer_verbose": attr.label(
             default = "//build/bazel/rules/apex:apexer_verbose",
             doc = "If enabled, make apexer log verbosely.",
+        ),
+        "deps": attr.label_list(
+            doc = """List of targets to collect LicenseInfo for.""",
         ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],
