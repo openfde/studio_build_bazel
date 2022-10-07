@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2abd9092_84fbb1b7",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T16:09:10Z",
+      "side": 1,
+      "message": "Unresolving because stil in discussion.",
+      "parentUuid": "67106f9d_61845566",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "781ac2ae_7c1d7f80",
         "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
         "patchSetId": 20
