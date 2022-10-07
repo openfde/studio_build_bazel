@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594546ac_d4eb10ce",
+        "filename": "rules/apex/apex_key.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-07T08:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72f1cba6_d930cf01",
+      "revId": "6221c25042d4892c97e7d90269b582a47b12b2fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129928c8_d2133b64",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-06T18:50:45Z",
       "side": 1,
       "message": "I think this would be clearer if you inlined _get_apex_key_package:\n\n```\nif label:\n  return label\n\nif not default_cert or paths.dirname(default_cert) \u003d\u003d default_cert_directory:\n  return \"//\" + native.package_name() + \":\" + name\n\nreturn \"//\" + paths.dirname(default_cert) + \":\" + name\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 44
+      },
+      "revId": "6221c25042d4892c97e7d90269b582a47b12b2fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bba078_c52db676",
+        "filename": "rules/apex/apex_key.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-07T08:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129928c8_d2133b64",
       "range": {
         "startLine": 68,
         "startChar": 0,
