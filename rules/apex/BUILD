@@ -109,6 +109,7 @@ apex_toolchain(
     manifest_fixer = "//build/soong/scripts:manifest_fixer",
     mke2fs = "//external/e2fsprogs/misc:mke2fs",
     readelf = "//prebuilts/clang/host/linux-x86:llvm-readelf",
+    notice_generator = "//build/bazel/compliance/cmd:bazel_notice_gen",
     resize2fs = "//external/e2fsprogs/resize:resize2fs",
     sefcontext_compile = "//external/selinux/libselinux:sefcontext_compile",
     soong_zip = "//build/soong/zip/cmd:soong_zip",
