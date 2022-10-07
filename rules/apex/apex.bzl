@@ -23,10 +23,12 @@ load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCerti
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/platforms:transitions.bzl", "default_android_transition")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
+load("//build/bazel/rules/license:gather_licenses_aspect.bzl", "gather_licenses_aspect")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
+load("@rules_license//rules:providers.bzl", "LicensesInfo")
 
 ApexInfo = provider(
     "ApexInfo exports metadata about this apex.",
@@ -228,6 +230,74 @@ def _generate_file_contexts(ctx):
 
     return file_contexts
 
+_rule_template = """  {{
+    "rule": "{rule}",
+    "license_kinds": [{kinds}
+    ],
+    "copyright_notice": "{copyright_notice}",
+    "package_name": "{package_name}",
+    "package_url": {package_url},
+    "package_version": {package_version},
+    "license_text": "{license_text}"\n  }}"""
+
+_kind_template = """
+      {{
+        "target": "{path}",
+        "name": "{name}",
+        "conditions": {conditions}
+      }}"""
+
+def _quotes_or_null(s):
+    return '"%s"' % s if s else "null"
+
+def _divine_package_name(license):
+    if license.package_name:
+        return license.package_name
+    return license.rule.name.removeprefix("external_").removesuffix("_license").replace("_", " ")
+
+def _generate_notices(ctx, apex_toolchain):
+    licenses = []
+    licenses_json = []
+    for dep in ctx.attr.deps:
+        if not LicensesInfo in dep:
+            continue
+        for li in dep[LicensesInfo].licenses.to_list():
+            if not _divine_package_name(li):
+                print("Cannot divine package_name for ", li.rule)
+            kinds = [_kind_template.format(
+                name = k.name,
+                path = k.label,
+                conditions = k.conditions,
+            ) for k in li.license_kinds]
+            licenses.append(str(li.rule))
+            licenses_json.append(_rule_template.format(
+                rule = li.rule,
+                copyright_notice = li.copyright_notice,
+                package_name = _divine_package_name(li),
+                package_url = _quotes_or_null(li.package_url),
+                package_version = _quotes_or_null(li.package_version),
+                license_text = li.license_text.path,
+                kinds = ",\n".join(kinds),
+            ))
+
+    content = "\n".join(licenses)
+    content_json = "[\n%s\n]\n" % ",\n".join(licenses_json)
+    licenses_file = ctx.actions.declare_file(ctx.attr.name + "_licenses.json")
+    ctx.actions.write(licenses_file, content_json)
+
+    notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
+    notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
+    args = ctx.actions.args()
+    args.add_all(["-o", notice_file, licenses_file])
+    ctx.actions.run(
+        inputs = [licenses_file],
+        outputs = [notice_file],
+        executable = notice_generator,
+        tools = [notice_generator],
+        arguments = [args],
+    )
+    return notice_file
+
 # apexer - generate the APEX file.
 def _run_apexer(ctx, apex_toolchain):
     # Inputs
@@ -242,6 +312,7 @@ def _run_apexer(ctx, apex_toolchain):
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
+    notices_file = _generate_notices(ctx, apex_toolchain)
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
     ctx.actions.write(file_mapping_file, json.encode({k.path: v for k, v in file_mapping.items()}))
@@ -267,6 +338,7 @@ def _run_apexer(ctx, apex_toolchain):
     args.add_all(["--payload_type", "image"])
     args.add_all(["--target_sdk_version", "10000"])
     args.add_all(["--payload_fs_type", "ext4"])
+    args.add_all(["--assets_dir", notices_file.dirname])
 
     # Override the package name, if it's expicitly specified
     if ctx.attr.package_name:
@@ -313,6 +385,7 @@ def _run_apexer(ctx, apex_toolchain):
         canned_fs_config,
         apex_manifest_pb,
         file_contexts,
+        notices_file,
         privkey,
         pubkey,
         android_jar,
@@ -399,6 +472,50 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
         mnemonic = "BazelApexCompressing",
     )
     return compressed_file
+
+def _apex_for_license_impl(ctx):
+    return DefaultInfo()
+
+_apex_for_license = rule(
+    implementation = _apex_for_license_impl,
+    attrs = {
+        "manifest": attr.label(allow_single_file = [".json"]),
+        "file_contexts": attr.label(allow_single_file = True, mandatory = True),
+        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "certificate": attr.label(
+            providers = [AndroidAppCertificateInfo],
+            mandatory = True,
+        ),
+        "min_sdk_version": attr.string(default = "current"),
+        "updatable": attr.bool(default = True),
+        "installable": attr.bool(default = True),
+        "compressible": attr.bool(default = False),
+        "native_shared_libs_32": attr.label_list(
+            providers = [ApexCcInfo],
+            aspects = [apex_cc_aspect],
+            cfg = shared_lib_transition_32,
+            doc = "The libs compiled for 32-bit",
+        ),
+        "native_shared_libs_64": attr.label_list(
+            providers = [ApexCcInfo],
+            aspects = [apex_cc_aspect],
+            cfg = shared_lib_transition_64,
+            doc = "The libs compiled for 64-bit",
+        ),
+        "binaries": attr.label_list(
+            providers = [
+                # The dependency must produce _all_ of the providers in _one_ of these lists.
+                [ShBinaryInfo],  # sh_binary
+                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo],  # cc_binary (stripped)
+            ],
+            cfg = apex_transition,
+            aspects = [apex_cc_aspect],
+        ),
+        "prebuilts": attr.label_list(providers = [PrebuiltFileInfo], cfg = apex_transition),
+        "_allowlist_function_transition": attr.label(default = "@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        "logging_parent": attr.string(),
+    },
+)
 
 # See the APEX section in the README on how to use this rule.
 def _apex_rule_impl(ctx):
@@ -495,6 +612,10 @@ _apex = rule(
             default = "//build/bazel/rules/apex:apexer_verbose",
             doc = "If enabled, make apexer log verbosely.",
         ),
+        "deps": attr.label_list(
+            doc = """List of targets to collect LicenseInfo for.""",
+            aspects = [gather_licenses_aspect],
+        ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],
     fragments = ["platform"],
@@ -545,6 +666,26 @@ def apex(
         android_app_certificate_with_default_cert(app_cert_name)
         certificate_label = ":" + app_cert_name
 
+    build_notice_name = name + "_build_notice"
+    _apex_for_license(
+        name = build_notice_name,
+        manifest = manifest,
+        android_manifest = android_manifest,
+        file_contexts = file_contexts,
+        key = key,
+        certificate = certificate_label,
+        min_sdk_version = min_sdk_version,
+        updatable = updatable,
+        installable = installable,
+        compressible = compressible,
+        native_shared_libs_32 = native_shared_libs_32,
+        native_shared_libs_64 = native_shared_libs_64,
+        binaries = binaries,
+        prebuilts = prebuilts,
+        package_name = package_name,
+        logging_parent = logging_parent,
+        **kwargs
+    )
     _apex(
         name = name,
         manifest = manifest,
@@ -569,5 +710,6 @@ def apex(
         # $ bazel build //path/to/module:com.android.module.capex
         apex_output = apex_output,
         capex_output = capex_output,
+        deps = [build_notice_name],
         **kwargs
     )
