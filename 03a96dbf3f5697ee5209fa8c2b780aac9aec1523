@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7613c9f7_a55b7809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-07T19:14:03Z",
+      "side": 1,
+      "message": "Split existence of stripping test from testing the stripping flags",
+      "revId": "03a96dbf3f5697ee5209fa8c2b780aac9aec1523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
