@@ -326,6 +326,30 @@
       },
       "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58396e58_b7cad1dd",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:45:32Z",
+      "side": 1,
+      "message": "If you really want to keep a comment here, maybe \"Intentionally reuses test implementation\".",
+      "parentUuid": "5fbe250b_f1475ac4",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 62
+      },
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
