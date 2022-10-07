@@ -30,6 +30,7 @@ ApexToolchainInfo = provider(
         "soong_zip",
         "jsonmodify",
         "manifest_fixer",
+        "notice_generator",
     ],
 )
 
@@ -49,6 +50,7 @@ def _apex_toolchain_impl(ctx):
             soong_zip = ctx.file.soong_zip,
             jsonmodify = ctx.attr.jsonmodify,
             manifest_fixer = ctx.attr.manifest_fixer,
+            notice_generator = ctx.attr.notice_generator,
         ),
     )
     return [toolchain_info]
@@ -72,5 +74,6 @@ apex_toolchain = rule(
         # and has been added to apex toolchain previously.
         "soong_zip": attr.label(allow_single_file = True, cfg = "exec", executable = True, mandatory = True),
         "manifest_fixer": attr.label(cfg = "exec", executable = True, mandatory = True),
+        "notice_generator": attr.label(allow_single_file = True, cfg = "exec", executable = True, mandatory = True),
     },
 )
