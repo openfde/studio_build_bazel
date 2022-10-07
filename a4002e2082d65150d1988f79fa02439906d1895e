@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4970ab4_8e3ddf69",
+        "filename": "rules/cc/cc_prebuilt_binary.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "What\u0027s up with this comment, exactly? I\u0027m not really sure what it\u0027s trying to say, but seeing the word HACK in code raises some alarms :P.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4049de82_303116c2",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "Add `_simple` before `_impl`",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5e3903_63b90db9",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "The convention is to prefix this with `_test`, here and throughout. I just realized that an update to the guide accidentally made this less explicit...I\u0027ll fix it soon.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e75b84_1ca11671",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "I\u0027d still rather see this as two separate tests instead of the `if...else`.\n\nI\u0027d recommend having one test with `expect_strip` and check if `has_strip` equals `expect_strip`, and one test that checks the flags.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781ac2ae_7c1d7f80",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "just `asserts.false`.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5d853e_cfab454a",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "Why `dict()` instead of `{}`",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7329cb1_07e8f6d3",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "What is this for? I don\u0027t see it used anywhere in the test.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d19f94b_d8c5876a",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "Maybe `_no_strip` instead of `_strip_none`, to match with terminology used elsewhere.",
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77319e75_9aa71e40",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-07T15:00:59Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think we need this comment.",
+      "range": {
+        "startLine": 203,
+        "startChar": 41,
+        "endLine": 203,
+        "endChar": 62
+      },
+      "revId": "a4002e2082d65150d1988f79fa02439906d1895e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
