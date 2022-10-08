@@ -13,8 +13,11 @@
 # limitations under the License.
 
 load("//build/bazel/rules:sh_binary.bzl", "sh_binary")
+load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate")
 load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
+load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/cc:cc_stub_library.bzl", "cc_stub_suite")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load(":apex.bzl", "ApexInfo", "apex")
@@ -24,11 +27,25 @@ load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
 
+ActionArgsInfo = provider(
+    fields = {
+        "argv": "The link action arguments.",
+    },
+)
+
 def _canned_fs_config_test(ctx):
     env = analysistest.begin(ctx)
     actions = analysistest.target_actions(env)
 
     found_canned_fs_config_action = False
+
+    def pretty_print_list(l):
+        if not l:
+            return "[]"
+        result = "[\n"
+        for item in l:
+            result += "  \"%s\",\n" % item
+        return result + "]"
 
     for a in actions:
         if a.mnemonic != "FileWrite":
@@ -47,7 +64,7 @@ def _canned_fs_config_test(ctx):
         actual_entries = a.content.split("\n")
         replacement = "64" if platforms.get_target_bitness(ctx.attr._platform_utils) == 64 else ""
         expected_entries = [x.replace("{64_OR_BLANK}", replacement) for x in ctx.attr.expected_entries]
-        asserts.equals(env, expected_entries, actual_entries)
+        asserts.equals(env, pretty_print_list(expected_entries), pretty_print_list(actual_entries))
 
         break
 
@@ -122,6 +139,7 @@ def _test_canned_fs_config_binaries():
             "/lib{64_OR_BLANK} 0 2000 0755",
             "",  # ends with a newline
         ],
+        target_compatible_with = ["//build/bazel/platforms/os:android"],
     )
 
     return test_name
@@ -310,6 +328,70 @@ def _test_canned_fs_config_prebuilts_sort_order():
             "/etc/b 0 2000 0755",
             "",  # ends with a newline
         ],
+    )
+
+    return test_name
+
+def _test_canned_fs_config_runtime_deps():
+    name = "apex_canned_fs_config_runtime_deps"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_runtime_dep_3",
+        srcs = ["lib2.cc"],
+        tags = ["manual"],
+    )
+
+    cc_library_static(
+        name = name + "_static_lib",
+        srcs = ["lib3.cc"],
+        runtime_deps = [name + "_runtime_dep_3"],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_runtime_dep_2",
+        srcs = ["lib2.cc"],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_runtime_dep_1",
+        srcs = ["lib.cc"],
+        runtime_deps = [name + "_runtime_dep_2"],
+        tags = ["manual"],
+    )
+
+    cc_binary(
+        name = name + "_bin_cc",
+        srcs = ["bin.cc"],
+        runtime_deps = [name + "_runtime_dep_1"],
+        deps = [name + "_static_lib"],
+        tags = ["manual"],
+    )
+
+    test_apex(
+        name = name,
+        binaries = [name + "_bin_cc"],
+    )
+
+    canned_fs_config_test(
+        name = test_name,
+        target_under_test = name,
+        expected_entries = [
+            "/ 1000 1000 0755",
+            "/apex_manifest.json 1000 1000 0644",
+            "/apex_manifest.pb 1000 1000 0644",
+            "/lib{64_OR_BLANK}/%s_runtime_dep_1.so 1000 1000 0644" % name,
+            "/lib{64_OR_BLANK}/%s_runtime_dep_2.so 1000 1000 0644" % name,
+            "/lib{64_OR_BLANK}/%s_runtime_dep_3.so 1000 1000 0644" % name,
+            "/lib{64_OR_BLANK}/libc++.so 1000 1000 0644",
+            "/bin/%s_bin_cc 0 2000 0755" % name,
+            "/bin 0 2000 0755",
+            "/lib{64_OR_BLANK} 0 2000 0755",
+            "",  # ends with a newline
+        ],
+        target_compatible_with = ["//build/bazel/platforms/os:android"],
     )
 
     return test_name
@@ -539,17 +621,50 @@ def _test_apex_manifest_dependencies_requires():
         name = name + "_lib_with_dep",
         system_dynamic_deps = [],
         stl = "none",
-        implementation_dynamic_deps = [name + "_libfoo"],
+        implementation_dynamic_deps = select({
+            "//build/bazel/rules/apex:android-in_apex": [name + "_libfoo_stub_libs_current"],
+            "//build/bazel/rules/apex:android-non_apex": [name + "_libfoo"],
+        }),
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_lib_with_dep_map_txt",
+        outs = [name + "_lib_with_dep.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_lib_with_dep_stub_libs",
+        soname = name + "_lib_with_dep.so",
+        source_library = ":" + name + "_lib_with_dep",
+        symbol_file = name + "_lib_with_dep.map.txt",
+        versions = ["30"],
     )
 
     cc_library_shared(
         name = name + "_libfoo",
         system_dynamic_deps = [],
         stl = "none",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         tags = ["manual"],
+        has_stubs = False,
+    )
+
+    native.genrule(
+        name = name + "_genrule_libfoo_map_txt",
+        outs = [name + "_libfoo.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_libfoo_stub_libs",
+        soname = name + "_libfoo.so",
+        source_library = ":" + name + "_libfoo",
+        symbol_file = name + "_libfoo.map.txt",
+        versions = ["30"],
     )
 
     test_apex(
@@ -562,7 +677,8 @@ def _test_apex_manifest_dependencies_requires():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [name + "_libfoo"],
-        provides_native_libs = [],
+        provides_native_libs = [name + "_lib_with_dep"],
+        target_compatible_with = ["//build/bazel/platforms/os:android"],
     )
 
     return test_name
@@ -573,11 +689,25 @@ def _test_apex_manifest_dependencies_provides():
 
     cc_library_shared(
         name = name + "_libfoo",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_libfoo_map_txt",
+        outs = [name + "_libfoo.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_libfoo_stub_libs",
+        soname = name + "_libfoo.so",
+        source_library = ":" + name + "_libfoo",
+        symbol_file = name + "_libfoo.map.txt",
+        versions = ["30"],
     )
 
     test_apex(
@@ -603,17 +733,50 @@ def _test_apex_manifest_dependencies_selfcontained():
         name = name + "_lib_with_dep",
         system_dynamic_deps = [],
         stl = "none",
-        implementation_dynamic_deps = [name + "_libfoo"],
+        implementation_dynamic_deps = select({
+            "//build/bazel/rules/apex:android-in_apex": [name + "_libfoo_stub_libs_current"],
+            "//build/bazel/rules/apex:android-non_apex": [name + "_libfoo"],
+        }),
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_lib-with_dep_map_txt",
+        outs = [name + "_lib_with_dep.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_lib_with_dep_stub_libs",
+        soname = name + "_lib_with_dep.so",
+        source_library = ":" + name + "_lib_with_dep",
+        symbol_file = name + "_lib_with_dep.map.txt",
+        versions = ["30"],
     )
 
     cc_library_shared(
         name = name + "_libfoo",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_libfoo.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_libfoo_map_txt",
+        outs = [name + "_libfoo.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_libfoo_stub_libs",
+        soname = name + "_libfoo.so",
+        source_library = ":" + name + "_libfoo",
+        symbol_file = name + "_libfoo.map.txt",
+        versions = ["30"],
     )
 
     test_apex(
@@ -632,7 +795,11 @@ def _test_apex_manifest_dependencies_selfcontained():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [],
-        provides_native_libs = [name + "_libfoo"],
+        provides_native_libs = [
+            name + "_lib_with_dep",
+            name + "_libfoo",
+        ],
+        target_compatible_with = ["//build/bazel/platforms/os:android"],
     )
 
     return test_name
@@ -647,8 +814,10 @@ def _test_apex_manifest_dependencies_cc_binary():
         system_deps = [],
         dynamic_deps = [
             name + "_lib_with_dep",
-            name + "_librequires2",
-        ],
+        ] + select({
+            "//build/bazel/rules/apex:android-in_apex": [name + "_librequires2_stub_libs_current"],
+            "//build/bazel/rules/apex:android-non_apex": [name + "_librequires2"],
+        }),
         tags = ["manual"],
     )
 
@@ -656,26 +825,57 @@ def _test_apex_manifest_dependencies_cc_binary():
         name = name + "_lib_with_dep",
         system_dynamic_deps = [],
         stl = "none",
-        implementation_dynamic_deps = [name + "_librequires"],
+        implementation_dynamic_deps = select({
+            "//build/bazel/rules/apex:android-in_apex": [name + "_librequires_stub_libs_current"],
+            "//build/bazel/rules/apex:android-non_apex": [name + "_librequires"],
+        }),
         tags = ["manual"],
     )
 
     cc_library_shared(
         name = name + "_librequires",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_librequires.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_librequires_map_txt",
+        outs = [name + "_librequires.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_librequires_stub_libs",
+        soname = name + "_librequires.so",
+        source_library = ":" + name + "_librequires",
+        symbol_file = name + "_librequires.map.txt",
+        versions = ["30"],
     )
 
     cc_library_shared(
         name = name + "_librequires2",
-        stubs_versions = ["1"],
-        stubs_symbol_file = name + "_librequires2.map.txt",
         system_dynamic_deps = [],
         stl = "none",
         tags = ["manual"],
+        has_stubs = True,
+    )
+
+    native.genrule(
+        name = name + "_genrule_librequires2_map_txt",
+        outs = [name + "_librequires2.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_librequires2_stub_libs",
+        soname = name + "_librequires2.so",
+        source_library = ":" + name + "_librequires2",
+        symbol_file = name + "_librequires2.map.txt",
+        versions = ["30"],
     )
 
     test_apex(
@@ -690,6 +890,7 @@ def _test_apex_manifest_dependencies_cc_binary():
             name + "_librequires",
             name + "_librequires2",
         ],
+        target_compatible_with = ["//build/bazel/platforms/os:android"],
     )
 
     return test_name
@@ -806,6 +1007,258 @@ def _test_generate_file_contexts():
 
     return test_name
 
+def _min_sdk_version_failure_test_impl(ctx):
+    env = analysistest.begin(ctx)
+
+    asserts.expect_failure(
+        env,
+        "min_sdk_version %s cannot be lower than the dep's min_sdk_version %s" %
+        (ctx.attr.apex_min, ctx.attr.dep_min),
+    )
+
+    return analysistest.end(env)
+
+min_sdk_version_failure_test = analysistest.make(
+    _min_sdk_version_failure_test_impl,
+    expect_failure = True,
+    attrs = {
+        "apex_min": attr.string(),
+        "dep_min": attr.string(),
+    },
+)
+
+def _test_min_sdk_version_failure():
+    name = "min_sdk_version_failure"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_lib_cc",
+        srcs = [name + "_lib.cc"],
+        tags = ["manual"],
+        min_sdk_version = "32",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_lib_cc"],
+        min_sdk_version = "30",
+    )
+
+    min_sdk_version_failure_test(
+        name = test_name,
+        target_under_test = name,
+        apex_min = "30",
+        dep_min = "32",
+    )
+
+    return test_name
+
+def _test_min_sdk_version_failure_transitive():
+    name = "min_sdk_version_failure_transitive"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_lib_cc",
+        dynamic_deps = [name + "_lib2_cc"],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name + "_lib2_cc",
+        srcs = [name + "_lib2.cc"],
+        tags = ["manual"],
+        min_sdk_version = "32",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_lib_cc"],
+        min_sdk_version = "30",
+    )
+
+    min_sdk_version_failure_test(
+        name = test_name,
+        target_under_test = name,
+        apex_min = "30",
+        dep_min = "32",
+    )
+
+    return test_name
+
+def _apex_certificate_test(ctx):
+    env = analysistest.begin(ctx)
+    target_under_test = analysistest.target_under_test(env)
+    cert = target_under_test[ApexInfo].container_key_pair
+
+    asserts.equals(env, ctx.attr.expected_pem_path, cert[0].path)
+    asserts.equals(env, ctx.attr.expected_pk8_path, cert[1].path)
+
+    return analysistest.end(env)
+
+apex_certificate_test = analysistest.make(
+    _apex_certificate_test,
+    attrs = {
+        "expected_pem_path": attr.string(),
+        "expected_pk8_path": attr.string(),
+    },
+)
+
+def _test_apex_certificate_none():
+    name = "apex_certificate_none"
+    test_name = name + "_test"
+
+    test_apex(
+        name = name,
+        certificate = None,
+    )
+
+    apex_certificate_test(
+        name = test_name,
+        target_under_test = name,
+        expected_pem_path = "build/make/target/product/security/testkey.x509.pem",
+        expected_pk8_path = "build/make/target/product/security/testkey.pk8",
+    )
+
+    return test_name
+
+def _test_apex_certificate_name():
+    name = "apex_certificate_name"
+    test_name = name + "_test"
+
+    test_apex(
+        name = name,
+        certificate = None,
+        certificate_name = "shared",  # use something other than testkey
+    )
+
+    apex_certificate_test(
+        name = test_name,
+        target_under_test = name,
+        expected_pem_path = "build/make/target/product/security/shared.x509.pem",
+        expected_pk8_path = "build/make/target/product/security/shared.pk8",
+    )
+
+    return test_name
+
+def _test_apex_certificate_label():
+    name = "apex_certificate_label"
+    test_name = name + "_test"
+
+    android_app_certificate(
+        name = name + "_cert",
+        certificate = name,
+        tags = ["manual"],
+    )
+
+    test_apex(
+        name = name,
+        certificate = name + "_cert",
+    )
+
+    apex_certificate_test(
+        name = test_name,
+        target_under_test = name,
+        expected_pem_path = "build/bazel/rules/apex/apex_certificate_label.x509.pem",
+        expected_pk8_path = "build/bazel/rules/apex/apex_certificate_label.pk8",
+    )
+
+    return test_name
+
+def _min_sdk_version_apex_inherit_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target_under_test = analysistest.target_under_test(env)
+    argv = target_under_test[ActionArgsInfo].argv
+
+    found = False
+    for arg in argv:
+        if arg.startswith("--target="):
+            found = True
+            asserts.true(
+                env,
+                arg.endswith(ctx.attr.apex_min),
+                "Incorrect --target flag: %s %s" % (arg, ctx.attr.apex_min),
+            )
+
+    asserts.true(
+        env,
+        found,
+        "No --target flag found: %s" % argv,
+    )
+
+    return analysistest.end(env)
+
+def _feature_check_aspect_impl(target, ctx):
+    rules_propagate_src = [
+        "_bssl_hash_injection",
+        "stripped_shared_library",
+        "versioned_shared_library",
+    ]
+
+    argv = []
+    if ctx.rule.kind == "cc_shared_library" and target.label.name == ctx.attr.cc_target:
+        link_actions = [a for a in target.actions if a.mnemonic == "CppLink"]
+        argv = link_actions[0].argv
+    elif ctx.rule.kind in rules_propagate_src and hasattr(ctx.rule.attr, "src"):
+        argv = ctx.rule.attr.src[ActionArgsInfo].argv
+    elif ctx.rule.kind == "_cc_library_shared_proxy" and hasattr(ctx.rule.attr, "shared"):
+        argv = ctx.rule.attr.shared[ActionArgsInfo].argv
+    elif ctx.rule.kind == "_apex" and hasattr(ctx.rule.attr, "native_shared_libs_32"):
+        argv = ctx.rule.attr.native_shared_libs_32[0][ActionArgsInfo].argv
+
+    return [
+        ActionArgsInfo(
+            argv = argv,
+        ),
+    ]
+
+feature_check_aspect = aspect(
+    implementation = _feature_check_aspect_impl,
+    attrs = {
+        "cc_target": attr.string(values = ["min_sdk_version_apex_inherit_lib_cc_unstripped"]),
+    },
+    attr_aspects = ["native_shared_libs_32", "shared", "src"],
+)
+
+min_sdk_version_apex_inherit_test = analysistest.make(
+    _min_sdk_version_apex_inherit_test_impl,
+    attrs = {
+        "apex_min": attr.string(),
+        "cc_target": attr.string(),
+    },
+    # We need to use aspect to examine the dependencies' actions of the apex
+    # target as the result of the transition, checking the dependencies directly
+    # using names will give you the info before the transition takes effect.
+    extra_target_under_test_aspects = [feature_check_aspect],
+)
+
+def _test_min_sdk_version_apex_inherit():
+    name = "min_sdk_version_apex_inherit"
+    test_name = name + "_test"
+    cc_name = name + "_lib_cc"
+    apex_min = "28"
+
+    cc_library_shared(
+        name = cc_name,
+        srcs = [name + "_lib.cc"],
+        tags = ["manual"],
+        min_sdk_version = "apex_inherit",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [cc_name],
+        min_sdk_version = apex_min,
+    )
+
+    min_sdk_version_apex_inherit_test(
+        name = test_name,
+        target_under_test = name,
+        apex_min = apex_min,
+        cc_target = cc_name + "_unstripped",
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -816,6 +1269,7 @@ def apex_test_suite(name):
             _test_canned_fs_config_native_shared_libs_arm64(),
             _test_canned_fs_config_prebuilts(),
             _test_canned_fs_config_prebuilts_sort_order(),
+            _test_canned_fs_config_runtime_deps(),
             _test_apex_manifest(),
             _test_apex_manifest_min_sdk_version(),
             _test_apex_manifest_min_sdk_version_current(),
@@ -829,5 +1283,11 @@ def apex_test_suite(name):
             _test_logging_parent_flag(),
             _test_generate_file_contexts(),
             _test_default_apex_manifest_version(),
+            _test_min_sdk_version_failure(),
+            _test_min_sdk_version_failure_transitive(),
+            _test_apex_certificate_none(),
+            _test_apex_certificate_name(),
+            _test_apex_certificate_label(),
+            _test_min_sdk_version_apex_inherit(),
         ],
     )

@@ -37,6 +37,7 @@ def cc_library_static(
         whole_archive_deps = [],
         implementation_whole_archive_deps = [],
         system_dynamic_deps = None,
+        runtime_deps = [],
         export_absolute_includes = [],
         export_includes = [],
         export_system_includes = [],
@@ -67,7 +68,6 @@ def cc_library_static(
         data = [],
         sdk_version = "",
         min_sdk_version = "",
-        use_version_lib = False,
         tags = []):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
@@ -91,10 +91,6 @@ def cc_library_static(
             "-external_compiler_flags",
         ]
 
-    if use_version_lib:
-        libbuildversionLabel = "//build/soong/cc/libbuildversion:libbuildversion"
-        whole_archive_deps = whole_archive_deps + [libbuildversionLabel]
-
     if rtti:
         toolchain_features += ["rtti"]
     if not use_libcrt:
@@ -105,10 +101,7 @@ def cc_library_static(
         toolchain_features += [c_std, "-c_std_default"]
 
     if min_sdk_version:
-        toolchain_features += [
-            "sdk_version_" + parse_sdk_version(min_sdk_version),
-            "-sdk_version_default",
-        ]
+        toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
@@ -144,8 +137,8 @@ def cc_library_static(
             ("hdrs", hdrs),
             # Add dynamic_deps to implementation_deps, as the include paths from the
             # dynamic_deps are also needed.
-            ("deps", [locals_name]),
-            ("interface_deps", [exports_name]),
+            ("implementation_deps", [locals_name]),
+            ("deps", [exports_name]),
             ("features", toolchain_features),
             ("toolchains", ["//build/bazel/platforms:android_target_product_vars"]),
             ("alwayslink", alwayslink),
@@ -188,8 +181,11 @@ def cc_library_static(
     # Root target to handle combining of the providers of the language-specific targets.
     _cc_library_combiner(
         name = name,
-        deps = [cpp_name, c_name, asm_name] + whole_archive_deps + implementation_whole_archive_deps,
+        roots = [cpp_name, c_name, asm_name],
+        deps = whole_archive_deps + implementation_whole_archive_deps,
+        runtime_deps = runtime_deps,
         target_compatible_with = target_compatible_with,
+        alwayslink = alwayslink,
         tags = tags,
     )
 
@@ -202,9 +198,15 @@ def cc_library_static(
 def _cc_library_combiner_impl(ctx):
     old_owner_labels = []
     cc_infos = []
-    for dep in ctx.attr.deps:
+    for dep in ctx.attr.roots:
         old_owner_labels.append(dep.label)
         cc_infos.append(dep[CcInfo])
+    for dep in ctx.attr.deps:
+        old_owner_labels.append(dep.label)
+        cc_info = dep[CcInfo]
+
+        # do not propagate includes, hdrs, etc, already handled by roots
+        cc_infos.append(CcInfo(linking_context = cc_info.linking_context))
     combined_info = cc_common.merge_cc_infos(cc_infos = cc_infos)
 
     objects_to_link = []
@@ -240,6 +242,7 @@ def _cc_library_combiner_impl(ctx):
                 cc_toolchain = cc_toolchain,
                 static_library = output_file,
                 objects = objects_to_link,
+                alwayslink = ctx.attr.alwayslink,
             ),
         ]),
     )
@@ -294,10 +297,22 @@ def _cc_library_combiner_impl(ctx):
 _cc_library_combiner = rule(
     implementation = _cc_library_combiner_impl,
     attrs = {
+        "roots": attr.label_list(providers = [CcInfo]),
         "deps": attr.label_list(providers = [CcInfo]),
+        "runtime_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
+        ),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
             providers = [cc_common.CcToolchainInfo],
+        ),
+        "alwayslink": attr.bool(
+            doc = """At link time, whether these libraries should be wrapped in
+            the --whole_archive block. This causes all libraries in the static
+            archive to be unconditionally linked, regardless of whether the
+            symbols in these object files are being searched by the linker.""",
+            default = False,
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
