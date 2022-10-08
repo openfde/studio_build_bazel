@@ -21,19 +21,42 @@ load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 _bionic_targets = ["//bionic/libc", "//bionic/libdl", "//bionic/libm"]
 _static_bionic_targets = ["//bionic/libc:libc_bp2build_cc_library_static", "//bionic/libdl:libdl_bp2build_cc_library_static", "//bionic/libm:libm_bp2build_cc_library_static"]
 
+# When building a APEX, stub libraries of libc, libdl, libm should be used in linking.
+_bionic_stub_targets = [
+    "//bionic/libc:libc_stub_libs_current",
+    "//bionic/libdl:libdl_stub_libs_current",
+    "//bionic/libm:libm_stub_libs_current",
+]
+
 # The default system_dynamic_deps value for cc libraries. This value should be
 # used if no value for system_dynamic_deps is specified.
 system_dynamic_deps_defaults = select({
-    constants.ArchVariantToConstraints["linux_bionic"]: _bionic_targets,
-    constants.ArchVariantToConstraints["android"]: _bionic_targets,
+    "//build/bazel/rules/apex:android-in_apex": _bionic_stub_targets,
+    "//build/bazel/rules/apex:android-non_apex": _bionic_targets,
+    "//build/bazel/rules/apex:linux_bionic-in_apex": _bionic_stub_targets,
+    "//build/bazel/rules/apex:linux_bionic-non_apex": _bionic_targets,
     "//conditions:default": [],
 })
 
 system_static_deps_defaults = select({
-    constants.ArchVariantToConstraints["linux_bionic"]: _static_bionic_targets,
-    constants.ArchVariantToConstraints["android"]: _static_bionic_targets,
+    "//build/bazel/rules/apex:android-in_apex": _bionic_stub_targets,
+    "//build/bazel/rules/apex:android-non_apex": _static_bionic_targets,
+    "//build/bazel/rules/apex:linux_bionic-in_apex": _bionic_stub_targets,
+    "//build/bazel/rules/apex:linux_bionic-non_apex": _static_bionic_targets,
     "//conditions:default": [],
 })
+
+future_version = "10000"
+
+def _create_sdk_version_features_map():
+    version_feature_map = {}
+    for api in api_levels.values():
+        version_feature_map["//build/bazel/rules/apex:min_sdk_version_" + str(api)] = ["sdk_version_" + str(api)]
+    version_feature_map["//conditions:default"] = ["sdk_version_" + future_version]
+
+    return version_feature_map
+
+sdk_version_features = select(_create_sdk_version_features_map())
 
 def add_lists_defaulting_to_none(*args):
     """Adds multiple lists, but is well behaved with a `None` default."""
@@ -123,18 +146,19 @@ def is_external_directory(package_name):
 # TODO: Move this to a common rule dir, instead of a cc rule dir. Nothing here
 # should be cc specific, except that the current callers are (only) cc rules.
 def parse_sdk_version(version):
-    future_version = "10000"
+    if version == "apex_inherit":
+        # use the version determined by the transition value.
+        return sdk_version_features
 
+    return ["sdk_version_" + parse_apex_sdk_version(version)]
+
+def parse_apex_sdk_version(version):
     if version == "" or version == "current":
         return future_version
     elif version.isdigit() and int(version) in api_levels.values():
         return version
     elif version in api_levels.keys():
         return str(api_levels[version])
-        # We need to handle this case properly later
-
-    elif version == "apex_inherit":
-        return future_version
     elif version.isdigit() and int(version) == product_vars["Platform_sdk_version"]:
         # For internal branch states, support parsing a finalized version number
         # that's also still in
@@ -150,5 +174,6 @@ def parse_sdk_version(version):
         # See also b/234321488#comment2
         return version
     else:
-        fail("Unknown sdk version: %s, could not be parsed as " +
-             "an integer and/or is not a recognized codename" % (version))
+        fail("Unknown sdk version: %s, could not be parsed as " % version +
+             "an integer and/or is not a recognized codename. Valid api levels are:" +
+             str(api_levels))

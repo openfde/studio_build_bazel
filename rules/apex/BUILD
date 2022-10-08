@@ -1,7 +1,10 @@
+load("//build/bazel/product_variables:constants.bzl", "constants")
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
-load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_list_setting", "string_setting")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
+load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
 load(":apex_test.bzl", "apex_test_suite")
 load(":apex_aab_test.bzl", "apex_aab_test_suite")
+load(":apex_key_test.bzl", "apex_key_test_suite")
 
 string_setting(
     name = "apex_name",
@@ -9,10 +12,56 @@ string_setting(
     visibility = ["//visibility:public"],
 )
 
+bool_setting(
+    name = "in_apex",
+    build_setting_default = False,
+    visibility = ["//visibility:public"],
+)
+
 config_setting(
     name = "non_apex",
     flag_values = {
         ":apex_name": "",
+    },
+)
+
+config_setting(
+    name = "android-in_apex",
+    constraint_values = [
+        constants.ArchVariantToConstraints["android"],
+    ],
+    flag_values = {
+        ":in_apex": "True",
+    },
+)
+
+config_setting(
+    name = "android-non_apex",
+    constraint_values = [
+        constants.ArchVariantToConstraints["android"],
+    ],
+    flag_values = {
+        ":in_apex": "False",
+    },
+)
+
+config_setting(
+    name = "linux_bionic-in_apex",
+    constraint_values = [
+        constants.ArchVariantToConstraints["linux_bionic"],
+    ],
+    flag_values = {
+        ":in_apex": "True",
+    },
+)
+
+config_setting(
+    name = "linux_bionic-non_apex",
+    constraint_values = [
+        constants.ArchVariantToConstraints["linux_bionic"],
+    ],
+    flag_values = {
+        ":in_apex": "False",
     },
 )
 
@@ -28,11 +77,27 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
+string_setting(
+    name = "min_sdk_version",
+    build_setting_default = "",
+    visibility = ["//visibility:public"],
+)
+
+[
+    config_setting(
+        name = "min_sdk_version_" + str(api),
+        flag_values = {
+            ":min_sdk_version": str(api),
+        },
+    )
+    for api in api_levels.values()
+]
+
 toolchain_type(name = "apex_toolchain_type")
 
 apex_toolchain(
     name = "apex_toolchain",
-    aapt2 = "//prebuilts/sdk/tools:linux/bin/aapt2",
+    aapt2 = "//frameworks/base/tools/aapt2",
     android_jar = "//prebuilts/sdk/current:public/android.jar",
     apex_compression_tool = "//system/apex/tools:apex_compression_tool",
     apexer = "//system/apex/apexer",
@@ -43,7 +108,7 @@ apex_toolchain(
     mke2fs = "//external/e2fsprogs/misc:mke2fs",
     resize2fs = "//external/e2fsprogs/resize:resize2fs",
     sefcontext_compile = "//external/selinux/libselinux:sefcontext_compile",
-    soong_zip = "//prebuilts/build-tools:linux-x86/bin/soong_zip",
+    soong_zip = "//build/soong/zip/cmd:soong_zip",
 )
 
 toolchain(
@@ -65,4 +130,8 @@ apex_test_suite(
 
 apex_aab_test_suite(
     name = "apex_aab_tests",
+)
+
+apex_key_test_suite(
+    name = "apex_key_tests",
 )
