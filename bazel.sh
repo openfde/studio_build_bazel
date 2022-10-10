@@ -182,6 +182,17 @@ fi
 # In order to be able to load JNI libraries, this directory needs to exist
 mkdir -p "${ABSOLUTE_OUT_DIR}/bazel/javatmp"
 
+# Output a deps file. Soong will read these as dependencies for mixed builds
+mkdir -p $ABSOLUTE_OUT_DIR/tools
+touch $ABSOLUTE_OUT_DIR/tools/bazel.list
+
+echo $ANDROID_BAZEL_PATH > $ABSOLUTE_OUT_DIR/tools/bazel.list
+echo $ANDROID_BAZELRC_PATH >> $ABSOLUTE_OUT_DIR/tools/bazel.list
+echo $ANDROID_BAZEL_JDK_PATH >> $ABSOLUTE_OUT_DIR/tools/bazel.list
+echo "BAZEL DEPS FILE"
+echo $ABSOLUTE_OUT_DIR/tools/bazel.list
+ls $ABSOLUTE_OUT_DIR/tools/bazel.list
+
 ADDITIONAL_FLAGS=()
 if  is_standalone_bazel; then
     # STANDALONE_BAZEL is set.
