@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982bcd75_57fb2ddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-10T18:45:48Z",
+      "side": 1,
+      "message": "Ugh. Found one more (another broken test):\nPTAL @ build/bazel/rules/cc/cc_hidl_library_test.bzl",
+      "revId": "522bc22b07379ba4f84bc6c8e28887500527a1cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
