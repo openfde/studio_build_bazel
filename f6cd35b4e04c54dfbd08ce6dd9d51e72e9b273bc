@@ -16,6 +16,40 @@
       "message": "Removed some errant empty lines",
       "revId": "f6cd35b4e04c54dfbd08ce6dd9d51e72e9b273bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84bdd717_cf369141",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-10T14:29:35Z",
+      "side": 1,
+      "message": "Since you\u0027ve only got one test which uses this rule, it doesn\u0027t look like you need this. You can just assert false in the test.",
+      "revId": "f6cd35b4e04c54dfbd08ce6dd9d51e72e9b273bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359f2945_9d63e089",
+        "filename": "rules/cc/cc_prebuilt_binary_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-10T14:29:35Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "f6cd35b4e04c54dfbd08ce6dd9d51e72e9b273bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
