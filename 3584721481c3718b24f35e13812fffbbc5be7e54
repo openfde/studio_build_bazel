@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c18fe5_dbd977ac",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-10T20:45:14Z",
+      "side": 1,
+      "message": "depfiles have been given `.d` extension in aosp, e.g. build.ninja.d, b2build_workspace_marker.d",
+      "revId": "3584721481c3718b24f35e13812fffbbc5be7e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
