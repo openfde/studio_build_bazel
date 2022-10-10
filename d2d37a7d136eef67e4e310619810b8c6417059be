@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3dca28_03a53c56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-10T15:49:38Z",
+      "side": 1,
+      "message": "Folded `expect_strip` into the underlying test, given we currently only ever check for non-stripping.",
+      "revId": "d2d37a7d136eef67e4e310619810b8c6417059be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
