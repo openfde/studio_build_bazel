@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4cd4e3_6b49d12d",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-10T21:24:51Z",
+      "side": 0,
+      "message": "moved to _handle_user_input() instead",
+      "revId": "0f50792d04b5a9c986c059005119f10c90ec4dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

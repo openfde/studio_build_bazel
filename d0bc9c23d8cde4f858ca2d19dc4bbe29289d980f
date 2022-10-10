@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7569bbd3_4f3440b1",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-10T21:24:51Z",
+      "side": 1,
+      "message": "using a simple union (set union)\nbecause the chronological ordering of events is lost once written as a csv header\ne.g. say A, B, C is the order of events but in a given build any maybe skipped.\nthen say\nbuild 1 gives A and B \u003d\u003e csv header \u003d A, B\nbuild 2 gives A and C \u003d\u003e csv header \u003d A, C merged with A, B \u003d A, C, B (it could be A, B, C as well but over the sequence of further builds, the ordering progressively gets lost anyways)",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
