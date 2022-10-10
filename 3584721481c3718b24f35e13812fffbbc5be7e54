@@ -34,6 +34,24 @@
       "parentUuid": "24c18fe5_dbd977ac",
       "revId": "3584721481c3718b24f35e13812fffbbc5be7e54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de29a12f_9b6ba988",
+        "filename": "bazel.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-10-10T21:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f72ae4d_23622263",
+      "revId": "3584721481c3718b24f35e13812fffbbc5be7e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
