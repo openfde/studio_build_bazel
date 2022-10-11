@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b292103_82c571c0",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "nit: \"NULL\" here makes it sound like this is actually the NULL value. null build is just \"no work was done\", so I think NULL in caps is misleading 😊",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a06cc8_ed37a39d",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "space between Event` and protobuf",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7569bbd3_4f3440b1",
         "filename": "ci/incremental_build.py",
         "patchSetId": 1
@@ -48,6 +82,75 @@
       "writtenOn": "2022-10-10T21:24:51Z",
       "side": 1,
       "message": "using a simple union (set union)\nbecause the chronological ordering of events is lost once written as a csv header\ne.g. say A, B, C is the order of events but in a given build any maybe skipped.\nthen say\nbuild 1 gives A and B \u003d\u003e csv header \u003d A, B\nbuild 2 gives A and C \u003d\u003e csv header \u003d A, C merged with A, B \u003d A, C, B (it could be A, B, C as well but over the sequence of further builds, the ordering progressively gets lost anyways)",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3f6f92_c51bb0eb",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7569bbd3_4f3440b1",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750f1b06_2138b2d7",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "remove extra space",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca51de2_88b7f579",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "nit: move this a line up and don\u0027t point up :)",
+      "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a2791a_6d08c2d8",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-11T15:48:32Z",
+      "side": 1,
+      "message": "same here",
       "revId": "d0bc9c23d8cde4f858ca2d19dc4bbe29289d980f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
