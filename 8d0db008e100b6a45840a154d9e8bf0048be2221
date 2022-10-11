@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa3f8c8_78a9504a",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to copy this to a folder, because this should be the only .aab file listed in the \"inputs\" section of the command. You can just pass `bundle_file.dirname` as the input folder",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c24b47_d495b204",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "I think most of these should be under `tools` instead of `inputs`.",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692bcd86_af4cfefc",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "I would inline inputs, outputs, and args into the `ctx.actions.run` call. Also args can just be a regular list instead of an args object because you\u0027re not using depsets.",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad26b12b_1819fb71",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "nit: Put every entry in this list on it\u0027s own line.",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e241813_1b1f6411",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "Won\u0027t this fail when building apexes on aosp? Maybe we should open-source these tools.",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c62ba842_80674e2b",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-11T22:48:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these be public attributes that are set by the apex, not hardcoded?",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
