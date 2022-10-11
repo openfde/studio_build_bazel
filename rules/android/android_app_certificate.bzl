@@ -22,12 +22,14 @@ AndroidAppCertificateInfo = provider(
     fields = {
         "pem": "Certificate .pem file",
         "pk8": "Certificate .pk8 file",
+        "keystore": "Certificate .keystore file",
+        "key_name": "Key name",
     },
 )
 
 def _android_app_certificate_rule_impl(ctx):
     return [
-        AndroidAppCertificateInfo(pem = ctx.file.pem, pk8 = ctx.file.pk8),
+        AndroidAppCertificateInfo(pem = ctx.file.pem, pk8 = ctx.file.pk8, keystore = ctx.file.keystore, key_name = ctx.attr.key_name),
     ]
 
 _android_app_certificate = rule(
@@ -35,6 +37,8 @@ _android_app_certificate = rule(
     attrs = {
         "pem": attr.label(mandatory = True, allow_single_file = [".pem"]),
         "pk8": attr.label(mandatory = True, allow_single_file = [".pk8"]),
+        "keystore": attr.label(mandatory = False, allow_single_file = [".keystore"]),
+        "key_name": attr.string(mandatory = True),
     },
 )
 
@@ -44,12 +48,23 @@ def android_app_certificate(
         **kwargs):
     "Bazel macro to correspond with the Android app certificate Soong module."
 
-    _android_app_certificate(
-        name = name,
-        pem = certificate + ".x509.pem",
-        pk8 = certificate + ".pk8",
-        **kwargs
-    )
+    if native.existing_rule(certificate):
+        _android_app_certificate(
+            name = name,
+            pem = certificate + ".x509.pem",
+            pk8 = certificate + ".pk8",
+            keystore = certificate + ".keystore",
+            key_name = certificate,
+            **kwargs
+        )
+    else:
+        _android_app_certificate(
+            name = name,
+            pem = certificate + ".x509.pem",
+            pk8 = certificate + ".pk8",
+            key_name = certificate,
+            **kwargs
+        )
 
 default_cert_directory = "build/make/target/product/security"
 _default_cert_package = "//" + default_cert_directory
