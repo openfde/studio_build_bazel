@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6de86674_0d9b0095",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-11T15:46:08Z",
+      "side": 0,
+      "message": "moved these into a UserInput class used locally to a function instead.",
+      "revId": "0f50792d04b5a9c986c059005119f10c90ec4dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c4cd4e3_6b49d12d",
         "filename": "ci/incremental_build.py",
         "patchSetId": 1
