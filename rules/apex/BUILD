@@ -6,6 +6,10 @@ load(":apex_test.bzl", "apex_test_suite")
 load(":apex_aab_test.bzl", "apex_aab_test_suite")
 load(":apex_key_test.bzl", "apex_key_test_suite")
 
+package(
+    default_visibility = ["//visibility:public"],
+)
+
 string_setting(
     name = "apex_name",
     build_setting_default = "",
@@ -134,4 +138,9 @@ apex_aab_test_suite(
 
 apex_key_test_suite(
     name = "apex_key_tests",
+)
+
+filegroup(
+    name = "signapk_deploy_jar",
+    srcs = ["//build/make/tools/signapk:signapk_deploy.jar"],
 )
