@@ -3,6 +3,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11634af8_80605479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Please add tests to https://cs.android.com/android/platform/superproject/+/master:build/bazel/tests/apex/apex_aab_test.bzl",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5c24fa_0b64466a",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Why is this necessary? If it\u0027s for signapk_deploy_jar, inline the signapk_deploy.jar into the rule itself and remove the filegroup?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e66026c_e2e755c9",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "When does this conditional trigger?",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8aa3f8c8_78a9504a",
         "filename": "rules/apex/apex_aab.bzl",
         "patchSetId": 1
@@ -14,6 +77,47 @@
       "writtenOn": "2022-10-11T22:48:37Z",
       "side": 1,
       "message": "I don\u0027t think you need to copy this to a folder, because this should be the only .aab file listed in the \"inputs\" section of the command. You can just pass `bundle_file.dirname` as the input folder",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb99396f_622df9bf",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8aa3f8c8_78a9504a",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ad8c33_d7b3e5ad",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Consider moving these ANDROID_HOST_OUT directory construction actions into a separate function, and have that return the value of ANDROID_HOST_OUT.",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 5
+      },
       "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +175,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6a160c1_16256969",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "debugfs_static.path.dirname.dirname",
+      "range": {
+        "startLine": 301,
+        "startChar": 32,
+        "endLine": 301,
+        "endChar": 59
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf42a24_9572a427",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "For consistency, can we change the callers to not use ANDROID_HOST_OUT, but use the --{tool}_path approach? Not necessary if it\u0027s too much work.",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 86
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e0142b_1c6d9848",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "As mentioned in the other CL, this shouldn\u0027t be necessary if we just avoid using threadpools when we\u0027re passing exactly 1 aab.",
+      "range": {
+        "startLine": 302,
+        "startChar": 12,
+        "endLine": 302,
+        "endChar": 33
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed000b9_72cb3df0",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Any thoughts about just calling _sign_bundle everytime (and open sourcing dev_sign_bundle) and producing the .apks, cert_info_file alongside the .aab file and avoid this branch check?\n\nThe branch is also fragile because this code can run anywhere.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 27
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e241813_1b1f6411",
         "filename": "rules/apex/apex_aab.bzl",
         "patchSetId": 1
@@ -88,6 +284,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "182d1b28_7debab0e",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "+1, as discussed offline. Let\u0027s just open source these tools if it\u0027s feasible.",
+      "parentUuid": "0e241813_1b1f6411",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898fecb3_9db691e6",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Why not use //build/make/tools/signapk:signapk_deploy.jar directly?",
+      "range": {
+        "startLine": 431,
+        "startChar": 23,
+        "endLine": 431,
+        "endChar": 66
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e4a6ef_7a606c14",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "Should these tools just be added to apex_toolchain to group them together?",
+      "range": {
+        "startLine": 403,
+        "startChar": 7,
+        "endLine": 432,
+        "endChar": 10
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c62ba842_80674e2b",
         "filename": "rules/apex/apex_aab.bzl",
         "patchSetId": 1
@@ -99,6 +359,24 @@
       "writtenOn": "2022-10-11T22:48:37Z",
       "side": 1,
       "message": "Shouldn\u0027t these be public attributes that are set by the apex, not hardcoded?",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b377e6e_909d5771",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T09:36:59Z",
+      "side": 1,
+      "message": "+1 these cannot be hardcoded on the rule definition. apex_aab has access to these via ApexInfo from the apex dep.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d38-39;drc\u003dd75a3638e0869d0a928b5b7437cd8605eaefbfce",
+      "parentUuid": "c62ba842_80674e2b",
       "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
