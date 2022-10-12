@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fed81dd_15f553f7",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-12T14:11:59Z",
+      "side": 1,
+      "message": "are there providers or allow_files\u003dtrue we should require here?",
+      "range": {
+        "startLine": 333,
+        "startChar": 55,
+        "endLine": 333,
+        "endChar": 56
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a85e269c_d02c773a",
         "filename": "rules/cc/stripped_cc_common.bzl",
         "patchSetId": 1
@@ -83,6 +106,30 @@
       "writtenOn": "2022-10-12T08:44:56Z",
       "side": 1,
       "message": "mind adding a doc parameter?",
+      "range": {
+        "startLine": 207,
+        "startChar": 32,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e1eb8c_122002f8",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-12T14:11:59Z",
+      "side": 1,
+      "message": "given src is an unstripped file, can we re-use in CcUnstrippedInfo rather than adding a separate attr?",
+      "parentUuid": "a85e269c_d02c773a",
       "range": {
         "startLine": 207,
         "startChar": 32,
