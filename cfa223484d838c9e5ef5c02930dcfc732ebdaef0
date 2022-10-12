@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5e95cf_5e3c992c",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T08:32:51Z",
+      "side": 1,
+      "message": "missing `return analysistest.end(env)`",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "cfa223484d838c9e5ef5c02930dcfc732ebdaef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
