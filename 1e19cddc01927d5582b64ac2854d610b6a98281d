@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e23bd2c_9887536a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T08:44:56Z",
+      "side": 1,
+      "message": "Also fixes: 247173067",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad61e75_36f3dad3",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T08:44:56Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be versioned_name?",
+      "range": {
+        "startLine": 185,
+        "startChar": 25,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38291ce0_a01e9d8b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T08:44:56Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be versioned_name?",
+      "range": {
+        "startLine": 230,
+        "startChar": 27,
+        "endLine": 230,
+        "endChar": 42
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85e269c_d02c773a",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-12T08:44:56Z",
+      "side": 1,
+      "message": "mind adding a doc parameter?",
+      "range": {
+        "startLine": 207,
+        "startChar": 32,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
