@@ -95,6 +95,12 @@ def cc_binary(
 
     stl = stl_deps(stl, linkshared, is_binary = True)
 
+    # TODO(b/233660582): deal with the cases where the default lib shouldn't be used
+    whole_archive_deps = whole_archive_deps + select({
+        "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
+        "//conditions:default": [],
+    })
+
     # The static library at the root of the cc_binary.
     cc_library_static(
         name = root_name,
@@ -137,16 +143,10 @@ def cc_binary(
         "//conditions:default": [],
     })
 
-    # TODO(b/233660582): deal with the cases where the default lib shouldn't be used
-    extra_implementation_deps = select({
-        "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
-        "//conditions:default": [],
-    })
-
     if generate_cc_test:
         native.cc_test(
             name = name,
-            deps = [root_name] + deps + system_static_deps + stl.static + extra_implementation_deps,
+            deps = [root_name] + deps + system_static_deps + stl.static,
             dynamic_deps = binary_dynamic_deps,
             features = toolchain_features,
             linkopts = linkopts,
@@ -157,7 +157,7 @@ def cc_binary(
     else:
         native.cc_binary(
             name = unstripped_name,
-            deps = [root_name] + deps + system_static_deps + stl.static + extra_implementation_deps,
+            deps = [root_name] + deps + system_static_deps + stl.static,
             dynamic_deps = binary_dynamic_deps,
             features = toolchain_features,
             linkopts = linkopts,
