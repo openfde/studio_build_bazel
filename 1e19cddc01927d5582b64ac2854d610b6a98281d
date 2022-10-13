@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50aef6d_a204ef4b",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-10-13T21:04:08Z",
+      "side": 1,
+      "message": "Ha, I just realized that even if unstripped binary will be `foo_versioned` that way, the unstripped shared library will still be `foo_unstripped.so`, as _cc_library_proxy has no knowledge of versioned_name. I am going to leave it as is.",
+      "parentUuid": "0d103982_fb70f954",
+      "range": {
+        "startLine": 185,
+        "startChar": 25,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38291ce0_a01e9d8b",
