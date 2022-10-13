@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d103982_fb70f954",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-13T00:30:24Z",
+      "side": 1,
+      "message": "I think we should use the src attribute and avoid using the unversioned one here. The _versioned suffix is also fine IMO. If it remains confusing, we can rename it here, e.g. putting the output file under a different directory prefix, like \"stamped/foo.so\": https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/versioned_cc_common.bzl;l\u003d25;drc\u003d66cf913f0731fcf08574bc9d73f2d28b96815468",
+      "parentUuid": "ebb7a9b6_7181d4e3",
+      "range": {
+        "startLine": 185,
+        "startChar": 25,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "1e19cddc01927d5582b64ac2854d610b6a98281d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38291ce0_a01e9d8b",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 1
