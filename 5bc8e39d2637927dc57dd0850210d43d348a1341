@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac4d17d_2d7a9587",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-14T16:24:05Z",
+      "side": 1,
+      "message": "Done. Followed up in aosp/2254940",
+      "parentUuid": "2b9807b9_c610718a",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d72145f_5c46201f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-14T15:04:50Z",
       "side": 1,
       "message": "Maybe not in this CL but do you see a possibility of exporting the flags out of Soong, kind of like what we\u0027ve done for java flags, and reading them out here to make sure they stay in sync?\nAt the very least maybe we can also leave a comment on the Soong stl.go file to keep them in sync with the ones here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 138
+      },
+      "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d572e5_939b51f8",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-14T16:24:05Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s worth considering (filed b/253622727 to track). There is also b/202875195 tracking potentially moving the STL deps into the toolchain altogether too.\n\nWill follow up with a CL to add comments into Soong (once this is merged).",
+      "parentUuid": "1d72145f_5c46201f",
       "range": {
         "startLine": 97,
         "startChar": 0,
