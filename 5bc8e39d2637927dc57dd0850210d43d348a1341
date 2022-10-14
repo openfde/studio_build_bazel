@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9807b9_c610718a",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-10-14T15:04:50Z",
+      "side": 1,
+      "message": "I know this predates your change but I find it not super readable that the \u0027stl\u0027 input string is turned into a struct while keeping the same variable name (here and in other files).",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 53
+      },
+      "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d72145f_5c46201f",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2022-10-14T15:04:50Z",
+      "side": 1,
+      "message": "Maybe not in this CL but do you see a possibility of exporting the flags out of Soong, kind of like what we\u0027ve done for java flags, and reading them out here to make sure they stay in sync?\nAt the very least maybe we can also leave a comment on the Soong stl.go file to keep them in sync with the ones here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 138
+      },
+      "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
