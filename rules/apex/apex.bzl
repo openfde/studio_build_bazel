@@ -228,6 +228,32 @@ def _generate_file_contexts(ctx):
 
     return file_contexts
 
+# TODO(b/255592586): This can be reused by Java rules later.
+def _mark_manifest_as_test_only(ctx, apex_toolchain):
+    if ctx.file.android_manifest == None:
+        return None
+
+    args = ctx.actions.args()
+    args.add("--test-only")
+
+    android_manifest = ctx.file.android_manifest
+    dir_name = android_manifest.dirname
+    base_name = android_manifest.basename
+    android_manifest_fixed = ctx.actions.declare_file(paths.join(dir_name, "manifest_fixer", base_name))
+
+    args.add(android_manifest)
+    args.add(android_manifest_fixed)
+
+    ctx.actions.run(
+        inputs = [android_manifest],
+        outputs = [android_manifest_fixed],
+        executable = apex_toolchain.manifest_fixer[DefaultInfo].files_to_run,
+        arguments = [args],
+        mnemonic = "MarkAndroidManifestTestOnly",
+    )
+
+    return android_manifest_fixed
+
 # apexer - generate the APEX file.
 def _run_apexer(ctx, apex_toolchain):
     # Inputs
@@ -235,13 +261,16 @@ def _run_apexer(ctx, apex_toolchain):
     privkey = apex_key_info.private_key
     pubkey = apex_key_info.public_key
     android_jar = apex_toolchain.android_jar
-    android_manifest = ctx.file.android_manifest
 
     file_mapping, requires_native_libs, provides_native_libs = _create_file_mapping(ctx)
     canned_fs_config = _generate_canned_fs_config(ctx, file_mapping.values())
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
+    if ctx.attr.testonly:
+        android_manifest = _mark_manifest_as_test_only(ctx, apex_toolchain)
+    else:
+        android_manifest = ctx.file.android_manifest
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
     ctx.actions.write(file_mapping_file, json.encode({k.path: v for k, v in file_mapping.items()}))
@@ -282,6 +311,9 @@ def _run_apexer(ctx, apex_toolchain):
     if min_sdk_version == "current":
         min_sdk_version = "10000"
     args.add_all(["--min_sdk_version", min_sdk_version])
+
+    if ctx.attr.testonly:
+        args.add("--test_only")
 
     # apexer needs the list of directories containing all auxilliary tools invoked during
     # the creation of an apex
@@ -518,6 +550,9 @@ def apex(
         prebuilts = [],
         package_name = None,
         logging_parent = None,
+        testonly = False,
+        # TODO(b/255400736): tests are not fully supported yet.
+        tests = [],
         **kwargs):
     "Bazel macro to correspond with the APEX bundle Soong module."
 
@@ -525,6 +560,11 @@ def apex(
     # https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l=259-263;drc=b02043b84d86fe1007afef1ff012a2155172215c
     if file_contexts == None:
         file_contexts = "//system/sepolicy/apex:" + name + "-file_contexts"
+
+    if testonly:
+        compressible = False
+    elif tests:
+        fail("Apex with tests attribute needs to be testonly.")
 
     apex_output = name + ".apex"
     capex_output = None
@@ -569,5 +609,6 @@ def apex(
         # $ bazel build //path/to/module:com.android.module.capex
         apex_output = apex_output,
         capex_output = capex_output,
+        testonly = testonly,
         **kwargs
     )
