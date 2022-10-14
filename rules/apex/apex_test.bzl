@@ -1259,6 +1259,76 @@ def _test_min_sdk_version_apex_inherit():
 
     return test_name
 
+def _apex_testonly_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    actions = [a for a in analysistest.target_actions(env) if a.mnemonic == "Apexer"]
+    asserts.true(
+        env,
+        len(actions) == 1,
+        "No apexer action found: %s" % actions,
+    )
+    argv = actions[0].argv
+
+    asserts.true(
+        env,
+        "--test_only" in argv,
+        "Calling apexer without --test_only: %s" % argv,
+    )
+
+    actions = [a for a in analysistest.target_actions(env) if a.mnemonic == "FixAndroidManifest"]
+    asserts.true(
+        env,
+        len(actions) == 1,
+        "No manifest_fixer action found: %s" % actions,
+    )
+    argv = actions[0].argv
+
+    asserts.true(
+        env,
+        "--testonly" in argv,
+        "Calling manifest_fixer without --test-only: %s" % argv,
+    )
+
+    return analysistest.end(env)
+
+apex_testonly_test = analysistest.make(
+    _apex_testonly_test_impl,
+    attrs = {
+        "apex_min": attr.string(),
+        "dep_min": attr.string(),
+    },
+)
+
+def _test_apex_testonly():
+    name = "apex_testonly"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_lib_cc",
+        srcs = [name + "_lib.cc"],
+        tags = ["manual"],
+        min_sdk_version = "32",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_lib_cc"],
+        min_sdk_version = "30",
+        testonly = True,
+        tests = [name + "_cc_test"],
+        android_manifest = "AndroidManifest.xml",
+    )
+
+    # It shouldn't complain about the min_sdk_version of the dep is too low.
+    apex_testonly_test(
+        name = test_name,
+        target_under_test = name,
+        apex_min = "30",
+        dep_min = "32",
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1289,5 +1359,6 @@ def apex_test_suite(name):
             _test_apex_certificate_name(),
             _test_apex_certificate_label(),
             _test_min_sdk_version_apex_inherit(),
+            _test_apex_testonly(),
         ],
     )
