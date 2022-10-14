@@ -93,6 +93,30 @@
       },
       "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1dc18d3_867abb7d",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-14T16:33:57Z",
+      "side": 1,
+      "message": "Followed up with comments in aosp/2255188",
+      "parentUuid": "a5d572e5_939b51f8",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 138
+      },
+      "revId": "5bc8e39d2637927dc57dd0850210d43d348a1341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
