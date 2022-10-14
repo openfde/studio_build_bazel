@@ -16,6 +16,24 @@
       "message": "This is only run when `STANDALONE_BAZEL` is true, which seems to only be the case in `build/soong/build_test.bash`. How does this cl not break regular `b` usage?",
       "revId": "dda8e446dfa5e4f2a7c0909530882669f1cf6a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "699a8e41_e3cf7e39",
+        "filename": "bazel.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-10-14T00:35:20Z",
+      "side": 1,
+      "message": "Nevermind, this is in the else branch.",
+      "parentUuid": "51a28fb3_0eea3bc7",
+      "revId": "dda8e446dfa5e4f2a7c0909530882669f1cf6a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
