@@ -282,6 +282,7 @@ def _write_summary(summary_csv: Path, start_nanos: int, **row):
   rows: list[dict[str, any]] = []
   if append_to_file:
     with open(summary_csv, mode='r', newline='') as f:
+      # let's check if the csv headers are compatible
       reader = csv.DictReader(f)
       headers_in_summary_csv: list[str] = reader.fieldnames or []
       if headers_in_summary_csv != headers_for_run:
@@ -294,8 +295,7 @@ def _write_summary(summary_csv: Path, start_nanos: int, **row):
         logging.debug('Merged headers:\n%s', headers_for_run)
         rows = [r for r in reader]  # read current rows to rewrite later
   rows.append(row)
-  with open(summary_csv, mode='a' if append_to_file else 'w',
-            newline='') as f:
+  with open(summary_csv, mode='a' if append_to_file else 'w', newline='') as f:
     writer = csv.DictWriter(f, headers_for_run)
     if not append_to_file:
       writer.writeheader()
@@ -665,7 +665,7 @@ def main():
     else:
       return BuildResult.TEST_FAILURE
 
-  def do_run():
+  def do_run(is_clean_build: bool):
     logfile = _to_file(user_input.log_dir, step.description, run_number, 'log')
     logging.info('TIP: to see the log:\n  tail -f "%s"', logfile)
     with open(logfile, mode='w') as f:
@@ -679,7 +679,9 @@ def main():
       elapsed_ns = time.time_ns() - start_ns
 
     build_result = evaluate_result(p.returncode)
-
+    build_type = user_input.build_type.name.lower()
+    if is_clean_build:
+      build_type = f'clean {build_type}'
     logging.info(
         f'build result: {build_result.name} '
         f'after {datetime.timedelta(microseconds=elapsed_ns / 1000)}')
@@ -688,19 +690,22 @@ def main():
         start_ns,
         description=step.description,
         run=run_number,
-        build_type=user_input.build_type.name.lower(),
-        build_result=build_result.name,
+        build_type=build_type,
         targets=' '.join(user_input.targets),
-        time=datetime.timedelta(microseconds=elapsed_ns / 1000),
-        ninja_explains=_count_explanations(logfile))
+        build_result=build_result.name,
+        ninja_explains=_count_explanations(logfile),
+        time=datetime.timedelta(microseconds=elapsed_ns / 1000))
 
+  initial_clean_build = not get_out_dir().joinpath(
+      'soong/build.ninja').exists()
   for i in user_input.chosen_cujs:
     cuj = _get_cujs()[i]
     for step in cuj.steps:
       logging.info('START %d "%s: %s"', i, cuj.description, step.description)
       step.action()
       for run_number in range(0, user_input.repeat_count + 1):
-        do_run()
+        do_run(initial_clean_build)
+        initial_clean_build = False
       logging.info(' DONE %d "%s: %s"\n', i, cuj.description, step.description)
 
   logging.info(_get_tip(user_input.log_dir))
