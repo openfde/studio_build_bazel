@@ -48,6 +48,8 @@ importlib.reload(commands)
 os.chdir(ANDROID_CHECKOUT_PATH)
 
 # %%
+# This requires USE_RBE=false to run correctly, so make sure to run
+# ``USE_RBE=false m nothing` to build a compatible ninja file.
 LUNCH_TARGET = "aosp_arm64"
 subprocess.run([
     "build/soong/soong_ui.bash",
@@ -57,7 +59,7 @@ subprocess.run([
     "TARGET_BUILD_VARIANT=userdebug",
     "--skip-soong-tests",
     "bp2build",
-],)
+])
 
 
 # %%
@@ -90,6 +92,20 @@ ninja_link_action = ninja_actions[-1].split()
 # %%
 bzl_actions = get_bazel_actions(
     config="linux_x86_64",
+    target="//packages/modules/adb:adb_test__internal_root_cpp",
+    mnemonic="CppCompile",
+)
+ninja_actions = get_ninja_actions(
+    lunch_target="aosp_arm64",
+    target="out/soong/.intermediates/packages/modules/adb/adb_test/linux_glibc_x86_64/obj/packages/modules/adb/adb_io_test.o",
+    mnemonic="clang++",
+)
+bazel_link_action = bzl_actions[0]["arguments"]
+ninja_link_action = ninja_actions[-1].split()
+
+# %%
+bzl_actions = get_bazel_actions(
+    config="linux_x86_64",
     target="//external/libcxx:libc++_static_cpp",
     mnemonic="CppCompile",
 )
@@ -108,9 +124,9 @@ bzl_rich_commands = difftool.rich_command_info(" ".join(bazel_link_action))
 ninja_rich_commands = difftool.rich_command_info(" ".join(ninja_link_action))
 
 print("Bazel args:")
-print(bzl_rich_commands)
+print(" \\\n\t".join([bzl_rich_commands.tool] + bzl_rich_commands.args))
 print("Soong args:")
-print(ninja_rich_commands)
+print(" \\\n\t".join([ninja_rich_commands.tool] + ninja_rich_commands.args))
 
 bzl_only = bzl_rich_commands.compare(ninja_rich_commands)
 soong_only = ninja_rich_commands.compare(bzl_rich_commands)
@@ -118,3 +134,27 @@ print("In Bazel, not Soong:")
 print(bzl_only)
 print("In Soong, not Bazel:")
 print(soong_only)
+
+# %%
+bzl_paths, _ = commands.extract_paths_from_action_args(bazel_link_action)
+ninja_paths, _ = commands.extract_paths_from_action_args(ninja_link_action)
+unmatched_paths = []
+for p1, p2 in commands.match_paths(bzl_paths, ninja_paths).items():
+  if p2 is None:
+    unmatched_paths.append(p1)
+    continue
+  diff = difftool.file_differences(
+      pathlib.Path(p1).resolve(),
+      pathlib.Path(p2).resolve(),
+      level=difftool.DiffLevel.FINE,
+  )
+  for row in diff:
+    print(row)
+if unmatched_paths:
+  # Since the test for file paths looks for existing files, this matching won't
+  # work if the Soong artifacts don't exist.
+  print("Found some Bazel paths that didn't have a good match in Soong " +
+        "intermediates. Did you run `m`?")
+  print("Unmatched paths:")
+  for i in unmatched_paths:
+    print("\t" + i)
