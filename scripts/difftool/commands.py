@@ -15,6 +15,10 @@
 # limitations under the License."""
 """Helper functions and types for command processing for difftool."""
 
+import os
+import pathlib
+from typing import List
+
 
 class CommandInfo:
   """Contains information about an action commandline."""
@@ -165,3 +169,56 @@ def should_ignore_path_argument(arg):
   if len(arg) > 24 and "out/soong/.intermediates" == arg[:24]:
     return True
   return False
+
+
+def extract_paths_from_action_args(args: List[str]):
+  paths = []
+  other_args = []
+  for arg in args:
+    p = pathlib.Path(arg)
+    if p.is_file():
+      paths.append(p)
+    else:
+      other_args.append(arg)
+  return paths, other_args
+
+
+def sanitize_bazel_path(path: str):
+  if path[:3] == "lib":
+    path = path[3:]
+  path = path.replace("_bp2build_cc_library_static", "")
+  return pathlib.Path(path)
+
+
+def find_matching_path(path: pathlib.Path, other_paths: List[pathlib.Path]):
+  best = (0, None)
+  for op in other_paths:
+    common = os.path.commonpath([path, op])
+    similarity = len(common.split(os.sep)) if common else 0
+    if similarity > best[0]:
+      best = (similarity, op)
+  return best[1]
+
+
+def _reverse_path(p: pathlib.Path):
+  return os.path.join(*reversed(os.path.normpath(p).split(os.sep)))
+
+
+def _reverse_paths(paths: List[pathlib.Path]):
+  return [_reverse_path(p) for p in paths]
+
+
+def match_paths(bazel_paths: List[pathlib.Path],
+                soong_paths: List[pathlib.Path]):
+  reversed_bazel_paths = _reverse_paths(bazel_paths)
+  reversed_soong_paths = _reverse_paths(soong_paths)
+  closest_path = {p: (0, None) for p in reversed_bazel_paths}
+  for bp in reversed_bazel_paths:
+    bp_soong_name = sanitize_bazel_path(bp)
+    closest_path[bp] = find_matching_path(bp_soong_name, reversed_soong_paths)
+  matched_paths = {}
+  for path, match in closest_path.items():
+    p1 = _reverse_path(path)
+    p2 = _reverse_path(match) if match is not None else None
+    matched_paths[p1] = p2
+  return matched_paths
