@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44234617_ea61aa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-10-17T15:55:03Z",
+      "side": 1,
+      "message": "LGTM - but want to see presubmits _after_ the libc error is resolved.",
+      "revId": "093fd1cd855416f68ccf9f2e4cf30cdad33b5267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
