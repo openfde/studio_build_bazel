@@ -110,3 +110,17 @@ print("In Bazel, not Soong:")
 print(bzl_only)
 print("In Soong, not Bazel:")
 print(soong_only)
+
+# %%
+bzl_paths, _ = commands.extract_paths_from_action_args(bazel_link_action)
+ninja_paths, _ = commands.extract_paths_from_action_args(ninja_link_action)
+for p1, p2 in commands.match_paths(bzl_paths, ninja_paths).items():
+  if p2 is None:
+    print(f"NO MATCHING PATH FOR '{p1}'. DID YOU RUN m?")
+    continue
+  diff = difftool.file_differences(
+      pathlib.Path(p1).resolve(),
+      pathlib.Path(p2).resolve(),
+  )
+  for row in diff:
+    print(row)
