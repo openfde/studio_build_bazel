@@ -16,6 +16,9 @@
 """Helper functions and types for command processing for difftool."""
 
 import collections
+import csv
+import os
+import pathlib
 
 
 class CommandInfo:
@@ -200,3 +203,57 @@ def check_args(arg):
   if len(arg) > 24 and "out/soong/.intermediates" == arg[:24]:
     return True
   return False
+
+
+def extract_paths_from_action_args(args):
+  paths = []
+  other_args = []
+  for arg in args:
+    p = pathlib.Path(arg)
+    if p.is_file():
+      paths.append(p)
+    else:
+      other_args.append(arg)
+  return paths, other_args
+
+
+def sanitize_bazel_path(path):
+  if path[:3] == "lib":
+    path = path[3:]
+  path = path.replace("_bp2build_cc_library_static", "")
+  return path
+
+
+def find_matching_path(path, other_paths):
+  best = (0, None)
+  for op in other_paths:
+    # print(p1, p2)
+    common = os.path.commonpath([path, op])
+    similarity = len(common.split(os.sep)) if common else 0
+    # print(similarity, common)
+    if similarity > best[0]:
+      best = (similarity, op)
+  return best
+
+
+def match_paths(bazel_paths, soong_paths):
+  reversed_bazel_paths = [
+      os.path.join(*reversed(os.path.normpath(p).split(os.sep)))
+      for p in bazel_paths
+  ]
+  reversed_soong_paths = [
+      os.path.join(*reversed(os.path.normpath(p).split(os.sep)))
+      for p in soong_paths
+  ]
+  closest_path = {p: (0, None) for p in reversed_bazel_paths}
+  for bp in reversed_bazel_paths:
+    bp_soong_name = sanitize_bazel_path(bp)
+    closest_path[bp] = find_matching_path(bp_soong_name, reversed_soong_paths)
+  matched_paths = {}
+  for p, cp in closest_path.items():
+    if p != cp[1]:
+      p1 = os.path.join(*reversed(p.split(os.sep)))
+      p2 = os.path.join(
+          *reversed(cp[1].split(os.sep))) if cp[1] is not None else None
+      matched_paths[p1] = p2
+  return matched_paths
