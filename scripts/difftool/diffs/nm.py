@@ -14,6 +14,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License."""
 
+import argparse
 import pathlib
 import re
 import subprocess
@@ -28,16 +29,17 @@ class _Symbol:
     because the location of a symbol in one binary is not a useful
     difference from another binary.
     """
-    def __init__(self, name, addr, attr):
+    def __init__(self, name, addr, attr, size = None):
         self.name = name
         self._addr = addr
         self.attr = attr
+        self.size = size
     def __hash__(self):
         return (self.name + self.attr).__hash__()
     def __eq__(self, other):
-        return self.name == other.name and self.attr == other.attr
+        return self.name == other.name and self.attr == other.attr and self.size == other.size
     def __repr__(self):
-        return f"{self.name}{{{self.attr}}}"
+        return f"{self.name}{{{self.attr} - {self.size}}}"
 
 
 class NmSymbolDiff(Diff):
@@ -53,7 +55,9 @@ class NmSymbolDiff(Diff):
   column is an attribute associated with the symbol (see man nm for details),
   and the last column is the demangled symbol name.
   """
-  _nm_re = re.compile(r"^(\w+)?\s+([a-zA-Z])\s(\S+)$")
+  #_nm_re = re.compile(r"^(\w+)?\s+([a-zA-Z])\s(\S+)$")
+  _nm_re = re.compile(r"^(\w+)?\s+(\w+)?\s+([a-zA-Z])\s(\S+)$")
+  #TODO(update docstring to show size input)
 
   def __init__(self, tool: ExtractInfo, tool_name: str):
     self.tool = tool
@@ -64,14 +68,20 @@ class NmSymbolDiff(Diff):
       for line in nm_output:
           match = NmSymbolDiff._nm_re.match(line)
           if match:
-              symbols.add(_Symbol(match.group(3), match.group(1), match.group(2)))
+              symbols.add(_Symbol(match.group(4), match.group(2), match.group(3), match.group(2)))
       return symbols
 
   def diff(self, left_path: pathlib.Path, right_path: pathlib.Path) -> list[str]:
-    left_nm = subprocess.run(["nm", left_path], capture_output=True, encoding="utf-8").stdout.splitlines()
-    right_nm = subprocess.run(["nm", right_path], capture_output=True, encoding="utf-8").stdout.splitlines()
+    nm_args = ["-aS", "--special-syms", "--synthetic"]
+    left_nm = subprocess.run(["nm", *nm_args, left_path], capture_output=True, encoding="utf-8").stdout.splitlines()
+    right_nm = subprocess.run(["nm", *nm_args, right_path], capture_output=True, encoding="utf-8").stdout.splitlines()
     left_symbols = NmSymbolDiff._read_symbols(left_nm)
     right_symbols = NmSymbolDiff._read_symbols(right_nm)
+
+    #for l in left_symbols:
+    #    print(l.attr)
+
+    #return []
 
     left_only = []
     for s in left_symbols:
@@ -91,3 +101,17 @@ class NmSymbolDiff(Diff):
       errors.extend("\t" + str(s) for s in right_only)
 
     return errors
+
+def _external_tool(*args) -> ExtractInfo:
+  return lambda file: subprocess.run([*args, str(file)],
+                                     check=True, capture_output=True,
+                                     encoding="utf-8").stdout.splitlines()
+
+if __name__ == "__main__":
+  parser = argparse.ArgumentParser()
+  parser.add_argument("left")
+  parser.add_argument("right")
+  args = parser.parse_args()
+  diff = NmSymbolDiff(_external_tool("nm"), "symbol tables").diff(args.left, args.right)
+  for line in diff:
+      print(line)
