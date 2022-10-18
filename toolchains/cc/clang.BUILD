@@ -1,4 +1,8 @@
 load("@//build/bazel/toolchains/cc:cc_toolchain_config.bzl", "cc_tools")
+load(
+    "@//build/bazel/toolchains/cc:cc_toolchain_import.bzl",
+    "cc_toolchain_import",
+)
 
 package(default_visibility = ["@//build/bazel/toolchains/cc:__subpackages__"])
 
@@ -15,90 +19,68 @@ cc_tools(
     ],
     cxx = target_linux_x64 + "/bin/clang++",
     cxx_features = [
+        "no_implicit_libs",
         "supports_pic",
         "supports_start_end_lib",
         "supports_dynamic_linker",
     ],
     gcc = target_linux_x64 + "/bin/clang",
     gcc_features = [
+        "no_implicit_libs",
         "supports_pic",
         "supports_start_end_lib",
         "supports_dynamic_linker",
     ],
     ld = target_linux_x64 + "/bin/clang++",
     ld_features = [
-        "supports_pic",
-        "supports_start_end_lib",
-        "supports_dynamic_linker",
-        "shared_flag",
+        "force_pic_flags",
+        "libraries_to_link",
+        "library_search_directories",
+        "linker_param_file",
         "linkstamps",
+        "no_implicit_libs",
         "output_execpath_flags",
         "runtime_library_search_directories",
-        "library_search_directories",
-        "libraries_to_link",
-        "force_pic_flags",
-        "user_link_flags",
+        "shared_flag",
+        "static_link_cpp_runtimes",
         "strip_debug_symbols",
-        "linker_param_file",
+        "supports_dynamic_linker",
+        "supports_pic",
+        "supports_start_end_lib",
+        "user_link_flags",
     ],
     strip = target_linux_x64 + "/bin/llvm-strip",
-)
-
-filegroup(
-    name = "linux_x64_binaries",
-    srcs = glob(
+    tool_files = glob(
         [CLANG_LINUX_X64 + "/bin/*"],
         allow_empty = False,
     ),
 )
 
-filegroup(
-    name = "linux_x64_includes",
-    srcs = glob(
+cc_toolchain_import(
+    name = "linux_x64_libcxx",
+    hdrs = glob(
         [
-            CLANG_LINUX_X64 + "/lib64/clang/*/include/**",
             CLANG_LINUX_X64 + "/include/c++/v1/**",
         ],
         allow_empty = False,
     ),
-)
-
-filegroup(
-    name = "linux_x64_libs",
-    srcs = glob(
-        [
-            CLANG_LINUX_X64 + "/lib64/*",
-            CLANG_LINUX_X64 + "/lib64/clang/*/lib/linux/**",
-        ],
-        allow_empty = False,
-    ),
-)
-
-filegroup(
-    name = "linux_x64_include_paths",
-    srcs = glob(
-        [CLANG_LINUX_X64 + "/lib64/clang/*/include"],
-        allow_empty = False,
-        exclude_directories = 0,
-    ) + [CLANG_LINUX_X64 + "/include/c++/v1"],
-)
-
-filegroup(
-    name = "linux_x64_lib_paths",
-    srcs = glob(
-        [CLANG_LINUX_X64 + "/lib64/clang/*/lib/linux"],
-        allow_empty = False,
-        exclude_directories = 0,
-    ) + [target_linux_x64 + "/lib64"],
-)
-
-cc_library(
-    name = "linux_x64_runtime_libs",
-    srcs = glob(
-        [
-            CLANG_LINUX_X64 + "/lib64/*.so",
-            CLANG_LINUX_X64 + "/lib64/*.so.*",
-        ],
-    ),
-    visibility = ["//visibility:public"],
+    include_paths = [
+        target_linux_x64 + "/include/c++/v1",
+    ],
+    is_runtime_lib = True,
+    shared_libraries = [
+        target_linux_x64 + "/lib64/libc++.so",
+        target_linux_x64 + "/lib64/libc++.so.1",
+    ],
+    static_libraries = [
+        target_linux_x64 + "/lib64/libc++.a",
+    ],
+    deps = [
+        "@gcc_lib//:libc",
+        "@gcc_lib//:libgcc",
+        "@gcc_lib//:libgcc_s",
+        "@gcc_lib//:libm",
+        "@gcc_lib//:libpthread",
+        "@gcc_lib//:librt",
+    ],
 )
