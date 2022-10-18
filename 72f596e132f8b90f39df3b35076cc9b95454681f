@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aaa7bbf_1f423152",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T19:10:27Z",
+      "side": 1,
+      "message": "nit: maybe we could run soong_ui.bash instead of having to source build/envsetup.sh (which would also mean we won\u0027t need shell\u003dTrue)",
+      "revId": "72f596e132f8b90f39df3b35076cc9b95454681f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73f3036_d2a80c54",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T19:10:27Z",
+      "side": 1,
+      "message": "isn\u0027t this simply `startsWith()`?",
+      "revId": "72f596e132f8b90f39df3b35076cc9b95454681f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
