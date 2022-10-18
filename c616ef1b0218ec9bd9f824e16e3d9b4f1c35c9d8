@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3479086d_15ce55c6",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T18:53:44Z",
+      "side": 1,
+      "message": "nit: maybe gather all such p2s and print at the end",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b593fb7_73642526",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T18:53:44Z",
+      "side": 1,
+      "message": "nit: prefer built-in `list`\nhttps://docs.python.org/3/whatsnew/3.9.html#type-hinting-generics-in-standard-collections",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9e1eba_613c8c9f",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T18:53:44Z",
+      "side": 1,
+      "message": "nit: Prefer explicit return types as self-documentation?",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feab4afb_0a5458bc",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T18:53:44Z",
+      "side": 1,
+      "message": "nit: I have to admit I don\u0027t fully understand the best-match paths, but there\u0027s a guarantee that no two paths match equally? e.g. for path \u003d a/b/c and other_paths \u003d [x/b/c, y/b/c], wouldn\u0027t both match \"equally\"?",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ab0e21_8884139b",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-18T18:53:44Z",
+      "side": 1,
+      "message": "nit: why reverse and then reverse, as the intermediaries aren\u0027t really \"Path\"s in a sense? maybe they should simply be `list[string]` or if you prefer `NewType`",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
