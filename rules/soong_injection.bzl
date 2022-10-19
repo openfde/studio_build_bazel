@@ -26,6 +26,7 @@ def _impl(rctx):
     rctx.symlink(soong_injection_dir + "/product_config", "product_config")
     rctx.symlink(soong_injection_dir + "/api_levels", "api_levels")
     rctx.symlink(soong_injection_dir + "/metrics", "metrics")
+    rctx.symlink(soong_injection_dir + "/build", "build")
 
 soong_injection_repository = repository_rule(
     implementation = _impl,
