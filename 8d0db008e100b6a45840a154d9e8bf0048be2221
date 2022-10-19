@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d3b244_01904af7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "Working on the test.",
+      "parentUuid": "14c9a76a_aa6b4e09",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af5c24fa_0b64466a",
@@ -59,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdac8df3_84d6f3f7",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "The dummy target is used as default value for some apex_aab attributes.",
+      "parentUuid": "af5c24fa_0b64466a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e66026c_e2e755c9",
@@ -72,6 +114,30 @@
       "writtenOn": "2022-10-12T09:36:59Z",
       "side": 1,
       "message": "When does this conditional trigger?",
+      "range": {
+        "startLine": 207,
+        "startChar": 7,
+        "endLine": 207,
+        "endChar": 48
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e997ef91_1b7def68",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "This is needed when dev_sign_bundle calls other python scripts with shebang line: #!/usr/bin/env python3",
+      "parentUuid": "6e66026c_e2e755c9",
       "range": {
         "startLine": 207,
         "startChar": 7,
@@ -117,6 +183,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc13b94_5d348127",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "That is actually what I didn\u0027t want to do. Since dev_sign_bundle lists all .aab files in the directory, even we now know there is only one .aab file, in case we later might introduce some intermediate files with .aab as extension name I would like to make the interface clear when invoking the command without this assumption and to make the future changes surprise free. I made it a symlink to save some copy time.",
+      "parentUuid": "cb99396f_622df9bf",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39ad8c33_d7b3e5ad",
@@ -130,6 +214,30 @@
       "writtenOn": "2022-10-12T09:36:59Z",
       "side": 1,
       "message": "Consider moving these ANDROID_HOST_OUT directory construction actions into a separate function, and have that return the value of ANDROID_HOST_OUT.",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 5
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c54667d_0a4e4ae8",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "Since debugfs_static, signapk_jar etc need to be included below in tools, it might be better to list them here, otherwise the function will need to return all these tools\u0027 path and the ANDROID_HOST_OUT.",
+      "parentUuid": "39ad8c33_d7b3e5ad",
       "range": {
         "startLine": 236,
         "startChar": 4,
@@ -157,6 +265,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3948bacd_4306cb5b",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c24b47_d495b204",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "692bcd86_af4cfefc",
@@ -174,6 +300,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c40e66_cecfe4d9",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "This follows the style used in other actions, no sure which one is better, but both should just work.",
+      "parentUuid": "692bcd86_af4cfefc",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad26b12b_1819fb71",
@@ -187,6 +331,24 @@
       "writtenOn": "2022-10-11T22:48:37Z",
       "side": 1,
       "message": "nit: Put every entry in this list on it\u0027s own line.",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3f39fd_bad248a5",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad26b12b_1819fb71",
       "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -237,6 +399,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e7e298_184cf6cc",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "The callee might be 2~3 tiers deep in the call hierachy, for which we have to use ANDROID_HOST_OUT.",
+      "parentUuid": "daf42a24_9572a427",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 86
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1827463_c7891d58",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "File.path returns string and File.dirname returns string too.",
+      "parentUuid": "f6a160c1_16256969",
+      "range": {
+        "startLine": 301,
+        "startChar": 32,
+        "endLine": 301,
+        "endChar": 59
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e0142b_1c6d9848",
@@ -260,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07520047_597e3ce7",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "That is like my initial implementation which checks if the thread number is 1 then don\u0027t use thread pool. But later I added BAZEL_MODE to control if ANDROID_HOST_OUT should be included when running other tools in common.py, I just changed that implementation to check BAZEL_MODE too to make the logic explicitly Bazel related.",
+      "parentUuid": "87e0142b_1c6d9848",
+      "range": {
+        "startLine": 302,
+        "startChar": 12,
+        "endLine": 302,
+        "endChar": 33
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ed000b9_72cb3df0",
@@ -273,6 +507,30 @@
       "writtenOn": "2022-10-12T09:36:59Z",
       "side": 1,
       "message": "Any thoughts about just calling _sign_bundle everytime (and open sourcing dev_sign_bundle) and producing the .apks, cert_info_file alongside the .aab file and avoid this branch check?\n\nThe branch is also fragile because this code can run anywhere.",
+      "range": {
+        "startLine": 352,
+        "startChar": 4,
+        "endLine": 352,
+        "endChar": 27
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61006e99_d9ee25c4",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "So far we are not going to open source dev_sign_bunle, so this check is necessary. \n\nI changed the logic to check both branch and module names since signing modules without corresponding keys/certs will fail.",
+      "parentUuid": "9ed000b9_72cb3df0",
       "range": {
         "startLine": 352,
         "startChar": 4,
@@ -318,6 +576,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd81cb8_afaf3bb3",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "It will not fail with the latest changes.",
+      "parentUuid": "182d1b28_7debab0e",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898fecb3_9db691e6",
@@ -341,6 +617,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48648c8_0d21a4ef",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "It is not allowed by Bazel.",
+      "parentUuid": "898fecb3_9db691e6",
+      "range": {
+        "startLine": 431,
+        "startChar": 23,
+        "endLine": 431,
+        "endChar": 66
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e4a6ef_7a606c14",
@@ -354,6 +654,30 @@
       "writtenOn": "2022-10-12T09:36:59Z",
       "side": 1,
       "message": "Should these tools just be added to apex_toolchain to group them together?",
+      "range": {
+        "startLine": 403,
+        "startChar": 7,
+        "endLine": 432,
+        "endChar": 10
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cb1af9_a0077208",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "Not sure, I can move to the toolchain if necessary. So far these are added here to make dev_sign_bundle work properly, we might not see they are used on apexes.",
+      "parentUuid": "e4e4a6ef_7a606c14",
       "range": {
         "startLine": 403,
         "startChar": 7,
@@ -395,6 +719,24 @@
       "side": 1,
       "message": "+1 these cannot be hardcoded on the rule definition. apex_aab has access to these via ApexInfo from the apex dep.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex.bzl;l\u003d38-39;drc\u003dd75a3638e0869d0a928b5b7437cd8605eaefbfce",
       "parentUuid": "c62ba842_80674e2b",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8137ca3_27214fc8",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-19T01:28:27Z",
+      "side": 1,
+      "message": "These have been handled in the latest change.",
+      "parentUuid": "2b377e6e_909d5771",
       "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
