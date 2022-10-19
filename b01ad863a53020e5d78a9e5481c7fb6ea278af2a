@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95a9051_37c607aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "I might vaguely grok all the stuff going on here, let me know if anything I said doesn\u0027t make sense",
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da57937_8edd2c22",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "why return [] if \u0027this\u0027 is None?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ccccc48_ad4c18a4",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "allow_files \u003d [\u0027.h\u0027] if we only want to allow \u0027.h\u0027 header files\n\nhttps://bazel.build/rules/lib/attr#label_list",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f183aea_c8a19929",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "Should we make this mandatory if hdrs is set? And avoid trying to come up with the paths automagically?",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c159db8e_9908caef",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "nit: is_runtime_lib, I think using \u0027runtime\u0027 by itself is too ambiguous. If true, the libraries are consumed by the appropriate *_runtime_lib attribute for cc_toolchain",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 62
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39e4fe0_6ee4bc36",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "IIUC I think a more direct explanation might be: Creates the runtime library for dynamically linked libraries, matching the dynamic_runtime_lib attribute of a cc_toolchain.\n\nThe static_runtime should have a similar explanation, matching static_runtime_lib",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 83
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dacfd58f_5f570afe",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "DefaultInfo",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcfdd694_975bc6b1",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "optional: the _runtime_impl for dynamic and static are almost the same. Would it make sense to use the same implementation with a private attribute like is_dynamic? \n\nhttps://bazel.build/extending/rules?hl\u003den#private_attributes_and_implicit_dependencies",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a381aa_49977b1a",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-19T22:59:48Z",
+      "side": 1,
+      "message": "DefaultInfo",
+      "range": {
+        "startLine": 225,
+        "startChar": 20,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
