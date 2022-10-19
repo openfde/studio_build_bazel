@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02db43b6_eb6e2552",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-19T13:02:08Z",
+      "side": 1,
+      "message": "(unresolving)",
+      "parentUuid": "31d3b244_01904af7",
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af5c24fa_0b64466a",
         "filename": "rules/apex/BUILD",
         "patchSetId": 1
@@ -91,6 +109,30 @@
       "side": 1,
       "message": "The dummy target is used as default value for some apex_aab attributes.",
       "parentUuid": "af5c24fa_0b64466a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219558fd_7452dfae",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-19T13:02:08Z",
+      "side": 1,
+      "message": "It\u0027s not best practice to make targets more visible then necessary, so in this case set the visibility on the dummy targets only, and not the whole package.",
+      "parentUuid": "cdac8df3_84d6f3f7",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -449,6 +491,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf96d189_e1895268",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-19T13:02:08Z",
+      "side": 1,
+      "message": "nit: skylib\u0027s paths.dirname works on strings.",
+      "parentUuid": "d1827463_c7891d58",
+      "range": {
+        "startLine": 301,
+        "startChar": 32,
+        "endLine": 301,
+        "endChar": 59
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87e0142b_1c6d9848",
         "filename": "rules/apex/apex_aab.bzl",
         "patchSetId": 1
@@ -484,6 +550,30 @@
       "side": 1,
       "message": "That is like my initial implementation which checks if the thread number is 1 then don\u0027t use thread pool. But later I added BAZEL_MODE to control if ANDROID_HOST_OUT should be included when running other tools in common.py, I just changed that implementation to check BAZEL_MODE too to make the logic explicitly Bazel related.",
       "parentUuid": "87e0142b_1c6d9848",
+      "range": {
+        "startLine": 302,
+        "startChar": 12,
+        "endLine": 302,
+        "endChar": 33
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf8f1ee_57f44218",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-19T13:02:08Z",
+      "side": 1,
+      "message": "Isn\u0027t checking the thread count extra work? I don\u0027t think we need to special case the signing script with BAZEL_MODE -- just make it skip the process pool setup step if there\u0027s only 1 aab so the script works in the bazel sandbox, and then you can remove this BAZEL_MODE var altogether. (also see Cole\u0027s comment on the internal CL)",
+      "parentUuid": "07520047_597e3ce7",
       "range": {
         "startLine": 302,
         "startChar": 12,
