@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000030869091",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2260847?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "06a3591c_027eb67b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "                  \"static_libraries will be used. If none, nothing will be linked.\\n\" +\n                  \"\\n\" +\n                  \"When is_runtime is True, libraries will be passed to cc_toolchain \" +\n                  \"as \u0027dynamic_runtime_lib\u0027, which places them in the runpath. Empty\" +\n                  \"list will be ignored (treated same as none).\",\n"
+            },
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 156,
+                "endChar": 0
+              },
+              "replacement": "                  \"shared_libraries will be used. If none, nothing will be linked.\\n\" +\n                  \"\\n\" +\n                  \"When is_runtime is True, libraries will be passed to cc_toolchain \" +\n                  \"as \u0027static_runtime_lib\u0027 (requires all libs to be static). Empty\" +\n                  \"list will be ignored (treated same as none).\",\n"
+            },
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 165,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "                  \"\\n\" +\n                  \"Used in conjunction with shared_libraries and \" +\n                  \"static_libraries to pass values to cc_toolchain via the \" +\n                  \"cc_toolchain_(dynamic|static)_runtime rules.\\n\" +\n                  \"\\n\" +\n                  \"Set this to False if the libs will come from the host \" +\n                  \"(e.g. glibc), and to True otherwise.\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2d6aa96c_b6a94434",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-19T00:50:46Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/cc_toolchain_import.bzl` to format the file, or apply the suggested fix.",
+      "revId": "8f649b0d42a69241b2c0f8fac8449dda82205c54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
