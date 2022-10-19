@@ -86,20 +86,16 @@ def _create_file_mapping(ctx):
             for lib_file in apex_cc_info.transitive_shared_libs.to_list():
                 add_file_mapping(paths.join(directory, lib_file.basename), lib_file)
 
-    # Ensure the split attribute dicts are non-empty
-    native_shared_libs_32 = dicts.add({"x86": [], "arm": []}, ctx.split_attr.native_shared_libs_32)
-    native_shared_libs_64 = dicts.add({"x86_64": [], "arm64": []}, ctx.split_attr.native_shared_libs_64)
-
     if platforms.is_target_x86(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["x86"])
+        _add_lib_files("lib", ctx.attr.native_shared_libs_32)
     elif platforms.is_target_x86_64(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["x86"])
-        _add_lib_files("lib64", native_shared_libs_64["x86_64"])
+        _add_lib_files("lib", ctx.attr.native_shared_libs_32)
+        _add_lib_files("lib64", ctx.attr.native_shared_libs_64)
     elif platforms.is_target_arm(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["arm"])
+        _add_lib_files("lib", ctx.attr.native_shared_libs_32)
     elif platforms.is_target_arm64(ctx.attr._platform_utils):
-        _add_lib_files("lib", native_shared_libs_32["arm"])
-        _add_lib_files("lib64", native_shared_libs_64["arm64"])
+        _add_lib_files("lib", ctx.attr.native_shared_libs_32)
+        _add_lib_files("lib64", ctx.attr.native_shared_libs_64)
 
     backing_libs = []
     for lib in file_mapping.values():

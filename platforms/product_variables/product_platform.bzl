@@ -163,6 +163,11 @@ def _determine_target_arches_from_config(config):
     arch_variant = config.get("DeviceArchVariant")
     cpu_variant = config.get("DeviceCpuVariant")
 
+    if _is_variant_default(arch, arch_variant):
+        arch_variant = ""
+    if _is_variant_default(arch, cpu_variant):
+        cpu_variant = ""
+
     if not arch:
         # TODO(b/258839711): determine how to better id whether a config is actually host only or we're just missing the target config
         if "DeviceArch" in config:
@@ -180,6 +185,11 @@ def _determine_target_arches_from_config(config):
     arch_variant = config.get("DeviceSecondaryArchVariant")
     cpu_variant = config.get("DeviceSecondaryCpuVariant")
 
+    if _is_variant_default(arch, arch_variant):
+        arch_variant = ""
+    if _is_variant_default(arch, cpu_variant):
+        cpu_variant = ""
+
     if arch:
         arches.append(struct(
             arch = arch,
@@ -187,3 +197,5 @@ def _determine_target_arches_from_config(config):
             cpu_variant = cpu_variant,
         ))
     return arches
+
+determine_target_arches_from_config = _determine_target_arches_from_config
