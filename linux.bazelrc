@@ -1,6 +1,5 @@
 import %workspace%/build/bazel/common.bazelrc
-
-build --host_platform //build/bazel/platforms:linux_x86_64
+import %workspace%/build/bazel/product_config/generated/linux.bazelrc
 
 build --sandbox_tmpfs_path=/tmp/
 
