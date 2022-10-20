@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea72deb9_9f0eb217",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "The reason is below:\n\nWe want the static / shared libraries to default to each other, so if only shared_libraries is set, they will be linked regardless of the link mode and vice versa. This is done by checking for the default value \"[]\".\n\nBut some libraries only applies in one link mode - e.g. libgcc_s.so is linked only if glibc is linked dynamically (it doesn\u0027t have a static version at all). So we use \"None\" as a special case to distinguish from the \"unset\" case, indicating that it shouldn\u0027t be linked at all.\n\nOf course, since we\u0027re always linking glibc dynamically, this case doesn\u0027t apply. So I\u0027m fine deleting this special case. I can also do the alternative: default to None and use [] for the special case, if you feel it\u0027s better.",
+      "parentUuid": "6da57937_8edd2c22",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ccccc48_ad4c18a4",
         "filename": "toolchains/cc/cc_toolchain_import.bzl",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-19T22:59:48Z",
       "side": 1,
       "message": "allow_files \u003d [\u0027.h\u0027] if we only want to allow \u0027.h\u0027 header files\n\nhttps://bazel.build/rules/lib/attr#label_list",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c55fbdf_5b923371",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "It sounds a bit like an anti-pattern, but many of the headers from clang does not have an extension...",
+      "parentUuid": "5ccccc48_ad4c18a4",
       "range": {
         "startLine": 131,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4384c6_c11d1d8f",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f183aea_c8a19929",
+      "range": {
+        "startLine": 133,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c159db8e_9908caef",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-19T22:59:48Z",
       "side": 1,
       "message": "nit: is_runtime_lib, I think using \u0027runtime\u0027 by itself is too ambiguous. If true, the libraries are consumed by the appropriate *_runtime_lib attribute for cc_toolchain",
+      "range": {
+        "startLine": 163,
+        "startChar": 8,
+        "endLine": 164,
+        "endChar": 62
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b87801f_196b9c00",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c159db8e_9908caef",
       "range": {
         "startLine": 163,
         "startChar": 8,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f0f022_a4218b16",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39e4fe0_6ee4bc36",
+      "range": {
+        "startLine": 201,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 83
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298243f3_26f7e36c",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dacfd58f_5f570afe",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcfdd694_975bc6b1",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc972022_aaa09bf4",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "SG! Done.",
+      "parentUuid": "dcfdd694_975bc6b1",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a381aa_49977b1a",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-10-19T22:59:48Z",
       "side": 1,
       "message": "DefaultInfo",
+      "range": {
+        "startLine": 225,
+        "startChar": 20,
+        "endLine": 225,
+        "endChar": 31
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b827947c_d7610288",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-10-20T01:56:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0a381aa_49977b1a",
       "range": {
         "startLine": 225,
         "startChar": 20,
