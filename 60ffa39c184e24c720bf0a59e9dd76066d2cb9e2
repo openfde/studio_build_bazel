@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7863ab4d_5bfb4e5b",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T23:59:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that be gathered when the aspect is visiting the direct rdep of a license?",
+      "parentUuid": "52e13159_3546e9f4",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79d08a84_4d2e1d31",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
