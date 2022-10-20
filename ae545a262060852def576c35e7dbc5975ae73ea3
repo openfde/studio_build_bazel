@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18596b49_6e99c2d8",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T23:25:48Z",
+      "side": 1,
+      "message": "Would this unintentionally cause builds to be arm-based when they\u0027re not intended to, or should we instead add provisions to support DeviceArch \u003d None? \n\nOr in other words, is this a safe default?",
+      "range": {
+        "startLine": 111,
+        "startChar": 15,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "ae545a262060852def576c35e7dbc5975ae73ea3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
