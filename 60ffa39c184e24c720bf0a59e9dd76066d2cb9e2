@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ad4b48_ebde5b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Thanks Sasha. I\u0027m also adding Tony to take a look since he\u0027s driving this across Google, hope that\u0027s ok!",
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe91738_100ac4bd",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "How do we know that the contents of this file is compliant/correct and will stay that way?\n\nSuggestion: golden tests for the sample APEX in //build/bazel/examples/apex, and maybe even for the real tzdata/adbd apex, as well as rule analysis tests in this package.",
+      "range": {
+        "startLine": 292,
+        "startChar": 19,
+        "endLine": 292,
+        "endChar": 30
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b47f54_1c03f4e9",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Am I understanding right that all this tool does is to convert the JSON into an HTML file?\n\nDo we really need an entire new tool that has its own build/release process? Can we all of it in Starlark and cut a toolchain dependency?",
+      "range": {
+        "startLine": 290,
+        "startChar": 3,
+        "endLine": 296,
+        "endChar": 5
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49375ed1_c4ceae70",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Apply `gather_licenses_aspect` on the attributes (`native_shared_libs`, `binaries`, `prebuilts`) that contribute to the payload, which therefore require licenses. If you do this, then there\u0027s no need for the roundabout deps property for an apex depending on apex.\n\nTo paraphrase, currently you\u0027re doing:\n\n`apex.read_licenses(gather_licenses(other_apex.*))`\n\nInstead, do this:\n\n```\napex.read_licenses(\n   gather_licenses(this.prebuilts) + \n   gather_licenses(this.native_shared_libs_32) + ...))\n```\n\nThe `_generate_notices` function in the apex implementation can then iterate over all of the license-contributing label-typed attributes to read their LicensesInfo.",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ff8f7a_bd2178f5",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8b1881_325c29fb",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Presumably we want to return early if the current target is a license target? i.e. no need to apply the aspect impl on a license target, but only rdeps of licenses.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d08a84_4d2e1d31",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Also add `provides \u003d [LicensesInfo]`.",
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

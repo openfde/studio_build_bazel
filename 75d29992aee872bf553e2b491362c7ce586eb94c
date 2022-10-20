@@ -16,6 +16,24 @@
       "message": "Collecting license info is somewhat ugly, but I could not figure out the way to avoid introducing apex_for_license rule. Please note that this is work in progress, at the moment NOTICES.html.gz contains just the collected licenses (the companion aog/2262508 implements the generator to convert this licenses data into the real notices file).",
       "revId": "75d29992aee872bf553e2b491362c7ce586eb94c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5a838d_f851f381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-20T14:18:55Z",
+      "side": 1,
+      "message": "Yeah, the apex-on-apex approach to applying an aspect is not correct.\n\nI\u0027m leaving higher level design/architecture comments, will leave a detailed feedback later.",
+      "parentUuid": "6bba27f4_9cff6b0b",
+      "revId": "75d29992aee872bf553e2b491362c7ce586eb94c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
