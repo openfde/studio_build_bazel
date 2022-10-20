@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bba27f4_9cff6b0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-10-20T03:22:32Z",
+      "side": 1,
+      "message": "Collecting license info is somewhat ugly, but I could not figure out the way to avoid introducing apex_for_license rule. Please note that this is work in progress, at the moment NOTICES.html.gz contains just the collected licenses (the companion aog/2262508 implements the generator to convert this licenses data into the real notices file).",
+      "revId": "75d29992aee872bf553e2b491362c7ce586eb94c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
