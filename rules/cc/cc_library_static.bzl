@@ -22,6 +22,7 @@ load(
     "system_dynamic_deps_defaults",
 )
 load(":stl.bzl", "stl_info_from_attr")
+load(":clang_tidy.bzl", "clang_tidy")
 load("@bazel_skylib//lib:collections.bzl", "collections")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("//build/bazel/product_variables:constants.bzl", "constants")
@@ -69,7 +70,10 @@ def cc_library_static(
         data = [],
         sdk_version = "",
         min_sdk_version = "",
-        tags = []):
+        tags = [],
+        tidy = True,
+        tidy_checks = None,
+        tidy_checks_as_errors = None):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
@@ -188,6 +192,41 @@ def cc_library_static(
         tags = ["manual"],
         **common_attrs
     )
+
+    if tidy:
+        clang_tidy_ext = "_clang_tidy"
+        clang_tidy(
+            name = cpp_name + clang_tidy_ext,
+            toolchain_features = toolchain_features,
+            srcs = srcs,
+            hdrs = hdrs,
+            deps = [locals_name, exports_name],
+            flags = copts + cppflags,
+            language = "c++",
+            tidy_checks = tidy_checks,
+            tidy_checks_as_errors = tidy_checks_as_errors,
+            toolchains = ["//build/bazel/platforms:android_target_product_vars"],
+        )
+        clang_tidy(
+            name = c_name + clang_tidy_ext,
+            toolchain_features = toolchain_features,
+            deps = [locals_name, exports_name],
+            flags = copts + conlyflags,
+            language = "c",
+            tidy_checks = tidy_checks,
+            tidy_checks_as_errors = tidy_checks_as_errors,
+            toolchains = ["//build/bazel/platforms:android_target_product_vars"],
+        )
+        clang_tidy(
+            name = asm_name + clang_tidy_ext,
+            toolchain_features = toolchain_features,
+            deps = [locals_name, exports_name],
+            flags = asflags,
+            language = "asm",
+            tidy_checks = tidy_checks,
+            tidy_checks_as_errors = tidy_checks_as_errors,
+            toolchains = ["//build/bazel/platforms:android_target_product_vars"],
+        )
 
     # Root target to handle combining of the providers of the language-specific targets.
     _cc_library_combiner(
