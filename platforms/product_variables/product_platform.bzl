@@ -105,6 +105,11 @@ def product_variable_config(name, product_config_vars):
 
     os = "android"
 
+    if not arch:
+        # Some products like "ndk" and some internal phones don't specify the arch,
+        # default to android_arm in this case.
+        arch = "arm"
+
     native.alias(
         name = name,
         actual = "{os}_{arch}{variant}".format(os = os, arch = arch, variant = _variant_name(arch, arch_variant, cpu_variant)),
