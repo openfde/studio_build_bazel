@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000030946153",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2260847?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "120417eb_ed631194",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "            default \u003d True,\n"
+            },
+            {
+              "path": "toolchains/cc/cc_toolchain_import.bzl",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "            default \u003d False,\n        ),\n    },\n)\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7012fedb_3f6f0530",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-20T01:56:14Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/cc_toolchain_import.bzl` to format the file, or apply the suggested fix.",
+      "revId": "1e6383d9f4e95a8e1577b01bd9eea93e29a0237d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
