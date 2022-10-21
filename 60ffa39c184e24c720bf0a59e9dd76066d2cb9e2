@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54656c9b_731da32e",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-10-21T23:11:47Z",
+      "side": 1,
+      "message": "I tried, but that does not work -- when I try to build the list of deps, it tells me that native_shared_libs_64 is not iterable:\n```\nFile \"out/soong/workspace/build/bazel/rules/apex/apex.bzl\", line 697, column 24, in apex\n\t\tlicense_deps.extend(native_shared_libs_64)\nError in extend: type \u0027select\u0027 is not iterable",
+      "parentUuid": "ddc23719_3a037946",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ff8f7a_bd2178f5",
