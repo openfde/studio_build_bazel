@@ -299,7 +299,9 @@ def _handle_user_input() -> UserInput:
         return matches
     raise argparse.ArgumentError(
         argument=None,
-        message=f'Invalid input, expected {min} <= {input_str} <= {max}')
+        message=f'Invalid input: {input_str} '
+                f'expected an index <= {len(get_cujgroups())} '
+                'or a substring that matches a CUJ')
 
   p = argparse.ArgumentParser(
       formatter_class=argparse.RawTextHelpFormatter,
@@ -514,7 +516,7 @@ def main():
             f'{cujgroup.description} {cujstep.description}',
             run_number)
         if not user_input.all_metrics:
-          perf = {k: v for k, v in perf if k in IMPORTANT_METRICS}
+          perf = {k: v for k, v in enumerate(perf) if k in IMPORTANT_METRICS}
         if clean:
           info['build_type'] = 'CLEAN ' + info['build_type']
           clean = False  # we don't clean subsequently

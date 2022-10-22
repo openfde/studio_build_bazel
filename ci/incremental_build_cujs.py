@@ -175,7 +175,7 @@ def get_cujgroups() -> list[CujGroup]:
   package_dir = 'bionic/libc'
   dir_without_subpackage = 'bionic/libc/bionic'
   return [
-      CujGroup('initial build', [CujStep('no-op', lambda: None)]),
+      CujGroup('no-op', [CujStep('no-op', lambda: None)]),
 
       CujGroup('globbed bionic/libc/tzcode/asctime.c',
                [touch('bionic/libc/tzcode/asctime.c')]),
