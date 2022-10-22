@@ -299,7 +299,9 @@ def _handle_user_input() -> UserInput:
         return matches
     raise argparse.ArgumentError(
         argument=None,
-        message=f'Invalid input, expected {min} <= {input_str} <= {max}')
+        message=f'Invalid input: {input_str} '
+                f'expected an index <= {len(get_cujgroups())} '
+                'or a substring that matches a CUJ')
 
   p = argparse.ArgumentParser(
       formatter_class=argparse.RawTextHelpFormatter,
