@@ -299,7 +299,9 @@ def _handle_user_input() -> UserInput:
         return matches
     raise argparse.ArgumentError(
         argument=None,
-        message=f'Invalid input, expected {min} <= {input_str} <= {max}')
+        message=f'Invalid input: {input_str} '
+                f'expected an index <= {len(get_cujgroups())} '
+                'or a substring that matches a CUJ')
 
   p = argparse.ArgumentParser(
       formatter_class=argparse.RawTextHelpFormatter,
@@ -326,7 +328,7 @@ def _handle_user_input() -> UserInput:
                       'Defaults to %(default)d\n'
                       'TIP: Repetitions should ideally be null builds.')
   p.add_argument('--all-metrics', default=False, action='store_true',
-                 help=f'gather all metrics in {SUMMARY_CSV} instead of just'
+                 help=f'gather all metrics in {SUMMARY_CSV} instead of just: '
                       f'{", ".join(IMPORTANT_METRICS)}')
   log_levels = dict(getattr(logging, '_levelToName')).values()
   p.add_argument('-v', '--verbosity', choices=log_levels, default='INFO',
@@ -514,7 +516,7 @@ def main():
             f'{cujgroup.description} {cujstep.description}',
             run_number)
         if not user_input.all_metrics:
-          perf = {k: v for k, v in perf if k in IMPORTANT_METRICS}
+          perf = {k: v for k, v in enumerate(perf) if k in IMPORTANT_METRICS}
         if clean:
           info['build_type'] = 'CLEAN ' + info['build_type']
           clean = False  # we don't clean subsequently
