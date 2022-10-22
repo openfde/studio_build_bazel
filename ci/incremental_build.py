@@ -510,6 +510,10 @@ def _get_cujs() -> list[Cuj]:
       touch_delete_create(
           f'existing globbed file in {globbed_dir=}',
           f'{globbed_dir}/Foo.java'),
+
+      Cuj('touch stdio.cpp', [touch('bionic/libc/stdio/stdio.cpp')]),
+      Cuj('touch adbd', [touch('packages/modules/adb/daemon/main.cpp')]),
+      Cuj('touch View.java', [touch('frameworks/base/core/java/android/view/View.java')]),
   ]
 
 
