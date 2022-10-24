@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7f9cd0_6070e18a",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-24T19:01:08Z",
+      "side": 1,
+      "message": "`[]` is falsy in Python, so this should still skip evaluating the `if` block. I wasn\u0027t sure how Python/Starlark style recommends to write this.",
+      "parentUuid": "2ebec197_c3a04dde",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265e1080_a2d69d3b",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8490f562_8dfbcfaf",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-24T19:01:08Z",
+      "side": 1,
+      "message": "Oh thanks for noticing this! Apparently because `features` is part of [all build rules](https://bazel.build/reference/be/common-definitions#:~:text\u003dfrom%20the%20target.-,features,-List%20of%20feature) and I incorrectly passed the attribute in `cc_library_static.bzl` as `features`, this still functioned properly.\n\nHmm, definitely seems a bit fragile. I\u0027m not allowed to explicitly overload the `features` attribute, but we don\u0027t want a user to pass arguments to `features` instead of `toolchain_features` by mistake.\n\nMaybe I will have it `fail` if `features` are passed. That way people will only use the correct `toolchain_features` attribute, and if we need to use the `features` attribute in the future, we can always re-enable it.\n\nI\u0027d rather do that than just implicitly overload the `features` attribute and put us in a situation where we need to use the `features` attribute but cannot because it is already in use in a different context.",
+      "parentUuid": "265e1080_a2d69d3b",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb01ae69_823a13b6",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-24T16:27:52Z",
       "side": 1,
       "message": "Can we add a little comment to elaboration on this partitioning (e.g. `f[1:]` etc.)",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e617e0f7_06c80da1",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-24T19:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb01ae69_823a13b6",
       "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
