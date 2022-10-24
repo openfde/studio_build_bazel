@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b16b79_7080ff59",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-24T20:48:14Z",
+      "side": 1,
+      "message": "\u003e File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.\n\nPlease fix.",
+      "parentUuid": "dead7e36_2db28d5a",
+      "revId": "93b26b90c4c2b879e048d61f76be165c3ecdd2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
