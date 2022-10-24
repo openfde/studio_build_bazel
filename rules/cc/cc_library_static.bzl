@@ -73,7 +73,8 @@ def cc_library_static(
         tags = [],
         tidy = True,
         tidy_checks = None,
-        tidy_checks_as_errors = None):
+        tidy_checks_as_errors = None,
+        tidy_flags = None):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
@@ -205,6 +206,7 @@ def cc_library_static(
             language = "c++",
             tidy_checks = tidy_checks,
             tidy_checks_as_errors = tidy_checks_as_errors,
+            tidy_flags = tidy_flags,
             toolchains = ["//build/bazel/platforms:android_target_product_vars"],
         )
         clang_tidy(
@@ -215,6 +217,7 @@ def cc_library_static(
             language = "c",
             tidy_checks = tidy_checks,
             tidy_checks_as_errors = tidy_checks_as_errors,
+            tidy_flags = tidy_flags,
             toolchains = ["//build/bazel/platforms:android_target_product_vars"],
         )
         clang_tidy(
@@ -225,6 +228,7 @@ def cc_library_static(
             language = "asm",
             tidy_checks = tidy_checks,
             tidy_checks_as_errors = tidy_checks_as_errors,
+            tidy_flags = tidy_flags,
             toolchains = ["//build/bazel/platforms:android_target_product_vars"],
         )
 
