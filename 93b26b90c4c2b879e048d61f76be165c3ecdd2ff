@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031198052",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2268407?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ce791b6d_49fa4622",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 69,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "        \"-Xclang\",\n        \"-analyzer-config\",\n        \"-Xclang\",\n        \"c++-temp-dtor-inlining\u003dfalse\",\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 72,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "    return tidy_flags + [\"-extra-arg-before\u003d\" + f for f in extra_arg_flags]\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dead7e36_2db28d5a",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-24T20:47:41Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "93b26b90c4c2b879e048d61f76be165c3ecdd2ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
