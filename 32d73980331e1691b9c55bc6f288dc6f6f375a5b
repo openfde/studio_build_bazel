@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6511573_99c4fd80",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-24T20:56:22Z",
+      "side": 1,
+      "message": "Given that this is effectively part of our cc rules, using `features` as you would with any other cc rule would be appropriate and preferred to creating a new attribute name",
+      "parentUuid": "8490f562_8dfbcfaf",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb01ae69_823a13b6",
         "filename": "rules/cc/clang_tidy.bzl",
         "patchSetId": 3
