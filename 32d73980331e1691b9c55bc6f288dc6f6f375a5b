@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ebec197_c3a04dde",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-24T16:27:52Z",
+      "side": 1,
+      "message": "Should we make sure that tidy_checks and tidy_checks_as_errors have not length of `0`?\n\nIf `tidy_checks` is `[]`, the flag is `-checks\u003d`. [Default value](https://bazel.build/rules/lib/attr#string_list) of `string_list` is `[]`. So this will happen in the attributes are  empty.",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265e1080_a2d69d3b",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-24T16:27:52Z",
+      "side": 1,
+      "message": "Does this not give any error? In the rule declaration, we don\u0027t have any attribute named `features`. Shouldn\u0027t it be `toolchain_features`?",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb01ae69_823a13b6",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-24T16:27:52Z",
+      "side": 1,
+      "message": "Can we add a little comment to elaboration on this partitioning (e.g. `f[1:]` etc.)",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
