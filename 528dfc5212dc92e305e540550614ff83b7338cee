@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031207620",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2249399?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "5f35c5af_e1232d6c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/BUILD",
+              "range": {
+                "startLine": 143,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "        \"//vendor/google/build:__subpackages__\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "80c82aba_64918b2e",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-24T23:35:05Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
