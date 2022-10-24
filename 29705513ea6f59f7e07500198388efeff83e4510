@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "866a92c0_40a3f4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-24T14:31:53Z",
+      "side": 1,
+      "message": "the script currently has no CI invocation (i.e. no presubmit check)",
+      "revId": "29705513ea6f59f7e07500198388efeff83e4510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
