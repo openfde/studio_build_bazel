@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d65be3_cfdf1eb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-10-24T18:28:11Z",
+      "side": 1,
+      "message": "I think that\u0027s a good idea. (e.g. I would have liked to have not put those new Cujs in at the end of the list.) Would you mind if I submitted this first and you could update that after.\n\nThese were the other P2 thoughts kicking around in my head about these scripts:\n\nI was also thinking about adding another \"cuj\" for clear the build in that script, and add a default build target for each of the Cujs (e.g. default for the touch-stdio cuj would be to rebuilt libc, not all of whatever was passed on the command line). But that would have taken more surgery on incremental_build.py than I wanted to do this weekend. If you\u0027re refactoring the script that would be nice too.\n\nAt that point, this script would just be to loop over the soong and mixed builds, and the pretty printing (which lets be honest is kind of gross). That could probably move into incremental_build.py easily with some kind of --canonical mode.",
+      "tag": "mailMessageId\u003d\u003cCAOye\u003d2EJM+d-r5nVhkQ\u003d0sg_-_OF\u003dhSnXpwZce4MDo8xVoqTCg@mail.gmail.com\u003e",
+      "revId": "5654ca339cbd3923b349d80c9cff3a3a192c49a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5ce196_3205c36c",
