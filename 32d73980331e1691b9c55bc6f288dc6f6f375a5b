@@ -89,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deaaccd9_a02ca3c1",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Yep sounds good to me. I couldn\u0027t decide if it was reasonable to reuse the features attr or not.",
+      "parentUuid": "a6511573_99c4fd80",
+      "revId": "32d73980331e1691b9c55bc6f288dc6f6f375a5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb01ae69_823a13b6",

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec32629_c4bc274f",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Moved this to inside the rule (where selects should be resolved).",
+      "parentUuid": "3f25a9f8_0ff1dc54",
+      "range": {
+        "startLine": 196,
+        "startChar": 7,
+        "endLine": 196,
+        "endChar": 11
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3e6523_deece68e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-24T20:56:22Z",
       "side": 1,
       "message": "can we instead have a single rule with multiple dependencies instead? creating many targets in a macro is not generally desirable.\n\nIn fact, it may be best to incorporate the invocation of clang-tidy actions directly into `_cc_library_combiner`, such that it will be a validation action on a target that is being built and can easily be incorporated into any future refactorings.",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 18
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1898ca1_9c2ea3fb",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3e6523_deece68e",
       "range": {
         "startLine": 198,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f308de8_c8e66242",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e779add_688393c3",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9cdd1ff_f96e970f",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-24T20:56:22Z",
       "side": 1,
       "message": "this could be simplified by using the builtin-attr features:\n\nhttp://cs/github/bazelbuild/bazel/src/main/starlark/builtins_bzl/common/cc/cc_library.bzl;l\u003d32;rcl\u003dd6b8dc246d2c3aa19a0377af35dc5f55d27a68a5",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4235aa_62579f02",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cdd1ff_f96e970f",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff80ced7_75ffa977",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d1ca50_123cf41d",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 42
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c03d2f37_c1a5de12",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-24T20:56:22Z",
       "side": 1,
       "message": "rather than depending on a specific version, we have https://cs.android.com/android/platform/superproject/+/master:prebuilts/clang/host/linux-x86/BUILD.bazel;l\u003d263;drc\u003d25857483031b13afc4cbbbc14e635255e63d00e0 which exports some llvm tools based on the default version, can we export these with the same/similar naming scheme so they automatically udpate?",
+      "range": {
+        "startLine": 159,
+        "startChar": 63,
+        "endLine": 159,
+        "endChar": 77
+      },
+      "revId": "809a9ea3e0ae0d56d120f0d006fa68c33998b5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3ea19b_584f3d81",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T18:32:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c03d2f37_c1a5de12",
       "range": {
         "startLine": 159,
         "startChar": 63,
