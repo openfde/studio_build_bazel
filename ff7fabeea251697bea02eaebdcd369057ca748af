@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d279d191_c7747619",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-25T13:58:56Z",
+      "side": 1,
+      "message": "nit \u0026 optional: can we move these constants toplevel?",
+      "revId": "ff7fabeea251697bea02eaebdcd369057ca748af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
