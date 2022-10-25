@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca7567fb_18a08ae1",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-25T13:35:19Z",
+      "side": 1,
+      "message": "given that manifest fixing is also used in the java rules, we may want to extract this to rely less on apex_toolchain and ctx and more on actual inputs, can you file a bug to consider cleanup of this eventually?",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c38567b_a79bd5a5",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-25T13:35:19Z",
+      "side": 1,
+      "message": "since in Soong, apex code only marks the manifest as test-only, naming this as `mark_manifest_as_test_only` or similar may be more clear",
+      "range": {
+        "startLine": 275,
+        "startChar": 23,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c75d7d34_25799ffb",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 4
@@ -42,6 +88,29 @@
         "startChar": 10,
         "endLine": 556,
         "endChar": 15
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111c66ec_3f4fd874",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-25T13:35:19Z",
+      "side": 1,
+      "message": "do we need to add tests as a param considering we don\u0027t support them yet?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 19
       },
       "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
