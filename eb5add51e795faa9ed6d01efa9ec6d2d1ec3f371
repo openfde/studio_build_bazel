@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55da8ae8_8597ee13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-10-25T14:29:47Z",
+      "side": 1,
+      "message": "One overall comment for the future.  generate_notices() is based on what rules_license does, but I wonder about memory consumption at the size of something like AOSP.  You end up forming the entire JSON blob in memory.\n\nOne thing I was thinking about was writing each element individual, to a file that is not pure JSON, and then reading that to process into the format we want. Instead of building the string, defer processing until execution phase by using args.add_all() with a map function. It would be subtle, and I don\u0027t recommend it until you need it, but if this starts to OOM, then you might want to consider it.\nI\u0027m fairly certain I may end up with something like that for SBOM production in rules_license. Write to textproto, then format to different kinds of SBOM.\n\nFor background, see:\nhttps://github.com/bazelbuild/bazel/issues/13800\nand https://github.com/bazelbuild/bazel/issues/12701",
+      "revId": "eb5add51e795faa9ed6d01efa9ec6d2d1ec3f371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
