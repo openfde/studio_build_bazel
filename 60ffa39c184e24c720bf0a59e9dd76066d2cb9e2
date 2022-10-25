@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e4bb318_d52d93af",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-25T13:56:44Z",
+      "side": 1,
+      "message": "Can you share a gpaste with that code? It\u0027s likely that attributes can\u0027t be appended because they use `select()` statements. \n\nBut you should be able to use `for dep in ctx.attr.native_shared_libs_64` instead of building the list of deps. Can you try that?",
+      "parentUuid": "54656c9b_731da32e",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ff8f7a_bd2178f5",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
