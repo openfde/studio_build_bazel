@@ -68,6 +68,29 @@
       },
       "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c9a0dd_ef8a0553",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-25T13:28:07Z",
+      "side": 1,
+      "message": "I don\u0027t see where these are being used. Should we remove?",
+      "range": {
+        "startLine": 1296,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 6
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
