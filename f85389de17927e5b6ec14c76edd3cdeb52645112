@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75d7d34_25799ffb",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-25T13:15:43Z",
+      "side": 1,
+      "message": "bug number?",
+      "range": {
+        "startLine": 556,
+        "startChar": 10,
+        "endLine": 556,
+        "endChar": 15
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b80f9206_bd25c982",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-25T13:15:43Z",
+      "side": 1,
+      "message": "nit: maybe `elif tests and not testonly`",
+      "range": {
+        "startLine": 568,
+        "startChar": 9,
+        "endLine": 568,
+        "endChar": 23
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
