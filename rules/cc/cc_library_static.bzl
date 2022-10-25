@@ -74,7 +74,9 @@ def cc_library_static(
         tidy = None,
         tidy_checks = None,
         tidy_checks_as_errors = None,
-        tidy_flags = None):
+        tidy_flags = None
+        tidy_disabled_srcs = None,
+        tidy_timeout_srcs = None):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
