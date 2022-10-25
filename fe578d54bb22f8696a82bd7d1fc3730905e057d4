@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031254059",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2268407?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "8b6d2bb3_1ee87158",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 207,
+                "startChar": 0,
+                "endLine": 208,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 336,
+                "startChar": 0,
+                "endLine": 337,
+                "endChar": 0
+              },
+              "replacement": "            _validation \u003d depset(cpp_tidy_outs + c_tidy_outs),\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 381,
+                "startChar": 0,
+                "endLine": 383,
+                "endChar": 0
+              },
+              "replacement": "        \"srcs_cpp\": attr.label_list(allow_files \u003d True),\n        \"srcs_c\": attr.label_list(allow_files \u003d True),\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "        \"hdrs\": attr.label_list(allow_files \u003d True),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a91bb861_a9b505ec",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-25T18:29:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "fe578d54bb22f8696a82bd7d1fc3730905e057d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031254059",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2268407?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "0e093494_461042cb",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "        ctx,\n        flags,\n        deps,\n        srcs,\n        hdrs,\n        language,\n        tidy_flags,\n        tidy_checks,\n        tidy_checks_as_errors):\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9afea605_a427bba5",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-25T18:29:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "fe578d54bb22f8696a82bd7d1fc3730905e057d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
