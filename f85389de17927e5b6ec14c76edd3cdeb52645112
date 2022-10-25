@@ -91,6 +91,30 @@
       },
       "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad73b36_d242b67c",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-25T13:30:15Z",
+      "side": 1,
+      "message": "+1 good catch. Also add a comment on the min_sdk_version attributes to make it obvious that sdk version validation is skipped.",
+      "parentUuid": "66c9a0dd_ef8a0553",
+      "range": {
+        "startLine": 1296,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 6
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
