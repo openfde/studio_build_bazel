@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9da31a_1254c529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:55:04Z",
+      "side": 1,
+      "message": "LGTM, though some quibbles.",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf62e0ce_80b37c0c",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:55:04Z",
+      "side": 1,
+      "message": "`tidy_checks +\u003d` should work",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50b7e1f_27b7dba3",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:55:04Z",
+      "side": 1,
+      "message": "This TODO has no bug number, but seems to have intended one...",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a158d2fa_feb6f72f",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:55:04Z",
+      "side": 1,
+      "message": "nit: the assignment seems extraneous as the expression could just be inlined into the updated `+ local_checks` usage below.",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2657a3_1091a817",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:55:04Z",
+      "side": 1,
+      "message": "This TODO also has no bug number.",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
