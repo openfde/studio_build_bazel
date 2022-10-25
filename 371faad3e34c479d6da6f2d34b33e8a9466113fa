@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031258884",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2269294?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "56ee311a_dcaf841b",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-25T19:58:12Z",
+      "side": 1,
+      "message": "syntax error near tidy_disabled_srcs",
+      "range": {
+        "startLine": 78,
+        "startChar": 27,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "371faad3e34c479d6da6f2d34b33e8a9466113fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
