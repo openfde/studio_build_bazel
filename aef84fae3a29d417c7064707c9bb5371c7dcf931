@@ -16,6 +16,24 @@
       "message": "This looks like mostly a copy/paste from the previous envsetup blocks, except there isn\u0027t special handling for `ZSH_VERSION`. Do we no longer need that? (I frankly don\u0027t quite know the context for that special-casing anyway)",
       "revId": "aef84fae3a29d417c7064707c9bb5371c7dcf931",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edcfc174_d22f726e",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-10-25T18:05:22Z",
+      "side": 1,
+      "message": "It explicitly does #!/bin/bash at the top, so I removed the zsh handling. Unless /bin/bash is actually zsh in which case AAARRRGGHH. Whereas envsetup.sh had to be executed in both.",
+      "parentUuid": "a6d84060_2db75500",
+      "revId": "aef84fae3a29d417c7064707c9bb5371c7dcf931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
