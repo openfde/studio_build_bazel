@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d84060_2db75500",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-25T18:03:20Z",
+      "side": 1,
+      "message": "This looks like mostly a copy/paste from the previous envsetup blocks, except there isn\u0027t special handling for `ZSH_VERSION`. Do we no longer need that? (I frankly don\u0027t quite know the context for that special-casing anyway)",
+      "revId": "aef84fae3a29d417c7064707c9bb5371c7dcf931",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
