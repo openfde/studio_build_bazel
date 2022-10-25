@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef50e070_b42f13fe",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-10-25T14:34:54Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand the intent here, but that might be because I am not familiar with what an apex is.  I think I agree with Jin, that you should gather licenses for everything, because you never know where they lurk. While doing that you prune out tool branches. That is how rules_license is going to move very shortly.",
+      "parentUuid": "7e4bb318_d52d93af",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ff8f7a_bd2178f5",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
