@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31efd1f7_59b45a60",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-10-25T22:58:08Z",
+      "side": 1,
+      "message": "Consider:\n`constants.TidyGlobalNoChecks` is only ever used `split`, so it may make sense to e.g. have a private global that\u0027s assigned to `constants.TidyGlobalNoChecks.split(\",\")` and reused below. In case there\u0027s another use down the line.",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c2657a3_1091a817",
         "filename": "rules/cc/clang_tidy.bzl",
         "patchSetId": 8
