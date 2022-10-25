@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09ee8230_1b48facb",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-25T13:17:48Z",
+      "side": 1,
+      "message": "Can you add a comment on what this is supposed to do? (why the manifest needs fixing?)",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c75d7d34_25799ffb",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 4
