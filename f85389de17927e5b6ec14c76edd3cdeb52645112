@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01fe5704_7a644135",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "changed name to make it clearer, also rearranged the code to match the name.",
+      "parentUuid": "09ee8230_1b48facb",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d553676_43bacf20",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca7567fb_18a08ae1",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 39
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c38567b_a79bd5a5",
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b2a5d5_83d3775c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c38567b_a79bd5a5",
+      "range": {
+        "startLine": 275,
+        "startChar": 23,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c75d7d34_25799ffb",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-25T13:15:43Z",
       "side": 1,
       "message": "bug number?",
+      "range": {
+        "startLine": 556,
+        "startChar": 10,
+        "endLine": 556,
+        "endChar": 15
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0275021_a047e909",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c75d7d34_25799ffb",
       "range": {
         "startLine": 556,
         "startChar": 10,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e6b89a3_9aec5766",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "we can at least do some validation, I added a todo here",
+      "parentUuid": "111c66ec_3f4fd874",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 19
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b80f9206_bd25c982",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 4
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-25T13:15:43Z",
       "side": 1,
       "message": "nit: maybe `elif tests and not testonly`",
+      "range": {
+        "startLine": 568,
+        "startChar": 9,
+        "endLine": 568,
+        "endChar": 23
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a20feb6_0200d712",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "changed to elif tests, not testonly is redundant",
+      "parentUuid": "b80f9206_bd25c982",
       "range": {
         "startLine": 568,
         "startChar": 9,
@@ -176,6 +320,30 @@
       "side": 1,
       "message": "+1 good catch. Also add a comment on the min_sdk_version attributes to make it obvious that sdk version validation is skipped.",
       "parentUuid": "66c9a0dd_ef8a0553",
+      "range": {
+        "startLine": 1296,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 6
+      },
+      "revId": "f85389de17927e5b6ec14c76edd3cdeb52645112",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "987d0ead_19c862cb",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-10-25T18:39:05Z",
+      "side": 1,
+      "message": "oops, forgot to remove after copying from the previous test. Done",
+      "parentUuid": "7ad73b36_d242b67c",
       "range": {
         "startLine": 1296,
         "startChar": 0,
