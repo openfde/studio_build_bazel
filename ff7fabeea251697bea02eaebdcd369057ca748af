@@ -16,6 +16,24 @@
       "message": "nit \u0026 optional: can we move these constants toplevel?",
       "revId": "ff7fabeea251697bea02eaebdcd369057ca748af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "651ad5d0_8b6fce3a",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-25T14:34:47Z",
+      "side": 1,
+      "message": "I kinda didn\u0027t want them to be global - maybe I\u0027ll move these (i.e. metrics gathering stuffs) into a different script file and then promote them as top-level constants, k?",
+      "parentUuid": "d279d191_c7747619",
+      "revId": "ff7fabeea251697bea02eaebdcd369057ca748af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
