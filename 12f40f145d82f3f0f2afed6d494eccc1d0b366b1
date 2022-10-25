@@ -16,6 +16,24 @@
       "message": "Please take another look the change between patch 5 and 6, I think the original logic doesn\u0027t really match what soong does: https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/builder.go;l\u003d609;drc\u003d89b01aeaa9e19377ff547baab791277719b8aaf3, the new patch should address that.",
       "revId": "12f40f145d82f3f0f2afed6d494eccc1d0b366b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223ca3be_1d5f8760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-25T20:53:53Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "4519dcd5_ec7db933",
+      "revId": "12f40f145d82f3f0f2afed6d494eccc1d0b366b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
