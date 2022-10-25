@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031254404",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2269291?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "48ba5a14_1bd0c09d",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "        \"readability-function-cognitive-complexity\",  # http://b/175055536\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 100,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "        pass  #TODO(b/) TidyChecksForDir\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c6be1fc2_45351b4a",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-25T18:35:09Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "3daa05c19e487021cc04dbacf2fa6e5dbdddf219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
