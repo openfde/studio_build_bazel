@@ -34,6 +34,24 @@
       "message": "since these numbers are brittle, let me modify the script to allow \"string names\" as an alternative?\nAnd I can update this script to be more resilient?",
       "revId": "5654ca339cbd3923b349d80c9cff3a3a192c49a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21f5ffb_b4f0f46a",
+        "filename": "ci/canonical_perf.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-25T05:36:53Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/build/bazel/+/2267823/2/ci/incremental_build.py#279\nso now one can do `-c 0 0 0 stdio.cpp adbd View.java ... -r 0 $bazelmode --skip-repo-status droid`",
+      "parentUuid": "5d5ce196_3205c36c",
+      "revId": "5654ca339cbd3923b349d80c9cff3a3a192c49a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
