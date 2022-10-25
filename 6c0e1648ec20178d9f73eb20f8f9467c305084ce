@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b394b59_654cca7e",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "352b4132_32729f09",
+      "range": {
+        "startLine": 282,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 86
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd3cc666_9abb0c9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T13:02:08Z",
       "side": 1,
       "message": "Why is sbin necessary now? This is not hermetic because the android build now relies on system binaries.",
+      "range": {
+        "startLine": 317,
+        "startChar": 20,
+        "endLine": 317,
+        "endChar": 32
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3db20b_05406b4b",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "/usr/sbin/blkid is used by deapexer.",
+      "parentUuid": "fd3cc666_9abb0c9f",
       "range": {
         "startLine": 317,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e673174_e9a3f3fd",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "366f9157_e802cd9c",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 0
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba63d55_f687b25b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-19T13:02:08Z",
       "side": 1,
       "message": "These shouldn\u0027t be necessary if you read the provider from mainline_modules[ApexInfo].",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 10
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9b0f01_f72bbecc",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba63d55_f687b25b",
       "range": {
         "startLine": 411,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45cbca00_31ffd545",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e40827a_eff653e6",
+      "range": {
+        "startLine": 493,
+        "startChar": 4,
+        "endLine": 502,
+        "endChar": 91
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba41f00_8ac29eab",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-10-19T13:02:08Z",
       "side": 1,
       "message": "These shouldn\u0027t be necessary if you read the provider from mainline_modules[ApexInfo].",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 106
+      },
+      "revId": "6c0e1648ec20178d9f73eb20f8f9467c305084ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8005775_7f5f5219",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba41f00_8ac29eab",
       "range": {
         "startLine": 503,
         "startChar": 0,

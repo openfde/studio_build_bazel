@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f71492a_134278a0",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "219558fd_7452dfae",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e66026c_e2e755c9",
@@ -513,6 +537,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9065e1_eb09cff5",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf96d189_e1895268",
+      "range": {
+        "startLine": 301,
+        "startChar": 32,
+        "endLine": 301,
+        "endChar": 59
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e0142b_1c6d9848",
@@ -574,6 +622,30 @@
       "side": 1,
       "message": "Isn\u0027t checking the thread count extra work? I don\u0027t think we need to special case the signing script with BAZEL_MODE -- just make it skip the process pool setup step if there\u0027s only 1 aab so the script works in the bazel sandbox, and then you can remove this BAZEL_MODE var altogether. (also see Cole\u0027s comment on the internal CL)",
       "parentUuid": "07520047_597e3ce7",
+      "range": {
+        "startLine": 302,
+        "startChar": 12,
+        "endLine": 302,
+        "endChar": 33
+      },
+      "revId": "8d0db008e100b6a45840a154d9e8bf0048be2221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acae5851_36a078be",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-25T00:44:48Z",
+      "side": 1,
+      "message": "BAZEL_MODE was added to control:\n1) including ANDROID_HOST_OUT in env when running other Python tools in common.py\n2) using process pool\n\nIt looks we just focused on 2), but it is 1) that I added BAZEL_MODE for. For 2) I can change it back to my initial impl; for 1) I am not sure if there is any impact.",
+      "parentUuid": "4cf8f1ee_57f44218",
       "range": {
         "startLine": 302,
         "startChar": 12,
