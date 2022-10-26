@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031317782",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2269294?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "56e4ef38_90b66fa5",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 315,
+                "startChar": 0,
+                "endLine": 317,
+                "endChar": 0
+              },
+              "replacement": "        disabled_srcs_files \u003d [\n            # convert Target objects to flat list of Files\n            f\n            for s in ctx.attr.tidy_disabled_srcs\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 396,
+                "startChar": 0,
+                "endLine": 397,
+                "endChar": 0
+              },
+              "replacement": "        \"tidy_disabled_srcs\": attr.label_list(allow_files \u003d True),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b2f95e09_d409c529",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-26T15:52:51Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "9b6b4812ad234358901142681e639929333e9b1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
