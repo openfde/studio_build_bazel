@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56aecb78_aa437b7c",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-26T20:39:37Z",
+      "side": 1,
+      "message": "I believe you can use just [`src.extension`](https://bazel.build/rules/lib/File#extension) here instead.\n\nSoong considers quite a few extensions valid: https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/snapshot_utils.go;l\u003d23;drc\u003dd079e0b2708ce0f4cce470db929f28dd8d2b0e80",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 69
+      },
+      "revId": "6b78f60f1a5464ccc514ff425afc27a17bbdb71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
