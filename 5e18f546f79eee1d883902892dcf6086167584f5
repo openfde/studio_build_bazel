@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06079d8b_0a8d1c75",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-26T20:51:08Z",
+      "side": 1,
+      "message": "can we not use `ctx.files` here instead? https://bazel.build/rules/lib/ctx#files",
+      "range": {
+        "startLine": 317,
+        "startChar": 25,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "5e18f546f79eee1d883902892dcf6086167584f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
