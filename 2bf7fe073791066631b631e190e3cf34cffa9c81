@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "083474bd_161ffca5",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T14:43:17Z",
+      "side": 1,
+      "message": "Mutating arguments in a function freaks me out lol. I suppose in Starlark there is some checking that arrays aren\u0027t mutated once they\u0027re used... but I think in building the array I still prefer that the mutator functions are pure.",
+      "parentUuid": "bf62e0ce_80b37c0c",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f50b7e1f_27b7dba3",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-25T22:55:04Z",
       "side": 1,
       "message": "This TODO has no bug number, but seems to have intended one...",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c9599f_c8c602dc",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T14:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50b7e1f_27b7dba3",
       "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239d5c72_3b4e6c1d",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T14:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a158d2fa_feb6f72f",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31efd1f7_59b45a60",
@@ -86,6 +140,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbb2340_59d3f42f",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T14:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31efd1f7_59b45a60",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c2657a3_1091a817",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-10-25T22:55:04Z",
       "side": 1,
       "message": "This TODO also has no bug number.",
+      "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ef576e_52b80607",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T14:43:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c2657a3_1091a817",
       "revId": "2bf7fe073791066631b631e190e3cf34cffa9c81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
