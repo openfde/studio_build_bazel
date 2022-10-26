@@ -22,6 +22,30 @@
       },
       "revId": "f48e13a606079ff2314238ee07713dc0159744eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6742b83_5b5f08d4",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-26T20:54:52Z",
+      "side": 1,
+      "message": "I just copied the comment [from Soong](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/tidy.go;l\u003d108;drc\u003dff2efae9b014d644fcce8143258fa652fc2bcf13), but I believe that second dash is intentional. I interpreted it as saying that we should check if (single dash) `-header-filter` is present because it will match (double dash) `--header-filter` as well.",
+      "parentUuid": "af98568f_f14d5199",
+      "range": {
+        "startLine": 46,
+        "startChar": 67,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "f48e13a606079ff2314238ee07713dc0159744eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
