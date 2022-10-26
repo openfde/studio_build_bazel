@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4fc0f5d_2d01b2df",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-10-26T16:49:03Z",
+      "side": 1,
+      "message": "I prefer if we can keep attributes as direct and simple as possible without any \u0027default to another attribute value\u0027. I think empty [] vs None can lead to ambiguous expectations even if the behavior is documented.\n\n\u003e We want the static / shared libraries to default to each other, so if only shared_libraries is set, they will be linked regardless of the link mode and vice versa. \n\nI\u0027m not sure I understand why we want this. If static_libraries is empty, it seems counter-intuitive to use the shared_libraries for static_libraries and vice versa. If static_libraries is empty, why default to shared_librarires if dynamic_libs will contain the shared_libraries? If static_libraries is empty, does that mean we statically link the shared libraries? (and vise-versa?)\n\nI think a cc_toolchain_import target as it shows up in a BUILD file should be easy to understand. If the target needs static and shared libraries, it should set both attributes and not rely on the rule to move dependencies around if one was empty or None.",
+      "parentUuid": "ea72deb9_9f0eb217",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ccccc48_ad4c18a4",
         "filename": "toolchains/cc/cc_toolchain_import.bzl",
         "patchSetId": 3
