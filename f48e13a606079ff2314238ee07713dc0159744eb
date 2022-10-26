@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af98568f_f14d5199",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-10-26T20:46:15Z",
+      "side": 1,
+      "message": "nit: extra `-` here",
+      "range": {
+        "startLine": 46,
+        "startChar": 67,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "f48e13a606079ff2314238ee07713dc0159744eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
