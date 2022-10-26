@@ -74,7 +74,8 @@ def cc_library_static(
         tidy = None,
         tidy_checks = None,
         tidy_checks_as_errors = None,
-        tidy_flags = None):
+        tidy_flags = None,
+        tidy_disabled_srcs = None):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
     exports_name = "%s_exports" % name
@@ -214,6 +215,7 @@ def cc_library_static(
         tidy_flags = tidy_flags,
         tidy_checks = tidy_checks,
         tidy_checks_as_errors = tidy_checks_as_errors,
+        tidy_disabled_srcs = tidy_disabled_srcs,
     )
 
 # Returns a CcInfo object which combines one or more CcInfo objects, except that all
@@ -307,13 +309,18 @@ def _cc_library_combiner_impl(ctx):
         outputs = [output_file],
     )
 
+
     tidy_provider = None
     if ctx.attr.tidy:
+        disabled_srcs_files = [  # convert Target objects to flat list of Files
+            f for s in ctx.attr.tidy_disabled_srcs
+            for f in s.files.to_list()
+        ]
         cpp_tidy_outs = generate_clang_tidy_actions(
             ctx,
             ctx.attr.copts_cpp,
             ctx.attr.deps + ctx.attr.includes,
-            ctx.files.srcs_cpp,
+            [s for s in ctx.files.srcs_cpp if s not in disabled_srcs_files],
             ctx.files.hdrs,
             "c++",
             ctx.attr.tidy_flags,
@@ -324,7 +331,7 @@ def _cc_library_combiner_impl(ctx):
             ctx,
             ctx.attr.copts_c,
             ctx.attr.deps + ctx.attr.includes,
-            ctx.files.srcs_c,
+            [s for s in ctx.files.srcs_c if s not in disabled_srcs_files],
             ctx.files.hdrs,
             "c",
             ctx.attr.tidy_flags,
@@ -386,6 +393,7 @@ _cc_library_combiner = rule(
         "tidy_checks": attr.string_list(),
         "tidy_checks_as_errors": attr.string_list(),
         "tidy_flags": attr.string_list(),
+        "tidy_disabled_srcs": attr.label_list(allow_files=True),
         "_clang_tidy_sh": attr.label(
             default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.sh"),
             allow_single_file = True,
