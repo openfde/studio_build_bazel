@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c6e11b_0aef2595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8049c7_0648ccf9",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7557728_2c041734",
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f8037e5_3af1a8f3",
+        "filename": "rules/aidl/golden_tests/BUILD.expected",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "The macro doesn\u0027t set these attributes explicitly.They\u0027re only shown in the bazel query results.",
+      "parentUuid": "a0ec547d_ed054055",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54cb2b64_d1229ab2",
         "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
         "patchSetId": 3
@@ -101,6 +137,24 @@
       "writtenOn": "2022-08-31T20:41:30Z",
       "side": 1,
       "message": "Your home is hardcoded here. Also, if TOP won\u0027t be a string literal but instead be parameterized, it\u0027d be safer to treat it with quotes when used below, to guard against e.g. spaces in TOP: `\"$TOP\"`",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5b3cfc_9dc2de0b",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "Done. Deleted.",
+      "parentUuid": "0aeeef9c_308006f0",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -140,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63b5d1f_ece49aa7",
+        "filename": "rules/aidl/golden_tests/aidl_interface_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf343d6_0153f5af",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88a64ad_48006fcc",
@@ -157,6 +229,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d61b92_3a0bba96",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "I think it was just some leftover diff. I removed it.",
+      "parentUuid": "e88a64ad_48006fcc",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf02cc89_8cdff518",
@@ -170,6 +260,24 @@
       "writtenOn": "2022-09-01T16:04:38Z",
       "side": 1,
       "message": "What is this about?",
+      "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520ab71f_51970599",
+        "filename": "rules/aidl/testing/interface_macro_tests.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:45:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf02cc89_8cdff518",
       "revId": "63d028dcda3593a4ce838c6099115a7e6cda647b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
