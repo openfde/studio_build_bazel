@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8271d1de_cc3952cd",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T20:38:13Z",
+      "side": 1,
+      "message": "Same comment as https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/tidy.go;l\u003d138-152;drc\u003dff2efae9b014d644fcce8143258fa652fc2bcf13.\n\nWe need this comment in Soong code to keep the two in sync.",
+      "revId": "45230c7114638ad62bd8778cafafbb3dcf8cf470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
