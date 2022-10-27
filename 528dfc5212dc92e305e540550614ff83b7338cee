@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bc48880_92151ab0",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-27T06:18:21Z",
+      "side": 1,
+      "message": "A string attr doesn\u0027t add a file dep to the keystore, so its use cases are limited. Is that what you want?\n\nI suspect that you probably keep it as a label attr to add a dep on the file. I think you can use `native.glob([certificate + \".keystore\"])` in the android_app_certificate macro and the attr will be None if there isn\u0027t a file there.",
+      "parentUuid": "0bfb2302_363d8403",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2f9bab8_747a79c1",
         "filename": "rules/android/android_app_certificate.bzl",
         "patchSetId": 4
