@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6217ae6d_e9983f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-27T16:06:57Z",
+      "side": 1,
+      "message": "remove use-specific hardcoded path",
+      "revId": "74ac796ec0923e208f3c47ed4102b7cb9302fe50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d078611f_99d4ce88",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-27T16:06:57Z",
+      "side": 1,
+      "message": "delmerico?",
+      "revId": "74ac796ec0923e208f3c47ed4102b7cb9302fe50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
