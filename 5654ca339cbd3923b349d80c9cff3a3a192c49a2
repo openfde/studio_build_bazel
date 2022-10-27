@@ -52,6 +52,24 @@
       "parentUuid": "5d5ce196_3205c36c",
       "revId": "5654ca339cbd3923b349d80c9cff3a3a192c49a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177ab25b_2dafd115",
+        "filename": "ci/canonical_perf.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-27T14:30:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c21f5ffb_b4f0f46a",
+      "revId": "5654ca339cbd3923b349d80c9cff3a3a192c49a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
