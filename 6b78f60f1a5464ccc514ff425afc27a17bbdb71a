@@ -22,6 +22,30 @@
       },
       "revId": "6b78f60f1a5464ccc514ff425afc27a17bbdb71a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd898479_b80f8cff",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T18:24:29Z",
+      "side": 1,
+      "message": "Done, moved this to `cc_library_combiner` since I think it\u0027s more of an implementation detail of that than clang-tidy.\n\nI had to add this because Soong\u0027s `generated_headers` property is added to to the Bazel `srcs` attribute. I feel like this might come up in a different context again.",
+      "parentUuid": "56aecb78_aa437b7c",
+      "range": {
+        "startLine": 147,
+        "startChar": 11,
+        "endLine": 147,
+        "endChar": 69
+      },
+      "revId": "6b78f60f1a5464ccc514ff425afc27a17bbdb71a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
