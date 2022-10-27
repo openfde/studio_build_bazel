@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99fc8a3_691262fb",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T15:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3479086d_15ce55c6",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b593fb7_73642526",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "442e0b58_8a24deba",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T15:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b593fb7_73642526",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a9e1eba_613c8c9f",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-18T18:53:44Z",
       "side": 1,
       "message": "nit: Prefer explicit return types as self-documentation?",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc3993e_1df87de6",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T15:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a9e1eba_613c8c9f",
       "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33b34574_303a1ae6",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T15:54:19Z",
+      "side": 1,
+      "message": "No, there\u0027s no guarantee of this. I was mostly just hoping for this to be a tool that works most of the time, but might need some manual intervention sometimes. That\u0027s why I am driving it through a notebook-style script instead of a regular Python script.",
+      "parentUuid": "feab4afb_0a5458bc",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27ab0e21_8884139b",
         "filename": "scripts/difftool/commands.py",
         "patchSetId": 9
@@ -82,6 +154,24 @@
       "writtenOn": "2022-10-18T18:53:44Z",
       "side": 1,
       "message": "nit: why reverse and then reverse, as the intermediaries aren\u0027t really \"Path\"s in a sense? maybe they should simply be `list[string]` or if you prefer `NewType`",
+      "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aac2351_b24c558c",
+        "filename": "scripts/difftool/commands.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T15:54:19Z",
+      "side": 1,
+      "message": "I think you\u0027re asking two questions here?\n\n\u003e why reverse and then reverse\n\nI\u0027m matching on the longest common tail of the path since I\u0027m hoping that they will be mostly similar between Bazel and Soong. So I reverse once to put the tail in the front of the array, and then reverse again after the matching to turn it back into a real path.\n\n\u003e the intermediaries aren\u0027t really \"Path\"s in a sense\n\nYeah this is definitely true. I updated the function sig to just take `str` instead since they really don\u0027t need to be paths.",
+      "parentUuid": "27ab0e21_8884139b",
       "revId": "c616ef1b0218ec9bd9f824e16e3d9b4f1c35c9d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
