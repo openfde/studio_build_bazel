@@ -33,6 +33,24 @@
       "message": "delmerico?",
       "revId": "74ac796ec0923e208f3c47ed4102b7cb9302fe50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b123bed_1ceaa583",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T16:28:08Z",
+      "side": 1,
+      "message": "Ah woops, I had this removed at some point and keep overwriting it",
+      "parentUuid": "d078611f_99d4ce88",
+      "revId": "74ac796ec0923e208f3c47ed4102b7cb9302fe50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
