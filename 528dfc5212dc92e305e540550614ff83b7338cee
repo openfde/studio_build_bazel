@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfb2302_363d8403",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-27T05:54:31Z",
+      "side": 1,
+      "message": "That\u0027s a wrong check actually. Since there is only key and cert file in some test cases, I wanted to check if .keystore file exists and the check should look like:\n\nif native.existing_rule(certificate + \".keystore\")\n\nLater I figured out that Bazel doesn\u0027t check file existence like that, and I changed the keystore attribute type to string in case Bazel check its existence. Is there a way to check if a file exists in the apex_aab rule implementation?",
+      "parentUuid": "ea30d6cf_97eed0fd",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2f9bab8_747a79c1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-25T15:12:19Z",
       "side": 1,
       "message": "Should android_app_certificate be handling keystores? There\u0027s a dedicated android_app_keystore rule that (currently) converts certificates to keystores: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/android/android_app_keystore.bzl;l\u003d113;drc\u003da66188cc9af8d52e4638bbd5c7136b052c1cfe0b\n\nIt looks like it can be made to propagate keystores directly in AndroidAppKeystoreInfo as well, without doing the conversion from the certificate.",
+      "range": {
+        "startLine": 56,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a1c563_c8b06709",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-27T05:54:31Z",
+      "side": 1,
+      "message": "The keystore files for apexes are already in directory dev-keystores/certs, we don\u0027t have to regenerate them. The android_app_certificate just needs to provide extra information about it and that is why I added this new \"keystore\" attribute.",
+      "parentUuid": "e2f9bab8_747a79c1",
       "range": {
         "startLine": 56,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "286507f2_08c2e1bf",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-27T05:54:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58812ff_04ecf16f",
+      "range": {
+        "startLine": 233,
+        "startChar": 23,
+        "endLine": 233,
+        "endChar": 64
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af5301e_39f25deb",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-10-25T15:12:19Z",
       "side": 1,
       "message": "BAZEL_ANDROID_HOST_OUT",
+      "range": {
+        "startLine": 321,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 33
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c57de2b_b19ac655",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-27T05:54:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af5301e_39f25deb",
       "range": {
         "startLine": 321,
         "startChar": 12,
