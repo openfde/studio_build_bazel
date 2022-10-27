@@ -34,6 +34,24 @@
       "parentUuid": "95f144b7_3bfcf521",
       "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e651bd04_cb7b535a",
+        "filename": "rules/aidl/golden_test/BUILD.expected",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-27T16:10:07Z",
+      "side": 1,
+      "message": "Looks like this is happening because the [`aidl_flags`](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/interface.bzl;l\u003d97;drc\u003d740bf379ac5af0dc7b34820b59b1153abec44ad6) array is [being mutated](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/interface.bzl;l\u003d193;drc\u003d740bf379ac5af0dc7b34820b59b1153abec44ad6) in a function call that it\u0027s passed as an argument to?\n\nIf we change [this line](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/interface.bzl;l\u003d193;drc\u003d740bf379ac5af0dc7b34820b59b1153abec44ad6) to\n```\naidl_flags \u003d aidl_flags + [\"--version\u003d\" + version]\n```\nthen it will work properly.",
+      "parentUuid": "1307e6f7_876a0d43",
+      "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
