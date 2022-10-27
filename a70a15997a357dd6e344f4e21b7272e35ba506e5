@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ecb5b5_55399d8a",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T20:18:08Z",
+      "side": 1,
+      "message": "Nit: can we simplify this to\n\n```\nproviders \u003d []\nif ctx.attr.tidy:\n  cpp_tidy_outs \u003d ...\n  c_tidy_outs \u003d ...\n  providers.append(\n    OutputGroupInfo(\n      _validation \u003d depset(cpp_tidy_outs + c_tidy_outs)\n    )\n  )\nreturn providers\n```\n?\n\nThis way, we have one less `if` statement and less variable (e.g. tidy_provider) redirection.",
+      "revId": "a70a15997a357dd6e344f4e21b7272e35ba506e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
