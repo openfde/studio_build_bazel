@@ -16,6 +16,24 @@
       "message": "Interestingly, this test reveals a bug in `aidl_interface` macro. We shouldn\u0027t need `--version\u003d2` flag in `foo-V2` target.\n\ncc: delmerico@",
       "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1307e6f7_876a0d43",
+        "filename": "rules/aidl/golden_test/BUILD.expected",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T15:57:58Z",
+      "side": 1,
+      "message": "which is a good thing.",
+      "parentUuid": "95f144b7_3bfcf521",
+      "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
