@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd43dab0_4e9cf85a",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T20:36:44Z",
+      "side": 1,
+      "message": "To keep this update to date with Soong code, should we add a comment to Soong code to update Bazel code instead of vice-versa?\n\nTypically, I think any change to this logic will start in Soong repo first.",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49add44_07e0db16",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T20:36:44Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
