@@ -34,6 +34,24 @@
       "parentUuid": "32540fc8_62fd8142",
       "revId": "f6b5cfe31b300dd20344bfd887656206e071f01c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44906eb8_08b2bd17",
+        "filename": "rules/aidl/golden_tests/BUILD.expected",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T17:03:01Z",
+      "side": 1,
+      "message": "You\u0027re right. I didn\u0027t have srcs locally. PTAL.\n\nhttps://android-review.googlesource.com/c/platform/build/bazel/+/2201601/9..10",
+      "parentUuid": "03cdc389_840428df",
+      "revId": "f6b5cfe31b300dd20344bfd887656206e071f01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "1307e6f7_876a0d43",
       "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1509446c_b3f2ad63",
+        "filename": "rules/aidl/golden_test/BUILD.expected",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-10-27T17:03:01Z",
+      "side": 1,
+      "message": "Correct. I\u0027ll fix this.",
+      "parentUuid": "e651bd04_cb7b535a",
+      "revId": "f60bc33899580005cb3f48a1016ccfd9b99e69e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
