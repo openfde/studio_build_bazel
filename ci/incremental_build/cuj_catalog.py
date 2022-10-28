@@ -1,14 +1,37 @@
+# Copyright (C) 2022 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 import dataclasses
+import enum
 import functools
 import io
 import logging
 import os
 import shutil
-import sys
 from datetime import datetime
+from enum import Enum
 from pathlib import Path
 from typing import Callable
 from typing import Final
+
+import util
+
+
+class BuildResult(Enum):
+  SUCCESS = enum.auto()
+  FAILED = enum.auto()
+  TEST_FAILURE = enum.auto()
 
 
 @dataclasses.dataclass(frozen=True)
@@ -36,29 +59,6 @@ class CujGroup:
     return f'{steps_str} {self.description}'
 
 
-INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
-
-
-@functools.cache
-def get_top_dir(d: Path = Path('.').absolute()) -> Path:
-  """Get the path to the root of the Android source tree"""
-  logging.debug('Checking if Android source tree root is %s', d)
-  if d.parent == d:
-    sys.exit('Unable to find ROOT source directory, specifically,'
-             f'{INDICATOR_FILE} not found anywhere. '
-             'Try `m nothing` and `repo sync`')
-  if d.joinpath(INDICATOR_FILE).is_file():
-    logging.info('Android source tree root = %s', d)
-    return d
-  return get_top_dir(d.parent)
-
-
-@functools.cache
-def get_out_dir() -> Path:
-  out_dir = os.environ.get('OUT_DIR')
-  return Path(out_dir) if out_dir else get_top_dir().joinpath('out')
-
-
 def mtime(p: Path) -> str:
   """stat `p` to provide its Modify timestamp in a log-friendly format"""
   if p.exists():
@@ -68,7 +68,7 @@ def mtime(p: Path) -> str:
     return f'{p.name} does not exist'
 
 
-def touch_file(p: Path, parents: bool = False):
+def touch_path(p: Path, parents: bool = False):
   """
   Used as an approximation for file edits in CUJs.
   This works because Ninja determines freshness based on Modify timestamp.
@@ -91,16 +91,16 @@ def touch_file(p: Path, parents: bool = False):
 # add a globbed src bp2build-ed module
 def get_cujgroups() -> list[CujGroup]:
   def touch(p: str) -> CujStep:
-    file = get_top_dir().joinpath(p)
-    return CujStep('touch', lambda: touch_file(file))
+    file = util.get_top_dir().joinpath(p)
+    return CujStep('touch', lambda: touch_path(file))
 
   def create_and_delete(p: str, content: str) -> CujGroup:
     file = Path(p)
     if file.is_absolute():
       raise SystemExit(f'expected relative paths: {p}')
-    file = get_top_dir().joinpath(file)
+    file = util.get_top_dir().joinpath(file)
     missing_dirs = [f for f in file.parents if
-                    not f.exists() and f.relative_to(get_top_dir())]
+                    not f.exists() and f.relative_to(util.get_top_dir())]
     shallowest_missing_dir = missing_dirs[-1] if len(missing_dirs) else None
 
     def create():
@@ -108,7 +108,7 @@ def get_cujgroups() -> list[CujGroup]:
         raise SystemExit(
             f'File {p} already exists. Interrupted an earlier run?\n'
             f'TIP: `repo status` and revert changes!!!')
-      touch_file(file, parents=True)
+      touch_path(file, parents=True)
       with open(file, mode="w") as f:
         f.write(content)
 
@@ -125,20 +125,20 @@ def get_cujgroups() -> list[CujGroup]:
                     ])
 
   def touch_delete_restore(p: str) -> CujGroup:
-    original = get_top_dir().joinpath(p)
-    copied = get_out_dir().joinpath(f'{original.name}.bak')
+    original = util.get_top_dir().joinpath(p)
+    copied = util.get_out_dir().joinpath(f'{original.name}.bak')
 
     return CujGroup(
         description=p,
         steps=[
-            CujStep('touch', lambda: touch_file(original)),
+            CujStep('touch', lambda: touch_path(original)),
             CujStep('delete', lambda: original.rename(copied)),
             CujStep('restore', lambda: copied.rename(original))
         ])
 
   def build_bazel_merger(file: str) -> CujGroup:
-    existing = get_top_dir().joinpath(file)
-    merged = get_out_dir().joinpath('soong/workspace').joinpath(file)
+    existing = util.get_top_dir().joinpath(file)
+    merged = util.get_out_dir().joinpath('soong/workspace').joinpath(file)
     bogus: Final[str] = f'//BOGUS this line added by {__file__} ' \
                         f'for testing on {datetime.now()}\n'
 
@@ -154,6 +154,8 @@ def get_cujgroups() -> list[CujGroup]:
 
     def verify() -> bool:
       with open(existing, mode="rb") as ef:
+        if not merged.exists():
+          return False
         with open(merged, mode="rb") as mf:
           size = os.stat(existing).st_size
           mf.seek(-size, io.SEEK_END)
@@ -180,10 +182,13 @@ def get_cujgroups() -> list[CujGroup]:
       CujGroup('globbed bionic/libc/tzcode/asctime.c',
                [touch('bionic/libc/tzcode/asctime.c')]),
       CujGroup('stdio.cpp', [touch('bionic/libc/stdio/stdio.cpp')]),
-      CujGroup('adbd main.cpp', [touch('packages/modules/adb/daemon/main.cpp')]),
+      CujGroup('adbd main.cpp',
+               [touch('packages/modules/adb/daemon/main.cpp')]),
       CujGroup('View.java',
                [touch('frameworks/base/core/java/android/view/View.java')]),
 
+      *[CujGroup(f'{d} dir', [touch(d)]) for d in
+        [package_dir, dir_without_subpackage, dir_with_subpackage]],
       *[create_and_delete(
           f'{d}/unreferenced/test.txt',
           'safe to delete') for d in
