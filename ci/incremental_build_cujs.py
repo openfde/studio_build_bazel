@@ -68,7 +68,7 @@ def mtime(p: Path) -> str:
     return f'{p.name} does not exist'
 
 
-def touch_file(p: Path, parents: bool = False):
+def touch_path(p: Path, parents: bool = False):
   """
   Used as an approximation for file edits in CUJs.
   This works because Ninja determines freshness based on Modify timestamp.
@@ -92,7 +92,7 @@ def touch_file(p: Path, parents: bool = False):
 def get_cujgroups() -> list[CujGroup]:
   def touch(p: str) -> CujStep:
     file = get_top_dir().joinpath(p)
-    return CujStep('touch', lambda: touch_file(file))
+    return CujStep('touch', lambda: touch_path(file))
 
   def create_and_delete(p: str, content: str) -> CujGroup:
     file = Path(p)
@@ -108,7 +108,7 @@ def get_cujgroups() -> list[CujGroup]:
         raise SystemExit(
             f'File {p} already exists. Interrupted an earlier run?\n'
             f'TIP: `repo status` and revert changes!!!')
-      touch_file(file, parents=True)
+      touch_path(file, parents=True)
       with open(file, mode="w") as f:
         f.write(content)
 
@@ -131,7 +131,7 @@ def get_cujgroups() -> list[CujGroup]:
     return CujGroup(
         description=p,
         steps=[
-            CujStep('touch', lambda: touch_file(original)),
+            CujStep('touch', lambda: touch_path(original)),
             CujStep('delete', lambda: original.rename(copied)),
             CujStep('restore', lambda: copied.rename(original))
         ])
@@ -184,6 +184,8 @@ def get_cujgroups() -> list[CujGroup]:
       CujGroup('View.java',
                [touch('frameworks/base/core/java/android/view/View.java')]),
 
+      *[CujGroup(f'{d} dir', [touch(d)]) for d in
+          [package_dir, dir_without_subpackage, dir_with_subpackage]],
       *[create_and_delete(
           f'{d}/unreferenced/test.txt',
           'safe to delete') for d in
