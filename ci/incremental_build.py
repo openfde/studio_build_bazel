@@ -37,6 +37,7 @@ from pathlib import Path
 from typing import Final
 from typing import Mapping
 from typing import Optional
+from typing import TypeAlias
 from typing import TypeVar
 
 from incremental_build_cujs import CujGroup
@@ -46,26 +47,26 @@ from incremental_build_cujs import get_top_dir
 
 SUMMARY_CSV: Final[str] = 'summary.csv'
 
-IMPORTANT_METRICS = ['soong/bootstrap', 'soong_build/.bazel', 'ninja/ninja',
-                     'bp2build/']
+Header: TypeAlias = str
+
+IMPORTANT_METRICS: list[Header] = ['soong/bootstrap', 'soong_build/_.bazel',
+                                   'ninja/ninja', 'bp2build/']
 
 
-def _get_tip(d: Path) -> str:
+def _get_tip(d: Path, headers: list[Header] = None) -> str:
   """
   :param d: the path to log directory
   :return: a quick shell command to view some collected metrics
   """
-  return textwrap.dedent(f'''
-    TIP: For a quick look at key data points try:
-    ( \\
-    export select_headers='[.ninja_explains, .time,
-      .["soong/bootstrap"], .["soong_build/.bazel"],
-      .["ninja/ninja"], .["bp2build/"], .run, .description]'; \\
-    export all_headers="$(head -n 1 "{d}/{SUMMARY_CSV}")"; \\
-    cat "{d}/{SUMMARY_CSV}" | \\
-    column -t -s, -J -N  "$all_headers" | \\
-    jq -r ".table[] | $select_headers | @tsv" \\
-    )''')
+  columns = '1-7'
+  if headers:
+    for h in IMPORTANT_METRICS:
+      try:
+        i = headers.index(h)
+        columns = f'{columns},{i + 1}'
+      except ValueError:
+        continue
+  return f'cut -d, -f{columns}  "{d}/{SUMMARY_CSV}" | column -t -s,'
 
 
 class BuildResult(Enum):
@@ -91,7 +92,6 @@ class UserInput:
   chosen_cujgroups: list[int]
   log_dir: Path
   repeat_count: int
-  all_metrics: bool
   targets: list[str]
 
 
@@ -130,7 +130,7 @@ class PerfInfoOrEvent:
 
 
 def read_perf_metrics(log_dir: Path, description: str, run_number: int) -> dict[
-  str, datetime.timedelta]:
+  Header, datetime.timedelta]:
   soong_pb: Final[Path] = get_out_dir().joinpath('soong_metrics')
   bp2build_pb: Final[Path] = get_out_dir().joinpath('bp2build_metrics.pb')
   soong_proto: Final[Path] = get_top_dir().joinpath(
@@ -152,7 +152,7 @@ def read_perf_metrics(log_dir: Path, description: str, run_number: int) -> dict[
 
   events.sort(key=lambda e: e.start_time)
 
-  def unwrap(desc: str) -> str:
+  def unwrap(desc: str) -> Header:
     """
     soong_build events may have a "mixed_build" event. To normalize the naming
     between mixed builds and soong legacy build, convert
@@ -248,10 +248,10 @@ def test_union():
   assert _union([1, 5, 9], [3, 5, 7]) == [1, 5, 9, 3, 7]
 
 
-def _write_csv_row(summary_csv: Path, row: dict[str, any]):
-  headers_for_run: list[str] = [k for k in row]
+def _write_csv_row(summary_csv: Path, row: dict[Header, any]) -> list[Header]:
+  headers_for_run: list[Header] = [k for k in row]
   append_to_file = summary_csv.exists()
-  rows: list[dict[str, any]] = []
+  rows: list[dict[Header, any]] = []
   if append_to_file:
     with open(summary_csv, mode='r', newline='') as f:
       # let's check if the csv headers are compatible
@@ -272,6 +272,7 @@ def _write_csv_row(summary_csv: Path, row: dict[str, any]):
     if not append_to_file:
       writer.writeheader()
     writer.writerows(rows)
+  return headers_for_run
 
 
 def _to_file(parent: Path, description: str, suffix: int, ext: str) -> Path:
@@ -335,9 +336,6 @@ def _handle_user_input() -> UserInput:
                       'If 0, do not repeat (i.e. do exactly once). '
                       'Defaults to %(default)d\n'
                       'TIP: Repetitions should ideally be null builds.')
-  p.add_argument('--all-metrics', default=False, action='store_true',
-                 help=f'gather all metrics in {SUMMARY_CSV} instead of just: '
-                      f'{", ".join(IMPORTANT_METRICS)}')
   log_levels = dict(getattr(logging, '_levelToName')).values()
   p.add_argument('-v', '--verbosity', choices=log_levels, default='INFO',
                  help='Log level, defaults to %(default)s')
@@ -347,6 +345,7 @@ def _handle_user_input() -> UserInput:
                       '$OUT_DIR/timing_logs.'
                       'TIP: specify a directory outside of the source tree\n'
                       f'There is also a {SUMMARY_CSV}\n'
+                      'TIP: For a quick look at key data points try:'
                       f'{_get_tip(Path("$log_dir"))}')
 
   p.add_argument('--bazel-mode-dev', default=False, action='store_true')
@@ -418,7 +417,6 @@ def _handle_user_input() -> UserInput:
           options.log_dir) if options.log_dir else get_out_dir().joinpath(
           'timing_logs'),
       repeat_count=options.repeat,
-      all_metrics=options.all_metrics,
       targets=options.targets)
 
 
@@ -478,7 +476,7 @@ def main():
     else:
       return BuildResult.TEST_FAILURE
 
-  def build() -> dict[str, any]:
+  def build() -> dict[Header, any]:
     logfile = _to_file(user_input.log_dir,
                        f'{cujstep.verb} {cujgroup.description}',
                        run_number,
@@ -510,6 +508,7 @@ def main():
 
   clean = not get_out_dir().joinpath('soong/bootstrap.ninja').exists()
   summary_csv_path: Final[Path] = user_input.log_dir.joinpath(SUMMARY_CSV)
+  headers = []
   for i in user_input.chosen_cujgroups:
     cujgroup = get_cujgroups()[i]
     for cujstep in cujgroup.steps:
@@ -521,15 +520,14 @@ def main():
             user_input.log_dir,
             f'{cujstep.verb} {cujgroup.description}',
             run_number)
-        if not user_input.all_metrics:
-          perf = {k: v for k, v in perf.items() if k in IMPORTANT_METRICS}
         if clean:
           info['build_type'] = 'CLEAN ' + info['build_type']
           clean = False  # we don't clean subsequently
-        _write_csv_row(summary_csv_path, info | perf)
+        headers = _write_csv_row(summary_csv_path, info | perf)
       logging.info(' DONE %d %s %s\n', i, cujstep.verb, cujgroup.description)
-
-  logging.info(_get_tip(user_input.log_dir))
+  viewing_tip = _get_tip(user_input.log_dir, headers)
+  subprocess.run(viewing_tip, shell=True)
+  logging.info('TIP: ' + viewing_tip)
 
 
 if __name__ == '__main__':
