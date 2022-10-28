@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031463343",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2277046?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "641f0c60_2cc7fb65",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "        (\"hardware/libhardware\", TIDY_DEFAULT_GLOBAL_CHECKS),  # all \u0027hardware/libhardware*\u0027\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "        (\"vendor/google\", TIDY_DEFAULT_GLOBAL_CHECKS),  # all \u0027vendor/google*\u0027\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        (\"vendor/google_devices/\", TIDY_EXTERNAL_VENDOR_CHECKS),  # many have vendor code\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dcc3405e_47d85fce",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-28T15:34:31Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "82494570363eea109135cb547ec27214ad91a783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
