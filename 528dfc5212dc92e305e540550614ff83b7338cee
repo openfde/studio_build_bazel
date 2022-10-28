@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "662ac972_44973685",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-10-28T21:15:45Z",
+      "side": 1,
+      "message": "Discussed offline. There is no way to test if keystore file exists or not, so I will remove this attribute and generate it in the rule with private key and certificate files.",
+      "parentUuid": "1bc48880_92151ab0",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "528dfc5212dc92e305e540550614ff83b7338cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2f9bab8_747a79c1",
