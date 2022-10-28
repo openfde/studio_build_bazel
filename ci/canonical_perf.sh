@@ -21,7 +21,6 @@
 readonly log_dir=$1
 if [[ ! $log_dir ]] ; then
   echo usage: canonical_perf.sh LOG_DIR
-  echo Must be run from root of tree.
   echo LOG_DIR directory should be outside of tree, including not in out/,
   echo because the whole tree will be cleaned during testing.
   exit 1
@@ -37,8 +36,8 @@ function clean_tree() {
   rm -rf out
 }
 
-rm -rf $log_dir
-mkdir -p $log_dir
+rm -rf "$log_dir"
+mkdir -p "$log_dir"
 
 source build/envsetup.sh
 
@@ -69,28 +68,21 @@ function run()
   # Touch root Android.bp
   # Adding an unreferenced file to the source tree and build
   clean_tree
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c 0 0 0 "bionic/unreferenced.txt" "root Android.bp" -- droid
+  build=(./build/bazel/scripts/incremental_build/incremental_build.py --log-dir="$log_dir" --repo-diff-ignore)
+  if [[ -n "$bazel_mode" ]]; then build+=("$bazel_mode"); fi
+  commands=(
+  "${build[*]} -c 0 0 0 bionic/unreferenced.txt \"root Android.bp\" -- droid"
+  "${build[*]} -c stdio.cpp -- libc"
+  "${build[*]} -c \"adbd main.cpp\" -- adbd"
+  "${build[*]} -c View.java -- framework"
+  )
 
-  # Touch stdio.cpp
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "stdio.cpp" -- libc
-
-  # Touch adbd
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "adbd main.cpp"  -- adbd
-
-  # Touch View.java
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "View.java" -- framework
+  for command in "${commands[@]}"
+  do
+    date
+    echo "$command"
+    $command
+  done
 
   pretty "$log_dir/summary.csv"
 }
