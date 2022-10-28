@@ -28,6 +28,7 @@ PRODUCT_VARIABLE_TIDY_CHECKS = product_vars["TidyChecks"].split(",") if "TidyChe
 TIDY_GLOBAL_NO_CHECKS = constants.TidyGlobalNoChecks.split(",")
 TIDY_GLOBAL_NO_ERROR_CHECKS = constants.TidyGlobalNoErrorChecks.split(",")
 TIDY_DEFAULT_GLOBAL_CHECKS = constants.TidyDefaultGlobalChecks.split(",")
+TIDY_DEFAULT_GLOBAL_CHECKS_NO_ANALYZER = constants.TidyDefaultGlobalChecks.split(",") + ["-clang-analyzer-*"]
 TIDY_EXTERNAL_VENDOR_CHECKS = constants.TidyExternalVendorChecks.split(",")
 
 def _get_compilation_args(toolchain, feature_config, flags, compilation_ctx, action_name):
@@ -138,10 +139,13 @@ def _clang_rewrite_tidy_checks(tidy_checks):
     # remove the enabling argument from the list.
     return [t for t in tidy_checks if t not in clang_tidy_disable_checks]
 
-def _add_checks_for_dir(directory):
+def _add_checks_for_dir(directory, input_file):
     """should be kept up to date with
     https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/config/tidy.go;l=170;drc=b45a2ea782074944f79fc388df20b06e01f265f7
     """
+
+    if not input_file.is_source:
+        return TIDY_DEFAULT_GLOBAL_CHECKS_NO_ANALYZER
 
     # This is a map of local path prefixes to the set of default clang-tidy checks
     # to be used.  This is like android.IsThirdPartyPath, but with more patterns.
@@ -167,12 +171,12 @@ def _add_checks_for_dir(directory):
 
     return TIDY_DEFAULT_GLOBAL_CHECKS
 
-def _add_global_tidy_checks(ctx, local_checks):
+def _add_global_tidy_checks(ctx, local_checks, input_file):
     global_tidy_checks = []
     if product_vars["TidyChecks"]:
         global_tidy_checks = PRODUCT_VARIABLE_TIDY_CHECKS
     else:
-        global_tidy_checks = _add_checks_for_dir(ctx.label.package)
+        global_tidy_checks = _add_checks_for_dir(ctx.label.package, input_file)
 
     # If Tidy_checks contains "-*", ignore all checks before "-*".
     for i, check in enumerate(local_checks):
@@ -201,7 +205,7 @@ def _create_clang_tidy_action(
     tidy_flags = _add_header_filter(ctx, tidy_flags)
     tidy_flags = _add_extra_arg_flags(tidy_flags)
     tidy_flags = _add_quiet_if_not_global_tidy(tidy_flags)
-    tidy_checks = _add_global_tidy_checks(ctx, tidy_checks)
+    tidy_checks = _add_global_tidy_checks(ctx, tidy_checks, input_file)
     tidy_checks_as_errors = _add_global_tidy_checks_as_errors(tidy_checks_as_errors)
 
     _check_bad_tidy_checks(tidy_checks)
