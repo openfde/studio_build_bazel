@@ -24,8 +24,11 @@ load(
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("@soong_injection//cc_toolchain:constants.bzl", "constants")
 
+PRODUCT_VARIABLE_TIDY_CHECKS = product_vars["TidyChecks"].split(",") if "TidyChecks" in product_vars else []
 TIDY_GLOBAL_NO_CHECKS = constants.TidyGlobalNoChecks.split(",")
 TIDY_GLOBAL_NO_ERROR_CHECKS = constants.TidyGlobalNoErrorChecks.split(",")
+TIDY_DEFAULT_GLOBAL_CHECKS = constants.TidyDefaultGlobalChecks.split(",")
+TIDY_EXTERNAL_VENDOR_CHECKS = constants.TidyExternalVendorChecks.split(",")
 
 def _get_compilation_args(toolchain, feature_config, flags, compilation_ctx, action_name):
     compilation_vars = cc_common.create_compile_variables(
@@ -135,20 +138,49 @@ def _clang_rewrite_tidy_checks(tidy_checks):
     # remove the enabling argument from the list.
     return [t for t in tidy_checks if t not in clang_tidy_disable_checks]
 
-def _add_global_tidy_checks(local_checks):
-    global_tidy_checks = ""
+def _add_checks_for_dir(directory):
+    """should be kept up to date with
+    https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/config/tidy.go;l=170;drc=b45a2ea782074944f79fc388df20b06e01f265f7
+    """
+
+    # This is a map of local path prefixes to the set of default clang-tidy checks
+    # to be used.  This is like android.IsThirdPartyPath, but with more patterns.
+    # The last matched local_path_prefix should be the most specific to be used.
+    directory_checks = [
+        ("external/", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("frameworks/compile/mclinker/", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("hardware/", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("hardware/google/", TIDY_DEFAULT_GLOBAL_CHECKS),
+        ("hardware/interfaces/", TIDY_DEFAULT_GLOBAL_CHECKS),
+        ("hardware/ril/", TIDY_DEFAULT_GLOBAL_CHECKS),
+        ("hardware/libhardware", TIDY_DEFAULT_GLOBAL_CHECKS),  # all 'hardware/libhardware*'
+        ("vendor/", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("vendor/google", TIDY_DEFAULT_GLOBAL_CHECKS),  # all 'vendor/google*'
+        ("vendor/google/external/", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("vendor/google_arc/libs/org.chromium.arc.mojom", TIDY_EXTERNAL_VENDOR_CHECKS),
+        ("vendor/google_devices/", TIDY_EXTERNAL_VENDOR_CHECKS),  # many have vendor code
+    ]
+
+    for d, checks in reversed(directory_checks):
+        if directory.startswith(d):
+            return checks
+
+    return TIDY_DEFAULT_GLOBAL_CHECKS
+
+def _add_global_tidy_checks(ctx, local_checks):
+    global_tidy_checks = []
     if product_vars["TidyChecks"]:
-        global_tidy_checks = product_vars.TidyChecks
+        global_tidy_checks = PRODUCT_VARIABLE_TIDY_CHECKS
     else:
-        pass  #TODO(b/255747495) TidyChecksForDir
+        global_tidy_checks = _add_checks_for_dir(ctx.label.package)
 
     # If Tidy_checks contains "-*", ignore all checks before "-*".
     for i, check in enumerate(local_checks):
         if check == "-*":
-            global_tidy_checks = ""
+            global_tidy_checks = []
             local_checks = local_checks[i:]
 
-    tidy_checks = [global_tidy_checks] + _clang_rewrite_tidy_checks(local_checks)
+    tidy_checks = global_tidy_checks + _clang_rewrite_tidy_checks(local_checks)
     tidy_checks.extend(TIDY_GLOBAL_NO_CHECKS)
 
     #TODO(b/255747672) disable cert check on windows only
@@ -169,7 +201,7 @@ def _create_clang_tidy_action(
     tidy_flags = _add_header_filter(ctx, tidy_flags)
     tidy_flags = _add_extra_arg_flags(tidy_flags)
     tidy_flags = _add_quiet_if_not_global_tidy(tidy_flags)
-    tidy_checks = _add_global_tidy_checks(tidy_checks)
+    tidy_checks = _add_global_tidy_checks(ctx, tidy_checks)
     tidy_checks_as_errors = _add_global_tidy_checks_as_errors(tidy_checks_as_errors)
 
     _check_bad_tidy_checks(tidy_checks)
