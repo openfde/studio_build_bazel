@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031463392",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2277046?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "d68e360a_ed5f8309",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 144,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 154,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "        (\"hardware/libhardware\", TIDY_DEFAULT_GLOBAL_CHECKS),  # all \u0027hardware/libhardware*\u0027\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 156,
+                "startChar": 0,
+                "endLine": 157,
+                "endChar": 0
+              },
+              "replacement": "        (\"vendor/google\", TIDY_DEFAULT_GLOBAL_CHECKS),  # all \u0027vendor/google*\u0027\n"
+            },
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 159,
+                "startChar": 0,
+                "endLine": 160,
+                "endChar": 0
+              },
+              "replacement": "        (\"vendor/google_devices/\", TIDY_EXTERNAL_VENDOR_CHECKS),  # many have vendor code\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "97ea372c_026fe0a3",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-28T15:35:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "49c6cc9b85343e040b80f892688fb39a5730ba14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
