@@ -21,7 +21,6 @@
 readonly log_dir=$1
 if [[ ! $log_dir ]] ; then
   echo usage: canonical_perf.sh LOG_DIR
-  echo Must be run from root of tree.
   echo LOG_DIR directory should be outside of tree, including not in out/,
   echo because the whole tree will be cleaned during testing.
   exit 1
@@ -37,8 +36,8 @@ function clean_tree() {
   rm -rf out
 }
 
-rm -rf $log_dir
-mkdir -p $log_dir
+rm -rf "$log_dir"
+mkdir -p "$log_dir"
 
 source build/envsetup.sh
 
@@ -52,6 +51,14 @@ fi
 
 export TARGET_BUILD_VARIANT=eng
 
+function build()
+{
+  date
+   set -x
+   ./build/bazel/scripts/incremental_build/incremental_build.py "$@"
+   set +x
+}
+
 function run()
 {
   local -r bazel_mode="${1:-}"
@@ -60,7 +67,8 @@ function run()
   # cache, but this does reduce the variance of the first full build.
   clean_tree
   date
-  m
+  echo "see $log_dir/m.txt"
+  m > "$log_dir/m.txt"
 
   # Droid Builds
   # ------------
@@ -69,28 +77,18 @@ function run()
   # Touch root Android.bp
   # Adding an unreferenced file to the source tree and build
   clean_tree
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c 0 0 0 "bionic/unreferenced.txt" "root Android.bp" -- droid
 
-  # Touch stdio.cpp
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "stdio.cpp" -- libc
+  build --repo-diff-ignore --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
+    -c 0 0 0 " bionic/unreferenced.txt" "touch root Android.bp" -- droid
 
-  # Touch adbd
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "adbd main.cpp"  -- adbd
+  build --repo-diff-ignore --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
+    -c stdio.cpp -- libc
 
-  # Touch View.java
-  date
-  # shellcheck disable=SC2086
-  ./build/bazel/ci/incremental_build.py $bazel_mode --log-dir="$log_dir" --repo-diff-exit \
-      -c "View.java" -- framework
+  build --repo-diff-ignore --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
+    -c "adbd main.cpp" -- adbd
+
+  build --repo-diff-ignore --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
+    -c View.java -- framework
 
   pretty "$log_dir/summary.csv"
 }
