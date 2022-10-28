@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e0120b_f2cb767a",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-28T19:55:45Z",
+      "side": 0,
+      "message": "I\u0027d rather always keep all data and just use some shell script to cut it down. See the __get_tip() method.",
+      "revId": "2490abd5c5fd453cdb93e94291f875564b1b81e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
