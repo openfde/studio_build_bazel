@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "124edb9f_6132f2b3",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-31T17:23:05Z",
+      "side": 1,
+      "message": "Ack. will follow up with a Soong CL shortly.",
+      "parentUuid": "f0b57f4a_d8971cf0",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49add44_07e0db16",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Same here.",
       "parentUuid": "b49add44_07e0db16",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7ae00f_dcd8cd85",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-31T17:23:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9dce0ef_3e48427c",
       "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
