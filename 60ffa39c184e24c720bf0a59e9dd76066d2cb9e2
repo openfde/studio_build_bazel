@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdf5674d_d4a8eb19",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-10-31T13:38:40Z",
+      "side": 1,
+      "message": "Tony: APEXes are just like APKs, so I think it\u0027d make sense to gather the licenses on all attributes that contribute to the APK payload. Is that clearer?\n\nSasha: did you get to try out the `for dep in attr` approach?",
+      "parentUuid": "ef50e070_b42f13fe",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ff8f7a_bd2178f5",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
