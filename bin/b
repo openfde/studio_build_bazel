@@ -28,8 +28,11 @@ mkdir -p $PROFILE_OUT
 # Look for the --run-soong-tests flag and skip passing --skip-soong-tests to Soong if present
 bazel_args=""
 skip_tests="--skip-soong-tests"
+run_bp2build=1
 for i in $@; do
-    if [[ $i != "--run-soong-tests" ]]; then
+    if [[ $i = "--no-bp2build" ]]; then
+        run_bp2build=0
+    elif [[ $i != "--run-soong-tests" ]]; then
         bazel_args+="$i "
     else
         skip_tests=""
@@ -43,6 +46,7 @@ trap upload_metrics EXIT
 
 
 
+if [[ "$run_bp2build" -eq 1 ]]; then
 # Generate BUILD, bzl files into the synthetic Bazel workspace (out/soong/workspace).
 # RBE is disabled because it's not used with b builds and adds overhead: b/251441524
 # TODO(b/262904551) - this is Darwin incompatible and should eventually be updated.
@@ -55,6 +59,7 @@ if [[ $exit_code -ne 0 ]]; then
    exit $exit_code
 fi
 set -e
+fi
 
 # Then, run Bazel using the synthetic workspace as the --package_path.
 if [[ -z "$bazel_args" ]]; then
