@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da7e28f8_f2bd973d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-10-31T17:15:06Z",
+      "side": 1,
+      "message": "aiuto@: it\u0027s me, not Jin, who is advocating gathering licenses for everything.",
+      "parentUuid": "ef50e070_b42f13fe",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ff8f7a_bd2178f5",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
@@ -268,6 +292,30 @@
       "writtenOn": "2022-10-20T14:18:55Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd8f044_a8e557fc",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-10-31T17:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ff8f7a_bd2178f5",
       "range": {
         "startLine": 1,
         "startChar": 12,
