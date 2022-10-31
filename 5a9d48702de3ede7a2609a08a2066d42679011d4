@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0b57f4a_d8971cf0",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-31T16:41:17Z",
+      "side": 1,
+      "message": "I\u0027d add it to both, personally.",
+      "parentUuid": "bd43dab0_4e9cf85a",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b49add44_07e0db16",
         "filename": "rules/cc/clang_tidy.bzl",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-27T20:36:44Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dce0ef_3e48427c",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-10-31T16:41:17Z",
+      "side": 1,
+      "message": "Same here.",
+      "parentUuid": "b49add44_07e0db16",
       "revId": "5a9d48702de3ede7a2609a08a2066d42679011d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
