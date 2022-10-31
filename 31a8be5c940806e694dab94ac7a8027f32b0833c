@@ -16,6 +16,23 @@
       "message": "not ready",
       "revId": "31a8be5c940806e694dab94ac7a8027f32b0833c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7bda3d_47b321f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-31T15:15:57Z",
+      "side": 1,
+      "message": "sorry but making a few more changes here https://android-review.googlesource.com/c/platform/build/bazel/+/2276927\nfor my own metrics collection needs\nrelevant for your CL:\nI no longer have the \"run\" column (it was misleading), instead a rebuild (without rerunning the cuj specific changes, which are not idempotent) is simly labeled \"rebuild-1\", \"rebuild-2\" etc\nAlso the script got moved to from \"build/bazel/ci/incremental_build.py\" to \"build/bazel/ci/incremental_build/main.py\"\n(maybe it should instead even be at build/bazel/scripts instead)",
+      "revId": "31a8be5c940806e694dab94ac7a8027f32b0833c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
