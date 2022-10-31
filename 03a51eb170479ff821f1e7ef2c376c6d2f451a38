@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed88146_b5a6fc65",
+        "filename": "ci/incremental_build/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-10-31T17:59:20Z",
+      "side": 1,
+      "message": "is this verbatim copy-paste from the deleted file? (I forget, but is there a way to provide copy hints to gerrit?)\n\nsame question for ui.py",
+      "revId": "03a51eb170479ff821f1e7ef2c376c6d2f451a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
