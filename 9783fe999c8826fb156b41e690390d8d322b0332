@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/test_common/rules.bzl` to format the file, or apply the suggested fix.",
       "revId": "9783fe999c8826fb156b41e690390d8d322b0332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031589304",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2278285?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "ba7e3094_ff1e501a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/test_common/rules.bzl",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    },\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a436cab1_35e5ad55",
+        "filename": "rules/test_common/rules.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-10-31T22:04:47Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/test_common/rules.bzl` to format the file, or apply the suggested fix.",
+      "revId": "9783fe999c8826fb156b41e690390d8d322b0332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
