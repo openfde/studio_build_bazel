@@ -33,6 +33,24 @@
       "message": "nit: probably don\u0027t need to record the \";drc\u003d...\" param",
       "revId": "7e20b6a4afbcbe83a9e0f94eb6aa1fc584eea3f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628b93ce_111dce70",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-10-31T15:09:49Z",
+      "side": 1,
+      "message": "I prefer to leave it in there. I hate clicking on links just to find that they\u0027ve gone stale and I don\u0027t know what they were referencing anymore. The flip side is that by following this link, the code might be old :D, so kind of a toss-up. Hopefully the reader notices that this is a specific commit and checks HEAD.",
+      "parentUuid": "9a23abd6_ab5c49c1",
+      "revId": "7e20b6a4afbcbe83a9e0f94eb6aa1fc584eea3f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
