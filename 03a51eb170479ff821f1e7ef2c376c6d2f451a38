@@ -16,6 +16,24 @@
       "message": "is this verbatim copy-paste from the deleted file? (I forget, but is there a way to provide copy hints to gerrit?)\n\nsame question for ui.py",
       "revId": "03a51eb170479ff821f1e7ef2c376c6d2f451a38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89616c68_6b9e840a",
+        "filename": "ci/incremental_build/main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-10-31T18:05:00Z",
+      "side": 1,
+      "message": "copy-pasted\nwhile I\u0027d probably advocate for a repo hook to check for licence headers, I don\u0027t find providing copy-hints to gerrit attractive (don\u0027t know if it exists).",
+      "parentUuid": "8ed88146_b5a6fc65",
+      "revId": "03a51eb170479ff821f1e7ef2c376c6d2f451a38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
