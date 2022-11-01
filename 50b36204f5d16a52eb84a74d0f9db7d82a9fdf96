@@ -46,6 +46,30 @@
       },
       "revId": "50b36204f5d16a52eb84a74d0f9db7d82a9fdf96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd95a64_8e5a6c53",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-01T14:14:24Z",
+      "side": 1,
+      "message": "comment out + TODO for the tzdata enablement sgtm",
+      "parentUuid": "aa7ca834_7a3ad4db",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 61
+      },
+      "revId": "50b36204f5d16a52eb84a74d0f9db7d82a9fdf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
