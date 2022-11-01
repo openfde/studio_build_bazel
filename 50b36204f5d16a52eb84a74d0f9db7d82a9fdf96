@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbab642_dd480eb4",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-01T13:26:41Z",
+      "side": 1,
+      "message": "does this pass currently given that nothing is allowlisted?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 61
+      },
+      "revId": "50b36204f5d16a52eb84a74d0f9db7d82a9fdf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
