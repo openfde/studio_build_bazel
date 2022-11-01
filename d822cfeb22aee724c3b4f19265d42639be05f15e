@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc5c205_c9d35bf0",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-01T15:09:01Z",
+      "side": 1,
+      "message": "I think the return values of _test_bad_tidy_checks_fail_impl and _test_bad_tidy_checks_fail can be improved.\n\nCan we make _test_bad_tidy_checks_fail_impl to return just a string and then return a list from _test_bad_tidy_checks_fail?\n\n```\ndef _test_bad_tidy_checks_fail_impl(name, tidy_checks, failure_message):\n  return test_name\n\ndef _test_bad_tidy_checks_fail():\n  return [\n    _test_bad_tidy_checks_fail_impl(),\n    _test_bad_tidy_checks_fail_impl(),\n  ]\n```\n\nI think we generally only use `_impl` suffix for rule implementation. `_test_bad_tidy_checks_fail_impl` is more like a generic helper to create a test. Can we remove rename `_test_bad_tidy_checks_fail_impl` to `_create_bad_tidy_checks_test`?",
+      "revId": "d822cfeb22aee724c3b4f19265d42639be05f15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3f9610_4cdb115d",
+        "filename": "rules/test_common/rules.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-01T15:09:01Z",
+      "side": 1,
+      "message": "Thanks for adding this!\n\nDoes it read better with `failure_test_rule` or just `failure_test`?\n\nSince this is a test utility, can we add comment/doc?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "d822cfeb22aee724c3b4f19265d42639be05f15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
