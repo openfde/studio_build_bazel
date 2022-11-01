@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c73bf3_9e2a2337",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-01T14:48:56Z",
+      "side": 1,
+      "message": "nit: \"No tidy flags passed to clang; ...\"",
+      "revId": "bd3c4eb752f72002fd518ea376ace050279e6dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85fa6ed_e4267bef",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-01T14:48:56Z",
+      "side": 1,
+      "message": "oh I never thought of using attributes of the test rule for the purpose of setting expected values. This is neat!",
+      "revId": "bd3c4eb752f72002fd518ea376ace050279e6dcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
