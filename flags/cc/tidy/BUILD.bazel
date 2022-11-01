@@ -24,3 +24,8 @@ string_flag(
     name = "with_tidy_flags",
     build_setting_default = env_values.get("WITH_TIDY_FLAGS", ""),
 )
+
+string_flag(
+    name = "default_tidy_header_dirs",
+    build_setting_default = env_values.get("DEFAULT_TIDY_HEADER_DIRS", ""),
+)
