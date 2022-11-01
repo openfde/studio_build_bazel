@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612d0a36_74403b69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-01T02:23:43Z",
+      "side": 1,
+      "message": "note this will have merge conflicts with my CL: https://android-review.googlesource.com/c/platform/build/bazel/+/2276927\nbut I can fairly easily adapt this one when I rebase.\n\nJust a quick note:\nwith my CL, what I was doing to get similar views:\n`cut -d, -f1-4,6 summary.csv | grep -v rebuild | column -t -s, | tee temp | head -n 1 \u0026\u0026 tail -n +2 temp | sort \u0026\u0026 rm temp`\nwhich gives me:\n```\ndescription                                 build_result  build_type  targets  time\ndelete bionic/libc/BUILD                    SUCCESS       legacy      nothing  0:00:04.930168\ndelete bionic/libc/BUILD                    SUCCESS       mixed_dev   nothing  0:02:01.633708\nrestore bionic/libc/BUILD                   SUCCESS       legacy      nothing  0:00:05.008766\nrestore bionic/libc/BUILD                   TEST_FAILURE  mixed_dev   nothing  0:02:00.233652\n```",
+      "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5a1efa_1939d05f",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-01T02:23:43Z",
+      "side": 1,
+      "message": "And in my most recent CL, I am simply using output-1.log, output-2.log etc instead. And capturing where to find the logs in the summary.csv file instead.",
+      "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf86646_feadbb7e",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-01T02:23:43Z",
+      "side": 1,
+      "message": "build_type is simply an enum, so the key should remain build_type imo",
+      "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
