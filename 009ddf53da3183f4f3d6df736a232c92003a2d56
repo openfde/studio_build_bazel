@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26130707_32e8164c",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-01T21:17:16Z",
+      "side": 1,
+      "message": "Nit: I would prefer just calling this `env`, changing `envvars.bzl` (the repository rule output mostly) to `env.bzl`, and maybe simplifying some other related names, but it\u0027s optional.",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5984dad5_2a974af5",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-01T21:17:16Z",
+      "side": 1,
+      "message": "You should probably do some escaping here, like `value.replace(\"\\\\\", \"\\\\\\\\\").replace(\u0027\"\u0027, \u0027\\\\\"\u0027)`",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50c93d0_1742031f",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-01T21:17:16Z",
+      "side": 1,
+      "message": "You could make this:\n\n```\n\u0027\"%s\": \"%s\",\u0027 % (var, rctx.os.environ.get(var))\nfor var in _ENVIRONMENT_VARIABLES\n```\n\ninstead of making the intermediate envvar_values dict.",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
