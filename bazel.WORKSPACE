@@ -42,6 +42,12 @@ product_config(
 )
 # ! WARNING ! WARNING ! WARNING !
 
+load("//build/bazel/rules:envvars.bzl", "envvars_repository")
+
+envvars_repository(
+    name = "envvars",
+)
+
 load("//build/bazel_common_rules/workspace:external.bzl", "import_external_repositories")
 
 import_external_repositories(
