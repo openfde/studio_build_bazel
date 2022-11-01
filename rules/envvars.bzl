@@ -16,6 +16,7 @@ limitations under the License.
 
 _ENVIRONMENT_VARIABLES = [
     "WITH_TIDY_FLAGS",
+    "DEFAULT_TIDY_HEADER_DIRS",
 ]
 
 def _impl(rctx):

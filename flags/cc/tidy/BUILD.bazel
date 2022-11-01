@@ -25,3 +25,8 @@ string_flag(
     name = "with_tidy_flags",
     build_setting_default = get_envvar_value(envvar_values, "WITH_TIDY_FLAGS", ""),
 )
+
+string_flag(
+    name = "default_tidy_header_dirs",
+    build_setting_default = get_envvar_value(envvar_values, "DEFAULT_TIDY_HEADER_DIRS", ""),
+)
