@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab9ea0e_37c811be",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-11-01T05:34:51Z",
+      "side": 1,
+      "message": "I think having it have the name is kind of easier, because I think I usually know what build was what, rather than having to have a decoder ring.",
+      "parentUuid": "db5a1efa_1939d05f",
+      "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf86646_feadbb7e",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-01T02:23:43Z",
       "side": 1,
       "message": "build_type is simply an enum, so the key should remain build_type imo",
+      "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11559fcc_6528b8d5",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-11-01T05:34:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddf86646_feadbb7e",
       "revId": "eb972df156f359e1db436cfc1792ade2d4d8126d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
