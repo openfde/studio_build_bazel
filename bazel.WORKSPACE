@@ -53,6 +53,12 @@ load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
 bazel_skylib_workspace()
 
+load("//build/bazel/rules:envvars.bzl", "envvars_repository")
+
+envvars_repository(
+    name = "envvars",
+)
+
 local_repository(
     name = "rules_android",
     path = "external/bazelbuild-rules_android",
