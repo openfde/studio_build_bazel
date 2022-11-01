@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bd3f129_117a65ce",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-01T21:09:50Z",
+      "side": 1,
+      "message": "Should this be a string_list_flag, breaking the environment variable on spaces?",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0112d8ef_4f660185",
         "filename": "rules/envvars.bzl",
         "patchSetId": 5
@@ -31,6 +48,23 @@
       "writtenOn": "2022-11-01T20:38:45Z",
       "side": 1,
       "message": "nit: `default` may make sense to default to `\u003dNone`",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52e7332_4c8c5f47",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-01T21:09:50Z",
+      "side": 1,
+      "message": "Starlark dictionaries already have a `.get(key[, default])` method, this function should be unnecessary.",
       "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
