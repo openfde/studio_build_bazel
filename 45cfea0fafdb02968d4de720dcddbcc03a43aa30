@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b416a4f_b96c58b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-01T20:38:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0112d8ef_4f660185",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-01T20:38:45Z",
+      "side": 1,
+      "message": "nit: `default` may make sense to default to `\u003dNone`",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a4cf31_6e41a68b",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-01T20:38:45Z",
+      "side": 1,
+      "message": "typo: \"if it exists\"",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
