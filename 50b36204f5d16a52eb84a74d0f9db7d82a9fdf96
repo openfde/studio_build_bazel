@@ -22,6 +22,30 @@
       },
       "revId": "50b36204f5d16a52eb84a74d0f9db7d82a9fdf96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7ca834_7a3ad4db",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-01T13:49:48Z",
+      "side": 1,
+      "message": "It does not :( I sent this out in a rush and did a test run, but indeed found that this step fails.\n\nThis is unfortunate. I can comment this part of the test out (test with a hacked non-empty allowlist?) and add a TODO to re-add the test when we add something to the allowlist.\nWDYT?",
+      "parentUuid": "9bbab642_dd480eb4",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 61
+      },
+      "revId": "50b36204f5d16a52eb84a74d0f9db7d82a9fdf96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
