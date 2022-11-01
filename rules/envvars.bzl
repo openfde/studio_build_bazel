@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-_ENVIRONMENT_VARIABLES = []
+_ENVIRONMENT_VARIABLES = [
+    "WITH_TIDY_FLAGS",
+]
 
 def _impl(rctx):
     envvar_values = {
@@ -39,3 +41,17 @@ envvars_repository = repository_rule(
     doc = "This repository rule collects environment variables from the " +
           "system for use as build settings.",
 )
+
+def get_envvar_value(envvar_values, var, default):
+    """returns the value of the environment variable in the envvar_values map, it it exists
+
+    Args:
+        envvar_values (map[str][str]): map of environment varibles to their values
+        var (str): name of variable to look for
+        default (any): value to return in case environment variable is not found
+    Returns:
+        value of environment variable, if it exists; or else `default``
+    """
+    if var in envvar_values:
+        return envvar_values[var]
+    return default
