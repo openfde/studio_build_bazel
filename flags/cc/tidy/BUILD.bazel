@@ -30,3 +30,8 @@ string_flag(
     name = "default_tidy_header_dirs",
     build_setting_default = get_envvar_value(envvar_values, "DEFAULT_TIDY_HEADER_DIRS", ""),
 )
+
+string_flag(
+    name = "tidy_timeout",
+    build_setting_default = get_envvar_value(envvar_values, "TIDY_TIMEOUT", ""),
+)

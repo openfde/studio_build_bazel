@@ -17,6 +17,7 @@ limitations under the License.
 _ENVIRONMENT_VARIABLES = [
     "WITH_TIDY_FLAGS",
     "DEFAULT_TIDY_HEADER_DIRS",
+    "TIDY_TIMEOUT",
 ]
 
 def _impl(rctx):
