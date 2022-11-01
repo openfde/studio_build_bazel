@@ -50,17 +50,22 @@ fi
 # Look for the --run-soong-tests flag and skip passing --skip-soong-tests to Soong if present
 bazel_args=""
 skip_tests="--skip-soong-tests"
+no_bp2build=0
 for i in $@; do
-    if [[ $i != "--run-soong-tests" ]]; then
+    if [[ $i = "--no-bp2build" ]]; then
+        no_bp2build=1
+    elif [[ $i != "--run-soong-tests" ]]; then
         bazel_args+="$i "
     else
         skip_tests=""
     fi
 done
 
-# Generate BUILD, bzl files into the synthetic Bazel workspace (out/soong/workspace).
-# RBE is disabled because it's not used with b builds and adds overhead: b/251441524
-USE_RBE=false "$T/build/soong/soong_ui.bash" --build-mode --all-modules --dir="$(pwd)" $skip_tests bp2build USE_BAZEL_ANALYSIS= || exit 1
+if [[ ! no_bp2build ]]; then
+    # Generate BUILD, bzl files into the synthetic Bazel workspace (out/soong/workspace).
+    # RBE is disabled because it's not used with b builds and adds overhead: b/251441524
+    USE_RBE=false "$T/build/soong/soong_ui.bash" --build-mode --all-modules --dir="$(pwd)" $skip_tests bp2build USE_BAZEL_ANALYSIS= || exit 1
+fi
 
 
 # Then, run Bazel using the synthetic workspace as the --package_path.
