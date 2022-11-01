@@ -14,7 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-_ENVIRONMENT_VARIABLES = []
+_ENVIRONMENT_VARIABLES = [
+    "WITH_TIDY_FLAGS",
+]
 
 def _impl(rctx):
     envvar_values = {
