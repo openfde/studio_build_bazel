@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f298d99b_e3b359af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-02T03:16:12Z",
+      "side": 1,
+      "message": "This is what I got with `canonical_perf.sh`\n```\ncuj                              build command  legacy  mixed_prod\n---                              -------------  ------  ----------\nCLEAN touch stdio.cpp            m libc         3:52    4:05\nrebuild-1 after touch stdio.cpp  m libc         0:22    0:23\nrebuild-2 after touch stdio.cpp  m libc         0:19    0:19\ntouch View.java                  m framework    6:10    6:00\nrebuild-1 after touch View.java  m framework    0:23    0:19\n```",
+      "revId": "d92bc914af0e8e6a4c4e334cdfb0616a1862de71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
