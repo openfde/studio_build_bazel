@@ -218,6 +218,24 @@
       "parentUuid": "4f6ee77b_83be956a",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94e9cdf_8f5bb545",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T19:30:55Z",
+      "side": 1,
+      "message": "No, I don\u0027t feel strongly about it, I\u0027ll +2. But I believe bazel only gives you the environment variables you specify in the repository_rule, so you shouldn\u0027t need to check if it\u0027s in CAPTURED_ENV_VARS. And if you removed that, CAPTURED_ENV_VARS would only be used in 1 place and could be inlined.",
+      "parentUuid": "a7d59fca_9f1a36b7",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
