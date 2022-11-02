@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1696ce_8779de2b",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-02T16:34:44Z",
+      "side": 1,
+      "message": "nit: would this for loop be slightly faster if reverse iteration is used? Once arg is updated, break from there.",
+      "revId": "7365ab4dbd6eebee33f38bcf2d5fc125f6616469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
