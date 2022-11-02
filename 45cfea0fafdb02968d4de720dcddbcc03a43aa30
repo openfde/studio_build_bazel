@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e70a89_26dce2e1",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T15:11:01Z",
+      "side": 1,
+      "message": "Probably yes. In Soong, this is just a single string, and I didn\u0027t want to break anything by changing it to a list. But I guess it\u0027s better to improve things better and see if it breaks.",
+      "parentUuid": "1bd3f129_117a65ce",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0112d8ef_4f660185",
@@ -69,6 +87,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "959b51dc_55bfe47b",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T15:11:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0112d8ef_4f660185",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9a9fa6_0bcf15fe",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T15:11:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52e7332_4c8c5f47",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a4cf31_6e41a68b",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-11-01T20:38:45Z",
       "side": 1,
       "message": "typo: \"if it exists\"",
+      "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99c26a0_9879c763",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T15:11:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5a4cf31_6e41a68b",
       "revId": "45cfea0fafdb02968d4de720dcddbcc03a43aa30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
