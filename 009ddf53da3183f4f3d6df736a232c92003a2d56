@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6e7648e_4c5effe1",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-02T10:16:35Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "26130707_32e8164c",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5984dad5_2a974af5",
         "filename": "rules/envvars.bzl",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-01T21:17:16Z",
       "side": 1,
       "message": "You should probably do some escaping here, like `value.replace(\"\\\\\", \"\\\\\\\\\").replace(\u0027\"\u0027, \u0027\\\\\"\u0027)`",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1614cef4_159e41b8",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-02T10:16:35Z",
+      "side": 1,
+      "message": "+1 there\u0027s more escaping and validation needed. Consider using an allowlist approach for special characters, and fail otherwise.\n\nI previously implemented something like this in http://source/sc-dev/build/bazel/rules/lunch.bzl. Feel free to lift code from there.",
+      "parentUuid": "5984dad5_2a974af5",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
