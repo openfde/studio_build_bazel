@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f79966a2_7d326ee6",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T20:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed807d41_d6bdedfc",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 70
+      },
+      "revId": "184f822ea789ae2d3204cba6e26cc8daa746d700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "28ee1d36_e3dc6c41",
         "filename": "rules/cc/clang_tidy_test.bzl",
         "patchSetId": 3
