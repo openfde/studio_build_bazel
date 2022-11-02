@@ -278,6 +278,24 @@
       "parentUuid": "e94e9cdf_8f5bb545",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6a1177_d36b0473",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T20:21:08Z",
+      "side": 1,
+      "message": "oh TIL.",
+      "parentUuid": "5358edd5_ff0f416e",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
