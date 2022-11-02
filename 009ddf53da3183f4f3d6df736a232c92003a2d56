@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6c15d1_2226b599",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T16:53:11Z",
+      "side": 1,
+      "message": "I was proposing making the whole variable `env`, not `env_values`.",
+      "parentUuid": "d4d05168_8c524b39",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5984dad5_2a974af5",
@@ -156,6 +180,24 @@
       "side": 1,
       "message": "Ack. Copied Jin\u0027s approach and now the intermediate dict is useful.",
       "parentUuid": "b50c93d0_1742031f",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6ee77b_83be956a",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T16:53:11Z",
+      "side": 1,
+      "message": "I would still consider doing something like:\n\n```\n\u0027\"%s\": \"%s\",\u0027 % (var, _validate_env_value(var, value))\nfor var, value in rctx.os.environ\nif value !\u003d None\n```\nWhere `_validate_env_value` is made to return the value, or you could still do the validation in a loop before. [rctx.os.environ is just a dict](https://bazel.build/rules/lib/repository_os#environ), so it\u0027s not like you\u0027re saving an expensive `get` call by storing them in another dict.",
+      "parentUuid": "15e81097_fa373281",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
