@@ -27,7 +27,7 @@ def _installable_aspect_impl(target, ctx):
     installed_files = {}
     if ApexInfo in target:
         apex = target[ApexInfo].signed_output
-        installed_files[apex] = "/system/apex/" + apex.basename
+        installed_files["/system/apex/" + apex.basename] = apex
 
     if not installed_files:
         return []
