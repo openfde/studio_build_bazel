@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6513f58_a0950b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-02T15:40:48Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "4ee09b241ca690d064fecfb4a0dbea4d63e4d2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90904b5_0a78f224",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-02T15:40:48Z",
+      "side": 1,
+      "message": "nit: \"*_flags_flag\" is a little confusing",
+      "revId": "4ee09b241ca690d064fecfb4a0dbea4d63e4d2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
