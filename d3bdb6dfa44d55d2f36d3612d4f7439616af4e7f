@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000031714723",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2281890?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "3df4ce8e_54a399bc",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "flags/cc/tidy/BUILD.bazel",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "87fd9d9e_a6642f22",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-02T15:11:20Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier flags/cc/tidy/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "d3bdb6dfa44d55d2f36d3612d4f7439616af4e7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
