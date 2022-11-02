@@ -200,6 +200,24 @@
       "parentUuid": "15e81097_fa373281",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d59fca_9f1a36b7",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T19:16:13Z",
+      "side": 1,
+      "message": "Do you feel strongly about this? I\u0027d prefer doing the validation of the env vars separately from the printing.\n\nI ended up having this:\n```\n\u0027\"%s\": \"%s\",\u0027 % (var, _validate_env_value(var, value))\n        for var, value in rctx.os.environ.items()\n        if var in _CAPTURED_ENV_VARS and value !\u003d None\n    ]))\n```\nand just thought that was a lot of logic to have in the list comprehension.",
+      "parentUuid": "4f6ee77b_83be956a",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
