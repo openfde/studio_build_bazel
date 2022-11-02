@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91a6fe04_39fbf1c9",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T16:38:23Z",
+      "side": 1,
+      "message": "If you use `.split()`, you can then make this an empty string instead of None, and then you don\u0027t need the ternary operator, as `\"\".split()` returns `[]`\n\nAfter that I would inline the `env_values.get()` into the `build_setting_default` line.",
+      "range": {
+        "startLine": 23,
+        "startChar": 53,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "4ee09b241ca690d064fecfb4a0dbea4d63e4d2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80386f9a_523e5548",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T16:38:23Z",
+      "side": 1,
+      "message": "Use `.split()` instead of `.split(\" \")`. The advantages of the no argument split are:\n\n- It splits on any character unicode considers whitespace\n- It trims all leading/trailing spaces first\n- Consecutive spaces are considered 1 space, so you don\u0027t get empty strings in the result",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "4ee09b241ca690d064fecfb4a0dbea4d63e4d2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f90904b5_0a78f224",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 9
