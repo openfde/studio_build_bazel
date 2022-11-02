@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1bc393_acdfb697",
+        "filename": "rules/partitions/installable_info.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-02T21:33:32Z",
+      "side": 1,
+      "message": "update",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 119
+      },
+      "revId": "21bdce4f62823387ce76f2752ef845e6498e0e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae9e979_9c8b7772",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-02T21:33:32Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 83
+      },
+      "revId": "21bdce4f62823387ce76f2752ef845e6498e0e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
