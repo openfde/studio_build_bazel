@@ -16,6 +16,24 @@
       "message": "This should probably be the original env_value, not the modified version to be clearer to users.",
       "revId": "230b0bea6a74f562320e38260dca90ee46c8b72e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e8fdd4_183f8c34",
+        "filename": "rules/env.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T19:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdcfd781_42348db9",
+      "revId": "230b0bea6a74f562320e38260dca90ee46c8b72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
