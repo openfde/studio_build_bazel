@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7816f709_66472a7d",
+        "filename": "ci/canonical_perf.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-02T20:28:31Z",
+      "side": 1,
+      "message": "here\u0027s the output I get\n```\ncuj                             build command  legacy  mixed_prod\n---                             -------------  ------  ----------\nCLEAN no change                 m droid        4:47    5:04\nno change                       m droid        1:29    1:32\ncreate bionic/unreferenced.txt  m droid        1:30    1:36\ndelete bionic/unreferenced.txt  m droid        1:31    1:37\ntouch root Android.bp           m droid        3:04    3:20\ntouch stdio.cpp                 m libc         0:21    0:21\ntouch adbd main.cpp             m adbd         0:20    0:23\ntouch View.java                 m framework    0:22    0:22\n```",
+      "revId": "4e542c7f8b2d569ab55fe480e86e5a24b4058626",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
