@@ -305,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9a58264_80019932",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-02T02:20:54Z",
+      "side": 1,
+      "message": "I\u0027m confused at what\u0027s resolved here - it looks like you\u0027re still creating a new target with apex_for_licenses, instead of applying the aspect on the edges.",
+      "parentUuid": "cc6f0872_ab6a0864",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25ff8f7a_bd2178f5",
         "filename": "rules/license/gather_licenses_aspect.bzl",
         "patchSetId": 3
