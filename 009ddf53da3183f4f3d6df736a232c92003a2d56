@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3062ed8f_13745a76",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T19:48:26Z",
+      "side": 1,
+      "message": "Yep woops, just forgot to change that one.",
+      "parentUuid": "ca6c15d1_2226b599",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5984dad5_2a974af5",
@@ -234,6 +258,24 @@
       "side": 1,
       "message": "No, I don\u0027t feel strongly about it, I\u0027ll +2. But I believe bazel only gives you the environment variables you specify in the repository_rule, so you shouldn\u0027t need to check if it\u0027s in CAPTURED_ENV_VARS. And if you removed that, CAPTURED_ENV_VARS would only be used in 1 place and could be inlined.",
       "parentUuid": "a7d59fca_9f1a36b7",
+      "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5358edd5_ff0f416e",
+        "filename": "rules/envvars.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-02T19:48:26Z",
+      "side": 1,
+      "message": "It looks like `rctx.os.environ` does contain vars that are not in the `environ` parameter to `repository_rule`. I added that check because it was trying to parse vars that weren\u0027t in the list. \n\nI guess the `environ` param just determines on which vars the repo_rule should become invalidated: https://bazel.build/rules/lib/globals#parameters_36.",
+      "parentUuid": "e94e9cdf_8f5bb545",
       "revId": "009ddf53da3183f4f3d6df736a232c92003a2d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
