@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c6460f_0ef068db",
+        "filename": "flags/cc/tidy/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-02T18:36:24Z",
+      "side": 1,
+      "message": "Huh that\u0027s weird, this version of split is [documented in the starlark spec](https://github.com/bazelbuild/starlark/blob/master/spec.md#string%C2%B7split). I guess bazel doesn\u0027t have a to-spec implementation of starlark?",
+      "parentUuid": "12f9bba0_061612d2",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 56
+      },
+      "revId": "4ee09b241ca690d064fecfb4a0dbea4d63e4d2eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f90904b5_0a78f224",
