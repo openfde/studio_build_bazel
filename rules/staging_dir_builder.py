@@ -41,14 +41,33 @@ def main(argv):
     try:
         with open(argv[0], 'r') as f:
             file_mapping = json.load(f)
-    except (IOError, OSError) as e:
+    except OSError as e:
         sys.exit(str(e))
+    except json.JSONDecodeError as e:
+        sys.exit(argv[0] + ": JSON decode error: " + str(e))
+
+    if not isinstance(file_mapping, dict) or not all(isinstance(k, str) and isinstance(v, str)
+                                                     for k, v in file_mapping.items()):
+        sys.exit("Expected file mapping file to be a JSON dict[str, str]")
+
+    # Check for multiple files installed to the same location. This is only
+    # possible if they're the same path after normalizing, because keys of a dict
+    # should be unique.
+    seen_paths = set()
+    for path_in_staging_dir in file_mapping.keys():
+        path_in_staging_dir = os.path.normpath(path_in_staging_dir).lstrip('/')
+        if path_in_staging_dir in seen_paths:
+            sys.exit("Staging dir path repeated twice: " + path_in_staging_dir)
+        if path_in_staging_dir.startswith('../'):
+            sys.exit("Path attempts to break out of staging dir: " + path_in_staging_dir)
+        seen_paths.add(path_in_staging_dir)
 
     argv = argv[1:]
 
     with tempfile.TemporaryDirectory() as staging_dir:
-        for path_in_bazel, path_in_staging_dir in file_mapping.items():
-            path_in_staging_dir = os.path.join(staging_dir, path_in_staging_dir.lstrip('/'))
+        for path_in_staging_dir, path_in_bazel in file_mapping.items():
+            path_in_staging_dir = os.path.normpath(path_in_staging_dir).lstrip('/')
+            path_in_staging_dir = os.path.join(staging_dir, path_in_staging_dir)
 
             # Because Bazel execution root is a symlink forest, all the input files are symlinks, these
             # include the dependency files declared in the BUILD files as well as the files declared
