@@ -16,6 +16,46 @@
       "message": "updates to use existing templates; and better comments",
       "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4046c057_ee60bd9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-02T10:47:29Z",
+      "side": 1,
+      "message": "Kevin, is this ready for review or WIP?",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4813c7c9_51d4dcca",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-02T10:47:29Z",
+      "side": 1,
+      "message": "No need to create runfiles and DefaultInfo here. These two lines can be simplified to `return out`, and then merge the xml file into the runfiles at line 102.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
