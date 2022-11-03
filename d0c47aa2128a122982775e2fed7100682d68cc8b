@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c31c91f_4a3aefe7",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-03T00:52:13Z",
+      "side": 1,
+      "message": "Just a suggestion: For maintainability, you might want to keep this in a separate file.\nIf this is modeled after the code in rules_license, that is a fast moving target. We are soon likely to make lots of updates to that and the JSON output emitted, so it may be cleaner to work on your fork of those outside of this larger rule.",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733e5bd0_e38d072b",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-03T00:52:13Z",
+      "side": 1,
+      "message": "This will be easier if you can use \"\" as unset rather than a magic name.",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4885da61_fd6816ff",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-03T00:52:13Z",
+      "side": 1,
+      "message": "I don\u0027t understand why you have a rule with attributes that does not do anything.\nHow does this have any effect unless you pass the attributes up in a provider.",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
