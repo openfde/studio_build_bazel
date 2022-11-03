@@ -38,6 +38,7 @@ ApexInfo = provider(
         "bundle_key_info": "APEX bundle signing public/private key pair (the value of the key: attribute).",
         "container_key_info": "Info of the container key provided as AndroidAppCertificateInfo.",
         "package_name": "APEX package name.",
+        "symbols_used_by_apex": "Symbol list used by this APEX.",
     },
 )
 
@@ -287,6 +288,10 @@ def _run_apexer(ctx, apex_toolchain):
     # Arguments
     args = ctx.actions.args()
     args.add(file_mapping_file.path)
+    staging_dir = ctx.actions.declare_directory(ctx.attr.name + "_staging_dir")
+    args.add(staging_dir.path)
+
+    # start of apexer cmd
     args.add(apexer_files.executable.path)
     if ctx.attr._apexer_verbose[BuildSettingInfo].value:
         args.add("--verbose")
@@ -372,7 +377,7 @@ def _run_apexer(ctx, apex_toolchain):
     ctx.actions.run(
         inputs = inputs,
         tools = tools,
-        outputs = [apex_output_file],
+        outputs = [apex_output_file, staging_dir],
         executable = ctx.executable._staging_dir_builder,
         arguments = [args],
         mnemonic = "Apexer",
@@ -382,6 +387,7 @@ def _run_apexer(ctx, apex_toolchain):
         apex_output_file,
         requires_native_libs,
         provides_native_libs,
+        _generate_symbols_used_by_apex(ctx, staging_dir),
     )
 
 # Sign a file with signapk.
@@ -438,11 +444,34 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
     )
     return compressed_file
 
+# Generate <module>_using.txt, which contains a list of versioned NDK symbols
+# dynamically linked to by this APEX's contents. This is used for coverage
+# checks.
+def _generate_symbols_used_by_apex(ctx, staging_dir):
+    symbols_used_by_apex = ctx.actions.declare_file(ctx.attr.name + "_using.txt")
+    ctx.actions.run(
+        outputs = [symbols_used_by_apex],
+        inputs = [
+            staging_dir,
+            ctx.file._readelf,
+            ctx.executable._gen_ndk_usedby_apex,
+        ],
+        executable = ctx.executable._gen_ndk_usedby_apex,
+        arguments = [
+            staging_dir.path,
+            ctx.file._readelf.path,
+            symbols_used_by_apex.path,
+        ],
+        progress_message = "Generating dynamic NDK symbol list used by the %s apex" % ctx.attr.name,
+        mnemonic = "ApexUsingNDKSymbolsForCoverage",
+    )
+    return symbols_used_by_apex
+
 # See the APEX section in the README on how to use this rule.
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
 
-    unsigned_apex, requires_native_libs, provides_native_libs = _run_apexer(ctx, apex_toolchain)
+    unsigned_apex, requires_native_libs, provides_native_libs, symbols_used_by_apex = _run_apexer(ctx, apex_toolchain)
 
     apex_cert_info = ctx.attr.certificate[AndroidAppCertificateInfo]
     private_key = apex_cert_info.pk8
@@ -457,6 +486,7 @@ def _apex_rule_impl(ctx):
         _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
 
     apex_key_info = ctx.attr.key[ApexKeyInfo]
+
     return [
         DefaultInfo(files = depset([signed_apex])),
         ApexInfo(
@@ -467,6 +497,10 @@ def _apex_rule_impl(ctx):
             bundle_key_info = apex_key_info,
             container_key_info = apex_cert_info,
             package_name = ctx.attr.package_name,
+            symbols_used_by_apex = symbols_used_by_apex,
+        ),
+        OutputGroupInfo(
+            coverage_files = [symbols_used_by_apex],
         ),
     ]
 
@@ -533,6 +567,19 @@ _apex = rule(
         "_apexer_verbose": attr.label(
             default = "//build/bazel/rules/apex:apexer_verbose",
             doc = "If enabled, make apexer log verbosely.",
+        ),
+        # todo: add to toolchain
+        "_gen_ndk_usedby_apex": attr.label(
+            default = "//build/soong/scripts:gen_ndk_usedby_apex.sh",
+            executable = True,
+            cfg = "exec",
+            allow_single_file = [".sh"],
+        ),
+        "_readelf": attr.label(
+            cfg = "exec",
+            executable = True,
+            allow_single_file = True,
+            default = "//prebuilts/clang/host/linux-x86:llvm-readelf",
         ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],
