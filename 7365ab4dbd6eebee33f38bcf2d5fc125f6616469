@@ -34,6 +34,24 @@
       "parentUuid": "5d1696ce_8779de2b",
       "revId": "7365ab4dbd6eebee33f38bcf2d5fc125f6616469",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a062a4_625ca025",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-03T16:13:49Z",
+      "side": 1,
+      "message": "That means iterating actions[0].argv from index len(actions[0].argv) - 1 to 0. The original for loop just finds the largest index i that satisfies `actions[0].argv[i].startswith(argname)`, so I think reverse iteration + break will make it faster. But if finding any a in actions[0].argv is ok then just adding a break is totally fine:)",
+      "parentUuid": "777ffdf1_5b1531ca",
+      "revId": "7365ab4dbd6eebee33f38bcf2d5fc125f6616469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
