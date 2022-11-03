@@ -16,6 +16,24 @@
       "message": "\"run\" was misleading (implied the same CUJ was run multiple times).\nI was only rebuilding (i.e. `m xxx`), in which case I log the description as \"rebuild-\u003ctime\u003e after \u003ccuj\u003e\"",
       "revId": "092d627b8f87f78c75332e06c29bf3f5f39463b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2029bf_db88447f",
+        "filename": "ci/pretty.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-03T17:12:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56c2cb9_cf78caa9",
+      "revId": "092d627b8f87f78c75332e06c29bf3f5f39463b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

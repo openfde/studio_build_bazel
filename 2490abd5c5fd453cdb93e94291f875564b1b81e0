@@ -16,6 +16,24 @@
       "message": "I\u0027d rather always keep all data and just use some shell script to cut it down. See the __get_tip() method.",
       "revId": "2490abd5c5fd453cdb93e94291f875564b1b81e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f3078c_a537eedc",
+        "filename": "ci/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-03T17:12:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "76e0120b_f2cb767a",
+      "revId": "2490abd5c5fd453cdb93e94291f875564b1b81e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
