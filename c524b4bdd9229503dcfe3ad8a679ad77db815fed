@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52220f8d_15b98f5b",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "Please add `doc\u003d` for every attribute.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11394cea_71dcfc5c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "when would this be a file and not a rule?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47839711_c1fcfb31",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "nit: call this _create_tradefed_test_config\n\n_impl suffixes are typically used for the top level rule implementation functions.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54188888_2bef1d35",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "consider using .tradefed.xml to make it clear, and also in case if there are other xml files needed in the future.",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929afb14_3e0786ee",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "This is fragile. What if someone changes one list but not the other? The error if the item isn\u0027t found could also be cryptic.\n\nCan you avoid the indirection and infer the the required template by inspecting ctx.attr.test.kind? Or something else that the ctx.attr.test provides (or can provide)?\n\nhttps://bazel.build/rules/lib/rule_attributes#kind",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be48849_8d18f2f6",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "tradefed",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

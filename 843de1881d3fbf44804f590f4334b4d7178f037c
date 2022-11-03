@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65987162_046480e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T06:47:00Z",
+      "side": 1,
+      "message": "Generally if these are changes that should be submitted together, please group them into the same Gerrit topic.",
+      "parentUuid": "fc84ef9d_603206cb",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4813c7c9_51d4dcca",
