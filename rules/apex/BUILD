@@ -33,6 +33,7 @@ config_setting(
     flag_values = {
         ":in_apex": "True",
     },
+    visibility = ["//visibility:public"],
 )
 
 config_setting(

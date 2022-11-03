@@ -26,7 +26,18 @@ load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 load(":stl.bzl", "stl_info_from_attr")
 load(":stripped_cc_common.bzl", "CcUnstrippedInfo", "stripped_shared_library")
 load(":versioned_cc_common.bzl", "versioned_shared_library")
+load(
+    "//build/bazel/rules/abi:abi_dump.bzl",
+    "AbiDiffInfo",
+    "AbiDumpInfo",
+    "abi_diff_enabled",
+    "abi_dump_aspect",
+    "create_abi_diff",
+    "create_linked_abi_dump",
+)
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+load("@bazel_skylib//lib:dicts.bzl", "dicts")
 
 CcTocInfo = _CcTocInfo
 
@@ -74,9 +85,16 @@ def cc_library_shared(
         data = [],
         use_version_lib = False,
         has_stubs = False,
+        stub_symbol_file = "",
         inject_bssl_hash = False,
         sdk_version = "",
         min_sdk_version = "",
+        abi_checker_enabled = None,
+        abi_checker_symbol_file = None,
+        abi_checker_exclude_symbol_versions = [],
+        abi_checker_exclude_symbol_tags = [],
+        abi_checker_check_all_apis = False,
+        abi_checker_diff_flags = [],
         tags = [],
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
@@ -233,6 +251,15 @@ def cc_library_shared(
         tags = ["manual"],
     )
 
+    if has_stubs and stub_symbol_file != "":
+        abi_checker_symbol_file = stub_symbol_file
+
+    #if name not in ["liblog", "libvndksupport", "libadb_pairing_auth", "libadb_pairing_connection", "libadb_pairing_server"]:
+    #    abi_checker_enabled = False
+    abi_checker_explicitly_disabled = abi_checker_enabled == False
+
+    #abi_checker_enabled = name in ["libadb_pairing_server", "libadb_pairing_auth", "libadb_pairing_connection"]
+    # TODO: skip abi check if env SKIP_ABI_CHECKS is set
     _cc_library_shared_proxy(
         name = name,
         shared = stripped_name,
@@ -243,6 +270,15 @@ def cc_library_shared(
         target_compatible_with = target_compatible_with,
         has_stubs = has_stubs,
         runtime_deps = runtime_deps,
+        abi_checker_enabled = abi_checker_enabled,
+        abi_checker_explicitly_disabled = abi_checker_explicitly_disabled,
+        abi_checker_symbol_file = abi_checker_symbol_file,
+        abi_checker_exclude_symbol_versions = abi_checker_exclude_symbol_versions,
+        abi_checker_exclude_symbol_tags = abi_checker_exclude_symbol_tags,
+        abi_checker_check_all_apis = abi_checker_check_all_apis,
+        abi_checker_diff_flags = abi_checker_diff_flags,
+        abi_ref_dumps_platform = "//prebuilts/abi-dumps/platform:bp2build_all_srcs",
+        abi_ref_dumps_ndk = "//prebuilts/abi-dumps/ndk:bp2build_all_srcs",
         tags = tags,
     )
 
@@ -318,7 +354,7 @@ def _cc_library_shared_proxy_impl(ctx):
 
     files = root_files + [ctx.outputs.output_file, ctx.files.table_of_contents[0]]
 
-    return [
+    providers = [
         DefaultInfo(
             files = depset(direct = files),
             runfiles = ctx.runfiles(files = [ctx.outputs.output_file]),
@@ -330,17 +366,38 @@ def _cc_library_shared_proxy_impl(ctx):
         # linker_inputs of the roots
         ctx.attr.root[CcInfo],
         CcStubLibrariesInfo(has_stubs = ctx.attr.has_stubs),
-        ctx.attr.shared[OutputGroupInfo],
+        #ctx.attr.shared[OutputGroupInfo],
         CcSharedLibraryOutputInfo(output_file = ctx.outputs.output_file),
         CcUnstrippedInfo(unstripped = shared_debuginfo[0]),
     ]
+
+    output_group = ctx.attr.shared[OutputGroupInfo]
+    abi_diff_ok = False
+    if abi_diff_enabled(ctx):
+        dump_files = ctx.attr.root[AbiDumpInfo].dump_files.to_list()
+        linked_dump_file = create_linked_abi_dump(ctx, ctx.outputs.output_file, dump_files)
+        diff_file = create_abi_diff(ctx, ctx.outputs.output_file, linked_dump_file)
+
+        if diff_file != None:
+            abi_diff_ok = True
+            providers.extend([
+                AbiDiffInfo(diff_file = diff_file),
+                OutputGroupInfo(**dicts.add(
+                    {k: output_group[k] for k in dir(output_group) if k not in ["to_json", "to_proto", "_hidden_top_level_INTERNAL_"]},
+                    {"_validation": depset([diff_file])},
+                )),
+            ])
+    if not abi_diff_ok:
+        providers.append(output_group)
+
+    return providers
 
 _cc_library_shared_proxy = rule(
     implementation = _cc_library_shared_proxy_impl,
     attrs = {
         "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo]),
         "shared_debuginfo": attr.label(mandatory = True),
-        "root": attr.label(mandatory = True, providers = [CcInfo]),
+        "root": attr.label(mandatory = True, providers = [CcInfo], aspects = [abi_dump_aspect]),
         "output_file": attr.output(mandatory = True),
         "table_of_contents": attr.label(
             mandatory = True,
@@ -353,6 +410,40 @@ _cc_library_shared_proxy = rule(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
         ),
+        "abi_checker_enabled": attr.bool(default = False),
+        "abi_checker_explicitly_disabled": attr.bool(default = False),
+        "abi_checker_symbol_file": attr.label(allow_single_file = True),
+        "abi_checker_exclude_symbol_versions": attr.string_list(default = []),
+        "abi_checker_exclude_symbol_tags": attr.string_list(default = []),
+        "abi_checker_check_all_apis": attr.bool(default = False),
+        "abi_checker_diff_flags": attr.string_list(default = []),
+        "abi_ref_dumps_platform": attr.label(),
+        "abi_ref_dumps_ndk": attr.label(),
+        "_skip_abi_checks": attr.label(
+            default = "//build/bazel/flags/cc/abi:skip_abi_checks",
+        ),
+        "_in_apex": attr.label(
+            default = "//build/bazel/rules/apex:in_apex",
+        ),
+        "_abi_dumper": attr.label(
+            allow_files = True,
+            executable = True,
+            cfg = "exec",
+            default = Label("//prebuilts/clang-tools:linux-x86/bin/header-abi-dumper"),
+        ),
+        "_abi_linker": attr.label(
+            allow_files = True,
+            executable = True,
+            cfg = "exec",
+            default = Label("//prebuilts/clang-tools:linux-x86/bin/header-abi-linker"),
+        ),
+        "_abi_diff": attr.label(
+            allow_files = True,
+            executable = True,
+            cfg = "exec",
+            default = Label("//prebuilts/clang-tools:linux-x86/bin/header-abi-diff"),
+        ),
+        "_platform_utils": attr.label(default = Label("//build/bazel/platforms:platform_utils")),
     },
     fragments = ["cpp"],
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
