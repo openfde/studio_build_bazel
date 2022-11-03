@@ -38,6 +38,7 @@ ApexInfo = provider(
         "bundle_key_info": "APEX bundle signing public/private key pair (the value of the key: attribute).",
         "container_key_info": "Info of the container key provided as AndroidAppCertificateInfo.",
         "package_name": "APEX package name.",
+        "symbols_used_by_apex": "Symbol list used by this APEX.",
     },
 )
 
@@ -457,8 +458,41 @@ def _apex_rule_impl(ctx):
         _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
 
     apex_key_info = ctx.attr.key[ApexKeyInfo]
+
+    # Can we get this staging dir from the staging dir builder action instead of extracting it with deapexer?
+    staging_dir = ctx.actions.declare_directory(ctx.attr.name + "_flattened/")
+    ctx.actions.run(
+        inputs = [unsigned_apex],
+        outputs = [staging_dir],
+        executable = ctx.executable._deapexer,
+        tools = [ctx.attr._debugfs.files_to_run, ctx.attr._blkid.files_to_run],
+        arguments = [
+            "--debugfs_path",
+            ctx.executable._debugfs.path,
+            "--blkid_path",
+            ctx.executable._blkid.path,
+            "extract",
+            unsigned_apex.path,
+            staging_dir.path,
+        ],
+    )
+
+    symbols_using_file = ctx.actions.declare_file(ctx.attr.name + "_using.txt")
+    ctx.actions.run(
+        outputs = [symbols_using_file],
+        inputs = [ctx.executable._gen_ndk_usedby_apex, ctx.file._readelf, staging_dir],
+        executable = ctx.executable._gen_ndk_usedby_apex,
+        arguments = [
+            staging_dir.path,
+            ctx.file._readelf.path,
+            symbols_using_file.path,
+        ],
+        progress_message = "Generating symbol list used by the %s apex" % ctx.attr.name,
+        mnemonic = "ApexUsingSymbolsCoverage",
+    )
+
     return [
-        DefaultInfo(files = depset([signed_apex])),
+        DefaultInfo(files = depset([signed_apex, symbols_using_file])),
         ApexInfo(
             signed_output = signed_apex,
             unsigned_output = unsigned_apex,
@@ -467,6 +501,7 @@ def _apex_rule_impl(ctx):
             bundle_key_info = apex_key_info,
             container_key_info = apex_cert_info,
             package_name = ctx.attr.package_name,
+            symbols_used_by_apex = symbols_using_file,
         ),
     ]
 
@@ -533,6 +568,34 @@ _apex = rule(
         "_apexer_verbose": attr.label(
             default = "//build/bazel/rules/apex:apexer_verbose",
             doc = "If enabled, make apexer log verbosely.",
+        ),
+        # todo: add to toolchain
+        "_gen_ndk_usedby_apex": attr.label(
+            default = "//build/soong/scripts:gen_ndk_usedby_apex.sh",
+            executable = True,
+            cfg = "exec",
+            allow_single_file = [".sh"],
+        ),
+        "_readelf": attr.label(
+            cfg = "exec",
+            executable = True,
+            allow_single_file = True,
+            default = "//prebuilts/clang/host/linux-x86:llvm-readelf",
+        ),
+        "_deapexer": attr.label(
+            cfg = "exec",
+            executable = True,
+            default = "//system/apex/tools:deapexer",
+        ),
+        "_debugfs": attr.label(
+            cfg = "exec",
+            executable = True,
+            default = "//external/e2fsprogs/debugfs:debugfs_static",
+        ),
+        "_blkid": attr.label(
+            cfg = "exec",
+            executable = True,
+            default = "//external/e2fsprogs/misc:blkid",
         ),
     },
     toolchains = ["//build/bazel/rules/apex:apex_toolchain_type"],
