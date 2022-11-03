@@ -26,6 +26,8 @@ load(":generate_toc.bzl", "shared_library_toc", _CcTocInfo = "CcTocInfo")
 load(":stl.bzl", "stl_info_from_attr")
 load(":stripped_cc_common.bzl", "CcUnstrippedInfo", "stripped_shared_library")
 load(":versioned_cc_common.bzl", "versioned_shared_library")
+load("//build/bazel/rules/abi:abi_dump.bzl", "AbiDiffInfo", "abi_dump")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 
 CcTocInfo = _CcTocInfo
@@ -74,9 +76,16 @@ def cc_library_shared(
         data = [],
         use_version_lib = False,
         has_stubs = False,
+        stub_symbol_file = "",
         inject_bssl_hash = False,
         sdk_version = "",
         min_sdk_version = "",
+        abi_checker_enabled = None,
+        abi_checker_symbol_file = None,
+        abi_checker_exclude_symbol_versions = [],
+        abi_checker_exclude_symbol_tags = [],
+        abi_checker_check_all_apis = False,
+        abi_checker_diff_flags = [],
         tags = [],
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
@@ -233,6 +242,32 @@ def cc_library_shared(
         tags = ["manual"],
     )
 
+    if has_stubs and stub_symbol_file != "":
+        abi_checker_symbol_file = stub_symbol_file
+
+    #if name not in ["liblog", "libvndksupport", "libadb_pairing_auth", "libadb_pairing_connection", "libadb_pairing_server"]:
+    #    abi_checker_enabled = False
+    abi_checker_explicitly_disabled = abi_checker_enabled == False
+
+    abi_dump_name = name + "_abi_dump"
+    abi_dump(
+        name = abi_dump_name,
+        shared = stripped_name,
+        root = shared_root_name,
+        soname = soname,
+        has_stubs = has_stubs,
+        abi_checker_enabled = abi_checker_enabled,
+        abi_checker_explicitly_disabled = abi_checker_explicitly_disabled,
+        abi_checker_symbol_file = abi_checker_symbol_file,
+        abi_checker_exclude_symbol_versions = abi_checker_exclude_symbol_versions,
+        abi_checker_exclude_symbol_tags = abi_checker_exclude_symbol_tags,
+        abi_checker_check_all_apis = abi_checker_check_all_apis,
+        abi_checker_diff_flags = abi_checker_diff_flags,
+        abi_ref_dumps_platform = "//prebuilts/abi-dumps/platform:bp2build_all_srcs",
+        abi_ref_dumps_ndk = "//prebuilts/abi-dumps/ndk:bp2build_all_srcs",
+        tags = ["manual"],
+    )
+
     _cc_library_shared_proxy(
         name = name,
         shared = stripped_name,
@@ -243,6 +278,7 @@ def cc_library_shared(
         target_compatible_with = target_compatible_with,
         has_stubs = has_stubs,
         runtime_deps = runtime_deps,
+        abi_dump = abi_dump_name,
         tags = tags,
     )
 
@@ -307,8 +343,11 @@ def _cc_library_shared_proxy_impl(ctx):
     # can be directly installed into a system image; this installation treats
     # symlinks differently from real files (symlinks will be preserved relative
     # to the image root).
+    inputs = [shared_lib]
+    if AbiDiffInfo in ctx.attr.abi_dump and ctx.attr.abi_dump[AbiDiffInfo].diff_files != None:
+        inputs.extend(ctx.attr.abi_dump[AbiDiffInfo].diff_files)
     ctx.actions.run_shell(
-        inputs = depset(direct = [shared_lib]),
+        inputs = depset(direct = inputs),
         outputs = [ctx.outputs.output_file],
         command = "cp -f %s %s" % (shared_lib.path, ctx.outputs.output_file.path),
         mnemonic = "CopyFile",
@@ -353,6 +392,7 @@ _cc_library_shared_proxy = rule(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
         ),
+        "abi_dump": attr.label(providers = [AbiDiffInfo]),
     },
     fragments = ["cpp"],
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
