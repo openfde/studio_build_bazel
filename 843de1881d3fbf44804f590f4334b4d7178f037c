@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb30f920_eff68e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T07:12:41Z",
+      "side": 1,
+      "message": "Presubmit failures look legit because of the ungrouped changes:\n\n```\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/rules/tradefed/BUILD.bazel:7:20: every rule of type tradefed_deviceless_test implicitly depends upon the target \u0027//build/make/core:native_host_test_config_template.xml\u0027, but this target could not be found because of: no such package \u0027build/make/core\u0027: BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - /buildbot/src/android/master/out/soong/workspace/build/make/core\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/rules/tradefed/BUILD.bazel:7:20: every rule of type tradefed_deviceless_test implicitly depends upon the target \u0027//build/make/core:native_test_config_template.xml\u0027, but this target could not be found because of: no such package \u0027build/make/core\u0027: BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - /buildbot/src/android/master/out/soong/workspace/build/make/core\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/rules/tradefed/BUILD.bazel:7:20: every rule of type tradefed_deviceless_test implicitly depends upon the target \u0027//build/make/core:native_host_test_config_template.xml\u0027, but this target could not be found because of: no such package \u0027build/make/core\u0027: BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n - /buildbot/src/android/master/out/soong/workspace/build/make/core\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/rules/tradefed/BUILD.bazel:7:20: every rule of type tradefed_deviceless_test implicitly depends upon the target \u0027//build/make/core:native_test_config_template.xml\u0027, but this target could not be found because of: no such package \u0027build/make/core\u0027: BUILD file not found in any of the following directories. Add a BUILD file to a directory to mark it as a package.\n```",
+      "parentUuid": "65987162_046480e7",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4813c7c9_51d4dcca",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 6

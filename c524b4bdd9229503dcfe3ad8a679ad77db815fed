@@ -137,6 +137,75 @@
       },
       "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c9cfeb_df4caf74",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T07:12:41Z",
+      "side": 1,
+      "message": "consider parameterizing these expected outputs as part of the test inputs, instead of hardcoding them. \n\nlike this: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/bpf/bpf_test.bzl;l\u003d73-78;drc\u003de82b494fe7f7ebc5099e65150f484437c65727de",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867de297_1cbdaf6d",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T07:12:41Z",
+      "side": 1,
+      "message": "add `tags \u003d [\"manual\"]` to all the targets except for the top level test itself to avoid building them directly when you run `b test //build/bazel/rules/...`",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2213642_c2078362",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T07:12:41Z",
+      "side": 1,
+      "message": "Give this a more descriptive name.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
