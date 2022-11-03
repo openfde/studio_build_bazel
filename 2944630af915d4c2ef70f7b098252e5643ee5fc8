@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bed799_cb8f8621",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T23:32:53Z",
+      "side": 1,
+      "message": "nit: this is not an apexer action",
+      "range": {
+        "startLine": 1378,
+        "startChar": 12,
+        "endLine": 1378,
+        "endChar": 18
+      },
+      "revId": "2944630af915d4c2ef70f7b098252e5643ee5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

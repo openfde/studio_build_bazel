@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecde6eb9_312bea84",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-03T23:32:53Z",
+      "side": 1,
+      "message": "SGTM. Thanks for confirming!",
+      "parentUuid": "32ff8b04_d81f4931",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "65d27296babc8b730fb439cd1fb6237580e46bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "babcd6a9_3f556436",
