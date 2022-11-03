@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8c54ea_89b16e2b",
+        "filename": "rules/tradefed/config_cc_host.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "BUILD file for templates\nhttps://android-review.googlesource.com/c/platform/build/+/2282245\naddition to allow list\nhttps://android-review.googlesource.com/c/platform/build/soong/+/2283141",
+      "parentUuid": "f5f9d838_dd124afa",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaab5caf_c2f8d00d",
@@ -207,6 +231,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c532b0_b44318fe",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "good catch - switched to deriving the name from the test label.",
+      "parentUuid": "61bd6a9e_73c58dd0",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21017257_737917de",
@@ -268,6 +316,30 @@
       "side": 1,
       "message": "ack, please add a TODO for follow up simplification",
       "parentUuid": "ca2dedd0_a7911a5a",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "529e9f5789c49e8f78246f4800741fe056f6b3f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba59372_88237d64",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "added a TODO",
+      "parentUuid": "50c59b6a_dd5d7b61",
       "range": {
         "startLine": 25,
         "startChar": 4,

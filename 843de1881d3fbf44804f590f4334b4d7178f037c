@@ -35,6 +35,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a8bdc9_df074c4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "should now be ready for review.\n\nthe changes in other repos are:\ntradefed config templates -- https://android-review.googlesource.com/c/platform/build/+/2282245\nand\nBUILD allowlist updates -- https://android-review.googlesource.com/c/platform/build/soong/+/2283141",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc84ef9d_603206cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "this should now be ready for review.\n\nthe changes in other repos are:\ntradefed config templates -- https://android-review.googlesource.com/c/platform/build/+/2282245\nand\nBUILD allowlist updates -- https://android-review.googlesource.com/c/platform/build/soong/+/2283141",
+      "parentUuid": "4046c057_ee60bd9a",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4813c7c9_51d4dcca",
@@ -48,6 +83,30 @@
       "writtenOn": "2022-11-02T10:47:29Z",
       "side": 1,
       "message": "No need to create runfiles and DefaultInfo here. These two lines can be simplified to `return out`, and then merge the xml file into the runfiles at line 102.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5f0347_0ec7b126",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-03T05:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4813c7c9_51d4dcca",
       "range": {
         "startLine": 82,
         "startChar": 4,
