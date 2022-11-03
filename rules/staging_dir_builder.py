@@ -31,11 +31,11 @@ def main(argv):
     replaced with the path to the staging directory.
 
     Example:
-    staging_dir_builder file_mapping.json path/to/apexer --various-apexer-flags STAGING_DIR_PLACEHOLDER path/to/out.apex.unsigned
+    staging_dir_builder file_mapping.json path/to/staging_dir path/to/apexer --various-apexer-flags STAGING_DIR_PLACEHOLDER path/to/out.apex.unsigned
     '''
-    if len(argv) < 2:
-        sys.exit('usage: staging_dir_builder MAPPING_FILE COMMAND...')
-    if "STAGING_DIR_PLACEHOLDER" not in argv[1:]:
+    if len(argv) < 3:
+        sys.exit('usage: staging_dir_builder MAPPING_FILE COMMAND STAGING_DIR...')
+    if "STAGING_DIR_PLACEHOLDER" not in argv[2:]:
         sys.exit('At least one argument must be "STAGING_DIR_PLACEHOLDER"')
 
     try:
@@ -65,49 +65,49 @@ def main(argv):
         cleaned_file_mapping[path_in_staging_dir] = path_in_bazel
     file_mapping = cleaned_file_mapping
 
-    argv = argv[1:]
+    staging_dir = argv[1]
+    argv = argv[2:]
 
-    with tempfile.TemporaryDirectory() as staging_dir:
-        for path_in_staging_dir, path_in_bazel in file_mapping.items():
-            path_in_staging_dir = os.path.join(staging_dir, path_in_staging_dir)
+    for path_in_staging_dir, path_in_bazel in file_mapping.items():
+        path_in_staging_dir = os.path.join(staging_dir, path_in_staging_dir)
 
-            # Because Bazel execution root is a symlink forest, all the input files are symlinks, these
-            # include the dependency files declared in the BUILD files as well as the files declared
-            # and created in the bzl files. For sandbox runs the former are two or more level symlinks and
-            # latter are one level symlinks. For non-sandbox runs, the former are one level symlinks
-            # and the latter are actual files. Here are some examples:
-            #
-            # Two level symlinks:
-            # system/timezone/output_data/version/tz_version ->
-            # /usr/local/google/home/...out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
-            # execroot/__main__/system/timezone/output_data/version/tz_version ->
-            # /usr/local/google/home/.../system/timezone/output_data/version/tz_version
-            #
-            # Three level symlinks:
-            # bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/libcrypto.so ->
-            # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
-            # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/libcrypto.so ->
-            # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
-            # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/
-            # liblibcrypto_stripped.so ->
-            # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
-            # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/
-            # liblibcrypto_unstripped.so
-            #
-            # One level symlinks:
-            # bazel-out/android_target-fastbuild/bin/system/timezone/apex/apex_manifest.pb ->
-            # /usr/local/google/home/.../out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
-            # execroot/__main__/bazel-out/android_target-fastbuild/bin/system/timezone/apex/
-            # apex_manifest.pb
-            if os.path.islink(path_in_bazel):
+        # Because Bazel execution root is a symlink forest, all the input files are symlinks, these
+        # include the dependency files declared in the BUILD files as well as the files declared
+        # and created in the bzl files. For sandbox runs the former are two or more level symlinks and
+        # latter are one level symlinks. For non-sandbox runs, the former are one level symlinks
+        # and the latter are actual files. Here are some examples:
+        #
+        # Two level symlinks:
+        # system/timezone/output_data/version/tz_version ->
+        # /usr/local/google/home/...out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
+        # execroot/__main__/system/timezone/output_data/version/tz_version ->
+        # /usr/local/google/home/.../system/timezone/output_data/version/tz_version
+        #
+        # Three level symlinks:
+        # bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/libcrypto.so ->
+        # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
+        # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/libcrypto.so ->
+        # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
+        # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/
+        # liblibcrypto_stripped.so ->
+        # /usr/local/google/home/yudiliu/android/aosp/master/out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
+        # execroot/__main__/bazel-out/android_x86_64-fastbuild-ST-4ecd5e98bfdd/bin/external/boringssl/
+        # liblibcrypto_unstripped.so
+        #
+        # One level symlinks:
+        # bazel-out/android_target-fastbuild/bin/system/timezone/apex/apex_manifest.pb ->
+        # /usr/local/google/home/.../out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
+        # execroot/__main__/bazel-out/android_target-fastbuild/bin/system/timezone/apex/
+        # apex_manifest.pb
+        if os.path.islink(path_in_bazel):
+            path_in_bazel = os.readlink(path_in_bazel)
+
+            # For sandbox run these are the 2nd level symlinks and we need to resolve
+            while os.path.islink(path_in_bazel) and 'execroot/__main__' in path_in_bazel:
                 path_in_bazel = os.readlink(path_in_bazel)
 
-                # For sandbox run these are the 2nd level symlinks and we need to resolve
-                while os.path.islink(path_in_bazel) and 'execroot/__main__' in path_in_bazel:
-                    path_in_bazel = os.readlink(path_in_bazel)
-
-            os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
-            shutil.copyfile(path_in_bazel, path_in_staging_dir, follow_symlinks=False)
+        os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
+        shutil.copyfile(path_in_bazel, path_in_staging_dir, follow_symlinks=False)
 
         for i in range(len(argv)):
             if argv[i] == 'STAGING_DIR_PLACEHOLDER':
