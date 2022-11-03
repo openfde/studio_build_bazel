@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c03b7bb_f79226b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-03T22:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "971d01e5_3ee58175",
+      "revId": "65d27296babc8b730fb439cd1fb6237580e46bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90313c0d_55afdb93",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-03T07:30:28Z",
       "side": 1,
       "message": "Can you add a comment to describe what this is for?",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 31
+      },
+      "revId": "65d27296babc8b730fb439cd1fb6237580e46bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bd8aa87_f73e5c36",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-03T22:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90313c0d_55afdb93",
       "range": {
         "startLine": 270,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ff8b04_d81f4931",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-03T22:42:55Z",
+      "side": 1,
+      "message": "Discussed with sophiez@ and will delete gen_ndk_backedby_apex.sh from the code base and use \"echo\" in soong. Created b/257321800 to track the change.",
+      "parentUuid": "76c85f65_0d4db46f",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "65d27296babc8b730fb439cd1fb6237580e46bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "babcd6a9_3f556436",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-03T07:30:28Z",
       "side": 1,
       "message": "Put this into ApexInfo instead? Unless building the apex target on the command line should produce this file.",
+      "range": {
+        "startLine": 475,
+        "startChar": 49,
+        "endLine": 475,
+        "endChar": 61
+      },
+      "revId": "65d27296babc8b730fb439cd1fb6237580e46bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38acfa15_1f80f50c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-03T22:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "babcd6a9_3f556436",
       "range": {
         "startLine": 475,
         "startChar": 49,
