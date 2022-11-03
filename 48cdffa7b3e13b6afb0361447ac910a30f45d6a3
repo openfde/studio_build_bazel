@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636eb816_a587a375",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-03T16:23:59Z",
+      "side": 1,
+      "message": "add a break here? or if you really want len(clang_flags) to be as small as possible, try iterating from index len(args) - 1 to 0?",
+      "range": {
+        "startLine": 147,
+        "startChar": 26,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "48cdffa7b3e13b6afb0361447ac910a30f45d6a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
