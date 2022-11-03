@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942725d5_b7b6652d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-03T17:35:25Z",
+      "side": 1,
+      "message": "Does bazel delete the contents of the directory from the previous run?",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c28234_77562cfd",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-03T17:35:25Z",
+      "side": 1,
+      "message": "Consider returning a struct here now that we have so many different things to return.",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef49fdc4_0b448b66",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-03T17:35:25Z",
+      "side": 1,
+      "message": "Consider wrapping gen_ndk_usedby_apex in a staging_dir_builder call so that we don\u0027t need this level of flexibility. Though it will come with the downside of building the staging dir twice.\n\n\nI thought the reason we didn\u0027t use declare_directory in the first place was that passing it to a bazel action would give all the files in it as symlinks. Is that still the case for gen_ndk_usedby_apex, it\u0027s just that gen_ndk_usedby_apex is ok with symlinks?\n\nIf you keep it this way, could you refactor it to use argparse to parse the arguments? Using 2 positional arguments and `parse_known_args` to get the command to run.",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
