@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "479d6188_f5c841bf",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-04T09:09:23Z",
+      "side": 1,
+      "message": "Yes:\n\n```\n$ tree bazel-bin/packages/modules/adb/apex/com.android.adbd_staging_dir/ -L 2\nbazel-bin/packages/modules/adb/apex/com.android.adbd_staging_dir/\n├── bin\n│   └── adbd\n├── etc\n│   └── init.rc\n├── lib\n│   ├── libadbconnection_client.so\n│   ├── libadb_pairing_auth.so\n│   ├── libadb_pairing_connection.so\n│   ├── libadb_pairing_server.so\n│   ├── libbase.so\n│   ├── libcrypto.so\n│   ├── libcrypto_utils.so\n│   ├── libc++.so\n│   └── libcutils.so\n└── lib64\n    ├── libadbconnection_client.so\n    ├── libadb_pairing_auth.so\n    ├── libadb_pairing_connection.so\n    ├── libadb_pairing_server.so\n    ├── libbase.so\n    ├── libcrypto.so\n    ├── libcrypto_utils.so\n    ├── libc++.so\n    └── libcutils.so\n\n4 directories, 20 files\n\n# remove shutil.copyfile in staging_dir_builder.py\n$ bazel build --config\u003dbp2build //packages/modules/adb/apex:com.android.adbd\nTarget //packages/modules/adb/apex:com.android.adbd up-to-date:\n  bazel-bin/packages/modules/adb/apex/com.android.adbd.apex\nINFO: Elapsed time: 5.286s, Critical Path: 4.47s\nINFO: 3 processes: 1 internal, 2 linux-sandbox.\nINFO: Build completed successfully, 3 total actions\n\n$ tree bazel-bin/packages/modules/adb/apex/com.android.adbd_staging_dir/ -L 2\nbazel-bin/packages/modules/adb/apex/com.android.adbd_staging_dir/\n├── bin\n├── etc\n├── lib\n└── lib64\n\n4 directories, 0 files\n```\n\nI believe the pertinent call to delete stale output directories before running an action is done in Action#prepare: https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/skyframe/SkyframeActionExecutor.java;l\u003d1014-1021;drc\u003daa45f5f3301c5005294df084cdf99c45d6f95d53\n\nand base implementation in the AbstractAction class: https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/actions/AbstractAction.java;l\u003d582-589;drc\u003d2f8b4849bb4732c52eef0f194cf21ccf89811132\n\nwhich eventually calls AbstractAction#deleteOutputs: https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/actions/AbstractAction.java;l\u003d401-444;drc\u003d2f8b4849bb4732c52eef0f194cf21ccf89811132",
+      "parentUuid": "942725d5_b7b6652d",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5c28234_77562cfd",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfc615c_3920a8fb",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-04T09:09:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c28234_77562cfd",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef49fdc4_0b448b66",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-03T17:35:25Z",
       "side": 1,
       "message": "Consider wrapping gen_ndk_usedby_apex in a staging_dir_builder call so that we don\u0027t need this level of flexibility. Though it will come with the downside of building the staging dir twice.\n\n\nI thought the reason we didn\u0027t use declare_directory in the first place was that passing it to a bazel action would give all the files in it as symlinks. Is that still the case for gen_ndk_usedby_apex, it\u0027s just that gen_ndk_usedby_apex is ok with symlinks?\n\nIf you keep it this way, could you refactor it to use argparse to parse the arguments? Using 2 positional arguments and `parse_known_args` to get the command to run.",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "517d3965_c02ca22e",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-04T09:09:23Z",
+      "side": 1,
+      "message": "Yeah the staging dir contains symlinks when gen_ndk_usedby_apex reads it in the bazel sandbox. That\u0027s why I added -L flags to the find command in the script. It\u0027s unfortunate, but I find this more ergonomic than to build the staging dir twice. \n\nI added a note to the declare_directory line to make this clear.\n\nRefactored the script to use argparse.",
+      "parentUuid": "ef49fdc4_0b448b66",
       "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
