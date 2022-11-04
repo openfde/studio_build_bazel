@@ -104,6 +104,24 @@
       "parentUuid": "ef49fdc4_0b448b66",
       "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eebbc2_6e38eabd",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-04T17:35:50Z",
+      "side": 1,
+      "message": "I\u0027m surprised you find it more ergonomic, all you\u0027d need to pass to _generate_symbols_used_by_apex is the file_mapping instead of the staging dir folder.",
+      "parentUuid": "517d3965_c02ca22e",
+      "revId": "22b9ea9d35e2fd2567b8f9994991013a5dbc2381",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

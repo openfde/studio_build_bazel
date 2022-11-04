@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7523e58_b6001f70",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-04T17:35:50Z",
+      "side": 1,
+      "message": "Remove this logic, as any code using the staging dir builder now already knows the staging dir path and doesn\u0027t need this placeholder.",
+      "revId": "e1ad637e647d8f16b2913d2d37733e203f1db8b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8830abb8_bfdae851",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-04T17:35:50Z",
+      "side": 1,
+      "message": "Preferably, this function would be called \"main\", the other one could be called build_staging_dir, and the code to run the command could be moved into main.",
+      "revId": "e1ad637e647d8f16b2913d2d37733e203f1db8b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2bd6061_db1bb6f3",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-04T17:35:50Z",
+      "side": 1,
+      "message": "`type\u003dstr` is the default, remove.",
+      "revId": "e1ad637e647d8f16b2913d2d37733e203f1db8b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
