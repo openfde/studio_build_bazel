@@ -22,6 +22,30 @@
       },
       "revId": "2944630af915d4c2ef70f7b098252e5643ee5fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0ad60d_95a51b29",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-04T00:55:09Z",
+      "side": 1,
+      "message": "Forgot to change the message after copying it. Thanks for catching it.",
+      "parentUuid": "78bed799_cb8f8621",
+      "range": {
+        "startLine": 1378,
+        "startChar": 12,
+        "endLine": 1378,
+        "endChar": 18
+      },
+      "revId": "2944630af915d4c2ef70f7b098252e5643ee5fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
