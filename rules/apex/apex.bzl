@@ -39,6 +39,7 @@ ApexInfo = provider(
         "container_key_info": "Info of the container key provided as AndroidAppCertificateInfo.",
         "package_name": "APEX package name.",
         "backing_libs": "File containing libraries used by the APEX.",
+        "installed_files": "File containing all files installed by the APEX",
     },
 )
 
@@ -277,6 +278,20 @@ def _generate_apex_backing_file(ctx, backing_libs):
     )
     return backing_file
 
+# Generate installed-files.txt which lists all installed files by the APEX.
+def _generate_installed_files_list(ctx, file_mapping):
+    installed_files = ctx.actions.declare_file(ctx.attr.name + "-installed-files.txt")
+    command = []
+    for device_path, bazel_file in file_mapping.items():
+        command.append("echo $(wc -c < %s) ./%s" % (bazel_file.path, device_path))
+    ctx.actions.run_shell(
+        inputs = file_mapping.values(),
+        outputs = [installed_files],
+        mnemonic = "GenerateApexInstalledFileList",
+        command = "(" + "; ".join(command) + ") | sort -nr > " + installed_files.path,
+    )
+    return installed_files
+
 # apexer - generate the APEX file.
 def _run_apexer(ctx, apex_toolchain):
     # Inputs
@@ -398,6 +413,7 @@ def _run_apexer(ctx, apex_toolchain):
         requires_native_libs,
         provides_native_libs,
         _generate_apex_backing_file(ctx, backing_libs),
+        _generate_installed_files_list(ctx, file_mapping),
     )
 
 # Sign a file with signapk.
@@ -458,7 +474,7 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
 
-    unsigned_apex, requires_native_libs, provides_native_libs, backing_file = _run_apexer(ctx, apex_toolchain)
+    unsigned_apex, requires_native_libs, provides_native_libs, backing_file, installed_files = _run_apexer(ctx, apex_toolchain)
 
     apex_cert_info = ctx.attr.certificate[AndroidAppCertificateInfo]
     private_key = apex_cert_info.pk8
@@ -484,6 +500,7 @@ def _apex_rule_impl(ctx):
             container_key_info = apex_cert_info,
             package_name = ctx.attr.package_name,
             backing_libs = backing_file,
+            installed_files = installed_files,
         ),
     ]
 
