@@ -1,0 +1,11 @@
+1801944 ./bin/adbd
+767292 ./lib/libcrypto.so
+438504 ./lib/libc++.so
+291460 ./lib/libadb_pairing_connection.so
+173244 ./lib/libbase.so
+124336 ./lib/libadb_pairing_auth.so
+123928 ./lib/libadbconnection_client.so
+59756 ./lib/libcutils.so
+36356 ./lib/libadb_pairing_server.so
+3744 ./lib/libcrypto_utils.so
+181 ./etc/init.rc

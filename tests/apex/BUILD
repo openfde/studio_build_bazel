@@ -62,3 +62,32 @@ diff_test(
     file2 = "com.android.adbd.apex_manifest.json.golden",
     target_compatible_with = ["//build/bazel/platforms/os:linux"],
 )
+
+filegroup(
+    name = "com.android.adbd_backing_libs",
+    srcs = ["//packages/modules/adb/apex:com.android.adbd"],
+    output_group = "backing_libs",
+)
+
+diff_test(
+    name = "com.android.adbd_backing_libs_diff_test",
+    file1 = ":com.android.adbd_backing_libs",
+    file2 = "com.android.adbd_backing.txt.golden",
+    target_compatible_with = ["//build/bazel/platforms/os:linux"],
+)
+
+filegroup(
+    name = "com.android.adbd_installed_files",
+    srcs = ["//packages/modules/adb/apex:com.android.adbd"],
+    output_group = "installed_files",
+)
+
+# The installed-files.txt is sorted by the column of file size, so the file
+# com.android.adbd_installed-files.txt.golden is modified with the file size
+# from Bazel-built installed-files.txt, but both contain the same set of files.
+diff_test(
+    name = "com.android.adbd_installed_file_diff_test",
+    file1 = ":com.android.adbd_installed_files",
+    file2 = "com.android.adbd_installed-files.txt.golden",
+    target_compatible_with = ["//build/bazel/platforms/os:linux"],
+)
