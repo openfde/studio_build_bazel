@@ -16,6 +16,24 @@
       "message": "Can you add a golden diff test for this file in //build/bazel/tests/apex against the minimal apex?",
       "revId": "265d3230e3aa1f4b6e87d29fb8db980b04e6cddd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fafdcfe_3494c8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-11-05T07:52:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2daa155_82a94312",
+      "revId": "265d3230e3aa1f4b6e87d29fb8db980b04e6cddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
