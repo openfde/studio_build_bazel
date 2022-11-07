@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbe20bf6_f38a4de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "Use a topic to group changes that should be ran against presubmit and submitted together: https://gerrit-review.googlesource.com/Documentation/cross-repository-changes.html\n\nOtherwise this CL will just run on presubmit by itself.",
+      "parentUuid": "c970a6b5_27a3fa9f",
+      "revId": "843de1881d3fbf44804f590f4334b4d7178f037c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4813c7c9_51d4dcca",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 6

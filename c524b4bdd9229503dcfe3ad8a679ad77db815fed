@@ -236,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8090b8_1f282f68",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "Looks better now, thanks.",
+      "parentUuid": "70a209c1_fa5a514b",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be48849_8d18f2f6",
@@ -278,6 +302,29 @@
         "startChar": 19,
         "endLine": 84,
         "endChar": 26
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f2cff2_fbba1f10",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused, are you not tackling deviceless tests anymore in this change?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 24
       },
       "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

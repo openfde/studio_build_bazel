@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3d2154_4ba5dc5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "Shaping up well, thanks.",
+      "revId": "1a39575c86805e4e4a7005ff0ecdf9fe9d21c400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8c1da1_ddf5600d",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "duplicate license header.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "1a39575c86805e4e4a7005ff0ecdf9fe9d21c400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7064683e_0b0e0058",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "You could use CcInfo as the key directly.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "1a39575c86805e4e4a7005ff0ecdf9fe9d21c400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2cbcaf_ed3a3b40",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "You can replace this with:\n\n```\ntemplates \u003d [t for t in ctx.attr._config_templates if str(t) \u003d\u003d _config_templates[key]]\nif len(templates) !\u003d 1:\n    fail(\"expected only 1 template to match\")\nelse:\n    template_file \u003d templates[0].files.to_list()[0]\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "1a39575c86805e4e4a7005ff0ecdf9fe9d21c400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095bfa24_34860c13",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-07T12:23:19Z",
+      "side": 1,
+      "message": "just hardcode this as `cc` and skip the `config_type` check on line 56?",
+      "range": {
+        "startLine": 52,
+        "startChar": 25,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "1a39575c86805e4e4a7005ff0ecdf9fe9d21c400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
