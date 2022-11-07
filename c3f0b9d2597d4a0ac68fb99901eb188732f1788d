@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032001460",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2286037?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "546a72a6_461872e7",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "tests/apex/BUILD",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "    target_compatible_with \u003d [\"//build/bazel/platforms/arch:arm\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "243fff97_75a40425",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-07T23:57:01Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier tests/apex/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "c3f0b9d2597d4a0ac68fb99901eb188732f1788d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
