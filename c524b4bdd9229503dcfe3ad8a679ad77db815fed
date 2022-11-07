@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06aa407_a06872c6",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52220f8d_15b98f5b",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11394cea_71dcfc5c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-03T06:47:00Z",
       "side": 1,
       "message": "when would this be a file and not a rule?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac522e42_900ccabd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "removed `allow_single_file \u003d True,`",
+      "parentUuid": "11394cea_71dcfc5c",
       "range": {
         "startLine": 48,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f606435b_4c31b600",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47839711_c1fcfb31",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 30
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54188888_2bef1d35",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-03T06:47:00Z",
       "side": 1,
       "message": "consider using .tradefed.xml to make it clear, and also in case if there are other xml files needed in the future.",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cabe15_c95b28eb",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "realized that these should be .config.\nupdated to .tradefed.config",
+      "parentUuid": "54188888_2bef1d35",
       "range": {
         "startLine": 67,
         "startChar": 52,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70a209c1_fa5a514b",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "modified to infer the template from the provider.\nplease let me know if you know of a better way.",
+      "parentUuid": "929afb14_3e0786ee",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9be48849_8d18f2f6",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 7
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-03T06:47:00Z",
       "side": 1,
       "message": "tradefed",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f170ddd2_9ec6e153",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be48849_8d18f2f6",
       "range": {
         "startLine": 84,
         "startChar": 19,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af94c67_d7e4da9d",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c9cfeb_df4caf74",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "867de297_1cbdaf6d",
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0d56d5_d965593b",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "867de297_1cbdaf6d",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2213642_c2078362",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-11-03T07:12:41Z",
       "side": 1,
       "message": "Give this a more descriptive name.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1288fd_e1581c71",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-07T11:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2213642_c2078362",
       "range": {
         "startLine": 67,
         "startChar": 4,
