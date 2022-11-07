@@ -340,8 +340,10 @@ def _cc_library_combiner_impl(ctx):
             ctx.attr.tidy_checks,
             ctx.attr.tidy_checks_as_errors,
         )
+        tidy_files = depset(cpp_tidy_outs + c_tidy_outs)
         providers.append(OutputGroupInfo(
-            _validation = depset(cpp_tidy_outs + c_tidy_outs),
+            _validation = tidy_files,
+            tidy_files = tidy_files,
         ))
 
     return providers
