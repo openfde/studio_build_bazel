@@ -409,6 +409,7 @@ def _run_apexer(ctx, apex_toolchain):
         provides_native_libs = provides_native_libs,
         backing_libs = _generate_apex_backing_file(ctx, backing_libs),
         symbols_used_by_apex = _generate_symbols_used_by_apex(ctx, apex_toolchain, staging_dir),
+        java_symbols_used_by_apex = _generate_java_symbols_used_by_apex(ctx, apex_toolchain),
     )
 
 # Sign a file with signapk.
@@ -488,6 +489,27 @@ def _generate_symbols_used_by_apex(ctx, apex_toolchain, staging_dir):
     )
     return symbols_used_by_apex
 
+# Generate <module>_using.xml, which contains a list of java API metadata used
+# by this APEX's contents. This is used for coverage checks.
+def _generate_java_symbols_used_by_apex(ctx, apex_toolchain):
+    java_symbols_used_by_apex = ctx.actions.declare_file(ctx.attr.name + "_using.xml")
+    ctx.actions.run(
+        outputs = [java_symbols_used_by_apex],
+        inputs = [],
+        tools = [
+            apex_toolchain.dexdeps.files_to_run,
+            apex_toolchain.gen_java_usedby_apex.files_to_run,
+        ],
+        executable = apex_toolchain.gen_java_usedby_apex.files_to_run,
+        arguments = [
+            apex_toolchain.dexdeps.files_to_run.executable.path,
+            java_symbols_used_by_apex.path,
+        ],
+        progress_message = "Generating Java symbol list used by the %s apex" % ctx.attr.name,
+        mnemonic = "ApexUsingJavaSymbolsForCoverage",
+    )
+    return java_symbols_used_by_apex
+
 # See the APEX section in the README on how to use this rule.
 def _apex_rule_impl(ctx):
     apex_toolchain = ctx.toolchains["//build/bazel/rules/apex:apex_toolchain_type"].toolchain_info
@@ -524,6 +546,7 @@ def _apex_rule_impl(ctx):
         ),
         OutputGroupInfo(
             coverage_files = [apexer_outputs.symbols_used_by_apex],
+            java_coverage_files = [apexer_outputs.java_symbols_used_by_apex],
         ),
     ]
 
