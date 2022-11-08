@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3659b64f_787f0cfc",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-08T23:45:39Z",
+      "side": 1,
+      "message": "I see you have similar method in another cl, maybe can move it to a central place and other people can reuse them as well?",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "26d3eba8465f439bccfefa934a4bc830bbf42c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
