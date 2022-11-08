@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "977ddee5_b51b4b16",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T22:41:27Z",
+      "side": 1,
+      "message": "b/258281764",
+      "parentUuid": "5288e778_7e4a30cf",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e077315d_dedfbbb8",
         "filename": "rules/cc/clang_tidy.bzl",
         "patchSetId": 8
@@ -72,6 +96,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1ebad691_0d08e7d8",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T22:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767a236c_207dee6c",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "49d0e02d_4565dff0",
         "filename": "rules/cc/clang_tidy.bzl",
         "patchSetId": 8
@@ -83,6 +131,30 @@
       "writtenOn": "2022-11-08T22:09:39Z",
       "side": 1,
       "message": "given that so many of these align with IsThirdPartyPath, it\u0027d be nice if we could re-use that in both Soong (and Bazel) and only have the exceptions to that framework in this list...",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58d139c_08961a7c",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T22:41:27Z",
+      "side": 1,
+      "message": "b/258282362",
+      "parentUuid": "49d0e02d_4565dff0",
       "range": {
         "startLine": 147,
         "startChar": 32,
@@ -106,6 +178,30 @@
       "writtenOn": "2022-11-08T22:09:39Z",
       "side": 1,
       "message": "could this be if PRODUCT_VARIABLE_TIDY_CHECKS instead?",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb43c1c_3a514309",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T22:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d0f7b58_39867d35",
       "range": {
         "startLine": 172,
         "startChar": 7,
