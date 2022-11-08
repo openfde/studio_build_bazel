@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aa8666_df600008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "This is large change. Functionally the main difference is that the generated notice file now shows all the licensees for each license. The output differs from what Soong version generated in two aspects:\n1. It shows target rules using each license instead of output files.\n2. The output is grouped by license rather than by output files\n3. There are a lot of target rules because Android Bazel rules synthesize quite a few.",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

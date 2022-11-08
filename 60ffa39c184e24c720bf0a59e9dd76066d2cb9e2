@@ -327,6 +327,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36050973_be681454",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a58264_80019932",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 47
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ff8f7a_bd2178f5",
@@ -435,6 +459,30 @@
       "side": 1,
       "message": "Wouldn\u0027t that be gathered when the aspect is visiting the direct rdep of a license?",
       "parentUuid": "52e13159_3546e9f4",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "60ffa39c184e24c720bf0a59e9dd76066d2cb9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc89dcc_61325e8f",
+        "filename": "rules/license/gather_licenses_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "This file is now license_aspect.bzl, please take a look.",
+      "parentUuid": "7863ab4d_5bfb4e5b",
       "range": {
         "startLine": 36,
         "startChar": 0,

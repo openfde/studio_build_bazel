@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d2bd53_38c41f75",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c31c91f_4a3aefe7",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733e5bd0_e38d072b",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa99f9b9_d939481b",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "Certainly, but the upstream license rule sets it to \"LICENSE\" by default.",
+      "parentUuid": "733e5bd0_e38d072b",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4885da61_fd6816ff",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-03T00:52:13Z",
       "side": 1,
       "message": "I don\u0027t understand why you have a rule with attributes that does not do anything.\nHow does this have any effect unless you pass the attributes up in a provider.",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262a2ae2_b8d97b6b",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-08T05:17:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4885da61_fd6816ff",
       "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
