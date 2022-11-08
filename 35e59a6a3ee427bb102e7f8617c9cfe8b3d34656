@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d939fee5_5457c01e",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "\u003e File is not formatted. Run `buildifier rules/apex/BUILD` to format the file, or apply the suggested fix.\n\nPlease fix.",
+      "parentUuid": "773d9c3c_8266eb72",
+      "revId": "35e59a6a3ee427bb102e7f8617c9cfe8b3d34656",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

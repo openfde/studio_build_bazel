@@ -16,6 +16,432 @@
       "message": "This is large change. Functionally the main difference is that the generated notice file now shows all the licensees for each license. The output differs from what Soong version generated in two aspects:\n1. It shows target rules using each license instead of output files.\n2. The output is grouped by license rather than by output files\n3. There are a lot of target rules because Android Bazel rules synthesize quite a few.",
       "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c0511a_6961c851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "Please add analysis and golden diff_tests, it would make this CL simpler to review with expected outputs.",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c52c6f_f11ec8bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "Thanks. I\u0027m concerned about the target association instead of output file association because targets are a build system concept, not an installed layout concept, and is an open source licensing blocker (i.e. we can\u0027t ship tzdata with this). Can you please confirm?",
+      "parentUuid": "90aa8666_df600008",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67db6d65_05af1078",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "dependencies? dependents suggests that these are reverse deps of the apex.",
+      "range": {
+        "startLine": 302,
+        "startChar": 13,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f78ea8_b39d41d9",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "nit: put this in `inputs`. Use `tools` when the input has runfiles, and/or when you need to switch the configuration of the particular input to `exec`.",
+      "range": {
+        "startLine": 312,
+        "startChar": 17,
+        "endLine": 312,
+        "endChar": 41
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8bd70c3_cff14b29",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "nit: move this into license_map_to_json",
+      "range": {
+        "startLine": 314,
+        "startChar": 37,
+        "endLine": 314,
+        "endChar": 62
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc30e335_63018c92",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "This should be:\n\n```\n[ShBinaryInfo, RuleLicensedDependentsInfo],  # sh_binary\n[StrippedCcBinaryInfo, CcInfo, ApexCcInfo, RuleLicensedDependentsInfo],  # cc_binary (stripped)\n```",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 621,
+        "endChar": 45
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ebb81c_25b3d0b1",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "`apex_cc_aspect` was accidentally deleted, please add it back.",
+      "range": {
+        "startLine": 624,
+        "startChar": 23,
+        "endLine": 624,
+        "endChar": 37
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c890ff_0b352cc5",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "append RuleLicensedDependentsInfo here.",
+      "range": {
+        "startLine": 627,
+        "startChar": 25,
+        "endLine": 627,
+        "endChar": 41
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adec0c3d_3ae125ad",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "Unused, rm.",
+      "range": {
+        "startLine": 655,
+        "startChar": 8,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e52823c_5e7e2440",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "Use `None` as the sentinel? Is there a reason why it wouldn\u0027t work?",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc03d5f5_1caa59bf",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "As mentioned in the other comment, this should be named LicensedDependenciesInfo. \"Dependents\" go the other direction.\n\nPlease change all \"dependents\" to \"deps\".",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b57a97c_06fce0dc",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "All these variables are named very similarly. Can you use more distinct names, or add some comments please?",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26db81e9_56e91a12",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "add comment: \"Ignore private attributes\" for new readers",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacdb14a_112085cf",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "nit: rm extra space",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408db4da_844043f7",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "This looks like a bandaid, probably should return None and let the callers handle it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 84
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16f7006_fb046a55",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "nit: \"derive\" package name?",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151b2d18_f3e37b49",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 97
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d534459_70ddd3bb",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "nit: can you move this next to license_map_to_json?",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad754cf_82a95265",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T12:53:27Z",
+      "side": 1,
+      "message": "As described in the other top level comment, I see that the NOTICE file from Soong maps licenses to actual files in the payload. Should the licensees be mapped to r[DefaultInfo].files (for the top level licensed_rules) instead of the rule label itself?",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
