@@ -16,6 +16,69 @@
       "message": "osl+2 for false positive in testdata.",
       "revId": "9ab4de96c298fca8c6a0a7f7f7bdf13fbc29c6cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97543c11_139313d9",
+        "filename": "compliance/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-11-08T19:30:44Z",
+      "side": 1,
+      "message": "year?",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9ab4de96c298fca8c6a0a7f7f7bdf13fbc29c6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02f956b_86489228",
+        "filename": "compliance/cmd/bazel_notice_gen/bazel_notice_gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-11-08T19:30:44Z",
+      "side": 1,
+      "message": "year?",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9ab4de96c298fca8c6a0a7f7f7bdf13fbc29c6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56835bf5_728fa146",
+        "filename": "compliance/cmd/bazel_notice_gen/bazel_notice_gen_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2022-11-08T19:30:44Z",
+      "side": 1,
+      "message": "If keeping this as a TODO, could you add a buganizer? `// TODO(b/...):`",
+      "revId": "9ab4de96c298fca8c6a0a7f7f7bdf13fbc29c6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
