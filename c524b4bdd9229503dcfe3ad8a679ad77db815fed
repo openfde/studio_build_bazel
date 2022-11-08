@@ -330,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2286f7b7_97942eee",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-08T09:32:05Z",
+      "side": 1,
+      "message": "added back in;  got carried away with simplifying.",
+      "parentUuid": "50f2cff2_fbba1f10",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "c524b4bdd9229503dcfe3ad8a679ad77db815fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04c9cfeb_df4caf74",
