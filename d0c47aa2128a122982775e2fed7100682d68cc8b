@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e16b5e1_167de86c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-08T16:17:13Z",
+      "side": 1,
+      "message": "That will be going away. It was probably a mistake to make it automatic.",
+      "parentUuid": "fa99f9b9_d939481b",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4885da61_fd6816ff",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4885da61_fd6816ff",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c8e141_a905030c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-08T16:17:13Z",
+      "side": 1,
+      "message": "Maybe I am missing something here. How do you end up gathering the attributes of the apex_for_license? AFAICT, all this rule does is put attributes in the BUILD file and then makes them inaccessible to an aspect or query.",
+      "parentUuid": "262a2ae2_b8d97b6b",
       "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
