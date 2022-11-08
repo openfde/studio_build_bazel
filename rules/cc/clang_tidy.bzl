@@ -238,6 +238,7 @@ def _create_clang_tidy_action(
     args.add_all(clang_flags)
 
     tidy_file = ctx.actions.declare_file(paths.join(ctx.label.name, input_file.short_path + ".tidy"))
+    tidy_file_d = ctx.actions.declare_file(paths.join(ctx.label.name, input_file.short_path + ".tidy.d"))
     env = {
         "CLANG_CMD": clang_tool,
         "TIDY_FILE": tidy_file.path,
@@ -247,7 +248,7 @@ def _create_clang_tidy_action(
 
     ctx.actions.run(
         inputs = [input_file] + headers,
-        outputs = [tidy_file],
+        outputs = [tidy_file, tidy_file_d],
         arguments = [args],
         env = env,
         progress_message = "Running clang-tidy on {}".format(input_file.short_path),
