@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84602c82_8ad809e3",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T13:10:12Z",
+      "side": 1,
+      "message": "Implementation functions should only be used in the rule definition, so don\u0027t set `ctx.attr` like that, and nest _impl functions. \n\nDo this with macros instead:\n\n```\n_tradefed_test \u003d rule(\n    doc \u003d \"A rule used to run tests using Tradefed\",\n    attrs \u003d TRADEFED_TEST_ATTRIBUTES,\n    test \u003d True,\n    implementation \u003d _tradefed_test_impl,\n)\n\ndef tradefed_device_test(**kwargs):\n    _tradefed_test(\n        host \u003d False,\n        **kwargs,\n    )\n\ndef tradefed_deviceless_test(**kwargs):\n    _tradefed_test(\n        host \u003d True,\n        **kwargs,\n    )\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 1
+      },
+      "revId": "d228f19a4c84671251ac03c8fee7c6dd3af87722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ac4c7a_10e853ae",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-08T13:10:12Z",
+      "side": 1,
+      "message": "Failures look legit:\n\n```\nFAIL: //build/bazel/rules/tradefed:cc_target (see /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/execroot/__main__/bazel-out/android_target-fastbuild/testlogs/build/bazel/rules/tradefed/cc_target/test.log)\nINFO: From Testing //build/bazel/rules/tradefed:cc_target:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Test output for //build/bazel/rules/tradefed:cc_target:\n../bazel_tools/tools/test/test-setup.sh: line 320: /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/sandbox/linux-sandbox/28367/execroot/__main__/bazel-out/android_target-fastbuild/bin/build/bazel/rules/tradefed/cc_target.runfiles/__main__/build/bazel/rules/tradefed/cc_target: cannot execute binary file: Exec format error\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nFAIL: //build/bazel/rules/tradefed:cc_host_target (see /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/execroot/__main__/bazel-out/android_target-fastbuild/testlogs/build/bazel/rules/tradefed/cc_host_target/test.log)\nINFO: From Testing //build/bazel/rules/tradefed:cc_host_target:\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Test output for //build/bazel/rules/tradefed:cc_host_target:\n../bazel_tools/tools/test/test-setup.sh: line 320: /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/sandbox/linux-sandbox/28533/execroot/__main__/bazel-out/android_target-fastbuild/bin/build/bazel/rules/tradefed/cc_host_target.runfiles/__main__/build/bazel/rules/tradefed/cc_host_target: cannot execute binary file: Exec format error\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n```\n\nI think you could just add `target_compatible_with \u003d [\"//build/bazel/platforms/os:linux\"]` to the `tradefed_config_generation_test` calls.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "d228f19a4c84671251ac03c8fee7c6dd3af87722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
