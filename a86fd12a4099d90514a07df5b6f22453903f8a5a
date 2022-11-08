@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660e678d_160f2dce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-08T17:24:05Z",
+      "side": 1,
+      "message": "LGTM modulo a nit",
+      "revId": "a86fd12a4099d90514a07df5b6f22453903f8a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b7fc90_c6eb9778",
+        "filename": "flags/common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-08T17:24:05Z",
+      "side": 1,
+      "message": "nit: ¿perhaps convert value to lowercase before checking membership.",
+      "revId": "a86fd12a4099d90514a07df5b6f22453903f8a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1dfb5f_3ad2d368",
+        "filename": "rules/env.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-08T17:24:05Z",
+      "side": 1,
+      "message": "nit: might read better in reverse order, such that `WITH_TIDY` is paired with `WITH_TIDY_FLAGS`",
+      "revId": "a86fd12a4099d90514a07df5b6f22453903f8a5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
