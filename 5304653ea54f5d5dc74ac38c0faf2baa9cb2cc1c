@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5288e778_7e4a30cf",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:09:39Z",
+      "side": 1,
+      "message": "rather than explicitly depending on product_vars, should we eventually be depending on (perhaps a more extensive) target of type `product_variables_providing_rule` -- mostly trying to think about how we could actually test functionality like this in unit tests since it currently depends on what target you have lunched.\n\nNot blocking on this change, but something we should think about changing. Perhaps we can file a bug?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 78
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e077315d_dedfbbb8",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:09:39Z",
+      "side": 1,
+      "message": "seems like this should just be a list in the first place... but it\u0027d probably be more effort than it\u0027s worth to change",
+      "range": {
+        "startLine": 27,
+        "startChar": 31,
+        "endLine": 27,
+        "endChar": 108
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767a236c_207dee6c",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:09:39Z",
+      "side": 1,
+      "message": "do these constants need to be exported or can we prefix with `_`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d0e02d_4565dff0",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:09:39Z",
+      "side": 1,
+      "message": "given that so many of these align with IsThirdPartyPath, it\u0027d be nice if we could re-use that in both Soong (and Bazel) and only have the exceptions to that framework in this list...",
+      "range": {
+        "startLine": 147,
+        "startChar": 32,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0f7b58_39867d35",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:09:39Z",
+      "side": 1,
+      "message": "could this be if PRODUCT_VARIABLE_TIDY_CHECKS instead?",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "5304653ea54f5d5dc74ac38c0faf2baa9cb2cc1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
