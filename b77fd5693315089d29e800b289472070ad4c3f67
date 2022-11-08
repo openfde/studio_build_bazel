@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e372e3_715f2a6c",
+        "filename": "scripts/bp2build-progress/dependency_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-08T22:20:03Z",
+      "side": 1,
+      "message": "open to thoughts on if we should omit any of these or add any others",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 21
+      },
+      "revId": "b77fd5693315089d29e800b289472070ad4c3f67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
