@@ -15,6 +15,8 @@ limitations under the License.
 """
 
 _CAPTURED_ENV_VARS = [
+    "WITH_TIDY",
+    "ALLOW_LOCAL_TIDY_TRUE",
     "WITH_TIDY_FLAGS",
     "DEFAULT_TIDY_HEADER_DIRS",
     "TIDY_TIMEOUT",
