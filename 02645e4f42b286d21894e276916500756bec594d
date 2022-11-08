@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fad639_ec8c73f7",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-08T23:40:14Z",
+      "side": 1,
+      "message": "should we use a specific provider instead of the generic OutputGroupInfo, I am not sure which way it preferred, just want to bring this up though.",
+      "range": {
+        "startLine": 346,
+        "startChar": 12,
+        "endLine": 346,
+        "endChar": 22
+      },
+      "revId": "02645e4f42b286d21894e276916500756bec594d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
