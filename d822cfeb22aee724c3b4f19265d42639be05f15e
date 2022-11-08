@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f79c6408_65f84ab1",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T17:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc5c205_c9d35bf0",
+      "revId": "d822cfeb22aee724c3b4f19265d42639be05f15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de3f9610_4cdb115d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-01T15:09:01Z",
       "side": 1,
       "message": "Thanks for adding this!\n\nDoes it read better with `failure_test_rule` or just `failure_test`?\n\nSince this is a test utility, can we add comment/doc?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "d822cfeb22aee724c3b4f19265d42639be05f15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61101af_0d89cc8d",
+        "filename": "rules/test_common/rules.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-08T17:11:38Z",
+      "side": 1,
+      "message": "I changed it to `expect_failure_test`. WDYT?",
+      "parentUuid": "de3f9610_4cdb115d",
       "range": {
         "startLine": 24,
         "startChar": 0,
