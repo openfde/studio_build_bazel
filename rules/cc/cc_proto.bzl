@@ -15,7 +15,11 @@ limitations under the License.
 """
 
 load("//build/bazel/rules:proto_file_utils.bzl", "proto_file_utils")
-load(":cc_library_common.bzl", "create_ccinfo_for_includes")
+load(
+    ":cc_library_common.bzl",
+    "CcSanitizerLibraryInfo",
+    "create_ccinfo_for_includes",
+)
 load(":cc_library_static.bzl", "cc_library_static")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
@@ -61,6 +65,7 @@ def _cc_proto_sources_gen_rule_impl(ctx):
     return [
         DefaultInfo(files = depset(direct = srcs + hdrs)),
         create_ccinfo_for_includes(ctx, hdrs = hdrs, includes = includes),
+        CcSanitizerLibraryInfo(propagate_sanitizer_deps = False),
     ]
 
 _cc_proto_sources_gen = rule(
@@ -90,7 +95,7 @@ If not provided, defaults to full protos.
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
-    provides = [CcInfo],
+    provides = [CcInfo, CcSanitizerLibraryInfo],
 )
 
 def _src_extension(is_cc):
@@ -164,7 +169,7 @@ def cc_lite_proto_library(
         tags = tags,
         target_compatible_with = target_compatible_with,
         out_format = "lite",
-        proto_dep = "//external/protobuf:libprotobuf-cpp-lite",
+        proto_dep = "//build/bazel/rules/cc:libprotobuf-cpp-lite_sanitizer_proxy",
     )
 
 def cc_proto_library(
@@ -179,5 +184,5 @@ def cc_proto_library(
         plugin = plugin,
         tags = tags,
         target_compatible_with = target_compatible_with,
-        proto_dep = "//external/protobuf:libprotobuf-cpp-full",
+        proto_dep = "//build/bazel/rules/cc:libprotobuf-cpp-full_sanitizer_proxy",
     )

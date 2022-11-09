@@ -21,7 +21,11 @@ load(
 )
 load(":cc_library_shared.bzl", "cc_library_shared")
 load(":cc_library_static.bzl", "cc_library_static")
-load(":cc_library_common.bzl", "create_ccinfo_for_includes")
+load(
+    ":cc_library_common.bzl",
+    "CcSanitizerLibraryInfo",
+    "create_ccinfo_for_includes",
+)
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
 # TODO(b/240466571): Implement determination of exported includes
@@ -84,6 +88,7 @@ def _cc_gen_sysprop_impl(ctx):
             #                    linked bug
             includes = ["sysprop/include"],
         ),
+        CcSanitizerLibraryInfo(propagate_sanitizer_deps = False),
     ]
 
 # Visible For Testing
@@ -101,7 +106,7 @@ cc_gen_sysprop = rule(
             cfg = "exec",
         ),
     },
-    provides = [CcInfo],
+    provides = [CcInfo, CcSanitizerLibraryInfo],
 )
 
 def _cc_gen_sysprop_common(
