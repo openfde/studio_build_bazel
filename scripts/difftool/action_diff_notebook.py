@@ -33,8 +33,12 @@ used.
 import os
 import pathlib
 
+<<<<<<< PATCH SET (97b258 Temporary commit to share changes)
+ANDROID_CHECKOUT_PATH = "/usr/local/google/home/alexmarquez/aosp-master-with-phones"
+=======
 # This script should be run from the $TOP directory
 ANDROID_CHECKOUT_PATH = pathlib.Path(".").resolve()
+>>>>>>> BASE      (ca97f1 Merge "Revert "Revert "Override apex manifest package, andro)
 os.chdir(ANDROID_CHECKOUT_PATH)
 
 # %%
@@ -58,14 +62,24 @@ TARGET_BUILD_VARIANT = "userdebug"
 subprocess.run([
     "build/soong/soong_ui.bash",
     "--make-mode",
+<<<<<<< PATCH SET (97b258 Temporary commit to share changes)
+    "USE_RBE=false",
+    "TARGET_PRODUCT="+LUNCH_TARGET,
+    "TARGET_BUILD_VARIANT=eng",
+=======
     f"TARGET_PRODUCT={LUNCH_TARGET}",
     f"TARGET_BUILD_VARIANT={TARGET_BUILD_VARIANT}",
+>>>>>>> BASE      (ca97f1 Merge "Revert "Revert "Override apex manifest package, andro)
     "--skip-soong-tests",
     "bp2build",
     "nothing",
 ])
 
 
+<<<<<<< PATCH SET (97b258 Temporary commit to share changes)
+get_bazel_actions = difftool.collect_commands_bazel
+def get_ninja_actions(lunch_target: str, target: str, mnemonic: str):
+=======
 # %%
 def get_bazel_actions(
     *, expr: str, config: str, mnemonic: str, additional_args: list[str] = []
@@ -76,14 +90,15 @@ def get_bazel_actions(
 
 
 def get_ninja_actions(*, lunch_target: str, target: str, mnemonic: str):
+>>>>>>> BASE      (ca97f1 Merge "Revert "Revert "Override apex manifest package, andro)
   ninja_output = difftool.collect_commands_ninja(
-      pathlib.Path(f"out/combined-{lunch_target}.ninja").resolve(),
+      pathlib.Path(f"out/combined-"+lunch_target+".ninja").resolve(),
       pathlib.Path(target),
       pathlib.Path("prebuilts/build-tools/linux-x86/bin/ninja").resolve(),
   )
   return [l for l in ninja_output if mnemonic in l]
 
-
+"""
 # %%
 # Example 1: Comparing link actions
 # This example gets all of the "CppLink" actions from the adb_test module, and
@@ -134,6 +149,43 @@ ninja_action = ninja_actions[-1].split()
 # ninja_action = ninja_actions[-1].split()
 
 # %%
+<<<<<<< PATCH SET (97b258 Temporary commit to share changes)
+bzl_actions = get_bazel_actions(
+    config="linux_x86_64",
+    target="//external/libcxx:libc++_static_cpp",
+    mnemonic="CppCompile",
+)
+ninja_actions = get_ninja_actions(
+    lunch_target="aosp_arm64",
+    target="out/soong/.intermediates/external/libcxx/libc++_static/linux_glibc_x86_64_static/obj/external/libcxx/src/algorithm.o",
+    mnemonic="clang++",
+)
+bazel_link_action = bzl_actions[0]["arguments"]
+ninja_link_action = ninja_actions[-1].split()
+"""
+
+targets = (
+"//bionic/libc:libc_unstripped",
+"out/soong/.intermediates/bionic/libc/libc/android_arm64_armv8-a_shared_current/libc.so",
+)
+
+# %%
+bzl_actions = get_bazel_actions(
+    config="linux_bionic_arm64",
+    #config="android",
+    target=targets[0],
+    mnemonic="CppLink",
+)
+#print("Bazel actions:\n" + str(bzl_actions))
+ninja_actions = get_ninja_actions(
+    lunch_target=LUNCH_TARGET,
+    target=targets[1],
+    mnemonic="clang++",
+)
+#print("Ninja actions:\n" + str(ninja_actions))
+bazel_link_action = bzl_actions[0]["arguments"]
+ninja_link_action = ninja_actions[-1].split()
+=======
 # Example 3: more complex expressions in the Bazel action
 # This example gets all of the "CppCompile" actions from the deps of everything
 # under the //packages/modules/adb package, but it uses the additional_args
@@ -147,6 +199,7 @@ ninja_action = ninja_actions[-1].split()
 #         "--build_tag_filters=-manual",
 #     ],
 # )
+>>>>>>> BASE      (ca97f1 Merge "Revert "Revert "Override apex manifest package, andro)
 
 # %%
 # Once we have the command-line string for each action from Bazel and Ninja,
@@ -155,16 +208,16 @@ ninja_action = commands.expand_rsp(ninja_action)
 bzl_rich_commands = difftool.rich_command_info(" ".join(bazel_action))
 ninja_rich_commands = difftool.rich_command_info(" ".join(ninja_action))
 
-print("Bazel args:")
+print("\nBazel args:")
 print(" \\\n\t".join([bzl_rich_commands.tool] + bzl_rich_commands.args))
-print("Soong args:")
+print("\nSoong args:")
 print(" \\\n\t".join([ninja_rich_commands.tool] + ninja_rich_commands.args))
 
 bzl_only = bzl_rich_commands.compare(ninja_rich_commands)
 soong_only = ninja_rich_commands.compare(bzl_rich_commands)
-print("In Bazel, not Soong:")
+print("\nIn Bazel, not Soong:")
 print(bzl_only)
-print("In Soong, not Bazel:")
+print("\nIn Soong, not Bazel:")
 print(soong_only)
 
 # %%
