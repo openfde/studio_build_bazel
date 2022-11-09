@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "031942cd_401bd849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-09T10:51:16Z",
+      "side": 1,
+      "message": "What I meant by analysis test was something like apex_test.bzl: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_test.bzl;l\u003d1504-1534;drc\u003de8966fca5946c2c5a7931ed5e19c8c8538ab04aa\n\nWe should have at least one analysis test where an apex under test that depends on licensed dependencies in its payload can be analyzed to have an action that produces a NOTICE.html.gz file.\n\nFeel free to do so in a follow up change.",
+      "parentUuid": "77c8c206_8873d55e",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67db6d65_05af1078",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 11
