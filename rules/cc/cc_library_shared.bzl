@@ -18,7 +18,9 @@ load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
     "disable_crt_link",
+    "get_sanitizer_lib_info",
     "parse_sdk_version",
+    "sanitizer_deps",
     "system_dynamic_deps_defaults",
 )
 load(":cc_library_static.bzl", "cc_library_static")
@@ -115,6 +117,22 @@ def cc_library_shared(
         "//conditions:default": [],
     })
 
+    sanitizable_deps = (
+        implementation_deps +
+        whole_archive_deps +
+        implementation_whole_archive_deps +
+        stl_info.static_deps +
+        deps
+    )
+    sanitizer_deps_name = name + "_sanitizer_deps"
+    sanitizer_deps(
+        name = sanitizer_deps_name,
+        deps = sanitizable_deps,
+        features_to_check = features,
+        ubsan_library = "//prebuilts/clang/host/linux-x86:libclang_rt.ubsan_standalone",
+        tags = ["manual"],
+    )
+
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
     # the static-variant srcs are different than the shared-variant srcs.
@@ -138,7 +156,7 @@ def cc_library_shared(
         cpp_std = cpp_std,
         c_std = c_std,
         dynamic_deps = dynamic_deps,
-        implementation_deps = implementation_deps + stl_info.static_deps,
+        implementation_deps = implementation_deps + stl_info.static_deps + [sanitizer_deps_name],
         implementation_dynamic_deps = implementation_dynamic_deps + stl_info.shared_deps,
         implementation_whole_archive_deps = implementation_whole_archive_deps,
         system_dynamic_deps = system_dynamic_deps,
@@ -158,9 +176,7 @@ def cc_library_shared(
     native.cc_library(
         name = imp_deps_stub,
         deps = (
-            implementation_deps +
-            implementation_whole_archive_deps +
-            stl_info.static_deps +
+            sanitizable_deps +
             implementation_dynamic_deps +
             system_dynamic_deps +
             stl_info.shared_deps
@@ -192,7 +208,7 @@ def cc_library_shared(
         # declare all transitive static deps used by this target.  It'd be great
         # if a shared library could declare a transitive exported static dep
         # instead of needing to declare each target transitively.
-        static_deps = ["//:__subpackages__"] + [shared_root_name, imp_deps_stub, deps_stub],
+        static_deps = ["//:__subpackages__"] + [sanitizer_deps_name, shared_root_name, imp_deps_stub, deps_stub],
         dynamic_deps = shared_dynamic_deps,
         additional_linker_inputs = additional_linker_inputs,
         roots = [shared_root_name, imp_deps_stub, deps_stub] + whole_archive_deps,
