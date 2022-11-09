@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ef15a8f_376a5dea",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-09T01:06:22Z",
+      "side": 1,
+      "message": "does this test anything related to disabled_srcs?",
+      "range": {
+        "startLine": 463,
+        "startChar": 9,
+        "endLine": 463,
+        "endChar": 22
+      },
+      "revId": "5cbcb76e4b100f09b56451ef84cb52f57eed4940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
