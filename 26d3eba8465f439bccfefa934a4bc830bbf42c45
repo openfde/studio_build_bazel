@@ -22,6 +22,30 @@
       },
       "revId": "26d3eba8465f439bccfefa934a4bc830bbf42c45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f38dff_910a4fae",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-09T23:02:05Z",
+      "side": 1,
+      "message": "Followed up in aosp/2295883",
+      "parentUuid": "3659b64f_787f0cfc",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "26d3eba8465f439bccfefa934a4bc830bbf42c45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
