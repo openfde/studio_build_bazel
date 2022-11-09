@@ -16,8 +16,10 @@ limitations under the License.
 
 load(
     ":cc_library_common.bzl",
+    "CcSanitizerLibraryInfo",
     "create_ccinfo_for_includes",
     "get_non_header_srcs",
+    "get_sanitizer_lib_info",
     "is_external_directory",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
@@ -88,7 +90,6 @@ def cc_library_static(
     asm_name = "%s_asm" % name
 
     toolchain_features = []
-    toolchain_features += features
 
     if is_external_directory(native.package_name()):
         toolchain_features += [
@@ -112,6 +113,7 @@ def cc_library_static(
 
     if min_sdk_version:
         toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+    toolchain_features += features
 
     if system_dynamic_deps == None:
         system_dynamic_deps = system_dynamic_deps_defaults
@@ -366,6 +368,7 @@ def _cc_library_combiner_impl(ctx):
         DefaultInfo(files = depset(direct = [output_file]), data_runfiles = ctx.runfiles(files = [output_file])),
         CcInfo(compilation_context = combined_info.compilation_context, linking_context = linking_context),
         CcStaticLibraryInfo(root_static_archive = output_file, objects = objects_to_link),
+        get_sanitizer_lib_info(ctx.attr.features, ctx.attr.deps),
     ]
     providers.extend(_generate_tidy_actions(ctx))
 
@@ -451,7 +454,7 @@ _cc_library_combiner = rule(
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
-    provides = [CcInfo],
+    provides = [CcInfo, CcSanitizerLibraryInfo],
     fragments = ["cpp"],
 )
 
