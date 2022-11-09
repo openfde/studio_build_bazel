@@ -140,6 +140,24 @@
       "parentUuid": "262a2ae2_b8d97b6b",
       "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2563ae56_efecb122",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "`license_aspect` provides `RuleLicensedDependenciesInfo` for each relevant each attribute (`binaries`, `prebuilts`, etc.), then `license_map` converts them to a license-\u003elicensee map.",
+      "parentUuid": "e9c8e141_a905030c",
+      "revId": "d0c47aa2128a122982775e2fed7100682d68cc8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

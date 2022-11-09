@@ -53,6 +53,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014a9622_0cc76b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "I am not aware of the document that would specify what should be in this file. The only thing that\u0027s certain is that it should contain the notice files. According to joeo@, the list of licensees has been added to violation detection.  IMHO knowing that target is more useful for that. Sending another e-mail about this issue.",
+      "parentUuid": "29c52c6f_f11ec8bb",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c8c206_8873d55e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Added the check that notices files is present, and the golden notices file for tzdata. I will add the notice file contents check once this contents is settled.",
+      "parentUuid": "00c0511a_6961c851",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67db6d65_05af1078",
@@ -66,6 +102,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "dependencies? dependents suggests that these are reverse deps of the apex.",
+      "range": {
+        "startLine": 302,
+        "startChar": 13,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5add3a_0f613f71",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67db6d65_05af1078",
       "range": {
         "startLine": 302,
         "startChar": 13,
@@ -99,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7a4f1f_81903591",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f78ea8_b39d41d9",
+      "range": {
+        "startLine": 312,
+        "startChar": 17,
+        "endLine": 312,
+        "endChar": 41
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8bd70c3_cff14b29",
@@ -112,6 +196,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "nit: move this into license_map_to_json",
+      "range": {
+        "startLine": 314,
+        "startChar": 37,
+        "endLine": 314,
+        "endChar": 62
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "200a4ccb_e7e19554",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8bd70c3_cff14b29",
       "range": {
         "startLine": 314,
         "startChar": 37,
@@ -145,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c334e1f7_a6376ae7",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc30e335_63018c92",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 621,
+        "endChar": 45
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ebb81c_25b3d0b1",
@@ -158,6 +290,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "`apex_cc_aspect` was accidentally deleted, please add it back.",
+      "range": {
+        "startLine": 624,
+        "startChar": 23,
+        "endLine": 624,
+        "endChar": 37
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd87ea5_7ce5e8a1",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ebb81c_25b3d0b1",
       "range": {
         "startLine": 624,
         "startChar": 23,
@@ -191,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e64a9c5_0e63d4ff",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c890ff_0b352cc5",
+      "range": {
+        "startLine": 627,
+        "startChar": 25,
+        "endLine": 627,
+        "endChar": 41
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adec0c3d_3ae125ad",
@@ -204,6 +384,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "Unused, rm.",
+      "range": {
+        "startLine": 655,
+        "startChar": 8,
+        "endLine": 657,
+        "endChar": 10
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb01c1c_c62409a5",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adec0c3d_3ae125ad",
       "range": {
         "startLine": 655,
         "startChar": 8,
@@ -237,6 +441,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "691f2a62_23ba333e",
+        "filename": "rules/license/license.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "No, it wouldn\u0027t work because upstream license rule will set it to \"LICENSE\". aiuto@ in #302 says it will go away.",
+      "parentUuid": "8e52823c_5e7e2440",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc03d5f5_1caa59bf",
@@ -250,6 +478,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "As mentioned in the other comment, this should be named LicensedDependenciesInfo. \"Dependents\" go the other direction.\n\nPlease change all \"dependents\" to \"deps\".",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac31dca0_86582176",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc03d5f5_1caa59bf",
       "range": {
         "startLine": 3,
         "startChar": 0,
@@ -283,6 +535,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac3d79c_1fe27fe9",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b57a97c_06fce0dc",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26db81e9_56e91a12",
@@ -296,6 +572,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "add comment: \"Ignore private attributes\" for new readers",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982d4bf4_7bb92f7d",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26db81e9_56e91a12",
       "range": {
         "startLine": 33,
         "startChar": 8,
@@ -329,6 +629,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1244642_4fdc73e0",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cacdb14a_112085cf",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "408db4da_844043f7",
@@ -342,6 +666,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "This looks like a bandaid, probably should return None and let the callers handle it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 67,
+        "endLine": 87,
+        "endChar": 84
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a493c1_1c01cb47",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "It\u0027s an internal function used in two places.",
+      "parentUuid": "408db4da_844043f7",
       "range": {
         "startLine": 87,
         "startChar": 67,
@@ -375,6 +723,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3405ab_06962743",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "As a verb, \u0027divine\u0027 means \u0027infer\u0027, according to Merriam-Webster:\n\n3 of 3\ntransitive verb\n\n1 : to discover by intuition or insight : INFER",
+      "parentUuid": "c16f7006_fb046a55",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "151b2d18_f3e37b49",
@@ -388,6 +760,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "Why is this necessary?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 97
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc6ad1d_e2a6f6f2",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary, but IMHO this prefix\u0026suffix are noise in term of package name.",
+      "parentUuid": "151b2d18_f3e37b49",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -421,6 +817,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112ebc3d_f4a9129c",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d534459_70ddd3bb",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ad754cf_82a95265",
@@ -434,6 +854,30 @@
       "writtenOn": "2022-11-08T12:53:27Z",
       "side": 1,
       "message": "As described in the other top level comment, I see that the NOTICE file from Soong maps licenses to actual files in the payload. Should the licensees be mapped to r[DefaultInfo].files (for the top level licensed_rules) instead of the rule label itself?",
+      "range": {
+        "startLine": 140,
+        "startChar": 12,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed653dbc_1b036400",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-09T01:02:12Z",
+      "side": 1,
+      "message": "Please see above.",
+      "parentUuid": "0ad754cf_82a95265",
       "range": {
         "startLine": 140,
         "startChar": 12,
