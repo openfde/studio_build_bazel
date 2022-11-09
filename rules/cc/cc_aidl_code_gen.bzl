@@ -14,6 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load(
+    ":cc_library_common.bzl",
+    "CcSanitizerLibraryInfo",
+)
 load("//build/bazel/rules/aidl:library.bzl", "AidlGenInfo")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load(":cc_library_common.bzl", "create_ccinfo_for_includes")
@@ -47,6 +51,7 @@ def _cc_aidl_code_gen_impl(ctx):
             hdrs = generated_hdrs,
             includes = include_dirs,
         ),
+        CcSanitizerLibraryInfo(propagate_sanitizer_deps = False),
     ]
 
 def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
@@ -201,5 +206,5 @@ cc_aidl_code_gen = rule(
             default = Label("//prebuilts/build-tools:linux-x86/bin/aidl"),
         ),
     },
-    provides = [CcInfo],
+    provides = [CcInfo, CcSanitizerLibraryInfo],
 )

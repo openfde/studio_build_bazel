@@ -13,6 +13,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load(
+    ":cc_library_common.bzl",
+    "cc_sanitizer_info_proxy",
+)
 load(":cc_aidl_library_test.bzl", "cc_aidl_library_test_suite")
 load(":cc_binary_test.bzl", "cc_binary_test_suite")
 load(":cc_hidl_library_test.bzl", "cc_hidl_library_test_suite")
@@ -39,6 +43,22 @@ selects.config_setting_group(
         ":coverage_lib_flag",
         "//build/bazel/platforms/os:android_config_setting",
     ],
+)
+
+_proto_lite_lib_name = "libprotobuf-cpp-lite"
+
+cc_sanitizer_info_proxy(
+    name = _proto_lite_lib_name + "_sanitizer_proxy",
+    src = "//external/protobuf:" + _proto_lite_lib_name,
+    visibility = ["//visibility:public"],
+)
+
+_proto_full_lib_name = "libprotobuf-cpp-full"
+
+cc_sanitizer_info_proxy(
+    name = _proto_full_lib_name + "_sanitizer_proxy",
+    src = "//external/protobuf:" + _proto_full_lib_name,
+    visibility = ["//visibility:public"],
 )
 
 cc_aidl_library_test_suite(name = "cc_aidl_library_tests")
