@@ -22,6 +22,30 @@
       },
       "revId": "5cbcb76e4b100f09b56451ef84cb52f57eed4940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ffe833_cdef57bd",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-09T14:47:59Z",
+      "side": 1,
+      "message": "I think I forgot to remove that attribute when I changed directions on this test. But I just updated the test to be a little more effective and use this attribute. Thanks for bringing this up",
+      "parentUuid": "6ef15a8f_376a5dea",
+      "range": {
+        "startLine": 463,
+        "startChar": 9,
+        "endLine": 463,
+        "endChar": 22
+      },
+      "revId": "5cbcb76e4b100f09b56451ef84cb52f57eed4940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
