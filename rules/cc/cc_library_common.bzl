@@ -48,6 +48,61 @@ system_static_deps_defaults = select({
 
 future_version = "10000"
 
+CcSanitizerLibraryInfo = provider(
+    "Denotes which sanitizer libraries to include",
+    fields = {
+        "ubsan_enabled": ("True if any ubsan sanitizers are enabled on any" +
+                          "transitive deps, False otherwise"),
+    },
+)
+
+# Must be called from within a rule (not a macro) so that the features select
+# has been resolved.
+def get_sanitizer_lib_info(features, deps):
+    ubsan_enabled = False
+    for feature in features:
+        if feature.startswith("ubsan_"):
+            ubsan_enabled = True
+            break
+    for dep in deps:
+        if dep[CcSanitizerLibraryInfo].ubsan_enabled:
+            ubsan_enabled = True
+            break
+    return CcSanitizerLibraryInfo(ubsan_enabled = ubsan_enabled)
+
+def _sanitizer_deps_impl(ctx):
+    sanitizer_lib_info = get_sanitizer_lib_info(
+        ctx.attr.features_to_check,
+        ctx.attr.deps,
+    )
+    if sanitizer_lib_info.ubsan_enabled:
+        return [ctx.attr._ubsan_library[CcInfo]]
+    return [CcInfo()]
+
+# This rule is essentially a workaround to be able to add dependencies
+# conditionally based on provider values
+sanitizer_deps = rule(
+    implementation = _sanitizer_deps_impl,
+    doc = "A rule that propagates given sanitizer dependencies if the " +
+          "proper conditions are met",
+    attrs = {
+        "deps": attr.label_list(
+            providers = [CcSanitizerLibraryInfo],
+            mandatory = True,
+            doc = "Dependencies to check for ubsan enablement",
+        ),
+        "features_to_check": attr.string_list(
+            mandatory = True,
+            doc = "Features to check for ubsan",
+        ),
+        "_ubsan_library": attr.label(
+            default = "//prebuilts/clang/host/linux-x86:libclang_rt.ubsan_minimal",
+            doc = "The library target corresponding to the undefined " +
+                  "behavior sanitizer library to be used",
+        ),
+    },
+)
+
 def _create_sdk_version_features_map():
     version_feature_map = {}
     for api in api_levels.values():

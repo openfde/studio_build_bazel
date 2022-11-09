@@ -14,6 +14,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load(
+    ":cc_library_common.bzl",
+    "CcSanitizerLibraryInfo",
+)
+
 def cc_prebuilt_library_static(
         name,
         static_library,
@@ -23,18 +28,47 @@ def cc_prebuilt_library_static(
         **kwargs):
     "Bazel macro to correspond with the *_cc_prebuilt_library_static Soong module types"
 
+    base_name = name + "_base"
+
     # TODO: Handle includes similarly to cc_library_static
     # e.g. includes = ["clang-r416183b/prebuilt_include/llvm/lib/Fuzzer"],
     native.cc_import(
-        name = name,
+        name = base_name,
         static_library = static_library,
         alwayslink = alwayslink,
         **kwargs
     )
+    cc_prebuilt_library_proxy(
+        name = name,
+        src = base_name,
+    )
 
+    alwayslink_name = name + "_alwayslink"
+    base_alwayslink_name = alwayslink_name + "_base"
     native.cc_import(
-        name = name + "_alwayslink",
+        name = base_alwayslink_name,
         static_library = static_library,
         alwayslink = True,
         **kwargs
     )
+    cc_prebuilt_library_proxy(
+        name = alwayslink_name,
+        src = base_alwayslink_name,
+    )
+
+def _cc_prebuilt_library_proxy_impl(ctx):
+    return [
+        ctx.attr.src[CcInfo],
+        CcSanitizerLibraryInfo(ubsan_enabled = False),
+    ]
+
+cc_prebuilt_library_proxy = rule(
+    implementation = _cc_prebuilt_library_proxy_impl,
+    attrs = {
+        "src": attr.label(
+            mandatory = True,
+            doc = "The prebuilt to proxy",
+        ),
+    },
+    provides = [CcInfo, CcSanitizerLibraryInfo],
+)
