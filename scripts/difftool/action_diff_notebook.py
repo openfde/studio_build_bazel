@@ -29,7 +29,7 @@ editors via plugins.
 # %%
 import os
 
-ANDROID_CHECKOUT_PATH = "PATH TO ANDROID CHECKOUT"
+ANDROID_CHECKOUT_PATH = "/usr/local/google/home/alexmarquez/aosp-master-with-phones"
 os.chdir(ANDROID_CHECKOUT_PATH)
 
 # %%
@@ -55,26 +55,22 @@ subprocess.run([
     "build/soong/soong_ui.bash",
     "--make-mode",
     "USE_RBE=false",
-    f"TARGET_PRODUCT={LUNCH_TARGET}",
-    "TARGET_BUILD_VARIANT=userdebug",
+    "TARGET_PRODUCT="+LUNCH_TARGET,
+    "TARGET_BUILD_VARIANT=eng",
     "--skip-soong-tests",
     "bp2build",
 ])
 
 
-# %%
-def get_bazel_actions(target: str, config: str, mnemonic: str):
-  return difftool.collect_commands_bazel(target, config, mnemonic)
-
-
+get_bazel_actions = difftool.collect_commands_bazel
 def get_ninja_actions(lunch_target: str, target: str, mnemonic: str):
   ninja_output = difftool.collect_commands_ninja(
-      pathlib.Path(f"out/combined-{lunch_target}.ninja").resolve(),
+      pathlib.Path(f"out/combined-"+lunch_target+".ninja").resolve(),
       pathlib.Path(target),
       pathlib.Path("prebuilts/build-tools/linux-x86/bin/ninja").resolve())
   return [l for l in ninja_output if mnemonic in l]
 
-
+"""
 # %%
 bzl_actions = get_bazel_actions(
     config="linux_x86_64",
@@ -116,6 +112,29 @@ ninja_actions = get_ninja_actions(
 )
 bazel_link_action = bzl_actions[0]["arguments"]
 ninja_link_action = ninja_actions[-1].split()
+"""
+
+targets = (
+"//bionic/libc:libc_unstripped",
+"out/soong/.intermediates/bionic/libc/libc/android_arm64_armv8-a_shared_current/libc.so",
+)
+
+# %%
+bzl_actions = get_bazel_actions(
+    config="linux_bionic_arm64",
+    #config="android",
+    target=targets[0],
+    mnemonic="CppLink",
+)
+#print("Bazel actions:\n" + str(bzl_actions))
+ninja_actions = get_ninja_actions(
+    lunch_target=LUNCH_TARGET,
+    target=targets[1],
+    mnemonic="clang++",
+)
+#print("Ninja actions:\n" + str(ninja_actions))
+bazel_link_action = bzl_actions[0]["arguments"]
+ninja_link_action = ninja_actions[-1].split()
 
 # %%
 ninja_link_action = commands.expand_rsp(ninja_link_action)
@@ -123,16 +142,16 @@ ninja_link_action = commands.expand_rsp(ninja_link_action)
 bzl_rich_commands = difftool.rich_command_info(" ".join(bazel_link_action))
 ninja_rich_commands = difftool.rich_command_info(" ".join(ninja_link_action))
 
-print("Bazel args:")
+print("\nBazel args:")
 print(" \\\n\t".join([bzl_rich_commands.tool] + bzl_rich_commands.args))
-print("Soong args:")
+print("\nSoong args:")
 print(" \\\n\t".join([ninja_rich_commands.tool] + ninja_rich_commands.args))
 
 bzl_only = bzl_rich_commands.compare(ninja_rich_commands)
 soong_only = ninja_rich_commands.compare(bzl_rich_commands)
-print("In Bazel, not Soong:")
+print("\nIn Bazel, not Soong:")
 print(bzl_only)
-print("In Soong, not Bazel:")
+print("\nIn Soong, not Bazel:")
 print(soong_only)
 
 # %%
