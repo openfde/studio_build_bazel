@@ -81,6 +81,7 @@ def _clang_tidy_impl(ctx):
         ctx.attr.tidy_flags,
         ctx.attr.tidy_checks,
         ctx.attr.tidy_checks_as_errors,
+        ctx.attr.tidy_timeout_srcs,
     )
     return [
         DefaultInfo(files = depset(tidy_outs)),
@@ -97,6 +98,7 @@ _clang_tidy = rule(
         "tidy_checks": attr.string_list(),
         "tidy_checks_as_errors": attr.string_list(),
         "tidy_flags": attr.string_list(),
+        "tidy_timeout_srcs": attr.label_list(allow_files = True),
         "_clang_tidy_sh": attr.label(
             default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.sh"),
             allow_single_file = True,
@@ -116,6 +118,21 @@ _clang_tidy = rule(
             allow_single_file = True,
             executable = True,
             cfg = "exec",
+        ),
+        "_with_tidy": attr.label(
+            default = "//build/bazel/flags/cc/tidy:with_tidy",
+        ),
+        "_allow_local_tidy_true": attr.label(
+            default = "//build/bazel/flags/cc/tidy:allow_local_tidy_true",
+        ),
+        "_with_tidy_flags": attr.label(
+            default = "//build/bazel/flags/cc/tidy:with_tidy_flags",
+        ),
+        "_default_tidy_header_dirs": attr.label(
+            default = "//build/bazel/flags/cc/tidy:default_tidy_header_dirs",
+        ),
+        "_tidy_timeout": attr.label(
+            default = "//build/bazel/flags/cc/tidy:tidy_timeout",
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
@@ -487,6 +504,9 @@ _cc_library_static_generates_clang_tidy_actions_for_srcs_test = analysistest.mak
             allow_files = True,
         ),
     },
+    config_settings = {
+        "@//build/bazel/flags/cc/tidy:allow_local_tidy_true": True,
+    }
 )
 
 def _create_cc_library_static_generates_clang_tidy_actions_for_srcs(
