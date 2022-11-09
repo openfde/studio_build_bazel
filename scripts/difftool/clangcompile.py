@@ -42,30 +42,42 @@ class ClangCompileInfo(CommandInfo):
     isystem_includes = []
     defines = []
     warnings = []
+    features = []
+    libraries = []
+    linker_flags = []
     file_flags = []
     for g in flag_groups:
       if is_flag_starts_with("D", g) or is_flag_starts_with("U", g):
         defines += [g]
+      elif is_flag_starts_with("f", g):
+        features += [g]
+      elif is_flag_starts_with("l", g):
+        libraries += [g]
+      elif is_flag_starts_with("Wl", g):
+      	linker_flags += [g]
+      elif is_flag_starts_with("W", g) or is_flag_starts_with("w", g):
+        warnings += [g]
       elif is_flag_starts_with("I", g):
         i_includes += [g]
       elif is_flag_starts_with("isystem", g):
         isystem_includes += [g]
       elif is_flag_starts_with("iquote", g):
         iquote_includes += [g]
-      elif is_flag_starts_with("W", g) or is_flag_starts_with("w", g):
-        warnings += [g]
       elif (is_flag_starts_with("MF", g) or is_flag_starts_with("o", g) or
             _is_src_group(g)):
         file_flags += [g]
       else:
         misc += [g]
-    self.misc_flags = sorted(misc, key=flag_repr)
+    self.features = features
+    self.defines = _process_defines(defines)
+    self.libraries = libraries
+    self.linker_flags = linker_flags
     self.i_includes = _process_includes(i_includes)
     self.iquote_includes = _process_includes(iquote_includes)
     self.isystem_includes = _process_includes(isystem_includes)
-    self.defines = _process_defines(defines)
-    self.warnings = warnings
     self.file_flags = file_flags
+    self.warnings = warnings
+    self.misc_flags = sorted(misc, key=flag_repr)
 
   def _str_for_field(self, field_name, values):
     s = "  " + field_name + ":\n"
@@ -75,18 +87,36 @@ class ClangCompileInfo(CommandInfo):
 
   def __str__(self):
     s = "ClangCompileInfo:\n"
-    s += self._str_for_field("Includes (-I)", self.i_includes)
-    s += self._str_for_field("Includes (-iquote)", self.iquote_includes)
-    s += self._str_for_field("Includes (-isystem)", self.isystem_includes)
-    s += self._str_for_field("Defines", self.defines)
-    s += self._str_for_field("Warnings", self.warnings)
-    s += self._str_for_field("Files", self.file_flags)
-    s += self._str_for_field("Misc", self.misc_flags)
+    if len(self.features) > 0:
+    	s += self._str_for_field("Features", self.features)
+    if len(self.defines) > 0:
+        s += self._str_for_field("Defines", self.defines)
+    if len(self.libraries) > 0:
+        s += self._str_for_field("Libraries", self.libraries)
+    if len(self.linker_flags) > 0:
+        s += self._str_for_field("Linker args", self.linker_flags)
+    if len(self.i_includes) > 0:
+    	s += self._str_for_field("Includes (-I)", self.i_includes)
+    if len(self.iquote_includes) > 0:
+        s += self._str_for_field("Includes (-iquote)", self.iquote_includes)
+    if len(self.isystem_includes) > 0:
+        s += self._str_for_field("Includes (-isystem)", self.isystem_includes)
+    if len(self.file_flags) > 0:
+        s += self._str_for_field("Files", self.file_flags)
+    if len(self.warnings) > 0:
+        s += self._str_for_field("Warnings", self.warnings)
+    if len(self.misc_flags) > 0:
+        s += self._str_for_field("Misc", self.misc_flags)
     return s
 
   def compare(self, other):
     """computes difference in arguments from another ClangCompileInfo"""
     diffs = ClangCompileInfo(self.tool, [])
+    diffs.defines = [i for i in self.defines if i not in other.defines]
+    diffs.warnings = [i for i in self.warnings if i not in other.warnings]
+    diffs.features = [i for i in self.features if i not in other.features]
+    diffs.libraries = [i for i in self.libraries if i not in other.libraries]
+    diffs.linker_flags = [i for i in self.linker_flags if i not in other.linker_flags]
     diffs.i_includes = [i for i in self.i_includes if i not in other.i_includes]
     diffs.iquote_includes = [
         i for i in self.iquote_includes if i not in other.iquote_includes
@@ -94,8 +124,6 @@ class ClangCompileInfo(CommandInfo):
     diffs.isystem_includes = [
         i for i in self.isystem_includes if i not in other.isystem_includes
     ]
-    diffs.defines = [i for i in self.defines if i not in other.defines]
-    diffs.warnings = [i for i in self.warnings if i not in other.warnings]
     diffs.file_flags = [i for i in self.file_flags if i not in other.file_flags]
     diffs.misc_flags = [i for i in self.misc_flags if i not in other.misc_flags]
     return diffs
