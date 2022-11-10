@@ -50,7 +50,7 @@ build/soong/soong_ui.bash --make-mode \
   --bazel-mode-dev \
   DISABLE_ARTIFACT_PATH_REQUIREMENTS=true \
   BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
-  BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5" \
+  BAZEL_BUILD_ARGS="--color=no --curses=no --show_progress_rate_limit=5 --output_base=./roboleaf-outdir" \
   TARGET_PRODUCT=aosp_arm64 \
   TARGET_BUILD_VARIANT=userdebug \
   nothing \
@@ -58,6 +58,11 @@ build/soong/soong_ui.bash --make-mode \
 
 if [[ $(grep -L "bazel-out" ${OUT_DIR}/soong/build.ninja) ]]; then
   echo "Expected mixed build to reference bazel-out"
+  exit 1
+fi
+
+if [[ $(find . -type d -name roboleaf-outdir) ]]; then
+  echo "Expected mixed build to reference output_dir"
   exit 1
 fi
 
