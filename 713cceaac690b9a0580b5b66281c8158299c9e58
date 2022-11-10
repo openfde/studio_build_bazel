@@ -16,6 +16,52 @@
       "message": "Licensed rules display is now guarded by the command-line flag.",
       "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c3c7641_cd37f9e0",
+        "filename": "compliance/cmd/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-10T13:07:19Z",
+      "side": 1,
+      "message": "CI failure looks legitimate:\n\n```\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/compliance/cmd/BUILD.bazel:19:6: no such target \u0027//prebuilts/build-tools:linux-x86/bin/bazel_notice_gen\u0027: target \u0027linux-x86/bin/bazel_notice_gen\u0027 not declared in package \u0027prebuilts/build-tools\u0027 defined by /buildbot/src/android/master/out/soong/workspace/prebuilts/build-tools/BUILD.bazel (Tip: use `query //prebuilts/build-tools:*` to see all the targets in that package) and referenced by \u0027//build/bazel/compliance/cmd:bazel_notice_gen\u0027\n```\n\nConsider omitting this until after the build-tools release.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "606985fb_4b71307e",
+        "filename": "compliance/go.mod",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-10T13:07:19Z",
+      "side": 1,
+      "message": "the Android prebuilt Go is 1.19, so this minimum version shouldn\u0027t be higher than that: https://cs.android.com/android/platform/superproject/+/master:prebuilts/go/linux-x86/VERSION;bpv\u003d1;bpt\u003d0\n\nhttps://go.dev/ref/mod#go-mod-file-go",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
