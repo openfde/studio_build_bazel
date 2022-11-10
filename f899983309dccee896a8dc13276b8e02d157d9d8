@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy_test.bzl` to format the file, or apply the suggested fix.",
       "revId": "f899983309dccee896a8dc13276b8e02d157d9d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032224072",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2295458?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a3dbbeab_a23dbb7e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy_test.bzl",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "load(\"//build/bazel/rules/test_common:args.bzl\", \"get_all_args_with_prefix\", \"get_single_arg_with_prefix\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5992c7e4_4e169b10",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-10T16:13:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "f899983309dccee896a8dc13276b8e02d157d9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
