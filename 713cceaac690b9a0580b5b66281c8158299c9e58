@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895d2452_305b1180",
+        "filename": "compliance/cmd/BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-10T18:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c3c7641_cd37f9e0",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "606985fb_4b71307e",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-10T13:07:19Z",
       "side": 1,
       "message": "the Android prebuilt Go is 1.19, so this minimum version shouldn\u0027t be higher than that: https://cs.android.com/android/platform/superproject/+/master:prebuilts/go/linux-x86/VERSION;bpv\u003d1;bpt\u003d0\n\nhttps://go.dev/ref/mod#go-mod-file-go",
+      "range": {
+        "startLine": 5,
+        "startChar": 3,
+        "endLine": 5,
+        "endChar": 7
+      },
+      "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8323d644_d4b49950",
+        "filename": "compliance/go.mod",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-10T18:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "606985fb_4b71307e",
       "range": {
         "startLine": 5,
         "startChar": 3,
