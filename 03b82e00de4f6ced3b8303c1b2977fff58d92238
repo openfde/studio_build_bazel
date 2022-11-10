@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34384de_6594bf6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-10T00:17:50Z",
+      "side": 1,
+      "message": "Added the test, removed golden file.",
+      "parentUuid": "031942cd_401bd849",
+      "revId": "03b82e00de4f6ced3b8303c1b2977fff58d92238",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67db6d65_05af1078",

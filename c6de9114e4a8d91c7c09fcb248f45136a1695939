@@ -39,6 +39,30 @@
       },
       "revId": "c6de9114e4a8d91c7c09fcb248f45136a1695939",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ce734c_9a6c2612",
+        "filename": "tests/apex/apex_test.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-10T00:17:50Z",
+      "side": 1,
+      "message": ".capex contains the original .apex as `original_apex`, which in turn contains notices file",
+      "parentUuid": "34f1d2aa_8dc9d704",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "c6de9114e4a8d91c7c09fcb248f45136a1695939",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
