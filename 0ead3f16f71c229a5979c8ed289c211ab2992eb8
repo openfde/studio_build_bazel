@@ -16,6 +16,24 @@
       "message": "You should be able to forego this extra rule by using the `unittest` object from `unittest.bzl` instead of `analysistest`",
       "revId": "0ead3f16f71c229a5979c8ed289c211ab2992eb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152c4921_aa40e267",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-10T19:23:42Z",
+      "side": 1,
+      "message": "Not sure if I misunderstand. I think since I am testing against the arguments in the action in the test function, I have to use analysistest here?",
+      "parentUuid": "45c4dbb3_19edd16d",
+      "revId": "0ead3f16f71c229a5979c8ed289c211ab2992eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
