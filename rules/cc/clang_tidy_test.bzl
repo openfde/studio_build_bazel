@@ -270,6 +270,7 @@ def _test_clang_tidy():
         srcs = ["//build/bazel/rules/cc/testing:test_srcs"],
         copts = ["-asdf1", "-asdf2"],
         tidy_flags = ["-tidy-flag1", "-tidy-flag2"],
+        tags = ["manual"],
     )
 
     _checks_test(
@@ -307,6 +308,7 @@ def _test_custom_header_dir():
         name = name,
         srcs = ["a.cpp"],
         tidy_flags = ["-header-filter=dir1/"],
+        tags = ["manual"],
     )
 
     _tidy_flags_test(
@@ -330,6 +332,7 @@ def _test_disabled_checks_are_removed():
         # files
         srcs = ["//build/bazel/rules/cc/testing:test_srcs"],
         tidy_checks = ["misc-no-recursion", "readability-function-cognitive-complexity"],
+        tags = ["manual"],
     )
 
     _checks_test(
@@ -345,7 +348,7 @@ def _test_disabled_checks_are_removed():
     ]
 
 def _create_bad_tidy_checks_test(name, tidy_checks, failure_message):
-    name = "bad_tidy_checks_fail" + name
+    name = "bad_tidy_checks_fail_" + name
     test_name = name + "_test"
 
     _clang_tidy(
