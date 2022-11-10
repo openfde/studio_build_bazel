@@ -24,6 +24,7 @@ sh_test(
         "//external/e2fsprogs/debugfs",
         "//external/e2fsprogs/misc:mke2fs",
         "//external/e2fsprogs/resize:resize2fs",
+        "//external/erofs-utils:fsck.erofs",
         "//external/selinux/libselinux:sefcontext_compile",
         "//frameworks/base/tools/aapt2",
         "//prebuilts/build-tools:linux-x86/bin/soong_zip",
@@ -32,6 +33,7 @@ sh_test(
         "//system/apex/apexer:conv_apex_manifest",
         "//system/apex/tools:apex_compression_tool",
         "//system/apex/tools:deapexer",
+        "//external/e2fsprogs/misc:blkid",
     ],
     # This is a host test.
     target_compatible_with = select({
