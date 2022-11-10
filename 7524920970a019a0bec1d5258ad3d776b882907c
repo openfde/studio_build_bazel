@@ -16,6 +16,23 @@
       "message": "false positive in testdata.",
       "revId": "7524920970a019a0bec1d5258ad3d776b882907c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e069f1_ddf8855a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-10T11:40:35Z",
+      "side": 1,
+      "message": "```\nERROR: /buildbot/src/android/master/out/soong/workspace/packages/modules/adb/apex/BUILD.bazel:18:5: GenerateNoticeFile packages/modules/adb/apex/com.android.adbd_notice_dir/NOTICE.html.gz failed: (Exit 1): bazel_notice_gen failed: error executing command (from target //packages/modules/adb/apex:com.android.adbd) \n  (cd /buildbot/src/android/master/out/bazel/test_output_bases/aosp_arm/sandbox/linux-sandbox/5046/execroot/__main__ \u0026\u0026 \\\n  exec env - \\\n  prebuilts/build-tools/linux-x86/bin/bazel_notice_gen -o bazel-out/android_target-fastbuild/bin/packages/modules/adb/apex/com.android.adbd_notice_dir/NOTICE.html.gz bazel-out/android_target-fastbuild/bin/packages/modules/adb/apex/com.android.adbd_licenses.json)\n# Configuration: dbabb88276f1e1aa879a39d517b5c0040230928a25c9074f390ff428ac25070c\n# Execution platform: //build/bazel/platforms:linux_x86_64\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\njson: unknown field \"licensees\"\n```\n\nFailure looks legitimate. Looks like this needs a new build-tools release for bazel-notice-gen.",
+      "revId": "7524920970a019a0bec1d5258ad3d776b882907c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
