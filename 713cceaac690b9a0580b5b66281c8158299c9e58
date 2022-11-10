@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d00718d_59f09371",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-10T00:16:45Z",
+      "side": 1,
+      "message": "Licensed rules display is now guarded by the command-line flag.",
+      "revId": "713cceaac690b9a0580b5b66281c8158299c9e58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
