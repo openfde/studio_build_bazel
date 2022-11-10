@@ -109,16 +109,6 @@ android_platform(
     product = ":android_target",
 )
 
-alias(
-    name = "android_arm",
-    actual = ":android_arm_armv7-a-neon",  # default to armv7-a-neon
-)
-
-alias(
-    name = "android_arm64",
-    actual = ":android_arm64_armv8-a",  # default to armv8-a
-)
-
 [
     [
         android_platform(
