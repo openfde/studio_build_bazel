@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52863511_02527c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-10T19:08:21Z",
+      "side": 1,
+      "message": "It seems weird that these are now required even though they weren\u0027t used before.",
+      "revId": "f40e31bd51f2a53a4b862ff78adec47ab76b1a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
