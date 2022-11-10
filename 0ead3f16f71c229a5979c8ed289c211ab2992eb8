@@ -34,6 +34,24 @@
       "parentUuid": "45c4dbb3_19edd16d",
       "revId": "0ead3f16f71c229a5979c8ed289c211ab2992eb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082d0860_4d5dbb23",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-11-10T20:09:56Z",
+      "side": 1,
+      "message": "Right you are. I glossed over the part about testing actions, and was just thinking about the fact that we\u0027re not testing a rule.",
+      "parentUuid": "152c4921_aa40e267",
+      "revId": "0ead3f16f71c229a5979c8ed289c211ab2992eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
