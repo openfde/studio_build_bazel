@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c4dbb3_19edd16d",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-11-10T16:46:06Z",
+      "side": 1,
+      "message": "You should be able to forego this extra rule by using the `unittest` object from `unittest.bzl` instead of `analysistest`",
+      "revId": "0ead3f16f71c229a5979c8ed289c211ab2992eb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
