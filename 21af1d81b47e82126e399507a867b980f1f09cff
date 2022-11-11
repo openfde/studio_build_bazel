@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c4412e_0153640e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T20:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c657aaa4_dd3edfd9",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81749f54_9cd17913",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-11T18:30:38Z",
       "side": 1,
       "message": "Is the _secondary platform ever used?",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8728547_2313a514",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T20:30:47Z",
+      "side": 1,
+      "message": "good point, it looks like we aren\u0027t yet, thought perhaps should in some cases (but i\u0027ll collect that under the above bug)",
+      "parentUuid": "81749f54_9cd17913",
       "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d533d29b_81736009",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T20:30:47Z",
+      "side": 1,
+      "message": "Added a comment about why they are first.",
+      "parentUuid": "46973f3d_8c2a6b12",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec0997d6_7b545f14",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-11-11T18:30:38Z",
       "side": 1,
       "message": "Could you wrap this in an `if arch:` like you do the secondary arch? The error message that ndk-eng currently gets is `While resolving toolchains for target //bionic/libc:libc: Target //build/bazel/platforms:android_ was referenced as a platform, but does not provide PlatformInfo`, so it would be easier for the user to debug if we produced a clearer error here instead of referencing \"android_\".\n\n\nThen at the end of this function add a `if not arches: fail()` with a descriptive error message.",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128b60a6_15f38750",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T20:30:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec0997d6_7b545f14",
       "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
