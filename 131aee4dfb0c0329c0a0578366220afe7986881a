@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "793efd03_b46c0d09",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-11T22:17:38Z",
+      "side": 1,
+      "message": "Done. Followed up in aosp/2300978 so that I can submit these with the current presubmits passing.",
+      "parentUuid": "75f190e2_1cdf7d86",
+      "range": {
+        "startLine": 191,
+        "startChar": 41,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d698d674_c6beb568",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccbfeef_57232621",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-11T22:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d698d674_c6beb568",
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1209cef_df57da4c",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-11-11T22:08:35Z",
       "side": 1,
       "message": "nit: would this be better?\n`elif is_source and s not in exclude_srcs:`\nIf is_source is False and exclude_srcs is a very large list, your condition may lose some performance because the operation(not in) takes O(len(exclude_srcs)) time is not short circuited in each iteration.",
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de032097_b4dea026",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-11T22:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1209cef_df57da4c",
       "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
