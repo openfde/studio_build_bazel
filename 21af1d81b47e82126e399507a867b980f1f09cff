@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46973f3d_8c2a6b12",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-11T18:36:37Z",
+      "side": 1,
+      "message": "I would move these Ndk_abis and aml_abis below the primary/secondary arches. This way the main android_target and android_target_secondary still resolve to the DeviceArch and DeviceArchSecondary, except if they don\u0027t exist, then they\u0027ll point to the ndk_abis or aml_abis.",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec0997d6_7b545f14",
         "filename": "platforms/product_variables/product_platform.bzl",
         "patchSetId": 1
