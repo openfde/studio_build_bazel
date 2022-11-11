@@ -16,6 +16,24 @@
       "message": "This if statement should no longer be necessary, consider removing it.",
       "revId": "cfd5748069eb739e51c86bfb02403d5366331c04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a31cd8_5a890f2c",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T21:36:11Z",
+      "side": 1,
+      "message": "looks like we still need some logic, even with the fail as is due to https://cs.android.com/android/platform/superproject/+/master:prebuilts/build-tools/build-prebuilts.sh --\n\nI\u0027ve got a hacky way of detecting those, filed a bug to do something better.",
+      "parentUuid": "f1d2ef49_ef592fd1",
+      "revId": "cfd5748069eb739e51c86bfb02403d5366331c04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
