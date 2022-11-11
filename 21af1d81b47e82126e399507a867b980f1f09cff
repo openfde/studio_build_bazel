@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c657aaa4_dd3edfd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-11T18:30:38Z",
+      "side": 1,
+      "message": "Could we get a detailed explanation of the problem and how this cl fixes it in the commit message?",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81749f54_9cd17913",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-11T18:30:38Z",
+      "side": 1,
+      "message": "Is the _secondary platform ever used?",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0997d6_7b545f14",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-11T18:30:38Z",
+      "side": 1,
+      "message": "Could you wrap this in an `if arch:` like you do the secondary arch? The error message that ndk-eng currently gets is `While resolving toolchains for target //bionic/libc:libc: Target //build/bazel/platforms:android_ was referenced as a platform, but does not provide PlatformInfo`, so it would be easier for the user to debug if we produced a clearer error here instead of referencing \"android_\".\n\n\nThen at the end of this function add a `if not arches: fail()` with a descriptive error message.",
+      "revId": "21af1d81b47e82126e399507a867b980f1f09cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
