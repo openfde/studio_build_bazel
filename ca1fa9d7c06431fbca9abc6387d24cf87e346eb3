@@ -16,6 +16,24 @@
       "message": "If we\u0027re going to skip the fail in some cases, can we wrap this in `if arch` now? I\u0027m trying to avoid referencing a non-existent \"android_\" platform at all costs.",
       "revId": "ca1fa9d7c06431fbca9abc6387d24cf87e346eb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90274318_7b275f9a",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-11T21:45:24Z",
+      "side": 1,
+      "message": "ah, sorry i forgot about that step, done.",
+      "parentUuid": "fc0a19ef_0db41c2a",
+      "revId": "ca1fa9d7c06431fbca9abc6387d24cf87e346eb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
