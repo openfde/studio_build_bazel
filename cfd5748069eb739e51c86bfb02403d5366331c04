@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d2ef49_ef592fd1",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-11T21:06:04Z",
+      "side": 1,
+      "message": "This if statement should no longer be necessary, consider removing it.",
+      "revId": "cfd5748069eb739e51c86bfb02403d5366331c04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
