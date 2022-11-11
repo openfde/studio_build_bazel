@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f190e2_1cdf7d86",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-11T22:08:35Z",
+      "side": 1,
+      "message": "nit: files",
+      "range": {
+        "startLine": 191,
+        "startChar": 41,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d698d674_c6beb568",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-11T22:08:35Z",
+      "side": 1,
+      "message": "In my opinion this line (and also the function docstring)should be updated to reflect that 2 lists of File are returned.",
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1209cef_df57da4c",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-11-11T22:08:35Z",
+      "side": 1,
+      "message": "nit: would this be better?\n`elif is_source and s not in exclude_srcs:`\nIf is_source is False and exclude_srcs is a very large list, your condition may lose some performance because the operation(not in) takes O(len(exclude_srcs)) time is not short circuited in each iteration.",
+      "revId": "131aee4dfb0c0329c0a0578366220afe7986881a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
