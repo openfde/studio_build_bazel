@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72d3fa8_a4361ec7",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-12T02:41:49Z",
+      "side": 1,
+      "message": "nit \"I\u0027ve found *it* ~it\u0027s~ easiest to ..\"",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c716e48c_d1eb76ad",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-12T02:41:49Z",
+      "side": 1,
+      "message": "given how everyone is supposed to edit this line, can we maybe deduce this path relative to the current script?",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
