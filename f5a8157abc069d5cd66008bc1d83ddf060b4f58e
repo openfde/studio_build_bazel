@@ -16,6 +16,24 @@
       "message": "Did you mean to combine https://android-review.git.corp.google.com/c/platform/tools/asuite/+/2279047 with this into the same topic?",
       "revId": "f5a8157abc069d5cd66008bc1d83ddf060b4f58e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9634235_999e2415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-12T03:24:40Z",
+      "side": 1,
+      "message": "ah yes - should have done that.\nthat one is merged; so now merging this.",
+      "parentUuid": "952f2d2b_120258c4",
+      "revId": "f5a8157abc069d5cd66008bc1d83ddf060b4f58e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
