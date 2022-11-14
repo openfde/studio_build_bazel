@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032408529",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2301799?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "05cd2af5_4f8b2508",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/cc/aidl_library/BUILD",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/cc/aidl_library/BUILD",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "    ],\n    deps \u003d [\"//build/bazel/examples/cc/aidl:foo\"],\n"
+            },
+            {
+              "path": "examples/cc/aidl_library/BUILD",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/cc/aidl_library/BUILD",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    ],\n    whole_archive_deps \u003d [\n        \"foo_cc_aidl_library\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8fec2163_e2660af4",
+        "filename": "examples/cc/aidl_library/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-14T20:27:18Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/cc/aidl_library/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "141ef2021363567b45cd49ffae988b5a8d5ccaac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
