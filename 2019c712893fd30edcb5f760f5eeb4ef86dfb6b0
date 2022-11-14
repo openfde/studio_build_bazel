@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4d8fc6_97fbe348",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "Can you improve the documentation a bit on what these Verify steps are supposed to represent? Maybe also group verify objects together?",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0009e0_f8dcad63",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "Please improve docstring\n\nalso -- nit: quadruple quote",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af20cd45_1a7bf20b",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b354605c_3c14d9e1",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "Why only the shallowest missing dir? If we create_delete `definitely/not/a/path/foo.txt`, then we\u0027ll still be left with `definitely/not/a`, will we not?",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b3db65_b15b364a",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this *possible* this has an impact on the build? Theoretically we shouldn\u0027t have the build depend on the out dir, but we\u0027ve known this to be accidentally wrong in the past. Would it be better to backup to a location outside of the workspace entirely, such as an external tmpdir?",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239cc0f7_7344bebd",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused with the NON_LEAF and LEAF definitions. This instead seems like HAS_PARENT_DIR and HAS_NO_PARENT_DIR ....",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

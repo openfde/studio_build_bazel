@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7963d1f3_fbaced45",
+        "filename": "scripts/incremental_build/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "TODO ?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190d2fd7_542f26b9",
+        "filename": "scripts/incremental_build/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "fix `,:`",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f183dea1_e8339bd7",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "should this be private?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc785c38_69502205",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T17:53:59Z",
+      "side": 1,
+      "message": "What\u0027s the significance of this function and _proto?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
