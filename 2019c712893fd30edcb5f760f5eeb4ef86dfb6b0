@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "586d4e72_c31ec5db",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "documentation is at `CujStep.verify` instead of this Type Alias\n\"group verify objects together\" - not sure I understand.",
+      "parentUuid": "6f4d8fc6_97fbe348",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef0009e0_f8dcad63",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 25
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-14T17:53:59Z",
       "side": 1,
       "message": "Please improve docstring\n\nalso -- nit: quadruple quote",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61ead40f_e0287fd5",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0009e0_f8dcad63",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95b9fef7_663cb4e0",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "initially I was also checking for the content to match thus had the uuid there - removed it now",
+      "parentUuid": "af20cd45_1a7bf20b",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b354605c_3c14d9e1",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 25
@@ -65,6 +119,24 @@
       "writtenOn": "2022-11-14T17:53:59Z",
       "side": 1,
       "message": "Why only the shallowest missing dir? If we create_delete `definitely/not/a/path/foo.txt`, then we\u0027ll still be left with `definitely/not/a`, will we not?",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc70d2f_7c5829c2",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "shallowest meaning the shortest path that needed to be created, i.e\nfor `existing1/existing2/oops1/oops2/foot.txt`\n```\nparents\u003d[\n  existing1/existing2/oops1/oops2,\n  existing1/existing2/oops1,\n  existing1/existing2,\n  existing1,\n  .\n]\nmissing_dirs \u003d [existing1/existing2/oops1/oops2, existing1/existing2/oops1]\nshallowest_missing_dir \u003d existing1/existing2/oops1\n````\nand that\u0027s the one we want to delete later.",
+      "parentUuid": "b354605c_3c14d9e1",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -88,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdcb313b_c8277242",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "I don\u0027t think we depend on out dir itself anywhere (and I don\u0027t think there has been an accidental incorrectness in the past either). An external tempdir I worried was more housekeeping worries.\nBut using a tempdir now.",
+      "parentUuid": "25b3db65_b15b364a",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "239cc0f7_7344bebd",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 25
@@ -99,6 +189,24 @@
       "writtenOn": "2022-11-14T17:53:59Z",
       "side": 1,
       "message": "I\u0027m a bit confused with the NON_LEAF and LEAF definitions. This instead seems like HAS_PARENT_DIR and HAS_NO_PARENT_DIR ....",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a185eae_6f177676",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T20:57:48Z",
+      "side": 1,
+      "message": "For a directory `D`, I am recursively searching for a match for `*/*` under its tree.\n\nThe result could be:\n`D/a/f` (f could be a file or a dir) in which case `D` is a non-leaf.\nBut it could also be `a/b/f` for some directory `a` under `D`\u0027s tree (due to other criteria that also need to match)\n\nIn contrast,\nfor `!*/*`\nIf I get `D` as the result that means there are no paths D/*/* hence D has no sub-directory.\nBut I could have D/a/f (which satisfies D/*/*) but if a has no subdirectories, a/*/* doesn\u0027t match any path and `a` is a desired result.\n(Recursively speaking I could D/x/a/f etc... as well)\n\nI added a one-liner description to the patterns here.\nAlso I do print the chosen directories to stdout (because one would need to know them to debug)",
+      "parentUuid": "239cc0f7_7344bebd",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
