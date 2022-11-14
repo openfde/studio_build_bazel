@@ -17,7 +17,11 @@ limitations under the License.
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/test_common:paths.bzl", "get_package_dir_based_path")
+
+# load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load("@bazel_skylib//lib:dicts.bzl", "dicts")
 
 def _cc_library_shared_suffix_test_impl(ctx):
     env = analysistest.begin(ctx)
@@ -321,6 +325,244 @@ def _cc_library_shared_does_not_propagate_implementation_dynamic_deps():
 
     return test_name
 
+ActionArgsInfo = provider(
+    fields = {
+        "argv_map": "The compile action arguments.",
+    },
+)
+
+def _fdo_check_aspect_impl(target, ctx):
+    argv_map = {}
+    if ctx.rule.kind == "cc_library" and len(target.actions) > 0:
+        # propagate compile actions flags upstream
+        argv_map = dicts.add(
+            argv_map,
+            {
+                target.label.name: [
+                    a.argv
+                    for a in target.actions
+                    if a.mnemonic == "CppCompile"
+                ][0],
+            },
+        )
+    elif ctx.rule.kind == "_cc_library_combiner":
+        # propagate compile actions flags from [implementation_]whole_archive_deps upstream
+        for dep in ctx.rule.attr.deps:
+            argv_map = dicts.add(
+                argv_map,
+                dep[ActionArgsInfo].argv_map,
+            )
+
+        # propagate compile actions flags from roots (e.g. _cpp) upstream
+        for root in ctx.rule.attr.roots:
+            argv_map = dicts.add(
+                argv_map,
+                root[ActionArgsInfo].argv_map,
+            )
+
+        # propagate action flags from locals and exports
+        for include in ctx.rule.attr.includes:
+            argv_map = dicts.add(
+                argv_map,
+                include[ActionArgsInfo].argv_map,
+            )
+    elif ctx.rule.kind == "_cc_includes":
+        for dep in ctx.rule.attr.deps:
+            argv_map = dicts.add(
+                argv_map,
+                dep[ActionArgsInfo].argv_map,
+            )
+    elif ctx.rule.kind == "_cc_library_shared_proxy":
+        # propagate compile actions flags from root upstream
+        argv_map = dicts.add(
+            argv_map,
+            ctx.rule.attr.root[0][ActionArgsInfo].argv_map,
+        )
+    return ActionArgsInfo(
+        argv_map = argv_map,
+    )
+
+fdo_check_aspect = aspect(
+    implementation = _fdo_check_aspect_impl,
+    attr_aspects = ["root", "roots", "deps", "includes"],
+)
+
+def _cc_library_shared_propagating_fdo_profile_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target_under_test = analysistest.target_under_test(env)
+    argv_map = target_under_test[ActionArgsInfo].argv_map
+
+    for label in ctx.attr.deps_labels_to_check_fdo_profile:
+        asserts.true(
+            env,
+            label in argv_map,
+            "can't find {} in argv map".format(label),
+        )
+        argv = argv_map[label]
+        asserts.true(
+            env,
+            has_fdo_profile(argv, ctx.attr.fdo_profile_path_basename),
+            "can't find {} in compile action of {}".format(
+                ctx.attr.fdo_profile_path_basename,
+                label,
+            ),
+        )
+    for label in ctx.attr.deps_labels_to_check_no_fdo_profile:
+        asserts.true(
+            env,
+            label in argv_map,
+            "can't find {} in argv_map".format(label),
+        )
+        argv = argv_map[label]
+        asserts.true(
+            env,
+            not has_fdo_profile(argv, ctx.attr.fdo_profile_path_basename),
+            "{} should not have {} in compile action".format(
+                ctx.attr.fdo_profile_path_basename,
+                label,
+            ),
+        )
+
+    return analysistest.end(env)
+
+cc_library_shared_propagating_fdo_profile_test = analysistest.make(
+    _cc_library_shared_propagating_fdo_profile_test_impl,
+    config_settings = {
+        "//command_line_option:compilation_mode": "opt",
+    },
+    attrs = {
+        # FdoProfileInfo isn't exposed to Starlark so we need to test against
+        # the path basename directly
+        "fdo_profile_path_basename": attr.string(),
+        # This has to be a string_list() instead of label_list(). If the deps
+        # are given as labels, the deps are analyzed because transition is attached
+        "deps_labels_to_check_fdo_profile": attr.string_list(),
+        "deps_labels_to_check_no_fdo_profile": attr.string_list(),
+    },
+    # We need to use aspect to examine the dependencies' actions of the apex
+    # target as the result of the transition, checking the dependencies directly
+    # using names will give you the info before the transition takes effect.
+    extra_target_under_test_aspects = [fdo_check_aspect],
+)
+
+def has_fdo_profile(argv, fdo_profile_path_basename):
+    for arg in argv:
+        if fdo_profile_path_basename in arg:
+            return True
+    return False
+
+def _cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps():
+    name = "_cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps"
+    fdo_profile_name = name + "_fdo_profile"
+    dep_name = name + "_dep"
+    transitive_dep_name = name + "_transitive_dep"
+    unexported_dep_name = name + "_exported_dep"
+    transitive_unexported_dep_name = name + "_transitive_unexported_dep"
+    test_name = name + "_test"
+
+    native.fdo_profile(
+        name = fdo_profile_name,
+        profile = fdo_profile_name + ".afdo",
+    )
+
+    cc_library_static(
+        name = transitive_dep_name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+    cc_library_static(
+        name = transitive_unexported_dep_name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+    cc_library_static(
+        name = dep_name,
+        whole_archive_deps = [transitive_dep_name],
+        implementation_whole_archive_deps = [transitive_unexported_dep_name],
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+    cc_library_static(
+        name = unexported_dep_name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+
+    cc_library_shared(
+        name = name,
+        whole_archive_deps = [dep_name],
+        implementation_whole_archive_deps = [unexported_dep_name],
+        fdo_profile = ":" + fdo_profile_name,
+        tags = ["manual"],
+    )
+
+    cc_library_shared_propagating_fdo_profile_test(
+        name = test_name,
+        target_under_test = name,
+        deps_labels_to_check_fdo_profile = [
+            dep_name + "_cpp",
+            transitive_dep_name + "_cpp",
+            unexported_dep_name + "_cpp",
+            transitive_unexported_dep_name + "_cpp",
+        ],
+        fdo_profile_path_basename = fdo_profile_name + ".afdo",
+    )
+
+    return test_name
+
+def _cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps():
+    name = "_cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps"
+    fdo_profile_name = name + "_fdo_profile"
+    dep_name = name + "_dep"
+    transitive_shared_dep_name = name + "_transitive_shared_dep"
+    unexported_transitive_shared_dep_name = name + "_unexported_transitive_shared_dep"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = transitive_shared_dep_name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+    cc_library_shared(
+        name = unexported_transitive_shared_dep_name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+    cc_library_static(
+        name = dep_name,
+        srcs = ["foo.cpp"],
+        dynamic_deps = [transitive_shared_dep_name],
+        implementation_dynamic_deps = [unexported_transitive_shared_dep_name],
+        tags = ["manual"],
+    )
+    native.fdo_profile(
+        name = fdo_profile_name,
+        profile = fdo_profile_name + ".afdo",
+    )
+    cc_library_shared(
+        name = name,
+        whole_archive_deps = [dep_name],
+        fdo_profile = fdo_profile_name,
+        stl = "",
+        tags = ["manual"],
+    )
+
+    cc_library_shared_propagating_fdo_profile_test(
+        name = test_name,
+        target_under_test = name,
+        deps_labels_to_check_fdo_profile = [
+            dep_name + "_cpp",
+        ],
+        # make sure dynamic deps don't build with afdo profiles from rdeps
+        deps_labels_to_check_no_fdo_profile = [
+            transitive_shared_dep_name + "__internal_root_cpp",
+            unexported_transitive_shared_dep_name + "__internal_root_cpp",
+        ],
+        fdo_profile_path_basename = fdo_profile_name + ".afdo",
+    )
+
+    return test_name
+
 def cc_library_shared_test_suite(name):
     native.genrule(name = "cc_library_shared_hdr", cmd = "null", outs = ["cc_shared_f.h"], tags = ["manual"])
 
@@ -335,5 +577,7 @@ def cc_library_shared_test_suite(name):
             _cc_library_shared_does_not_propagate_implementation_deps(),
             _cc_library_shared_does_not_propagate_implementation_whole_archive_deps(),
             _cc_library_shared_does_not_propagate_implementation_dynamic_deps(),
+            _cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps(),
+            _cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps(),
         ],
     )
