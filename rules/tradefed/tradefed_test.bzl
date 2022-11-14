@@ -60,6 +60,7 @@ def tradefed_cc_outputs():
         name = name,
         tags = ["manual"],
         test = target,
+        dry_run = True,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
 
@@ -87,6 +88,7 @@ def tradefed_cc_host_outputs():
         name = name,
         tags = ["manual"],
         test = target,
+        dry_run = True,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
 
@@ -114,6 +116,7 @@ def tradefed_cc_host_outputs_with_existing_tf_config():
         name = name,
         tags = ["manual"],
         test = target,
+        dry_run = True,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
         tradefed_configs = [
             "//build/bazel/rules/tradefed/test:example_configs",

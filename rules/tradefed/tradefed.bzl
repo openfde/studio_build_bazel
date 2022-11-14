@@ -26,14 +26,30 @@ TRADEFED_TEST_ATTRIBUTES = {
         providers = [[CcInfo]],
         doc = "Test target to run in tradefed.",
     ),
+    "host": attr.bool(
+        default = False,
+        doc = "Is a host (deviceless) test",
+    ),
+    "dry_run": attr.bool(
+        default = False,
+        doc = "Generate runfiles - but don't run tradefed script but generate \
+        test runfiles (for environments where device isn't supported).",
+    ),
     "_tradefed_test_sh_template": attr.label(
         default = ":tradefed.sh.tpl",
         allow_single_file = True,
         doc = "Template script to launch tradefed.",
     ),
-    "host": attr.bool(
-        default = False,
-        doc = "Is a host (deviceless) test",
+    "_tradefed_dependencies": attr.label_list(
+        default = [
+            "//prebuilts/runtime:prebuilt-runtime-adb",
+            "//tools/tradefederation/prebuilts/filegroups/tradefed:bp2build_all_srcs",
+            "//tools/tradefederation/prebuilts/filegroups/suite:compatibility-host-util-prebuilt",
+            "//tools/tradefederation/prebuilts/filegroups/suite:compatibility-tradefed-prebuilt",
+            "//tools/asuite/atest:atest-tradefed",
+            "//tools/asuite/atest/bazel/reporter:bazel-result-reporter",
+        ],
+        doc = "Files needed on the PATH to run tradefed",
     ),
 
     # Tradefed config specific attributes.
@@ -97,10 +113,47 @@ def _create_tradefed_test_configs(ctx):
     )
     return [out]
 
+# Generate tradefed result reporter config.
+def _create_result_reporter_config(ctx):
+    result_reporters_config_file = ctx.actions.declare_file("result-reporters.xml")
+    config_lines = [
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>",
+        "<configuration>",
+    ]
+
+    result_reporters = [
+        "com.android.tradefed.result.BazelExitCodeResultReporter",
+        "com.android.tradefed.result.BazelXmlResultReporter",
+    ]
+    for result_reporter in result_reporters:
+        config_lines.append("    <result_reporter class=\"%s\" />" % result_reporter)
+    config_lines.append("</configuration>")
+
+    ctx.actions.write(result_reporters_config_file, "\n".join(config_lines))
+    return result_reporters_config_file
+
 # Generate and run tradefed bash script.
 def _tradefed_test_impl(ctx):
     # Generate tradefed configs.
     configs = _create_tradefed_test_configs(ctx)
+
+    # Generate result reporter config file
+    report_config = _create_result_reporter_config(ctx)
+
+    # Gather runfiles.
+    runfiles = ctx.runfiles()
+    runfiles = runfiles.merge(ctx.attr.test.default_runfiles)
+    runfiles = runfiles.merge(ctx.runfiles(files = ctx.files._tradefed_dependencies))
+    runfiles = runfiles.merge(ctx.runfiles(files = configs))
+    runfiles = runfiles.merge(ctx.runfiles(files = [report_config]))
+
+    # Gather directories of runfiles to put on the PATH.
+    dependency_paths = {}
+    for f in runfiles.files.to_list():
+        dependency_paths[f.dirname] = 1
+    for f in runfiles.symlinks.to_list():
+        dependency_paths[f.dirname] = 1
+    path_additions = ":".join(dependency_paths.keys())
 
     # Generate script to run tradefed.
     script = ctx.actions.declare_file("tradefed_test_%s.sh" % ctx.label.name)
@@ -108,13 +161,12 @@ def _tradefed_test_impl(ctx):
         template = ctx.file._tradefed_test_sh_template,
         output = script,
         is_executable = True,
-        substitutions = {},
+        substitutions = {
+            "{MODULE}": ctx.attr.test.label.name,
+            "{DRY_RUN}": str(ctx.attr.dry_run),
+            "{PATH_ADDITIONS}": path_additions,
+        },
     )
-
-    # Gather runfiles.
-    runfiles = ctx.runfiles()
-    runfiles = runfiles.merge(ctx.attr.test.default_runfiles)
-    runfiles = runfiles.merge(ctx.runfiles(files = configs))
 
     return [DefaultInfo(
         executable = script,
