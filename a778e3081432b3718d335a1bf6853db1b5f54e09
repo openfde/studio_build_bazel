@@ -139,6 +139,24 @@
       "parentUuid": "bc785c38_69502205",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa80b54_0b7f6ac5",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "It\u0027s just a little bit confusing that `_pb` is more akin to `_out_path()`, and `_proto` is more akin to `_top_path()`. Perhaps just a one-liner in each, describing why these paths are only valid from these roots?",
+      "parentUuid": "d0a7fb0b_5f9a8bde",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

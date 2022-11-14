@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bbcad14_f56ef365",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "I think it makes more sense to have _verify() defined up here with _trivial_verify(), so that these two options for _verify() are together. But we can leave this as a style choice.",
+      "parentUuid": "586d4e72_c31ec5db",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef0009e0_f8dcad63",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 25
@@ -106,6 +124,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38371ef5_04e88169",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95b9fef7_663cb4e0",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b354605c_3c14d9e1",
@@ -141,6 +177,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2522e830_e59cd407",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "Aha, I was convinced that `file.parents` were returned in the opposite order, which would have made my comment valid. :) Carry on.",
+      "parentUuid": "9bc70d2f_7c5829c2",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25b3db65_b15b364a",
@@ -172,6 +226,24 @@
       "side": 1,
       "message": "I don\u0027t think we depend on out dir itself anywhere (and I don\u0027t think there has been an accidental incorrectness in the past either). An external tempdir I worried was more housekeeping worries.\nBut using a tempdir now.",
       "parentUuid": "25b3db65_b15b364a",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c548282_ddd9d7d0",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "tempdir just seems safer, so that we don\u0027t have to have doubt about the integrity of our benchmarking should we introduce such an error. Thanks for the change!",
+      "parentUuid": "cdcb313b_c8277242",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -225,6 +297,24 @@
       "side": 1,
       "message": "O .MD!\nfor `!*/*`\n\u003e If I get `D` as the result that means there are no paths `D/*/*` hence `D` has no sub-directory.\n\u003e But I could have `D/a/f` that satisfies `D/*/*` but if `a` has no subdirectories, `a/*/*` doesn\u0027t match any path and `a` is a desired result.\n\u003e (Recursively speaking I could `D/x/a/f` etc... as well with `a` being an answer)\n\u003e \n\u003e I added a one-liner description to the patterns here.\n\u003e Also I do print the chosen directories to stdout (because one would need to know them to debug)",
       "parentUuid": "6a185eae_6f177676",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43ddf27_eed1c8bb",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-14T23:33:49Z",
+      "side": 1,
+      "message": "ack thanks for the info.",
+      "parentUuid": "a75b5fbd_d30a21df",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
