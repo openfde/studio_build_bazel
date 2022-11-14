@@ -209,6 +209,24 @@
       "parentUuid": "239cc0f7_7344bebd",
       "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75b5fbd_d30a21df",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-14T21:03:24Z",
+      "side": 1,
+      "message": "O .MD!\nfor `!*/*`\n\u003e If I get `D` as the result that means there are no paths `D/*/*` hence `D` has no sub-directory.\n\u003e But I could have `D/a/f` that satisfies `D/*/*` but if `a` has no subdirectories, `a/*/*` doesn\u0027t match any path and `a` is a desired result.\n\u003e (Recursively speaking I could `D/x/a/f` etc... as well with `a` being an answer)\n\u003e \n\u003e I added a one-liner description to the patterns here.\n\u003e Also I do print the chosen directories to stdout (because one would need to know them to debug)",
+      "parentUuid": "6a185eae_6f177676",
+      "revId": "2019c712893fd30edcb5f760f5eeb4ef86dfb6b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
