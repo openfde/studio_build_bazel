@@ -30,6 +30,33 @@ load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 
 CcTocInfo = _CcTocInfo
 
+FDO_PROFILE_ATTR = "fdo_profile"
+
+def _fdo_transition_impl(_, attr):
+    return {
+        "//command_line_option:fdo_profile": getattr(attr, FDO_PROFILE_ATTR),
+    }
+
+# fdo_transition is used to propagate fdo_profile that is passed into
+# cc_library_shared's fdo_profile attribute to its static_deps. The effect
+# of this transition takes place when cc_library_shared is built with -c opt
+#
+# Because the compile action for srcs of cc_library_shared macro is created
+# in shared_root_name target, cc_library_shared doesn't need incoming transition
+# and hence _fdo_transition doesn't need to handle inputs. Rather, the profile is
+# propagated to the shared_root_name target by outgoing transition on
+# _cc_library_shared_proxy (e.g. rdep)'s root attr.
+#
+# Beside root attr, the transition is attached to shared, shared_debuginfo,
+# and table_of_contents to minimize the number of generated targets in the query graph
+_fdo_transition = transition(
+    implementation = _fdo_transition_impl,
+    inputs = [],
+    outputs = [
+        "//command_line_option:fdo_profile",
+    ],
+)
+
 def cc_library_shared(
         name,
         suffix = "",
@@ -78,6 +105,7 @@ def cc_library_shared(
         sdk_version = "",
         min_sdk_version = "",
         tags = [],
+        fdo_profile = None,
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
@@ -243,6 +271,7 @@ def cc_library_shared(
         target_compatible_with = target_compatible_with,
         has_stubs = has_stubs,
         runtime_deps = runtime_deps,
+        fdo_profile = fdo_profile,
         tags = tags,
     )
 
@@ -295,9 +324,9 @@ CcSharedLibraryOutputInfo = provider(
 )
 
 def _cc_library_shared_proxy_impl(ctx):
-    root_files = ctx.attr.root[DefaultInfo].files.to_list()
-    shared_files = ctx.attr.shared[DefaultInfo].files.to_list()
-    shared_debuginfo = ctx.attr.shared_debuginfo[DefaultInfo].files.to_list()
+    root_files = ctx.attr.root[0][DefaultInfo].files.to_list()
+    shared_files = ctx.attr.shared[0][DefaultInfo].files.to_list()
+    shared_debuginfo = ctx.attr.shared_debuginfo[0][DefaultInfo].files.to_list()
     if len(shared_files) != 1 or len(shared_debuginfo) != 1:
         fail("Expected only one shared library file and one debuginfo file for it")
 
@@ -323,14 +352,14 @@ def _cc_library_shared_proxy_impl(ctx):
             files = depset(direct = files),
             runfiles = ctx.runfiles(files = [ctx.outputs.output_file]),
         ),
-        _swap_shared_linker_input(ctx, ctx.attr.shared[CcSharedLibraryInfo], ctx.outputs.output_file),
-        ctx.attr.table_of_contents[CcTocInfo],
+        _swap_shared_linker_input(ctx, ctx.attr.shared[0][CcSharedLibraryInfo], ctx.outputs.output_file),
+        ctx.attr.table_of_contents[0][CcTocInfo],
         # The _only_ linker_input is the statically linked root itself. We need to propagate this
         # as cc_shared_library identifies which libraries can be linked dynamically based on the
         # linker_inputs of the roots
-        ctx.attr.root[CcInfo],
+        ctx.attr.root[0][CcInfo],
         CcStubLibrariesInfo(has_stubs = ctx.attr.has_stubs),
-        ctx.attr.shared[OutputGroupInfo],
+        ctx.attr.shared[0][OutputGroupInfo],
         CcSharedLibraryOutputInfo(output_file = ctx.outputs.output_file),
         CcUnstrippedInfo(unstripped = shared_debuginfo[0]),
     ]
@@ -338,20 +367,25 @@ def _cc_library_shared_proxy_impl(ctx):
 _cc_library_shared_proxy = rule(
     implementation = _cc_library_shared_proxy_impl,
     attrs = {
-        "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo]),
-        "shared_debuginfo": attr.label(mandatory = True),
-        "root": attr.label(mandatory = True, providers = [CcInfo]),
+        FDO_PROFILE_ATTR: attr.label(),
+        "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo], cfg = _fdo_transition),
+        "shared_debuginfo": attr.label(mandatory = True, cfg = _fdo_transition),
+        "root": attr.label(mandatory = True, providers = [CcInfo], cfg = _fdo_transition),
         "output_file": attr.output(mandatory = True),
         "table_of_contents": attr.label(
             mandatory = True,
             # TODO(b/217908237): reenable allow_single_file
             # allow_single_file = True,
             providers = [CcTocInfo],
+            cfg = _fdo_transition,
         ),
         "has_stubs": attr.bool(default = False),
         "runtime_deps": attr.label_list(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
+        ),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
         ),
     },
     fragments = ["cpp"],

@@ -129,7 +129,7 @@ def _apex_cc_aspect_impl(target, ctx):
             if output_file.extension == "so":
                 shared_object_files.append(output_file)
         if hasattr(ctx.rule.attr, "shared"):
-            transitive_deps.append(ctx.rule.attr.shared)
+            transitive_deps.append(ctx.rule.attr.shared[0])
     elif ctx.rule.kind in ["cc_shared_library", "cc_binary"]:
         # Propagate along the dynamic_deps and deps edges for binaries and shared libs
         if hasattr(ctx.rule.attr, "dynamic_deps"):
@@ -149,6 +149,8 @@ def _apex_cc_aspect_impl(target, ctx):
                     shared_object_files.append(output_file)
             transitive_deps.append(dep)
 
+    # if len(transitive_deps) > 0:
+    #    print(transitive_deps[0][ApexCcInfo])
     return [
         ApexCcInfo(
             transitive_shared_libs = depset(
