@@ -8,12 +8,16 @@ load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
 cc_aidl_library(
     name = "foo_cc_aidl_library",
     deps = ["//build/bazel/examples/cc/aidl:foo"],
+    implementation_dynamic_deps = [
+        "//frameworks/native/libs/binder:libbinder",
+        "//system/core/libutils:libutils",
+    ]
 )
 
 cc_library_shared(
     name = "foo",
     srcs = ["foo.cpp"],
-    dynamic_deps = [
+    implementation_dynamic_deps = [
         "//frameworks/native/libs/binder:libbinder",
         "//system/core/libutils:libutils",
     ],
@@ -28,7 +32,7 @@ cc_library_static(
     whole_archive_deps = [
         "foo_cc_aidl_library",
     ],
-    deps = [
+    implementation_dynamic_deps = [
         "//frameworks/native/libs/binder:libbinder",
         "//system/core/libutils",
     ],
