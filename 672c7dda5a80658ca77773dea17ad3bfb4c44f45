@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6479945_5cb04112",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-15T16:04:06Z",
+      "side": 1,
+      "message": "Thanks for the info, I\u0027m satisfied with this explanation. :) I\u0027ll try to get used to it ;)",
+      "parentUuid": "159be2a7_39179103",
+      "range": {
+        "startLine": 316,
+        "startChar": 9,
+        "endLine": 316,
+        "endChar": 10
+      },
+      "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb412717_922e5fe0",
