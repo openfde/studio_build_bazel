@@ -206,3 +206,17 @@ def get_non_header_srcs(input_srcs, exclude_srcs, source_extensions = None, head
         elif is_source and s not in exclude_srcs:
             srcs.append(s)
     return srcs, hdrs
+
+def prefix_in_list(str, prefixes):
+    """returns the prefix if any element of prefixes is a prefix of path
+
+    Args:
+        str (str): the string to compare prefixes against
+        prefixes (list[str]): a list of prefixes to check against str
+    Returns:
+        prefix (str or None): the prefix (if any) that str starts with
+    """
+    for prefix in prefixes:
+        if str.startswith(prefix):
+            return prefix
+    return None
