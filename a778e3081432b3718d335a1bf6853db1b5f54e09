@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca9cdabd_bb8c1d25",
+        "filename": "scripts/incremental_build/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "\"being\"",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7963d1f3_fbaced45",
         "filename": "scripts/incremental_build/README.md",
         "patchSetId": 26
@@ -67,6 +84,23 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "190d2fd7_542f26b9",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4053be_84218073",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "Is this name an understood convention?",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +207,125 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "8fa80b54_0b7f6ac5",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd686f53_50934891",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "should this be in a different file?\nAlso, I think a test of non-duplicates would be good",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577d5505_5696fd46",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "is this standard? having an import mid file?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717d22b5_a49853a9",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "maybe expand to bazel_mode?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6a7314_12c4e546",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "This is already handled in somewhere in soong_ui - do we need a double_check?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbb8d6d_9ca4322d",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "similar - different file for test methods?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de716ad3_03c73bb8",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "changes?",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5acd8c9_e333d360",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T17:09:58Z",
+      "side": 1,
+      "message": "is this necessary? Why not just removeprefix on all?",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
