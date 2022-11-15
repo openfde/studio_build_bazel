@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b41792ae_8e23d941",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T15:37:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70a5ad82_fdb92b5e",
+      "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95438967_68aa6e56",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-14T23:33:49Z",
       "side": 1,
       "message": "This is a general question about your python documentation -- I see that you include docstrings as comments after a number of non-class non-function literals. Is there some IDE integration which leverages this pattern? I know that docstrings usually allow `__doc__` for classes and functions, but not for other integrations with e.g. global variables.\n\nIf there isn\u0027t a purpose for this style, can we move to use `#` comments instead? I find it confusing to have so many comments taking place after the declaration they refer to.",
+      "range": {
+        "startLine": 316,
+        "startChar": 9,
+        "endLine": 316,
+        "endChar": 10
+      },
+      "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159be2a7_39179103",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T15:37:14Z",
+      "side": 1,
+      "message": "sphinx and epydoc support docstring for variables\nand yes IntelliJ interprets and renders them as well\nThere is typing.Annotated() to associate comments as well but that\u0027s an overkill here.\nWhile I also do not particularly like how docstrings have to follow the token they are associated with, maybe this usage is fine?",
+      "parentUuid": "95438967_68aa6e56",
       "range": {
         "startLine": 316,
         "startChar": 9,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932a6bd8_62df3b09",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T15:37:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb412717_922e5fe0",
+      "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "186effc6_de8740c3",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-11-14T23:33:49Z",
       "side": 1,
       "message": "Was this meant to be a TODO?",
+      "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc756bff_ae83ab94",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 29
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T15:37:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "186effc6_de8740c3",
       "revId": "672c7dda5a80658ca77773dea17ad3bfb4c44f45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
