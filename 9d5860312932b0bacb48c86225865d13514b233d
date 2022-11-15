@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032504227",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2300324?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "a09cc34e_a26196bb",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/abi/abi-dumps/ndk/BUILD.bazel",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/abi/abi-dumps/ndk/BUILD.bazel",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "filegroup(\n    name \u003d \"bp2build_all_srcs\",\n    srcs \u003d glob([\"**/*\"]),\n)\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3619249c_bc603606",
+        "filename": "rules/abi/abi-dumps/ndk/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-15T22:29:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/abi/abi-dumps/ndk/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "9d5860312932b0bacb48c86225865d13514b233d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032504227",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2300324?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "18596b44_01dabfb8",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/abi/abi-dumps/platform/BUILD.bazel",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/abi/abi-dumps/platform/BUILD.bazel",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "filegroup(\n    name \u003d \"bp2build_all_srcs\",\n    srcs \u003d glob([\"**/*\"]),\n)\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "88b892fd_23e9a754",
+        "filename": "rules/abi/abi-dumps/platform/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-15T22:29:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/abi/abi-dumps/platform/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "9d5860312932b0bacb48c86225865d13514b233d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
