@@ -75,6 +75,8 @@ else
     # command. (build, test, run, ect) If the --config was added at the end, it wouldn't work
     # with commands like:  b run //foo -- --args-for-foo
     config_set=0
+    
+    echo $a > "$T/out/logs/b-command.txt"
 
     # Represent the args as an array, not a string.
     bazel_args_with_config=()
