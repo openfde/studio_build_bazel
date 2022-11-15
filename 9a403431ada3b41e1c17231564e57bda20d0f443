@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032495438",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2302925?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "4958ccd3_88e21d4a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 482,
+                "startChar": 0,
+                "endLine": 484,
+                "endChar": 0
+              },
+              "replacement": "                 disallowed_prefix + \"\u0027 have been migrated to use alternate\" +\n                 \" mechanisms and so can no longer be used.\")\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 488,
+                "startChar": 0,
+                "endLine": 490,
+                "endChar": 0
+              },
+              "replacement": "                 \" been migratedto use alternate mechanisms and so can no longer\" +\n                 \" be used.\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f6d1bffb_55431da7",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-15T20:53:20Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "9a403431ada3b41e1c17231564e57bda20d0f443",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
