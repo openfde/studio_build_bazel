@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb3b4c91_e199a8fa",
+        "filename": "scripts/incremental_build/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "I don\u0027t follow. \n\"Note that metrics collection relies on `printproto` and `jq` tools being on the $PATH\" makes more sense.",
+      "parentUuid": "d33ca7d1_96456920",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7963d1f3_fbaced45",
         "filename": "scripts/incremental_build/README.md",
         "patchSetId": 26
@@ -282,6 +300,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "916a06aa_61bbcbbc",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "673bb8e7_9de13b87",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "577d5505_5696fd46",
@@ -313,6 +349,24 @@
       "side": 1,
       "message": "Some languages support and even promote local imports.\nHere I did so also to ensure cyclic dependency doesn\u0027t crop in (ui.py \u003c-\u003e incremental_build.py)\nAdding a comment to clarify.",
       "parentUuid": "577d5505_5696fd46",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f91626_fdd69ecb",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b17b009_9042d26c",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -354,6 +408,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2dc4def_941511b4",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "`bm` means something different than `bazel mode`",
+      "parentUuid": "ee3e94c5_ba0b3d4f",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc6a7314_12c4e546",
         "filename": "scripts/incremental_build/ui.py",
         "patchSetId": 26
@@ -383,6 +455,24 @@
       "side": 1,
       "message": "While the flags look the same (intentionally), I am not simply passing all command line flag-like things to soong_ui.bash; so checking for mutual exclusivity here seemed natural (i.e. I can only set one flag in the UserInput instance)",
       "parentUuid": "dc6a7314_12c4e546",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bee6bd_2884359c",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ef4f9d_95aff46a",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -441,6 +531,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c6d4868_45974943",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "l117 says \"has_uncommited_changed\". \"changes\" or \"change\" would be better",
+      "parentUuid": "1eefb293_84efca36",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5acd8c9_e333d360",
         "filename": "scripts/incremental_build/util.py",
         "patchSetId": 26
@@ -470,6 +578,24 @@
       "side": 1,
       "message": "elaborate?\ne.g. any_match(\u0027*.cpp\u0027, \u0027!*.c\u0027)\nwould mean find a director that contains at least one *.cpp file but doesn\u0027t contain any .c file. So, I am handling \"!\" per pattern.",
       "parentUuid": "b5acd8c9_e333d360",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb9c89b_bf545745",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-15T22:22:57Z",
+      "side": 1,
+      "message": "removeprefix is a noop if the prefix isn\u0027t on the string. Why add the conditional?",
+      "parentUuid": "22f5d808_db66c25b",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
