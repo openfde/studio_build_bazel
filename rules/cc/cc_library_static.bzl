@@ -22,6 +22,7 @@ load(
     "get_non_header_srcs",
     "is_external_directory",
     "parse_sdk_version",
+    "path_prefix_in_list",
     "system_dynamic_deps_defaults",
 )
 load(":stl.bzl", "stl_info_from_attr")
@@ -30,6 +31,10 @@ load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_skylib//lib:collections.bzl", "collections")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("//build/bazel/product_variables:constants.bzl", "constants")
+load("@soong_injection//android:constants.bzl", android_constants = "constants")
+
+_DISALLOWED_INCLUDE_DIRS = android_constants.NeverAllowNotInIncludeDir
+_PACKAGES_DISALLOWED_TO_SPECIFY_INCLUDE_DIRS = android_constants.NeverAllowNoUseIncludeDir
 
 CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
@@ -466,6 +471,23 @@ _cc_library_combiner = rule(
 )
 
 def _cc_includes_impl(ctx):
+    absolute_includes = ctx.attr.absolute_includes
+    if len(absolute_includes) > 0:
+        disallowed_prefix = path_prefix_in_list(
+            ctx.label.package,
+            _PACKAGES_DISALLOWED_TO_SPECIFY_INCLUDE_DIRS,
+        )
+        if disallowed_prefix != None:
+            fail("include_dirs is deprecated, all usages of them in '" +
+                 disallowed_prefix + "' have been migrated to use alternate" +
+                 " mechanisms and so can no longer be used.")
+
+    for path in absolute_includes:
+        if path in _DISALLOWED_INCLUDE_DIRS:
+            fail("include_dirs is deprecated, all usages of '" + path + "' have" +
+                 " been migrated to use alternate mechanisms and so can no longer" +
+                 " be used.")
+
     return [create_ccinfo_for_includes(
         ctx,
         includes = ctx.attr.includes,
