@@ -76,6 +76,8 @@ else
     # with commands like:  b run //foo -- --args-for-foo
     config_set=0
 
+    echo $a > "$T/out/logs/b-command.txt"
+
     # Represent the args as an array, not a string.
     bazel_args_with_config=()
     for arg in $bazel_args; do
