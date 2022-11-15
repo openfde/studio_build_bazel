@@ -92,6 +92,9 @@ else
     fi
 
     # Call Bazel.
-    "$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]}
+    "$T/build/bazel/bin/bazel --profile=roboleaf " ${bazel_args_with_config[@]}
+    
+    # Analyze the profile to make it human readable
+    "$T/build/bazel/bin/bazel analyze-profile roboleaf > $OUT_DIR/logs/bazel_metrics/profile.txt"
 fi
 
