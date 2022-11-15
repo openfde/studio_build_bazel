@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86829773_f949d422",
+        "filename": "scripts/incremental_build/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T22:36:54Z",
+      "side": 1,
+      "message": "Ah of course, I thought the comment was for a different line!",
+      "parentUuid": "bb3b4c91_e199a8fa",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7963d1f3_fbaced45",
@@ -424,6 +442,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2893b0af_a528ce46",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T22:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2dc4def_941511b4",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6a7314_12c4e546",
@@ -494,6 +530,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2fdaa63_520fe59b",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T22:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbb8d6d_9ca4322d",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de716ad3_03c73bb8",
@@ -547,6 +601,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75ce41d_e2522675",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T22:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6d4868_45974943",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5acd8c9_e333d360",
@@ -596,6 +668,24 @@
       "side": 1,
       "message": "removeprefix is a noop if the prefix isn\u0027t on the string. Why add the conditional?",
       "parentUuid": "22f5d808_db66c25b",
+      "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa48a2d_294d9afe",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 26
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-15T22:36:54Z",
+      "side": 1,
+      "message": "but I am using `negate` later (L213 onwards) to decide what to do with the glob matches found.",
+      "parentUuid": "5cb9c89b_bf545745",
       "revId": "a778e3081432b3718d335a1bf6853db1b5f54e09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
