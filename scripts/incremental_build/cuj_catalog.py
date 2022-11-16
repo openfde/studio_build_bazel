@@ -17,6 +17,7 @@ import enum
 import functools
 import io
 import logging
+import os
 import shutil
 import tempfile
 import textwrap
@@ -48,17 +49,31 @@ Action: TypeAlias = Callable[[], None]
 Verify: TypeAlias = Callable[[UserInput], None]
 
 
-def trivial_verify(_: UserInput):
-  return None
+def verify_symlink_forest_has_only_symlink_leaves(_: UserInput):
+  """Verifies that symlink forest has only symlinks or directories but no
+  files except for merged BUILD.bazel files"""
+
+  def helper(d: Path):
+    for child in os.scandir(d):
+      child_path: Path = Path(child.path)
+      if child_path.is_symlink():
+        continue
+      if child_path.is_file() and child.name != 'BUILD.bazel':
+        # only "merged" BUILD.bazel files expected
+        raise f'{child_path} is an unexpected file'
+      if child_path.is_dir():
+        helper(child_path)
+
+  helper(InWorkspace.ws_counterpart(util.get_top_dir()))
 
 
-@dataclasses.dataclass
+@dataclasses.dataclass(frozen=True)
 class CujStep:
   verb: str
   """a human-readable description"""
   action: Action
   """user action(s) that are performed prior to a build attempt"""
-  verify: Verify = trivial_verify
+  verify: Verify = verify_symlink_forest_has_only_symlink_leaves
   """post-build assertions, i.e. tests.
   Should raise `Exception` for failures.
   """
@@ -248,8 +263,8 @@ def _sequence(a: Verify, b: Verify) -> Verify:
   return f
 
 
-def _kept_build_file_helper(curated_file: Path, curated_content) -> (
-    Verify, Verify):
+def _with_kept_build_file_verifications(
+    template: CujGroup, curated_file: Path, curated_content) -> CujGroup:
   ws_file = util.get_out_dir().joinpath('soong/workspace').joinpath(
       curated_file)
 
@@ -272,38 +287,34 @@ def _kept_build_file_helper(curated_file: Path, curated_content) -> (
         if line == curated_content:
           raise AssertionError(f'{curated_file} still merged in {ws_file}')
 
-  return verify_merged, verify_removed
+  step1, step2, *tail = template.steps
+  assert len(tail) == 0
+
+  step1 = CujStep(step1.verb,
+                  step1.action,
+                  _sequence(step1.verify, verify_merged))
+  step2 = CujStep(step2.verb,
+                  step2.action,
+                  _sequence(step2.verify, verify_removed))
+  return CujGroup(template.description, [step1, step2])
 
 
 def modify_revert_kept_build_file(curated_file: Path) -> CujGroup:
-  curated_content = f'//BOGUS in BUILD {uuid.uuid4()}\n'
-  cuj_group = modify_revert(curated_file, curated_content)
-  (verify_merged, verify_removed) = _kept_build_file_helper(curated_file,
-                                                            curated_content)
-
-  modify_step = cuj_group.steps[0]
-  revert_step = cuj_group.steps[1]
-
-  modify_step.verify = _sequence(modify_step.verify, verify_merged)
-  revert_step.verify = _sequence(revert_step.verify, verify_removed)
-  return cuj_group
+  curated_content = f'//BOGUS {uuid.uuid4()}\n'
+  template = modify_revert(curated_file, curated_content)
+  return _with_kept_build_file_verifications(template,
+                                             curated_file,
+                                             curated_content)
 
 
 def create_delete_kept_build_file(curated_file: Path) -> CujGroup:
   curated_content = f'//BOGUS {uuid.uuid4()}\n'
-  package_dir_build_file: CujGroup = create_delete(curated_file,
-                                                   InWorkspace.FILE,
-                                                   curated_content)
-  (verify_merged, verify_removed) = _kept_build_file_helper(curated_file,
-                                                            curated_content)
-
-  create_step: CujStep = package_dir_build_file.steps[0]
-  delete_step: CujStep = package_dir_build_file.steps[1]
-
-  create_step.verify = _sequence(create_step.verify, verify_merged)
-  delete_step.verify = _sequence(delete_step.verify, verify_removed)
-
-  return package_dir_build_file
+  template: CujGroup = create_delete(curated_file,
+                                     InWorkspace.FILE,
+                                     curated_content)
+  return _with_kept_build_file_verifications(template,
+                                             curated_file,
+                                             curated_content)
 
 
 NON_LEAF = '*/*'
@@ -336,7 +347,9 @@ def get_cujgroups() -> list[CujGroup]:
   leaf package free: {de_src(leaf_pkg_free)} has neither Android.bp nor sub-dirs
   '''))
   return [
-      CujGroup('', [CujStep('no change', lambda: None)]),
+      CujGroup('', [CujStep('no change',
+                            lambda: None,
+                            verify_symlink_forest_has_only_symlink_leaves)]),
 
       modify_revert(src('bionic/libc/tzcode/asctime.c')),
       modify_revert(src('bionic/libc/stdio/stdio.cpp')),
