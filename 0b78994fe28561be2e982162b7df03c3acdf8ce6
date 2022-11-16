@@ -16,6 +16,24 @@
       "message": "TIL config_common.toolchain_type.mandatory. Nice workaround.",
       "revId": "0b78994fe28561be2e982162b7df03c3acdf8ce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cef2eb1_41288b4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-16T20:11:43Z",
+      "side": 1,
+      "message": "Yeah thanks to Nick Reid from the starlark chat for pointing it out to me.",
+      "parentUuid": "1ea7948f_0fe4c2e8",
+      "revId": "0b78994fe28561be2e982162b7df03c3acdf8ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
