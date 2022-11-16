@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bcd199_2c364c3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-16T22:55:32Z",
+      "side": 1,
+      "message": "Collecting licensed dependencies for each rule increases build time from 1:05 to 1:25 on my machine. So it\u0027s temporary until collection becomes cheaper.",
+      "parentUuid": "d1d01864_4129eaae",
+      "revId": "3ed08e6c6893bd7c86b50a4b5c9f14ab2f856d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96b2d041_0f508abe",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-16T21:25:14Z",
       "side": 1,
       "message": "This seem wrong. You are createing a depset from aanother depset and turning it to a list.  Do it directly",
+      "revId": "3ed08e6c6893bd7c86b50a4b5c9f14ab2f856d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3133263_7b5d428b",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-16T22:55:32Z",
+      "side": 1,
+      "message": "I am creating the list of unique elements from the list of depsets. Is there a better way of achieving this",
+      "parentUuid": "96b2d041_0f508abe",
       "revId": "3ed08e6c6893bd7c86b50a4b5c9f14ab2f856d45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
