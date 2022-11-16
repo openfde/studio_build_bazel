@@ -14,7 +14,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("//build/bazel/platforms:transitions.bzl", "default_android_transition")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo")
 load(":apex.bzl", "ApexInfo")
 load(":apex_key.bzl", "ApexKeyInfo")
@@ -296,7 +295,6 @@ def _apex_aab_impl(ctx):
 # by invoking Soong multiple times.
 _apex_aab = rule(
     implementation = _apex_aab_impl,
-    cfg = default_android_transition,
     toolchains = [
         "//build/bazel/rules/apex:apex_toolchain_type",
         "@bazel_tools//tools/python:toolchain_type",
@@ -396,11 +394,18 @@ _apex_aab = rule(
     },
 )
 
-def apex_aab(name, mainline_module, dev_sign_bundle = None, dev_keystore = None, **kwargs):
+def apex_aab(name, mainline_module, dev_sign_bundle = None, dev_keystore = None, target_compatible_with = [], **kwargs):
+    target_compatible_with = select({
+        "//build/bazel/platforms/os:android": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }) + target_compatible_with
+
+    print(target_compatible_with)
     _apex_aab(
         name = name,
         mainline_module = mainline_module,
         dev_sign_bundle = dev_sign_bundle,
         dev_keystore = dev_keystore,
+        target_compatible_with = target_compatible_with,
         **kwargs
     )

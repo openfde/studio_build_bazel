@@ -15,7 +15,6 @@ limitations under the License.
 """
 
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
-load("//build/bazel/platforms:transitions.bzl", "default_android_transition")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate_with_default_cert")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "apex_cc_aspect")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
@@ -625,7 +624,6 @@ def _apex_rule_impl(ctx):
 
 _apex = rule(
     implementation = _apex_rule_impl,
-    cfg = default_android_transition,
     attrs = {
         "manifest": attr.label(allow_single_file = [".json"]),
         "android_manifest": attr.label(allow_single_file = [".xml"]),
@@ -731,6 +729,7 @@ def apex(
         testonly = False,
         # TODO(b/255400736): tests are not fully supported yet.
         tests = [],
+        target_compatible_with = [],
         **kwargs):
     "Bazel macro to correspond with the APEX bundle Soong module."
 
@@ -763,6 +762,12 @@ def apex(
         android_app_certificate_with_default_cert(app_cert_name)
         certificate_label = ":" + app_cert_name
 
+    target_compatible_with = select({
+        "//build/bazel/platforms/os:android": [],
+        "//conditions:default": ["@platforms//:incompatible"],
+    }) + target_compatible_with
+
+    print(target_compatible_with)
     _apex(
         name = name,
         manifest = manifest,
@@ -788,5 +793,6 @@ def apex(
         apex_output = apex_output,
         capex_output = capex_output,
         testonly = testonly,
+        target_compatible_with = target_compatible_with,
         **kwargs
     )
