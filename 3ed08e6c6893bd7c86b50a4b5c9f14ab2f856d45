@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d01864_4129eaae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-16T21:25:14Z",
+      "side": 1,
+      "message": "Is this temporary?",
+      "revId": "3ed08e6c6893bd7c86b50a4b5c9f14ab2f856d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b2d041_0f508abe",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040053
+      },
+      "writtenOn": "2022-11-16T21:25:14Z",
+      "side": 1,
+      "message": "This seem wrong. You are createing a depset from aanother depset and turning it to a list.  Do it directly",
+      "revId": "3ed08e6c6893bd7c86b50a4b5c9f14ab2f856d45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
