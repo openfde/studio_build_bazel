@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c919b5c_2c2efaa9",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-16T11:21:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this an empty dict now? You could delete this function and everything that depends on licensees information, or am I missing something?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "4ebe501add68c5f599783018828108c41fa78ee8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
