@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032668314",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2295777?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "14f03aaa_a4ea66aa",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 53,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/BUILD.bazel",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fcc888ee_92ec54b2",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-17T19:24:51Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "5a3f1efd97cbc2d0666396835a791dc0aa112cf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
