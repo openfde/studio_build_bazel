@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a6e246_e3bf0f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-17T17:31:43Z",
+      "side": 1,
+      "message": "Thanks for the CL. Do you have design doc to get a sense of your next steps towards the end goal? It\u0027s difficult to grok the importance of this CL without a bigger picture of what needs to be done. If you don\u0027t have a doc, I would suggest writing one.",
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7294b76c_be0049c3",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-17T17:31:43Z",
+      "side": 1,
+      "message": "I just realized this in other tests as well, but use a cc_test here and above?",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
