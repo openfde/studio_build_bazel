@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b343e5de_771b0641",
+        "filename": "rules/tradefed/test/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-17T17:32:20Z",
+      "side": 1,
+      "message": "does this need to be public or restricted to the test package?",
+      "range": {
+        "startLine": 6,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7294b76c_be0049c3",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 1
