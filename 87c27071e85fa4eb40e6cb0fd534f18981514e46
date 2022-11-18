@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105230dd_4cf19640",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-18T21:21:34Z",
+      "side": 1,
+      "message": "otherwise, the command and env we just wrote might not show up when we hand the IO to the subprocess",
+      "revId": "87c27071e85fa4eb40e6cb0fd534f18981514e46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
