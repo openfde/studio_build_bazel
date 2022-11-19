@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1004da65_3e5938c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-19T06:17:02Z",
+      "side": 1,
+      "message": "Made a doc for the rest of the tasks --\nhttps://docs.google.com/document/d/1S9dnVtFow7T_dbsaIp4aXrj-w2ky8e5ghyLQkCIiOA4/edit\n\nI\u0027ll reach out on Monday if you have some time to go through it with me to make sure I am on the right track.",
+      "parentUuid": "d3a6e246_e3bf0f96",
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b343e5de_771b0641",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7dd0e25_0eb37e2d",
+        "filename": "rules/tradefed/test/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-19T06:17:02Z",
+      "side": 1,
+      "message": "updating visbility to just //build/bazel/rules/tradefed",
+      "parentUuid": "b343e5de_771b0641",
+      "range": {
+        "startLine": 6,
+        "startChar": 18,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7294b76c_be0049c3",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-11-17T17:31:43Z",
       "side": 1,
       "message": "I just realized this in other tests as well, but use a cc_test here and above?",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 13
+      },
+      "revId": "1e6fa4cc02b17f7a78bb51a1f42100c7fce75c86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91df8e4_6c2df01b",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-19T06:17:02Z",
+      "side": 1,
+      "message": "I couldn\u0027t get through presubmit -- was getting:\n\nError when using cc_test\nhttps://android-build.googleplex.com/builds/pending/P43652547/bp2build-incremental/latest/view/logs/build.log\ncannot execute binary file: Exec format error\n\nI will add another task in the tasks doc to get the tests back to cc_test\nhttps://docs.google.com/document/d/1S9dnVtFow7T_dbsaIp4aXrj-w2ky8e5ghyLQkCIiOA4/edit#",
+      "parentUuid": "7294b76c_be0049c3",
       "range": {
         "startLine": 109,
         "startChar": 4,
