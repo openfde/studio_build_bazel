@@ -1,5 +1,75 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4432bf9_cddbf6d4",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2022-11-21T23:23:02Z",
+      "side": 1,
+      "message": "I thought that this was a single file. Can we have multiple configs? Any examples?",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1bdcebd_eb3a4b7c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2022-11-21T23:23:02Z",
+      "side": 1,
+      "message": "nit: Add a \u0027.\u0027.",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fd889b_93dcfce2",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2022-11-21T23:23:02Z",
+      "side": 1,
+      "message": "I would name this `test_config` since we know that they\u0027re TF configs from the rule name.",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
