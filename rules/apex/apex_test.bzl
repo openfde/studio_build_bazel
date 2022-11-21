@@ -20,8 +20,10 @@ load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "cc_stub_suite")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
-load(":apex.bzl", "ApexInfo", "apex")
+load(":apex.bzl", "apex")
+load(":apex_info.bzl", "ApexInfo")
 load(":apex_key.bzl", "apex_key")
+load(":apex_deps_validation.bzl", "ApexDepsInfo", "validate_apex_deps", "apex_deps_validation_aspect")
 load(":apex_test_helpers.bzl", "test_apex")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
@@ -1699,6 +1701,153 @@ def _test_apex_available_with_base_apex():
 
     return test_name
 
+def _apex_deps_validation_impl(ctx):
+    deps = []
+    for apex in ctx.attr.deps:
+        deps.append(apex[ApexDepsInfo].transitive_deps)
+    dep_names = [d.label.name for t in deps for d in t.to_list()]
+    for dep_name in ctx.attr.unexpected_dep_names:
+        if dep_name in dep_names:
+            fail("found unexpected dep `{}` in list of APEX deps: {}".format(dep_name, dep_names))
+    validate_apex_deps(
+        ctx,
+        transitive_deps = depset(transitive = deps),
+        allowed_deps_manifest = {
+            d: True
+            for d in ctx.attr.allowed_deps + ctx.attr._default_apex_allowed_deps
+        }
+    )
+
+_apex_deps_validation = rule(
+    implementation = _apex_deps_validation_impl,
+    attrs = {
+        "deps": attr.label_list(providers = [ApexDepsInfo]),
+        "allowed_deps": attr.string_list(),
+        "unexpected_dep_names": attr.string_list(),
+        "_default_apex_allowed_deps": attr.string_list(
+            default = [
+                "libc_llndk_headers(minSdkVersion:apex_inherit)",
+                "libc_headers(minSdkVersion:apex_inherit)",
+                "libc++abi(minSdkVersion:apex_inherit)",
+                "libc++_static(minSdkVersion:apex_inherit)",
+                "libc++(minSdkVersion:apex_inherit)",
+                "libc++demangle(minSdkVersion:apex_inherit)",
+            ],
+        ),
+    },
+)
+
+analysis_success_no_apex_deps_validation_test = analysistest.make(
+    _analysis_success_test,
+    config_settings = {
+        "@//build/bazel/flags/apex:unsafe_disable_apex_allowed_deps_check": True,
+    },
+)
+
+def _test_apex_deps_validation_success():
+    name = "apex_deps_validation_success"
+    test_name = name + "_test"
+
+    specific_apex_available_name = name + "_specific_apex_available"
+    cc_library_shared(
+        name = specific_apex_available_name,
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            "apex_available=" + name,
+            "apex_available=//apex_available:platform",
+        ],
+        min_sdk_version = "30",
+    )
+
+    any_apex_available_name = name + "_any_apex_available"
+    cc_library_shared(
+        name = any_apex_available_name,
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            "apex_available=//apex_available:anyapex",
+            "apex_available=//apex_available:platform",
+        ],
+        min_sdk_version = "30",
+    )
+
+    no_platform_available_name = name + "_no_platform_available"
+    cc_library_shared(
+        name = no_platform_available_name,
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            "apex_available=//apex_available:anyapex",
+        ],
+        min_sdk_version = "30",
+    )
+
+    no_platform_available_transitive_dep_name = name + "_no_platform_available_transitive_dep"
+    cc_library_shared(
+        name = no_platform_available_transitive_dep_name,
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            "apex_available=//apex_available:anyapex",
+        ],
+        min_sdk_version = "30",
+    )
+
+    platform_available_but_dep_with_no_platform_available_name = name + "_shared_platform_available_but_dep_with_no_platform_available"
+    cc_library_shared(
+        name = platform_available_but_dep_with_no_platform_available_name,
+        srcs = [name + "_lib.cc"],
+        deps = [no_platform_available_transitive_dep_name],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            "apex_available=//apex_available:anyapex",
+            "apex_available=//apex_available:platform",
+        ],
+        min_sdk_version = "30",
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [
+            specific_apex_available_name,
+            any_apex_available_name,
+            no_platform_available_name,
+            platform_available_but_dep_with_no_platform_available_name,
+        ],
+        android_manifest = "AndroidManifest.xml",
+        min_sdk_version = "30",
+    )
+
+    validation_name = name + "_apex_deps_validation"
+    _apex_deps_validation(
+        name = validation_name,
+        deps = [":" + name],
+        allowed_deps = [
+            specific_apex_available_name + "(minSdkVersion:30)",
+            any_apex_available_name + "(minSdkVersion:30)",
+            # The shared lib has stubs that make it always platform available
+            platform_available_but_dep_with_no_platform_available_name + "(minSdkVersion:30)",
+        ],
+        unexpected_dep_names = [
+            no_platform_available_name,
+            no_platform_available_transitive_dep_name,
+        ],
+        tags = ["manual"],
+    )
+
+    analysis_success_no_apex_deps_validation_test(
+        name = test_name,
+        target_under_test = validation_name,
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1739,5 +1888,6 @@ def apex_test_suite(name):
             _test_apex_generate_notice_file(),
             _test_apex_available(),
             _test_apex_available_with_base_apex(),
+            _test_apex_deps_validation_success(),
         ],
     )
