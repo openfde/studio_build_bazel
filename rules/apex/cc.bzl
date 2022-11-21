@@ -97,7 +97,7 @@ def get_min_sdk_version(ctx):
 def _validate_min_sdk_version(ctx):
     dep_min_version = get_min_sdk_version(ctx).min_sdk_version
     apex_min_version = ctx.attr._min_sdk_version[BuildSettingInfo].value
-    if dep_min_version and apex_min_version < dep_min_version_version:
+    if dep_min_version and apex_min_version < dep_min_version:
         fail("The apex %s's min_sdk_version %s cannot be lower than the dep's min_sdk_version %s" %
              (ctx.attr._apex_name[BuildSettingInfo].value, apex_min_version, dep_min_version))
 
