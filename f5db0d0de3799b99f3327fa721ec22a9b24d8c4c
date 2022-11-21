@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fea5530_e2c56e15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-21T19:50:01Z",
+      "side": 1,
+      "message": "I\u0027m currently running into an issue with the soong_integration_clean presubmit, where it says `FATAL: Attempted to kill stale server process (pid\u003d497127) using SIGKILL, but it did not die in a timely fashion.` trying to kill the bazel server to start a new one, but I can\u0027t reproduce this running locally, the test passes.",
+      "revId": "f5db0d0de3799b99f3327fa721ec22a9b24d8c4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
