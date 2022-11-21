@@ -30,6 +30,7 @@ load(
     "license_map_notice_files",
     "license_map_to_json",
 )
+load(":apex_dep_validation_aspect.bzl", "ApexDepsInfo", "apex_dep_validation_aspect")
 load(":apex_key.bzl", "ApexKeyInfo")
 load(":bundle.bzl", "apex_zip_files")
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
@@ -622,6 +623,21 @@ def _apex_rule_impl(ctx):
             backing_libs = depset([apexer_outputs.backing_libs]),
             installed_files = depset([apexer_outputs.installed_files]),
         ),
+        ApexDepsInfo(
+            transitive_deps = depset(
+                direct = [],
+                transitive = [
+                    d[ApexDepsInfo].transitive_deps
+                    for d in (
+                        [ctx.attr.key, ctx.attr.certificate] +
+                        ctx.attr.native_shared_libs_32 +
+                        ctx.attr.native_shared_libs_64 +
+                        ctx.attr.binaries +
+                        ctx.attr.prebuilts
+                    )
+                ],
+            ),
+        ),
     ]
 
 _apex = rule(
@@ -632,10 +648,15 @@ _apex = rule(
         "package_name": attr.string(),
         "logging_parent": attr.string(),
         "file_contexts": attr.label(allow_single_file = True, mandatory = True),
-        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "key": attr.label(
+            providers = [ApexKeyInfo],
+            mandatory = True,
+            aspects = [apex_dep_validation_aspect],
+        ),
         "certificate": attr.label(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
+            aspects = [apex_dep_validation_aspect],
         ),
         "min_sdk_version": attr.string(default = "current"),
         "updatable": attr.bool(default = True),
@@ -643,13 +664,13 @@ _apex = rule(
         "compressible": attr.bool(default = False),
         "native_shared_libs_32": attr.label_list(
             providers = [ApexCcInfo, RuleLicensedDependenciesInfo],
-            aspects = [apex_cc_aspect, license_aspect],
+            aspects = [apex_cc_aspect, license_aspect, apex_dep_validation_aspect],
             cfg = shared_lib_transition_32,
             doc = "The libs compiled for 32-bit",
         ),
         "native_shared_libs_64": attr.label_list(
             providers = [ApexCcInfo, RuleLicensedDependenciesInfo],
-            aspects = [apex_cc_aspect, license_aspect],
+            aspects = [apex_cc_aspect, license_aspect, apex_dep_validation_aspect],
             cfg = shared_lib_transition_64,
             doc = "The libs compiled for 64-bit",
         ),
@@ -660,12 +681,12 @@ _apex = rule(
                 [StrippedCcBinaryInfo, CcInfo, ApexCcInfo, RuleLicensedDependenciesInfo],  # cc_binary (stripped)
             ],
             cfg = apex_transition,
-            aspects = [apex_cc_aspect, license_aspect],
+            aspects = [apex_cc_aspect, license_aspect, apex_dep_validation_aspect],
         ),
         "prebuilts": attr.label_list(
             providers = [PrebuiltFileInfo, RuleLicensedDependenciesInfo],
             cfg = apex_transition,
-            aspects = [license_aspect],
+            aspects = [license_aspect, apex_dep_validation_aspect],
         ),
         "apex_output": attr.output(doc = "signed .apex output"),
         "capex_output": attr.output(doc = "signed .capex output"),
