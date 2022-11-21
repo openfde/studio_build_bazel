@@ -24,10 +24,19 @@ fi
 
 # TODO(b/228463719): figure out how to get the path properly.
 BUILD_NUMBER_FILE=out/soong/build_number.txt
-if [[ -f ${BUILD_NUMBER_FILE} ]]; then
-    BUILD_NUMBER=$(cat ${BUILD_NUMBER_FILE})
-else
-    BUILD_NUMBER=eng.${USER:0:6}.$(date '+%Y%m%d.%H%M%S')
+OLD_BUILD_NUMBER_FILE=out/soong/old_build_number.txt
+OLD_BUILD_NUMBER=""
+if [[ -f ${OLD_BUILD_NUMBER_FILE} ]]; then
+    OLD_BUILD_NUMBER=$(cat ${OLD_BUILD_NUMBER_FILE})
 fi
 
-echo "BUILD_NUMBER ${BUILD_NUMBER}"
+if [[ -f ${BUILD_NUMBER_FILE} ]]; then
+    BUILD_NUMBER=$(cat ${BUILD_NUMBER_FILE})
+    if [ "${OLD_BUILD_NUMBER}" != "${BUILD_NUMBER}" ]; then
+        $(cp ${BUILD_NUMBER_FILE} ${OLD_BUILD_NUMBER_FILE})
+        echo "BUILD_NUMBER ${BUILD_NUMBER}"
+    fi
+else
+    BUILD_NUMBER=eng.${USER:0:6}.$(date '+%Y%m%d.%H%M%S')
+    echo "BUILD_NUMBER ${BUILD_NUMBER}"
+fi
