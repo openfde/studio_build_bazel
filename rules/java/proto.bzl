@@ -101,7 +101,8 @@ def _java_proto_library(
         plugin = None,
         target_compatible_with = [],
         out_format = None,
-        proto_dep = None):
+        proto_dep = None,
+        tags = []):
     proto_sources_name = name + "_proto_gen"
 
     _java_proto_sources_gen(
@@ -109,6 +110,7 @@ def _java_proto_library(
         deps = deps,
         plugin = plugin,
         out_format = out_format,
+        tags = tags,
     )
 
     if proto_dep:
@@ -121,39 +123,45 @@ def _java_proto_library(
         srcs = [proto_sources_name],
         deps = deps,
         target_compatible_with = target_compatible_with,
+        tags = tags,
     )
 
 def java_nano_proto_library(
         name,
         deps = [],
         plugin = "//external/protobuf:protoc-gen-javanano",
-        target_compatible_with = []):
+        target_compatible_with = [],
+        tags = []):
     _java_proto_library(
         name,
         deps = deps,
         plugin = plugin,
         target_compatible_with = target_compatible_with,
         proto_dep = "//external/protobuf:libprotobuf-java-nano",
+        tags = tags,
     )
 
 def java_micro_proto_library(
         name,
         deps = [],
         plugin = "//external/protobuf:protoc-gen-javamicro",
-        target_compatible_with = []):
+        target_compatible_with = [],
+        tags = []):
     _java_proto_library(
         name,
         deps = deps,
         plugin = plugin,
         target_compatible_with = target_compatible_with,
         proto_dep = "//external/protobuf:libprotobuf-java-micro",
+        tags = tags,
     )
 
 def java_lite_proto_library(
         name,
         deps = [],
         plugin = None,
-        target_compatible_with = []):
+        target_compatible_with = [],
+        tags = []):
     _java_proto_library(
         name,
         deps = deps,
@@ -161,29 +169,34 @@ def java_lite_proto_library(
         target_compatible_with = target_compatible_with,
         out_format = "lite",
         proto_dep = "//external/protobuf:libprotobuf-java-lite",
+        tags = tags,
     )
 
 def java_stream_proto_library(
         name,
         deps = [],
         plugin = "//frameworks/base/tools/streaming_proto:protoc-gen-javastream",
-        target_compatible_with = []):
+        target_compatible_with = [],
+        tags = []):
     _java_proto_library(
         name,
         deps = deps,
         plugin = plugin,
         target_compatible_with = target_compatible_with,
+        tags = tags,
     )
 
 def java_proto_library(
         name,
         deps = [],
         plugin = None,
-        target_compatible_with = []):
+        target_compatible_with = [],
+        tags = []):
     _java_proto_library(
         name,
         deps = deps,
         plugin = plugin,
         target_compatible_with = target_compatible_with,
         proto_dep = "//external/protobuf:libprotobuf-java-full",
+        tags = tags,
     )
