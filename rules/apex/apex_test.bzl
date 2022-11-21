@@ -20,8 +20,10 @@ load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "cc_stub_suite")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
-load(":apex.bzl", "ApexInfo", "apex")
+load(":apex.bzl", "apex")
+load(":apex_info.bzl", "ApexInfo")
 load(":apex_key.bzl", "apex_key")
+load(":apex_deps_validation.bzl", "ApexDepsInfo", "validate_apex_deps")
 load(":apex_test_helpers.bzl", "test_apex")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
@@ -1699,6 +1701,89 @@ def _test_apex_available_with_base_apex():
 
     return test_name
 
+def _apex_deps_validation_impl(ctx):
+    deps = []
+    for apex in ctx.attr.deps:
+        deps = apex[ApexDepsInfo].transitive_deps
+    validation_marker = validate_apex_deps(ctx, depset(transitive = deps), ctx.file.allowed_deps_manifest)
+    return [
+        DefaultInfo(files = depset([validation_marker])),
+    ]
+
+_apex_deps_validation = rule(
+    implementation = _apex_deps_validation_impl,
+    attrs = {
+        "deps": attr.label_list(
+            providers = [ApexDepsInfo],
+        ),
+        "allowed_deps_manifest": attr.label(
+            allow_single_file = True,
+        ),
+    },
+)
+
+def _test_apex_deps_validation_success():
+    name = "apex_deps_validation_success"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_lib_cc",
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            # Explicit name.
+            "apex_available=" + name,
+        ],
+        min_sdk_version = "30",
+    )
+
+    cc_library_shared(
+        name = name + "_lib2_cc",
+        srcs = [name + "_lib2.cc"],
+        tags = [
+            "manual",
+            "apex_available_checked_manual_for_testing",
+            # anyapex.
+            "apex_available=//apex_available:anyapex",
+        ],
+        min_sdk_version = "30",
+    )
+
+    allowed_deps_manifest_name = name + "_allowed_deps_manifest"
+    native.genrule(
+        name = allowed_deps_manifest_name,
+        cmd = """cat <<END >$(OUTS)
+{name}_lib2_cc(minSdkVersion:30)
+{name}_lib_cc2(minSdkVersion:30)
+END
+        """.format(name = name),
+        outs = [name + "_allowed_deps.txt"],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [
+            name + "_lib_cc",
+            name + "_lib2_cc",
+        ],
+        android_manifest = "AndroidManifest.xml",
+    )
+
+    _apex_deps_validation(
+        name = name + "_apex_deps_validation",
+        deps = [":" + name],
+        allowed_deps_manifest = ":" + allowed_deps_manifest_name,
+        tags = ["manual"],
+    )
+
+    analysis_success_test(
+        name = test_name,
+        target_under_test = name,
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1739,5 +1824,6 @@ def apex_test_suite(name):
             _test_apex_generate_notice_file(),
             _test_apex_available(),
             _test_apex_available_with_base_apex(),
+            _test_apex_deps_validation_success(),
         ],
     )
