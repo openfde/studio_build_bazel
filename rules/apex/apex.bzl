@@ -32,30 +32,13 @@ load(
 )
 load("//build/bazel/rules/apex:apex_available.bzl", "apex_available_aspect")
 load(":apex_key.bzl", "ApexKeyInfo")
+load(":apex_info.bzl", "ApexInfo")
 load(":bundle.bzl", "apex_zip_files")
+load(":apex_deps_validation.bzl", "apex_deps_validation_aspect", "validate_apex_deps", "ApexDepsInfo")
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
-
-ApexInfo = provider(
-    "ApexInfo exports metadata about this apex.",
-    fields = {
-        "provides_native_libs": "Labels of native shared libs that this apex provides.",
-        "requires_native_libs": "Labels of native shared libs that this apex requires.",
-        "unsigned_output": "Unsigned .apex file.",
-        "signed_output": "Signed .apex file.",
-        "bundle_key_info": "APEX bundle signing public/private key pair (the value of the key: attribute).",
-        "container_key_info": "Info of the container key provided as AndroidAppCertificateInfo.",
-        "package_name": "APEX package name.",
-        "backing_libs": "File containing libraries used by the APEX.",
-        "symbols_used_by_apex": "Symbol list used by this APEX.",
-        "java_symbols_used_by_apex": "Java symbol list used by this APEX.",
-        "installed_files": "File containing all files installed by the APEX",
-        "base_file": "A zip file used to create aab files.",
-        "base_with_config_zip": "A zip file used to create aab files within mixed builds.",
-    },
-)
 
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
@@ -600,6 +583,19 @@ def _apex_rule_impl(ctx):
         soong_zip = apex_toolchain.soong_zip,
     ), apex_file = signed_apex, arch = arch)
 
+    transitive_deps = depset(
+        transitive = [
+            d[ApexDepsInfo].transitive_deps
+            for d in (
+                ctx.attr.native_shared_libs_32 +
+                ctx.attr.native_shared_libs_64 +
+                ctx.attr.binaries +
+                ctx.attr.prebuilts
+            )
+        ],
+    )
+    validate_apex_deps(ctx, transitive_deps)
+
     return [
         DefaultInfo(files = depset([signed_apex])),
         ApexInfo(
@@ -630,6 +626,7 @@ def _apex_rule_impl(ctx):
 STANDARD_PAYLOAD_ASPECTS = [
     license_aspect,
     apex_available_aspect,
+    apex_deps_validation_aspect,
 ]
 
 _apex = rule(
@@ -719,6 +716,11 @@ _apex = rule(
         ),
         "_platform_utils": attr.label(
             default = Label("//build/bazel/platforms:platform_utils"),
+        ),
+
+        "_allowed_deps_manifest": attr.label(
+            allow_single_file = True,
+            default = "//packages/modules/common/build:allowed_deps.txt",
         ),
 
         # Build settings.
