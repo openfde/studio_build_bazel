@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edef689b_fa15a3f0",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-22T21:43:32Z",
+      "side": 1,
+      "message": "what\u0027s this for?",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c3489d_ebc6c154",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-22T21:43:32Z",
+      "side": 1,
+      "message": "nit: quote \"$2\"",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e992a60c_27ffedb9",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-22T21:43:32Z",
+      "side": 1,
+      "message": "nit: you could simply `${BAZEL_MODE:bazel-mode-dev}` at L48",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
