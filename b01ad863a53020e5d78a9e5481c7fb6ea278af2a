@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3929bb6b_ffe186ba",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2022-11-22T03:02:13Z",
+      "side": 1,
+      "message": "Yeah it is ambiguous behavior so I removed it. One drawback however is that, in the BUILD files we now have to include the same set of libs twice for static and dynamic - as only one of them will be used based on bazel\u0027s linking mode. It may still seem a bit counter-intuitive with \".so\" files in the static libs list and \".a\" files in the dynamic libs list.\n\nBazel\u0027s static / dynamic mode doesn\u0027t really enforce static or dynamic linking. The compiler will always link .so files dynamically and .a files statically, and that\u0027s desired. Some libs can only be dynamic linked (glibc, sanitizer libs, etc) and some only static linked (e.g. libgcc) regardless of link mode.",
+      "parentUuid": "e4fc0f5d_2d01b2df",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ccccc48_ad4c18a4",
