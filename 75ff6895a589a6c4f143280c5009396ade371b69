@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eaf7983_44cc32ab",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2022-11-22T01:56:29Z",
+      "side": 1,
+      "message": "I think this will fail at the unbound variable check. You might need to change this to\n```\nif [[ -z ${BAZEL_MODE+x} ]]; then\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "75ff6895a589a6c4f143280c5009396ade371b69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
