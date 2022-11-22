@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032868048",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2260848?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "56a848f8_fd556d6e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 68,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "    dynamic_mode_libs \u003d [\n        target_linux_x64 + \"/lib64/libc++.so\",\n        target_linux_x64 + \"/lib64/libc++.so.1\",\n    ],\n"
+            },
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 77,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "eb7b58da_2be79eff",
+        "filename": "toolchains/cc/clang.BUILD",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-22T02:59:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/clang.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "1018be996604b9544d8173ef7568f728a5472cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000032868048",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2260848?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "65c9a33e_dc0441da",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/gcc_lib.BUILD",
+              "range": {
+                "startLine": 54,
+                "startChar": 0,
+                "endLine": 54,
+                "endChar": 0
+              },
+              "replacement": "    dynamic_mode_libs \u003d [\n        gcc_target + \"/sysroot/usr/lib/libc.so\",\n    ],\n"
+            },
+            {
+              "path": "toolchains/cc/gcc_lib.BUILD",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "37f44ee1_6f3d9e8e",
+        "filename": "toolchains/cc/gcc_lib.BUILD",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-11-22T02:59:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/gcc_lib.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "1018be996604b9544d8173ef7568f728a5472cbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
