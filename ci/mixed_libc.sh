@@ -11,6 +11,25 @@ if [[ -z ${TARGET_PRODUCT+x} ]]; then
   echo "TARGET_PRODUCT not set. Have you run lunch?"
   exit 1
 fi
+BAZEL_MODE=''
+VALID_ARGS=$(getopt -o '' -l bazel-mode: -- "$@")
+eval set -- "$VALID_ARGS"
+
+while [ : ]; do
+  case "$1" in
+    --bazel-mode)
+    	echo "SETTING BAZEL MODE"
+        BAZEL_MODE=$2
+        shift 2
+        ;;
+    --) shift; 
+        break 
+        ;;
+  esac
+done
+if [[ $BAZEL_MODE == '' ]]; then
+  BAZEL_MODE=bazel-mode-dev
+fi
 
 TARGETS=(
   CaptivePortalLogin
@@ -27,7 +46,7 @@ TARGETS=(
 # TODO(b/254572169): Remove DISABLE_ARTIFACT_PATH_REQUIREMENT before launching --bazel-mode.
 build/soong/soong_ui.bash --make-mode \
   --mk-metrics \
-  --bazel-mode-dev \
+  --$BAZEL_MODE \
   DISABLE_ARTIFACT_PATH_REQUIREMENTS=true \
   BP2BUILD_VERBOSE=1 \
   BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
