@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74ddcb0_f2b49482",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-22T22:28:09Z",
+      "side": 1,
+      "message": "nit: I think `while true; do` would work as well and probably is more readable.",
+      "revId": "7f5c0d8a8a43871459844c25ddb24a90362db154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
