@@ -12,6 +12,10 @@ if [[ -z ${TARGET_PRODUCT+x} ]]; then
   exit 1
 fi
 
+if [[ -z ${BAZEL_MODE+x} ]]; then
+  BAZEL_MODE=bazel-mode-dev
+fi
+
 TARGETS=(
   CaptivePortalLogin
   bluetoothtbd
@@ -27,7 +31,7 @@ TARGETS=(
 # TODO(b/254572169): Remove DISABLE_ARTIFACT_PATH_REQUIREMENT before launching --bazel-mode.
 build/soong/soong_ui.bash --make-mode \
   --mk-metrics \
-  --bazel-mode-dev \
+  --$BAZEL_MODE \
   DISABLE_ARTIFACT_PATH_REQUIREMENTS=true \
   BP2BUILD_VERBOSE=1 \
   BAZEL_STARTUP_ARGS="--max_idle_secs=5" \
