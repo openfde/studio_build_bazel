@@ -16,6 +16,24 @@
       "message": "nit: I think `while true; do` would work as well and probably is more readable.",
       "revId": "7f5c0d8a8a43871459844c25ddb24a90362db154",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8706d616_a0c89f2b",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-22T22:56:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74ddcb0_f2b49482",
+      "revId": "7f5c0d8a8a43871459844c25ddb24a90362db154",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

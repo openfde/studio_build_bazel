@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997f111e_50519acf",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-22T22:56:09Z",
+      "side": 1,
+      "message": "it iterates over args. Without it, we never get anything from l18-28",
+      "parentUuid": "edef689b_fa15a3f0",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c3489d_ebc6c154",
@@ -64,6 +82,24 @@
         "id": 1903985
       },
       "writtenOn": "2022-11-22T22:28:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c3489d_ebc6c154",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab806500_404a98e6",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-22T22:56:09Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "74c3489d_ebc6c154",
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e992a60c_27ffedb9",
+      "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d3d599_3b02a80d",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-22T22:56:09Z",
+      "side": 1,
+      "message": "Nit - you need a :\u003d instead of just :",
+      "parentUuid": "839b684a_d691b361",
       "revId": "6e0dc1f6a588b45a323727d8d9a9cc187df8b219",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
