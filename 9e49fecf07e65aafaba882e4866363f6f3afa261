@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756a7594_4dc1e002",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-22T20:07:30Z",
+      "side": 1,
+      "message": "I think we need to check `CcSanitizerLibraryInfo in dep` here too since it\u0027s not a required provider in `ctx.attr.lib`",
+      "revId": "9e49fecf07e65aafaba882e4866363f6f3afa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

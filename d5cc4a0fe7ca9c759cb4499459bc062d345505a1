@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29ae7ba_2eb7d41f",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-22T20:07:30Z",
+      "side": 1,
+      "message": "nit: maybe name this `dep` to be more consistent with existing cc rules?",
+      "revId": "d5cc4a0fe7ca9c759cb4499459bc062d345505a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
