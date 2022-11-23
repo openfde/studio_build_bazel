@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83375c24_554d1f13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-23T21:34:40Z",
+      "side": 1,
+      "message": "thanks - updated commit msg",
+      "parentUuid": "1bb6aa9f_b1fa54ef",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3094061_be8f7606",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "642109db_43f216cf",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-23T21:34:40Z",
+      "side": 1,
+      "message": "This flag was put in so could run the bazel rule tests without a device.  https://android-review.git.corp.google.com/c/platform/build/bazel/+/2302657/4/rules/tradefed/tradefed_test.bzl\n\nlet me konw if you know a better way.",
+      "parentUuid": "f3094061_be8f7606",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2beab12_64ee9b00",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-21T23:15:41Z",
       "side": 1,
       "message": "Note that @yikezh@google.com is changing how this works in aog/2181295. Can we find a way to share the rules?",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 56
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4875f4dd_c6a9e09b",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-23T21:34:40Z",
+      "side": 1,
+      "message": "I\u0027ll sync with Yike and follow up on this if changes are needed.\n\nWorking in parallel to get those rules into the bp2build workspace with this diff - https://android-review.git.corp.google.com/c/platform/tools/asuite/+/2310864",
+      "parentUuid": "a2beab12_64ee9b00",
       "range": {
         "startLine": 150,
         "startChar": 4,
