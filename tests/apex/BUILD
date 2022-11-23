@@ -1,7 +1,7 @@
 load(":apex_diff_test.bzl", "apex_diff_test")
-load(":apex_test.bzl", "apex_compression_test")
+load(":apex_compression_test.bzl", "apex_compression_test")
 load(":apex_aab_test.bzl", "apex_aab_test")
-load(":apex_aapt2_test.bzl", "apex_package_name_test")
+load(":apex_package_name_test.bzl", "apex_package_name_test")
 load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
 
 # Test that the compressed apex and uncompressed apex have the same contents
