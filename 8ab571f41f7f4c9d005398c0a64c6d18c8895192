@@ -1,0 +1,550 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29295dd_47b68988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "I haven\u0027t gotten a chance to look at tests yet but wanted to send out comments before thanksgiving. In general, things look fairly reasonable, but some more comments throughout would help make it much easier to understand why we\u0027re doing some things",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3a3e2f_751d8ca3",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "Can you add a comment about why we have this?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f352be_2b9ac9b6",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "nit: to reduce nesting, should we just preemtively return an empty list if srcs is empty?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab977a42_293847b0",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "It looks like sabi code doesn\u0027t specify system includes with `-I` only include dirs",
+      "range": {
+        "startLine": 146,
+        "startChar": 23,
+        "endLine": 146,
+        "endChar": 25
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2661b1_c28a2e79",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you file a bug for this?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0568cf_89368ab9",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you add a comment as to where we\u0027re getting this from in Soong?",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 79
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0ee371_86753ad4",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you leave a TODO with a reference to b/186116353 to enable sandboxing?",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 30
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab8ed69_f3aab6c2",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "optional: this is equivalent to `args.add(\u0027--root-dir\u0027, \u0027.\u0027)`",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 37
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f229d83_d25d8864",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "optional: you can use the [`map_each`](https://bazel.build/rules/lib/Args#add_all) in a number of places (e.g. https://cs.opensource.google/bazel/bazel/+/master:src/main/starlark/builtins_bzl/common/proto/proto_common.bzl;l\u003d88;drc\u003dbdd2d83d4e644c74fbb8c41f6752b6380bce7eb9)",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 20
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098cfdcb_4c7ed188",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "here also, it looks like Soong doesn\u0027t reference system_includes in the abi flags",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 33
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab53f1d7_ea690cf1",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "is this short for previous version? if so can we use `prev_version` or similar instead?",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 15
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf07103_3447a3a8",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "are we actually dealing with ndk at all at this point? In Bazel we\u0027ll want to handle ndk vs not based on logic other than the library name, so if we don\u0027t have any cases of this, let\u0027s skip the ndk bits for now",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff182907_92201738",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you file a bug for this TODO",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3fa7c6d_600a148d",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "are there no lsdump.gz files at all or only in the pieces we care about?\n\nIf there truly are none, can we reach out to understand why we have the two options and whether one is possible?",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0ffb8d_81066b04",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "some more comments about this logic would be helpful",
+      "range": {
+        "startLine": 238,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 21
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486bcb03_4282bb47",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "this naming is unclear, can you either update the naming or add some doc comments to explain all the params?",
+      "range": {
+        "startLine": 250,
+        "startChar": 49,
+        "endLine": 250,
+        "endChar": 58
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f717e82_695dce4d",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you add some more comments throughout?",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 22
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0acc41_55661a67",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can we store the `abi_class` values as constants rather than raw strings everywhere?",
+      "range": {
+        "startLine": 293,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 30
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20732787_8273bbc0",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you add some references to how you built this list?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76267c2f_60b8df74",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "why do these need to be inputs to the copy action?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539d46bc_f835255d",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you add some comments about these?",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114bf952_6fcdf8a0",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "should there be an assertion there than values only has one element?",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31189719_2d016205",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "is this for an arg name that might be repeated multiple times, if so can you clarify that in this doc comment?",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94a8e4b_3cc8c3ac",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 1,
+      "message": "can you file a bug, this `split(\" \")` is errorprone for args like `--arg\u003d\"a b\"`",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

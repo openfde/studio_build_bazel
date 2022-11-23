@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed61b5a7_1772a278",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T17:16:00Z",
+      "side": 0,
+      "message": "it would have been nice to split this into a separate cl.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "c2c6ec073e25b027cec6e93226150fcc4d6204fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
