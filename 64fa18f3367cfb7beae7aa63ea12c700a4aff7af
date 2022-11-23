@@ -52,6 +52,24 @@
       "parentUuid": "08000f11_34d844ce",
       "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294dc2a9_97bbabcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-23T16:45:16Z",
+      "side": 1,
+      "message": "git master bazel is already running bazel-mode-staging throughout.\n\nMy suggestion was to create a new script to do something similar to bp2build.sh (e.g. `bazel build \u003crelevant targets\u003e` for android {arm,arm64,x86,x86_64`) in to run on internal , where the relevant targets is severely limited compared to https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/target_lists.sh. This would allow us to:\n\n* begin building the targets we care about in an internal branch without having to make all converted targets build in internal\n* not add all the targets we care about to staging so that we can isolate, evaluate, and understand the impact of adding each individual target to staging mode.",
+      "parentUuid": "cf2adf67_5c35e053",
+      "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
