@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c444dcde_927f32ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-25T04:18:33Z",
+      "side": 1,
+      "message": "Follow up changes will be in https://android-review.git.corp.google.com/c/platform/build/bazel/+/2318129",
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4432bf9_cddbf6d4",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-21T23:23:02Z",
       "side": 1,
       "message": "I thought that this was a single file. Can we have multiple configs? Any examples?",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f0dd19_f629146d",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-25T04:18:33Z",
+      "side": 1,
+      "message": "I saw 3 with adbd_test\nhttps://source.corp.google.com/aosp-master/packages/modules/adb/adbd_test.xml\n\nadb_test.xml\nadb_integration_test_adb.xml\nadb_integration_test_device.xml\n\nThough maybe we don\u0027t need to include the integration test ones?",
+      "parentUuid": "c4432bf9_cddbf6d4",
       "range": {
         "startLine": 40,
         "startChar": 5,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6077632_65bb67d8",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-25T04:18:33Z",
+      "side": 1,
+      "message": "since this change is merged -- following up with https://android-review.git.corp.google.com/c/platform/build/bazel/+/2318129",
+      "parentUuid": "e1bdcebd_eb3a4b7c",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 60,
+        "endChar": 54
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88fd889b_93dcfce2",
@@ -60,6 +125,30 @@
       "writtenOn": "2022-11-21T23:23:02Z",
       "side": 1,
       "message": "I would name this `test_config` since we know that they\u0027re TF configs from the rule name.",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31507bee_402568e1",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-11-25T04:18:33Z",
+      "side": 1,
+      "message": "Since this CL is merged following up with https://android-review.git.corp.google.com/c/platform/build/bazel/+/2318129",
+      "parentUuid": "88fd889b_93dcfce2",
       "range": {
         "startLine": 118,
         "startChar": 8,
