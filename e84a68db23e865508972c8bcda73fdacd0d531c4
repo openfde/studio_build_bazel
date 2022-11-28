@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "331dfa80_005198b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T20:10:14Z",
+      "side": 1,
+      "message": "In my product config cl I wanted to use `import %workspace%/path/to/generated/file.bazelrc` instead of `--bazelrc`. There isn\u0027t a very important reason for that.\n\nSomething that\u0027s more important is that it seems other stuff breaks out of `--package_path` as well, like how in the other cl in this topic I had to add `external/python/absl-py` to the bp2buildKeepExistingBuildFile allowlist, because it seems the references to it in the `WORKSPACE` file were able to access it despite it not being allowlisted.\n\nGiven that there\u0027s already that one significant escape from the workspace, it seems better to run bazel from the workspace so that we have more confidence that we\u0027re not mistakenly using other non-workspace files.",
+      "parentUuid": "12a15239_f10e21db",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a783775_b57a454f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3064c83a_5b82f473",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T20:10:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a783775_b57a454f",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 38
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8243b57b_c3e46734",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-28T07:25:30Z",
       "side": 1,
       "message": "These can be affected by `--symlink_prefix`.",
+      "range": {
+        "startLine": 218,
+        "startChar": 24,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2614250_1449aba7",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T20:10:14Z",
+      "side": 1,
+      "message": "Denied using `--symlink_prefix` via the invocation policy so that we don\u0027t have to support more complicated setups.",
+      "parentUuid": "8243b57b_c3e46734",
       "range": {
         "startLine": 218,
         "startChar": 24,
