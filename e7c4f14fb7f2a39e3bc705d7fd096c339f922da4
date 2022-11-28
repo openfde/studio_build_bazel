@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f966878_6d881f11",
+        "filename": "bin/bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-28T21:57:41Z",
+      "side": 1,
+      "message": "This feels like a hack, and will likely make us confused later down the road. For example, our bazelrc might be devoid of mentions of \"bp2build\", \"api_bp2build\", or \"queryview\", and we\u0027d thus assume that any code setting e.g. `--config\u003dbp2build` is dead code.\n\nThat said, I acknowledge this is the lowest-hanging-fruit way of solving this.\n\nCan we file a tracking bug to clean this up and pass a unique, non-bazel-sounding flag to `b` to handle this?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 8
+      },
+      "revId": "e7c4f14fb7f2a39e3bc705d7fd096c339f922da4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
