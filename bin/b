@@ -47,6 +47,13 @@ if [[ ! $T ]] ; then
     exit 1
 fi
 
+if [[ -z ${OUT_DIR+x} ]]; then
+	PROFILE_OUT=$T/out/logs/
+else
+	PROFILE_OUT=$OUT_DIR/logs/
+fi
+mkdir -p $PROFILE_OUT
+
 # Look for the --run-soong-tests flag and skip passing --skip-soong-tests to Soong if present
 bazel_args=""
 skip_tests="--skip-soong-tests"
@@ -91,7 +98,13 @@ else
         bazel_args_with_config+=("--config=bp2build ")
     fi
 
+    bazel_success=`"$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]} --profile=$PROFILE_OUT/bazel_metrics-profile`
     # Call Bazel.
-    "$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]}
+    if [[ ! bazel_success -eq 0 ]]; then
+   	exit 1
+    fi
+    echo $PROFILE_OUT
+    "$T/build/bazel/bin/bazel" analyze-profile $PROFILE_OUT/bazel_metrics-profile > $PROFILE_OUT/bazel_metrics.pb
+
 fi
 
