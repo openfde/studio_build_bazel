@@ -123,6 +123,24 @@
       "parentUuid": "12d33706_3e7e8abd",
       "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a297d0d_c1a58624",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-28T20:04:53Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure whether there was additional usage that might be merited. I responded to Usta\u0027s comment but otherwise have abandoned this and am going to upload a separate change with the specific-flag (#3 in the bug comment) approach",
+      "parentUuid": "044f47e9_499cbe2c",
+      "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
