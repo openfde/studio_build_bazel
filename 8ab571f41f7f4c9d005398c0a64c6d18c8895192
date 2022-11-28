@@ -445,6 +445,80 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c986f97_a9c02748",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:44:22Z",
+      "side": 1,
+      "message": "This should be `_abi_linker_action_not_run_apex_no_stubs_test`?",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea5e903_f7d76ce2",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:44:22Z",
+      "side": 1,
+      "message": "(nit same as abi_dump.bzl): maybe call this prev_version?",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6346ad44_5473c907",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:44:22Z",
+      "side": 1,
+      "message": "(nit same as abi_dump.bzl): maybe call this prev_version?",
+      "range": {
+        "startLine": 435,
+        "startChar": 55,
+        "endLine": 435,
+        "endChar": 69
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefa7928_64e39de2",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:44:22Z",
+      "side": 1,
+      "message": "Could we re-use this function in abi_dump.bzl?",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20732787_8273bbc0",
         "filename": "rules/cc/cc_library_common.bzl",
         "patchSetId": 13
