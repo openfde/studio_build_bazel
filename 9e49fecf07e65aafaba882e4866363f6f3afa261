@@ -16,6 +16,24 @@
       "message": "I think we need to check `CcSanitizerLibraryInfo in dep` here too since it\u0027s not a required provider in `ctx.attr.lib`",
       "revId": "9e49fecf07e65aafaba882e4866363f6f3afa261",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c62743_bda8413e",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-11-28T19:33:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "756a7594_4dc1e002",
+      "revId": "9e49fecf07e65aafaba882e4866363f6f3afa261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
