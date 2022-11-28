@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "703fb4c1_dc96367d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "I think this LGTM. Still going thru the tests too.",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f3a3e2f_751d8ca3",
@@ -405,6 +422,23 @@
         "endLine": 293,
         "endChar": 30
       },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6ce158_187ff015",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "This seems to leave off the first two arguments (iterating from index `args_len - 1` to index `2` (inclusive) on the line below)? Could you leave a comment on why we do this?",
       "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

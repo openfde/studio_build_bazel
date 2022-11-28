@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fca1ce1_5ba2c61b",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "maybe be better to use paths.join here as \n```\npaths.join(src.dirname, target.label.name + \".\" + src.basename + \".sdump\")\n```",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67418d73_6b4726e0",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "can we add a bug number here?",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816727ef_c408d5c6",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "nit: in the Go code this is `prevVersion`. I think that might read a little easier in this function as well. I wasn\u0027t quite sure what `pre_version` meant.",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0ff8bc_93d15c2f",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "Could we link to this function?\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/cc/library.go;l\u003d1891;drc\u003dc645853ab73ac8c5889b42f4ce7dc9353ee8fd35",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af49fafd_8d3ec0c7",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "I think this should be a regular Python boolean? We do a `json.decode` on the product_vars JSON object, so AIUI the booleans are not represented as strings at this point.",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da002a51_ddbe5d02",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "bug number?",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521b7af1_ba356207",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "Could we add a link here?\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/cc/sabi.go;l\u003d103;drc\u003dcb0ac95bde896fa2aa59193a37ceb580758c322c",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926b7d45_60a96993",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "can we add a bug number for this?",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d1a138_de038a3e",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-28T16:25:06Z",
+      "side": 1,
+      "message": "very nit: I think this might read better as `exports` instead of `export`",
+      "revId": "37dd6ef457693b504a830dce630984d50ebb0205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
