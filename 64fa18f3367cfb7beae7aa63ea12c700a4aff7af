@@ -87,6 +87,24 @@
       "message": "If the user had specified `--bazel-mode dev` would we be adding `--dev` here?",
       "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d33706_3e7e8abd",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-28T19:17:14Z",
+      "side": 1,
+      "message": "yes. So it\u0027d have to be --bazel-mode bazel-mode-dev. \nHappy to hear better approaches. maybe hardcoding the \"--bazel-mode\"? (though doesn\u0027t this eliminate the \"prod\" mode as a possibility?)",
+      "parentUuid": "2a88f119_7bc1ab48",
+      "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
