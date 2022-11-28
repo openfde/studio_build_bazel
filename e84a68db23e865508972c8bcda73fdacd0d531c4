@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e920d8b6_087974e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-28T22:36:14Z",
+      "side": 1,
+      "message": "AIUI, and something that confuses me about the claim that `%workspace%` should respect `--package_path`: \n\n`--package_path` doesn\u0027t change the workspace itself, it just changes the set of root directories where packages are rooted from. For `b`, `%workspace%` in bazelrc files therefore should reference the parent dir of the actual `WORKSPACE` file, which is `$TOP`, not `out/soong/workspace`. So that\u0027s WAI and explains how the \"escape\" to reference `external/python/absl-py` from the real `WORKSPACE` happened.\n\nNow, that\u0027s a problem, because `out/soong/workspace/WORKSPACE` is not read at all in `b` builds, whereas mixed builds uses `out/soong/workspace/WORKSPACE` as the actual `%workspace%`. So it makes sense to make them consistent with each other with this CL. \n\nMight be worth elaborating on that in the CL description.",
+      "parentUuid": "331dfa80_005198b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a783775_b57a454f",
