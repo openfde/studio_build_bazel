@@ -92,6 +92,8 @@ else
     fi
 
     # Call Bazel.
-    "$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]}
+    "$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]} --profile=$T/out/bazel_metrics-profile
+    "$T/build/bazel/bin/bazel" analyze-profile $T/out/bazel_metrics-profile > $T/out/dist/logs/bazel_metrics.pb
+    
 fi
 
