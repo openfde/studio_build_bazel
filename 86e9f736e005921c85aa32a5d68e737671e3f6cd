@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1357833_cbed5725",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-28T11:52:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the bazel rule tests _only_ build the test runfiles tree? Are you seeing that the rule tests are trying to execute the tradefed.sh executable too? That doesn\u0027t seem right.",
+      "parentUuid": "642109db_43f216cf",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2beab12_64ee9b00",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 4
