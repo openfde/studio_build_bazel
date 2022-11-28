@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb48b618_877c4c64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T23:17:34Z",
+      "side": 1,
+      "message": "Update the README.md",
+      "revId": "cddf74570d0bdb1e1c4738881435923144fe2494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce982f5b_15854e74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T23:17:34Z",
+      "side": 1,
+      "message": "Should we rename the whole bp2build-progress folder as well?",
+      "revId": "cddf74570d0bdb1e1c4738881435923144fe2494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289e72b1_0b16b2c8",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T23:17:34Z",
+      "side": 1,
+      "message": "update",
+      "revId": "cddf74570d0bdb1e1c4738881435923144fe2494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7e8bd1_882e307c",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T23:17:34Z",
+      "side": 1,
+      "message": "Update this and the two instances below",
+      "revId": "cddf74570d0bdb1e1c4738881435923144fe2494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
