@@ -22,6 +22,30 @@
       },
       "revId": "e7c4f14fb7f2a39e3bc705d7fd096c339f922da4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee6b925_ca6272ea",
+        "filename": "bin/bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-28T22:20:42Z",
+      "side": 1,
+      "message": "I agree, filed b/2308141 and added a TODO.",
+      "parentUuid": "4f966878_6d881f11",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 8
+      },
+      "revId": "e7c4f14fb7f2a39e3bc705d7fd096c339f922da4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
