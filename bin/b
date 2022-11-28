@@ -91,7 +91,12 @@ else
         bazel_args_with_config+=("--config=bp2build ")
     fi
 
+    bazel_success=`"$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]} --profile=$T/out/bazel_metrics-profile`
     # Call Bazel.
-    "$T/build/bazel/bin/bazel" ${bazel_args_with_config[@]}
+    if [[ ! bazel_success -eq 0 ]]; then
+   	exit 1
+    fi
+    "$T/build/bazel/bin/bazel" analyze-profile $T/out/bazel_metrics-profile > $T/out/bazel_metrics.pb
+ 
 fi
 
