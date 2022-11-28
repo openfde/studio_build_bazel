@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a15239_f10e21db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-28T07:25:30Z",
+      "side": 1,
+      "message": "Can you remind me of the new feature that made it necessary to use `%workspace%` in the generated bazelrc given `create_bazelrc()` is already using `ABSOLUTE_OUT_DIR` in place of `%workspace%` for the existing configs?\n\nOr the more general problem, in the linked b/234449134, on why this is preferred over changing mixed builds to use `--package_path`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a783775_b57a454f",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-28T07:25:30Z",
+      "side": 1,
+      "message": "`--config bp2build` without the `\u003d` is also valid syntax.",
+      "range": {
+        "startLine": 216,
+        "startChar": 21,
+        "endLine": 216,
+        "endChar": 38
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8243b57b_c3e46734",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-28T07:25:30Z",
+      "side": 1,
+      "message": "These can be affected by `--symlink_prefix`.",
+      "range": {
+        "startLine": 218,
+        "startChar": 24,
+        "endLine": 218,
+        "endChar": 33
+      },
+      "revId": "e84a68db23e865508972c8bcda73fdacd0d531c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
