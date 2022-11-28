@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c5c8bb_2eee5218",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-28T22:24:31Z",
+      "side": 1,
+      "message": "Is there a way to detect whether USE_RBE was run for a build? (I figure the answer is probably no :( ). I just find it unlikely that someone who is having failures due to a USE_RBE mismatch is going to check this comment...",
+      "revId": "a2c508eedd083790fbf6b49a0131d0e39c0fe518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
