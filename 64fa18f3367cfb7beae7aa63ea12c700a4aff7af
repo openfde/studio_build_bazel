@@ -105,6 +105,24 @@
       "parentUuid": "2a88f119_7bc1ab48",
       "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044f47e9_499cbe2c",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-28T19:50:04Z",
+      "side": 1,
+      "message": "Given that we have many builds running with bazel-mode-staging and bazel-mode-prod -- what are we hoping to gain with this change?\n\nIf we want to test changes that are not in the staging or prod allowlist, we would need a different approach.",
+      "parentUuid": "12d33706_3e7e8abd",
+      "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
