@@ -1325,6 +1325,30 @@
       },
       "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58e378c_3877881d",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-29T15:57:32Z",
+      "side": 1,
+      "message": "Just filed b/260712019. This function worked for my usecase, but maybe I shouldn\u0027t have added it to common as-is.",
+      "parentUuid": "5a9462c3_2ccb56d5",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
