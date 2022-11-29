@@ -33,6 +33,42 @@
       "message": "Does this still execute if the build fails?",
       "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936f2eda_ef04fe55",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-29T16:41:23Z",
+      "side": 1,
+      "message": "Yes. we can either wrap l95 in an if or let the bazel call fail due to a missing file. (I prefer the former.)",
+      "parentUuid": "c8253bc7_c3c223bf",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333875bd_cd1427f6",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-29T16:41:23Z",
+      "side": 1,
+      "message": "Done. \nI am a bit perplexed that I had to create this (OUT_DIR wasn\u0027t specified) despite the default locations for the dist_files in the metrics pipeline being logs/(somefile).pb. Am I missing something?",
+      "parentUuid": "bab61973_d58ffc62",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
