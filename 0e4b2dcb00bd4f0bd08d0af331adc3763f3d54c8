@@ -33,6 +33,24 @@
       "message": "Please factor out either `\"__ANDROID_*\"` or `\"-D__ANDROID_*\u003d\"` into a global private variable.",
       "revId": "0e4b2dcb00bd4f0bd08d0af331adc3763f3d54c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b446cd6b_52b8f6d3",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-11-29T18:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c50a2dc_c46c2bad",
+      "revId": "0e4b2dcb00bd4f0bd08d0af331adc3763f3d54c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
