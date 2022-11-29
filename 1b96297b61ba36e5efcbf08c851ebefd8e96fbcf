@@ -69,6 +69,42 @@
       "parentUuid": "bab61973_d58ffc62",
       "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053f2c1d_bc9f5dbc",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-29T16:55:08Z",
+      "side": 1,
+      "message": "To be clear, we *do* want this to execute if the build fails. I was concerned that we would exit `b` early if the build failed, but I suppose that we don\u0027t have `set -e` anywhere, so we\u0027re fine.\n\nDoes bazel still output a profile if the build fails? Will we have useful information uploaded in such cases? Just curious. (If not, we should track a workaround)",
+      "parentUuid": "936f2eda_ef04fe55",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0235e1b_c9235204",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-29T16:55:08Z",
+      "side": 1,
+      "message": "$OUT_DIR is specified for a number of workflows, but not by default. The best practice is to check for $OUT_DIR, and use `out` if it isn\u0027t set.\n\nSee as done here:\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/mixed_mode_toggle.sh;l\u003d22-24;drc\u003d68e1c9d92cef48c7525fc91b7938eaa581637c3c",
+      "parentUuid": "333875bd_cd1427f6",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
