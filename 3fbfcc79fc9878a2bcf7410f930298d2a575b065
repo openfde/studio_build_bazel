@@ -16,6 +16,80 @@
       "message": "TODO: analysis tests. Leaving unresolved.",
       "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2201a987_68cc97ce",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-29T18:57:50Z",
+      "side": 1,
+      "message": "Can we make this a denylist rather than an allowlist?",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00deed70_c05c4e31",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-29T18:57:50Z",
+      "side": 1,
+      "message": "`elif apex_name not in apex_available_tags:`",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260b6b3d_1fd39f14",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-29T18:57:50Z",
+      "side": 1,
+      "message": "Not actionable, but this is could easily lead to false negatives in the apex_available checking. As soon as an apex depends on a non-cc module type we won\u0027t check it and just silently approve them. This blows a huge hole in the apex_available checking because even if we\u0027re on top of making sure it supports all our module types (which we won\u0027t be), as soon as a user writes a custom rule and uses it in an apex we won\u0027t do apex_available checking on it.\n\nThis is kindof a shortcoming in bazel though, idk how to improve it.",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2be10ab_0adc83ef",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-11-29T18:57:50Z",
+      "side": 1,
+      "message": "Consider rewriting these macros to only accept atributes that are read/modified/passed to a different rule (name, deps, plugin, out_format), and accepting the rest as **kwargs and passing them to the java_library.",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
