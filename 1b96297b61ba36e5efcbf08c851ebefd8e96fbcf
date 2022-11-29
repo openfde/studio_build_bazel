@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab61973_d58ffc62",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-29T01:19:08Z",
+      "side": 1,
+      "message": "We should avoid hardcoding `out`.",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8253bc7_c3c223bf",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-29T01:19:08Z",
+      "side": 1,
+      "message": "Does this still execute if the build fails?",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
