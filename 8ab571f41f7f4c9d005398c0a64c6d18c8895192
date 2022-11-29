@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ad12b5_960105f8",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f3a3e2f_751d8ca3",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f352be_2b9ac9b6",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "nit: to reduce nesting, should we just preemtively return an empty list if srcs is empty?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64af7f31_60e04767",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f352be_2b9ac9b6",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8efd0b49_a605ae50",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab977a42_293847b0",
+      "range": {
+        "startLine": 146,
+        "startChar": 23,
+        "endLine": 146,
+        "endChar": 25
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2661b1_c28a2e79",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you file a bug for this?",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49ed659_b8bb4887",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2661b1_c28a2e79",
       "range": {
         "startLine": 153,
         "startChar": 4,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644e3df6_06a1693b",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e0568cf_89368ab9",
+      "range": {
+        "startLine": 154,
+        "startChar": 3,
+        "endLine": 154,
+        "endChar": 79
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be0ee371_86753ad4",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you leave a TODO with a reference to b/186116353 to enable sandboxing?",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 30
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4354eb5_ba5dee55",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0ee371_86753ad4",
       "range": {
         "startLine": 162,
         "startChar": 12,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcddcf3_6aae8fa7",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "oops, thanks for pointing this out, changed all the other places as well.",
+      "parentUuid": "eab8ed69_f3aab6c2",
+      "range": {
+        "startLine": 179,
+        "startChar": 12,
+        "endLine": 179,
+        "endChar": 37
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f229d83_d25d8864",
@@ -209,6 +377,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "optional: you can use the [`map_each`](https://bazel.build/rules/lib/Args#add_all) in a number of places (e.g. https://cs.opensource.google/bazel/bazel/+/master:src/main/starlark/builtins_bzl/common/proto/proto_common.bzl;l\u003d88;drc\u003dbdd2d83d4e644c74fbb8c41f6752b6380bce7eb9)",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 20
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f528897f_4367b9ef",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f229d83_d25d8864",
       "range": {
         "startLine": 185,
         "startChar": 13,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7ecbc1_0b3a5537",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "098cfdcb_4c7ed188",
+      "range": {
+        "startLine": 196,
+        "startChar": 1,
+        "endLine": 197,
+        "endChar": 33
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab53f1d7_ea690cf1",
@@ -265,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ce4797_e2d8eccd",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab53f1d7_ea690cf1",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 15
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf07103_3447a3a8",
@@ -278,6 +518,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "are we actually dealing with ndk at all at this point? In Bazel we\u0027ll want to handle ndk vs not based on logic other than the library name, so if we don\u0027t have any cases of this, let\u0027s skip the ndk bits for now",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814a291d_b40c7746",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf07103_3447a3a8",
       "range": {
         "startLine": 222,
         "startChar": 4,
@@ -334,6 +598,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47b34bb_7485a0fc",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff182907_92201738",
+      "range": {
+        "startLine": 235,
+        "startChar": 6,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b23d30_16701121",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "added a todo and will reach out to confirm and go from there.",
+      "parentUuid": "b3fa7c6d_600a148d",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0ffb8d_81066b04",
@@ -347,6 +659,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "some more comments about this logic would be helpful",
+      "range": {
+        "startLine": 238,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 21
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65daf1e2_255be964",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0ffb8d_81066b04",
       "range": {
         "startLine": 238,
         "startChar": 20,
@@ -380,6 +716,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d32635_582b1f4e",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486bcb03_4282bb47",
+      "range": {
+        "startLine": 250,
+        "startChar": 49,
+        "endLine": 250,
+        "endChar": 58
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f717e82_695dce4d",
@@ -393,6 +753,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you add some more comments throughout?",
+      "range": {
+        "startLine": 292,
+        "startChar": 4,
+        "endLine": 292,
+        "endChar": 22
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a8d18_d93b0194",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f717e82_695dce4d",
       "range": {
         "startLine": 292,
         "startChar": 4,
@@ -426,6 +810,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a01489_aec0ef78",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0acc41_55661a67",
+      "range": {
+        "startLine": 293,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 30
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6ce158_187ff015",
@@ -439,6 +847,24 @@
       "writtenOn": "2022-11-28T16:25:06Z",
       "side": 1,
       "message": "This seems to leave off the first two arguments (iterating from index `args_len - 1` to index `2` (inclusive) on the line below)? Could you leave a comment on why we do this?",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0365f4f3_0b95eb00",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6ce158_187ff015",
       "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -460,6 +886,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cb592e_4c1454cc",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c986f97_a9c02748",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ea5e903_f7d76ce2",
@@ -473,6 +917,24 @@
       "writtenOn": "2022-11-28T16:44:22Z",
       "side": 1,
       "message": "(nit same as abi_dump.bzl): maybe call this prev_version?",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3216f95b_9c456a31",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea5e903_f7d76ce2",
       "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -500,6 +962,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2b98a8_a353f365",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6346ad44_5473c907",
+      "range": {
+        "startLine": 435,
+        "startChar": 55,
+        "endLine": 435,
+        "endChar": 69
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eefa7928_64e39de2",
@@ -517,6 +1003,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3ae856_3e9011fd",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eefa7928_64e39de2",
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20732787_8273bbc0",
@@ -530,6 +1034,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you add some references to how you built this list?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 40
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab0f3d9_0c70bc26",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20732787_8273bbc0",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -565,6 +1093,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc26cfc4_0b170080",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "otherwise not all the abi dump files will be created, I also tried to add the abi dump files to the files in DefaultInfo, in which case only part of the dump files are created, for example, for b build \npackages/modules/adb/pairing_connection:libadb_pairing_server, only libadb_pairing_server.so.lsdump is created. If I add the dump files to the input of the copy command as you see here, it will force libadb_pairing_auth.so.lsdump and libadb_pairing_connection.so.lsdump to be created as well since libadb_pairing_server depends on those two, so they are built and abi dump files are created for them even though they are not explicitly used/depended by libadb_pairing_server.",
+      "parentUuid": "76267c2f_60b8df74",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539d46bc_f835255d",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 13
@@ -576,6 +1128,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you add some comments about these?",
+      "range": {
+        "startLine": 406,
+        "startChar": 4,
+        "endLine": 407,
+        "endChar": 51
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a97007_ee1be424",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539d46bc_f835255d",
       "range": {
         "startLine": 406,
         "startChar": 4,
@@ -609,6 +1185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c0a43b_541b9bb9",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "this is equivalent of the previous version which returns the first found one, added check though.",
+      "parentUuid": "114bf952_6fcdf8a0",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31189719_2d016205",
@@ -632,6 +1232,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2c68bb_667006fd",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31189719_2d016205",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94a8e4b_3cc8c3ac",
@@ -645,6 +1269,30 @@
       "writtenOn": "2022-11-23T17:16:00Z",
       "side": 1,
       "message": "can you file a bug, this `split(\" \")` is errorprone for args like `--arg\u003d\"a b\"`",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9462c3_2ccb56d5",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T00:03:02Z",
+      "side": 1,
+      "message": "@delmerico@google.com, this is from your original code, do you have the context or a bug for it?",
+      "parentUuid": "e94a8e4b_3cc8c3ac",
       "range": {
         "startLine": 53,
         "startChar": 37,
