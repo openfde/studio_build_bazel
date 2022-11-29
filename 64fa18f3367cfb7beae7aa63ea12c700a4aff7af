@@ -159,6 +159,24 @@
       "parentUuid": "0a297d0d_c1a58624",
       "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b3e7eed_0a65f603",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-29T15:59:45Z",
+      "side": 1,
+      "message": "Yes - unless this has any other use (would mixed_libc ever be useful running with staging?)",
+      "parentUuid": "1610b497_b4620b2e",
+      "revId": "64fa18f3367cfb7beae7aa63ea12c700a4aff7af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
