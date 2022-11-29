@@ -16,7 +16,9 @@
 
 import csv
 import functools
+import statistics
 import sys
+from decimal import Decimal
 from typing import Callable
 
 NA = "--:--"
@@ -38,15 +40,19 @@ def groupby(xs: list[dict], keyfn: Callable[[dict], str]) -> dict[
   return grouped
 
 
-def pretty_time(s):
-  if s.startswith("0:"):
-    s = s[2:]
-  if s.startswith("0"):
-    s = s[1:]
-  if s.find(".") > 0:
-    return s[0:s.find(".")]
+def pretty_time(t_secs: Decimal) -> str:
+  s = int(t_secs.to_integral_exact())
+  h = int(s / 3600)
+  s = s % 3600
+  m = int(s / 60)
+  s = s % 60
+  if h > 0:
+    as_str = f'{h}:{m:02d}:{s:02d}'
+  elif m > 0:
+    as_str = f'{m}:{s:02d}'
   else:
-    return s
+    as_str = str(s)
+  return f'{as_str:>8s}'
 
 
 def write_table(out, rows):
@@ -86,13 +92,27 @@ def pretty(filename):
     if build_type not in build_types:
       build_types.append(line["build_type"])
 
+  def seconds(s, acc=Decimal(0.0)):
+    colon = s.find(':')
+    if colon > 0:
+      left_part = s[0:colon]
+    else:
+      left_part = s
+    acc = acc * 60 + Decimal(left_part)
+    if colon > 0:
+      return seconds(s[colon + 1:], acc)
+    else:
+      return acc
+
   rows = [["cuj", "build command"] + build_types]  # headers
   for cuj, by_build_type in by_cuj_by_build_type.items():
     targets = next(iter(by_build_type.values()))[0]["targets"]
     row = [cuj, f"m {targets}"]
     for build_type in build_types:
       lines = by_build_type.get(build_type)
-      row.append(NA if not lines else pretty_time(lines[-1]['time']))
+      times = [seconds(line['time']) for line in lines]
+      median = statistics.median(times)
+      row.append(NA if not lines else pretty_time(median))
     rows.append(row)
 
   write_table(sys.stdout, rows)
