@@ -16,6 +16,24 @@
       "message": "nit: should this be private to this file?",
       "revId": "60785dcb934f2d8e0d44aad23ac9ede780c8f9e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39fb9f5_16a59731",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T22:40:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0585de9f_07110ae9",
+      "revId": "60785dcb934f2d8e0d44aad23ac9ede780c8f9e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
