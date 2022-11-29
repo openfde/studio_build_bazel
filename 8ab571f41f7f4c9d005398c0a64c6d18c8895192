@@ -1139,6 +1139,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29e26d8_b8dbea00",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T18:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4407060c_77e56796",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "539d46bc_f835255d",
@@ -1341,6 +1365,30 @@
       "side": 1,
       "message": "Just filed b/260712019. This function worked for my usecase, but maybe I shouldn\u0027t have added it to common as-is.",
       "parentUuid": "5a9462c3_2ccb56d5",
+      "range": {
+        "startLine": 53,
+        "startChar": 37,
+        "endLine": 53,
+        "endChar": 48
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fd7c67_3d8a4206",
+        "filename": "rules/test_common/args.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T18:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b58e378c_3877881d",
       "range": {
         "startLine": 53,
         "startChar": 37,

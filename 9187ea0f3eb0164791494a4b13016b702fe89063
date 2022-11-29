@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4ac400_4e0d47fe",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T18:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd90ae0_499a738d",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "9187ea0f3eb0164791494a4b13016b702fe89063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3f37e4_1ad34041",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bf7693_085c042c",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T18:52:03Z",
+      "side": 1,
+      "message": "added at the beginning of the file where CXA_DEMANGLE is defined.",
+      "parentUuid": "9c3f37e4_1ad34041",
+      "range": {
+        "startLine": 78,
+        "startChar": 37,
+        "endLine": 78,
+        "endChar": 49
+      },
+      "revId": "9187ea0f3eb0164791494a4b13016b702fe89063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87430bd7_07b45700",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-29T14:50:06Z",
       "side": 1,
       "message": "optional: you could use `reversed(args)` or `reversed(range(1,args_len))` here to remove the need to subtract all the time",
+      "range": {
+        "startLine": 122,
+        "startChar": 13,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "9187ea0f3eb0164791494a4b13016b702fe89063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2cd08a_eb3830cf",
+        "filename": "rules/abi/abi_dump_test.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-11-29T18:52:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87430bd7_07b45700",
       "range": {
         "startLine": 122,
         "startChar": 13,
