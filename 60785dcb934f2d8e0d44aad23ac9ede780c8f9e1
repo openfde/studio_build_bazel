@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0585de9f_07110ae9",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-11-29T22:18:00Z",
+      "side": 1,
+      "message": "nit: should this be private to this file?",
+      "revId": "60785dcb934f2d8e0d44aad23ac9ede780c8f9e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
