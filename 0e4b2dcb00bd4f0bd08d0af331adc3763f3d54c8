@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a66b7c_51114ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-29T16:51:46Z",
+      "side": 1,
+      "message": "LGTM modulo minor refactor",
+      "revId": "0e4b2dcb00bd4f0bd08d0af331adc3763f3d54c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c50a2dc_c46c2bad",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-11-29T16:51:46Z",
+      "side": 1,
+      "message": "Please factor out either `\"__ANDROID_*\"` or `\"-D__ANDROID_*\u003d\"` into a global private variable.",
+      "revId": "0e4b2dcb00bd4f0bd08d0af331adc3763f3d54c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
