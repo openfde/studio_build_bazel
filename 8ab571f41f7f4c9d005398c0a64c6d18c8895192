@@ -1117,6 +1117,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4407060c_77e56796",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-11-29T14:50:06Z",
+      "side": 1,
+      "message": "Ack, makes sense, mind adding a comment to that extent?",
+      "parentUuid": "cc26cfc4_0b170080",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 67
+      },
+      "revId": "8ab571f41f7f4c9d005398c0a64c6d18c8895192",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "539d46bc_f835255d",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 13
