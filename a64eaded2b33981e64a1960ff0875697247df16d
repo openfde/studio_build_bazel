@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bfc92b_6efab2a5",
+        "filename": "mkcompare/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "This will be shown with `--show_type_modules` (added this to README.md)",
+      "parentUuid": "4e35ef33_e8ed9ef2",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194ce260_bfe09a48",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-30T13:02:50Z",
       "side": 1,
       "message": "Should this type of path differences be normalized as well?\n\ne.g. It\u0027s safe iff the number of items are identical in both lists, and the only differences are that everything in RefPath is prefixed with out/soong/.intermediates and everything in OurPath is prefixed with out/bazel-*.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5629c23f_96a1eba2",
+        "filename": "mkcompare/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "It\u0027s potentially dangerous, so I thought I\u0027d rather try to bring some of these synthesized paths closer together where they are generated.",
+      "parentUuid": "194ce260_bfe09a48",
       "range": {
         "startLine": 94,
         "startChar": 10,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa3887e_8e91ba46",
+        "filename": "mkcompare/mkdiff.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f72b76_042c378d",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 58
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ace37cd1_dbf14f2d",
@@ -123,6 +195,30 @@
       "writtenOn": "2022-11-30T13:02:50Z",
       "side": 1,
       "message": "Can you name this constant?",
+      "range": {
+        "startLine": 60,
+        "startChar": 61,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd2c9ca_12e93102",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace37cd1_dbf14f2d",
       "range": {
         "startLine": 60,
         "startChar": 61,
@@ -156,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9cf490_25c06939",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fff6277_c9190467",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "211bc5e7_e8f49634",
@@ -179,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1677a99e_d99350d0",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "This limits the token (in our case the line) size that the scanner can handle.",
+      "parentUuid": "211bc5e7_e8f49634",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50f69492_89160885",
@@ -192,6 +336,30 @@
       "writtenOn": "2022-11-30T13:02:50Z",
       "side": 1,
       "message": "Can you name this constant?",
+      "range": {
+        "startLine": 148,
+        "startChar": 15,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e2d624_e0d9d4ff",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-11-30T22:59:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f69492_89160885",
       "range": {
         "startLine": 148,
         "startChar": 15,
