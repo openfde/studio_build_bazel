@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dcb5feb_09b8dd6d",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-30T16:27:12Z",
+      "side": 1,
+      "message": "\u003e a compatible editor should be able to run those code blocks independently\n\nI think this isn\u0027t true. For example,\n\n```\n# %%\nbzl_actions \u003d get_bazel_actions(\n    config\u003d\"linux_x86_64\",\n    target\u003d\"//packages/modules/adb:adb_test\",\n    mnemonic\u003d\"CppLink\",\n)\nninja_actions \u003d get_ninja_actions(\n    lunch_target\u003dLUNCH_TARGET,\n    target\u003d\"out/soong/.intermediates/packages/modules/adb/adb_test/linux_glibc_x86_64/adb_test\",\n    mnemonic\u003d\"clang++\",\n)\nbazel_link_action \u003d bzl_actions[0][\"arguments\"]\nninja_link_action \u003d ninja_actions[-1].split()\n```\n\nrequires \n\n```\n# %%\ndef get_bazel_actions(target: str, config: str, mnemonic: str):\n  return difftool.collect_commands_bazel(target, config, mnemonic)\n\n\ndef get_ninja_actions(lunch_target: str, target: str, mnemonic: str):\n  ninja_output \u003d difftool.collect_commands_ninja(\n      pathlib.Path(f\"out/combined-{lunch_target}.ninja\").resolve(),\n      pathlib.Path(target),\n      pathlib.Path(\"prebuilts/build-tools/linux-x86/bin/ninja\").resolve())\n  return [l for l in ninja_output if mnemonic in l]\n```\n\nto run first because the functions need to be declared.\n\nWe should probably move all the variable and functions to a single block (or a separate script) so that we can always run it as a setup block.",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c716e48c_d1eb76ad",
         "filename": "scripts/difftool/action_diff_notebook.py",
         "patchSetId": 13
@@ -31,6 +48,46 @@
       "writtenOn": "2022-11-12T02:41:49Z",
       "side": 1,
       "message": "given how everyone is supposed to edit this line, can we maybe deduce this path relative to the current script?",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c966f9c_9c51594c",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-30T16:27:12Z",
+      "side": 1,
+      "message": "We should also support `...args` to allow additional arguments to the bazel command such as `-c opt`.",
+      "range": {
+        "startLine": 147,
+        "startChar": 66,
+        "endLine": 147,
+        "endChar": 67
+      },
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82d5bad_d52bd1f1",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-11-30T16:27:12Z",
+      "side": 1,
+      "message": "I think it might be better to extend this to run aquery on `deps(target)`. Let\u0027s take a cc mainline apex target for example. We want to be interested in the actions of cc deps of the apex target, not just the actions of the apex target.\n\nInstead of\n```\nf\"\\\"{target}\\\"\",\n```\nwe could have\n```\nf\"{expr}\"\n```\n\nIn the notebook, we can have\n\n```\nbzl_actions \u003d get_bazel_actions(\n    config\u003d\"android\",\n    target\u003d\"deps(//vendor/google/modules/AdbdGoogle:com.google.android.adbd)\",\n    mnemonic\u003d\"CppCompile\",\n)\n```\nor\n```\nbzl_actions \u003d get_bazel_actions(\n    config\u003d\"android\",\n    target\u003d\"deps(\\\"//external/libcxx:libc++\\\")\",\n    mnemonic\u003d\"CppCompile\",\n)\n```",
       "revId": "5f869b9186c905ae57107061165b090501aab600",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
