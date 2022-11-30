@@ -34,6 +34,23 @@
       "parentUuid": "6e398ef5_91b619a5",
       "revId": "c4c2b866794fefafd9da74884bb90d26009ab485",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80280f86_bb8b962b",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-30T16:54:00Z",
+      "side": 1,
+      "message": "Is this change even needed anymore?",
+      "revId": "c4c2b866794fefafd9da74884bb90d26009ab485",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
