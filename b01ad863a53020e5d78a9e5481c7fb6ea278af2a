@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b48cb6_af9e5b9f",
+        "filename": "toolchains/cc/cc_toolchain_import.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2022-11-30T18:28:21Z",
+      "side": 1,
+      "message": "I\u0027m less worried about having to include the same libs twice since toolchains are a small portion of the overall build definition. Though maybe a higher level [g3]doc or summary might be useful for us and the emulator team if you think it would be useful",
+      "parentUuid": "3929bb6b_ffe186ba",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b01ad863a53020e5d78a9e5481c7fb6ea278af2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ccccc48_ad4c18a4",
