@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fe3354_6e2e4076",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Nice work! Looking forward to see the analysis that comes out from this.",
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e35ef33_e8ed9ef2",
+        "filename": "mkcompare/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Is it too much to name these modules here as well? Maybe a truncated list of modules?",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194ce260_bfe09a48",
+        "filename": "mkcompare/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Should this type of path differences be normalized as well?\n\ne.g. It\u0027s safe iff the number of items are identical in both lists, and the only differences are that everything in RefPath is prefixed with out/soong/.intermediates and everything in OurPath is prefixed with out/bazel-*.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 70
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34f2e5a_e670d03c",
+        "filename": "mkcompare/mkdiff.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Finally! 😊",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f72b76_042c378d",
+        "filename": "mkcompare/mkdiff.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "nit: maybe call this ShouldCheckVar (\"good\" can be ambiguous)",
+      "range": {
+        "startLine": 111,
+        "startChar": 49,
+        "endLine": 111,
+        "endChar": 58
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace37cd1_dbf14f2d",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Can you name this constant?",
+      "range": {
+        "startLine": 60,
+        "startChar": 61,
+        "endLine": 60,
+        "endChar": 62
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fff6277_c9190467",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "nit: class?",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211bc5e7_e8f49634",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Would we ever have a makefile that exceeds 1GiB?",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f69492_89160885",
+        "filename": "mkcompare/mkfile.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T13:02:50Z",
+      "side": 1,
+      "message": "Can you name this constant?",
+      "range": {
+        "startLine": 148,
+        "startChar": 15,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "a64eaded2b33981e64a1960ff0875697247df16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
