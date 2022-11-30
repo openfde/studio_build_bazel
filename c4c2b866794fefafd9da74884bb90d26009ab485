@@ -16,6 +16,24 @@
       "message": "comment still valid?",
       "revId": "c4c2b866794fefafd9da74884bb90d26009ab485",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfe3ede_25e4386d",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-30T16:37:51Z",
+      "side": 1,
+      "message": "I haven\u0027t heard otherwise. The related bug, b/243596580, seems to indicate that it\u0027s valid.",
+      "parentUuid": "6e398ef5_91b619a5",
+      "revId": "c4c2b866794fefafd9da74884bb90d26009ab485",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
