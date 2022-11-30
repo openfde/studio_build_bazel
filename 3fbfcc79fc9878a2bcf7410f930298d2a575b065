@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea911e3d_02413ba6",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T09:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2201a987_68cc97ce",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00deed70_c05c4e31",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-29T18:57:50Z",
       "side": 1,
       "message": "`elif apex_name not in apex_available_tags:`",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc08c58_e980b043",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T09:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00deed70_c05c4e31",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f91153f_43fa9394",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T09:33:48Z",
+      "side": 1,
+      "message": "I agree with you. The alternative was to use `*` in attr_aspects and follow every edge, and only check payload-contributing targets. The problem with that approach is we don\u0027t have a good way of identifying payload-contributing targets in this apex_available aspect..\n\n.. or maybe use aspect-on-aspect, where the apex_available aspect is applied on apex_cc_aspect? Apply the checks on targets that contains the ApexCcInfo provider (and ApexBinaryInfo, ApexPrebuiltInfo), and ensure that the apex rule only reads from Apex*Info providers?",
+      "parentUuid": "260b6b3d_1fd39f14",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2be10ab_0adc83ef",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-11-29T18:57:50Z",
       "side": 1,
       "message": "Consider rewriting these macros to only accept atributes that are read/modified/passed to a different rule (name, deps, plugin, out_format), and accepting the rest as **kwargs and passing them to the java_library.",
+      "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74be410c_5d669a60",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T09:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2be10ab_0adc83ef",
       "revId": "3fbfcc79fc9878a2bcf7410f930298d2a575b065",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
