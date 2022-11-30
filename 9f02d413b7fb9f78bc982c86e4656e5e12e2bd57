@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05db3f7_fc9d8fea",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-30T19:33:52Z",
+      "side": 1,
+      "message": ".. +1 to what?",
+      "parentUuid": "7a57eb28_fa972bf4",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a69cbbe_14ed3d20",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-30T19:14:26Z",
       "side": 1,
       "message": "is this even necessary?",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde22ebb_32115384",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-30T19:33:52Z",
+      "side": 1,
+      "message": "Isn\u0027t it important to verify that if no flag is specified, bazel-out exists in the ninja file after an `m nothing` invocation?\n\nCan you elaborate why you think this *isn\u0027t* necessary? This is one of the main purposes of this test, \"test that bazel is used with only the flag specifications that we expect\"",
+      "parentUuid": "3a69cbbe_14ed3d20",
       "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15785ce9_9722c480",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-30T19:33:52Z",
+      "side": 1,
+      "message": "This verifies that `BUILD_BROKEN_DISABLE_BAZEL` is flagged as an environment variable that retriggers soong analysis (and regenerates the ninja file). This has real value -- we had actual Leafies discussions where we were concerned that a certain environment variable did not actually result in analysis being rerun.\n\nI\u0027ve updated the comment to reflect this.",
+      "parentUuid": "4ab457ee_be6fc703",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99cf3b9_0520518e",
@@ -101,6 +161,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cd0a6ded_759d4ab4",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-30T19:33:52Z",
+      "side": 1,
+      "message": "same reason.",
+      "parentUuid": "b99cf3b9_0520518e",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eb62f517_d361d0b9",
         "filename": "ci/mixed_mode_toggle.sh",
         "patchSetId": 1
@@ -112,6 +190,24 @@
       "writtenOn": "2022-11-30T19:14:26Z",
       "side": 1,
       "message": "I think I\u0027d prefer \"dev mode build\" to \"mixed build dev mode\" but happy to defer",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4290b0ba_3c53ef1f",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-11-30T19:33:52Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "eb62f517_d361d0b9",
       "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
