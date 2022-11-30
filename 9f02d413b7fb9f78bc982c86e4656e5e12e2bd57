@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f48ac0_44cfea5c",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1160213
+      },
+      "writtenOn": "2022-11-30T18:39:22Z",
+      "side": 1,
+      "message": "Is re-running here necessary? Not entirely clear why this is a useful test.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
