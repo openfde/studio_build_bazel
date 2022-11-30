@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba36689c_5828d680",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-30T00:39:03Z",
+      "side": 1,
+      "message": "example event\nUsed to be\n`soong_build/soong_build.parse_bp_files` for legacy\nand\n`soong_build/soong_build.mixed_build.parse_bp_files` for mixed\n\nBut after Paul Duffin\u0027s CL, the latter is\n`soong_build/mixed_build.parse_bp_files` instead.",
+      "revId": "56518a1e5635ba99bc8ecbb57ac1194f7196f72b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
