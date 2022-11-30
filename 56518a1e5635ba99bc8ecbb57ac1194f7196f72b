@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f62250_de9ec30f",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-11-30T16:38:40Z",
+      "side": 1,
+      "message": "nope.\nI prepended the \\n because the output is formatted as table by the subprocess and the logger\u0027s prefix (i.e. INFO root \u003ctimestamp\u003e:) would visually distort it.\nThe logger always enters a new line at the end implicitly.",
+      "parentUuid": "49ff350a_cbcacadc",
+      "revId": "56518a1e5635ba99bc8ecbb57ac1194f7196f72b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba36689c_5828d680",
