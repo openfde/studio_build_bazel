@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b94d3f_221cee35",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-11-30T04:34:19Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure we have no presubmit tests that set windows as the target platform. Same goes for darwin. How would these get run, then?",
+      "range": {
+        "startLine": 293,
+        "startChar": 7,
+        "endLine": 293,
+        "endChar": 72
+      },
+      "revId": "def76acc9bef7417e207cdb87b22cdb5670e32bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
