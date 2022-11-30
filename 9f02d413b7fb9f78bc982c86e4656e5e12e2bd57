@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a69cbbe_14ed3d20",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-30T19:14:26Z",
+      "side": 1,
+      "message": "is this even necessary?",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5f48ac0_44cfea5c",
         "filename": "ci/mixed_mode_toggle.sh",
         "patchSetId": 1
@@ -20,6 +37,40 @@
         "endLine": 65,
         "endChar": 23
       },
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99cf3b9_0520518e",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-30T19:14:26Z",
+      "side": 1,
+      "message": "similar - why is default necessary?",
+      "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb62f517_d361d0b9",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-11-30T19:14:26Z",
+      "side": 1,
+      "message": "I think I\u0027d prefer \"dev mode build\" to \"mixed build dev mode\" but happy to defer",
       "revId": "9f02d413b7fb9f78bc982c86e4656e5e12e2bd57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
