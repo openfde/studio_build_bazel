@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d5709f_44fd33fe",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-01T18:33:07Z",
+      "side": 0,
+      "message": "unused",
+      "revId": "3da70aa3e315e55b6d42aff8ce554bb2c5fea7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1816cae0_6cda1f43",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-01T18:33:07Z",
+      "side": 0,
+      "message": "test adds little value - i.e. the addition/removal of unreferenced.txt is sufficient",
+      "revId": "3da70aa3e315e55b6d42aff8ce554bb2c5fea7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

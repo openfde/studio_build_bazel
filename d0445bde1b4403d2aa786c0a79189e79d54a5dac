@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183896af_62fc7c90",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-01T18:33:07Z",
+      "side": 1,
+      "message": "since there\u0027s no assertion that relies on the actual text, no need to randomize it",
+      "revId": "d0445bde1b4403d2aa786c0a79189e79d54a5dac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
