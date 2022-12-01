@@ -22,7 +22,6 @@ import shutil
 import tempfile
 import textwrap
 import uuid
-from datetime import datetime
 from enum import Enum
 from pathlib import Path
 from typing import Callable
@@ -99,15 +98,6 @@ class CujGroup:
          enumerate(self.steps)])
 
 
-def mtime(p: Path) -> str:
-  """stat `p` to provide its Modify timestamp in a log-friendly format"""
-  if p.exists():
-    ts = datetime.fromtimestamp(p.stat().st_mtime)
-    return f'mtime({p.name})= {ts}'
-  else:
-    return f'{p.name} does not exist'
-
-
 class InWorkspace(Enum):
   """For a given file in the source tree, the counterpart in the symlink forest
    could be one of these kinds.
@@ -158,15 +148,13 @@ def src(p: str) -> Path:
   return util.get_top_dir().joinpath(p)
 
 
-def modify_revert(file: Path, text: str = None) -> CujGroup:
+def modify_revert(file: Path, text: str = '//BOGUS line\n') -> CujGroup:
   """
   :param file: the file to be modified and reverted
   :param text: the text to be appended to the file to modify it
   :return: A pair of CujSteps, where the first modifies the file and the
   second reverts the modification
   """
-  if text is None:
-    text = f'//BOGUS in {file} {uuid.uuid4()}\n'
   if not file.exists():
     raise RuntimeError(f'{file} does not exist')
 
@@ -186,7 +174,8 @@ def modify_revert(file: Path, text: str = None) -> CujGroup:
   ])
 
 
-def create_delete(file: Path, ws: InWorkspace, text: str = None) -> CujGroup:
+def create_delete(file: Path, ws: InWorkspace,
+    text: str = '//Test File: safe to delete\n') -> CujGroup:
   """
   :param file: the file to be created and deleted
   :param ws: the expectation for the counterpart file in symlink
@@ -195,8 +184,6 @@ def create_delete(file: Path, ws: InWorkspace, text: str = None) -> CujGroup:
   :return: A pair of CujSteps, where the fist creates the file and the
   second deletes it
   """
-  if text is None:
-    text = f'//Test File: safe to delete\n'
   missing_dirs = [f for f in file.parents if not f.exists()]
   shallowest_missing_dir = missing_dirs[-1] if len(missing_dirs) else None
 
@@ -222,22 +209,25 @@ def create_delete(file: Path, ws: InWorkspace, text: str = None) -> CujGroup:
   ])
 
 
-def create_delete_android_bp(d: Path) -> CujGroup:
-  """
-  This is basically the same as "create_delete" but with canned content for
-  an Android.bp file.
-  :param d: The directory to create an Android.bp file at
-  """
+def get_license_module():
   # using license module type because it is always bp2build-converted
-  license_text = textwrap.dedent(f'''
+  return textwrap.dedent(f'''
   license {{
     name: "license-{uuid.uuid4()}",
     license_kinds: ["SPDX-license-identifier-Apache-2.0"]
   }}
   ''')
+
+
+def create_delete_bp(d: Path) -> CujGroup:
+  """
+  This is basically the same as "create_delete" but with canned content for
+  an Android.bp file.
+  :param d: The directory to create an Android.bp file at
+  """
   return create_delete(d.joinpath('Android.bp'),
                        InWorkspace.SYMLINK,
-                       license_text)
+                       get_license_module())
 
 
 def delete_restore(original: Path, ws: InWorkspace) -> CujGroup:
@@ -276,7 +266,8 @@ def replace_link_with_dir(p: Path):
   create_file, delete_file, *tail = cd.steps
   assert len(tail) == 0
 
-  create_dir, delete_dir, *tail = create_delete_android_bp(p).steps
+  create_dir, delete_dir, *tail = create_delete_bp(
+    p.joinpath('Android.bp')).steps
   assert len(tail) == 0
 
   def replace_it():
@@ -355,6 +346,38 @@ def create_delete_kept_build_file(curated_file: Path,
                                              curated_content)
 
 
+def create_delete_unkept_build_file(buildfile) -> CujGroup:
+  sibling_bp = buildfile.with_name('Android.bp')
+  if sibling_bp.exists():
+    raise AssertionError('for simplicity, try BUILD without sibling Android.bp')
+  create_bp, delete_bp, *tail = create_delete_bp(sibling_bp).steps
+  assert len(tail) == 0
+  curated_content = '//gibberish'
+
+  def create_files():
+    create_bp.action()
+    with open(buildfile, mode="w") as f:
+      f.write(curated_content)
+
+  def delete_dir():
+    shutil.rmtree(src('bionic/bogus'))
+
+  def verify(user_input: UserInput):
+    if user_input.build_type == BuildType.SOONG_ONLY:
+      return
+    InWorkspace.OMISSION.verify(buildfile)
+    generated = InWorkspace.ws_counterpart(buildfile.with_name('BUILD.bazel'))
+    with open(generated, "r") as f:
+      for line in f:
+        if line == curated_content:
+          raise AssertionError(f'{buildfile} merged in {generated}')
+
+  return CujGroup(de_src(buildfile), [
+      CujStep('create', create_files, _sequence(create_bp.verify, verify)),
+      CujStep('delete', delete_dir, delete_bp.verify)
+  ])
+
+
 NON_LEAF = '*/*'
 """If `a/*/*` is a valid path `a` is not a leaf directory"""
 LEAF = '!*/*'
@@ -387,7 +410,7 @@ def get_cujgroups() -> list[CujGroup]:
   android_bp_cujs = [
       modify_revert(src('Android.bp')),
 
-      *[create_delete_android_bp(d) for d in
+      *[create_delete_bp(d.joinpath('Android.bp')) for d in
         [ancestor, pkg_free, leaf_pkg_free]]
   ]
   bazel_file_cujs = [
@@ -410,7 +433,8 @@ def get_cujgroups() -> list[CujGroup]:
 
       # external/guava Bp2BuildKeepExistingBuildFile set True(recursive)
       create_delete_kept_build_file(
-          util.any_dir_under(src('external/guava'), '!BUILD', '!BUILD.bazel')
+          util.any_dir_under(src('external/guava'),
+                             '!Android.bp', '!BUILD', '!BUILD.bazel')
             .joinpath('BUILD'),
           InWorkspace.SYMLINK),
       create_delete_kept_build_file(
@@ -419,13 +443,12 @@ def get_cujgroups() -> list[CujGroup]:
             .joinpath('BUILD.bazel'),
           InWorkspace.NOT_UNDER_SYMLINK),
       create_delete_kept_build_file(
-          util.get_top_dir().joinpath('external/guava/bogus/BUILD'),
+          src('external/guava/bogus/BUILD'),
           InWorkspace.UNDER_SYMLINK),
       modify_revert_kept_build_file(
           util.any_file_under(src('external/guava'), 'BUILD')),
       # bionic doesn't have Bp2BuildKeepExistingBuildFile set True
-      create_delete(util.get_top_dir().joinpath('bionic/bogus/BUILD'),
-                    InWorkspace.OMISSION),
+      create_delete_unkept_build_file(src('bionic/bogus-unkept/BUILD')),
       modify_revert(util.any_file_under(src('bionic'), 'BUILD'))
   ]
   mixed_build_launch_cujs = [
