@@ -225,9 +225,7 @@ def create_delete_bp(d: Path) -> CujGroup:
   an Android.bp file.
   :param d: The directory to create an Android.bp file at
   """
-  return create_delete(d.joinpath('Android.bp'),
-                       InWorkspace.SYMLINK,
-                       get_license_module())
+  return create_delete(d, InWorkspace.SYMLINK, get_license_module())
 
 
 def delete_restore(original: Path, ws: InWorkspace) -> CujGroup:
@@ -267,7 +265,7 @@ def replace_link_with_dir(p: Path):
   assert len(tail) == 0
 
   create_dir, delete_dir, *tail = create_delete_bp(
-    p.joinpath('Android.bp')).steps
+      p.joinpath('Android.bp')).steps
   assert len(tail) == 0
 
   def replace_it():
@@ -395,7 +393,6 @@ def get_cujgroups() -> list[CujGroup]:
   # not BUILD nor BUILD.bazel because
   # we can't tell if ShouldKeepExistingBuildFile would be True or not
   pkg, p_why = util.any_match(NON_LEAF, *PKG)
-  leaf_pkg, lp_why = util.any_match(LEAF, *PKG)
   pkg_free, f_why = util.any_match(NON_LEAF, *PKG_FREE)
   leaf_pkg_free, _ = util.any_match(LEAF, *PKG_FREE)
   ancestor, a_why = util.any_match('!Android.bp', '!BUILD', '!BUILD.bazel',
@@ -404,7 +401,6 @@ def get_cujgroups() -> list[CujGroup]:
             package: {de_src(pkg)} has {p_why}
    package ancestor: {de_src(ancestor)} has {a_why} but no direct Android.bp
        package free: {de_src(pkg_free)} has {f_why} but no Android.bp anywhere
-       leaf package: {de_src(leaf_pkg)} has {lp_why} but no sub-dirs
   leaf package free: {de_src(leaf_pkg_free)} has neither Android.bp nor sub-dirs
   '''))
   android_bp_cujs = [
@@ -422,14 +418,11 @@ def get_cujgroups() -> list[CujGroup]:
          ]],
       # for pkg and leaf_pkg, BUILD.bazel will be created
       # but BUILD will be either merged or ignored
-      *[create_delete(d.joinpath('BUILD'), InWorkspace.OMISSION) for d in [
-          pkg,
-          leaf_pkg,
-      ]],
+      create_delete(pkg.joinpath('BUILD'), InWorkspace.OMISSION),
 
       *[create_delete(d.joinpath('BUILD/bogus-under-build-dir.txt'),
                       InWorkspace.UNDER_SYMLINK) for
-        d in [pkg, leaf_pkg, ancestor, pkg_free, leaf_pkg_free]],
+        d in [pkg, ancestor, pkg_free, leaf_pkg_free]],
 
       # external/guava Bp2BuildKeepExistingBuildFile set True(recursive)
       create_delete_kept_build_file(
@@ -458,36 +451,27 @@ def get_cujgroups() -> list[CujGroup]:
       modify_revert(src('frameworks/base/core/java/android/view/View.java')),
   ]
   unreferenced_file_cujs = [
-      *[create_delete(d.joinpath('unreferenced/t.txt'),
-                      InWorkspace.UNDER_SYMLINK) for
-        d in [
-            pkg,
-            ancestor,
-            pkg_free,
-            leaf_pkg,
-            leaf_pkg_free
-        ]],
-
       *[create_delete(d.joinpath('unreferenced.txt'), InWorkspace.SYMLINK) for
-        d in [ancestor, pkg, leaf_pkg]],
+        d in [ancestor, pkg]],
       *[create_delete(d.joinpath('unreferenced.txt'), InWorkspace.UNDER_SYMLINK)
         for d
         in [pkg_free, leaf_pkg_free]]
   ]
   return [
       CujGroup('', [CujStep('no change', lambda: None)]),
+
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
+
+      # TODO (usta): find targets that should be affected
       *[delete_restore(f, InWorkspace.SYMLINK) for f in [
           util.any_file('version_script.txt'),
           util.any_file('AndroidManifest.xml')]],
-      # TODO (usta): find targets that should be affected
-      delete_restore(leaf_pkg, InWorkspace.NOT_UNDER_SYMLINK),
+
       *unreferenced_file_cujs,
       *mixed_build_launch_cujs,
       *android_bp_cujs,
       *bazel_file_cujs,
-      *[replace_link_with_dir(d.joinpath('bogus.txt')) for d in
-        [pkg, leaf_pkg]],
+      replace_link_with_dir(pkg.joinpath('bogus.txt')),
       # TODO(usta): add a dangling symlink
   ]
