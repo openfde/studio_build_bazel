@@ -16,6 +16,24 @@
       "message": "@yudiliu@google.com I had to make this small change to your code so that the tests work with the new implementation of the helper. It should have no functional impact.",
       "revId": "8e4c1567ba26b7055e80e212d6e5d899f6e38738",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac651eb_5a856512",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-12-01T22:42:11Z",
+      "side": 1,
+      "message": "Didn\u0027t mean to mark unresolved, but please let me know if this is an issue.",
+      "parentUuid": "cf218c6a_11c35c1f",
+      "revId": "8e4c1567ba26b7055e80e212d6e5d899f6e38738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
