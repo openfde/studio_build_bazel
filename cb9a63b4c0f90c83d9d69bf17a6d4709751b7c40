@@ -16,6 +16,23 @@
       "message": "I think this argument would be better as `--show-converted` with a docstring of `Show bp2build-converted dependencies in addition to the unconverted dependencies. By default the converted ones are hidden`.\n\nUnless I\u0027m misunderstanding what this does.",
       "revId": "cb9a63b4c0f90c83d9d69bf17a6d4709751b7c40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293a9958_1f82649f",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-02T20:18:52Z",
+      "side": 1,
+      "message": "Will this make all the modules show as red in the graph? Could we show the converted modules in green?",
+      "revId": "cb9a63b4c0f90c83d9d69bf17a6d4709751b7c40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
