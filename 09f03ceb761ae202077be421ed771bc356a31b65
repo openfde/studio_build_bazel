@@ -22,6 +22,30 @@
       },
       "revId": "09f03ceb761ae202077be421ed771bc356a31b65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bdcf65_a6dff377",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-02T22:36:32Z",
+      "side": 1,
+      "message": "Oh good call. Fixed.",
+      "parentUuid": "7c33247e_ba2d1b54",
+      "range": {
+        "startLine": 145,
+        "startChar": 47,
+        "endLine": 145,
+        "endChar": 55
+      },
+      "revId": "09f03ceb761ae202077be421ed771bc356a31b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

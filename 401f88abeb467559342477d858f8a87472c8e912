@@ -22,6 +22,30 @@
       },
       "revId": "401f88abeb467559342477d858f8a87472c8e912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d302de_108bb509",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-02T22:36:32Z",
+      "side": 1,
+      "message": "Done. https://android-review.git.corp.google.com/c/platform/build/bazel/+/2324150/6..7/rules/aidl/interface_test.bzl.",
+      "parentUuid": "e6865853_972a1ce8",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "401f88abeb467559342477d858f8a87472c8e912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
