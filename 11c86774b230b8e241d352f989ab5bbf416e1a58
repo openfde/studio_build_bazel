@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14fc9e0f_61ec887c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-02T02:28:37Z",
+      "side": 1,
+      "message": "Could you add a test somewhere for this? Given that we can\u0027t quite create mock product_vars right now for analysis test, this could be an integration test, e.g. in build/soong/tests, bp2build.sh, or somewhere else appropriate.",
+      "revId": "11c86774b230b8e241d352f989ab5bbf416e1a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
