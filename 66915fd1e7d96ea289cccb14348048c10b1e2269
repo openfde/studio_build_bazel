@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ac62543_bc4a7efe",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-02T08:32:34Z",
+      "side": 1,
+      "message": "I missed this. Aren\u0027t the listed configs all for different tests?\n\nadbd_test.xml - https://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/Android.bp;l\u003d833;drc\u003d4f26cbf85bbfdfe19b0ed9d4a4d8ff0caf93514b\nadb_integration_test_adb.xml - https://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/Android.bp;l\u003d864;drc\u003d4f26cbf85bbfdfe19b0ed9d4a4d8ff0caf93514b\nadb_integration_test_device.xml - https://cs.android.com/android/platform/superproject/+/master:packages/modules/adb/Android.bp;l\u003d880;drc\u003d4f26cbf85bbfdfe19b0ed9d4a4d8ff0caf93514b\n\n\nIt would be good to clean this up to a single file in https://android-review.git.corp.google.com/c/platform/build/bazel/+/2318129 if that\u0027s the case.",
+      "parentUuid": "b7f0dd19_f629146d",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1bdcebd_eb3a4b7c",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
