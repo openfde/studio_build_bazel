@@ -34,6 +34,29 @@
       "parentUuid": "e027e9c0_3c610e08",
       "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "401bc25f_fce03739",
+        "filename": "rules/aidl/interface_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-02T22:57:34Z",
+      "side": 1,
+      "message": "nit: since the test rule implementation is pretty much empty, maybe make the test rule name more explicit about what is being tested?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
