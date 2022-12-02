@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0beac8ec_b030b8c5",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-02T20:07:26Z",
+      "side": 1,
+      "message": "Any reason for this change? The old syntax seemed fine as well.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a097af87_88adbd0f",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-02T20:07:26Z",
+      "side": 1,
+      "message": "Is this intentional? We\u0027ll print \"None\" when writing to stdout, which could break parsing of the output.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5cdc9b_e458db62",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-02T20:07:26Z",
+      "side": 1,
+      "message": "Consider adding `type\u003dargparse.FileType(\u0027w\u0027), default\u003d\u0027-\u0027` to have argparse manage the file and whether or not it\u0027s stdout or not.\n\nHowever I haven\u0027t used this before so there may be drawbacks I\u0027m not familiar with.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849ad1a9_78b23b7f",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-02T20:07:26Z",
+      "side": 1,
+      "message": "Consider making write_report return a string of the report file, and writing it out separately. This makes it more consistent with generate_dot_file, and separates the concerns of file writing away from the report code.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
