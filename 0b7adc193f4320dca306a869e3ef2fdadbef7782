@@ -57,6 +57,30 @@
       },
       "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279b6b7a_cbe77625",
+        "filename": "rules/aidl/interface_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-02T23:02:22Z",
+      "side": 1,
+      "message": "I move it to test_common and rename it to something more generic.\n\nPTAL https://android-review.git.corp.google.com/c/platform/build/bazel/+/2324150/9..10",
+      "parentUuid": "401bc25f_fce03739",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
