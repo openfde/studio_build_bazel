@@ -79,6 +79,7 @@ def _ndk_backend_test():
         ndk_config = {
             "enabled": True,
         },
+        unstable = True,
         srcs = ["a/b/Foo.aidl"],
         strip_import_prefix = "a",
         tags = ["manual"],
@@ -118,6 +119,7 @@ def _ndk_config_test():
 
     aidl_interface(
         name = name,
+        unstable = True,
         ndk_config = {
             "enabled": True,
             "min_sdk_version": "30",
