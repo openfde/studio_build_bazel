@@ -16,6 +16,24 @@
       "message": "does this mean derived from `_next_version`? Maybe could say something like `next_version being equal to \"\" means that this is an unstable version and we should use srcs instead`",
       "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094999aa_6ee088da",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-02T22:55:47Z",
+      "side": 1,
+      "message": "Thanks. Done!",
+      "parentUuid": "e027e9c0_3c610e08",
+      "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
