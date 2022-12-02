@@ -16,6 +16,24 @@
       "message": "This message doesn\u0027t read like an Assertion.",
       "revId": "b977b7f4d1f15552794ae505115c76856c2a5332",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "485464d7_3a53abeb",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-02T20:46:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae690d51_11082fee",
+      "revId": "b977b7f4d1f15552794ae505115c76856c2a5332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
