@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c79ab4_96244776",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-02T21:34:25Z",
+      "side": 1,
+      "message": "nit: put this in an else since it\u0027s only possible to be None when versions are non-empty?",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 6
+      },
+      "revId": "833d58c426065cdb3ea46b822ee01fb35c15cba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

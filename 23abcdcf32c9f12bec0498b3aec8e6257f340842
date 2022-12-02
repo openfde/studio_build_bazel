@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd03ad79_4b6f35a9",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-02T21:34:25Z",
+      "side": 1,
+      "message": "can you add a comment about the srcs \u003d\u003d None check here?",
+      "range": {
+        "startLine": 218,
+        "startChar": 7,
+        "endLine": 218,
+        "endChar": 20
+      },
+      "revId": "23abcdcf32c9f12bec0498b3aec8e6257f340842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

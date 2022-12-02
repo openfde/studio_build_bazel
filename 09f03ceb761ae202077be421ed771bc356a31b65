@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c33247e_ba2d1b54",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-02T21:34:25Z",
+      "side": 1,
+      "message": "aren\u0027t versions and unstable [incompatible](https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface.go;l\u003d872;drc\u003d5390d9a42f5e4f99ccb3a84068f554d948cb62b9)? Should this instead be hardcoded to False when versions are used?\n\nCan we also add the erroring for use of versions and unstable together?",
+      "range": {
+        "startLine": 145,
+        "startChar": 47,
+        "endLine": 145,
+        "endChar": 55
+      },
+      "revId": "09f03ceb761ae202077be421ed771bc356a31b65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

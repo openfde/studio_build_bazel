@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6865853_972a1ce8",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-02T21:34:25Z",
+      "side": 1,
+      "message": "can you add unit test cases for these? even if they\u0027re basically just verifying the target exists for now?",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 37
+      },
+      "revId": "401f88abeb467559342477d858f8a87472c8e912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
