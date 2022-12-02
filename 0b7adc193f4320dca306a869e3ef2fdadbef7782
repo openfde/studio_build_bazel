@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e027e9c0_3c610e08",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-02T22:44:31Z",
+      "side": 1,
+      "message": "does this mean derived from `_next_version`? Maybe could say something like `next_version being equal to \"\" means that this is an unstable version and we should use srcs instead`",
+      "revId": "0b7adc193f4320dca306a869e3ef2fdadbef7782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
