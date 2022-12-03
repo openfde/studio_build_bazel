@@ -48,11 +48,19 @@ Action: TypeAlias = Callable[[], None]
 Verify: TypeAlias = Callable[[UserInput], None]
 
 
-def verify_symlink_forest_has_only_symlink_leaves(user_input: UserInput):
+def skip_when_soong_only(func):
+  def wrapper(user_input: UserInput):
+    if user_input.build_type == BuildType.SOONG_ONLY:
+      return
+    return func(user_input)
+
+  return wrapper
+
+
+@skip_when_soong_only
+def verify_symlink_forest_has_only_symlink_leaves(_: UserInput):
   """Verifies that symlink forest has only symlinks or directories but no
   files except for merged BUILD.bazel files"""
-  if user_input.build_type == BuildType.SOONG_ONLY:
-    return
 
   def helper(d: Path):
     for child in os.scandir(d):
@@ -61,11 +69,12 @@ def verify_symlink_forest_has_only_symlink_leaves(user_input: UserInput):
         continue
       if child_path.is_file() and child.name != 'BUILD.bazel':
         # only "merged" BUILD.bazel files expected
-        raise f'{child_path} is an unexpected file'
+        raise AssertionError(f'{child_path} is an unexpected file')
       if child_path.is_dir():
         helper(child_path)
 
   helper(InWorkspace.ws_counterpart(util.get_top_dir()))
+  logging.info('VERIFIED Symlink Forest has no real files except BUILD.bazel')
 
 
 @dataclasses.dataclass(frozen=True)
@@ -112,23 +121,18 @@ class InWorkspace(Enum):
     return util.get_out_dir().joinpath('soong/workspace').joinpath(
         de_src(src_path))
 
-  def verify(self, src_path: Path) -> Verify:
-    ws_path = InWorkspace.ws_counterpart(src_path)
-
-    def under_symlink() -> bool:
-      return any(p for p in ws_path.parents if
-                 p.is_relative_to(util.get_out_dir()) and p.is_symlink())
-
-    def f(user_input: UserInput):
-      if user_input.build_type == BuildType.SOONG_ONLY:
-        return  # ignore
+  def verifier(self, src_path: Path) -> Verify:
+    @skip_when_soong_only
+    def f(_: UserInput):
+      ws_path = InWorkspace.ws_counterpart(src_path)
       if ws_path.is_symlink():
         actual = InWorkspace.SYMLINK
         if not ws_path.exists():
           logging.warning('Dangling symlink %s', ws_path)
       elif not ws_path.exists():
         actual = InWorkspace.OMISSION
-      elif under_symlink():
+      elif any(p for p in ws_path.parents if
+               p.is_relative_to(util.get_out_dir()) and p.is_symlink()):
         actual = InWorkspace.UNDER_SYMLINK
       else:
         actual = InWorkspace.NOT_UNDER_SYMLINK
@@ -136,6 +140,7 @@ class InWorkspace(Enum):
       if self != actual:
         raise AssertionError(
             f'{ws_path} expected {self.name} but got {actual.name}')
+      logging.info(f'VERIFIED {de_src(ws_path)} {self.name}')
 
     return f
 
@@ -204,8 +209,8 @@ def create_delete(file: Path, ws: InWorkspace,
       file.unlink(missing_ok=False)
 
   return CujGroup(de_src(file), [
-      CujStep('create', create, ws.verify(file)),
-      CujStep('delete', delete, InWorkspace.OMISSION.verify(file)),
+      CujStep('create', create, ws.verifier(file)),
+      CujStep('delete', delete, InWorkspace.OMISSION.verifier(file)),
   ])
 
 
@@ -236,16 +241,16 @@ def delete_restore(original: Path, ws: InWorkspace) -> CujGroup:
                      f'OUT dir {util.get_out_dir()}')
 
   def move_to_tempdir_to_mimic_deletion():
-    logging.warning('MOVING %s TO %s', original, copied)
+    logging.warning('MOVING %s TO %s', de_src(original), copied)
     original.rename(copied)
 
   return CujGroup(de_src(original), [
       CujStep('delete',
               move_to_tempdir_to_mimic_deletion,
-              InWorkspace.OMISSION.verify(original)),
+              InWorkspace.OMISSION.verifier(original)),
       CujStep('restore',
               lambda: copied.rename(original),
-              ws.verify(original))
+              ws.verifier(original))
   ])
 
 
@@ -255,6 +260,8 @@ def replace_link_with_dir(p: Path):
   create_file, delete_file, *tail = cd.steps
   assert len(tail) == 0
 
+  # an Android.bp is always a symlink in the workspace and thus its parent
+  # will be a directory in the workspace
   create_dir, delete_dir, *tail = create_delete_bp(
       p.joinpath('Android.bp')).steps
   assert len(tail) == 0
@@ -280,88 +287,120 @@ def _sequence(a: Verify, b: Verify) -> Verify:
   return f
 
 
-def _with_kept_build_file_verifications(
-    template: CujGroup, curated_file: Path, curated_content) -> CujGroup:
-  ws_file = util.get_out_dir().joinpath('soong/workspace').joinpath(
-      curated_file.with_name('BUILD.bazel'))
-
-  def verify_merged(user_input: UserInput):
-    if user_input.build_type == BuildType.SOONG_ONLY:
-      return
-    with open(ws_file, "r") as f:
+def build_file_merger_prover_disprover(
+    ws_build_file: Path, content: str) -> (Verify, Verify):
+  def search() -> bool:
+    with open(ws_build_file, "r") as f:
       for line in f:
-        if line == curated_content:
-          return  # found the line
-      raise AssertionError(f'{curated_file} not merged in {ws_file}')
+        if line == content:
+          return True
+    return False
 
-  def verify_removed(user_input: UserInput):
-    if user_input.build_type == BuildType.SOONG_ONLY:
-      return
-    if not ws_file.exists():
-      return
-    with open(ws_file, "r") as f:
-      for line in f:
-        if line == curated_content:
-          raise AssertionError(f'{curated_file} still merged in {ws_file}')
+  @skip_when_soong_only
+  def prover(_: UserInput):
+    if not search():
+      raise AssertionError(
+          f'{de_src(ws_build_file)} expected to contain {content}')
+    logging.info(f'VERIFIED {de_src(ws_build_file)} contains {content}')
 
+  @skip_when_soong_only
+  def disprover(_: UserInput):
+    if search():
+      raise AssertionError(
+          f'{de_src(ws_build_file)} not expected to contain {content}')
+    logging.info(f'VERIFIED {de_src(ws_build_file)} does not contain {content}')
+
+  return prover, disprover
+
+
+def modify_revert_kept_build_file(build_file: Path) -> CujGroup:
+  content = f'//BOGUS {uuid.uuid4()}\n'
+  step1, step2, *tail = modify_revert(build_file, content).steps
+  assert len(tail) == 0
+  ws_build_file = InWorkspace.ws_counterpart(build_file).with_name(
+    'BUILD.bazel')
+  merge_prover, merge_disprover = build_file_merger_prover_disprover(
+      ws_build_file, content)
+  return CujGroup(de_src(build_file), [
+      CujStep(step1.verb,
+              step1.action,
+              _sequence(step1.verify, merge_prover)),
+      CujStep(step2.verb,
+              step2.action,
+              _sequence(step2.verify, merge_disprover))
+  ])
+
+
+def create_delete_kept_build_file(build_file: Path) -> CujGroup:
+  content = f'//BOGUS {uuid.uuid4()}\n'
+  ws_build_file = InWorkspace.ws_counterpart(build_file)
+  if build_file.with_name('Android.bp').exists():
+    ws_build_file = ws_build_file.with_name('BUILD.bazel')
+    if build_file.name == 'BUILD.bazel':
+      ws = InWorkspace.NOT_UNDER_SYMLINK
+    elif build_file.name == 'BUILD':
+      ws = InWorkspace.SYMLINK
+    else:
+      raise RuntimeError(f'Illegal name for a build file {build_file}')
+  else:
+    ws = InWorkspace.UNDER_SYMLINK
+
+  merge_prover, merge_disprover = build_file_merger_prover_disprover(
+      ws_build_file, content)
+  if not build_file.with_name('Android.bp').exists():
+    merge_disprover = InWorkspace.OMISSION.verifier(build_file)
+
+  step1, step2, *tail = create_delete(build_file, ws, content).steps
+  assert len(tail) == 0
+  return CujGroup(de_src(build_file), [
+      CujStep(step1.verb,
+              step1.action,
+              _sequence(step1.verify, merge_prover)),
+      CujStep(step2.verb,
+              step2.action,
+              _sequence(step2.verify, merge_disprover))
+  ])
+
+
+def _helper_for_unkept_build_file(ws_build_file: Path, content: str,
+    template: CujGroup) -> CujGroup:
+  # if there is an Android.bp file then we should expect
+  # a generated BUILD.bazel that doesn't merge in `content`
   step1, step2, *tail = template.steps
   assert len(tail) == 0
-
-  step1 = CujStep(step1.verb,
-                  step1.action,
-                  _sequence(step1.verify, verify_merged))
-  step2 = CujStep(step2.verb,
-                  step2.action,
-                  _sequence(step2.verify, verify_removed))
-  return CujGroup(template.description, [step1, step2])
-
-
-def modify_revert_kept_build_file(curated_file: Path) -> CujGroup:
-  curated_content = f'//BOGUS {uuid.uuid4()}\n'
-  template = modify_revert(curated_file, curated_content)
-  return _with_kept_build_file_verifications(template,
-                                             curated_file,
-                                             curated_content)
-
-
-def create_delete_kept_build_file(curated_file: Path,
-    ws: InWorkspace) -> CujGroup:
-  curated_content = f'//BOGUS {uuid.uuid4()}\n'
-  template: CujGroup = create_delete(curated_file,
-                                     ws,
-                                     curated_content)
-  return _with_kept_build_file_verifications(template,
-                                             curated_file,
-                                             curated_content)
-
-
-def create_delete_unkept_build_file(buildfile) -> CujGroup:
-  sibling_bp = buildfile.with_name('Android.bp')
-  if sibling_bp.exists():
-    raise AssertionError('for simplicity, try BUILD without sibling Android.bp')
-  create_bp, delete_bp, *tail = create_delete_bp(sibling_bp).steps
-  assert len(tail) == 0
-  curated_content = '//gibberish'
-
-  def create_files():
-    create_bp.action()
-    with open(buildfile, mode="w") as f:
-      f.write(curated_content)
-
-  def verify(user_input: UserInput):
-    if user_input.build_type == BuildType.SOONG_ONLY:
-      return
-    InWorkspace.OMISSION.verify(buildfile)
-    generated = InWorkspace.ws_counterpart(buildfile.with_name('BUILD.bazel'))
-    with open(generated, "r") as f:
-      for line in f:
-        if line == curated_content:
-          raise AssertionError(f'{buildfile} merged in {generated}')
-
-  return CujGroup(de_src(buildfile), [
-      CujStep('create', create_files, _sequence(create_bp.verify, verify)),
-      delete_bp
+  _, merge_disprover = build_file_merger_prover_disprover(
+      ws_build_file, content)
+  return CujGroup(template.description, [
+      CujStep(step1.verb,
+              step1.action,
+              _sequence(step1.verify, merge_disprover)),
+      CujStep(step2.verb,
+              step2.action,
+              _sequence(step2.verify, merge_disprover))
   ])
+
+
+def create_delete_unkept_build_file(build_file) -> CujGroup:
+  content = f'//BOGUS {uuid.uuid4()}\n'
+  template = create_delete(build_file, InWorkspace.OMISSION, content)
+  if not build_file.with_name(
+      'Android.bp').exists() or build_file.name != 'BUILD.bazel':
+    # nothing special to be done
+    return template
+  template = CujGroup(
+      template.description,
+      [CujStep(step.verb, step.action,
+               InWorkspace.SYMLINK.verifier(build_file)) for step in
+       template.steps]
+  )
+  return _helper_for_unkept_build_file(build_file, content, template)
+
+
+def modify_revert_unkept_build_file(build_file: Path) -> CujGroup:
+  content = f'//BOGUS {uuid.uuid4()}\n'
+  return _helper_for_unkept_build_file(
+      InWorkspace.ws_counterpart(build_file).with_name('BUILD.bazel'), content,
+      modify_revert(build_file, content))
 
 
 NON_LEAF = '*/*'
@@ -373,6 +412,36 @@ PKG = ['Android.bp', '!BUILD', '!BUILD.bazel']
 """limiting the candidate to Android.bp file with no sibling bazel files"""
 PKG_FREE = ['!**/Android.bp', '!**/BUILD', '!**/BUILD.bazel']
 """no Android.bp or BUILD or BUILD.bazel file anywhere"""
+
+
+def _kept_build_cujs() -> list[CujGroup]:
+  # Bp2BuildKeepExistingBuildFile(build/bazel) is True(recursive)
+  kept = src('build/bazel')
+  pkg = util.any_dir_under(kept, *PKG)
+  examples = [pkg.joinpath('BUILD'),
+              pkg.joinpath('BUILD.bazel'),
+              kept.joinpath('bogus-kept/BUILD'),
+              kept.joinpath('bogus-kept/BUILD.bazel')]
+
+  return [
+      *[create_delete_kept_build_file(build_file) for build_file in examples],
+      create_delete(pkg.joinpath('BUILD/kept-dir'), InWorkspace.SYMLINK),
+      modify_revert_kept_build_file(util.any_file_under(kept, 'BUILD'))]
+
+
+def _unkept_build_cujs() -> list[CujGroup]:
+  # Bp2BuildKeepExistingBuildFile(bionic) is False(recursive)
+  unkept = src('bionic')
+  pkg = util.any_dir_under(unkept, *PKG)
+  examples = [
+      pkg.joinpath('BUILD'),
+      pkg.joinpath('BUILD.bazel'),
+      unkept.joinpath('bogus-unkept/BUILD'),
+      unkept.joinpath('bogus-unkept/BUILD.bazel')]
+  return [
+      *[create_delete_unkept_build_file(build_file) for build_file in examples],
+      create_delete(pkg.joinpath('BUILD/unkept-dir'), InWorkspace.SYMLINK),
+      modify_revert_unkept_build_file(util.any_file_under(unkept, 'BUILD'))]
 
 
 @functools.cache
@@ -391,47 +460,13 @@ def get_cujgroups() -> list[CujGroup]:
        package free: {de_src(pkg_free)} has {f_why} but no Android.bp anywhere
   leaf package free: {de_src(leaf_pkg_free)} has neither Android.bp nor sub-dirs
   '''))
+
   android_bp_cujs = [
       modify_revert(src('Android.bp')),
-
       *[create_delete_bp(d.joinpath('Android.bp')) for d in
         [ancestor, pkg_free, leaf_pkg_free]]
   ]
-  bazel_file_cujs = [
-      # needs ShouldKeepExistingBuildFileForDir(pkg_free) = false
-      *[create_delete(d.joinpath('BUILD.bazel'), InWorkspace.OMISSION) for d in
-        [ancestor,
-         pkg_free,
-         leaf_pkg_free
-         ]],
-      # for pkg and leaf_pkg, BUILD.bazel will be created
-      # but BUILD will be either merged or ignored
-      create_delete(pkg.joinpath('BUILD'), InWorkspace.OMISSION),
 
-      *[create_delete(d.joinpath('BUILD/bogus-under-build-dir.txt'),
-                      InWorkspace.UNDER_SYMLINK) for
-        d in [pkg, ancestor, pkg_free, leaf_pkg_free]],
-
-      # external/guava Bp2BuildKeepExistingBuildFile set True(recursive)
-      create_delete_kept_build_file(
-          util.any_dir_under(src('external/guava'),
-                             '!Android.bp', '!BUILD', '!BUILD.bazel')
-            .joinpath('BUILD'),
-          InWorkspace.SYMLINK),
-      create_delete_kept_build_file(
-          util.any_dir_under(src('external/guava'), 'Android.bp',
-                             '!BUILD.bazel')
-            .joinpath('BUILD.bazel'),
-          InWorkspace.NOT_UNDER_SYMLINK),
-      create_delete_kept_build_file(
-          src('external/guava/bogus/BUILD'),
-          InWorkspace.UNDER_SYMLINK),
-      modify_revert_kept_build_file(
-          util.any_file_under(src('external/guava'), 'BUILD')),
-      # bionic doesn't have Bp2BuildKeepExistingBuildFile set True
-      create_delete_unkept_build_file(src('bionic/bogus-unkept/BUILD')),
-      modify_revert(util.any_file_under(src('bionic'), 'BUILD'))
-  ]
   mixed_build_launch_cujs = [
       modify_revert(src('bionic/libc/tzcode/asctime.c')),
       modify_revert(src('bionic/libc/stdio/stdio.cpp')),
@@ -439,11 +474,10 @@ def get_cujgroups() -> list[CujGroup]:
       modify_revert(src('frameworks/base/core/java/android/view/View.java')),
   ]
   unreferenced_file_cujs = [
-      *[create_delete(d.joinpath('unreferenced.txt'), InWorkspace.SYMLINK) for
-        d in [ancestor, pkg]],
+      *[create_delete(d.joinpath('unreferenced.txt'), InWorkspace.SYMLINK)
+        for d in [ancestor, pkg]],
       *[create_delete(d.joinpath('unreferenced.txt'), InWorkspace.UNDER_SYMLINK)
-        for d
-        in [pkg_free, leaf_pkg_free]]
+        for d in [pkg_free, leaf_pkg_free]]
   ]
   return [
       CujGroup('', [CujStep('no change', lambda: None)]),
@@ -459,7 +493,8 @@ def get_cujgroups() -> list[CujGroup]:
       *unreferenced_file_cujs,
       *mixed_build_launch_cujs,
       *android_bp_cujs,
-      *bazel_file_cujs,
+      *_unkept_build_cujs(),
+      *_kept_build_cujs(),
       replace_link_with_dir(pkg.joinpath('bogus.txt')),
       # TODO(usta): add a dangling symlink
   ]
