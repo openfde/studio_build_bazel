@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67c61fd6_2a44f46e",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-05T12:15:25Z",
+      "side": 1,
+      "message": "I figured it out: in `tradefed_test.bzl`, in each of the tests, you\u0027re incorrectly returning the name of the tradefed_deviceless_test to the top level test suite, instead of tradefed_config_generation_test target names.\n\nThe returns should be `return name + \"_test\"` instead of `return name`. If you do that then there\u0027s no need for this `RUNFILES_ONLY` variable.",
+      "parentUuid": "4157b77c_44c9c47a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2beab12_64ee9b00",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 4
