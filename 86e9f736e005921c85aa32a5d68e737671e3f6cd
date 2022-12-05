@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4157b77c_44c9c47a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-05T06:52:58Z",
+      "side": 1,
+      "message": "I was seeing it start up tradefed in the bazel tests with:\n```\nb test //build/bazel/rules/... --cache_test_results\u003dfalse\n```\n\nGuessing this is due to specifying the script as the executable in DefaultInfo\n```\nreturn [DefaultInfo(\n        executable \u003d script,\n        runfiles \u003d runfiles,\n    )]\n```\n\nI renamed this attribute to runfiles_only and added a description that it is for bazel rule tests.  I think this should be fine for now since the bzl rule tests are just making sure runtime files are generated.\n\nInvoking tradefed fails due to a need for a device to be attached attached and there are no tests to run.",
+      "parentUuid": "c1357833_cbed5725",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "86e9f736e005921c85aa32a5d68e737671e3f6cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2beab12_64ee9b00",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 4
