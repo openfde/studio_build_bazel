@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f67e79b_538b8ed0",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-05T04:52:06Z",
+      "side": 1,
+      "message": "Yup - We can have them all be separate tests.\nI\u0027ll update to single file.",
+      "parentUuid": "8ac62543_bc4a7efe",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "66915fd1e7d96ea289cccb14348048c10b1e2269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1bdcebd_eb3a4b7c",
