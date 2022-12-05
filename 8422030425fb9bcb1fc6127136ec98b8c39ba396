@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764813aa_8a3b8547",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-05T21:25:10Z",
+      "side": 1,
+      "message": "I would prefer to leave the tests as is, especially as it allows us to get test coverage for multiple oses/arches by running on a single architecture rather than needing to run Starlark tests on each architecture.\n\nI would expect that for an individual rule and its tests this would still be clear, unless the rule itself is supporting a multiproduct transition.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "8422030425fb9bcb1fc6127136ec98b8c39ba396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
