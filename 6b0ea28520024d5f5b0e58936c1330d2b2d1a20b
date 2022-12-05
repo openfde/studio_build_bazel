@@ -22,6 +22,98 @@
       },
       "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde90e82_54ee0a75",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-05T12:26:06Z",
+      "side": 1,
+      "message": "Fail explicitly and fast by enforcing either specifying test_config or template_configs/template_test_config, but not both together.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5395ef_9df9528e",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-05T12:26:06Z",
+      "side": 1,
+      "message": "Combine into a single merge call?",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 68
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce2f7fc_8a372d88",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-05T12:26:06Z",
+      "side": 1,
+      "message": "nit: use True",
+      "range": {
+        "startLine": 132,
+        "startChar": 38,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df4eec1_2301432c",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-05T12:26:06Z",
+      "side": 1,
+      "message": "Can we reuse or share the one at tools/asuite/atest/bazel/resources/rules/tradefed_test.sh.template?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
