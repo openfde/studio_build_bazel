@@ -51,6 +51,24 @@
       "parentUuid": "5c667a3f_13c7f51a",
       "revId": "b58f735d66d6f8b949ad021ab59d2d67337f4944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0491ff6_4ef0a7fb",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-06T16:59:53Z",
+      "side": 1,
+      "message": "For some reason I was thinking it was different when I was working on this last week. But I think, yes, it is equivalent. I may have been conflating the result of using this tag with the result of using the `is_external` property that I added to the `ApexDepInfo` provider.\n\nAnyways, did the testing that I did before, and found that just\n```\nplatform_available \u003d (\n        \"//apex_available:platform\" in apex_available_tags or\n        len(apex_available_tags) \u003d\u003d 0\n)\n```\nis sufficient.",
+      "parentUuid": "edc56a98_d0c3f52e",
+      "revId": "b58f735d66d6f8b949ad021ab59d2d67337f4944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
