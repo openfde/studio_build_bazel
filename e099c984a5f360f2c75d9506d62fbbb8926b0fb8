@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af17a5f_8fdf5594",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:48:16Z",
+      "side": 1,
+      "message": "I think I initially made it to ease writing unit tests that validate the output but kept it because my output file often gets polluted with the output of calls to Soong, etc, and this would ensure the out file only has the expected data.\n\nThe old syntax will still work, if `--out-file` is not specified, it will write to stdout.",
+      "parentUuid": "0beac8ec_b030b8c5",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a097af87_88adbd0f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-02T20:07:26Z",
       "side": 1,
       "message": "Is this intentional? We\u0027ll print \"None\" when writing to stdout, which could break parsing of the output.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0916b3a_76b6d4fa",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a097af87_88adbd0f",
       "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e137019f_37cae2cb",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5cdc9b_e458db62",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "849ad1a9_78b23b7f",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-12-02T20:07:26Z",
       "side": 1,
       "message": "Consider making write_report return a string of the report file, and writing it out separately. This makes it more consistent with generate_dot_file, and separates the concerns of file writing away from the report code.",
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a039f5ab_18abf77c",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:48:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849ad1a9_78b23b7f",
       "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
