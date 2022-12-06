@@ -16,6 +16,24 @@
       "message": "Could you add a test somewhere for this? Given that we can\u0027t quite create mock product_vars right now for analysis test, this could be an integration test, e.g. in build/soong/tests, bp2build.sh, or somewhere else appropriate.",
       "revId": "11c86774b230b8e241d352f989ab5bbf416e1a58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fffb36b_cbd49ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-06T04:55:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fc9e0f_61ec887c",
+      "revId": "11c86774b230b8e241d352f989ab5bbf416e1a58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
