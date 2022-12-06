@@ -22,6 +22,30 @@
       },
       "revId": "def76acc9bef7417e207cdb87b22cdb5670e32bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0ae5ae_af68cc42",
+        "filename": "rules/cc/stl_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-06T22:20:31Z",
+      "side": 1,
+      "message": "Reintroduced windows_for_testing and darwin_for_testing platforms for these.",
+      "parentUuid": "33b94d3f_221cee35",
+      "range": {
+        "startLine": 293,
+        "startChar": 7,
+        "endLine": 293,
+        "endChar": 72
+      },
+      "revId": "def76acc9bef7417e207cdb87b22cdb5670e32bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

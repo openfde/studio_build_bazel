@@ -22,6 +22,30 @@
       },
       "revId": "8422030425fb9bcb1fc6127136ec98b8c39ba396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7361c5_d40456e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-06T22:20:31Z",
+      "side": 1,
+      "message": "We do already run the tests for [each architecture and host/device.](https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d39;drc\u003d1d03e550fff3bfd37d43af5971213d947dc9aeda)\n\nFor more rationale/explanation on why I\u0027m doing this, is because targets like `@//build/bazel/platforms:linux_x86` or `android_arm` will no longer exist after aosp/2315766, instead you\u0027ll have to specify the exact product you want. I could change these tests to specify a particular product if that would be better?",
+      "parentUuid": "764813aa_8a3b8547",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "8422030425fb9bcb1fc6127136ec98b8c39ba396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
