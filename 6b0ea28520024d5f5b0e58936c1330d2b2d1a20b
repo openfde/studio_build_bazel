@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da64ebca_2386c088",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f336215_728283f9",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde90e82_54ee0a75",
