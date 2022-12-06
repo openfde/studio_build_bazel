@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5c7022_1fb872ae",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-06T17:45:12Z",
+      "side": 1,
+      "message": "Using `type\u003dargparser.FileType` opens the file for you, and `args.out_file` is the opened file object. So this could be `args.out_file.write(dot_file)`",
+      "revId": "19195de6d63f0a74e0dfc36d11d0d8b13052ed02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
