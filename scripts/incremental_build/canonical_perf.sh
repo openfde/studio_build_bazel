@@ -74,14 +74,17 @@ function run()
 
   clean_tree
 
-  # Clean full build
-  build --ignore-repo-diff --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
-    -c 0 -- droid
-
-  for _ in {1..5}
+  # Clean full build, followed by 3 more builds
+  for _ in {1..4}
   do
     build --ignore-repo-diff --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
-      -c 0 'create bionic/unreferenced.txt' 'modify Android.bp' -- droid
+      -c 0 -- droid
+  done
+
+  for _ in {1..3}
+  do
+    build --ignore-repo-diff --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
+      -c 'create bionic/unreferenced.txt' 'modify Android.bp' -- droid
 
     build --ignore-repo-diff --log-dir="$log_dir" ${bazel_mode:+"$bazel_mode"} \
       -c 'modify bionic/.*/stdio.cpp' -- libc
