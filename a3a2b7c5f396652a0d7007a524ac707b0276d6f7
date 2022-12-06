@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acf8f44_3037c076",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-06T16:09:25Z",
+      "side": 1,
+      "message": "for better or worse, only \"stabilized\" timings have been reported in go/roboleaf-launch, i.e. if one were to add a no-change build in the following loop instead, it will actually be a more representative data IMO (e.g. compare 8minutes to 23s for goog/master builds for instance)",
+      "revId": "a3a2b7c5f396652a0d7007a524ac707b0276d6f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
