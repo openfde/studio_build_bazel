@@ -27,6 +27,8 @@ def _get_clang_cmd_output(ctx):
     copts.extend(ctx.attr.copts)
     if ctx.attr.btf:
         copts.append("-g")
+        if not ctx.attr.is_darwin:
+            copts.append("-fdebug-prefix-map=/proc/self/cwd=")
 
     includes = [
         "frameworks/libs/net/common/native/bpf_headers/include/bpf",
@@ -137,6 +139,10 @@ bpf = rule(
         "btf": attr.bool(
             default = True,
             doc = "if set to true, generate BTF debug info for maps & programs",
+        ),
+        "is_darwin": attr.bool(
+            default = False,
+            doc = "whether host machine OS is MacOS",
         ),
         "_strip": attr.label(
             cfg = "exec",
