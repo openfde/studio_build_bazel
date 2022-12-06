@@ -33,6 +33,24 @@
       "message": "I made a comment on this in the other CL in this topic. Not sure if this is the best direction to go.",
       "revId": "b58f735d66d6f8b949ad021ab59d2d67337f4944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc56a98_d0c3f52e",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-06T07:00:27Z",
+      "side": 1,
+      "message": "As mentioned in chat, is this equivalent to the case where apex_available_tags is empty or if it _only_ has //apex_available:platform in the tags?",
+      "parentUuid": "5c667a3f_13c7f51a",
+      "revId": "b58f735d66d6f8b949ad021ab59d2d67337f4944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
