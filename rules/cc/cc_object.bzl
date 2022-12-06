@@ -207,6 +207,7 @@ def cc_object(
         srcs = [],
         srcs_as = [],
         deps = [],
+        implementation_deps = [],
         native_bridge_supported = False,  # TODO: not supported yet.
         stl = "",
         system_dynamic_deps = None,
@@ -230,7 +231,7 @@ def cc_object(
         linkopts = linkopts,
         srcs = srcs + srcs_as,
         deps = deps,
-        includes_deps = stl_info.static_deps + stl_info.shared_deps + system_dynamic_deps,
+        includes_deps = stl_info.static_deps + stl_info.shared_deps + system_dynamic_deps + implementation_deps,
         sdk_version = sdk_version,
         min_sdk_version = min_sdk_version,
         **kwargs
