@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7460c965_d0558977",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f90e954_182f7d62",
+      "revId": "cb9a63b4c0f90c83d9d69bf17a6d4709751b7c40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "293a9958_1f82649f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-02T20:18:52Z",
       "side": 1,
       "message": "Will this make all the modules show as red in the graph? Could we show the converted modules in green?",
+      "revId": "cb9a63b4c0f90c83d9d69bf17a6d4709751b7c40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb896082_be3557bb",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T14:53:54Z",
+      "side": 1,
+      "message": "Good idea, made them blue instead due to red/green colorblindness.",
+      "parentUuid": "293a9958_1f82649f",
       "revId": "cb9a63b4c0f90c83d9d69bf17a6d4709751b7c40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
