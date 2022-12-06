@@ -16,6 +16,24 @@
       "message": "for better or worse, only \"stabilized\" timings have been reported in go/roboleaf-launch, i.e. if one were to add a no-change build in the following loop instead, it will actually be a more representative data IMO (e.g. compare 8minutes to 23s for goog/master builds for instance)",
       "revId": "a3a2b7c5f396652a0d7007a524ac707b0276d6f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb56f0c1_85bfa5c7",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-12-06T17:54:52Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make sense to do more iterations of each test individually, rather than loop through them all in sequence?  The likelihood of them interfering with each other seems higher.  Also, doesn\u0027t incremental_build.py already have a flag for that?",
+      "parentUuid": "0acf8f44_3037c076",
+      "revId": "a3a2b7c5f396652a0d7007a524ac707b0276d6f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
