@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30b48d9_e085940b",
+        "filename": "rules/bpf/bpf.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-06T17:54:32Z",
+      "side": 1,
+      "message": "the typical way to do this on Bazel would be via toolchains\n\nAs mentioned in chat, you can define a [feature](https://bazel.build/docs/cc-toolchain-config-reference#features) in the [cc toolchain](https://cs.android.com/android/platform/superproject/+/master:prebuilts/clang/host/linux-x86/cc_toolchain_features.bzl) that adds this flag for non-darwin oses and does nothing for darwin -- this would likely be universally useful given that this is added to [global flags](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/config/global.go;l\u003d336;drc\u003dc6bea2d26ee71bb079be1111a6d25f5f4cfaf87f) in Soong. Currently we only have checks for the target OS, but it should be straightforward to change the toolchain to also provide information about the execution compatible OS as well.\n\nOther alternatives would be:\n* to file a bug to address darwin later as there will be widespread work to make darwin build.\n* to define [toolchains](https://bazel.build/extending/toolchains) and specify the flag only for the toolchain with `exec_compatible_with` of linux.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 10
+      },
+      "revId": "63562db6f49209773f3691d7296def7bd33da520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
