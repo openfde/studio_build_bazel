@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7354402_387b61e3",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-06T18:00:46Z",
+      "side": 1,
+      "message": "Again this is confusing because it makes it seem like everything is unconverted. Could we maybe add a field to ReportInfo for converted ModuleInfos, potentially replacing the existing converted field?",
+      "revId": "ed68f7d3ff30ebaaf08a3f1de62305604f30be68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
