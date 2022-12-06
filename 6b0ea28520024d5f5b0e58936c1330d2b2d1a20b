@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f336215_728283f9",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:53:40Z",
+      "side": 1,
+      "message": "good catch BUILD file was missed.\nNew CL https://android-review.git.corp.google.com/c/platform/prebuilts/runtime/+/2329614\n\nAlready added to allowlist and presubmit (it passed?)\nhttps://android-review.git.corp.google.com/c/platform/build/soong/+/2309887\nhttps://android-review.git.corp.google.com/c/platform/build/bazel/+/2320430",
+      "parentUuid": "13d109e4_8f3a10f8",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dde90e82_54ee0a75",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-05T12:26:06Z",
       "side": 1,
       "message": "Fail explicitly and fast by enforcing either specifying test_config or template_configs/template_test_config, but not both together.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 0
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be2ee7f_1b68b558",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde90e82_54ee0a75",
       "range": {
         "startLine": 69,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc12ab2_f8d0ed8d",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd5395ef_9df9528e",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 68
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dce2f7fc_8a372d88",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "261607c7_4a9fbafb",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce2f7fc_8a372d88",
+      "range": {
+        "startLine": 132,
+        "startChar": 38,
+        "endLine": 132,
+        "endChar": 39
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4df4eec1_2301432c",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-12-05T12:26:06Z",
       "side": 1,
       "message": "Can we reuse or share the one at tools/asuite/atest/bazel/resources/rules/tradefed_test.sh.template?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 11
+      },
+      "revId": "6b0ea28520024d5f5b0e58936c1330d2b2d1a20b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7795cc7e_15d30a39",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-06T17:53:40Z",
+      "side": 1,
+      "message": "in the works pending updating atest rules to work in bp2build library.\nhttps://android-review.git.corp.google.com/c/platform/tools/asuite/+/2310864",
+      "parentUuid": "4df4eec1_2301432c",
       "range": {
         "startLine": 1,
         "startChar": 0,
