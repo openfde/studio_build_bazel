@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60136f95_0ae22871",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T06:47:11Z",
+      "side": 1,
+      "message": "nit: \"..were provided, please only use one of them\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 61,
+        "endLine": 67,
+        "endChar": 69
+      },
+      "revId": "22d9f1d7d2dac1b57c9423bf8150c1ab9e0aaece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
