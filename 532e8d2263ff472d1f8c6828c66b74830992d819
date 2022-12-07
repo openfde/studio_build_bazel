@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e86b14_d70d2efe",
+        "filename": "rules/gensrcs_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T08:16:39Z",
+      "side": 0,
+      "message": "Since we have darwin_for_testing now, can we revert the changes to this test?",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 6
+      },
+      "revId": "532e8d2263ff472d1f8c6828c66b74830992d819",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
