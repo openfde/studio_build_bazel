@@ -186,6 +186,24 @@
       "parentUuid": "8fb45698_9c2a6c3c",
       "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f166d0_d399866b",
+        "filename": "rules/common.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T22:37:15Z",
+      "side": 1,
+      "message": "You can make keyword-only arguments by adding `*,` before them, ex: `def get_dep_targets(ctx, *, predicate \u003d lambda _: True, skipped_attributes \u003d []):`",
+      "parentUuid": "b0e0a0c2_46ee2d01",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

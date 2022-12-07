@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b3075f_01c6135f",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T22:37:15Z",
+      "side": 1,
+      "message": "nit: This can be `if disallowed_deps:`",
+      "revId": "1341eaebcc83040efc16cd0b12eb2df4c27ea1e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
