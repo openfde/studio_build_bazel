@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000033835794",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2311011?revision\u003d14",
+      "fixSuggestions": [
+        {
+          "fixId": "acdcd411_e5eb472c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/apex_deps_validation.bzl",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "                min_sdk_version \u003d min_sdk_version,\n            ),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "19c9d6d8_500e8948",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-12-07T17:15:20Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/apex_deps_validation.bzl` to format the file, or apply the suggested fix.",
+      "revId": "badae73b718c54d711c0dfd8f53c4638858c780c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
