@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1902632_37c0e4c9",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714fcef9_1090cd46",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 106
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cb51be9_5699cc05",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "Can you add a comment on why certain deps are being excluded?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01289f4_da4b7bbb",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cb51be9_5699cc05",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46db6383_31b66964",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Yep, this was leftover from debugging. Thanks for the catch!",
+      "parentUuid": "a7b9b2d2_7ff8e9d0",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 95
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96dcdeff_43852de6",
@@ -123,6 +195,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "can you elaborate on why this is significant?",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2d44c8_d1264b53",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96dcdeff_43852de6",
       "range": {
         "startLine": 102,
         "startChar": 31,
@@ -156,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b6b5d9_b6492f75",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befa6d1e_c879f04f",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3c4b77_bad5c3ed",
@@ -169,6 +289,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "Write the doc?",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 12
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668605a1_27128a48",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3c4b77_bad5c3ed",
       "range": {
         "startLine": 126,
         "startChar": 10,
@@ -202,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d24456_846363a7",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "I was sorting this before when I had many more items in this list to make sure that composite suffixes like `__internal_root_cpp` were removed before a suffix like `_cpp`. This isn\u0027t needed anymore, so I just removed the sorting.",
+      "parentUuid": "2691b8fc_fc9a3a9a",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 77
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a0113f_07639c2d",
@@ -215,6 +383,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "use .removesuffix\n\nhttps://bazel.build/rules/lib/string#removesuffix",
+      "range": {
+        "startLine": 149,
+        "startChar": 19,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2098b059_a977b5a1",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a0113f_07639c2d",
       "range": {
         "startLine": 149,
         "startChar": 19,
@@ -248,6 +440,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a11b3c3_8b7503cb",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83232d4_92d25c6e",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "604e2de4_d11d1c20",
@@ -261,6 +477,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "Am I reading correct that the min sdk version metadata is not being checked?",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 62
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b48abc_dfe7053c",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Yes that was correct. I was mistaken thinking that min_sdk_version wasn\u0027t supported yet in Bazel cc rules (apparently that is just for Java rules). Updated to support this now.",
+      "parentUuid": "604e2de4_d11d1c20",
       "range": {
         "startLine": 163,
         "startChar": 38,
@@ -294,6 +534,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11ba846_223892d9",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd7427e_40dba10f",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e94b06_c7559c45",
@@ -307,6 +571,30 @@
       "writtenOn": "2022-12-07T12:00:03Z",
       "side": 1,
       "message": "use string#format with named keys to make this more readable: https://bazel.build/rules/lib/string#format",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5f4d58_0153239d",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T17:16:30Z",
+      "side": 1,
+      "message": "Done thanks. I tried this originally, and ran into\n```\nError in format: Missing argument \u0027print $1\u0027\n```\nand didn\u0027t look into what it was complaining about (escaping the brackets).",
+      "parentUuid": "17e94b06_c7559c45",
       "range": {
         "startLine": 171,
         "startChar": 8,
