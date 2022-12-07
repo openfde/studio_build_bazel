@@ -1,7 +1,7 @@
 """Parallels variable.go to provide variables and create a platform based on converted config."""
 
 load("//build/bazel/product_variables:constants.bzl", "constants")
-load("//prebuilts/clang/host/linux-x86:cc_toolchain_constants.bzl", "variant_name")
+load("//prebuilts/clang/host/linux-x86:cc_toolchain_constants.bzl", get_variant_name = "variant_name")
 load("//build/bazel/platforms/arch/variants:constants.bzl", _arch_constants = "constants")
 
 def _product_variables_providing_rule_impl(ctx):
@@ -102,7 +102,7 @@ def product_variable_config(name, product_config_vars):
         arch = arch_configs[0]
         native.alias(
             name = name,
-            actual = "{os}_{arch}{variant}".format(os = "android", arch = arch.arch, variant = _variant_name(arch.arch, arch.arch_variant, arch.cpu_variant)),
+            actual = "{os}_{arch}{variant}".format(os = "android", arch = arch.arch, variant = variant_name(arch.arch, arch.arch_variant, arch.cpu_variant)),
         )
 
     native.platform(
@@ -118,7 +118,7 @@ def product_variable_config(name, product_config_vars):
 def _is_variant_default(arch, variant):
     return variant == None or variant in (arch, "generic")
 
-def _variant_name(arch, arch_variant, cpu_variant):
+def variant_name(arch, arch_variant, cpu_variant):
     if _is_variant_default(arch, arch_variant):
         arch_variant = ""
     if _is_variant_default(arch, cpu_variant):
@@ -127,7 +127,7 @@ def _variant_name(arch, arch_variant, cpu_variant):
         arch_variant = arch_variant,
         cpu_variant = cpu_variant,
     )
-    return variant_name(variant)
+    return get_variant_name(variant)
 
 def _soong_arch_config_to_struct(soong_arch_config):
     return struct(

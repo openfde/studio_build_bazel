@@ -31,6 +31,8 @@ limitations under the License.
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex.go;l=948-962;drc=539d41b686758eeb86236c0e0dcf75478acb77f3
 
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+load("//build/bazel/platforms:product_variables/product_platform.bzl", "variant_name")
 load("//build/bazel/rules/cc:cc_library_common.bzl", "parse_apex_sdk_version")
 
 def _create_apex_configuration(attr, additional = {}):
@@ -68,28 +70,18 @@ def _impl_shared_lib_transition_32(settings, attr):
     direct_deps = [str(dep) for dep in attr.native_shared_libs_32]
     direct_deps += [str(dep) for dep in attr.binaries]
 
-    # TODO: We need to check if this is a x86 or arm arch then only set one platform
-    # instead of this 1:2 split to avoid performance hit.
-    return {
-        "x86": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-        "arm": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-    }
-
-SHARED_LIB_TRANSITION_BUILD_SETTINGS = APEX_TRANSITION_BUILD_SETTINGS + [
-    "//build/bazel/rules/apex:apex_direct_deps",
-    "//command_line_option:platforms",
-]
+    return _create_apex_configuration(attr, {
+        "//command_line_option:platforms": _get_platform_for_shared_lib_transition_32(),
+        "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
+    })
 
 shared_lib_transition_32 = transition(
     implementation = _impl_shared_lib_transition_32,
     inputs = [],
-    outputs = SHARED_LIB_TRANSITION_BUILD_SETTINGS,
+    outputs = APEX_TRANSITION_BUILD_SETTINGS + [
+        "//build/bazel/rules/apex:apex_direct_deps",
+        "//command_line_option:platforms",
+    ],
 )
 
 def _impl_shared_lib_transition_64(settings, attr):
@@ -99,21 +91,30 @@ def _impl_shared_lib_transition_64(settings, attr):
     direct_deps = [str(dep) for dep in attr.native_shared_libs_64]
     direct_deps += [str(dep) for dep in attr.binaries]
 
-    # TODO: We need to check if this is a x86 or arm arch then only set one platform
-    # instead of this 1:2 split to avoid performance hit.
-    return {
-        "x86_64": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86_64",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-        "arm64": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm64",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-    }
+    return _create_apex_configuration(attr, {
+        "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
+    })
 
 shared_lib_transition_64 = transition(
     implementation = _impl_shared_lib_transition_64,
     inputs = [],
-    outputs = SHARED_LIB_TRANSITION_BUILD_SETTINGS,
+    outputs = APEX_TRANSITION_BUILD_SETTINGS + [
+        "//build/bazel/rules/apex:apex_direct_deps",
+    ],
 )
+
+def _get_platform_for_shared_lib_transition_32():
+    device_arch = product_vars.get("DeviceArch")
+    device_secondary_arch = product_vars.get("DeviceSecondaryArch")
+    device_secondary_arch_variant = product_vars.get("DeviceSecondaryArchVariant")
+    device_secondary_cpu_variant = product_vars.get("DeviceSecondaryCpuVariant")
+
+    platform = "android_target"
+    if device_arch in ("arm64", "x86_64") and not device_secondary_arch == "":
+        platform = "{os}_{arch}{variant}".format(
+            os = "android",
+            arch = device_secondary_arch,
+            variant = variant_name(device_secondary_arch, device_secondary_arch_variant, device_secondary_cpu_variant),
+        )
+
+    return "//build/bazel/platforms:" + platform
