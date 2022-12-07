@@ -16,6 +16,24 @@
       "message": "Did you mean to commit these into this go.mod change or the parent change?",
       "revId": "59da16c24dcf20e6f64e729d618edc32a779161f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0a726b_80e31b51",
+        "filename": "scripts/mkmodules_diff.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-12-07T07:01:29Z",
+      "side": 1,
+      "message": "Oops, forgot to commit them to the parent change. However, now this change is appropriate, too, it anyways updates this script (because it builds mkcompare from the repo root directory).",
+      "parentUuid": "2006828a_6a101b0a",
+      "revId": "59da16c24dcf20e6f64e729d618edc32a779161f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
