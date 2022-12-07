@@ -16,6 +16,24 @@
       "message": "nit: This can be `if disallowed_deps:`",
       "revId": "1341eaebcc83040efc16cd0b12eb2df4c27ea1e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e818207_bc005119",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b3075f_01c6135f",
+      "revId": "1341eaebcc83040efc16cd0b12eb2df4c27ea1e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
