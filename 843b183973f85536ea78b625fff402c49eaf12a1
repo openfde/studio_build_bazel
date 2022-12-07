@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4009e7_e365c3a7",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "Nit: 2022",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eef0e0_669a4df4",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "Because this is only ever set to `None`, I think it would be clearer if this was a boolean variable named `include_direct_deps` or something.",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed643d42_437d8f61",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "If I understand this correctly, the only thing stopping this from being an analysis time check is that the `allowed_deps.txt` file needs to be read.\n\nCould we make an `allowed_deps.bzl` file and change `update-apex-allowed-deps.sh` to update both the .bzl file and the .txt file so that we can load the .bzl file at analysis time and do this check? Or just replace it with a bzl file and update soong to read the bzl file instead of a txt file?",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e3e1c6_898cf0c9",
+        "filename": "rules/common.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "Add the copyright notice.",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb45698_9c2a6c3c",
+        "filename": "rules/common.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "Consider making predicate optional and making predicate and skipped_attributes keyword-only targets.",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

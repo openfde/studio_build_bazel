@@ -419,6 +419,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d96694f4_17de959a",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:59:58Z",
+      "side": 1,
+      "message": "You can also remove the `if name.endswith(suffix)` now.",
+      "parentUuid": "2098b059_a977b5a1",
+      "range": {
+        "startLine": 149,
+        "startChar": 19,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b83232d4_92d25c6e",
         "filename": "rules/apex/apex_deps_validation.bzl",
         "patchSetId": 13
