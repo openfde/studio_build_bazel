@@ -51,9 +51,6 @@ def _create_sdk_version_number_map():
 sdk_version_numbers = select(_create_sdk_version_number_map())
 
 def android_apex_sdk_version_opt(version):
-    if version == "apex_inherit":
-        return sdk_version_numbers
-
     return select({
         "//conditions:default": [_APEX_MIN_SDK_VERSION_FLAG + parse_apex_sdk_version(version)],
     })
