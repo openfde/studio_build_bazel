@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000033836787",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2333023?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b261bded_df583cef",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/cc.bzl",
+              "range": {
+                "startLine": 61,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    },\n"
+            },
+            {
+              "path": "rules/apex/cc.bzl",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "                    fail(\n                        \"found more than one sdk_version feature on {target}; features \u003d {features}\",\n                        target \u003d ctx.label,\n                        features \u003d ctx.attr.rule.features,\n"
+            },
+            {
+              "path": "rules/apex/cc.bzl",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "             (ctx.attr._apex_name[BuildSettingInfo].value, min_sdk_version, version))\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5db933bb_b43f1c57",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-12-07T17:34:37Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/cc.bzl` to format the file, or apply the suggested fix.",
+      "revId": "3bfc50c13cb5bf10e8e0d26305338659c1f91af0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
