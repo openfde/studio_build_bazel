@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759ff9d2_11034508",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-07T18:05:14Z",
+      "side": 1,
+      "message": "so that I can view all rebuilds as such:\n```\n$ ./build/bazel/scripts/incremental_build/pretty.py ../joeDec7/summary.csv --include-rebuilds\ncuj                                           build command  soong_only     mixed_prod     mixed_staging\n---                                           -------------  ----------     ----------     -------------\nCLEAN no change                               m nothing          4:38           4:59           4:53\nrebuild after no change                       m nothing            19[N\u003d2]        19[N\u003d2]        19[N\u003d2]\nno change                                     m nothing            18             18             18\ncreate bionic/unreferenced.txt                m nothing            18             19             19\n```",
+      "revId": "f18872ce24b06519e789850a3f96825207d87821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
