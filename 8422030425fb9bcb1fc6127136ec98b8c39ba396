@@ -70,6 +70,30 @@
       },
       "revId": "8422030425fb9bcb1fc6127136ec98b8c39ba396",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaf62e5_0bfc6960",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-07T18:23:09Z",
+      "side": 1,
+      "message": "```\nI\u0027m wondering if we\u0027ll eventually need //b/b/platforms:\u003cproduct\u003e_windows_host and //b/b/platforms:\u003cproduct\u003e_darwin_host though, given that product variables don\u0027t just affect the android target.\n```\nI do have those in aosp/2315766.",
+      "parentUuid": "784a00ae_adb59963",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "8422030425fb9bcb1fc6127136ec98b8c39ba396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
