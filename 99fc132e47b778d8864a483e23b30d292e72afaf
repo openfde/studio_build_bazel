@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000033850688",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2311011?revision\u003d17",
+      "fixSuggestions": [
+        {
+          "fixId": "f0ebdd77_7e832052",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/apex_test.bzl",
+              "range": {
+                "startLine": 1708,
+                "startChar": 0,
+                "endLine": 1709,
+                "endChar": 0
+              },
+              "replacement": "    validation_marker \u003d validate_apex_deps(ctx, depset(transitive \u003d deps), ctx.file.allowed_deps_manifest)\n"
+            },
+            {
+              "path": "rules/apex/apex_test.bzl",
+              "range": {
+                "startLine": 1710,
+                "startChar": 0,
+                "endLine": 1711,
+                "endChar": 0
+              },
+              "replacement": "        DefaultInfo(files \u003d depset([validation_marker])),\n"
+            },
+            {
+              "path": "rules/apex/apex_test.bzl",
+              "range": {
+                "startLine": 1761,
+                "startChar": 0,
+                "endLine": 1762,
+                "endChar": 0
+              },
+              "replacement": "        outs \u003d [name + \"_allowed_deps.txt\"],\n"
+            },
+            {
+              "path": "rules/apex/apex_test.bzl",
+              "range": {
+                "startLine": 1786,
+                "startChar": 0,
+                "endLine": 1787,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d34513fa_ad303bea",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-12-07T20:20:39Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/apex_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "99fc132e47b778d8864a483e23b30d292e72afaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
