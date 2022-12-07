@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1adb4df_dbb25acb",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b4009e7_e365c3a7",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12eef0e0_669a4df4",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-07T18:59:58Z",
       "side": 1,
       "message": "Because this is only ever set to `None`, I think it would be clearer if this was a boolean variable named `include_direct_deps` or something.",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5bfdd4_e4505a04",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12eef0e0_669a4df4",
       "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752e014b_ec49af1a",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:12:45Z",
+      "side": 1,
+      "message": "Good point. PTAL at aosp/2334362.",
+      "parentUuid": "ed643d42_437d8f61",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e3e1c6_898cf0c9",
@@ -75,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21cc846_fdeb4f37",
+        "filename": "rules/common.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7e3e1c6_898cf0c9",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fb45698_9c2a6c3c",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-12-07T18:59:58Z",
       "side": 1,
       "message": "Consider making predicate optional and making predicate and skipped_attributes keyword-only targets.",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e0a0c2_46ee2d01",
+        "filename": "rules/common.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-07T22:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fb45698_9c2a6c3c",
       "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
