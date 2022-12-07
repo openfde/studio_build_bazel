@@ -183,7 +183,9 @@ def main():
                       'TIPS:\n'
                       '  Specify a directory outside of the source tree\n'
                       '  For a quick look at key metrics:\n'
-                      f'    {util.get_summary_cmd(default_log_dir)}')
+                      f'    {util.get_summary_cmd(default_log_dir)}'
+                      '  For a look at column headers:\n'
+                      f'    {util.get_csv_columns_cmd(default_log_dir)}')
   p.add_argument('description')
   options = p.parse_args()
 
