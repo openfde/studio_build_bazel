@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a65a845_14a4b54a",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-12-07T18:03:55Z",
+      "side": 1,
+      "message": "If they are the same (which so far has been always true), `refType` will be empty and thus not printed because of `json:\",omitempty\"` tag.",
+      "parentUuid": "0a8e38a3_a701af55",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "019528a2_c7c67223",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "332fc192_1229630a",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-12-07T18:03:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "019528a2_c7c67223",
+      "range": {
+        "startLine": 182,
+        "startChar": 19,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d51f30b_0e619eb1",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-07T07:35:18Z",
       "side": 1,
       "message": "`d.Ref.Type`?",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b893bb_21a092c1",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2022-12-07T18:03:55Z",
+      "side": 1,
+      "message": "Please see above",
+      "parentUuid": "2d51f30b_0e619eb1",
       "range": {
         "startLine": 183,
         "startChar": 19,
