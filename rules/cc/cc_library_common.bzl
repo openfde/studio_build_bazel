@@ -213,10 +213,6 @@ def is_external_directory(package_name):
 # TODO: Move this to a common rule dir, instead of a cc rule dir. Nothing here
 # should be cc specific, except that the current callers are (only) cc rules.
 def parse_sdk_version(version):
-    if version == "apex_inherit":
-        # use the version determined by the transition value.
-        return sdk_version_features
-
     return ["sdk_version_" + parse_apex_sdk_version(version)]
 
 def parse_apex_sdk_version(version):
