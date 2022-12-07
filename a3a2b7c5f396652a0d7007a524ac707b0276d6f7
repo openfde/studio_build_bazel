@@ -34,6 +34,24 @@
       "parentUuid": "0acf8f44_3037c076",
       "revId": "a3a2b7c5f396652a0d7007a524ac707b0276d6f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26952ad_c12014cc",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-07T16:57:28Z",
+      "side": 1,
+      "message": "every target is rebuilt automatically until no-op (this was done to avoid interference) but yes I think your suggestion still makes sense",
+      "parentUuid": "eb56f0c1_85bfa5c7",
+      "revId": "a3a2b7c5f396652a0d7007a524ac707b0276d6f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
