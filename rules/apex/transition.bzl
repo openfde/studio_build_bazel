@@ -68,18 +68,10 @@ def _impl_shared_lib_transition_32(settings, attr):
     direct_deps = [str(dep) for dep in attr.native_shared_libs_32]
     direct_deps += [str(dep) for dep in attr.binaries]
 
-    # TODO: We need to check if this is a x86 or arm arch then only set one platform
-    # instead of this 1:2 split to avoid performance hit.
-    return {
-        "x86": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-        "arm": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-    }
+    return _create_apex_configuration(attr, {
+        "//command_line_option:platforms": "//build/bazel/platforms:apex_32bit_libs_platform",
+        "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
+    })
 
 SHARED_LIB_TRANSITION_BUILD_SETTINGS = APEX_TRANSITION_BUILD_SETTINGS + [
     "//build/bazel/rules/apex:apex_direct_deps",
@@ -99,18 +91,10 @@ def _impl_shared_lib_transition_64(settings, attr):
     direct_deps = [str(dep) for dep in attr.native_shared_libs_64]
     direct_deps += [str(dep) for dep in attr.binaries]
 
-    # TODO: We need to check if this is a x86 or arm arch then only set one platform
-    # instead of this 1:2 split to avoid performance hit.
-    return {
-        "x86_64": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_x86_64",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-        "arm64": _create_apex_configuration(attr, {
-            "//command_line_option:platforms": "//build/bazel/platforms:android_arm64",
-            "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
-        }),
-    }
+    return _create_apex_configuration(attr, {
+        "//command_line_option:platforms": "//build/bazel/platforms:apex_64bit_libs_platform",
+        "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
+    })
 
 shared_lib_transition_64 = transition(
     implementation = _impl_shared_lib_transition_64,

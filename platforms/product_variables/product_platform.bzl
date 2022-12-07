@@ -104,6 +104,7 @@ def product_variable_config(name, product_config_vars):
             name = name,
             actual = "{os}_{arch}{variant}".format(os = "android", arch = arch.arch, variant = _variant_name(arch.arch, arch.arch_variant, arch.cpu_variant)),
         )
+        _create_target_platforms_for_apex_transitions(arch_configs)
 
     native.platform(
         name = name + _product_only_suffix,
@@ -187,3 +188,31 @@ def _determine_target_arches_from_config(config):
             cpu_variant = cpu_variant,
         ))
     return arches
+
+def _is_64bit_arch(arch_config):
+    return arch_config.arch in ("arm64", "x86_64")
+
+# Create target platform alias for the use in apex 32/64bit libs transitions
+def _create_target_platforms_for_apex_transitions(arch_configs):
+    arch_64bit = None
+    arch_32bit = None
+    if _is_64bit_arch(arch_configs[0]):
+        # The primary arch is 64bit
+        arch_64bit = arch_configs[0]
+
+        # 32bit arch should be the device secondary arch if it exists.
+        # Otherwise the target product is 64bit only and the 32bit arch is set
+        # to the 64bit arch as a placeholder.
+        arch_32bit = arch_configs[0] if len(arch_configs) == 1 else arch_configs[1]
+    else:
+        arch_32bit = arch_configs[0]  # The primary arch is 32bit
+        arch_64bit = arch_configs[0]  # The 64bit arch is set to the 32bit arch as a placeholder
+
+    native.alias(
+        name = "apex_64bit_libs_platform",
+        actual = "{os}_{arch}{variant}".format(os = "android", arch = arch_64bit.arch, variant = _variant_name(arch_64bit.arch, arch_64bit.arch_variant, arch_64bit.cpu_variant)),
+    )
+    native.alias(
+        name = "apex_32bit_libs_platform",
+        actual = "{os}_{arch}{variant}".format(os = "android", arch = arch_32bit.arch, variant = _variant_name(arch_32bit.arch, arch_32bit.arch_variant, arch_32bit.cpu_variant)),
+    )
