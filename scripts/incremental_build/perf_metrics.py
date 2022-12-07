@@ -182,8 +182,10 @@ def main():
                  help='Directory for timing logs. Defaults to %(default)s\n'
                       'TIPS:\n'
                       '  Specify a directory outside of the source tree\n'
-                      '  For a quick look at key metrics:\n'
-                      f'    {util.get_summary_cmd(default_log_dir)}')
+                      '  To view key metrics in summary.csv:\n'
+                      f'    {util.get_summary_cmd(default_log_dir)}'
+                      '  To view column headers:\n'
+                      f'    {util.get_csv_columns_cmd(default_log_dir)}')
   p.add_argument('description')
   options = p.parse_args()
 
