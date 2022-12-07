@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8e38a3_a701af55",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T07:35:18Z",
+      "side": 1,
+      "message": "What\u0027s this for if you use `d.Ref.Type` and `d.Our.Type` directly later?",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 3
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019528a2_c7c67223",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T07:35:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `d.Our.Type`?",
+      "range": {
+        "startLine": 182,
+        "startChar": 19,
+        "endLine": 182,
+        "endChar": 29
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d51f30b_0e619eb1",
+        "filename": "mkcompare/cmd/mkcompare.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T07:35:18Z",
+      "side": 1,
+      "message": "`d.Ref.Type`?",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "6fef1afb65532c65b06f1c8145ecbfd2ae84de87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
