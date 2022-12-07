@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9136d1b5_89be570a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Inviting colefaust@ to review as well.\n\nAlso, could you add some analysis tests in apex_test.bzl please?\n\nThere are a couple of apex_available tests in there that you can base off from.",
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7d09e9_f562c20e",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Could you please follow up in a separate CL and deduplicate this with apex_available_aspect? There\u0027s a lot of repeated code between the two. You could have done that here, but I think it\u0027s easier to review as standalone code.\n\napex_available_aspect should probably use attr_aspects \u003d * as well.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714fcef9_1090cd46",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "reuse `_get_dep_targets`?",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 106
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb51be9_5699cc05",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Can you add a comment on why certain deps are being excluded?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b9b2d2_7ff8e9d0",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Doesn\u0027t this cause the prebuilt deps to not be included in ApexDepsInfo? Is that intentional? Should we include them anyway, but not check them with apex_available or allowed_deps checks?",
+      "range": {
+        "startLine": 77,
+        "startChar": 61,
+        "endLine": 77,
+        "endChar": 95
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96dcdeff_43852de6",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "can you elaborate on why this is significant?",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befa6d1e_c879f04f",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "```\ndirect_deps \u003d []\nif target_label:\n    direct_deps \u003d [ApexDepInfo(...)]\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 30
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3c4b77_bad5c3ed",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Write the doc?",
+      "range": {
+        "startLine": 126,
+        "startChar": 10,
+        "endLine": 126,
+        "endChar": 12
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2691b8fc_fc9a3a9a",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "why does this need to be sorted?",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 77
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a0113f_07639c2d",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "use .removesuffix\n\nhttps://bazel.build/rules/lib/string#removesuffix",
+      "range": {
+        "startLine": 149,
+        "startChar": 19,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83232d4_92d25c6e",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "The validation should be disabled if `UNSAFE_DISABLE_APEX_ALLOWED_DEPS_CHECK` is true.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/core/main.mk;l\u003d2007-2009;drc\u003dd6c6e3a9f371f627ba048cc47c29a496314e16f1",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 22
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "604e2de4_d11d1c20",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Am I reading correct that the min sdk version metadata is not being checked?",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 62
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd7427e_40dba10f",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "Keep the error message same as the one in Soong?\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex_singleton.go;l\u003d51-75;drc\u003d766f3510e47b3b7cd43b5c1a28dd5a59bbd19176",
+      "range": {
+        "startLine": 168,
+        "startChar": 12,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e94b06_c7559c45",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-07T12:00:03Z",
+      "side": 1,
+      "message": "use string#format with named keys to make this more readable: https://bazel.build/rules/lib/string#format",
+      "range": {
+        "startLine": 171,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
