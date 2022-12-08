@@ -219,3 +219,47 @@ stripped_binary = rule(
     executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
 )
+
+# A marker provider to distinguish a cc_binary from everything else that exports
+# a CcInfo.
+StrippedCcTestInfo = provider()
+
+def _stripped_test_impl(ctx):
+    common_providers = [
+        ctx.attr.src[CcInfo],
+        ctx.attr.src[InstrumentedFilesInfo],
+        ctx.attr.src[DebugPackageInfo],
+        ctx.attr.src[OutputGroupInfo],
+        StrippedCcBinaryInfo(),  # a marker for dependents
+        CcUnstrippedInfo(unstripped = ctx.attr.unstripped),
+    ]
+
+    out_file = stripped_impl(ctx, suffix = ctx.attr.suffix)
+
+    return [
+        DefaultInfo(
+            files = depset([out_file]),
+            executable = out_file,
+        ),
+    ] + common_providers
+
+stripped_test = rule(
+    implementation = _stripped_test_impl,
+    attrs = dict(
+        common_strip_attrs,
+        src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
+        runtime_deps = attr.label_list(
+            providers = [CcInfo],
+            doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
+        ),
+        suffix = attr.string(),
+        unstripped = attr.label(
+            mandatory = True,
+            allow_single_file = True,
+            doc = "Unstripped binary to be returned by ",
+        ),
+    ),
+    # executable = True,
+    toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
+    test = True,
+)
