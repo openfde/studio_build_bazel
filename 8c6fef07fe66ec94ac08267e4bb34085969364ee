@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103710f4_de9661ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-08T18:26:46Z",
+      "side": 1,
+      "message": "Nit: the CL description misspells --bazel-mode",
+      "revId": "8c6fef07fe66ec94ac08267e4bb34085969364ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f185780c_1e84d130",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-08T18:26:46Z",
+      "side": 1,
+      "message": "is this better or faster than grep?",
+      "revId": "8c6fef07fe66ec94ac08267e4bb34085969364ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
