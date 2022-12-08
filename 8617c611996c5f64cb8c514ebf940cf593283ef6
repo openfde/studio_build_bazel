@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0677935_b1f0719b",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-08T13:21:10Z",
+      "side": 1,
+      "message": "what if arch_configs\u0027s order changes so the first arch_config is 32bit?",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc9b581_b8faece7",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-08T13:21:10Z",
+      "side": 1,
+      "message": "I would prefer if the name is always true to the alias (apex_64bit_libs_platform always points to the real 64bit arch_config), and the apex rule wouldn\u0027t be transitioning the native_shared_libs_* attrs to the wrong bitness. That might be confusing to debug down the road.\n\nIs there a way to make that happen?",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa358c3_6ad791b1",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-08T13:21:10Z",
+      "side": 1,
+      "message": "nit: `if ctx.split_attr.native_shared_libs_32.values():`",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 61
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a6cb97f_af5086ee",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-08T13:21:10Z",
+      "side": 1,
+      "message": "nit: `if ctx.split_attr.native_shared_libs_64.values():`",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 56
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5845df_f34f8ce3",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-08T13:21:10Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
