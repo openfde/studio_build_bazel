@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1456a870_bf843bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "In general, looks good.",
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045e0436_6a86873a",
+        "filename": "rules/apis/api_domain.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "consider filing a bug here with sufficient context instead.",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f05470_888fafdb",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "nit: throughout: hierarchy/hierarchical, not heirarchicy/heirarchical",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32ca2ba_679db2f3",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "nit: the convention in python for naming a dictionary is typically `\u003cval\u003e_by_\u003ckey\u003e` or `\u003ckey\u003e_to_\u003cval\u003e` for clarity, that may provide some clarity below where you\u0027re using this functionality and reduce the need to document the key/values above",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2843b84f_73aa3f6b",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "rather than repeating the surface itself, did we consider including in our logic below that the surface is included in the full_api_surfaces as well as the partial?",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4885ceaa_0f06e96b",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "nit: these names are a bit hard to read -- can we create some constants for them given the reuse in the hierarchy?",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7230447_37d373a7",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "optional: `_JAVA_API_SURFACE_HIERARCHY.keys()`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 31,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82af485_81025a78",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "Can you add some comments about why we\u0027re doing this combining of surfaces here so one doesn\u0027t have to go to the hierarchy def to understand?",
+      "range": {
+        "startLine": 60,
+        "startChar": 73,
+        "endLine": 60,
+        "endChar": 74
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3f80bd_7bcf5c03",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "Curiosity, not a blocker, are we intending to include the removed.txt files in these contributions as well?",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2186f2_5b9cfc46",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "Given this isn\u0027t a list, would pointing to the hierarchy var be more valuable?",
+      "range": {
+        "startLine": 82,
+        "startChar": 73,
+        "endLine": 82,
+        "endChar": 96
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713ff80a_8abe9549",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-08T19:31:53Z",
+      "side": 1,
+      "message": "optional: you can specify values here for allowed values that would raise the error within Bazel itself.",
+      "range": {
+        "startLine": 83,
+        "startChar": 33,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
