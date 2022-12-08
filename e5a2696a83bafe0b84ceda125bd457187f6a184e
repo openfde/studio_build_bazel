@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7849bb_08802cb7",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-08T18:31:19Z",
+      "side": 0,
+      "message": "is this block unneeded?",
+      "revId": "e5a2696a83bafe0b84ceda125bd457187f6a184e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
