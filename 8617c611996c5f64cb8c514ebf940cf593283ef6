@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472c93a7_88b2d676",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-08T20:27:04Z",
+      "side": 1,
+      "message": "The order of archs in arch_config is handled in _determine_target_arches_from_config, so the first item should be always the primary arch.",
+      "parentUuid": "e0677935_b1f0719b",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc9b581_b8faece7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-08T13:21:10Z",
       "side": 1,
       "message": "I would prefer if the name is always true to the alias (apex_64bit_libs_platform always points to the real 64bit arch_config), and the apex rule wouldn\u0027t be transitioning the native_shared_libs_* attrs to the wrong bitness. That might be confusing to debug down the road.\n\nIs there a way to make that happen?",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d24ad6f_e2cb563c",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-08T20:27:04Z",
+      "side": 1,
+      "message": "Currently what I chose to do is to make it obviously wrong (32bit libs transition to 64bit platform) so we know it is an intended behavior/workaround explicitly. Comparing to the current impl. (transition to redundant platforms and generic variants) that looks right at the first glance but actually hides that the real need is not to transition to any platform for that case, I preferred an obvious error that reminds it is a workaround. \n\nThe other ways I thought of:\n1) define a placeholder platform with a nonexist arch, not sure if it can be done in Bazel.\n2) map 64bit platform to some 32bit platform, which is similiar to the current impl that hides the need of not to transition to any platform.\n3) Bazel to support empty transition, and the deps edges are dropped directly.",
+      "parentUuid": "3fc9b581_b8faece7",
       "range": {
         "startLine": 211,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c364f3_112a0ceb",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-08T20:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa358c3_6ad791b1",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 61
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a6cb97f_af5086ee",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65afb47_a5f867cb",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-08T20:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6cb97f_af5086ee",
+      "range": {
+        "startLine": 95,
+        "startChar": 11,
+        "endLine": 95,
+        "endChar": 56
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5845df_f34f8ce3",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-12-08T13:21:10Z",
       "side": 1,
       "message": "unused?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 63
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba743810_8bfdc3ed",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-08T20:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5845df_f34f8ce3",
       "range": {
         "startLine": 34,
         "startChar": 0,
