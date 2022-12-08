@@ -46,6 +46,30 @@
       },
       "revId": "23abcdcf32c9f12bec0498b3aec8e6257f340842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c95d464_9a220cdb",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-08T16:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30a465d_6625654c",
+      "range": {
+        "startLine": 218,
+        "startChar": 7,
+        "endLine": 218,
+        "endChar": 20
+      },
+      "revId": "23abcdcf32c9f12bec0498b3aec8e6257f340842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
