@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a577356e_e8994233",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T18:41:07Z",
+      "side": 1,
+      "message": "Just FYI I think apex_inherit shouldn\u0027t be a thing, it doesn\u0027t make sense for the module not to just set it\u0027s own min_sdk_version. \n\nI checked with Colin an Jiyong, they were both in favor of removing the apex_inherit syntax, Colin had hesitations about removing the per-min sdk version apex variants of modules, but Jiyong said we could do that.",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae70e2cb_4389fcb9",
