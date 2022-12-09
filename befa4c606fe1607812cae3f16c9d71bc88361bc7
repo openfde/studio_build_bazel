@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae70e2cb_4389fcb9",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T11:57:13Z",
+      "side": 1,
+      "message": "Maybe: \n\n```\nsdk_version_features \u003d [f for f in ctx.rule.attr.features if f.startswith(\"sdk_version_\")]\nif len(sdk_version_features) \u003d\u003d 1:\n    min_sdk_version \u003d sdk_version_features[0]\n    if min_sdk_version \u003d\u003d \"apex_inherit\":\n        apex_inherit \u003d True\nelif len(sdk_version_features) \u003e 1:\n    fail(\"found more than one sdk_version feature on {target}; features \u003d {features}\", target \u003d ctx.label, features \u003d sdk_version_features)\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29bf48d_6b037c69",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T11:57:13Z",
+      "side": 1,
+      "message": "dep_min_version",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46988eaf_304f9c3a",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T11:57:13Z",
+      "side": 1,
+      "message": "apex_min_version",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
