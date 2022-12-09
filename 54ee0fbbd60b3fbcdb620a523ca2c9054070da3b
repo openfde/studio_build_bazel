@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580750bd_e0dbd1e6",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T23:37:24Z",
+      "side": 1,
+      "message": "Don\u0027t load the product_vars here, it\u0027s not compatible with multi-product bazel builds.\n\nThe old way you had it was better, it just needed the name change.",
+      "revId": "54ee0fbbd60b3fbcdb620a523ca2c9054070da3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6ae529_d58ee505",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T23:37:24Z",
+      "side": 1,
+      "message": "These platforms won\u0027t exist after multi-product bazel",
+      "revId": "54ee0fbbd60b3fbcdb620a523ca2c9054070da3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
