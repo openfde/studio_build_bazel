@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aab47f9a_a15ca66f",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-09T19:18:51Z",
+      "side": 1,
+      "message": "Would we want to just do an LSC and remove it in Android.bp files?\n\nI made this CL because `apex_inherit` is listed as a `min_sdk_version` in the APEX dependency validation [`allowed_deps.txt`](https://cs.android.com/android/platform/superproject/+/master:packages/modules/common/build/allowed_deps.txt;drc\u003d6e9d19b015b542fe349ceff7b1178151f4381529) file.\n\nThen we could just scrap this CL altogether. Otherwise, we\u0027ll need logic in bp2build (or these Bazel rules) and additional matching logic in the APEX deps validation aspect.",
+      "parentUuid": "68c98148_8fd7a453",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae70e2cb_4389fcb9",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 5
@@ -49,6 +67,30 @@
       "writtenOn": "2022-12-09T11:57:13Z",
       "side": 1,
       "message": "Maybe: \n\n```\nsdk_version_features \u003d [f for f in ctx.rule.attr.features if f.startswith(\"sdk_version_\")]\nif len(sdk_version_features) \u003d\u003d 1:\n    min_sdk_version \u003d sdk_version_features[0]\n    if min_sdk_version \u003d\u003d \"apex_inherit\":\n        apex_inherit \u003d True\nelif len(sdk_version_features) \u003e 1:\n    fail(\"found more than one sdk_version feature on {target}; features \u003d {features}\", target \u003d ctx.label, features \u003d sdk_version_features)\n```",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e8ac99_3a762d3b",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-09T19:18:51Z",
+      "side": 1,
+      "message": "This is slightly different than the logic that I was replacing. AIUI before this CL, when `min_sdk_version` was set to `apex_inherit`, then it would get [replaced with the version](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_common.bzl;l\u003d216-218;drc\u003d3613e2dfb09d8639e13552d701221171024f7c99) that\u0027s currently active in the transition.\n\nI wanted to add this tag in addition to doing the above, so that for an apex_available target with `min_sdk_version: \"apex_inherit\"` set, it would receive two tags:\n```\nsdk_version_30\nsdk_version_apex_inherit\n```",
+      "parentUuid": "ae70e2cb_4389fcb9",
       "range": {
         "startLine": 77,
         "startChar": 8,
