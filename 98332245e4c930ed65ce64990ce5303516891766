@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc695ea2_8ec6c158",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T01:08:57Z",
+      "side": 1,
+      "message": "The real goal here is to use `TARGET_ARCH` for native_shared_libs_64, and `TARGET_2ND_ARCH` for native_shared_libs_32, right?\n\nIn that case, can we:\n - Remove one of these aliases. One of them should be a copy of `android_target`, and we should just use that instead\n - Rename the other one to `\"{name}_secondary\"`, so it will evaluate to `android_target_secondary`.\n - Continue to remove any other mentions of \"apex\", as this code should have nothing to do with apexes, it\u0027s just for defining the platforms that represent this produce.",
+      "revId": "98332245e4c930ed65ce64990ce5303516891766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
