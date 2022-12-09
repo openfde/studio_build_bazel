@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba74ece_62e09883",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T23:34:11Z",
+      "side": 1,
+      "message": "Why not `source $(dirname $BASH_SOURCE)/../../shell_utils.sh`?",
+      "revId": "c259946441c7abba32d07e88ba25ea6d48212bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a2ed35_e988676f",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T23:34:11Z",
+      "side": 1,
+      "message": "This is kindof irrelevant, considering you\u0027ve already found the top in order to load shell_utils.sh...",
+      "revId": "c259946441c7abba32d07e88ba25ea6d48212bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
