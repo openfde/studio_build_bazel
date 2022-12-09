@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f661372_c3e0c177",
+        "filename": "bin/b",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-12-09T15:28:21Z",
+      "side": 1,
+      "message": "I think that darwin `date` flags work a little differently (%N is not recognized), so we may be losing darwin compatibility with this invocation.\n\nThat said, I don\u0027t think we have plans to focus on darwin support for a bit. It might be sufficient to error out if darwin is attempted for now, just so we ensure this isn\u0027t a bug that lingers.\n\nIIUC, the only reason we acquire the BUILD_STARTED_TIME in `b` is that we start the clock a bit sooner than we would in soong code. How much difference does this actually make in practice? (Are we talking tens of ms?)\n\nConsider a different approach: that we trust the bp2build start time for the total build, but need to ensure that the completion time matches that of the second invocation. That way we need not pass timestamps for either invocation.\nWDYT?\n\nI would say that if there\u0027s a tangible difference between the clock-start in `b` and the clock-start in bp2build\u0027s invocation, the current approach here is fine.",
+      "revId": "6e84fd95ff34ce4e6378af21f3c7594cfbd436e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
