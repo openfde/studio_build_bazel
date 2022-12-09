@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aec343fd_5af1bf06",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T16:34:21Z",
+      "side": 1,
+      "message": "nit: for readability for all of these an underscore between words would improve the readability",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "84662b8e412a3d0a55969b962a6481aa96ed5e7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

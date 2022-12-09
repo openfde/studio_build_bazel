@@ -253,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d534f4_eb645583",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T16:34:21Z",
+      "side": 1,
+      "message": "I don\u0027t have strong feelings about removing it. The use of constants instead reduces my concerns with the repetitiveness being errorprone here.",
+      "parentUuid": "93ced391_04b2636a",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "7adbd9567ef7a7e9fdd8be4f43dfbcceaa990596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7230447_37d373a7",
