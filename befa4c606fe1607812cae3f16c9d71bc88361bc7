@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68c98148_8fd7a453",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T18:42:06Z",
+      "side": 1,
+      "message": "Actually to go along with this, could we replace `min_sdk_version: \"apex_inherit\"` with `min_sdk_version: \"29\"` in the bp2build converter? 29 is the oldest version of any apex.",
+      "parentUuid": "a577356e_e8994233",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae70e2cb_4389fcb9",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 5
