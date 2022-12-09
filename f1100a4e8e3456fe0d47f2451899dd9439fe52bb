@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62f1e8d8_d20a5d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T19:11:31Z",
+      "side": 1,
+      "message": "I think this may be unnecessary if we update cc_object to take .o files in `srcs` but I\u0027ll file a bug to clean things up",
+      "revId": "f1100a4e8e3456fe0d47f2451899dd9439fe52bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be94b9b0_7330c99f",
+        "filename": "rules/cc/cc_prebuilt_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T19:11:31Z",
+      "side": 1,
+      "message": "The other CL you mentioned needing to re-export headers is that applicable for prebuilt cc objects as well?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "f1100a4e8e3456fe0d47f2451899dd9439fe52bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
