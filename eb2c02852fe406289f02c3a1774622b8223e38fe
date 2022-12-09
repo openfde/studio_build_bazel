@@ -22,6 +22,30 @@
       },
       "revId": "eb2c02852fe406289f02c3a1774622b8223e38fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ab1450_18f86f9c",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-09T23:21:19Z",
+      "side": 0,
+      "message": "Updated the code not to use alias.",
+      "parentUuid": "3fd964c0_fbe845cb",
+      "range": {
+        "startLine": 75,
+        "startChar": 72,
+        "endLine": 75,
+        "endChar": 83
+      },
+      "revId": "eb2c02852fe406289f02c3a1774622b8223e38fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

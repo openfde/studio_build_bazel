@@ -52,6 +52,24 @@
       "parentUuid": "0fd4afb9_9732e2f8",
       "revId": "98332245e4c930ed65ce64990ce5303516891766",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a93e1c2_e84af668",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-09T23:21:19Z",
+      "side": 1,
+      "message": "Thanks Cole for the discussion. I changed code and moved it to transition.bzl so there is no alias, and we don\u0027t need to discuss naming convention.",
+      "parentUuid": "dfeff68b_0a217a87",
+      "revId": "98332245e4c930ed65ce64990ce5303516891766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
