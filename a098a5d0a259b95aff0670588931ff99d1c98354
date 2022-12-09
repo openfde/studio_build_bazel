@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f13be2e_bd00ae70",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T18:21:32Z",
+      "side": 1,
+      "message": "as mentioned in the bp2build CL, we\u0027ve typically been using `implementation_deps` to indicate non-exporting and `deps` for exporting.\n\nGiven that Soong doesn\u0027t re-export headers from Objs deps and Bazel typically allows `.o` files in `srcs` attrs, perhaps we should simply migrate `Objs` properties to `srcs` and use the `deps` attr for reexporting headers/includes?\n\nAs a potentially easier intermediate, current `deps` --\u003e `objs`, `dynamic_deps` --\u003e `deps`?",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 12
+      },
+      "revId": "a098a5d0a259b95aff0670588931ff99d1c98354",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
