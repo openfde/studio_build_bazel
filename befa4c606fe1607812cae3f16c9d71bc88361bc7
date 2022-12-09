@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de5a82fb_197f09ea",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-09T19:24:51Z",
+      "side": 1,
+      "message": "Yeah I agree with doing the LSC, filed b/262009734 for that.\n\nI was just suggesting we could do it in the bp2build converter if needed for bazel in the meantime.",
+      "parentUuid": "aab47f9a_a15ca66f",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae70e2cb_4389fcb9",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 5
