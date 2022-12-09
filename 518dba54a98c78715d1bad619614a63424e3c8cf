@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb065884_1483769a",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-09T18:08:08Z",
+      "side": 1,
+      "message": "mind adding a TODO(b/261996812) -- we shouldn\u0027t need to have both srcs and srcs_as as inputs here.",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 26
+      },
+      "revId": "518dba54a98c78715d1bad619614a63424e3c8cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
