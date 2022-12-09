@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580aaab0_ac5015b2",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-12-09T23:40:19Z",
+      "side": 1,
+      "message": "that\u0027s probably better. copy and paste from somewhere.",
+      "parentUuid": "5ba74ece_62e09883",
+      "revId": "c259946441c7abba32d07e88ba25ea6d48212bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a2ed35_e988676f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-09T23:34:11Z",
       "side": 1,
       "message": "This is kindof irrelevant, considering you\u0027ve already found the top in order to load shell_utils.sh...",
+      "revId": "c259946441c7abba32d07e88ba25ea6d48212bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b49897_90af5a7f",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2022-12-09T23:40:19Z",
+      "side": 1,
+      "message": "Not really. gettop gets the root directory, and handles edge cases like symlinks in the path. This just is able to shell_utils.sh, without actually knowing where it is relative to /",
+      "parentUuid": "b6a2ed35_e988676f",
       "revId": "c259946441c7abba32d07e88ba25ea6d48212bd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
