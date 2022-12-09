@@ -34,6 +34,24 @@
       "parentUuid": "cc695ea2_8ec6c158",
       "revId": "98332245e4c930ed65ce64990ce5303516891766",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfeff68b_0a217a87",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T04:02:59Z",
+      "side": 1,
+      "message": "I just commented a suggestion that removes the need for these new platform aliases. PTAL.",
+      "parentUuid": "0fd4afb9_9732e2f8",
+      "revId": "98332245e4c930ed65ce64990ce5303516891766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
