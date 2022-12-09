@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8aea9a72_d387619a",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T01:16:09Z",
+      "side": 1,
+      "message": "I would prefer if the code is a bit more defensive, iterating over arch_configs and not relied on implicit ordering from another function.",
+      "parentUuid": "472c93a7_88b2d676",
+      "range": {
+        "startLine": 199,
+        "startChar": 22,
+        "endLine": 199,
+        "endChar": 37
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fc9b581_b8faece7",
         "filename": "platforms/product_variables/product_platform.bzl",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Currently what I chose to do is to make it obviously wrong (32bit libs transition to 64bit platform) so we know it is an intended behavior/workaround explicitly. Comparing to the current impl. (transition to redundant platforms and generic variants) that looks right at the first glance but actually hides that the real need is not to transition to any platform for that case, I preferred an obvious error that reminds it is a workaround. \n\nThe other ways I thought of:\n1) define a placeholder platform with a nonexist arch, not sure if it can be done in Bazel.\n2) map 64bit platform to some 32bit platform, which is similiar to the current impl that hides the need of not to transition to any platform.\n3) Bazel to support empty transition, and the deps edges are dropped directly.",
       "parentUuid": "3fc9b581_b8faece7",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 0
+      },
+      "revId": "8617c611996c5f64cb8c514ebf940cf593283ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ecd38c_8721834e",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T01:16:09Z",
+      "side": 1,
+      "message": "I think we can just name this a bit more true to what they\u0027re supposed to represent, please see Cole\u0027s suggestion for primary/secondary non-apex names - I think that should work.",
+      "parentUuid": "7d24ad6f_e2cb563c",
       "range": {
         "startLine": 211,
         "startChar": 4,
