@@ -1,7 +1,7 @@
 """Parallels variable.go to provide variables and create a platform based on converted config."""
 
 load("//build/bazel/product_variables:constants.bzl", "constants")
-load("//prebuilts/clang/host/linux-x86:cc_toolchain_constants.bzl", "variant_name")
+load("//prebuilts/clang/host/linux-x86/soong:cc_toolchain_constants.bzl", "variant_name")
 load("//build/bazel/platforms/arch/variants:constants.bzl", _arch_constants = "constants")
 
 def _product_variables_providing_rule_impl(ctx):

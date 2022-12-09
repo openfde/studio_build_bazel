@@ -15,7 +15,7 @@ load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/platforms:product_variables/product_platform.bzl", "android_platform", "product_variable_config")
 load("//build/bazel/platforms/arch/variants:constants.bzl", "constants")
 load(
-    "//prebuilts/clang/host/linux-x86:cc_toolchain_constants.bzl",
+    "//prebuilts/clang/host/linux-x86/soong:cc_toolchain_constants.bzl",
     "arch_to_variants",
     "variant_constraints",
     "variant_name",

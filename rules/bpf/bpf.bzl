@@ -141,7 +141,7 @@ bpf = rule(
         "_strip": attr.label(
             cfg = "exec",
             executable = True,
-            default = "//prebuilts/clang/host/linux-x86:llvm-strip",
+            default = "//prebuilts/clang/host/linux-x86/soong:llvm-strip",
             allow_files = True,
         ),
     },
