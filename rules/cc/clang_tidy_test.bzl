@@ -101,21 +101,21 @@ _clang_tidy = rule(
         "tidy_flags": attr.string_list(),
         "tidy_timeout_srcs": attr.label_list(allow_files = True),
         "_clang_tidy_sh": attr.label(
-            default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.sh"),
+            default = Label("@//prebuilts/clang/host/linux-x86/soong:clang-tidy.sh"),
             allow_single_file = True,
             executable = True,
             cfg = "exec",
             doc = "The clang tidy shell wrapper",
         ),
         "_clang_tidy": attr.label(
-            default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy"),
+            default = Label("@//prebuilts/clang/host/linux-x86/soong:clang-tidy"),
             allow_single_file = True,
             executable = True,
             cfg = "exec",
             doc = "The clang tidy executable",
         ),
         "_clang_tidy_real": attr.label(
-            default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.real"),
+            default = Label("@//prebuilts/clang/host/linux-x86/soong:clang-tidy.real"),
             allow_single_file = True,
             executable = True,
             cfg = "exec",
@@ -497,9 +497,9 @@ _cc_library_static_generates_clang_tidy_actions_for_srcs_test = analysistest.mak
         "expected_headers": attr.label_list(allow_files = True),
         "_clang_tidy_tools": attr.label_list(
             default = [
-                "@//prebuilts/clang/host/linux-x86:clang-tidy",
-                "@//prebuilts/clang/host/linux-x86:clang-tidy.real",
-                "@//prebuilts/clang/host/linux-x86:clang-tidy.sh",
+                "@//prebuilts/clang/host/linux-x86/soong:clang-tidy",
+                "@//prebuilts/clang/host/linux-x86/soong:clang-tidy.real",
+                "@//prebuilts/clang/host/linux-x86/soong:clang-tidy.sh",
             ],
             allow_files = True,
         ),

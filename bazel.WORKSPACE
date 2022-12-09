@@ -155,6 +155,6 @@ new_local_repository(
 
 register_toolchains("@rules_kotlin//toolchains/kotlin_jvm:kt_jvm_toolchain")
 
-load("//prebuilts/clang/host/linux-x86:cc_toolchain_config.bzl", "cc_register_toolchains")
+load("//prebuilts/clang/host/linux-x86/soong:cc_toolchain_config.bzl", "cc_register_toolchains")
 
 cc_register_toolchains()

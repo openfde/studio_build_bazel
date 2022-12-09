@@ -73,7 +73,7 @@ shared_library_toc = rule(
             cfg = "exec",
             executable = True,
             allow_single_file = True,
-            default = "//prebuilts/clang/host/linux-x86:llvm-readelf",
+            default = "//prebuilts/clang/host/linux-x86/soong:llvm-readelf",
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],

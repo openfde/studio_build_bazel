@@ -35,7 +35,7 @@ _common_static_deps = select({
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/stl.go;l=162;drc=cb0ac95bde896fa2aa59193a37ceb580758c322c
 # this should vary based on vndk version
 # skip libm and libc because then we would have duplicates due to system_shared_library
-_libunwind = "//prebuilts/clang/host/linux-x86:libunwind"
+_libunwind = "//prebuilts/clang/host/linux-x86/soong:libunwind"
 
 _static_binary_deps = select({
     constants.ArchVariantToConstraints["android"]: [_libunwind],

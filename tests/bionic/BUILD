@@ -11,7 +11,7 @@ sh_test(
         "//bionic/libdl:libdl_android_bp2build_cc_library_static",
         "//bionic/linker:ld-android",
         "//bionic/linker:ld-android_bp2build_cc_library_static",
-        "//prebuilts/clang/host/linux-x86:test_tools",
+        "//prebuilts/clang/host/linux-x86/soong:test_tools",
     ],
     env = {"CLANG_DEFAULT_VERSION": constants.CLANG_DEFAULT_VERSION},
     deps = ["@bazel_tools//tools/bash/runfiles"],

@@ -56,7 +56,7 @@ def split_srcs_hdrs(files):
     return non_headers_c, non_headers_as, headers
 
 def _cc_object_impl(ctx):
-    cc_toolchain = ctx.toolchains["//prebuilts/clang/host/linux-x86:nocrt_toolchain"].cc
+    cc_toolchain = ctx.toolchains["//prebuilts/clang/host/linux-x86/soong:nocrt_toolchain"].cc
 
     extra_features = []
 
@@ -194,7 +194,7 @@ _cc_object = rule(
             providers = [platform_common.TemplateVariableInfo],
         ),
     },
-    toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
+    toolchains = ["//prebuilts/clang/host/linux-x86/soong:nocrt_toolchain"],
     fragments = ["cpp"],
 )
 

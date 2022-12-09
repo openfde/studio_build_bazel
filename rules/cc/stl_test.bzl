@@ -21,7 +21,7 @@ load(":stl.bzl", "stl_info_from_attr")
 
 _ANDROID_STATIC_DEPS = ["//external/libcxxabi:libc++demangle"]
 _STATIC_DEP = ["//external/libcxx:libc++_static"]
-_ANDROID_BINARY_STATIC_DEP = ["//prebuilts/clang/host/linux-x86:libunwind"]
+_ANDROID_BINARY_STATIC_DEP = ["//prebuilts/clang/host/linux-x86/soong:libunwind"]
 _SHARED_DEP = ["//external/libcxx:libc++"]
 
 _ANDROID_CPPFLAGS = []
