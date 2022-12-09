@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd964c0_fbe845cb",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-09T04:00:39Z",
+      "side": 0,
+      "message": "On further thought, do we actually need the changes to product_platform.bzl in the first place if we get just compute the (already-generated) alias names here, and fallback to the generic 32/64 bit ones if those aren\u0027t applicable? e.g. \n\n- 64bit_only: 64bit transition uses right 64bit variant, 32bit transition uses generic variant (since it\u0027s not read anyway)\n- 64/32: 64bit transition uses right 64bit variant, 32bit transition uses right 32bit variant\n- 32bit_only: 64bit transition uses generic transition, 32bit transition uses right 32bit variant\n\ne.g.\n\n```\nload(\"@soong_injection//product_config:product_variables.bzl\", \"product_vars\")\n\narch_configs \u003d _create_target_platforms_for_apex_transitions((_determine_target_arches_from_config(vars))\n\n..\n\ndef _impl_shared_lib_transition_32(settings, attr):\n  ..\n  return _create_apex_configuration(attr, {\n        \"//command_line_option:platforms\": get_32bit_arch_cpu_variant_if_available_otherwise_generic_32(arch_configs),\n    })\n\n..\n\ndef _impl_shared_lib_transition_64(settings, attr):\n  return _create_apex_configuration(attr, {\n        \"//command_line_option:platforms\": get_64_arch_cpu_variant_if_available_otherwise_generic_64(arch_configs),\n    })\n\n```\n\nThis prevents having to create new \"only-used-by-apex\" platforms that could be inaccurately aliased in build/bazel/platforms.",
+      "range": {
+        "startLine": 75,
+        "startChar": 72,
+        "endLine": 75,
+        "endChar": 83
+      },
+      "revId": "eb2c02852fe406289f02c3a1774622b8223e38fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
