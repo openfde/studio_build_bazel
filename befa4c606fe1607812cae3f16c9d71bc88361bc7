@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3a6f97c_723079ce",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-12T19:03:58Z",
+      "side": 1,
+      "message": "Ack. Sounds like we should maybe do this separately from this CL?",
+      "parentUuid": "de5a82fb_197f09ea",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae70e2cb_4389fcb9",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 5
@@ -166,6 +184,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e35fbf_01f75a28",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-12T19:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29bf48d_6b037c69",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 11
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46988eaf_304f9c3a",
@@ -179,6 +221,30 @@
       "writtenOn": "2022-12-09T11:57:13Z",
       "side": 1,
       "message": "apex_min_version",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f51fd52_1d51c98f",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-12T19:03:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46988eaf_304f9c3a",
       "range": {
         "startLine": 99,
         "startChar": 4,
