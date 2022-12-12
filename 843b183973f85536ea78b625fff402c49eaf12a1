@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40d338a4_b937092a",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-12T06:17:55Z",
+      "side": 1,
+      "message": "This change is extremely large now and is taking on too many system changes. The previous validation action approach worked fine without changing the source of truth, and it\u0027s looking like the bzl approach is opening a can of worms that we don\u0027t have to deal with now. Let us revert to allowed_deps.txt?",
+      "parentUuid": "752e014b_ec49af1a",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7e3e1c6_898cf0c9",
         "filename": "rules/common.bzl",
         "patchSetId": 16
