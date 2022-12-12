@@ -27,6 +27,7 @@ load(":apex_deps_validation.bzl", "ApexDepsInfo", "validate_apex_deps")
 load(":apex_test_helpers.bzl", "test_apex")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
+load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
 
 ActionArgsInfo = provider(
@@ -1701,6 +1702,27 @@ def _test_apex_available_with_base_apex():
 
     return test_name
 
+_default_apex_allowed_deps = {
+    "libc_llndk_headers": {
+        "minSdkVersion": "apex_inherit",
+    },
+    "libc_headers": {
+        "minSdkVersion": "apex_inherit",
+    },
+    "libc++abi": {
+        "minSdkVersion": "apex_inherit",
+    },
+    "libc++_static": {
+        "minSdkVersion": "apex_inherit",
+    },
+    "libc++": {
+        "minSdkVersion": "apex_inherit",
+    },
+    "libc++demangle": {
+        "minSdkVersion": "apex_inherit",
+    },
+}
+
 def _apex_deps_validation_impl(ctx):
     deps = []
     for apex in ctx.attr.deps:
@@ -1712,28 +1734,19 @@ def _apex_deps_validation_impl(ctx):
     validate_apex_deps(
         ctx,
         transitive_deps = depset(transitive = deps),
-        allowed_deps_manifest = {
-            d: True
-            for d in ctx.attr.allowed_deps + ctx.attr._default_apex_allowed_deps
-        },
+        allowed_deps_manifest = dicts.add(_default_apex_allowed_deps, {
+            d: {
+                "minSdkVersion": min_sdk_version,
+            } for d, min_sdk_version in ctx.attr.allowed_deps.items()
+        }),
     )
 
 _apex_deps_validation = rule(
     implementation = _apex_deps_validation_impl,
     attrs = {
         "deps": attr.label_list(providers = [ApexDepsInfo]),
-        "allowed_deps": attr.string_list(),
+        "allowed_deps": attr.string_dict(),
         "unexpected_dep_names": attr.string_list(),
-        "_default_apex_allowed_deps": attr.string_list(
-            default = [
-                "libc_llndk_headers(minSdkVersion:apex_inherit)",
-                "libc_headers(minSdkVersion:apex_inherit)",
-                "libc++abi(minSdkVersion:apex_inherit)",
-                "libc++_static(minSdkVersion:apex_inherit)",
-                "libc++(minSdkVersion:apex_inherit)",
-                "libc++demangle(minSdkVersion:apex_inherit)",
-            ],
-        ),
     },
 )
 
@@ -1828,12 +1841,12 @@ def _test_apex_deps_validation_success():
     _apex_deps_validation(
         name = validation_name,
         deps = [":" + name],
-        allowed_deps = [
-            specific_apex_available_name + "(minSdkVersion:30)",
-            any_apex_available_name + "(minSdkVersion:30)",
+        allowed_deps = {
+            specific_apex_available_name: "30",
+            any_apex_available_name: "30",
             # The shared lib has stubs that make it always platform available
-            platform_available_but_dep_with_no_platform_available_name + "(minSdkVersion:30)",
-        ],
+            platform_available_but_dep_with_no_platform_available_name: "30",
+        },
         unexpected_dep_names = [
             no_platform_available_name,
             no_platform_available_transitive_dep_name,

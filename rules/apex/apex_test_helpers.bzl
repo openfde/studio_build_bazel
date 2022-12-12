@@ -78,5 +78,6 @@ def test_apex(
         manifest = manifest,
         certificate = certificate,
         tags = ["manual"],
+        perform_dependency_validation = False,
         **kwargs
     )

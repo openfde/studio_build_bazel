@@ -598,8 +598,9 @@ def _apex_rule_impl(ctx):
             )
         ],
     )
-    if not ctx.attr._unsafe_disable_apex_allowed_deps_check[BuildSettingInfo].value:
-        validate_apex_deps(ctx, transitive_deps, allowed_apex_deps)
+    if ctx.attr.perform_dependency_validation and not ctx.attr._unsafe_disable_apex_allowed_deps_check[BuildSettingInfo].value:
+        allowed_deps_manifest = allowed_apex_deps
+        validate_apex_deps(ctx, transitive_deps, allowed_deps_manifest)
 
     return [
         DefaultInfo(files = depset([signed_apex])),
@@ -728,6 +729,9 @@ _apex = rule(
         # allowed deps check
         "_unsafe_disable_apex_allowed_deps_check": attr.label(
             default = "//build/bazel/rules/apex:unsafe_disable_apex_allowed_deps_check",
+        ),
+        "perform_dependency_validation": attr.bool(
+            default = True,
         ),
 
         # Build settings.
