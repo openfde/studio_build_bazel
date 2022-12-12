@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b82b54c_4ae58f87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-12T17:29:40Z",
+      "side": 1,
+      "message": "The change already reviewed and submitted internally. This CL cherry-picks the change to AOSP.",
+      "revId": "39162816144b72114dcbd49daa18706d066bfbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
