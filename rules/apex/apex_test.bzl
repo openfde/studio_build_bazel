@@ -1232,34 +1232,6 @@ min_sdk_version_apex_inherit_test = analysistest.make(
     extra_target_under_test_aspects = [feature_check_aspect],
 )
 
-def _test_min_sdk_version_apex_inherit():
-    name = "min_sdk_version_apex_inherit"
-    test_name = name + "_test"
-    cc_name = name + "_lib_cc"
-    apex_min = "29"
-
-    cc_library_shared(
-        name = cc_name,
-        srcs = [name + "_lib.cc"],
-        tags = ["manual"],
-        min_sdk_version = "apex_inherit",
-    )
-
-    test_apex(
-        name = name,
-        native_shared_libs_32 = [cc_name],
-        min_sdk_version = apex_min,
-    )
-
-    min_sdk_version_apex_inherit_test(
-        name = test_name,
-        target_under_test = name,
-        apex_min = apex_min,
-        cc_target = cc_name + "_unstripped",
-    )
-
-    return test_name
-
 def _apex_provides_base_zip_files_test_impl(ctx):
     env = analysistest.begin(ctx)
     target_under_test = analysistest.target_under_test(env)
@@ -1720,12 +1692,12 @@ _apex_deps_validation_test = analysistest.make(
         "allowed_deps_manifest": attr.string_list(),
         "_default_apex_deps": attr.string_list(
             default = [
-                "libc_llndk_headers(minSdkVersion:apex_inherit)",
-                "libc_headers(minSdkVersion:apex_inherit)",
-                "libc++abi(minSdkVersion:apex_inherit)",
-                "libc++_static(minSdkVersion:apex_inherit)",
-                "libc++(minSdkVersion:apex_inherit)",
-                "libc++demangle(minSdkVersion:apex_inherit)",
+                "libc_llndk_headers(minSdkVersion:29)",
+                "libc_headers(minSdkVersion:29)",
+                "libc++abi(minSdkVersion:29)",
+                "libc++_static(minSdkVersion:29)",
+                "libc++(minSdkVersion:29)",
+                "libc++demangle(minSdkVersion:29)",
             ],
         ),
     },
@@ -1856,7 +1828,6 @@ def apex_test_suite(name):
             _test_apex_certificate_none(),
             _test_apex_certificate_name(),
             _test_apex_certificate_label(),
-            _test_min_sdk_version_apex_inherit(),
             _test_apex_testonly_with_manifest(),
             _test_apex_provides_base_zip_files(),
             _test_apex_testonly_without_manifest(),
