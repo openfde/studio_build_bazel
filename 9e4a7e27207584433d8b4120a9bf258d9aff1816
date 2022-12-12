@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000034167848",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2311011?revision\u003d27",
+      "fixSuggestions": [
+        {
+          "fixId": "3db2cc40_8364f05c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_proto.bzl",
+              "range": {
+                "startLine": 153,
+                "startChar": 0,
+                "endLine": 154,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs\n"
+            },
+            {
+              "path": "rules/cc/cc_proto.bzl",
+              "range": {
+                "startLine": 171,
+                "startChar": 0,
+                "endLine": 172,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs\n"
+            },
+            {
+              "path": "rules/cc/cc_proto.bzl",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs):\n"
+            },
+            {
+              "path": "rules/cc/cc_proto.bzl",
+              "range": {
+                "startLine": 188,
+                "startChar": 0,
+                "endLine": 189,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4a2ea4f5_123ce600",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-12-12T18:58:28Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_proto.bzl` to format the file, or apply the suggested fix.",
+      "revId": "9e4a7e27207584433d8b4120a9bf258d9aff1816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
