@@ -16,6 +16,24 @@
       "message": "just adding two new lines at the end of the files?",
       "revId": "62d18dff1cacf4025a7c85560e7ea7ec7f690a85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d80e4a_7fd0ee2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-12T16:33:55Z",
+      "side": 1,
+      "message": "Yeah I just uploaded this because when I run\n```\nbuildifier rules/**/*.bzl\n```\nthese two files always get modified, and then I have to reset them before I make a commit with other changes.",
+      "parentUuid": "eb5936c7_cbecce76",
+      "revId": "62d18dff1cacf4025a7c85560e7ea7ec7f690a85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
