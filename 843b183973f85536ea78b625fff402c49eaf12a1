@@ -136,6 +136,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ebe11b_85766a9a",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-12T19:17:54Z",
+      "side": 1,
+      "message": "I agree, I think we can follow up with migrating this to the analysis phase. Filed b/262263841 to track it.",
+      "parentUuid": "40d338a4_b937092a",
+      "revId": "843b183973f85536ea78b625fff402c49eaf12a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e3e1c6_898cf0c9",
