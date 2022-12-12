@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1fa5b94_6eff7eed",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-12T19:12:18Z",
+      "side": 1,
+      "message": "Yes, that\u0027s why I was suggesting replacing `apex_inherit` with `29` during b2build, so that we didn\u0027t have to do the LSC first, but still removed `apex_inherit` from bazel.",
+      "parentUuid": "c3a6f97c_723079ce",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae70e2cb_4389fcb9",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 5
