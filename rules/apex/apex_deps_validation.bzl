@@ -151,9 +151,7 @@ def _strip_bp2build_label_suffix(name):
     return name
 
 def _min_sdk_version_string(version):
-    if version.apex_inherit:
-        return "apex_inherit"
-    elif version.min_sdk_version == None:
+    if version.min_sdk_version == None:
         return "(no version)"
     return version.min_sdk_version
 
@@ -197,9 +195,11 @@ def validate_apex_deps(ctx, transitive_deps, allowed_deps_manifest):
         "\n".join(apex_dep_infos_to_allowlist_strings(transitive_deps.to_list())),
     )
     validation_marker = ctx.actions.declare_file(ctx.label.name + ".allowed_deps")
+    #TODO(b/262009734) remove command replacing minSdkVersion:apex_inherit with minSdkVersion:29
     shell_command = """
         export module_diff=$(\
             cat {allowed_deps_manifest} | \
+            sed -e 's/minSdkVersion:apex_inherit/minSdkVersion:29/g' | \
             sed -e 's/^prebuilt_//g' | \
             sort | \
             comm -23 <(sort -u {apex_deps_file}) - \
