@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321153bd_c9f9fa80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-12T22:35:39Z",
+      "side": 1,
+      "message": "Hi, because the bazel shutdown issue is causing significant delays, could you please take a first look at the cl so I can address some comments this week?\n\nI\u0027m taking the next two weeks off but I\u0027m planning on logging in occasionally to push this cl through if there are no more big blockers.",
+      "revId": "a4f48e46b15cab8cef4f13f29bd4b753beea06d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
