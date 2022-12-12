@@ -49,7 +49,8 @@ def cc_binary(
         linkshared = True,
         linkopts = [],
         rtti = False,
-        use_libcrt = True,
+        use_libcrt = None,
+        link_crt = None,
         stl = "",
         cpp_std = "",
         additional_linker_inputs = None,
@@ -79,7 +80,17 @@ def cc_binary(
     else:
         toolchain_features.extend(["-dynamic_executable", "-dynamic_linker", "static_executable", "static_flag"])
 
-    if not use_libcrt:
+    if use_libcrt != None and link_crt != None and use_libcrt != link_crt:
+        print("¡¡¡WARNING: use_libcrt and link_crt differ:\t%s vs %s" % (use_libcrt, link_crt))
+
+    if use_libcrt == None and link_crt != None:
+        use_libcrt = link_crt
+    elif link_crt == None and use_libcrt != None:
+        link_crt = use_libcrt
+    elif use_libcrt == None:
+        use_libcrt = True  # Default to True
+
+    if not (use_libcrt or link_crt):
         toolchain_features += ["-use_libcrt"]
 
     if min_sdk_version:
