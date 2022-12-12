@@ -57,7 +57,6 @@ MinSdkVersionInfo = provider(
     "MinSdkVersionInfo provides metadata about the min_sdk_version attribute of a target",
     fields = {
         "min_sdk_version": "value of min_sdk_version",
-        "apex_inherit": "true if min_sdk_version: \"apex_inherit\" is present on the module",
     },
 )
 
@@ -70,28 +69,22 @@ def get_min_sdk_version(ctx):
         MinSdkVersionInfo
     """
     min_sdk_version = None
-    apex_inherit = False
     if hasattr(ctx.rule.attr, "min_sdk_version"):
         min_sdk_version = ctx.rule.attr.min_sdk_version
     else:
         # min_sdk_version in cc targets are represented as features
-        for f in ctx.rule.attr.features:
-            if f.startswith("sdk_version_"):
-                # e.g. sdk_version_29 or sdk_version_10000 or sdk_version_apex_inherit
-                sdk_version = f.removeprefix("sdk_version_")
-                if sdk_version == "apex_inherit":
-                    apex_inherit = True
-                elif min_sdk_version == None:
-                    min_sdk_version = sdk_version
-                else:
-                    fail(
-                        "found more than one sdk_version feature on {target}; features = {features}",
-                        target = ctx.label,
-                        features = ctx.rule.attr.features,
-                    )
+        sdk_version_features = [f for f in ctx.rule.attr.features if f.startswith("sdk_version_")]
+        if len(sdk_version_features) == 1:
+            min_sdk_version = sdk_version_features[0].removeprefix("sdk_version_")
+        elif len(sdk_version_features) > 1:
+            fail(
+                "found more than one sdk_version feature on {target}; features = {features}".format(
+                    target = ctx.label,
+                    features = ctx.rule.attr.features,
+                ),
+            )
     return MinSdkVersionInfo(
         min_sdk_version = min_sdk_version,
-        apex_inherit = apex_inherit,
     )
 
 def _compare_sdk_version(v1, v2):
