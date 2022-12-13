@@ -50,6 +50,10 @@ def cc_test(
         tidy_flags = None,
         tidy_disabled_srcs = None,
         tidy_timeout_srcs = None,
+        test_config = None,
+        template_test_config = None,
+        template_configs = [],
+        template_install_base = None,
         **kwargs):
     # NOTE: Keep this in sync with cc/test.go#linkerDeps
     if gtest:
