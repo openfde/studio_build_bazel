@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "690d7022_31ab8a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-13T00:10:23Z",
+      "side": 1,
+      "message": "Bypassing presubmit because the failures are unrelated to the CLs and marked as \"Already Broken\".",
+      "revId": "9322a29465eef68522f6407eee6615eee3d253c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
