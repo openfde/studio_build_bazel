@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f95eb3f_3d5f2531",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-13T18:16:34Z",
+      "side": 1,
+      "message": "`pyformat` did it.",
+      "parentUuid": "85f760ce_a125bbb9",
+      "revId": "479bed2bee7d2efc9504764a075c0ae1489a3a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3678b4e_2437fc10",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-13T17:27:34Z",
       "side": 1,
       "message": "nit: prefer hyphens instead of underscores. `--json-output` even?",
+      "revId": "479bed2bee7d2efc9504764a075c0ae1489a3a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c22736c_bf41e731",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-13T18:16:34Z",
+      "side": 1,
+      "message": "Okay with hypens.\n\n`--json-output` doesn\u0027t scream \"write this to a file\". `--json-output-file`? \nEven then, don\u0027t we want some description of what\u0027s in it other than that it\u0027s json formatted? \n\n`--json-output-file`? `--print-proto-json-output-file`? (Too verbose for my liking)",
+      "parentUuid": "f3678b4e_2437fc10",
       "revId": "479bed2bee7d2efc9504764a075c0ae1489a3a21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
