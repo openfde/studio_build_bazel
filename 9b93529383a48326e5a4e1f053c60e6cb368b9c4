@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d7a309_2b0be3c8",
+        "filename": "platforms/platform_mappings",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "welp, I didn\u0027t realize we use platform mapping files :(",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 67
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3f4cc4_16621090",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "nit: what does this name mean? (what is \"providing\"?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0375696_f5a75e93",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "Why are exactly these variables turned into constraints?",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 64
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d179b0_29180419",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "This will put vendor vars and non-vendor vars into the same namespace (into `providing_vars`). That is, one can currently have a variable called `FOO` and a vendor variable called `FOO` with different names and this change would make that impossible.\n\nIs that OK? (if so, why are there separate vendor variables?)",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719752a3_34e72284",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "when is this empty? That would mean that there are no target configurations?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbcdb84_0c300537",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2022-12-13T09:26:39Z",
+      "side": 1,
+      "message": "Thanks for this comment. I was wondering.",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 57
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
