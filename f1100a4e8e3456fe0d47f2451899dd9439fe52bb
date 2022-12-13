@@ -63,6 +63,30 @@
       },
       "revId": "f1100a4e8e3456fe0d47f2451899dd9439fe52bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c91cd7_47f7aab1",
+        "filename": "rules/cc/cc_prebuilt_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-13T15:35:57Z",
+      "side": 1,
+      "message": "Ack, sorry misremembered the other as exporting.",
+      "parentUuid": "42b0046c_133de48e",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "f1100a4e8e3456fe0d47f2451899dd9439fe52bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
