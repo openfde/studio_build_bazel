@@ -16,9 +16,9 @@ limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
-load("//build/bazel/rules/apex:cc.bzl", "CC_ATTR_ASPECTS")
+load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
-load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo", "CcStubLibrarySharedInfo")
+load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubLibrarySharedInfo")
 
 ApexAvailableInfo = provider(
     "ApexAvailableInfo collects APEX availability metadata.",
@@ -28,7 +28,7 @@ ApexAvailableInfo = provider(
     },
 )
 
-# Allowlist of APEX names that are validated with apex_available.
+# Denylist of APEX names that are validated with apex_available.
 #
 # Certain apexes are not checked because their dependencies aren't converting
 # apex_available to tags properly in the bp2build converters yet. See associated
@@ -39,7 +39,7 @@ _unchecked_apexes = [
     "com.android.media.swcodec",
 ]
 
-def _validate_apex_available(target, ctx):
+def _validate_apex_available(target, ctx, *, apex_available_tags, apex_name, base_apex_name):
     # testonly apexes aren't checked.
     if ctx.attr.testonly:
         return
@@ -56,18 +56,11 @@ def _validate_apex_available(target, ctx):
     if CcStubLibrarySharedInfo in target:
         return
 
-    # Extract the apex_available= tags from the full list of tags.
-    apex_available_tags = [
-        t.removeprefix("apex_available=")
-        for t in ctx.rule.attr.tags
-        if t.startswith("apex_available=")
-    ]
+    if ApexCcInfo not in target:
+        return
 
     if "//apex_available:anyapex" in apex_available_tags:
         return
-
-    apex_name = ctx.attr._apex_name[BuildSettingInfo].value
-    base_apex_name = ctx.attr._base_apex_name[BuildSettingInfo].value
 
     if apex_name in _unchecked_apexes:
         # Skipped unchecked APEXes.
@@ -85,27 +78,6 @@ def _validate_apex_available(target, ctx):
     # All good!
 
 def _apex_available_aspect_impl(target, ctx):
-    _validate_apex_available(target, ctx)
-    return []  # aspects need to return something.
-
-apex_available_aspect = aspect(
-    implementation = _apex_available_aspect_impl,
-    attrs = {
-        "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
-        "_base_apex_name": attr.label(default = "//build/bazel/rules/apex:base_apex_name"),
-        "testonly": attr.bool(default = False),  # propagated from the apex
-    },
-    # This can lead to false negatives, where new non-cc deps are
-    # added and the checks aren't applied on them.
-    #
-    # The good thing is that we control exactly which files get included in an
-    # APEX, so this could technically be * (all edges), and then we filter for
-    # payload-contributing targets in the apex_available_aspect, perhaps by
-    # inspecting for special Providers, like ApexCcInfo.
-    attr_aspects = CC_ATTR_ASPECTS,
-)
-
-def _apex_platform_available_aspect_impl(target, ctx):
     apex_available_tags = [
         t.removeprefix("apex_available=")
         for t in ctx.rule.attr.tags
@@ -133,6 +105,14 @@ def _apex_platform_available_aspect_impl(target, ctx):
         # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/cc.go;l=3670;drc=89ff729d1d65fb0ce2945ec6b8c4777a9d78dcab
         platform_available = True
 
+    _validate_apex_available(
+        target,
+        ctx,
+        apex_available_tags = apex_available_tags,
+        apex_name = ctx.attr._apex_name[BuildSettingInfo].value,
+        base_apex_name = ctx.attr._base_apex_name[BuildSettingInfo].value,
+    )
+
     return [
         ApexAvailableInfo(
             platform_available = platform_available,
@@ -140,8 +120,13 @@ def _apex_platform_available_aspect_impl(target, ctx):
         ),
     ]
 
-apex_platform_available_aspect = aspect(
-    implementation = _apex_platform_available_aspect_impl,
+apex_available_aspect = aspect(
+    implementation = _apex_available_aspect_impl,
     provides = [ApexAvailableInfo],
     attr_aspects = ["*"],
+    attrs = {
+        "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
+        "_base_apex_name": attr.label(default = "//build/bazel/rules/apex:base_apex_name"),
+        "testonly": attr.bool(default = False),  # propagated from the apex
+    },
 )

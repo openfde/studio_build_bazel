@@ -45,6 +45,7 @@ _IGNORED_REPOSITORIES = [
     "bazel_tools",
 ]
 _IGNORED_RULE_KINDS = [
+    "string_setting",
     # These rule kinds cannot be skipped by checking providers because most
     # targets have a License provider
     "_license",

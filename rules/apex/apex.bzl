@@ -30,7 +30,7 @@ load(
     "license_map_notice_files",
     "license_map_to_json",
 )
-load("//build/bazel/rules/apex:apex_available.bzl", "apex_available_aspect", "apex_platform_available_aspect")
+load("//build/bazel/rules/apex:apex_available.bzl", "apex_available_aspect")
 load(":apex_key.bzl", "ApexKeyInfo")
 load(":apex_info.bzl", "ApexInfo")
 load(":bundle.bzl", "apex_zip_files")
@@ -636,7 +636,6 @@ def _apex_rule_impl(ctx):
 STANDARD_PAYLOAD_ASPECTS = [
     license_aspect,
     apex_available_aspect,
-    apex_platform_available_aspect,
     apex_deps_validation_aspect,
 ]
 
