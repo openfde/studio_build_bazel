@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7774f0_27bcd3c5",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T21:42:28Z",
+      "side": 1,
+      "message": "Followed up in aosp/2351842.",
+      "parentUuid": "5c86b78a_d9e7e124",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "9fe781fbdde44f7a28ccd1f9fc0279c7d9cab169",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "714fcef9_1090cd46",
