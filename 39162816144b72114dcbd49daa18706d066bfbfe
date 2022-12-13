@@ -50,6 +50,24 @@
       "message": "Bypassing presubmit because the failures are unrelated to the CLs and marked as \"Already Broken\".",
       "revId": "39162816144b72114dcbd49daa18706d066bfbfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc30879_bd87d505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-13T00:12:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52006641_b2638b1c",
+      "revId": "39162816144b72114dcbd49daa18706d066bfbfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
