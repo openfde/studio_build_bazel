@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef5dc7a_7ac2d2e5",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T20:18:31Z",
+      "side": 1,
+      "message": "That\u0027s handled by the return value of `min_sdk_version \u003d\u003d None` which is a valid condition.",
+      "parentUuid": "54a6e8f8_1e623625",
+      "revId": "afb1b0992bce52fc01d8f6a41fcb6b478197c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb231af_44a67b00",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-13T18:31:42Z",
       "side": 1,
       "message": "We\u0027re not actually using this as a provider, so I think it would be better just to return the min_sdk_version directly.",
+      "revId": "afb1b0992bce52fc01d8f6a41fcb6b478197c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6e5dda_d12b6144",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T20:18:31Z",
+      "side": 1,
+      "message": "Reverted back to the case where this returns two values. Not sure of Starlark style in this case, if this constitutes using a provider, but it seems feasible that this could be provided by a rule at some point.",
+      "parentUuid": "3cb231af_44a67b00",
       "revId": "afb1b0992bce52fc01d8f6a41fcb6b478197c765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
