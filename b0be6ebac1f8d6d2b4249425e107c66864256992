@@ -22,6 +22,30 @@
       },
       "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f42794_3e7fd98a",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-13T16:53:01Z",
+      "side": 1,
+      "message": "there should be only one linker_inputs and one libraries base on the code here: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_static.bzl;l\u003d360?q\u003dcc_library_static\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "parentUuid": "bcdfde82_092b2f51",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 93
+      },
+      "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
