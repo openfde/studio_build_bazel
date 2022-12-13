@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73dbeedb_0bbf91d0",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-13T20:09:32Z",
+      "side": 1,
+      "message": "You can use `if native.existing_rule(\"//build/bazel/platforms:android_target_secondary\"):` instead of checking the product variables again, and you don\u0027t need to check that the primary arch is 64 bit because the secondary arch wouldn\u0027t exist if the primary were 32 bit.",
+      "revId": "64c94b220afa1f928351b5d4a3110681e0c0f374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
