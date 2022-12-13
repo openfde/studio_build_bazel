@@ -126,6 +126,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ccab65_b35369eb",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T20:20:53Z",
+      "side": 1,
+      "message": "Discussed offline with colefaust@. Reverted this CL to using `apex_inherit` and will remove `apex_inherit` in a future CL.\n\nRemoving `apex_inherit` here causes the APEX deps validation change to depend on that feature, and I\u0027d rather separate the two topics.",
+      "parentUuid": "ea76a1bd_4dbb3f11",
+      "revId": "befa4c606fe1607812cae3f16c9d71bc88361bc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae70e2cb_4389fcb9",
