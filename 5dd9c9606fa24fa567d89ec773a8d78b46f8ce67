@@ -16,6 +16,24 @@
       "message": "This doc doesn\u0027t really make sense to me. I think something like `If specified, override \"version: 0\" in apex_manifest.json with this value instead of the branch default. Non-zero versions will not be changed.`.\n\nThe key part being the words \"this value\".",
       "revId": "5dd9c9606fa24fa567d89ec773a8d78b46f8ce67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce2d0a5_6d7d9ce6",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-13T04:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4256e47_3220e355",
+      "revId": "5dd9c9606fa24fa567d89ec773a8d78b46f8ce67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
