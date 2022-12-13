@@ -70,6 +70,30 @@
       },
       "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6004fbe_c9888f0a",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-13T18:36:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12810685_46f7d510",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 93
+      },
+      "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
