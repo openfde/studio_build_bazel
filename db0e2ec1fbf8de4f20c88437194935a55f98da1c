@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894d5853_c343c1fc",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T03:48:40Z",
+      "side": 0,
+      "message": "I think the logic here may have been wrong since these two values are strings. For example, this block would get triggered for when `min_sdk_version \u003d\u003d \"10000\"` and `version \u003d\u003d \"29\"` since `\"10000\" \u003c \"29\"`.",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "db0e2ec1fbf8de4f20c88437194935a55f98da1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
