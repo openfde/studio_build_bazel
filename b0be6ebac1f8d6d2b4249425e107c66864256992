@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcdfde82_092b2f51",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T15:20:53Z",
+      "side": 1,
+      "message": "What if there are more than one input? Should we fail in that case, or are we guaranteed that there is only one?",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 93
+      },
+      "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
