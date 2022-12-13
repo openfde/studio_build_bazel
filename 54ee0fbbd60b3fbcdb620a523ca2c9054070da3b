@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2be3c3_efdb8f8f",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-13T20:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580750bd_e0dbd1e6",
+      "revId": "54ee0fbbd60b3fbcdb620a523ca2c9054070da3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca6ae529_d58ee505",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-09T23:37:24Z",
       "side": 1,
       "message": "These platforms won\u0027t exist after multi-product bazel",
+      "revId": "54ee0fbbd60b3fbcdb620a523ca2c9054070da3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7f827c1_ac5846e7",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-13T20:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca6ae529_d58ee505",
       "revId": "54ee0fbbd60b3fbcdb620a523ca2c9054070da3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
