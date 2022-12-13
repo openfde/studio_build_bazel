@@ -46,6 +46,30 @@
       },
       "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12810685_46f7d510",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-13T17:06:49Z",
+      "side": 1,
+      "message": "gotcha, to make this easier to read, could you leave a comment to that effect, or perhaps fail if this is not the case?",
+      "parentUuid": "55f42794_3e7fd98a",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 93
+      },
+      "revId": "b0be6ebac1f8d6d2b4249425e107c66864256992",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
