@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85f760ce_a125bbb9",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-13T17:27:34Z",
+      "side": 1,
+      "message": "nit: I guess your IDE auto-formatted like this.",
+      "revId": "479bed2bee7d2efc9504764a075c0ae1489a3a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3678b4e_2437fc10",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-13T17:27:34Z",
+      "side": 1,
+      "message": "nit: prefer hyphens instead of underscores. `--json-output` even?",
+      "revId": "479bed2bee7d2efc9504764a075c0ae1489a3a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
