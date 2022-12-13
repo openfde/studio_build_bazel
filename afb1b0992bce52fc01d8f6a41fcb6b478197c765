@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a6e8f8_1e623625",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-13T18:31:42Z",
+      "side": 1,
+      "message": "Consider changing this to `!\u003d 1`, in case the sdk version feature wasn\u0027t there for some reason.",
+      "revId": "afb1b0992bce52fc01d8f6a41fcb6b478197c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb231af_44a67b00",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-13T18:31:42Z",
+      "side": 1,
+      "message": "We\u0027re not actually using this as a provider, so I think it would be better just to return the min_sdk_version directly.",
+      "revId": "afb1b0992bce52fc01d8f6a41fcb6b478197c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
