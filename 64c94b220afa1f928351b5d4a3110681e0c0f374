@@ -16,6 +16,24 @@
       "message": "You can use `if native.existing_rule(\"//build/bazel/platforms:android_target_secondary\"):` instead of checking the product variables again, and you don\u0027t need to check that the primary arch is 64 bit because the secondary arch wouldn\u0027t exist if the primary were 32 bit.",
       "revId": "64c94b220afa1f928351b5d4a3110681e0c0f374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c548c3ef_fd26225b",
+        "filename": "platforms/product_variables/product_platform.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-14T06:54:09Z",
+      "side": 1,
+      "message": "Thanks for pointing out that. \n\nI feel it is an optimization that hides the real case/purpose I would like to see being described in the code directly, which also needs more eye ball parsing and implies readers can quickly understand the background that we have discussed in last several days. So IMO it optimizes the code but kind of hurts the readability.",
+      "parentUuid": "73dbeedb_0bbf91d0",
+      "revId": "64c94b220afa1f928351b5d4a3110681e0c0f374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
