@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/cc/cc_library_common.bzl` to format the file, or apply the suggested fix.",
       "revId": "906f9d98bb4d97b6d6399e23552b5b3141cddc5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000034345241",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2355506?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "70006d6b_6adcc971",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_common.bzl",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "         \"an integer and/or is not a recognized codename. Valid api levels are:\" +\n         str(api_levels))\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8de73612_83a96c27",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-12-14T15:41:09Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_common.bzl` to format the file, or apply the suggested fix.",
+      "revId": "906f9d98bb4d97b6d6399e23552b5b3141cddc5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
