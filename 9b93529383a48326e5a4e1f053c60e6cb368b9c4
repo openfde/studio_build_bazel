@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd3b807_99c3d9d0",
+        "filename": "platforms/platform_mappings",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-14T21:50:06Z",
+      "side": 1,
+      "message": "yeah, for the android rules. It\u0027s unfortunate because without it I could remove this `current_android_platform`. It seems like we should maybe not use `rules_android` and instead write our own rules because they\u0027ve got so much baggage like this.",
+      "parentUuid": "a3d7a309_2b0be3c8",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 67
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d3f4cc4_16621090",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T09:26:39Z",
       "side": 1,
       "message": "nit: what does this name mean? (what is \"providing\"?)",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 18
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6782d1e8_9452dafd",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-14T21:50:06Z",
+      "side": 1,
+      "message": "Pretty much all the comments you\u0027ve made on this cl are about code that already existed, and I just moved it around.\n\nBut renamed to attribute_vars and added a comment.",
+      "parentUuid": "1d3f4cc4_16621090",
       "range": {
         "startLine": 23,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f3e2d8_4c921152",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-14T21:50:06Z",
+      "side": 1,
+      "message": "In soong you can say:\n\n```\nsoong_config_variables: {\n    some_bool_var: {\n        some_attribute: true,\n    },\n},\n```\nTo set certain attributes only if the config variable is set. In bazel we translate this to a select on the attribute, so we need these constraints to select on.",
+      "parentUuid": "a0375696_f5a75e93",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 64
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76d179b0_29180419",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20aab90e_b05dbc23",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-14T21:50:06Z",
+      "side": 1,
+      "message": "The \"VendorVars\" are the soong config variables, set via `$(call soong_config_set)` in product config files. There\u0027s also a `product {` section in soong that has a different set of variables that we also translate into a select statement. In theory we could break these up into two separate lists, currently attributes that were in the `product` section in soong could access both those variables and the soong config variables when converted to bazel, but it\u0027s unrelated to this cl.",
+      "parentUuid": "76d179b0_29180419",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "719752a3_34e72284",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-12-13T09:26:39Z",
       "side": 1,
       "message": "when is this empty? That would mean that there are no target configurations?",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "9b93529383a48326e5a4e1f053c60e6cb368b9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698b3e4e_e261b790",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-14T21:50:06Z",
+      "side": 1,
+      "message": "It\u0027s empty on the \"ndk\" product. There\u0027s some hackery that goes on there, I think the ndk product is not used in a regular soong build, but with some separate build script that generates a workable soong.variables file.\n\nAgain this code existed before.",
+      "parentUuid": "719752a3_34e72284",
       "range": {
         "startLine": 105,
         "startChar": 4,
