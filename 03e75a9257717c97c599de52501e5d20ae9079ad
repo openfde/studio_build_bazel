@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a899ab22_42373d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-14T12:45:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "03e75a9257717c97c599de52501e5d20ae9079ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "229cbbbe_336ecaae",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-12-13T21:42:05Z",
       "side": 1,
       "message": "Took the advice of the comment\n```\n    # The good thing is that we control exactly which files get included in an\n    # APEX, so this could technically be * (all edges), and then we filter for\n    # payload-contributing targets in the apex_available_aspect, perhaps by\n    # inspecting for special Providers, like ApexCcInfo.\n```\nWill this be missing things?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "03e75a9257717c97c599de52501e5d20ae9079ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f687e80_3ca3318b",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-14T12:45:38Z",
+      "side": 1,
+      "message": "Possibly. The risk might be low now, but we can consider adding safeguards for easier checking in the future.\n\nWhat do you think about extending ApexAvailableInfo to also propagate unchecked target labels to the APEX itself? That is, for the skipped targets here, store them in a depset in ApexAvailableInfo, propagate upwards to the APEX, and generate the list into a non-default output file, like an the _using.txt/_backing.txt files.",
+      "parentUuid": "229cbbbe_336ecaae",
       "range": {
         "startLine": 59,
         "startChar": 0,
