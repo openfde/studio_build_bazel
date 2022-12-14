@@ -22,6 +22,30 @@
       },
       "revId": "9cd55881db43bd21eff374b527999b621f1ed0ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c486c2a_4ec13cca",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-14T15:40:38Z",
+      "side": 1,
+      "message": "It looks like all sdk_versions that get passed around the rules are actually just string-typed ints. Followed up in aosp/2355506 to make these actually ints.",
+      "parentUuid": "a177c329_ef4d90f8",
+      "range": {
+        "startLine": 98,
+        "startChar": 11,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "9cd55881db43bd21eff374b527999b621f1ed0ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

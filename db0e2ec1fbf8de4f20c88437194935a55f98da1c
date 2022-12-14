@@ -22,6 +22,30 @@
       },
       "revId": "db0e2ec1fbf8de4f20c88437194935a55f98da1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da24d4a_06a83540",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-14T15:40:38Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "894d5853_c343c1fc",
+      "range": {
+        "startLine": 64,
+        "startChar": 15,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "db0e2ec1fbf8de4f20c88437194935a55f98da1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
