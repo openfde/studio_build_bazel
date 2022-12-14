@@ -15,6 +15,9 @@ limitations under the License.
 """
 
 load("//build/bazel/rules/cc:cc_hidl_library.bzl", "cc_hidl_library")
+load("//build/bazel/rules/java:hidl_library.bzl", "java_hidl_library")
+
+#load("//build/bazel/rules/java:java_constants_hidl_library.bzl", "java_constants_hidl_library")
 load("//build/bazel/rules/hidl:hidl_library.bzl", "hidl_library")
 
 INTERFACE_SUFFIX = "_interface"
@@ -25,7 +28,9 @@ def hidl_interface(
         deps = [],
         root = "",
         root_interface_file = "",
-        min_sdk_version = ""):
+        min_sdk_version = "",
+        gen_java = True,
+        gen_java_constants = False):
     "Bazel macro to correspond with the hidl_interface Soong module."
 
     interface_name = name + INTERFACE_SUFFIX
@@ -46,3 +51,17 @@ def hidl_interface(
         dynamic_deps = deps,
         min_sdk_version = min_sdk_version,
     )
+
+    if gen_java:
+        java_hidl_library(
+            name = name,
+            interface = interface_name,
+            deps = deps,
+        )
+
+#    if gen_java_constants:
+#        java_constants_hidl_library(
+#            name = name,
+#            interface = interface_name,
+#            deps = deps,
+#        )
