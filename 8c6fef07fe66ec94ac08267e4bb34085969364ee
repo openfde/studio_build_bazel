@@ -33,6 +33,24 @@
       "message": "is this better or faster than grep?",
       "revId": "8c6fef07fe66ec94ac08267e4bb34085969364ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cebd1ce3_61bbf003",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2022-12-14T16:23:25Z",
+      "side": 1,
+      "message": "just not using shell script from python unless necessary (e.g. to run soong_ui.bash)",
+      "parentUuid": "f185780c_1e84d130",
+      "revId": "8c6fef07fe66ec94ac08267e4bb34085969364ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
