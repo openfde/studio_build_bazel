@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47442a4f_1e126309",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-15T07:23:22Z",
+      "side": 1,
+      "message": "`_validate_apex_available` returns nothing, or am I missing something?",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
