@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec397338_ebe9cabd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-15T15:36:41Z",
+      "side": 1,
+      "message": "Amazing work! Generally LGTM, except for the soong_injection bits in the Soong CL (and potentially being able to unblock from the cd change to submit this quicker)",
+      "revId": "9522a4d418e1af3cad6290bb766e602f70cc8d35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
