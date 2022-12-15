@@ -22,6 +22,30 @@
       },
       "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0356bc_a2468fcb",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-15T14:30:38Z",
+      "side": 1,
+      "message": ":) yeah sorry this one is still WIP. I noticed the original patchset, filtering via ApexCcInfo, was a no-op because I didn\u0027t have any `required_[aspect_]providers` attributes set, so no targets had ApexCcInfo.\n\nWorking on a different approach now",
+      "parentUuid": "47442a4f_1e126309",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
