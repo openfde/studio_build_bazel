@@ -45,6 +45,30 @@
       },
       "revId": "d8dbb6d93116a7b2ec23514ffa7879ad2fedff17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a4b886b_5eefac6f",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-15T23:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4896f042_ae97b3ac",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 65
+      },
+      "revId": "d8dbb6d93116a7b2ec23514ffa7879ad2fedff17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
