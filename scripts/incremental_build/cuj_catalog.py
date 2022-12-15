@@ -451,7 +451,18 @@ def get_cujgroups() -> list[CujGroup]:
         for d
         in [pkg_free, leaf_pkg_free]]
   ]
+
+  def touch(r: str) -> CujGroup:
+    return CujGroup(r+ ' After', [
+        CujStep('touch',
+                lambda: util.get_top_dir().joinpath(r).touch(exist_ok=True))
+    ])
+
+  touchers = [touch(d) for d in os.listdir(util.get_top_dir()) if
+              d != 'out' and d[0] != '.']
+
   return [
+      *touchers,
       CujGroup('', [CujStep('no change', lambda: None)]),
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
