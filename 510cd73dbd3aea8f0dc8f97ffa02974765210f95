@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b638436_b32bc05f",
+        "filename": "bin/bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-16T20:24:34Z",
+      "side": 1,
+      "message": "shortened it to product_config_platforms, with a TODO to rename it to product_config. I didn\u0027t want to deal with the conflicts with the existing product_config directory yet.",
+      "parentUuid": "736aef08_800e4f0f",
+      "range": {
+        "startLine": 129,
+        "startChar": 63,
+        "endLine": 129,
+        "endChar": 89
+      },
+      "revId": "510cd73dbd3aea8f0dc8f97ffa02974765210f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edbb820c_6b0fe69b",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-16T03:59:59Z",
       "side": 1,
       "message": "I would consider submitting this and handle the cd change later, but entirely up to you.",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 52
+      },
+      "revId": "510cd73dbd3aea8f0dc8f97ffa02974765210f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dce1ad1_067029f5",
+        "filename": "bin/bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2022-12-16T20:24:34Z",
+      "side": 1,
+      "message": "Done, rebased off of that cl.",
+      "parentUuid": "edbb820c_6b0fe69b",
       "range": {
         "startLine": 242,
         "startChar": 12,
