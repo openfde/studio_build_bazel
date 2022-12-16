@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736aef08_800e4f0f",
+        "filename": "bin/bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-16T03:59:59Z",
+      "side": 1,
+      "message": "nit: shorten this to just product_config? (There\u0027s already a directory named that)",
+      "range": {
+        "startLine": 129,
+        "startChar": 63,
+        "endLine": 129,
+        "endChar": 89
+      },
+      "revId": "510cd73dbd3aea8f0dc8f97ffa02974765210f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbb820c_6b0fe69b",
+        "filename": "bin/bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-16T03:59:59Z",
+      "side": 1,
+      "message": "I would consider submitting this and handle the cd change later, but entirely up to you.",
+      "range": {
+        "startLine": 242,
+        "startChar": 12,
+        "endLine": 242,
+        "endChar": 52
+      },
+      "revId": "510cd73dbd3aea8f0dc8f97ffa02974765210f95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
