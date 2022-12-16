@@ -16,6 +16,24 @@
       "message": "nit: not immediately clear why we need to pass the --build-started-time-unix-millis on both invocations of soong_ui.bash",
       "revId": "22a4589792c18a5da4bc01d38647ce62794f9b42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3483560_c1221bf4",
+        "filename": "bin/b",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2022-12-16T20:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbee6a0_b8024c98",
+      "revId": "22a4589792c18a5da4bc01d38647ce62794f9b42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
