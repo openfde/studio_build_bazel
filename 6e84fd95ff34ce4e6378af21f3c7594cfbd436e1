@@ -34,6 +34,24 @@
       "parentUuid": "4f661372_c3e0c177",
       "revId": "6e84fd95ff34ce4e6378af21f3c7594cfbd436e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68a9e83_3010fd64",
+        "filename": "bin/b",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2022-12-16T20:14:36Z",
+      "side": 1,
+      "message": "Noted. Please leave a TODO and tracking bug for the lack of darwin support due to this `date` usage. (Aside: if we want to leverage this for `m`, we are going to need to find a darwin-compatible call.)",
+      "parentUuid": "ea8749b3_1085d405",
+      "revId": "6e84fd95ff34ce4e6378af21f3c7594cfbd436e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
