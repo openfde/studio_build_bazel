@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f06f3e_de64b72e",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-19T16:27:47Z",
+      "side": 1,
+      "message": "Curious why doesn\u0027t `cc_library_static` need to add the \n```\nelse:\n        features \u003d features + select({\n            \"//build/bazel/rules/cc:android_coverage_lib_flag\": [\"android_coverage_lib\"],\n            \"//conditions:default\": [],\n        })\n\n        # TODO(b/233660582): deal with the cases where the default lib shouldn\u0027t be used\n        extra_archive_deps \u003d select({\n            \"//build/bazel/rules/cc:android_coverage_lib_flag\": [\"//system/extras/toolchain-extras:libprofile-clang-extras\"],\n            \"//conditions:default\": [],\n        })\n```\nblock like the other macros do?",
+      "revId": "5285fd7ae9d8cbf2e2a7c2637154cc1711e8835b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
