@@ -16,6 +16,24 @@
       "message": "Why do we need the `link_crt` flag? The code below looks like it will do the same thing as `use_libcrt`?",
       "revId": "3c74f59767a1c22898083337ee6a4be44c3646ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed48d8c_4faa9547",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-12-19T16:07:23Z",
+      "side": 1,
+      "message": "We really shouldn\u0027t need it, but we need to support [Soong\u0027s usages of `link_crt`](https://cs.android.com/search?q\u003dlink_crt\u0026ss\u003dandroid%2Fplatform%2Fsuperproject). So really there ends up being two equally valid declarations of the same intent and I warn if they differ.\n\nAs to what led to this: the need to [allowlist `linker`](https://cs.android.com/android/platform/superproject/+/master:build/soong/android/allowlists/allowlists.go;l\u003d717?q\u003dlink_crt\u0026ss\u003dandroid%2Fplatform%2Fsuperproject)",
+      "parentUuid": "08ea951f_e9fd0bf0",
+      "revId": "3c74f59767a1c22898083337ee6a4be44c3646ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
