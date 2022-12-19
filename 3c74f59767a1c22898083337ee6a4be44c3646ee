@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ea951f_e9fd0bf0",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-19T15:06:21Z",
+      "side": 1,
+      "message": "Why do we need the `link_crt` flag? The code below looks like it will do the same thing as `use_libcrt`?",
+      "revId": "3c74f59767a1c22898083337ee6a4be44c3646ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
