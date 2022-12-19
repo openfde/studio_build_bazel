@@ -34,6 +34,24 @@
       "parentUuid": "08ea951f_e9fd0bf0",
       "revId": "3c74f59767a1c22898083337ee6a4be44c3646ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd33cf9_3eee8c8c",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-19T16:17:27Z",
+      "side": 1,
+      "message": "In Soong, these are two separate properties (`no_libcrt` and `nocrt`), and the checks and logic for these two params are independent and have different semantics.\n\nInstead, take a look at how `link_crt` is handled in `cc_library_shared`: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_shared.bzl;l\u003d113;drc\u003d9a4df5a3329ecee5381784b7e141c70a12f45c0c\n\nand `use_libcrt`: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_static.bzl;l\u003d132-133;drc\u003d3613e2dfb09d8639e13552d701221171024f7c99",
+      "parentUuid": "fed48d8c_4faa9547",
+      "revId": "3c74f59767a1c22898083337ee6a4be44c3646ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
