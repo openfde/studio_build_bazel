@@ -16,6 +16,24 @@
       "message": "Curious why doesn\u0027t `cc_library_static` need to add the \n```\nelse:\n        features \u003d features + select({\n            \"//build/bazel/rules/cc:android_coverage_lib_flag\": [\"android_coverage_lib\"],\n            \"//conditions:default\": [],\n        })\n\n        # TODO(b/233660582): deal with the cases where the default lib shouldn\u0027t be used\n        extra_archive_deps \u003d select({\n            \"//build/bazel/rules/cc:android_coverage_lib_flag\": [\"//system/extras/toolchain-extras:libprofile-clang-extras\"],\n            \"//conditions:default\": [],\n        })\n```\nblock like the other macros do?",
       "revId": "5285fd7ae9d8cbf2e2a7c2637154cc1711e8835b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd87f1bd_ca2aeb98",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-19T19:30:53Z",
+      "side": 1,
+      "message": "this extra lib needs to be linked to a shared lib or a binary in order for the constructor to be run at loading time of the shared lib or binary: https://cs.android.com/android/platform/superproject/+/master:system/extras/toolchain-extras/profile-clang-extras.cpp;l\u003d44, for static as long as the shared lib or binary that links the static also has this extra lib linked it should be fine.",
+      "parentUuid": "32f06f3e_de64b72e",
+      "revId": "5285fd7ae9d8cbf2e2a7c2637154cc1711e8835b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
