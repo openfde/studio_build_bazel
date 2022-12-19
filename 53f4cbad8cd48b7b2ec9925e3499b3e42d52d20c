@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "961f9ff3_e71b618d",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-19T23:37:33Z",
+      "side": 1,
+      "message": "nit: should a local variable be all uppercase?",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 39
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced57e2d_5038e899",
+        "filename": "rules/cc/cc_library_static_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2022-12-19T23:37:33Z",
+      "side": 1,
+      "message": "two?",
+      "range": {
+        "startLine": 335,
+        "startChar": 51,
+        "endLine": 335,
+        "endChar": 54
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84a9f104_1d3d60e1",
         "filename": "rules/cc/cc_library_static_test.bzl",
         "patchSetId": 4
