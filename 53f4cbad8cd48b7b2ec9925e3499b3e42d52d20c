@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76de9dd_870936ef",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-19T20:17:11Z",
+      "side": 1,
+      "message": "For reference, can we have a comment with a link to https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/rules/cpp/CppActionNames.java;l\u003d57;drc\u003d4cd266aa1dfa53d8c8de44f7895edcfd46f74725",
+      "range": {
+        "startLine": 317,
+        "startChar": 43,
+        "endLine": 317,
+        "endChar": 66
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a9f104_1d3d60e1",
+        "filename": "rules/cc/cc_library_static_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-19T20:17:11Z",
+      "side": 1,
+      "message": "Nit, to be consistent with line 346, can we combine this with the following line to\n\n```\nargv \u003d actions[0].argv\n```",
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
