@@ -70,7 +70,7 @@ def _get_or_generate_test_config(ctx):
 
     # Check for existing tradefed configs and if found add a symlink.
     if c:
-        out = ctx.actions.declare_file(c.basename + ".test.config")
+        out = ctx.actions.declare_file(c.basename[:-4] + ".config")
         ctx.actions.symlink(
             output = out,
             target_file = c,
@@ -168,7 +168,7 @@ def tradefed_device_test(**kwargs):
         **kwargs
     )
 
-def tradefed_deviceless_test(**kwargs):
+def tradefed_host_driven_device_test(**kwargs):
     _tradefed_test(
         host = True,
         **kwargs
