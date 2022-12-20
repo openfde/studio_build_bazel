@@ -15,10 +15,11 @@ limitations under the License.
 """
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load(":utils.bzl", "strip_bp2build_label_suffix")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules/apex:cc.bzl", "CC_ATTR_ASPECTS")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
-load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo", "CcStubLibrarySharedInfo")
+load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubLibrarySharedInfo")
 
 ApexAvailableInfo = provider(
     "ApexAvailableInfo collects APEX availability metadata.",
@@ -68,6 +69,10 @@ def _validate_apex_available(target, ctx):
 
     apex_name = ctx.attr._apex_name[BuildSettingInfo].value
     base_apex_name = ctx.attr._base_apex_name[BuildSettingInfo].value
+    direct_deps = ctx.attr._direct_deps[BuildSettingInfo].value
+
+    if strip_bp2build_label_suffix(str(target.label)) in direct_deps:
+        return
 
     if apex_name in _unchecked_apexes:
         # Skipped unchecked APEXes.
@@ -93,6 +98,7 @@ apex_available_aspect = aspect(
     attrs = {
         "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
         "_base_apex_name": attr.label(default = "//build/bazel/rules/apex:base_apex_name"),
+        "_direct_deps": attr.label(default = "//build/bazel/rules/apex:apex_direct_deps"),
         "testonly": attr.bool(default = False),  # propagated from the apex
     },
     # This can lead to false negatives, where new non-cc deps are
