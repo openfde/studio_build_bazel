@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff2ab08_75e00ed2",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-20T14:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76de9dd_870936ef",
+      "range": {
+        "startLine": 317,
+        "startChar": 43,
+        "endLine": 317,
+        "endChar": 66
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcaf3a7_3669a478",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-20T14:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961f9ff3_e71b618d",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 39
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ced57e2d_5038e899",
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc6d49d_8672aad9",
+        "filename": "rules/cc/cc_library_static_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-20T14:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced57e2d_5038e899",
+      "range": {
+        "startLine": 335,
+        "startChar": 51,
+        "endLine": 335,
+        "endChar": 54
+      },
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84a9f104_1d3d60e1",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-12-19T20:17:11Z",
       "side": 1,
       "message": "Nit, to be consistent with line 346, can we combine this with the following line to\n\n```\nargv \u003d actions[0].argv\n```",
+      "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc57bd5_6ae7fb91",
+        "filename": "rules/cc/cc_library_static_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2022-12-20T14:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a9f104_1d3d60e1",
       "revId": "53f4cbad8cd48b7b2ec9925e3499b3e42d52d20c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
