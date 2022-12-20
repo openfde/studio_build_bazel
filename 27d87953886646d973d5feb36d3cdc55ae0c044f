@@ -22,6 +22,30 @@
       },
       "revId": "27d87953886646d973d5feb36d3cdc55ae0c044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492b170f_a39fe266",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2022-12-20T00:38:01Z",
+      "side": 1,
+      "message": "arm and arm64 cpu variant is \"generic\" and there is not flags for it. In the integration test I used \"aosp_cf_arm64_phone\" which has cpu variant \"cortext-a53\".",
+      "parentUuid": "e6c9c254_e525e899",
+      "range": {
+        "startLine": 1940,
+        "startChar": 20,
+        "endLine": 1940,
+        "endChar": 37
+      },
+      "revId": "27d87953886646d973d5feb36d3cdc55ae0c044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
