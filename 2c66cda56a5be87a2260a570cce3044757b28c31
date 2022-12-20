@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5f15ac_9584ebfb",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2022-12-20T19:04:48Z",
+      "side": 1,
+      "message": "Does it have to be `name + \".map.txt\"` here? If so, a comment would be helpful. Otherwise use `name + \"_librequires2\" + \".map.txt\"`?",
+      "revId": "2c66cda56a5be87a2260a570cce3044757b28c31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
