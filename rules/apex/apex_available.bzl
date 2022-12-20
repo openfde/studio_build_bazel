@@ -15,6 +15,7 @@ limitations under the License.
 """
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load(":utils.bzl", "strip_bp2build_label_suffix")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "CC_ATTR_ASPECTS")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
@@ -66,6 +67,11 @@ def _validate_apex_available(target, ctx, *, apex_available_tags, apex_name, bas
     if apex_name in _unchecked_apexes:
         # Skipped unchecked APEXes.
         return "unchecked_apex"
+
+    # https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex.go;l=2910;drc=862c0d68fff500d7fe59bc2fcfc9c7d75596e5b5
+    # If the shared variant is directly in the apex, skip validation
+    if strip_bp2build_label_suffix(str(target.label)) in ctx.attr._direct_deps[BuildSettingInfo].value:
+        return True
 
     elif base_apex_name not in apex_available_tags and apex_name not in apex_available_tags:
         return False
@@ -139,6 +145,7 @@ apex_available_aspect = aspect(
     attrs = {
         "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
         "_base_apex_name": attr.label(default = "//build/bazel/rules/apex:base_apex_name"),
+        "_direct_deps": attr.label(default = "//build/bazel/rules/apex:apex_direct_deps"),
         "testonly": attr.bool(default = False),  # propagated from the apex
     },
 )
