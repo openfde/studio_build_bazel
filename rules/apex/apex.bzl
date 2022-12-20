@@ -34,12 +34,13 @@ load("//build/bazel/rules/apex:apex_available.bzl", "apex_available_aspect", "ap
 load(":apex_key.bzl", "ApexKeyInfo")
 load(":apex_info.bzl", "ApexInfo")
 load(":bundle.bzl", "apex_zip_files")
-load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_deps_validation_aspect", "validate_apex_deps")
+load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_deps_validation_aspect", "validate_apex_deps", "validate_apex_static_deps")
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+load("//build/bazel/rules/cc:cc_library_static.bzl", "CcStaticLibraryInfo")
 
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
@@ -598,8 +599,13 @@ def _apex_rule_impl(ctx):
         ],
     )
     validation_files = []
+
     if not ctx.attr._unsafe_disable_apex_allowed_deps_check[BuildSettingInfo].value:
         validation_files.append(validate_apex_deps(ctx, transitive_deps, ctx.file.allowed_apex_deps_manifest))
+
+    transitive_static_deps = [d for d in transitive_deps.to_list() if d.is_static]
+
+    validate_apex_static_deps(ctx, transitive_static_deps)
 
     return [
         DefaultInfo(files = depset([signed_apex])),

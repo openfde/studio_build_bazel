@@ -21,6 +21,7 @@ load(":apex_key.bzl", "ApexKeyInfo")
 load(":cc.bzl", "get_min_sdk_version")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo")
+load("//build/bazel/rules/cc:cc_library_static.bzl", "CcStaticLibraryInfo")
 
 ApexDepsInfo = provider(
     "ApexDepsInfo collects transitive deps for dependency validation.",
@@ -35,6 +36,7 @@ ApexDepInfo = provider(
         "label": "Label of target",
         "is_external": "True if this target is an external dep to the APEX.",
         "min_sdk_version": "min_sdk_version of target",
+        "is_static": "True if this target is a static lib",
     },
 )
 
@@ -82,6 +84,7 @@ def _apex_dep_validation_aspect_impl(target, ctx):
 
     is_external = False
     include_self_in_transitive_deps = True
+    is_static = False
 
     if "manual" in ctx.rule.attr.tags and "apex_available_checked_manual_for_testing" not in ctx.rule.attr.tags:
         include_self_in_transitive_deps = False
@@ -104,6 +107,12 @@ def _apex_dep_validation_aspect_impl(target, ctx):
             # developed with updatability in mind and don't need manual approval.
             include_self_in_transitive_deps = False
 
+        if CcStaticLibraryInfo in target and len(apex_available_names) == 0:
+            # Propagate static lib that isn't availble to any apex upstream
+            # for validation
+            include_self_in_transitive_deps = True
+            is_static = True
+
     if ApexInfo in target:
         include_self_in_transitive_deps = False
 
@@ -114,6 +123,7 @@ def _apex_dep_validation_aspect_impl(target, ctx):
                 label = ctx.label,
                 is_external = is_external,
                 min_sdk_version = get_min_sdk_version(ctx),
+                is_static = is_static,
             ),
         ]
 
@@ -242,3 +252,42 @@ def validate_apex_deps(ctx, transitive_deps, allowed_deps_manifest):
     )
 
     return validation_marker
+
+def validate_apex_static_deps(ctx, transitive_static_deps):
+    """validate_apex_static_deps validates transitive_static_deps of an apex
+
+    In this context, there are two kind of transitive static deps:
+    1. Those that are generated from stubs-providing libs
+    2. Those that are not generated from stubs-providing libs
+
+    For the first kind, their shared variants can be directly or indirectly
+    included in an apex. If directly, we allow it. If indirectly, we disallow
+
+    The second kind is always disallowed.
+
+    Args:
+        ctx (rule context): a rule context
+        transitive_static_deps (depset[ApexDepsInfo]): list of transitive static dependencies
+            of an APEX.
+    """
+
+    direct_deps = [
+        d.label.name
+        for d in ctx.attr.native_shared_libs_32 + ctx.attr.native_shared_libs_64
+    ]
+
+    # apex_deps_validation_aspect propagates the static libs that aren't available
+    # to any apex.
+    # If the static libs are static variants of cc libraries that
+    # have shared variants directly included in the apex, allow
+    # Otherwise, disallow
+    for transitive_static_dep in transitive_static_deps:
+        if _strip_bp2build_label_suffix(transitive_static_dep.label.name) not in direct_deps:
+            msg = ("the {label} is a dependency of {apex_name} apex, " +
+                   "but does not include the apex in its apex_available tags").format(
+                label = transitive_static_dep.label,
+                apex_name = ctx.label,
+            )
+            fail(msg)
+
+    return
