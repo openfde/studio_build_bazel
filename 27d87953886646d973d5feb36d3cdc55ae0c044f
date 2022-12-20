@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c9c254_e525e899",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2022-12-20T00:32:58Z",
+      "side": 1,
+      "message": "This is the arch, but are we expecting to see a cpu variant flag as well?",
+      "range": {
+        "startLine": 1940,
+        "startChar": 20,
+        "endLine": 1940,
+        "endChar": 37
+      },
+      "revId": "27d87953886646d973d5feb36d3cdc55ae0c044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
