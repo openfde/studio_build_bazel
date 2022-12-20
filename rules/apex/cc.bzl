@@ -218,7 +218,7 @@ def _apex_cc_aspect_impl(target, ctx):
     ]
 
 # The list of attributes in a cc dep graph where this aspect will traverse on.
-CC_ATTR_ASPECTS = ["dynamic_deps", "deps", "shared", "src", "runtime_deps"]
+CC_ATTR_ASPECTS = ["dynamic_deps", "deps", "shared", "src", "runtime_deps", "static_deps"]
 
 # This aspect is intended to be applied on a apex.native_shared_libs attribute
 apex_cc_aspect = aspect(
