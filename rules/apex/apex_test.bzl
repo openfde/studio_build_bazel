@@ -19,6 +19,7 @@ load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "cc_stub_suite")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
+load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test", "target_under_test_exist_test")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load(":apex_info.bzl", "ApexInfo")
@@ -1874,7 +1875,7 @@ def _apex_transition_test(ctx):
 def _cc_compile_test_aspect_impl(target, ctx):
     transitive_march = []
     for dep in get_dep_targets(ctx, predicate = lambda target: _MarchInfo in target):
-        transitive_march += [dep[_MarchInfo].march]
+        transitive_march.append(dep[_MarchInfo].march)
     march_values = []
     if (target.label.name).startswith("apex_transition_lib"):
         for a in target.actions:
@@ -1941,6 +1942,178 @@ def _test_apex_transition():
 
     return [test_name + "_32", test_name + "_64"]
 
+def _test_no_static_linking_for_stubs_lib():
+    name = "no_static_linking_for_stubs_lib"
+    test_name = name + "_test"
+
+    # When cc_library_static doesn't specify apex_available tag, it means either
+    # 1. It is a static variant of a stubs-providing lib which  might be part of an apex
+    # 2. It is truly not included in any apex
+    cc_library_static(
+        name = name + "_static_unavailable_to_apex",
+        tags = [
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    cc_library_shared(
+        name = name + "_shared",
+        deps = [name + "_static_unavailable_to_apex"],
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_shared"],
+    )
+
+    expect_failure_test(
+        name = test_name,
+        target_under_test = name,
+        failure_message = "the @//build/bazel/rules/apex:no_static_linking_for_stubs_lib_static_unavailable_to_apex " +
+                          "is a dependency of @//build/bazel/rules/apex:no_static_linking_for_stubs_lib apex, " +
+                          "but does not include the apex in its apex_available tags",
+    )
+
+    return test_name
+
+def _test_allow_static_lib_in_apex_if_shared_variant_is_directly_in_apex():
+    name = "allow_static_lib_in_apex_if_shared_variant_is_directly_in_apex"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_foo",
+        # srcs = [name + "_lib.cc"],
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+        stubs_symbol_file = name + "_foo.map.txt",
+    )
+
+    # Even though this target isn't available to the apex, its shared variant
+    # is directly in the apex. Hence, it is allowed to be included in the apex
+    # This behavior is replicated from Soong
+    cc_library_static(
+        name = name + "_foo" + "_bp2build_cc_library_static",
+        srcs = [name + "_lib.cc"],
+        tags = [
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    cc_binary(
+        name = name + "_binary",
+        deps = [name + "_foo" + "_bp2build_cc_library_static"],
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [name + "_foo"],
+        binaries = [name + "_binary"],
+    )
+
+    target_under_test_exist_test(
+        name = test_name,
+        target_under_test = name,
+    )
+
+    return test_name
+
+def _test_disallow_static_lib_in_apex_if_shared_variant_is_not_directly_in_apex():
+    name = "disallow_static_lib_in_apex_if_shared_variant_is_not_directly_in_apex"
+    test_name = name + "_test"
+
+    cc_library_shared(
+        name = name + "_direct_dep",
+        implementation_dynamic_deps = select({
+            "//build/bazel/rules/apex:android-in_apex": [name + "_indirect_dep_stub_libs_current"],
+            "//build/bazel/rules/apex:android-non_apex": [name + "_indirect_dep"],
+        }),
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+        stubs_symbol_file = name + "_direct_dep.map.txt",
+    )
+
+    cc_library_shared(
+        name = name + "_indirect_dep",
+        system_dynamic_deps = [],
+        stl = "none",
+        stubs_symbol_file = name + "_indirect_dep.map.txt",
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    native.genrule(
+        name = name + "_genrule_indirect_dep_map_txt",
+        outs = [name + "_indirect_dep.map.txt"],
+        cmd = "touch $@",
+        tags = ["manual"],
+    )
+
+    cc_stub_suite(
+        name = name + "_indirect_dep_stub_libs",
+        soname = name + "_indirect_dep.so",
+        source_library = ":" + name + "_indirect_dep",
+        symbol_file = name + "_indirect_dep.map.txt",
+        versions = ["30"],
+    )
+
+    # This target isn't available to the apex and its shared variant is indirectly
+    # included in the apex, therefore it can't be included in an apex
+    # This behavior is replicated from Soong
+    cc_library_static(
+        name = name + "_libfoo" + "_bp2build_cc_library_static",
+        tags = [
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    cc_binary(
+        name = name + "_binary",
+        deps = [name + "_libfoo" + "_bp2build_cc_library_static"],
+        tags = [
+            "apex_available=" + name,
+            "apex_available_checked_manual_for_testing",
+            "manual",
+        ],
+    )
+
+    test_apex(
+        name = name,
+        binaries = [name + "_binary"],
+        native_shared_libs_32 = [name + "_direct_dep"],
+    )
+
+    expect_failure_test(
+        name = test_name,
+        target_under_test = name,
+        failure_message = "the @//build/bazel/rules/apex:disallow_static_lib_in_apex_if_shared_variant_is_not_directly_in_apex_libfoo_bp2build_cc_library_static is " +
+                          "a dependency of @//build/bazel/rules/apex:disallow_static_lib_in_apex_if_shared_variant_is_not_directly_in_apex apex, " +
+                          "but does not include the apex in its apex_available tags",
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1983,5 +2156,8 @@ def apex_test_suite(name):
             _test_apex_available(),
             _test_apex_available_with_base_apex(),
             _test_apex_deps_validation(),
+            _test_no_static_linking_for_stubs_lib(),
+            _test_allow_static_lib_in_apex_if_shared_variant_is_directly_in_apex(),
+            _test_disallow_static_lib_in_apex_if_shared_variant_is_not_directly_in_apex(),
         ] + _test_apex_transition(),
     )

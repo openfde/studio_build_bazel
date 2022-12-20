@@ -19,6 +19,7 @@ load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules/apex:cc.bzl", "CC_ATTR_ASPECTS")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo", "CcStubLibrarySharedInfo")
+load("//build/bazel/rules/cc:cc_library_static.bzl", "CcStaticLibraryInfo")
 
 ApexAvailableInfo = provider(
     "ApexAvailableInfo collects APEX availability metadata.",
@@ -54,6 +55,12 @@ def _validate_apex_available(target, ctx):
 
     # stubs are APIs, and don't specify apex_available, and aren't checked.
     if CcStubLibrarySharedInfo in target:
+        return
+
+    # cc_library_static target generated from stubs-providing lib does not
+    # set apex_available tag because technically it should not be part of any apex.
+    # In case it is part of an apex, validation is performed upstream at the apex rule
+    if CcStaticLibraryInfo in target:
         return
 
     # Extract the apex_available= tags from the full list of tags.
