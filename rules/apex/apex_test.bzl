@@ -13,14 +13,14 @@
 # limitations under the License.
 
 load("//build/bazel/rules:sh_binary.bzl", "sh_binary")
-load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate")
+load("//build/bazel/rules/android:android_app_certificate.bzl", "android_app_certificate")
 load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "cc_stub_suite")
+load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
-load(":apex.bzl", "apex")
 load(":apex_info.bzl", "ApexInfo")
 load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_dep_infos_to_allowlist_strings")
 load(":apex_test_helpers.bzl", "test_apex")
@@ -1860,6 +1860,40 @@ def _test_apex_deps_validation():
 
     return test_name
 
+def _test_no_static_linking_for_stubs_lib():
+    name = "no_static_linking_for_stubs_lib"
+    test_name = name + "_test"
+
+    # When cc_library_static dpesn't specify apex_available tag, it means either
+    # 1. It is a static variant of a stubs-providing lib which  might be part of an apex
+    # 2. It is truly not included in any apex
+    cc_library_static(
+        name = name + "_static_unavailable_to_apex",
+    )
+
+    cc_library_shared(
+        name = name + "_shared",
+        deps = [name + "_static_unavailable_to_apex"],
+        tags = ["apex_available=" + name, "manual"],
+    )
+
+    test_apex(
+        name = name,
+        native_shared_libs_32 = [
+            name + "_shared",
+        ],
+    )
+
+    expect_failure_test(
+        name = test_name,
+        target_under_test = name,
+        # failure_message = "vinhdfdfd",
+        failure_message = "the @//build/bazel/rules/apex:no_static_linking_for_stubs_lib_static_unavailable_to_apex _cc_library_combiner " +
+                          "is a dependency of no_static_linking_for_stubs_lib apex, but does not include the apex in its apex_available tags: []",
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -1902,5 +1936,6 @@ def apex_test_suite(name):
             _test_apex_available(),
             _test_apex_available_with_base_apex(),
             _test_apex_deps_validation(),
+            _test_no_static_linking_for_stubs_lib(),
         ],
     )
