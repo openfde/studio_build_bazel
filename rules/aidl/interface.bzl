@@ -295,6 +295,7 @@ def _cc_aidl_libraries(
         dynamic_deps = [],
         lang = None,
         aidl_flags = [],
+        tidy_checks_as_errors = [],
         **kwargs):
     """
     Generate AIDL stub code for cpp or ndk backend and wrap it in cc libraries (both shared and static variant)
@@ -323,12 +324,24 @@ def _cc_aidl_libraries(
         **kwargs
     )
 
+    if tidy_checks_as_errors != []:
+        fail("tidy_checks_as_errors cannot be overriden for aidl_interface cc_libraries")
+
+    tidy_checks_as_errors = [
+        "*",
+        "-clang-analyzer-deadcode.DeadStores",  # b/253079031
+        "-clang-analyzer-cplusplus.NewDeleteLeaks",  # b/253079031
+        "-clang-analyzer-optin.performance.Padding",  # b/253079031
+    ]
+
     cc_library_shared(
         name = name,
         srcs = [":" + aidl_code_gen],
         implementation_deps = implementation_deps,
         deps = [aidl_code_gen],
         dynamic_deps = dynamic_deps,
+        tidy_checks_as_errors = tidy_checks_as_errors,
+        tidy_gen_header_filter = True,
         **kwargs
     )
     cc_library_static(
@@ -337,5 +350,7 @@ def _cc_aidl_libraries(
         implementation_deps = implementation_deps,
         deps = [aidl_code_gen],
         dynamic_deps = dynamic_deps,
+        tidy_checks_as_errors = tidy_checks_as_errors,
+        tidy_gen_header_filter = True,
         **kwargs
     )
