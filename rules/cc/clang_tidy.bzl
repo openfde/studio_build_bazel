@@ -74,7 +74,7 @@ def _add_with_tidy_flags(ctx, tidy_flags):
         return tidy_flags + with_tidy_flags
     return tidy_flags
 
-def _add_header_filter(ctx, tidy_flags):
+def _add_header_filter(ctx, tidy_flags, gen_header_filter):
     """If TidyFlags does not contain -header-filter, add default header filter.
     """
     for flag in tidy_flags:
@@ -83,16 +83,19 @@ def _add_header_filter(ctx, tidy_flags):
         if "-header-filter=" in flag:
             return tidy_flags
 
-    # Default header filter should include only the module directory,
-    # not the out/soong/.../ModuleDir/...
-    # Otherwise, there will be too many warnings from generated files in out/...
-    # If a module wants to see warnings in the generated source files,
-    # it should specify its own -header-filter flag.
-    default_dirs = ctx.attr._default_tidy_header_dirs[BuildSettingInfo].value
-    if default_dirs == "":
-        header_filter = "-header-filter=^" + ctx.label.package + "/"
+    if gen_header_filter:
+        header_filter = "-header-filter=" + paths.join(ctx.genfiles_dir.path, ctx.label.package) + ".*"
     else:
-        header_filter = "-header-filter=\"(^%s/|%s)\"" % (ctx.label.package, default_dirs)
+        # Default header filter should include only the module directory,
+        # not the out/soong/.../ModuleDir/...
+        # Otherwise, there will be too many warnings from generated files in out/...
+        # If a module wants to see warnings in the generated source files,
+        # it should specify its own -header-filter flag.
+        default_dirs = ctx.attr._default_tidy_header_dirs[BuildSettingInfo].value
+        if default_dirs == "":
+            header_filter = "-header-filter=^" + ctx.label.package + "/"
+        else:
+            header_filter = "-header-filter=\"(^%s/|%s)\"" % (ctx.label.package, default_dirs)
     return tidy_flags + [header_filter]
 
 def _add_extra_arg_flags(tidy_flags):
@@ -186,9 +189,10 @@ def _create_clang_tidy_action(
         tidy_flags,
         clang_flags,
         headers,
-        tidy_timeout):
+        tidy_timeout,
+        gen_header_filter):
     tidy_flags = _add_with_tidy_flags(ctx, tidy_flags)
-    tidy_flags = _add_header_filter(ctx, tidy_flags)
+    tidy_flags = _add_header_filter(ctx, tidy_flags, gen_header_filter)
     tidy_flags = _add_extra_arg_flags(tidy_flags)
     tidy_flags = _add_quiet_if_not_global_tidy(tidy_flags)
     tidy_checks = _add_global_tidy_checks(ctx, tidy_checks, input_file)
@@ -245,7 +249,8 @@ def generate_clang_tidy_actions(
         tidy_flags,
         tidy_checks,
         tidy_checks_as_errors,
-        tidy_timeout):
+        tidy_timeout,
+        gen_header_filter):
     """Generates actions for clang tidy
 
     Args:
@@ -270,6 +275,9 @@ def generate_clang_tidy_actions(
         tidy_checks_as_errors (str): timeout to pass to clang-tidy tool
         tidy_timeout (str): timeout in seconds after which to stop a clang-tidy
             invocation
+        gen_header_filter (bool): if true, set --header-filter=<OUTPUT PATH>.*,
+            where <OUTPUT PATH> is the directory containing output files for this
+            rule
     Returns:
         tidy_file_outputs: (list[File]): list of .tidy files output by the
             clang-tidy.sh tool
@@ -328,6 +336,7 @@ def generate_clang_tidy_actions(
             tidy_flags = tidy_flags,
             clang_flags = args,
             tidy_timeout = tidy_timeout,
+            gen_header_filter = gen_header_filter,
         )
         tidy_file_outputs.append(tidy_file)
 

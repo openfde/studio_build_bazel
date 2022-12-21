@@ -107,6 +107,7 @@ def cc_library_static(
         tidy_flags = None,
         tidy_disabled_srcs = None,
         tidy_timeout_srcs = None,
+        tidy_gen_header_filter = None,
         native_coverage = True):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
@@ -261,6 +262,7 @@ def cc_library_static(
         tidy_checks_as_errors = tidy_checks_as_errors,
         tidy_disabled_srcs = tidy_disabled_srcs,
         tidy_timeout_srcs = tidy_timeout_srcs,
+        tidy_gen_header_filter = tidy_gen_header_filter,
     )
 
 def _generate_tidy_actions(ctx):
@@ -296,6 +298,7 @@ def _generate_tidy_actions(ctx):
         ctx.attr.tidy_checks,
         ctx.attr.tidy_checks_as_errors,
         tidy_timeout,
+        ctx.attr.tidy_gen_header_filter,
     )
     c_tidy_outs = generate_clang_tidy_actions(
         ctx,
@@ -308,6 +311,7 @@ def _generate_tidy_actions(ctx):
         ctx.attr.tidy_checks,
         ctx.attr.tidy_checks_as_errors,
         tidy_timeout,
+        ctx.attr.tidy_gen_header_filter,
     )
 
     tidy_files = depset(cpp_tidy_outs + c_tidy_outs)
@@ -511,6 +515,7 @@ _cc_library_combiner = rule(
         "tidy_flags": attr.string_list(),
         "tidy_disabled_srcs": attr.label_list(allow_files = True),
         "tidy_timeout_srcs": attr.label_list(allow_files = True),
+        "tidy_gen_header_filter": attr.bool(),
         "_clang_tidy_sh": attr.label(
             default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.sh"),
             allow_single_file = True,
