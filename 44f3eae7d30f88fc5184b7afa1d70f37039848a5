@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37968b00_2db9b947",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-21T21:28:13Z",
+      "side": 1,
+      "message": "previously this caused any header files to be passed as Labels rather than Files. This caused an error since generate_clang_tidy_actions expects all `hdrs` to be Files.",
+      "revId": "44f3eae7d30f88fc5184b7afa1d70f37039848a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
