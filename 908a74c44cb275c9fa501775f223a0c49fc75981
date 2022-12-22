@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6e94c3_33127d12",
+        "filename": "rules/env.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2022-12-22T19:28:01Z",
+      "side": 1,
+      "message": "nit: (doesn\u0027t necessarily have to happen in this CL) could we add a section with a comment about these vars\n\nI imagine this list is going to grow a lot, and I\u0027ve been thinking about how to make it readable.\n\nThinking we could either do something like\n```\n_CAPTURED_ENV_VARS \u003d [\n    # clang-tidy vars\n    \"ALLOW_LOCAL_TIDY_TRUE\",\n    \"DEFAULT_TIDY_HEADER_DIRS\",\n    \"TIDY_TIMEOUT\",\n    \"WITH_TIDY\",\n    \"WITH_TIDY_FLAGS\",\n    \n    # abi checks\n    \"SKIP_ABI_CHECKS\",\n    \n    # apex deps\n    \"UNSAFE_DISABLE_APEX_ALLOWED_DEPS_CHECK\",\n\n    ...\n]\n```\nor something like\n```\n_CLANG_TIDY_VARS \u003d [\n    \"ALLOW_LOCAL_TIDY_TRUE\",\n    \"DEFAULT_TIDY_HEADER_DIRS\",\n    \"TIDY_TIMEOUT\",\n    \"WITH_TIDY\",\n    \"WITH_TIDY_FLAGS\",\n]\n_ABI_CHECK_VARS \u003d [\n    \"SKIP_ABI_CHECKS\",\n]\n_CAPTURED_ENV_VARS \u003d (\n    _CLANG_TIDY_VARS +\n    _ABI_CHECK_VARS +\n    ...\n)\n```",
+      "revId": "908a74c44cb275c9fa501775f223a0c49fc75981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
