@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1538b8d3_282542a7",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2022-12-23T16:15:11Z",
+      "side": 1,
+      "message": "tradefed does not seem to discover configs that aren\u0027t \"module_name.config\"",
+      "revId": "3425bb6c204b3d278c656a7565e0c8cf2b6e914f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
