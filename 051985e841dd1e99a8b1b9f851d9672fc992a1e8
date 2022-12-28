@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f34fe66_bfc0b583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-28T18:35:43Z",
+      "side": 1,
+      "message": "Should aosp/2370870 rebase this CL and use the test?",
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29470941_052fd8b1",
@@ -66,6 +83,29 @@
       "side": 1,
       "message": "Apologies; correction because I forgot to include the key mnemonics check:\n```\nexclusive_with_flags \u003d ctx.attr.exclusive and not len(ctx.attr.mnemonics_with_flags)\nactions \u003d analysistest.target_actions(env)\nmnemonics \u003d ctx.attr.mnemonics_with_flags if exclusive_with_flags else ctx.attr.mnemonics_without_flags\nif len(mnemonics):\n  for action in actions:\n    if action.mnemonic in mnemonics and (exclusive_with_flags or action.argv !\u003d None):\n      for flag in ctx.attr.expected_flags\n        err_msg \u003d (\"%s action \" + (\"did not contain\" if exclusive_with_flags else \"unexpectedly contained\") + \"flag %s\") % (action.mnemonic, flag)\n        asserts.equals(env, exclusive_with_flags, flag in action.argv, err_msg)\n```",
       "parentUuid": "29470941_052fd8b1",
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f445e7_6a881800",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-28T18:35:43Z",
+      "side": 1,
+      "message": "IMO, we should lift config_settings to the test\u0027s API so users can specify any config settings they want.\n\nAs of now, the tests will be used as\n\n```\n# test.bzl\n\ndef _linux_test():\n  action_flags_linux_test(\n    name \u003d \"linux_test\",\n    ...\n  )\n\ndef _android_test():\n  action_flags_android_test(\n    name \u003d \"android_test\",\n    ...\n  )\n```\n\n\nWe can combine action_flags_android_test and action_flags_linux_test into a single macro.\n```\ndef action_flags_test(config_settings, attrs):\n  return analysistest.make(\n    action_flags_test_impl,\n    attrs \u003d attrs,\n    config_settings \u003d config_settings\n  )\n```\n\n\nThe test caller will look like\n```\ndef _linux_test():\n  action_flags_test(\n    name \u003d \"linux_test\",\n    config_settings \u003d {\n      \"//command_line_option:platforms\": \"@//build/bazel/platforms:linux_x86_64\",\n    }\n  )\n```\n\nWhen the platforms isn\u0027t set, we can default to whatever we have in bazelrc for consistency.",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 83
+      },
       "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
