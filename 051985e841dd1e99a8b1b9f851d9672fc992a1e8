@@ -110,6 +110,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5606271c_439d891a",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-12-28T21:18:40Z",
+      "side": 1,
+      "message": "After talking with Liz, we decided not to take that approach anymore. It causes more problems than it solves. I can add to the documentation that there is an assumption that only one flag is added per call to `args.add` or one arg per element of the list added via `args.add_all`.",
+      "parentUuid": "3f145086_dbd5e2d0",
+      "range": {
+        "startLine": 88,
+        "startChar": 35,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f445e7_6a881800",
@@ -123,6 +147,30 @@
       "writtenOn": "2022-12-28T18:35:43Z",
       "side": 1,
       "message": "IMO, we should lift config_settings to the test\u0027s API so users can specify any config settings they want.\n\nAs of now, the tests will be used as\n\n```\n# test.bzl\n\ndef _linux_test():\n  action_flags_linux_test(\n    name \u003d \"linux_test\",\n    ...\n  )\n\ndef _android_test():\n  action_flags_android_test(\n    name \u003d \"android_test\",\n    ...\n  )\n```\n\n\nWe can combine action_flags_android_test and action_flags_linux_test into a single macro.\n```\ndef action_flags_test(config_settings, attrs):\n  return analysistest.make(\n    action_flags_test_impl,\n    attrs \u003d attrs,\n    config_settings \u003d config_settings\n  )\n```\n\n\nThe test caller will look like\n```\ndef _linux_test():\n  action_flags_test(\n    name \u003d \"linux_test\",\n    config_settings \u003d {\n      \"//command_line_option:platforms\": \"@//build/bazel/platforms:linux_x86_64\",\n    }\n  )\n```\n\nWhen the platforms isn\u0027t set, we can default to whatever we have in bazelrc for consistency.",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 83
+      },
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2518eb_cbfc5631",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-12-28T21:18:40Z",
+      "side": 1,
+      "message": "Discussed offline. Doing something kind of in between the solutions here.",
+      "parentUuid": "34f445e7_6a881800",
       "range": {
         "startLine": 113,
         "startChar": 9,
