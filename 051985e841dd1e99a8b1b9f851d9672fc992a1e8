@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "816d8b95_332d1416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-12-28T15:19:22Z",
+      "side": 1,
+      "message": "Correction",
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29470941_052fd8b1",
@@ -31,6 +48,24 @@
       "writtenOn": "2022-12-28T14:58:21Z",
       "side": 1,
       "message": "Is there a reason we need to split the mutually exclusive booleans `exclusive_with{,out}_flags`? i.e., ¿why could we not do with:\n```\nexclusive_with_flags \u003d ctx.attr.exclusive and not len(ctx.attr.mnemonics_with_flags)\nactions \u003d analysistest.target_actions(env)\nmnemonics \u003d ctx.attr.mnemonics_with_flags if exclusive_with_flags else ctx.attr.mnemonics_without_flags\nif len(mnemonics):\n  for action in actions:\n    if exclusive_with_flags or action.argv !\u003d None:\n      for flag in ctx.attr.expected_flags\n        err_msg \u003d (\"%s action \" + (\"did not contain\" if exclusive_with_flags else \"unexpectedly contained\") + \"flag %s\") % (action.mnemonic, flag)\n        asserts.equals(env, exclusive_with_flags, flag in action.argv, err_msg)\n```",
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad427db6_968d74c2",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2022-12-28T15:19:22Z",
+      "side": 1,
+      "message": "Apologies; correction because I forgot to include the key mnemonics check:\n```\nexclusive_with_flags \u003d ctx.attr.exclusive and not len(ctx.attr.mnemonics_with_flags)\nactions \u003d analysistest.target_actions(env)\nmnemonics \u003d ctx.attr.mnemonics_with_flags if exclusive_with_flags else ctx.attr.mnemonics_without_flags\nif len(mnemonics):\n  for action in actions:\n    if action.mnemonic in mnemonics and (exclusive_with_flags or action.argv !\u003d None):\n      for flag in ctx.attr.expected_flags\n        err_msg \u003d (\"%s action \" + (\"did not contain\" if exclusive_with_flags else \"unexpectedly contained\") + \"flag %s\") % (action.mnemonic, flag)\n        asserts.equals(env, exclusive_with_flags, flag in action.argv, err_msg)\n```",
+      "parentUuid": "29470941_052fd8b1",
       "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
