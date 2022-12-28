@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f145086_dbd5e2d0",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-28T18:45:44Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, this is an array of string which is created by how the users call `args.all`. Should we join the array before validating the flag?",
+      "range": {
+        "startLine": 88,
+        "startChar": 35,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34f445e7_6a881800",
         "filename": "rules/test_common/flags.bzl",
         "patchSetId": 4
