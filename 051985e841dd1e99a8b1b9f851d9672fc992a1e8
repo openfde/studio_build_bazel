@@ -87,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9408c277_cf28495a",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-12-29T18:53:03Z",
+      "side": 1,
+      "message": "Discussed offline. Updated documentation to be clearer",
+      "parentUuid": "ad427db6_968d74c2",
+      "revId": "051985e841dd1e99a8b1b9f851d9672fc992a1e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f145086_dbd5e2d0",
