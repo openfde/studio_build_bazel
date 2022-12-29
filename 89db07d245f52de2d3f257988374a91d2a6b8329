@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59cb00e_483ad7f1",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2022-12-29T19:08:17Z",
+      "side": 1,
+      "message": "Nit: it can also just be `flags` because `expected` can sound like it\u0027s expected to be in the command whereas we also check if the flag is not on the command. Though \"expected\" can also mean as in \"expected to be absent\". I\u0027ll leave it up to you.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "89db07d245f52de2d3f257988374a91d2a6b8329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
