@@ -22,6 +22,30 @@
       },
       "revId": "89db07d245f52de2d3f257988374a91d2a6b8329",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26afd96_0683de95",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2022-12-29T21:19:52Z",
+      "side": 1,
+      "message": "Yeah I thought about this. I think that just putting \"flags\" sounds too much like something that would be part of a non-test rule, if that makes sense. I think putting \"expected\" in front of it makes it more clear that it\u0027s part of the test.",
+      "parentUuid": "b59cb00e_483ad7f1",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "89db07d245f52de2d3f257988374a91d2a6b8329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
