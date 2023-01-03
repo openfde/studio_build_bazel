@@ -1,0 +1,81 @@
+#!/bin/bash
+
+# Copyright (C) 2022 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Stop on errors.
+set -euo pipefail
+
+# Common script utilities
+source $(cd $(dirname $BASH_SOURCE) &> /dev/null && pwd)/../../make/shell_utils.sh
+require_top
+
+function help() {
+    echo "usage: update-api"
+    echo
+    echo "Updates all java API files in the source to match the APIs"
+    echo "implemented in the original java source."
+    echo
+    echo
+    echo "usage: update-api MODULE..."
+    echo
+    echo "Update java API files for one or more MODULE's api contributions."
+    echo
+}
+
+# Build the script to update all apis, and then run it.
+function update_all() {
+    # the phony target builds the script and invokes metalava to generate the stubs into out
+    build/soong/soong_ui.bash --build-mode --all-modules --dir="$(pwd)" update-api-all
+
+    local out=$(getoutdir)
+    $out/soong/update-api/all.sh
+}
+
+# Build the update scripts for the individal modules, and then run them.
+function update_modules() {
+    # Build the scripts and the api txt files to copy
+    local targets=
+    for module in "$@" ; do
+        targets="$targets update-api-module-$module"
+    done
+    build/soong/soong_ui.bash --build-mode --all-modules --dir="$(pwd)" $targets
+
+    # Run the scripts to do the copy back to the source tree
+    local out=$(getoutdir)
+    for module in "$@" ; do
+        $out/soong/update-api/update-$module.sh
+    done
+}
+
+cd $TOP
+
+while [[ $# -gt 0 && "${1:0:1}" = "-" ]] ; do
+    if [[ $1 = "-h" || $1 = "--help" ]] ; then
+        help
+        exit 0
+    else
+        echo unknown argument: $1
+        exit 1
+    fi
+    shift
+done
+
+if [[ $# -eq 0 ]] ; then
+    update_all
+else
+    update_modules $@
+fi
+
+
