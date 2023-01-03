@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b36f6e6d_bbb8aa73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-03T23:19:21Z",
+      "side": 1,
+      "message": "Maybe not for this cl, but it seems like a better solution would be updating the disting mechanisms we have to accept a folder to dist to. So that we don\u0027t have to copy each file twice.",
+      "revId": "dcddbfb7a70107c88518ffe4980a9cbd7d27349a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "55eeb02e_001ee745",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -14,6 +31,23 @@
       "writtenOn": "2022-12-20T20:31:17Z",
       "side": 1,
       "message": "The apex aab analysis test is broken.",
+      "revId": "dcddbfb7a70107c88518ffe4980a9cbd7d27349a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853a0b7c_0d5d39d1",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-03T23:19:21Z",
+      "side": 1,
+      "message": "For my own education: where is this output group read?",
       "revId": "dcddbfb7a70107c88518ffe4980a9cbd7d27349a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
