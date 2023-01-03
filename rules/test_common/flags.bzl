@@ -76,8 +76,6 @@ def _action_flags_test_impl(ctx):
     if ctx.attr.exclusive:
         if len(ctx.attr.mnemonics_with_flags) > 0:
             exclusive_without_flags = True
-        else:
-            exclusive_with_flags = True
 
     actions = analysistest.target_actions(env)
     for action in actions:
@@ -85,6 +83,11 @@ def _action_flags_test_impl(ctx):
             exclusive_with_flags or
             action.mnemonic in ctx.attr.mnemonics_with_flags
         ):
+            asserts.true(
+                env,
+                action.argv != None,
+                "expected %s action to have arguments, but argv was None",
+            )
             for flag in ctx.attr.expected_flags:
                 asserts.true(
                     env,
