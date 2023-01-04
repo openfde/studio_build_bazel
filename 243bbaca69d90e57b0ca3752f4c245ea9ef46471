@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5935b0_d5094806",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-04T00:05:22Z",
+      "side": 1,
+      "message": "This function can be inlined now.",
+      "revId": "243bbaca69d90e57b0ca3752f4c245ea9ef46471",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
