@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1b44cb_9f93890a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-04T08:56:12Z",
+      "side": 1,
+      "message": "Substring using indexing seems brittle here. Can you use File#extension and String#removesuffix? \n\nhttps://bazel.build/rules/lib/File#extension\n\nAlso consider creating an analysis check here to make sure the config file name stem is the expected module name, instead of Tradefed failing at runtime?",
+      "range": {
+        "startLine": 73,
+        "startChar": 39,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "5c422c54c1fa3db4712e447aff5fd6e7936a8412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
