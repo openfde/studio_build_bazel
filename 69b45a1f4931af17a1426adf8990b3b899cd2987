@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35dde1f3_b29365ef",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-04T16:31:15Z",
+      "side": 1,
+      "message": "May also be worth mentioning in a comment that this mechanism relies on the fact that static stub libs don\u0027t set `apex_available` from bp2build.",
+      "parentUuid": "f0594bbc_6a27e821",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c96f9608_a06f9046",
         "filename": "rules/apex/apex_available.bzl",
         "patchSetId": 8
