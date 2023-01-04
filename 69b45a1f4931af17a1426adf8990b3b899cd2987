@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0594bbc_6a27e821",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-04T16:29:35Z",
+      "side": 1,
+      "message": "The code in the link above also checks that this library provides stubs as well as checking whether it is in the APEX. Is there a provider that we can check to ensure that this is a stubs lib?",
+      "range": {
+        "startLine": 75,
+        "startChar": 13,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96f9608_a06f9046",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-04T16:29:35Z",
+      "side": 1,
+      "message": "Will this function call always be converting strings like `lib1_bp2build_cc_library_static` to `lib1`? If so, using the `strip_bp2build_label_suffix` may be too general, especially if we extend it to strip more patterns.\n\nWe could just strip off `bp2build_cc_library_static` explicitly in this function.\n\nI suppose if we do this, then my comment above is not as relevant. I\u0027m mostly thinking of a situation (potentially post-bp2build) where a non-stubs lib has the same name + a suffix as a direct_dep, and it inadvertently avoids the validation.",
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
