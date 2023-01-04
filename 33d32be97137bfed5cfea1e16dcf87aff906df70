@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00cee05_523f73ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-04T08:07:41Z",
+      "side": 1,
+      "message": "Presubmit failures look related.",
+      "revId": "33d32be97137bfed5cfea1e16dcf87aff906df70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea14925f_0a473bd0",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-04T08:07:41Z",
+      "side": 1,
+      "message": "At this point, in a follow-up, we can benefit from a more structured format for organizing bazel invocations in this script. Directly inspired by https://github.com/bazelbuild/bazel/blob/master/.bazelci/presubmit.yml.\n\nFor example, as a format, we\u0027d have a list of invocations, each having a unique set of build/test flags and targets:\n\n```\n[ name: { build_flags: [..], build_targets: [..], test_flags: [..], test_targets: [..] }, ... ]\n```\n\nConstructing the command line can then be abstracted away.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "33d32be97137bfed5cfea1e16dcf87aff906df70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
