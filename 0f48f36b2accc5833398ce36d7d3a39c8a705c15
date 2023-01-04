@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1d5363_1d2c7283",
+        "filename": "scripts/elf_compare.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2023-01-04T00:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f5f1b5_53baa389",
+      "revId": "0f48f36b2accc5833398ce36d7d3a39c8a705c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78fd6cf7_7ef06e9c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-03T18:09:52Z",
       "side": 1,
       "message": "Same here",
+      "revId": "0f48f36b2accc5833398ce36d7d3a39c8a705c15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9ddd66_d741afc7",
+        "filename": "scripts/elf_input_files.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1344584
+      },
+      "writtenOn": "2023-01-04T00:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78fd6cf7_7ef06e9c",
       "revId": "0f48f36b2accc5833398ce36d7d3a39c8a705c15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
