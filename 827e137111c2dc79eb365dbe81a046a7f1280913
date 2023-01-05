@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000035462274",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2351842?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "3943f04c_8ddf06a6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/apex_available.bzl",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "load(\"//build/bazel/rules/apex:cc.bzl\", \"ApexCcInfo\", \"CC_ATTR_ASPECTS\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0d7c1bd3_7d09236d",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-05T16:39:00Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/apex_available.bzl` to format the file, or apply the suggested fix.",
+      "revId": "827e137111c2dc79eb365dbe81a046a7f1280913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000035462274",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2351842?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "b39ec5b2_22b2aac1",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/apex_test.bzl",
+              "range": {
+                "startLine": 1729,
+                "startChar": 0,
+                "endLine": 1731,
+                "endChar": 0
+              },
+              "replacement": "                          \" is a dependency of @//build/bazel/rules/apex:apex_available_failure\" +\n                          \" apex, but does not include the apex in its apex_available tags: []\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "bd99d72a_9db9430b",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-05T16:39:00Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/apex_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "827e137111c2dc79eb365dbe81a046a7f1280913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
