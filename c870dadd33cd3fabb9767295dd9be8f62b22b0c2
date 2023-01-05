@@ -16,6 +16,24 @@
       "message": "LGTM but why bypass presubmit?",
       "revId": "c870dadd33cd3fabb9767295dd9be8f62b22b0c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9edd14_c52bdd2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-01-05T20:40:17Z",
+      "side": 1,
+      "message": "doesn\u0027t run on any thing additional on CI (since it uses jq and textproto)",
+      "parentUuid": "c22e06a6_4071f99b",
+      "revId": "c870dadd33cd3fabb9767295dd9be8f62b22b0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
