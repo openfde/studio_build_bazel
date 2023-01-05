@@ -70,6 +70,30 @@
       },
       "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6412f46_88db0f81",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-05T16:40:07Z",
+      "side": 1,
+      "message": "Yep, sorry put this on the backburner for a little. PTAL at the latest patchset.",
+      "parentUuid": "f418015c_7e8fd8cf",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

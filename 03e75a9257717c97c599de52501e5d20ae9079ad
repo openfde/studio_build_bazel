@@ -63,6 +63,30 @@
       },
       "revId": "03e75a9257717c97c599de52501e5d20ae9079ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "397ec0e5_0a412fe7",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-05T16:40:07Z",
+      "side": 1,
+      "message": "Ended up changing the implementation to not use ApexCcInfo, but did generate the skipped list into an output file.",
+      "parentUuid": "5f687e80_3ca3318b",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "03e75a9257717c97c599de52501e5d20ae9079ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
