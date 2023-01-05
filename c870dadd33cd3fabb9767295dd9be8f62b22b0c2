@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22e06a6_4071f99b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-01-05T20:37:31Z",
+      "side": 1,
+      "message": "LGTM but why bypass presubmit?",
+      "revId": "c870dadd33cd3fabb9767295dd9be8f62b22b0c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
