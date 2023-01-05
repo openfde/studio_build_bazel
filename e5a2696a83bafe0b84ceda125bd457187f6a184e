@@ -16,6 +16,41 @@
       "message": "is this block unneeded?",
       "revId": "e5a2696a83bafe0b84ceda125bd457187f6a184e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355b28ab_335733f5",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-01-05T20:29:09Z",
+      "side": 0,
+      "message": "I basically needed a non-empty Android.bp file and the `filegroup` is good enough for the tests.",
+      "parentUuid": "ee7849bb_08802cb7",
+      "revId": "e5a2696a83bafe0b84ceda125bd457187f6a184e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf2d9d2_2a44ed46",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-01-05T20:29:09Z",
+      "side": 0,
+      "message": "`leaf_pkg`, i.e. an `Android.bp`-bearing directory that has no other Android.bp under it behaves no different than one which does.\nSo removing it to have tests run faster.",
+      "revId": "e5a2696a83bafe0b84ceda125bd457187f6a184e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
