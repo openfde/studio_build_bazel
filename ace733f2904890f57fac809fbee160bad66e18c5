@@ -46,6 +46,30 @@
       },
       "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f418015c_7e8fd8cf",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-05T09:21:17Z",
+      "side": 1,
+      "message": "Friendly ping: where are we in terms of merging the code?",
+      "parentUuid": "8f0356bc_a2468fcb",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "ace733f2904890f57fac809fbee160bad66e18c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
