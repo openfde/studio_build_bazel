@@ -16,6 +16,24 @@
       "message": "Failures look legitimate?",
       "revId": "d8fb160bf9aab281aeed7a6053fb32f1939c9b2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f692dfd_1a7e18d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-05T19:08:00Z",
+      "side": 1,
+      "message": "Rebased and the failures disappeared. Maybe they were coming from the parent commit, or maybe CI was broken then?",
+      "parentUuid": "636dd083_f5a40acb",
+      "revId": "d8fb160bf9aab281aeed7a6053fb32f1939c9b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
