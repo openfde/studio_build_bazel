@@ -22,6 +22,30 @@
       },
       "revId": "5c422c54c1fa3db4712e447aff5fd6e7936a8412",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fe12be_201ac671",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-01-08T16:26:52Z",
+      "side": 1,
+      "message": "thanks - modified to use removesuffix and extension.",
+      "parentUuid": "3d1b44cb_9f93890a",
+      "range": {
+        "startLine": 73,
+        "startChar": 39,
+        "endLine": 73,
+        "endChar": 54
+      },
+      "revId": "5c422c54c1fa3db4712e447aff5fd6e7936a8412",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
