@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644d8b0c_534cc617",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-09T09:10:15Z",
+      "side": 1,
+      "message": "nit: missing space",
+      "range": {
+        "startLine": 2047,
+        "startChar": 18,
+        "endLine": 2047,
+        "endChar": 31
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54247e5e_e6d2bb66",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-09T09:10:15Z",
+      "side": 1,
+      "message": "This should be appended in apex_transition since it\u0027s not required in other usages of `APEX_TRANSITION_BUILD_SETTINGS`",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f78edef_6cb12613",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-09T09:10:15Z",
+      "side": 1,
+      "message": "Unused?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 42
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
