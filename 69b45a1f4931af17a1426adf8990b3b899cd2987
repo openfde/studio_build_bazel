@@ -105,6 +105,24 @@
       "parentUuid": "c96f9608_a06f9046",
       "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455d8312_bffb7196",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-09T14:32:58Z",
+      "side": 1,
+      "message": "If there is a handwritten (not bp2build) module named `lib1_cc_proto_lite`, and another module named `lib1` in the APEX, then `lib1_cc_proto_lite` will not be validated under this logic. In this case, `lib1_cc_proto_lite` is not the static stubs of `lib1`, so it should in fact be validated.\n\nI am mostly worried that if we expand the `strip_bp2build_label_suffix` function it will change the logic of the apex_available validation without us realizing.\n\nAIUI, in the case of this CL, the only situation that we will skip validation for is a module called `\u003cLIBRARY\u003e_bp2build_cc_library_static` iff another module called `\u003cLIBRARY\u003e` is included in `shared_deps`. Whereas this if branch will get triggered for a module called `\u003cLIBRARY\u003e_cc_proto_lite` as well since `strip_bp2build_label_suffix` also operates on that name.",
+      "parentUuid": "ef2184a8_5d54e9c3",
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
