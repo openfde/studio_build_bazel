@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c50cce6_2889d122",
+        "filename": "bin/bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-09T05:06:56Z",
+      "side": 1,
+      "message": "constantize this?",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 95
+      },
+      "revId": "4961d69f70b7477d41f4da586a43665b52948d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
