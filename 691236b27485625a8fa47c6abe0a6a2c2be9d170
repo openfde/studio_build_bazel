@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e886960_2f2c2dec",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-09T21:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7520f990_c13b75c0",
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "644d8b0c_534cc617",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-09T09:10:15Z",
       "side": 1,
       "message": "nit: missing space",
+      "range": {
+        "startLine": 2047,
+        "startChar": 18,
+        "endLine": 2047,
+        "endChar": 31
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec9189d_b9ee5e95",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-09T21:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "644d8b0c_534cc617",
       "range": {
         "startLine": 2047,
         "startChar": 18,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa0be6f7_14f3efba",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-09T21:22:46Z",
+      "side": 1,
+      "message": "IIUC, all other usages of `APEX_TRANSITION_BUILD_SETTINGS` append `//build/bazel/rules/apex:apex_direct_deps`. We should add `//build/bazel/rules/apex:apex_direct_deps` to `APEX_TRANSITION_BUILD_SETTINGS` by default.\n\nhttps://cs.android.com/android/platform/build/bazel/+/master:rules/apex/transition.bzl;l\u003d118-141;drc\u003df226b6cd8975c86a4a9f39a49133e8082691e296\n\nPlease correct me if I\u0027m wrong.",
+      "parentUuid": "54247e5e_e6d2bb66",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f78edef_6cb12613",
         "filename": "rules/apex/transition.bzl",
         "patchSetId": 10
@@ -77,6 +143,30 @@
       "writtenOn": "2023-01-09T09:10:15Z",
       "side": 1,
       "message": "Unused?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 42
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca1d55f_6ac0b971",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-09T21:22:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f78edef_6cb12613",
       "range": {
         "startLine": 72,
         "startChar": 0,
