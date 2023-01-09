@@ -22,6 +22,30 @@
       },
       "revId": "4961d69f70b7477d41f4da586a43665b52948d44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65665263_a2083b59",
+        "filename": "bin/bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-09T08:58:20Z",
+      "side": 1,
+      "message": "Feel free to resolve this nit in a follow up, since this resolves a breakage for queryview users",
+      "parentUuid": "6c50cce6_2889d122",
+      "range": {
+        "startLine": 188,
+        "startChar": 14,
+        "endLine": 188,
+        "endChar": 95
+      },
+      "revId": "4961d69f70b7477d41f4da586a43665b52948d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
