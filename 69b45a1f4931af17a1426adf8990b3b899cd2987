@@ -123,6 +123,24 @@
       "parentUuid": "ef2184a8_5d54e9c3",
       "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23d4d5f_d67ca02a",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-09T16:03:30Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right. I changed it to just stripping the bp2build_cc_library_static suffix.",
+      "parentUuid": "455d8312_bffb7196",
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
