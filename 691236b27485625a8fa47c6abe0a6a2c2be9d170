@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7520f990_c13b75c0",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-09T16:13:57Z",
+      "side": 1,
+      "message": "nit: maybe return a string here with a description of why we\u0027re skipping validation. Since we do this for other things above if we return early before checking the `apex_available` tags.",
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "644d8b0c_534cc617",
         "filename": "rules/apex/apex_test.bzl",
         "patchSetId": 10

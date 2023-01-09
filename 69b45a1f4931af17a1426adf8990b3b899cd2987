@@ -141,6 +141,24 @@
       "parentUuid": "455d8312_bffb7196",
       "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03592e85_a7d7ec45",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-09T16:13:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b23d4d5f_d67ca02a",
+      "revId": "69b45a1f4931af17a1426adf8990b3b899cd2987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
