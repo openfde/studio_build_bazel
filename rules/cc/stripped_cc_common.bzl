@@ -56,7 +56,11 @@ def _get_strip_args(attrs):
 
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/builder.go;l=131-146;drc=master
 def stripped_impl(ctx, prefix = "", suffix = "", extension = ""):
-    out_file = ctx.actions.declare_file(prefix + ctx.attr.name + suffix + extension)
+    module_name = ctx.attr.module_name
+    if module_name == "":
+        module_name = ctx.attr.name
+
+    out_file = ctx.actions.declare_file(prefix + module_name + suffix + extension)
     if not _needs_strip(ctx):
         ctx.actions.symlink(
             output = out_file,
@@ -64,7 +68,7 @@ def stripped_impl(ctx, prefix = "", suffix = "", extension = ""):
         )
         return out_file
     cc_toolchain = find_cpp_toolchain(ctx)
-    d_file = ctx.actions.declare_file(ctx.attr.name + ".d")
+    d_file = ctx.actions.declare_file(module_name + ".d")
     ctx.actions.run(
         env = {
             "CREATE_MINIDEBUGINFO": ctx.executable._create_minidebuginfo.path,
@@ -104,6 +108,7 @@ strip_attrs = dict(
 )
 common_strip_attrs = dict(
     strip_attrs,
+    module_name = attr.string(),
     _xz = attr.label(
         cfg = "exec",
         executable = True,
