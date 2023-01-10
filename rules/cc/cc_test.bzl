@@ -17,6 +17,9 @@ limitations under the License.
 """cc_test macro for building native tests with Bazel."""
 
 load(":cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/cc:cc_library_common.bzl", "CcAndroidMkInfo")
+load("//build/bazel/rules/cc:stripped_cc_common.bzl", "CcUnstrippedInfo", "StrippedCcBinaryInfo")
+load("//build/bazel/rules/tradefed:tradefed.bzl", "collect_providers", "tradefed_host_driven_device_test")
 
 # TODO(b/244559183): Keep this in sync with cc/test.go#linkerFlags
 _gtest_copts = select({
@@ -37,7 +40,16 @@ _gtest_deps = [
     "//external/googletest/googletest:libgtest",
 ]
 
-# TODO (b/262914724): convert to tradefed_cc_test and tradefed_cc_test_host
+pass_though_providers = [
+    CcInfo,
+    InstrumentedFilesInfo,
+    DebugPackageInfo,
+    OutputGroupInfo,
+    StrippedCcBinaryInfo,
+    CcUnstrippedInfo,
+    CcAndroidMkInfo,
+]
+
 def cc_test(
         name,
         copts = [],
@@ -63,10 +75,12 @@ def cc_test(
         deps = deps + _gtest_deps
         copts = copts + _gtest_copts
 
+    target_name = name + "__test_target"
+
     # A cc_test is essentially the same as a cc_binary. Let's reuse the
     # implementation for now and factor the common bits out as necessary.
     cc_binary(
-        name = name,
+        name = target_name,
         copts = copts,
         deps = deps,
         dynamic_deps = dynamic_deps,
@@ -79,3 +93,59 @@ def cc_test(
         tidy_timeout_srcs = tidy_timeout_srcs,
         **kwargs
     )
+
+    tradefed_host_driven_device_test_name = name + "__tradefed_host_driven_device_test"
+    if not test_config and not template_test_config:
+        template_test_config = "//build/make/core:native_host_test_config_template.xml"
+    tradefed_host_driven_device_test(
+        name = tradefed_host_driven_device_test_name,
+        module_name = name,
+        test = ":" + target_name,
+        test_config = test_config,
+        template_test_config = template_test_config,
+        template_configs = template_configs,
+        template_install_base = template_install_base,
+    )
+
+    # TODO(b/264792912) update to better use config/tags to determine which test rules to run.
+    runner_test(
+        name = name,
+        test = select({
+            "//build/bazel/platforms/os:android": ":" + tradefed_host_driven_device_test_name,
+            "//conditions:default": ":" + target_name,
+        }),
+    )
+
+def _runner_test_impl(ctx):
+    # executable file needs to be made in this rule; so creating symlink
+    script = ctx.actions.declare_file(ctx.attr.name + "_test_runner")
+    ctx.actions.symlink(
+        output = script,
+        target_file = ctx.attr.test.files_to_run.executable,
+    )
+
+    runfiles = ctx.runfiles()
+    runfiles = runfiles.merge_all([
+        ctx.attr.test.default_runfiles,
+    ])
+
+    # propagate providers of binary
+    providers = collect_providers(ctx.attr.test, pass_though_providers)
+
+    return [DefaultInfo(
+        executable = script,
+        runfiles = runfiles,
+    )] + providers
+
+runner_test = rule(
+    doc = "A rule used to run tests",
+    attrs = {
+        "test": attr.label(
+            providers = [[CcInfo]],
+            doc = "Test target to run.",
+        ),
+    },
+    test = True,
+    implementation = _runner_test_impl,
+    toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
+)
