@@ -17,6 +17,7 @@ limitations under the License.
 """cc_test macro for building native tests with Bazel."""
 
 load(":cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/tradefed:tradefed.bzl", "tradefed_host_driven_device_test")
 
 # TODO(b/244559183): Keep this in sync with cc/test.go#linkerFlags
 _gtest_copts = select({
@@ -63,10 +64,20 @@ def cc_test(
         deps = deps + _gtest_deps
         copts = copts + _gtest_copts
 
+    target_name = name
+    module_name = name
+
+    # TODO(b/264792912 use tags to determine which type of tradefed test rules to run.
+    tradefed_test = False
+    if test_config or template_test_config:
+        target_name = name + "_test_target"
+        tradefed_test = True
+
     # A cc_test is essentially the same as a cc_binary. Let's reuse the
     # implementation for now and factor the common bits out as necessary.
     cc_binary(
-        name = name,
+        name = target_name,
+        module_name = module_name,
         copts = copts,
         deps = deps,
         dynamic_deps = dynamic_deps,
@@ -79,3 +90,15 @@ def cc_test(
         tidy_timeout_srcs = tidy_timeout_srcs,
         **kwargs
     )
+
+    # TODO(b/264792912 use tags to determine which type of tradefed test rules to run.
+    if tradefed_test:
+        tradefed_host_driven_device_test(
+            name = name,
+            module_name = module_name,
+            test = ":" + target_name,
+            test_config = test_config,
+            template_test_config = template_test_config,
+            template_configs = template_configs,
+            template_install_base = template_install_base,
+        )
