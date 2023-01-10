@@ -58,6 +58,7 @@ def tradefed_cc_outputs():
     )
     tradefed_device_test(
         name = name,
+        module_name = target,
         tags = ["manual"],
         test = target,
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
@@ -87,6 +88,7 @@ def tradefed_cc_host_outputs():
     )
     tradefed_host_driven_device_test(
         name = name,
+        module_name = target,
         tags = ["manual"],
         test = target,
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
@@ -116,6 +118,7 @@ def tradefed_cc_host_outputs_generate_test_config():
     )
     tradefed_host_driven_device_test(
         name = name,
+        module_name = target,
         tags = ["manual"],
         test = target,
         template_test_config = "//build/make/core:native_host_test_config_template.xml",

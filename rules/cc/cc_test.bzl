@@ -17,6 +17,7 @@ limitations under the License.
 """cc_test macro for building native tests with Bazel."""
 
 load(":cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/tradefed:tradefed.bzl", "tradefed_host_driven_device_test")
 
 # TODO(b/244559183): Keep this in sync with cc/test.go#linkerFlags
 _gtest_copts = select({
@@ -37,7 +38,6 @@ _gtest_deps = [
     "//external/googletest/googletest:libgtest",
 ]
 
-# TODO (b/262914724): convert to tradefed_cc_test and tradefed_cc_test_host
 def cc_test(
         name,
         copts = [],
@@ -63,10 +63,14 @@ def cc_test(
         deps = deps + _gtest_deps
         copts = copts + _gtest_copts
 
+    module_name = name
+    target_name = name + "_test_target"
+
     # A cc_test is essentially the same as a cc_binary. Let's reuse the
     # implementation for now and factor the common bits out as necessary.
     cc_binary(
-        name = name,
+        name = target_name,
+        module_name = module_name,
         copts = copts,
         deps = deps,
         dynamic_deps = dynamic_deps,
@@ -78,4 +82,19 @@ def cc_test(
         tidy_disabled_srcs = tidy_disabled_srcs,
         tidy_timeout_srcs = tidy_timeout_srcs,
         **kwargs
+    )
+
+    if not test_config and not template_test_config:
+        # No test config specified - use default config (host gunit test).
+        template_test_config = "//build/make/core:native_host_test_config_template.xml"
+
+    # TODO(b/264792912) use tags/configs to determine which type of tradefed test rules to run.
+    tradefed_host_driven_device_test(
+        name = name,
+        module_name = module_name,
+        test = ":" + target_name,
+        test_config = test_config,
+        template_test_config = template_test_config,
+        template_configs = template_configs,
+        template_install_base = template_install_base,
     )
