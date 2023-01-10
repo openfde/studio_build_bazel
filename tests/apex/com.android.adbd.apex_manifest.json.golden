@@ -2,18 +2,18 @@
   "name": "com.android.adbd",
   "version": "339990000",
   "provideNativeLibs": [
+    "libadbconnection_client.so",
     "libadb_pairing_auth.so",
     "libadb_pairing_connection.so",
-    "libadb_pairing_server.so",
-    "libadbconnection_client.so"
+    "libadb_pairing_server.so"
   ],
   "requireNativeLibs": [
-    "libc.so",
-    "libdl.so",
-    "libm.so",
-    "liblog.so",
     "libadbd_auth.so",
     "libadbd_fs.so",
+    "libc.so",
+    "libdl.so",
+    "liblog.so",
+    "libm.so",
     "libselinux.so"
   ]
 }
