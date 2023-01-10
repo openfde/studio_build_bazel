@@ -26,29 +26,44 @@ def _cc_test_provides_androidmk_info():
     dynamic_dep_name = name + "_dynamic_dep"
     test_name = name + "_test"
 
+    srcs = ["//build/bazel/rules/cc/testing:test_srcs"]
+
     cc_library_static(
         name = dep_name,
-        srcs = ["foo.c"],
+        srcs = srcs,
         tags = ["manual"],
     )
     cc_library_static(
         name = whole_archive_dep_name,
-        srcs = ["foo.c"],
+        srcs = srcs,
         tags = ["manual"],
     )
     cc_library_shared(
         name = dynamic_dep_name,
-        srcs = ["foo.c"],
+        srcs = srcs,
         tags = ["manual"],
     )
     cc_test(
         name = name,
-        srcs = ["foo.cc"],
+        srcs = ["//build/bazel/rules/cc/testing:gunit_test_srcs"],
+        host_only = True,
         deps = [dep_name],
         whole_archive_deps = [whole_archive_dep_name],
         dynamic_deps = [dynamic_dep_name],
         tags = ["manual"],
     )
+
+    # Requires a connected device (acloud, etc.) so commenting out for now.
+    # cc_test(
+    #     name = name + "_device",
+    #     srcs = ["//build/bazel/rules/cc/testing:gunit_test_srcs"],
+    #     host_only = False,
+    #     deps = [dep_name],
+    #     whole_archive_deps = [whole_archive_dep_name],
+    #     dynamic_deps = [dynamic_dep_name],
+    #     tags = ["manual"],
+    # )
+
     android_test_name = test_name + "_android"
     linux_test_name = test_name + "_linux"
     target_provides_androidmk_info_test(
