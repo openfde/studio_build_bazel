@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-set -x
 
 TEST_PATH="${TEST_SRCDIR}"
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
@@ -56,6 +55,12 @@ then
   echo "Could not read exit code file: ${exit_code_file}"
   exit 36
 fi
+
+# if [[ ${exit_code} -eq 6 && "${NO_TESTS_FOUND_STRATEGY:-warn}" == "warn" ]]
+# then
+#   echo "No tests found." >> ${TEST_WARNINGS_OUTPUT_FILE}
+#   exit 0
+# fi
 
 if [ ${exit_code} -ne 0 ]
 then
