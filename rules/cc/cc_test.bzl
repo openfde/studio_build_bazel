@@ -17,6 +17,7 @@ limitations under the License.
 """cc_test macro for building native tests with Bazel."""
 
 load(":cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/tradefed:tradefed.bzl", "tradefed_host_driven_device_test")
 
 # TODO(b/244559183): Keep this in sync with cc/test.go#linkerFlags
 _gtest_copts = select({
@@ -78,4 +79,13 @@ def cc_test(
         tidy_disabled_srcs = tidy_disabled_srcs,
         tidy_timeout_srcs = tidy_timeout_srcs,
         **kwargs
+    )
+    # TODO(b/264792912 use tags to determine which type of tradefed test rules to run.
+    tradefed_host_driven_device_test(
+        name = name+"_tradefed_host_driven_device_test",
+        test = ":" + name,
+        test_config = test_config,
+        template_test_config = template_test_config,
+        template_configs = template_configs,
+        template_install_base = template_install_base,
     )
