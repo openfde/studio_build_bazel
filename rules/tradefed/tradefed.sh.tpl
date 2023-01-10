@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-set -x
 
 TEST_PATH="${TEST_SRCDIR}"
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
