@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-set -x
 
 TEST_PATH="${TEST_SRCDIR}"
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
@@ -22,6 +21,7 @@ fi
 
 exit_code_file="$(mktemp /tmp/tf-exec-XXXXXXXXXX)"
 
+set -x
 atest_tradefed.sh template/atest_local_min \
     --template:map test=atest \
     --template:map reporters="${SCRIPT_DIR}/result-reporters.xml" \
