@@ -1,7 +1,30 @@
 load(":tradefed_test.bzl", "tradefed_test_suite")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 
+# flags / configs.
+string_flag(
+    name = "runmode",
+    build_setting_default = "",
+)
+
+config_setting(
+    name = "all",
+    flag_values = {
+        ":runmode": "all",
+    },
+)
+
+config_setting(
+    name = "host_driven_device_test",
+    flag_values = {
+        ":runmode": "host_driven_device_test",
+    },
+)
+
+# exports.
 exports_files(
     glob(["*.tpl"]),
 )
 
+# tests_suites.
 tradefed_test_suite(name = "tradefed_tests")
