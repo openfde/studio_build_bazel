@@ -42,8 +42,10 @@ BUILD_TARGETS_LIST=(
   -//frameworks/av/media/module/codecserviceregistrant:libmedia_codecserviceregistrant
   -//frameworks/av/media/codec2/hidl/1.2/utils:libcodec2_hidl@1.2
   -//system/unwinding/libunwindstack:all
-  -//system/core/libutils:libutils_test
-  -//system/core/libutils:libutilscallstack
+  -//system/core/libutils:all
+
+  # TODO(b/268144455): fails test due to looking for test name vs. binary name
+  - //system/libbase:libbase_test
 )
 BUILD_TARGETS="${BUILD_TARGETS_LIST[@]}"
 
