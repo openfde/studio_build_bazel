@@ -130,6 +130,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133c1ea6_a3d293d2",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-10T02:12:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa0be6f7_14f3efba",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 48
+      },
+      "revId": "691236b27485625a8fa47c6abe0a6a2c2be9d170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f78edef_6cb12613",
