@@ -29,6 +29,7 @@ load(":versioned_cc_common.bzl", "versioned_binary")
 
 def cc_binary(
         name,
+        module_name = "",
         suffix = "",
         dynamic_deps = [],
         srcs = [],
@@ -71,8 +72,11 @@ def cc_binary(
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
 
-    root_name = name + "__internal_root"
-    unstripped_name = name + "_unstripped"
+    if module_name == "":
+        module_name = name
+
+    root_name = module_name + "__internal_root"
+    unstripped_name = module_name + "_unstripped"
 
     toolchain_features = []
     toolchain_features.extend(["-pic", "pie"])
@@ -163,7 +167,7 @@ def cc_binary(
         stl_info.shared_deps,
     )
 
-    sanitizer_deps_name = name + "_sanitizer_deps"
+    sanitizer_deps_name = module_name + "_sanitizer_deps"
     sanitizer_deps(
         name = sanitizer_deps_name,
         dep = root_name,
@@ -183,7 +187,7 @@ def cc_binary(
         **kwargs
     )
 
-    versioned_name = name + "_versioned"
+    versioned_name = module_name + "_versioned"
     versioned_binary(
         name = versioned_name,
         src = unstripped_name,
@@ -194,6 +198,7 @@ def cc_binary(
 
     stripped_binary(
         name = name,
+        module_name = module_name,
         suffix = suffix,
         src = versioned_name,
         runtime_deps = runtime_deps,
