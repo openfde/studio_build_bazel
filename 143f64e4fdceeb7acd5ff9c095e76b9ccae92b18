@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000035723064",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2379070?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "0f96cefc_9d61d9d1",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_test.bzl",
+              "range": {
+                "startLine": 83,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_test.bzl",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": "        name \u003d name + \"_tradefed_host_driven_device_test\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1254b1b2_7e866e86",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-10T01:12:21Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "143f64e4fdceeb7acd5ff9c095e76b9ccae92b18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
