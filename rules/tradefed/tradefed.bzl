@@ -19,6 +19,7 @@ TRADEFED_TEST_ATTRIBUTES = {
         providers = [[CcInfo]],
         doc = "Test target to run in tradefed.",
     ),
+    "module_name": attr.string(),
     "host": attr.bool(
         default = False,
         doc = "Is a host (deviceless) test",
@@ -83,13 +84,11 @@ def _get_or_generate_test_config(ctx):
 
     # Join extra configs together and add xml spacing indent.
     extra_configs = "\n    ".join(ctx.attr.template_configs)
-    module_name = ctx.attr.test.label.name
-
     ctx.actions.expand_template(
         template = c_template,
         output = out,
         substitutions = {
-            "{MODULE}": module_name,
+            "{MODULE}": ctx.attr.module_name,
             "{EXTRA_CONFIGS}": extra_configs,
             "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
         },
@@ -145,7 +144,7 @@ def _tradefed_test_impl(ctx):
         output = script,
         is_executable = True,
         substitutions = {
-            "{MODULE}": ctx.attr.test.label.name,
+            "{MODULE}": ctx.attr.module_name,
             "{PATH_ADDITIONS}": path_additions,
         },
     )
