@@ -1,19 +1,15 @@
 """
 Copyright (C) 2021 The Android Open Source Project
-
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
-
     http://www.apache.org/licenses/LICENSE-2.0
-
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 """
-
 """A macro to handle shared library stripping."""
 
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
@@ -48,10 +44,8 @@ def _get_strip_args(attrs):
     elif not attrs.all:
         strip_args += ["--keep-mini-debug-info"]
         keep_mini_debug_info = True
-
     if not keep_mini_debug_info:
         strip_args += ["--add-gnu-debuglink"]
-
     return strip_args
 
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/builder.go;l=131-146;drc=master
@@ -157,7 +151,6 @@ common_strip_attrs = dict(
 
 def _stripped_shared_library_impl(ctx):
     out_file = stripped_impl(ctx, prefix = "lib", extension = ".so")
-
     return [
         DefaultInfo(files = depset([out_file])),
         ctx.attr.src[CcSharedLibraryInfo],
@@ -196,9 +189,7 @@ def _stripped_binary_impl(ctx):
         d[CcAndroidMkInfo]
         for d in ctx.attr.androidmk_deps
     ]
-
     out_file = stripped_impl(ctx, suffix = ctx.attr.suffix)
-
     return [
         DefaultInfo(
             files = depset([out_file]),

@@ -19,6 +19,7 @@ TRADEFED_TEST_ATTRIBUTES = {
         providers = [[CcInfo]],
         doc = "Test target to run in tradefed.",
     ),
+    "module_name": attr.string(),
     "host": attr.bool(
         default = False,
         doc = "Is a host (deviceless) test",
@@ -70,7 +71,8 @@ def _get_or_generate_test_config(ctx):
 
     # Check for existing tradefed configs and if found add a symlink.
     if c:
-        config_name = c.basename.removesuffix(c.extension) + "config"
+        config_name = c.basename.replace("__test_target", "")
+        config_name = config_name.removesuffix(c.extension) + "config"
         out = ctx.actions.declare_file(config_name)
         ctx.actions.symlink(
             output = out,
@@ -83,13 +85,11 @@ def _get_or_generate_test_config(ctx):
 
     # Join extra configs together and add xml spacing indent.
     extra_configs = "\n    ".join(ctx.attr.template_configs)
-    module_name = ctx.attr.test.label.name
-
     ctx.actions.expand_template(
         template = c_template,
         output = out,
         substitutions = {
-            "{MODULE}": module_name,
+            "{MODULE}": ctx.attr.module_name,
             "{EXTRA_CONFIGS}": extra_configs,
             "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
         },
@@ -123,11 +123,22 @@ def _tradefed_test_impl(ctx):
     # Generate result reporter config file.
     report_config = _create_result_reporter_config(ctx)
 
+    # Fix test targets binary name if _test_config was appended.
+    target_symlinks = []
+    for f in ctx.attr.test.files.to_list():
+        file_name = f.basename.replace("__test_target", "")
+        out = ctx.actions.declare_file(file_name)
+        ctx.actions.symlink(
+            output = out,
+            target_file = f,
+        )
+        target_symlinks.append(out)
+
     # Gather runfiles.
     runfiles = ctx.runfiles()
     runfiles = runfiles.merge_all([
         ctx.attr.test.default_runfiles,
-        ctx.runfiles(files = ctx.files._tradefed_dependencies + [test_config, report_config]),
+        ctx.runfiles(files = ctx.files._tradefed_dependencies + target_symlinks + [test_config, report_config]),
     ])
 
     # Gather directories of runfiles to put on the PATH.
@@ -145,7 +156,7 @@ def _tradefed_test_impl(ctx):
         output = script,
         is_executable = True,
         substitutions = {
-            "{MODULE}": ctx.attr.test.label.name,
+            "{MODULE}": ctx.attr.module_name,
             "{PATH_ADDITIONS}": path_additions,
         },
     )

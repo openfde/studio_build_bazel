@@ -1,12 +1,9 @@
 """
 Copyright (C) 2021 The Android Open Source Project
-
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
-
     http://www.apache.org/licenses/LICENSE-2.0
-
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -70,24 +67,19 @@ def cc_binary(
         native_coverage = True,
         **kwargs):
     "Bazel macro to correspond with the cc_binary Soong module."
-
     root_name = name + "__internal_root"
     unstripped_name = name + "_unstripped"
-
     toolchain_features = []
     toolchain_features.extend(["-pic", "pie"])
     if linkshared:
         toolchain_features.extend(["dynamic_executable", "dynamic_linker"])
     else:
         toolchain_features.extend(["-dynamic_executable", "-dynamic_linker", "static_executable", "static_flag"])
-
     if not use_libcrt:
         toolchain_features += ["-use_libcrt"]
-
     if min_sdk_version:
         toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
     toolchain_features += features
-
     system_dynamic_deps = []
     system_static_deps = []
     if system_deps == None:
@@ -95,12 +87,10 @@ def cc_binary(
             system_deps = system_dynamic_deps_defaults
         else:
             system_deps = system_static_deps_defaults
-
     if linkshared:
         system_dynamic_deps = system_deps
     else:
         system_static_deps = system_deps
-
     if not native_coverage:
         toolchain_features += ["-coverage"]
     else:
@@ -114,7 +104,6 @@ def cc_binary(
             "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
             "//conditions:default": [],
         })
-
     stl_info = stl_info_from_attr(stl, linkshared, is_binary = True)
     linkopts = linkopts + stl_info.linkopts
     copts = copts + stl_info.cppflags
@@ -156,20 +145,17 @@ def cc_binary(
         tidy_timeout_srcs = tidy_timeout_srcs,
         native_coverage = native_coverage,
     )
-
     binary_dynamic_deps = add_lists_defaulting_to_none(
         dynamic_deps,
         system_dynamic_deps,
         stl_info.shared_deps,
     )
-
     sanitizer_deps_name = name + "_sanitizer_deps"
     sanitizer_deps(
         name = sanitizer_deps_name,
         dep = root_name,
         tags = ["manual"],
     )
-
     cc_rule = native.cc_test if generate_cc_test else native.cc_binary
     cc_rule(
         name = unstripped_name,
@@ -182,7 +168,6 @@ def cc_binary(
         tags = ["manual"],
         **kwargs
     )
-
     versioned_name = name + "_versioned"
     versioned_binary(
         name = versioned_name,
@@ -191,7 +176,6 @@ def cc_binary(
         tags = ["manual"],
         testonly = generate_cc_test,
     )
-
     stripped_binary(
         name = name,
         suffix = suffix,
