@@ -17,11 +17,10 @@ import dataclasses
 import logging
 import os
 import re
+import sys
 import textwrap
 from enum import Enum
 from pathlib import Path
-
-from future.moves import sys
 
 import cuj_catalog
 import util
