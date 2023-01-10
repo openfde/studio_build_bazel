@@ -23,9 +23,12 @@ import re
 import subprocess
 import textwrap
 from pathlib import Path
-from typing import Optional
+from typing import Iterable
 
 import pytz
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics
+from metrics_proto.metrics_pb2 import MetricsBase
+from metrics_proto.metrics_pb2 import PerfInfo
 
 import util
 
@@ -53,12 +56,6 @@ class PerfInfoOrEvent:
 
 SOONG_PB = 'soong_metrics'
 BP2BUILD_PB = 'bp2build_metrics.pb'
-SOONG_PROTO = 'build/soong/ui/metrics/' \
-              'metrics_proto/metrics.proto'
-BP2BUILD_PROTO = 'build/soong/ui/metrics/' \
-                 'bp2build_metrics_proto/bp2build_metrics.proto'
-SOONG_MSG = 'soong_build_metrics.MetricsBase'
-BP2BUILD_MSG = 'soong_build_bp2build_metrics.Bp2BuildMetrics'
 
 
 def _move_pbs_to(d: Path):
@@ -87,14 +84,30 @@ def read_pbs(d: Path) -> dict[str, datetime.timedelta]:
   """
   soong_pb = d.joinpath(SOONG_PB)
   bp2build_pb = d.joinpath(BP2BUILD_PB)
-  soong_proto = util.get_top_dir().joinpath(SOONG_PROTO)
-  bp2build_proto = util.get_top_dir().joinpath(BP2BUILD_PROTO)
 
   events: list[PerfInfoOrEvent] = []
+
   if soong_pb.exists():
-    events.extend(_read_pb(soong_pb, soong_proto, SOONG_MSG))
+    metrics_base = MetricsBase()
+    with open(soong_pb, "rb") as f:
+      metrics_base.ParseFromString(f.read())
+    for field_name in dir(metrics_base):
+      field_value = getattr(metrics_base, field_name)
+      if not field_name.startswith('__') and isinstance(field_value, Iterable):
+        for item in field_value:
+          if not isinstance(item, PerfInfo):
+            break
+          e = PerfInfoOrEvent(item.name, item.real_time, item.start_time,
+                              item.description)
+          events.append(e)
+
   if bp2build_pb.exists():
-    events.extend(_read_pb(bp2build_pb, bp2build_proto, BP2BUILD_MSG))
+    bp2build_metrics = Bp2BuildMetrics()
+    with open(bp2build_pb, "rb") as f:
+      bp2build_metrics.ParseFromString(f.read())
+    for event in bp2build_metrics.events:
+      e = PerfInfoOrEvent(event.name, event.real_time, event.start_time, '')
+      events.append(e)
 
   events.sort(key=lambda e: e.start_time)
 
@@ -105,40 +118,7 @@ def read_pbs(d: Path) -> dict[str, datetime.timedelta]:
           events}
 
 
-def _read_pb(
-    pb_file: Path,
-    proto_file: Path,
-    proto_message: str
-) -> list[PerfInfoOrEvent]:
-  """
-  Loads PerfInfo or Event from the file sorted chronologically
-  Note we are not using protoc-generated classes for simplicity (e.g. dependency
-  on `google.protobuf`)
-  Note dict keeps insertion order in python 3.7+
-  """
-  cmd = (f'''printproto --proto2  --raw_protocol_buffer \
-  --message={proto_message} \
-  --proto="{proto_file}" \
-  --multiline \
-  --json --json_accuracy_loss_reaction=ignore \
-  "{pb_file}" \
-  | jq ".. | objects | select(.real_time) | select(.name)" \
-  | jq -s ". | sort_by(.start_time)"''')
-  result = subprocess.check_output(cmd, shell=True, cwd=util.get_top_dir(),
-                                   text=True)
-
-  fields: set[str] = {f.name for f in dataclasses.fields(PerfInfoOrEvent)}
-
-  def parse(d: dict) -> Optional[PerfInfoOrEvent]:
-    filtered = {k: v for (k, v) in d.items() if k in fields}
-    return PerfInfoOrEvent(**filtered)
-
-  events: list[PerfInfoOrEvent] = [parse(d) for d in json.loads(result)]
-  return events
-
-
 Row = dict[str, any]
-
 
 def _get_column_headers(rows: list[Row], allow_cycles) -> list[str]:
   @dataclasses.dataclass
