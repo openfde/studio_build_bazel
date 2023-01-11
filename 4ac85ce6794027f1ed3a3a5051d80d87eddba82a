@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000035880914",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2381932?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "13141d87_cfd72353",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "scripts/incremental_build/BUILD",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\n        \"cuj_catalog.py\",\n        \"incremental_build.py\",\n        \"perf_metrics.py\",\n        \"ui.py\",\n        \"util.py\",\n    ],\n    python_version \u003d \"PY3\",\n"
+            },
+            {
+              "path": "scripts/incremental_build/BUILD",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "52c4bf89_4e9cfb34",
+        "filename": "scripts/incremental_build/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-11T19:55:40Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier scripts/incremental_build/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "4ac85ce6794027f1ed3a3a5051d80d87eddba82a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
