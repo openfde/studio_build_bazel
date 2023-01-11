@@ -46,6 +46,30 @@
       },
       "revId": "74c527dabdc27c5bbb20e1ec2593fbffbc01c3ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f706759_50a20776",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-01-11T22:04:11Z",
+      "side": 1,
+      "message": "I guess each `--package_path` does not get its own Bazel server. Which probably explains why bazel shutdown does not care about `--package_path`\n\n```\n$ bazel build //:empty --config\u003dbp2build\n$ bazel build //:empty --config\u003dapi_bp2build # different package path\n\n$ ps aux | grep bazel\n# single entry\n```",
+      "parentUuid": "0ec2575e_068b8f2a",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "74c527dabdc27c5bbb20e1ec2593fbffbc01c3ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
