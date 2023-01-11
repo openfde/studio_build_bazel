@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfab052_f19073d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-01-11T22:58:20Z",
+      "side": 1,
+      "message": "LGTM; though a nit/oversight",
+      "revId": "e53ae01c8272fb7a01ea7ae93442d8f40437b853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dd5884_e214d593",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-01-11T22:58:20Z",
+      "side": 1,
+      "message": "Perhaps ¿forgot to strip the commented-out code?",
+      "revId": "e53ae01c8272fb7a01ea7ae93442d8f40437b853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
