@@ -36,6 +36,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024302f5_a2055868",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-01-11T21:48:11Z",
+      "side": 1,
+      "message": "I know this is not exactly the point of this CL but since it\u0027s the first one in the chain after the renaming, should we update the comments here to reflect the \u0027-\u0027 to \u0027_\u0027 change?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a097af87_88adbd0f",
