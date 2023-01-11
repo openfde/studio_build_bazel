@@ -33,6 +33,24 @@
       "message": "Perhaps ¿forgot to strip the commented-out code?",
       "revId": "e53ae01c8272fb7a01ea7ae93442d8f40437b853",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadaa87f_78a33c9a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-11T23:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91dd5884_e214d593",
+      "revId": "e53ae01c8272fb7a01ea7ae93442d8f40437b853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
