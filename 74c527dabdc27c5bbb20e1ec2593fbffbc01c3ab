@@ -22,6 +22,30 @@
       },
       "revId": "74c527dabdc27c5bbb20e1ec2593fbffbc01c3ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec2575e_068b8f2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-11T20:44:41Z",
+      "side": 1,
+      "message": "It seems like bazel shutdown at least doesn\u0027t care about that:\n```\n$ b build //build/bazel/examples/python/protobuf/...\nINFO: Build completed successfully, 1 total action\n$ ps -aux | grep bazel\ncolefau+  606012 1178  0.6 68278084 1588404 ?    Ssl  12:42   1:57 bazel(aosp-master) -Xveri...\ncolefau+  607607  0.0  0.0   6336  2076 pts/1    S+   12:42   0:00 grep --color\u003dauto bazel\n$ b shutdown\n$ ps -aux | grep bazel\ncolefau+  608639  0.0  0.0   6336  2140 pts/1    S+   12:42   0:00 grep --color\u003dauto bazel\n```",
+      "parentUuid": "b6d72367_b6b99f57",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "74c527dabdc27c5bbb20e1ec2593fbffbc01c3ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
