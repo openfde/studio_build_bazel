@@ -105,6 +105,42 @@
       "parentUuid": "333875bd_cd1427f6",
       "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e024757b_28ee2b26",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-01-13T21:43:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0235e1b_c9235204",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf100de4_c03d5f48",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-01-13T21:43:11Z",
+      "side": 1,
+      "message": "It looks like yes based off of my experience. I entered a faulty command (b build libcore:none) and the file was still emitted.",
+      "parentUuid": "053f2c1d_bc9f5dbc",
+      "revId": "1b96297b61ba36e5efcbf08c851ebefd8e96fbcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
