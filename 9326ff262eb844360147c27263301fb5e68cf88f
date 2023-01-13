@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83f7aa0_3aed339c",
+        "filename": "scripts/apex_compare.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-13T03:07:18Z",
+      "side": 1,
+      "message": "Might be worth calling out that it is known that deapexer is also capable of extracting the img contents of an apex, except that this script goes with the mount approach, which also eventually works with non-apex mountable points.",
+      "range": {
+        "startLine": 18,
+        "startChar": 43,
+        "endLine": 18,
+        "endChar": 69
+      },
+      "revId": "9326ff262eb844360147c27263301fb5e68cf88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327b3c99_f6f3d75d",
+        "filename": "scripts/apex_compare.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-13T03:07:18Z",
+      "side": 1,
+      "message": "Why not check view_file_as_fs into the scripts dir and use it directly from this script? Seems tedious to have the user take local steps just to use this.",
+      "range": {
+        "startLine": 46,
+        "startChar": 56,
+        "endLine": 46,
+        "endChar": 71
+      },
+      "revId": "9326ff262eb844360147c27263301fb5e68cf88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031ea32a_2d4c5a1f",
+        "filename": "scripts/apex_compare.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-13T03:07:18Z",
+      "side": 1,
+      "message": "missing a word",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "9326ff262eb844360147c27263301fb5e68cf88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
