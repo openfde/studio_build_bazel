@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3208d1b_f3f58790",
+        "filename": "scripts/bp2build-progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-13T20:11:26Z",
+      "side": 1,
+      "message": "I believe this has already been resolved on the latest patchset.",
+      "parentUuid": "024302f5_a2055868",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "e099c984a5f360f2c75d9506d62fbbb8926b0fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a097af87_88adbd0f",
