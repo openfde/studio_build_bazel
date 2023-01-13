@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d75f3f_1284a47b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-01-13T23:17:10Z",
+      "side": 1,
+      "message": "nit: adding `-fpic` to static, and `-fpic` \u0026 `-fpie` for binary.\nCommit message is thus misleading, albeit probably understood fine.\nThanks! 😊",
+      "revId": "f4d9aa8a51164095ac702a7e5575f04c731ef072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
