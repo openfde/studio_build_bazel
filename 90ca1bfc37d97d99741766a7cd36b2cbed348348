@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d7515c_eaa1e5d6",
+        "filename": "scripts/elf_compare.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-13T03:00:58Z",
+      "side": 1,
+      "message": "OURELF",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "90ca1bfc37d97d99741766a7cd36b2cbed348348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
