@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8a282c_4c1dcdf4",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-01-14T01:04:53Z",
+      "side": 1,
+      "message": "Just curious: so we are setting a different exports value than the one returned from cc_shared_library? In native.cc_shared_library, it has the logic to link a static lib dynamically if this static lib is linked statically and exported by a dynamic dependency, i.e.\nshared_a -\u003e shared_b -\u003e static_a\n         -\u003e static_a\nif static_a is exported by shared_b, then static_a won\u0027t be linked statically into shared_a. So here are we trying to undo this logic?",
+      "range": {
+        "startLine": 378,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 32
+      },
+      "revId": "afc24419a8af668919f53bd7d9c8779ea24f1d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
