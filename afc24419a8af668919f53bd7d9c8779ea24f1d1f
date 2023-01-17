@@ -22,6 +22,30 @@
       },
       "revId": "afc24419a8af668919f53bd7d9c8779ea24f1d1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4a716e_137f7e9d",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-17T15:01:54Z",
+      "side": 1,
+      "message": "Yes, I believe we\u0027re currently over-using roots in order to handle whole archive deps; however, those should likely be libraries with `alwayslink \u003d True` rather than relying on the behavior of native.cc_shared_library to wrap roots in `alwayslink \u003d True`",
+      "parentUuid": "8f8a282c_4c1dcdf4",
+      "range": {
+        "startLine": 378,
+        "startChar": 15,
+        "endLine": 378,
+        "endChar": 32
+      },
+      "revId": "afc24419a8af668919f53bd7d9c8779ea24f1d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
