@@ -39,8 +39,14 @@ build/soong/soong_ui.bash --make-mode \
   nothing \
   dist DIST_DIR=$DIST_DIR
 
+
 # Default setting should contain bazel-out, as *at least* tzdata is allowlisted for
 # default prod mode.
+if [[ ! $(ls out/bazel/output/execroot/__main__/bazel-out/aosp_arm64-userdebug_linux_x86_64-opt) ]] ; then
+  echo "Expected bazel output directory to exist."
+  exit 1
+fi
+
 if [[ $(grep -L "bazel-out" ${OUT_DIR}/soong/build.ninja) ]]; then
   echo "Expected default build to reference bazel-out"
   exit 1
@@ -59,6 +65,8 @@ build/soong/soong_ui.bash --make-mode \
   nothing \
   dist DIST_DIR=$DIST_DIR
 
+# Note - we could m clean and assert that the bazel build doesn't exist, but this is 
+# a better use of time
 if [[ ! $(grep -L "bazel-out" ${OUT_DIR}/soong/build.ninja) ]]; then
   echo "Expected BUILD_BROKEN override to not reference bazel-out"
   exit 1
@@ -75,6 +83,11 @@ build/soong/soong_ui.bash --make-mode \
   nothing \
   dist DIST_DIR=$DIST_DIR
 
+if [[ ! $(ls out/bazel/output/execroot/__main__/bazel-out/aosp_arm64-userdebug_linux_x86_64-opt) ]] ; then
+  echo "Expected bazel output directory to exist."
+  exit 1
+fi
+
 if [[ $(grep -L "bazel-out" ${OUT_DIR}/soong/build.ninja) ]]; then
   echo "Expected default build rerun to reference bazel-out"
   exit 1
@@ -90,6 +103,11 @@ build/soong/soong_ui.bash --make-mode \
   TARGET_BUILD_VARIANT=userdebug \
   nothing \
   dist DIST_DIR=$DIST_DIR
+
+if [[ ! $(ls out/bazel/output/execroot/__main__/bazel-out/aosp_arm64-userdebug_linux_x86_64-opt) ]] ; then
+  echo "Expected bazel output directory to exist."
+  exit 1
+fi
 
 if [[ $(grep -L "bazel-out" ${OUT_DIR}/soong/build.ninja) ]]; then
   echo "Expected dev mode build to reference bazel-out"
