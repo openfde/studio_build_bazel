@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9afae053_514ab84d",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-18T07:00:31Z",
+      "side": 1,
+      "message": "I can\u0027t recall if we have a consensus (with davidjames@/hzalek@) on how we\u0027d handle this. \n\nFor now, this is fine since nothing is referencing it, but it would be good to have a design consensus for that across Roboleaf/Pesto leads.",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 86
+      },
+      "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f9cec3_03964066",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-18T07:00:31Z",
+      "side": 1,
+      "message": "nit: missing closing )",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
