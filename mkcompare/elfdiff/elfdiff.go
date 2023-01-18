@@ -49,7 +49,8 @@ func main() {
 	var hasDiff bool
 	newDifference := func() {
 		if !hasDiff {
-			fmt.Println(elfOur.path, "differs from", elfRef.path)
+			fmt.Println("<", elfRef.path)
+			fmt.Println(">", elfOur.path)
 			hasDiff = true
 		}
 	}
@@ -59,6 +60,9 @@ func main() {
 	}
 	if len(missing) > 0 {
 		fmt.Print("Missing sections:\n  ", strings.Join(missing, "\n  "), "\n")
+	}
+	if len(extra) > 0 {
+		fmt.Print("Extra sections:\n  ", strings.Join(extra, "\n  "), "\n")
 	}
 	sep := ""
 	for _, sname := range common {
@@ -75,9 +79,6 @@ func main() {
 		fmt.Printf("  %s%s:%d%+d\n", sep, sname, refSize, ourSize-refSize)
 	}
 
-	if len(extra) > 0 {
-		fmt.Print("Missing sections:\n  ", strings.Join(extra, "\n  "), "\n")
-	}
 	if hasDiff {
 		os.Exit(1)
 	}
