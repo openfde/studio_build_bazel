@@ -31,7 +31,7 @@
 #    map each such object's unique configuration-independent key
 #  * Compare the maps. For each common key, use `elfdiff` to compare
 #    the ELF files
-function die() { format=$1; shift; printf "$format\n" $@; exit 1; }
+function die() { format=$1; shift; printf >&2 "$format\n" $@; exit 1; }
 
 case $# in
   3) declare -r refelf=$1 refdir=$2 ourdir=$3
@@ -40,7 +40,7 @@ case $# in
   *) die "usage:\n ${0##*/} ELF REFDIR OURDIR\nor\n ${0##*/} REFDIR REFELF OURDIR OURELF" ;;
 esac
 [[ -d $refdir ]] || die "$refdir is not a build directory"
-[[ -d $ourdir ]] || die "$outdir is not a build directory"
+[[ -d $ourdir ]] || die "$ourdir is not a build directory"
 
 declare -r elf_input_files="${0%/*}"/elf_input_files.sh
 
@@ -57,12 +57,14 @@ declare -r elf_input_files="${0%/*}"/elf_input_files.sh
 #  )
 function objects_map() {
     local -r name=$1 out_dir=$2 prefix="${3:-}"
-    grep -v -e '^prebuilts/' -e '\.so$' | sed -nr \
+    grep -v -e '\.so$' | sed -nr \
      -e "1ideclare -A $name=(" \
-     -e "s|^|$prefix|" \
+     -e "/bazel-out/s|^|$prefix|" \
      -e "s|^out/|$out_dir/|" \
-     -e '/_bp2build_cc_library_static\.a/s|(.*)/(lib)?(lib[^/]*)(_bp2build_cc_library_static\.a)\((.+)\)$|["\3.a(\5)"]="\1/\2\3\4(\5)"|p' \
-     -e '/_bp2build_cc_library_static\.a/!s|(.*)/(lib)?(lib[^/]*)\((.+)\)$|["\3(\4)"]="\1/\2\3(\4)"|p' \
+     -e '/_bp2build_cc_library_static\.a/{s|(.*)/(lib)?(lib[^/]*)(_bp2build_cc_library_static\.a)\((.+)\)$|["\3.a(\5)"]="\1/\2\3\4(\5)"|p;d}' \
+     -e '/([^ ]*)\/(lib)?\1__internal_root\.a/{s:(.*)/(.*)/(lib)?(\2__internal_root\.a)\((.*)\)$:["\5"]="\1/\2/\3\4(\5)":p;d}' \
+     -e '/liblib([^ ]*)__internal_root\.a/{s|(.*)(liblib.*)\((.*)\)|["\3"]="\1\2(\3)"|p;d}' \
+     -e 's|(.*)/(lib)?(lib[^/]*)\((.+)\)$|["\3(\4)"]="\1/\2\3(\4)"|p' \
      -e 's|(.*)/([^/]*\.s?o)$|["\2"]="\1/\2"|p' \
      -e '$i)'
 }
@@ -74,12 +76,10 @@ trap 'rm -f $ourfiles $reffiles $comparator' EXIT
 # Initialize `ref_objects` to be objects map for ref build
 "$elf_input_files" $refelf $refdir >$reffiles || exit 1
 . <(objects_map ref_objects $refdir <$reffiles )
-
 # Initialize `our_objects` to be objects map for our build
 "$elf_input_files" $ourelf $ourdir >$ourfiles || exit 1
 declare -r bazel_prefix=out/bazel/output/execroot/__main__/
 . <(objects_map our_objects $ourdir $bazel_prefix <$ourfiles )
-
 # Minor re-keying fo `our_objects` (e.g., Soong's `main.o` is
 # Bazel's libadbd__internal_root.lo(main.o)
 declare -Ar equivalences=(
@@ -87,7 +87,7 @@ declare -Ar equivalences=(
     ["libadbd__internal_root.lo(libbuildversion.o)"]="libbuildversion.a(libbuildversion.o)"
     ["crtend.o"]="crtend_android.o")
 for k in "${!equivalences[@]}"; do
-    if [[ -v "our_objects[$k]" ]]; then
+    if [[ -v our_objects["$k"] ]]; then
         our_objects["${equivalences[$k]}"]="${our_objects[$k]}"
         unset "our_objects[$k]"
     fi
@@ -123,4 +123,4 @@ GOWORK=$PWD/build/bazel/mkcompare/go.work go build -o $comparator $elfdiff || ex
 
 # Output ELF file pairs to compare and feed them the parallel executor.
 for o in "${common[@]}"; do echo "${ref_objects[$o]} ${our_objects[$o]}"; done |\
-  parallel --colsep ' ' $comparator {1} {2}
+  parallel --colsep ' ' "$comparator {1} {2} | sed -e \"1i<{1}\n>{2}\" -e 's/^/    /'"
