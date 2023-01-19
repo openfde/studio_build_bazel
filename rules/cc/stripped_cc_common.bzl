@@ -22,6 +22,9 @@ CcUnstrippedInfo = provider(
     "Provides unstripped binary/shared library",
     fields = {
         "unstripped": "unstripped target",
+        "local_static_libs": "list of target names passed to LOCAL_STATIC_LIBRARIES AndroidMk variable",
+        "local_whole_static_libs": "list of target names passed to LOCAL_WHOLE_STATIC_LIBRARIES AndroidMk variable",
+        "local_shared_libs": "list of target names passed to LOCAL_SHARED_LIBRARIES AndroidMk variable",
     },
 )
 
@@ -182,13 +185,31 @@ stripped_shared_library = rule(
 StrippedCcBinaryInfo = provider()
 
 def _stripped_binary_impl(ctx):
+    local_static_libs = [
+        d.label.name
+        for d in ctx.attr.deps
+    ]
+    local_whole_static_libs = [
+        d.label.name
+        for d in ctx.attr.whole_archive_deps
+    ]
+    local_shared_libs = [
+        d.label.name
+        for d in ctx.attr.dynamic_deps
+    ]
+
     common_providers = [
         ctx.attr.src[CcInfo],
         ctx.attr.src[InstrumentedFilesInfo],
         ctx.attr.src[DebugPackageInfo],
         ctx.attr.src[OutputGroupInfo],
         StrippedCcBinaryInfo(),  # a marker for dependents
-        CcUnstrippedInfo(unstripped = ctx.attr.unstripped),
+        CcUnstrippedInfo(
+            unstripped = ctx.attr.unstripped,
+            local_static_libs = local_static_libs,
+            local_whole_static_libs = local_whole_static_libs,
+            local_shared_libs = local_shared_libs,
+        ),
     ]
 
     out_file = stripped_impl(ctx, suffix = ctx.attr.suffix)
@@ -208,6 +229,15 @@ stripped_binary = rule(
         runtime_deps = attr.label_list(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
+        ),
+        deps = attr.label_list(
+            providers = [CcInfo],
+        ),
+        whole_archive_deps = attr.label_list(
+            providers = [CcInfo],
+        ),
+        dynamic_deps = attr.label_list(
+            providers = [CcInfo],
         ),
         suffix = attr.string(),
         unstripped = attr.label(

@@ -201,5 +201,8 @@ def cc_binary(
         tags = tags,
         unstripped = unstripped_name,
         testonly = generate_cc_test,
+        deps = deps + stl_info.static_deps + system_static_deps,
+        whole_archive_deps = whole_archive_deps,
+        dynamic_deps = dynamic_deps + stl_info.shared_deps + system_dynamic_deps,
         **strip
     )
