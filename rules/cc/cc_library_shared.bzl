@@ -16,9 +16,10 @@ limitations under the License.
 
 load(
     ":cc_library_common.bzl",
+    "CcAndroidMkInfo",
     "add_lists_defaulting_to_none",
+    "create_cc_androidmk_provider",
     "disable_crt_link",
-    "get_sanitizer_lib_info",
     "parse_sdk_version",
     "sanitizer_deps",
     "system_dynamic_deps_defaults",
@@ -332,6 +333,9 @@ def cc_library_shared(
         shared = stripped_name,
         shared_debuginfo = unstripped_name,
         deps = [shared_root_name],
+        static_deps = deps + stl_info.static_deps,
+        whole_archive_deps = whole_archive_deps,
+        dynamic_deps = dynamic_deps + stl_info.shared_deps,
         features = features,
         table_of_contents = toc_name,
         output_file = soname,
@@ -460,6 +464,7 @@ def _cc_library_shared_proxy_impl(ctx):
         CcSharedLibraryOutputInfo(output_file = ctx.outputs.output_file),
         CcUnstrippedInfo(unstripped = shared_debuginfo[0]),
         ctx.attr.abi_dump[AbiDiffInfo],
+        create_cc_androidmk_provider(ctx.attr.static_deps, ctx.attr.whole_archive_deps, ctx.attr.dynamic_deps),
     ]
 
 _cc_library_shared_proxy = rule(
@@ -491,6 +496,23 @@ _cc_library_shared_proxy = rule(
         "abi_dump": attr.label(providers = [AbiDiffInfo]),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+        "static_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the static deps of the lib. This is used by" +
+                  " abi_dump_aspect to travel along the static_deps edges" +
+                  " to create abi dump files. Also used to propagate information" +
+                  " to AndroidMk about LOCAL_STATIC_LIBRARIES.",
+        ),
+        "whole_archive_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the whole archive deps of the lib. This is used to propagate" +
+                  " information to AndroidMk about LOCAL_WHOLE_STATIC_LIBRARIES.",
+        ),
+        "dynamic_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the dynamic deps of the lib. This is used to propagate" +
+                  " information to AndroidMk about LOCAL_SHARED_LIBRARIES.",
         ),
     },
     fragments = ["cpp"],
