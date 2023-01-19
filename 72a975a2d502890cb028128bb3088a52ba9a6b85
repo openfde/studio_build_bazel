@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f280198_7de66a39",
+        "filename": "ci/run_macro_tests.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-01-19T21:25:34Z",
+      "side": 1,
+      "message": "This could use a file-level comment",
+      "revId": "72a975a2d502890cb028128bb3088a52ba9a6b85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd88423_d6ed8ef8",
+        "filename": "ci/run_macro_tests.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-01-19T21:25:34Z",
+      "side": 1,
+      "message": "I think this approach is fine, though I would\u0027ve expected golden tests to correspond to a BUILD target instead of using a shell script which loops through and verifies as a one-off run.\n\nProbably not worth our time to change this :)  I am just wary of using a magical hidden filename \"BUILD.expected\" to mean  \"please check that this is equivalent to its adjacent BUILD file.\"\n\nWhat if I actually typo the filename, \"BUILD.expectd\" ? It won\u0027t even be recognized as a test.\n\nMarking optional (by pre-resolving)",
+      "revId": "72a975a2d502890cb028128bb3088a52ba9a6b85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
