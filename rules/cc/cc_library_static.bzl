@@ -31,13 +31,21 @@ load(
 load(":stl.bzl", "stl_info_from_attr")
 load(":clang_tidy.bzl", "ClangTidyInfo", "generate_clang_tidy_actions")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
-load("@bazel_skylib//lib:collections.bzl", "collections")
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
-load("//build/bazel/product_variables:constants.bzl", "constants")
 load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
+load("//build/bazel/rules:common.bzl", "strip_bp2build_label_suffix")
 
 CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
+
+CcAndroidMkInfo = provider(
+    "Provides information to be passed to AndroidMk in Soong",
+    fields = {
+        "local_static_libs": "list of target names passed to LOCAL_STATIC_LIBRARIES AndroidMk variable",
+        "local_whole_static_libs": "list of target names passed to LOCAL_WHOLE_STATIC_LIBRARIES AndroidMk variable",
+        "local_shared_libs": "list of target names passed to LOCAL_SHARED_LIBRARIES AndroidMk variable",
+    },
+)
 
 _APEX_MIN_SDK_VERSION_FLAG = "-D__ANDROID_APEX_MIN_SDK_VERSION__="
 
@@ -247,10 +255,14 @@ def cc_library_static(
         runtime_deps = runtime_deps,
         target_compatible_with = target_compatible_with,
         alwayslink = alwayslink,
-        static_deps = deps + implementation_deps + whole_archive_deps + implementation_whole_archive_deps,
+        static_deps = deps + implementation_deps,
+        dynamic_deps = dynamic_deps + implementation_dynamic_deps,
+        whole_archive_deps = whole_archive_deps + implementation_whole_archive_deps,
         exports = exports_name,
         tags = tags,
         features = toolchain_features,
+
+        # clang-tidy attributes
         tidy = tidy,
         srcs_cpp = srcs,
         srcs_c = srcs_c,
@@ -452,11 +464,34 @@ def _cc_library_combiner_impl(ctx):
     )
     linking_context = cc_common.create_linking_context(linker_inputs = depset(direct = [linker_input]))
 
+    # Since this information is provided to Soong for mixed builds,
+    # we are just taking the Soong module name rather than the Bazel
+    # label.
+    # TODO(b/266197834) consider moving this logic to the mixed builds
+    # handler in Soong
+    local_static_libs = [
+        strip_bp2build_label_suffix(d.label.name)
+        for d in ctx.attr.static_deps
+    ]
+    local_whole_static_libs = [
+        strip_bp2build_label_suffix(d.label.name)
+        for d in ctx.attr.whole_archive_deps
+    ]
+    local_shared_libs = [
+        strip_bp2build_label_suffix(d.label.name)
+        for d in ctx.attr.dynamic_deps
+    ]
+
     providers = [
         DefaultInfo(files = depset(direct = [output_file]), data_runfiles = ctx.runfiles(files = [output_file])),
         CcInfo(compilation_context = combined_info.compilation_context, linking_context = linking_context),
         CcStaticLibraryInfo(root_static_archive = output_file, objects = objects_to_link),
         get_sanitizer_lib_info(ctx.attr.features, ctx.attr.deps + ctx.attr.additional_sanitizer_deps),
+        CcAndroidMkInfo(
+            local_static_libs = local_static_libs,
+            local_whole_static_libs = local_whole_static_libs,
+            local_shared_libs = local_shared_libs,
+        ),
     ]
     providers.extend(_generate_tidy_actions(ctx))
 
@@ -484,15 +519,29 @@ _cc_library_combiner = rule(
             providers = [CcInfo],
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
         ),
-        # All the static deps of the lib, this is used by abi_dump_aspect to travel along the
-        # static_deps edges to create abi dump files.
-        "static_deps": attr.label_list(providers = [CcInfo]),
-        # The exported includes used by abi_dump_aspect to retrieve and use as the inputs
-        # of abi dumper binary.
+        "static_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the static deps of the lib. This is used by" +
+                  " abi_dump_aspect to travel along the static_deps edges" +
+                  " to create abi dump files. Also used to propagate information" +
+                  " to AndroidMk about LOCAL_STATIC_LIBRARIES.",
+        ),
+        "whole_archive_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the whole archive deps of the lib. This is used to propagate" +
+                  " information to AndroidMk about LOCAL_WHOLE_STATIC_LIBRARIES.",
+        ),
+        "dynamic_deps": attr.label_list(
+            providers = [CcInfo],
+            doc = "All the dynamic deps of the lib. This is used to propagate" +
+                  " information to AndroidMk about LOCAL_SHARED_LIBRARIES.",
+        ),
         "exports": attr.label(providers = [CcInfo]),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
             providers = [cc_common.CcToolchainInfo],
+            doc = "The exported includes used by abi_dump_aspect to retrieve" +
+                  " and use as the inputs of abi dumper binary.",
         ),
         "alwayslink": attr.bool(
             doc = """At link time, whether these libraries should be wrapped in
@@ -552,7 +601,7 @@ _cc_library_combiner = rule(
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
-    provides = [CcInfo],
+    provides = [CcInfo, CcAndroidMkInfo],
     fragments = ["cpp"],
 )
 

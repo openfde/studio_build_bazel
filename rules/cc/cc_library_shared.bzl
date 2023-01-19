@@ -18,12 +18,11 @@ load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
     "disable_crt_link",
-    "get_sanitizer_lib_info",
     "parse_sdk_version",
     "sanitizer_deps",
     "system_dynamic_deps_defaults",
 )
-load(":cc_library_static.bzl", "cc_library_static")
+load(":cc_library_static.bzl", "CcAndroidMkInfo", "cc_library_static")
 load(
     ":fdo_profile_transitions.bzl",
     "FDO_PROFILE_ATTR",
@@ -186,7 +185,8 @@ def cc_library_shared(
         implementation_dynamic_deps = implementation_dynamic_deps + stl_info.shared_deps,
         implementation_whole_archive_deps = implementation_whole_archive_deps,
         system_dynamic_deps = system_dynamic_deps,
-        deps = deps + whole_archive_deps,
+        deps = deps,
+        whole_archive_deps = whole_archive_deps,
         features = features,
         target_compatible_with = target_compatible_with,
         tags = ["manual"],
@@ -455,6 +455,7 @@ def _cc_library_shared_proxy_impl(ctx):
         # as cc_shared_library identifies which libraries can be linked dynamically based on the
         # linker_inputs of the roots
         ctx.attr.deps[0][CcInfo],
+        ctx.attr.deps[0][CcAndroidMkInfo],
         CcStubLibrariesInfo(has_stubs = ctx.attr.has_stubs),
         ctx.attr.shared[0][OutputGroupInfo],
         CcSharedLibraryOutputInfo(output_file = ctx.outputs.output_file),

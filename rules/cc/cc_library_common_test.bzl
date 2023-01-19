@@ -14,8 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
+load("@bazel_skylib//lib:new_sets.bzl", "sets")
+load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts", "unittest")
 load(":cc_library_common.bzl", "is_external_directory")
+load("//build/bazel/rules/cc:cc_library_static.bzl", "CcAndroidMkInfo", "cc_library_static")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
+load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/cc:cc_test.bzl", "cc_test")
 
 def _is_external_directory_test(ctx):
     env = unittest.begin(ctx)
@@ -104,6 +109,38 @@ def _is_external_directory_tests():
             expected_value = test_case.expected_value,
         )
     return test_cases.keys()
+
+def _target_provides_androidmk_info_test_impl(ctx):
+    env = analysistest.begin(ctx)
+
+    target_under_test = analysistest.target_under_test(env)
+    mkinfo = target_under_test[CcAndroidMkInfo]
+    asserts.set_equals(
+        env,
+        sets.make(ctx.attr.expected_static_libs),
+        sets.make(mkinfo.local_static_libs),
+    )
+    asserts.set_equals(
+        env,
+        sets.make(ctx.attr.expected_whole_static_libs),
+        sets.make(mkinfo.local_whole_static_libs),
+    )
+    asserts.set_equals(
+        env,
+        sets.make(ctx.attr.expected_shared_libs),
+        sets.make(mkinfo.local_shared_libs),
+    )
+
+    return analysistest.end(env)
+
+target_provides_androidmk_info_test = analysistest.make(
+    _target_provides_androidmk_info_test_impl,
+    attrs = {
+        "expected_static_libs": attr.string_list(),
+        "expected_whole_static_libs": attr.string_list(),
+        "expected_shared_libs": attr.string_list(),
+    },
+)
 
 def cc_library_common_test_suites(name):
     native.test_suite(
