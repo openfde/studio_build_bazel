@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06b1d9b_aadd3bfd",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-01-19T20:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b03b2f_140a5a2c",
+      "revId": "9bbe3b68f1006e4db6baa7fe10538b36a5b884c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a794272_7d3bbc60",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-19T19:12:03Z",
       "side": 1,
       "message": "How about \"expected tzdata files under bazel-out\" ? (and elsewhere)",
+      "revId": "9bbe3b68f1006e4db6baa7fe10538b36a5b884c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c13420_d75f998e",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-01-19T20:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a794272_7d3bbc60",
       "revId": "9bbe3b68f1006e4db6baa7fe10538b36a5b884c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
