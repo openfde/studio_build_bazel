@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000036488612",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2394374?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "a99acb5c_cf97d71b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_shared.bzl",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "load(\":cc_library_static.bzl\", \"CcAndroidMkInfo\", \"cc_library_static\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "422832f3_622ec8a0",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-20T16:08:39Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_shared.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c355426c378e484bad1a4dce89fa3c0c231d2887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000036488612",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2394374?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "141ccde9_b95480e1",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 518,
+                "startChar": 0,
+                "endLine": 522,
+                "endChar": 0
+              },
+              "replacement": "            doc \u003d \"All the static deps of the lib. This is used by\" +\n                  \" abi_dump_aspect to travel along the static_deps edges\" +\n                  \" to create abi dump files. Also used to propagate information\" +\n                  \" to AndroidMk about LOCAL_STATIC_LIBRARIES.\",\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 525,
+                "startChar": 0,
+                "endLine": 527,
+                "endChar": 0
+              },
+              "replacement": "            doc \u003d \"All the whole archive deps of the lib. This is used to propagate\" +\n                  \" information to AndroidMk about LOCAL_WHOLE_STATIC_LIBRARIES.\",\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 530,
+                "startChar": 0,
+                "endLine": 532,
+                "endChar": 0
+              },
+              "replacement": "            doc \u003d \"All the dynamic deps of the lib. This is used to propagate\" +\n                  \" information to AndroidMk about LOCAL_SHARED_LIBRARIES.\",\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 537,
+                "startChar": 0,
+                "endLine": 539,
+                "endChar": 0
+              },
+              "replacement": "            doc \u003d \"The exported includes used by abi_dump_aspect to retrieve\" +\n                  \" and use as the inputs of abi dumper binary.\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "134fa284_b1bb1309",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-20T16:08:39Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c355426c378e484bad1a4dce89fa3c0c231d2887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
