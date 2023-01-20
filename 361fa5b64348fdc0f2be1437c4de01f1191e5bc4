@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83be1c46_1dfa87ea",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-01-20T15:32:58Z",
+      "side": 1,
+      "message": "Why are the strings split this way?",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e837f41e_64642952",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-01-20T15:32:58Z",
+      "side": 1,
+      "message": "And here.",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eada8b6_68de17bd",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-01-20T15:32:58Z",
+      "side": 1,
+      "message": "Same here, why split the strings?",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77729f0_d4868409",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-01-20T15:32:58Z",
+      "side": 1,
+      "message": "I\u0027m guessing this should say \"could not\"? Also, it says \"not not a recognized codename\".",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
