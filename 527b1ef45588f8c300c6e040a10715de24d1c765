@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d4b06e9_c759f46f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-23T18:22:50Z",
+      "side": 1,
+      "message": "Can you also add test cases?",
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc09ddac_3c136ac1",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-23T18:22:50Z",
+      "side": 1,
+      "message": "optional: would it make sense to split these and instead updating the abi aspect to go over both static deps and whole_archive_deps?",
+      "range": {
+        "startLine": 258,
+        "startChar": 51,
+        "endLine": 258,
+        "endChar": 106
+      },
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61811751_fb32faee",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 7
