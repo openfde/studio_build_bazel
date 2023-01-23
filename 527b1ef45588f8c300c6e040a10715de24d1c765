@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "434e4279_e93c7846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-23T22:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4b06e9_c759f46f",
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc09ddac_3c136ac1",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e27a0c_eb909d31",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-23T22:28:34Z",
+      "side": 1,
+      "message": "Yeah I think so, done.",
+      "parentUuid": "cc09ddac_3c136ac1",
+      "range": {
+        "startLine": 258,
+        "startChar": 51,
+        "endLine": 258,
+        "endChar": 106
+      },
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61811751_fb32faee",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-01-21T00:46:11Z",
       "side": 1,
       "message": "Please add comments on why we\u0027re omitting the package name and suffixes (i.e. not the fully qualified label) here.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 21
+      },
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935f2e2d_54492980",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-23T22:28:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61811751_fb32faee",
       "range": {
         "startLine": 465,
         "startChar": 4,
