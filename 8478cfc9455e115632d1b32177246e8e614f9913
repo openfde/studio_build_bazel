@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6ede7d_785acc09",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-24T18:46:55Z",
+      "side": 1,
+      "message": "Consider creating a `deps: Set[ModuleInfo]` in `ModuleInfo` instead of this `DepInfo` class and the `modules: Dict[ModuleInfo, DepInfo]` map. This could replace the `num_deps` count in `ModuleInfo`, and I think overall improve the clarity of the program.\n\nTransitive deps could be retrieved by another method on `ModuleInfo` rather than another field.",
+      "revId": "8478cfc9455e115632d1b32177246e8e614f9913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
