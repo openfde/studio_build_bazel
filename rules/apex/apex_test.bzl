@@ -579,9 +579,7 @@ def _test_apex_manifest_dependencies_cc_library_shared_bionic_deps():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [
-            "//bionic/libc",
-            "//bionic/libdl",
-            "//bionic/libm",
+            # b/263123189: deliberately left empty, bionic libs are always installed.
         ],
         provides_native_libs = [],
     )
@@ -607,9 +605,7 @@ def _test_apex_manifest_dependencies_cc_binary_bionic_deps():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [
-            "//bionic/libc",
-            "//bionic/libdl",
-            "//bionic/libm",
+            # b/263123189: deliberately left empty, bionic libs are always installed.
         ],
         provides_native_libs = [],
     )
