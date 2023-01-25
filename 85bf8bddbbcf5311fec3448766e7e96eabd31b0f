@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eca83ab_8c4b4b25",
+        "filename": "rules/cc/cc_library_common_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-25T17:47:56Z",
+      "side": 1,
+      "message": "consider not using sets to test the ordering of the lists. This can help prevent nondeterminism.",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b264570_572998c8",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-25T17:47:56Z",
+      "side": 1,
+      "message": "Is there no way to get this information from the other providers?",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 59
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
