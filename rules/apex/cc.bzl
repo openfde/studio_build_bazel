@@ -27,6 +27,34 @@ ApexCcInfo = provider(
     },
 )
 
+ApexCcMkInfo = provider(
+    "AndroidMk data about CC targets in APEXes",
+    fields = {
+        "install_to_system": "List of module names that should be installed into the system, along with this APEX",
+    },
+)
+
+# Special libraries that are installed to the bootstrap subdirectory. Bionic
+# libraries are assumed to be provided by the system, and installed automatically
+# as a symlink to the runtime APEX.
+# See cc/binary.go#install for more information.
+def _installed_to_bootstrap(label):
+    label = str(label)
+
+    if label == "libclang_rt.hwasan":
+        return True
+
+    if label in [
+        "@//bionic/libc:libc",
+        "@//bionic/libm:libm",
+        "@//bionic/libdl:libdl",
+        "@//bionic/libdl_android:libdl_android",
+        "@//bionic/linker:linker",
+    ]:
+        return True
+
+    return False
+
 # Return True if this target provides stubs.
 #
 # There is no need to check versions of stubs any more, see aosp/1609533.
@@ -113,6 +141,7 @@ def _apex_cc_aspect_impl(target, ctx):
 
     provides = []
     requires = []
+    install_to_system = []
 
     # The APEX manifest records the stub-providing libs (ABI-stable) in its
     # direct and transitive deps.
@@ -137,12 +166,17 @@ def _apex_cc_aspect_impl(target, ctx):
 
             # If a stub library is in the "provides" of the apex, it doesn't need to be in the "requires"
             if not is_apex_direct_dep(source_library, ctx):
-                requires.append(target[CcStubLibrarySharedInfo].source_library.label)
+                requires.append(source_library.label)
+                if not _installed_to_bootstrap(source_library.label):
+                    install_to_system.append(source_library.label)
             return [
                 ApexCcInfo(
                     transitive_shared_libs = depset(),
                     requires_native_libs = depset(direct = requires),
                     provides_native_libs = depset(direct = provides),
+                ),
+                ApexCcMkInfo(
+                    install_to_system = depset(direct = install_to_system),
                 ),
             ]
 
@@ -199,6 +233,12 @@ def _apex_cc_aspect_impl(target, ctx):
                 transitive = [info[ApexCcInfo].provides_native_libs for info in transitive_deps],
             ),
         ),
+        ApexCcMkInfo(
+            install_to_system = depset(
+                [],
+                transitive = [info[ApexCcMkInfo].install_to_system for info in transitive_deps],
+            ),
+        ),
     ]
 
 # The list of attributes in a cc dep graph where this aspect will traverse on.
@@ -214,7 +254,7 @@ CC_ATTR_ASPECTS = [
 # This aspect is intended to be applied on a apex.native_shared_libs attribute
 apex_cc_aspect = aspect(
     implementation = _apex_cc_aspect_impl,
-    provides = [ApexCcInfo],
+    provides = [ApexCcInfo, ApexCcMkInfo],
     attrs = {
         "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
         "_apex_direct_deps": attr.label(default = "//build/bazel/rules/apex:apex_direct_deps"),
