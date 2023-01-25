@@ -27,6 +27,27 @@ ApexCcInfo = provider(
     },
 )
 
+# Special libraries that are installed to the bootstrap subdirectory. Bionic
+# libraries are assumed to be provided by the system, and installed automatically
+# as a symlink to the runtime APEX.
+# See cc/binary.go#install for more information.
+def _installed_to_bootstrap(label):
+    label = str(label)
+
+    if label == "libclang_rt.hwasan":
+        return True
+
+    if label in [
+        "@//bionic/libc:libc",
+        "@//bionic/libm:libm",
+        "@//bionic/libdl:libdl",
+        "@//bionic/libdl_android:libdl_android",
+        "@//bionic/linker:linker",
+    ]:
+        return True
+
+    return False
+
 # Return True if this target provides stubs.
 #
 # There is no need to check versions of stubs any more, see aosp/1609533.
@@ -136,7 +157,7 @@ def _apex_cc_aspect_impl(target, ctx):
             source_library = target[CcStubLibrarySharedInfo].source_library
 
             # If a stub library is in the "provides" of the apex, it doesn't need to be in the "requires"
-            if not is_apex_direct_dep(source_library, ctx):
+            if not is_apex_direct_dep(source_library, ctx) and not _installed_to_bootstrap(source_library.label):
                 requires.append(target[CcStubLibrarySharedInfo].source_library.label)
             return [
                 ApexCcInfo(
