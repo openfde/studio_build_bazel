@@ -90,7 +90,7 @@ abi_dump_aspect = aspect(
         ),
         # Need this in order to call _abi_diff_enabled in the aspects code.
         "_in_apex": attr.label(
-            default = "//build/bazel/rules/apex:in_apex",
+            default = "//build/bazel/rules/apex:within_apex",
         ),
         "_abi_dumper": attr.label(
             allow_files = True,
@@ -389,7 +389,7 @@ abi_dump = rule(
             default = "//build/bazel/flags/cc/abi:skip_abi_checks",
         ),
         "_in_apex": attr.label(
-            default = "//build/bazel/rules/apex:in_apex",
+            default = "//build/bazel/rules/apex:within_apex",
         ),
         # TODO(b/254625084): For the following tools we need to support darwin as well.
         "_abi_dumper": attr.label(
