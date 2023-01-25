@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2e501f_eba0e730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-25T12:20:37Z",
+      "side": 1,
+      "message": "As it turns out, the Bionic libraries are handled differently from other libs in APEXes. While the bionic libs are in com.android.runtime, they\u0027re installed specially to bootstrap dirs as symlinks in cc/binary.go#install, and are treated as always provided (and installed) from the platform. We can simply omit them as \"required\" deps of any apex in the cc apex aspect.\n\nThat said, we should still handle the other non-Bionic required libs for future APEXes, which I have in a follow up CL.",
+      "revId": "9d66cf769064d63ccdf2d421fffc5ef50e6d2f24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
