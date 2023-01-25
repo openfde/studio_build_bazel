@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b7e4c6_f3797a34",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-25T15:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83be1c46_1dfa87ea",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e837f41e_64642952",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-20T15:32:58Z",
       "side": 1,
       "message": "And here.",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21df1e96_ac7141b6",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-25T15:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e837f41e_64642952",
       "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7f7003_5f59a791",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-25T15:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eada8b6_68de17bd",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e77729f0_d4868409",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-01-20T15:32:58Z",
       "side": 1,
       "message": "I\u0027m guessing this should say \"could not\"? Also, it says \"not not a recognized codename\".",
+      "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e098b8f6_621134a9",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-25T15:50:48Z",
+      "side": 1,
+      "message": "Good catch. Thanks!",
+      "parentUuid": "e77729f0_d4868409",
       "revId": "361fa5b64348fdc0f2be1437c4de01f1191e5bc4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
