@@ -16,6 +16,52 @@
       "message": "LGTM, but if I understand this correctly, we\u0027re essentially hardcoding the list of apex-provided dependencies in bazel, right? Are there any non-com.android.runtime libraries this also applies to that we\u0027ll need to add in the future? Sounds like long term we still want option 2 from your doc.",
       "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a49b73_2f5a02bd",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-25T20:15:03Z",
+      "side": 1,
+      "message": "the logic in cc/binary.go seems specific to installation, whereas the requiredDeps logic seems to be purely based on these libraries being part of com.android.runtime, if we\u0027re going to hardcode these, should it just be the list of com.android.runtime libraries instead?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9642f7db_c92e1b88",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-01-25T20:15:03Z",
+      "side": 1,
+      "message": "given these names aren\u0027t hard-coded in cc/binary.go, can you add a link or reference to how you generated this list?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
