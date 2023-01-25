@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4de5621_ab05b3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-01-25T20:55:29Z",
+      "side": 1,
+      "message": "LGTM (modulo existing open comments)\nnit: The `doc` strings share a great deal of text, so for maintainability / less redundancy I\u0027d factor that out of the string expressions. But I get the desire for up-front/immediately-visible results.",
+      "revId": "762a9d874690998812eb3c84c84aa10627ad6b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
