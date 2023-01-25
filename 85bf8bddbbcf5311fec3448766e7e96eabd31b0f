@@ -45,6 +45,30 @@
       },
       "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec4ef66_6e83ecdf",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-25T20:02:58Z",
+      "side": 1,
+      "message": "I don\u0027t think so because [when building the `__internal_root` static library](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_shared.bzl;l\u003d189;drc\u003dafc24419a8af668919f53bd7d9c8779ea24f1d1f) we pass `deps \u003d deps + whole_archive_deps` which doesn\u0027t distinguish the two types.\n\nI tried splitting this into \n```\ndeps \u003d deps\nwhole_archive_deps \u003d whole_archive_deps\n```\nbut was getting errors, so reverted back to the implementation in this CL. I\u0027ll go look at what the errors were again.",
+      "parentUuid": "7b264570_572998c8",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 59
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
