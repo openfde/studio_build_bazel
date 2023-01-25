@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b670d582_7b0794d5",
+        "filename": "rules/cc/cc_library_common_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-25T20:22:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eca83ab_8c4b4b25",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b264570_572998c8",
