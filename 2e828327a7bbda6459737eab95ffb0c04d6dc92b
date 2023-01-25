@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38555203_6a00596f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-01-25T19:00:39Z",
+      "side": 1,
+      "message": "LGTM, but if I understand this correctly, we\u0027re essentially hardcoding the list of apex-provided dependencies in bazel, right? Are there any non-com.android.runtime libraries this also applies to that we\u0027ll need to add in the future? Sounds like long term we still want option 2 from your doc.",
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
