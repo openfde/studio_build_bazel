@@ -33,3 +33,10 @@ ApexInfo = provider(
         "base_with_config_zip": "A zip file used to create aab files within mixed builds.",
     },
 )
+
+ApexMkInfo = provider(
+    "ApexMkInfo exports metadata about this apex for Android.mk integration / bundled builds.",
+    fields = {
+        "install_to_system": "Make module names that should be installed to the system along with this APEX.",
+    },
+)
