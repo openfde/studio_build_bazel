@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b9521b_11f62af4",
+        "filename": "rules/abi/abi_dump.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-26T15:32:16Z",
+      "side": 1,
+      "message": "mind also changing this?",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 17
+      },
+      "revId": "f28932fa70248395ccb61572c9208cd9ccf246e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0d9c49_e43f8417",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-26T15:32:16Z",
+      "side": 1,
+      "message": "this is identical to lines 73-81?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "f28932fa70248395ccb61572c9208cd9ccf246e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
