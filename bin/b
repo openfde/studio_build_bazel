@@ -33,6 +33,9 @@ done
 # RBE is disabled because it's not used with b builds and adds overhead: b/251441524
 # TODO(b/262904551) - this is Darwin incompatible and should eventually be updated.
 BUILD_STARTED_TIME=`date +%s%3N`
+if [[ $BUILD_STARTED_TIME == *"N"* ]]; then
+   BUILD_STARTED_TIME=`prebuilts/build-tools/path/darwin-x86/date +%s%3N`
+fi
 B_ARGS=$*
 USE_RBE=false "$TOP/build/soong/soong_ui.bash" --build-mode --all-modules --dir="$(pwd)" $skip_tests bp2build USE_BAZEL_ANALYSIS= --build-command="b ${B_ARGS}" --skip-metrics-upload --build-started-time-unix-millis=$BUILD_STARTED_TIME || exit 1
 
