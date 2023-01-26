@@ -93,6 +93,30 @@
       },
       "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6776a6d8_0140e532",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-26T14:20:00Z",
+      "side": 1,
+      "message": "ack - it\u0027ll be nice if that works, but otherwise LGTM.",
+      "parentUuid": "eec4ef66_6e83ecdf",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 59
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
