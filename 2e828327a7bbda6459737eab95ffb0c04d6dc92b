@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7613c1e7_5134ef2c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-26T17:05:11Z",
+      "side": 1,
+      "message": "I think we should consider renaming this to something with `libs` so that the variable\u0027s primary noun doesn\u0027t sound misleading. Potential options are: `system_installed_libs`, `libs_installed_to_system`, `system_libs`.\n\nThoughts?",
+      "range": {
+        "startLine": 462,
+        "startChar": 8,
+        "endLine": 462,
+        "endChar": 25
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29a49b73_2f5a02bd",
         "filename": "rules/apex/cc.bzl",
         "patchSetId": 8
@@ -120,6 +143,30 @@
       "side": 1,
       "message": "Added.",
       "parentUuid": "9642f7db_c92e1b88",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ffea2f_1094b087",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-01-26T17:05:11Z",
+      "side": 1,
+      "message": "Can we add a comment to [build/soong/cc/cc.go](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/cc.go;l\u003d1441;drc\u003d9c667416ded33b93a44c5f1894ea23cae6699a17) to update this list in Starlark and vice versa to keep them in sync?",
+      "parentUuid": "90ec5faf_f1a198f8",
       "range": {
         "startLine": 49,
         "startChar": 0,
