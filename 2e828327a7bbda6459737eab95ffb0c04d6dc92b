@@ -59,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b900ba_8cacf3cf",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-27T12:04:26Z",
+      "side": 1,
+      "message": "Given these are Make module names, how about MakeModulesToInstall? I think \"installed\" isn\u0027t right here, because it\u0027s a directive that\u0027s sent to the packaging rules, and not yet done at the bazel level.",
+      "parentUuid": "7613c1e7_5134ef2c",
+      "range": {
+        "startLine": 462,
+        "startChar": 8,
+        "endLine": 462,
+        "endChar": 25
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29a49b73_2f5a02bd",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Can we add a comment to [build/soong/cc/cc.go](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/cc.go;l\u003d1441;drc\u003d9c667416ded33b93a44c5f1894ea23cae6699a17) to update this list in Starlark and vice versa to keep them in sync?",
       "parentUuid": "90ec5faf_f1a198f8",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "2e828327a7bbda6459737eab95ffb0c04d6dc92b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea7d742_6bdcb9bb",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-01-27T12:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ffea2f_1094b087",
       "range": {
         "startLine": 49,
         "startChar": 0,
