@@ -117,6 +117,30 @@
       },
       "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92008379_463b7038",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-27T21:04:00Z",
+      "side": 1,
+      "message": "Done. I tried again and was able to resolve the errors with some changes. Mostly wanted to get this submitted, so followed up in aosp/2406272.",
+      "parentUuid": "6776a6d8_0140e532",
+      "range": {
+        "startLine": 468,
+        "startChar": 12,
+        "endLine": 470,
+        "endChar": 59
+      },
+      "revId": "85bf8bddbbcf5311fec3448766e7e96eabd31b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

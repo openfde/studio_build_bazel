@@ -145,6 +145,24 @@
       "message": "I would test this change with a sysprop module as well; you might need to do the same thing with those.",
       "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91dd5f56_ce16831e",
+        "filename": "rules/common.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-01-27T21:04:00Z",
+      "side": 1,
+      "message": "This is just copied over from another file, but I\u0027ll test with a sysprop.",
+      "parentUuid": "72146218_0590f041",
+      "revId": "527b1ef45588f8c300c6e040a10715de24d1c765",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
