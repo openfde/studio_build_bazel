@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5c59a1_ca1b8ec4",
+        "filename": "bin/b",
+        "patchSetId": 16
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-01-27T18:31:40Z",
+      "side": 1,
+      "message": "nit: remove extra newline?",
+      "revId": "ddb3fe4e3f0e40347a7e15ee1c09304f52158f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd4d0fb_bbb9a13c",
+        "filename": "bin/b",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-01-27T18:31:40Z",
+      "side": 1,
+      "message": "nit: remove extra newline?",
+      "revId": "ddb3fe4e3f0e40347a7e15ee1c09304f52158f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
