@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa64a71d_ff2198ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-01-27T17:03:34Z",
+      "side": 1,
+      "message": "LGTM, modulo presubmit failures\n\nnit: \"apex_inherit\" is hardcoded in both `cc{,_library_common}.bzl`; may make sense to factor out the constant into `_common`",
+      "revId": "0145c4ae9a8450139b23cd6a96ad74de1b68d1cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
