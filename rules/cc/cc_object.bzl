@@ -20,8 +20,11 @@ load(
     "get_includes_paths",
     "is_external_directory",
     "parse_sdk_version",
-    "sdk_version_feature_from_parsed_version",
     "system_dynamic_deps_defaults",
+)
+load(
+    ":api_level.bzl",
+    "min_api_for_arch",
 )
 load(":cc_constants.bzl", "constants")
 load(":stl.bzl", "stl_info_from_attr")
@@ -81,9 +84,13 @@ def _cc_object_impl(ctx):
         extra_disabled_features.append("external_compiler_flags")
 
     apex_min_sdk_version = ctx.attr._apex_min_sdk_version[BuildSettingInfo].value
-    if ctx.attr.crt and apex_min_sdk_version:
+    if ctx.attr.crt:
         extra_disabled_features.append("sdk_version_default")
-        extra_features += parse_sdk_version(apex_min_sdk_version)
+        min_sdk_version = ctx.attr.min_sdk_version
+        if apex_min_sdk_version:
+            min_sdk_version = apex_min_sdk_version
+        min_sdk_version = max(min_sdk_version, min_api_for_arch(ctx.attr._platform_utils))
+        extra_features += parse_sdk_version(min_sdk_version)
     elif ctx.attr.min_sdk_version:
         extra_disabled_features.append("sdk_version_default")
         extra_features += parse_sdk_version(ctx.attr.min_sdk_version)
@@ -203,6 +210,9 @@ _cc_object = rule(
         ),
         "_apex_min_sdk_version": attr.label(
             default = "//build/bazel/rules/apex:min_sdk_version",
+        ),
+        "_platform_utils": attr.label(
+            default = "//build/bazel/platforms:platform_utils",
         ),
     },
     toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],

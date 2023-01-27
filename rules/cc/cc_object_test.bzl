@@ -59,8 +59,8 @@ _min_sdk_version_target_flag_with_apex_test = _create_min_sdk_version_target_fla
     "@//build/bazel/rules/apex:min_sdk_version": _apex_min_sdk_version,
 })
 
-def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version():
-    name = "crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version"
+def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(*, arch, arch_min_sdk_version):
+    name = "crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version_" + arch
     test_name = name + "_test"
     crt_apex_test_name = test_name + "_crt_apex"
     not_crt_apex_test_name = test_name + "_not_crt_apex"
@@ -70,6 +70,10 @@ def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version():
     not_crt_obj_name = name + "_not_crt"
     obj_dep_name = name + "_dep"
     obj_min_sdk_version = "16"
+    target_compatible_with = [
+        "@//build/bazel/platforms/os:android",
+        "@//build/bazel/platforms/arch:%s" % arch,
+    ]
 
     cc_object(
         name = obj_dep_name,
@@ -95,25 +99,26 @@ def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version():
         name = crt_apex_test_name,
         target_under_test = crt_obj_name,
         expected_min_sdk_version = _apex_min_sdk_version,
-        target_compatible_with = ["@//build/bazel/platforms/os:android"],
+        target_compatible_with = target_compatible_with,
     )
     _min_sdk_version_target_flag_with_apex_test(
         name = not_crt_apex_test_name,
         target_under_test = not_crt_obj_name,
         expected_min_sdk_version = obj_min_sdk_version,
-        target_compatible_with = ["@//build/bazel/platforms/os:android"],
+        target_compatible_with = target_compatible_with,
     )
     _min_sdk_version_target_flag_test(
         name = crt_not_apex_test_name,
         target_under_test = crt_obj_name,
-        expected_min_sdk_version = obj_min_sdk_version,
-        target_compatible_with = ["@//build/bazel/platforms/os:android"],
+        # this sdk_version is overriden by the arch minimum
+        expected_min_sdk_version = arch_min_sdk_version,
+        target_compatible_with = target_compatible_with,
     )
     _min_sdk_version_target_flag_test(
         name = not_crt_not_apex_test_name,
         target_under_test = not_crt_obj_name,
         expected_min_sdk_version = obj_min_sdk_version,
-        target_compatible_with = ["@//build/bazel/platforms/os:android"],
+        target_compatible_with = target_compatible_with,
     )
 
     return [
@@ -123,8 +128,30 @@ def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version():
         not_crt_not_apex_test_name,
     ]
 
+def _create_crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version_tests():
+    return (
+        _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(
+            arch = "arm",
+            arch_min_sdk_version = "21",
+        )
+        + _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(
+            arch = "arm64",
+            arch_min_sdk_version = "21",
+        )
+        + _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(
+            arch = "x86",
+            arch_min_sdk_version = "21",
+        )
+        + _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(
+            arch = "x86_64",
+            arch_min_sdk_version = "21",
+        )
+    )
+
+
+
 def cc_object_test_suite(name):
     native.test_suite(
         name = name,
-        tests = _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(),
+        tests = _create_crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version_tests(),
     )
