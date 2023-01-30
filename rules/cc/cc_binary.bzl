@@ -19,6 +19,7 @@ load(
     "add_lists_defaulting_to_none",
     "parse_sdk_version",
     "sanitizer_deps",
+    "sdk_version_info_to_features",
     "system_dynamic_deps_defaults",
     "system_static_deps_defaults",
 )
@@ -85,7 +86,7 @@ def cc_binary(
         toolchain_features += ["-use_libcrt"]
 
     if min_sdk_version:
-        toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+        features = features + sdk_version_info_to_features(parse_sdk_version(min_sdk_version)) + ["-sdk_version_default"]
     toolchain_features += features
 
     system_dynamic_deps = []

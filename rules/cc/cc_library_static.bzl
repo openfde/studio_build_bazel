@@ -26,6 +26,7 @@ load(
     "get_sanitizer_lib_info",
     "is_external_directory",
     "parse_sdk_version",
+    "sdk_version_info_to_features",
     "system_dynamic_deps_defaults",
 )
 load(":stl.bzl", "stl_info_from_attr")
@@ -119,7 +120,7 @@ def cc_library_static(
         toolchain_features += [c_std, "-c_std_default"]
 
     if min_sdk_version:
-        toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+        features = features + sdk_version_info_to_features(parse_sdk_version(min_sdk_version)) + ["-sdk_version_default"]
     toolchain_features += features
 
     if not native_coverage:
