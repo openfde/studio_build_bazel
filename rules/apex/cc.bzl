@@ -16,7 +16,7 @@ limitations under the License.
 
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcStubLibrariesInfo")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubLibrarySharedInfo")
-load("//build/bazel/rules/cc:cc_library_common.bzl", "parse_apex_sdk_version")
+load("//build/bazel/rules/cc:cc_library_common.bzl", "SdkVersionInfo", "parse_sdk_version")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 
 ApexCcInfo = provider(
@@ -65,6 +65,9 @@ MinSdkVersionInfo = provider(
 def get_min_sdk_version(ctx):
     """get_min_sdk_version returns the min_sdk_version for the existing target
 
+    If the target has a min_sdk_version attribute, this is parsed. Otherwise,
+    the sdk_version is determined based off of the target features.
+
     Args:
         ctx (rule context): a rule context
     Returns:
@@ -73,10 +76,7 @@ def get_min_sdk_version(ctx):
     min_sdk_version = None
     apex_inherit = False
     if hasattr(ctx.rule.attr, "min_sdk_version"):
-        if ctx.rule.attr.min_sdk_version == "apex_inherit":
-            apex_inherit = True
-        elif ctx.rule.attr.min_sdk_version:
-            min_sdk_version = parse_apex_sdk_version(ctx.rule.attr.min_sdk_version)
+        return parse_sdk_version(ctx.rule.attr.min_sdk_version)
     else:
         # min_sdk_version in cc targets are represented as features
         for f in ctx.rule.attr.features:
@@ -93,14 +93,14 @@ def get_min_sdk_version(ctx):
                         target = ctx.label,
                         features = ctx.rule.attr.features,
                     )
-    return MinSdkVersionInfo(
-        min_sdk_version = min_sdk_version,
+    return SdkVersionInfo(
+        sdk_version = min_sdk_version,
         apex_inherit = apex_inherit,
     )
 
 def _validate_min_sdk_version(ctx):
-    dep_min_version = get_min_sdk_version(ctx).min_sdk_version
-    apex_min_version = parse_apex_sdk_version(ctx.attr._min_sdk_version[BuildSettingInfo].value)
+    dep_min_version = get_min_sdk_version(ctx).sdk_version
+    apex_min_version = ctx.attr._min_sdk_version[BuildSettingInfo].value
     if dep_min_version and apex_min_version < dep_min_version:
         fail("The apex %s's min_sdk_version %s cannot be lower than the dep's min_sdk_version %s" %
              (ctx.attr._apex_name[BuildSettingInfo].value, apex_min_version, dep_min_version))

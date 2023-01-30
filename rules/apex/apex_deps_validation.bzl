@@ -162,9 +162,9 @@ def _strip_bp2build_label_suffix(name):
 def _min_sdk_version_string(version):
     if version.apex_inherit:
         return "apex_inherit"
-    elif version.min_sdk_version == None:
+    elif version.sdk_version == None:
         return "(no version)"
-    return version.min_sdk_version
+    return version.sdk_version
 
 def _apex_dep_to_string(apex_dep_info):
     return "{name}(minSdkVersion:{min_sdk_version})".format(
