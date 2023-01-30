@@ -21,7 +21,7 @@ load(
     "get_non_header_srcs",
     "is_bionic_lib",
     "is_bootstrap_lib",
-    "parse_apex_sdk_version",
+    "parse_sdk_version",
 )
 load("//build/bazel/rules/cc:cc_library_static.bzl", "CcStaticLibraryInfo")
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")
@@ -225,7 +225,7 @@ def create_linked_abi_dump(ctx, dump_files):
 
 def find_abi_config(ctx):
     sdk_version = str(product_vars["Platform_sdk_version"])
-    prev_version = int(parse_apex_sdk_version(sdk_version))
+    prev_version = parse_sdk_version(sdk_version).sdk_version
     version = "current"
     if product_vars["Platform_sdk_final"]:
         prev_version -= 1
