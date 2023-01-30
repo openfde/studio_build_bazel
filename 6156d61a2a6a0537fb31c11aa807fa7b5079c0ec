@@ -1,0 +1,202 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037003472",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2407432?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c6278862_c9419e70",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/apex/BUILD",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "load(\"@bazel_skylib//rules:common_settings.bzl\", \"bool_flag\", \"bool_setting\", \"int_setting\", \"string_list_setting\", \"string_setting\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d5042702_36b61fe0",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-30T17:11:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/apex/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "6156d61a2a6a0537fb31c11aa807fa7b5079c0ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037003472",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2407432?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "32576170_5065ea9e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_common.bzl",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 286,
+                "endChar": 0
+              },
+              "replacement": "            sdk_version \u003d version\n"
+            },
+            {
+              "path": "rules/cc/cc_library_common.bzl",
+              "range": {
+                "startLine": 303,
+                "startChar": 0,
+                "endLine": 305,
+                "endChar": 0
+              },
+              "replacement": "             \"an integer and/or is not a recognized codename. Valid api levels are:\" +\n             str(api_levels))\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c5689578_ba18270b",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-30T17:11:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_common.bzl` to format the file, or apply the suggested fix.",
+      "revId": "6156d61a2a6a0537fb31c11aa807fa7b5079c0ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037003472",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2407432?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "8d6b0700_2f45a804",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_object.bzl",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "    \"sdk_version_info_to_features\",\n"
+            },
+            {
+              "path": "rules/cc/cc_object.bzl",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "db7af9eb_da7f28ae",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-30T17:11:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_object.bzl` to format the file, or apply the suggested fix.",
+      "revId": "6156d61a2a6a0537fb31c11aa807fa7b5079c0ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037003472",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2407432?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "0b82c63e_3a3109ba",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_object_test.bzl",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 138,
+                "endChar": 0
+              },
+              "replacement": "        ) +\n        _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(\n"
+            },
+            {
+              "path": "rules/cc/cc_object_test.bzl",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 142,
+                "endChar": 0
+              },
+              "replacement": "        ) +\n        _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(\n"
+            },
+            {
+              "path": "rules/cc/cc_object_test.bzl",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "        ) +\n        _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version(\n"
+            },
+            {
+              "path": "rules/cc/cc_object_test.bzl",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cd83b7c9_69c8fa0f",
+        "filename": "rules/cc/cc_object_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-30T17:11:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_object_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "6156d61a2a6a0537fb31c11aa807fa7b5079c0ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
