@@ -226,22 +226,64 @@ def is_external_directory(package_name):
 
 # TODO: Move this to a common rule dir, instead of a cc rule dir. Nothing here
 # should be cc specific, except that the current callers are (only) cc rules.
-def parse_sdk_version(version):
-    if version == "apex_inherit":
+def sdk_version_info_to_features(info):
+    """sdk_version_info_to_features constructs a list of features corresponding to the provided sdk_version
+
+    Args:
+        info (SdkVersionInfo): version information
+    Returns:
+        features (list[str]): list of features associated with the provided sdk_version
+    """
+    if info.apex_inherit:
         # use the version determined by the transition value.
         return sdk_version_features + [sdk_version_feature_from_parsed_version("apex_inherit")]
+    return [sdk_version_feature_from_parsed_version(info.sdk_version)]
 
-    return [sdk_version_feature_from_parsed_version(parse_apex_sdk_version(version))]
+SdkVersionInfo = provider(
+    "",
+    fields = {
+        "sdk_version": "",
+        "apex_inherit": "",
+    },
+)
 
-def parse_apex_sdk_version(version):
+INVALID_SDK_VERSION = -1
+
+def sdk_version_int_to_info(version):
+    """sdk_version_to_info constructs an SdkVersionInfo struct from an int-typed version
+
+    Args:
+        version (int): version
+    Returns:
+        SdkVersionInfo: struct with additional sdk_version information
+    """
+    return SdkVersionInfo(
+        sdk_version = version,
+        apex_inherit = False,
+    )
+
+def parse_sdk_version(version):
+    """parse_sdk_version converts a string-typed min_sdk_version to an SdkVersionInfo struct
+
+    Args:
+        version (str): version string
+    Returns:
+        SdkVersionInfo: struct with additional sdk_version information
+    """
+    if version == "apex_inherit":
+        return SdkVersionInfo(
+            sdk_version = None,
+            apex_inherit = True,
+        )
+    sdk_version = None
     if version == "" or version == "current":
-        return future_version
+        sdk_version = future_version
     elif version in api_levels.keys():
-        return api_levels[version]
-    elif version.isdigit():
+        sdk_version = api_levels[version]
+    elif type(version) == type(0) or version.isdigit():
         version = int(version)
         if version in api_levels.values():
-            return version
+            sdk_version = version
         elif version == product_vars["Platform_sdk_version"]:
             # For internal branch states, support parsing a finalized version number
             # that's also still in
@@ -255,10 +297,17 @@ def parse_apex_sdk_version(version):
             # in the api_levels.values() list, but it is a valid sdk version.
             #
             # See also b/234321488#comment2
-            return version
-    fail("Unknown sdk version: %s, could not be parsed as " % version +
-         "an integer and/or is not a recognized codename. Valid api levels are:" +
-         str(api_levels))
+            sdk_version = version
+
+    if sdk_version == None:
+        fail("Unknown sdk version: %s, could not be parsed as " % version +
+             "an integer and/or is not a recognized codename. Valid api levels are:" +
+             str(api_levels))
+
+    return SdkVersionInfo(
+        sdk_version = sdk_version,
+        apex_inherit = False,
+    )
 
 CPP_EXTENSIONS = ["cc", "cpp", "c++"]
 

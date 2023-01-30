@@ -22,6 +22,7 @@ load(
     "disable_crt_link",
     "parse_sdk_version",
     "sanitizer_deps",
+    "sdk_version_info_to_features",
     "system_dynamic_deps_defaults",
 )
 load(":cc_library_static.bzl", "cc_library_static")
@@ -121,7 +122,7 @@ def cc_library_shared(
         features = disable_crt_link(features)
 
     if min_sdk_version:
-        features = features + parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+        features = features + sdk_version_info_to_features(parse_sdk_version(min_sdk_version)) + ["-sdk_version_default"]
 
     if fdo_profile != None:
         # FIXME(b/261609769): This is a temporary workaround to add link flags

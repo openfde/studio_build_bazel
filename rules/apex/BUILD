@@ -2,7 +2,8 @@ load("@env//:env.bzl", "env")
 load("//build/bazel/flags:common.bzl", "is_env_true")
 load("//build/bazel/product_variables:constants.bzl", "constants")
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
-load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
+load("//build/bazel/rules/cc:cc_library_common.bzl", "INVALID_SDK_VERSION")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting", "int_setting")
 load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
 load(":apex_test.bzl", "apex_test_suite")
 load(":apex_aab_test.bzl", "apex_aab_test_suite")
@@ -99,9 +100,9 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
-string_setting(
+int_setting(
     name = "min_sdk_version",
-    build_setting_default = "",
+    build_setting_default = INVALID_SDK_VERSION,
     visibility = ["//visibility:public"],
 )
 
