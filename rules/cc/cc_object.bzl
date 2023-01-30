@@ -17,10 +17,13 @@ limitations under the License.
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load(
     ":cc_library_common.bzl",
+    "INVALID_SDK_VERSION",
+    "SdkVersionInfo",
     "get_includes_paths",
     "is_external_directory",
     "parse_sdk_version",
-    "sdk_version_feature_from_parsed_version",
+    "sdk_version_info_to_features",
+    "sdk_version_int_to_info",
     "system_dynamic_deps_defaults",
 )
 load(":cc_constants.bzl", "constants")
@@ -81,12 +84,16 @@ def _cc_object_impl(ctx):
         extra_disabled_features.append("external_compiler_flags")
 
     apex_min_sdk_version = ctx.attr._apex_min_sdk_version[BuildSettingInfo].value
-    if ctx.attr.crt and apex_min_sdk_version:
+    if ctx.attr.crt:
         extra_disabled_features.append("sdk_version_default")
-        extra_features += parse_sdk_version(apex_min_sdk_version)
+        if apex_min_sdk_version != INVALID_SDK_VERSION:
+            min_sdk_version = sdk_version_int_to_info(apex_min_sdk_version)
+        else:
+            min_sdk_version = parse_sdk_version(ctx.attr.min_sdk_version)
+        extra_features += sdk_version_info_to_features(min_sdk_version)
     elif ctx.attr.min_sdk_version:
         extra_disabled_features.append("sdk_version_default")
-        extra_features += parse_sdk_version(ctx.attr.min_sdk_version)
+        extra_features += sdk_version_info_to_features(parse_sdk_version(ctx.attr.min_sdk_version))
 
     # Disable coverage for cc object because we link cc objects below and
     # clang will link extra lib behind the scene to support profiling if coverage
@@ -203,6 +210,9 @@ _cc_object = rule(
         ),
         "_apex_min_sdk_version": attr.label(
             default = "//build/bazel/rules/apex:min_sdk_version",
+        ),
+        "_platform_utils": attr.label(
+            default = "//build/bazel/platforms:platform_utils",
         ),
     },
     toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
