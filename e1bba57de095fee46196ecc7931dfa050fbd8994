@@ -22,6 +22,30 @@
       },
       "revId": "e1bba57de095fee46196ecc7931dfa050fbd8994",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4036925_5628c875",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-01-30T19:01:29Z",
+      "side": 0,
+      "message": "I think this is ok, the object file of this extra lib now will be pull into _internal_root.a and linked to the shared lib as a whole archive one, so the end result should be the same.",
+      "parentUuid": "4e43ac70_81cf78f5",
+      "range": {
+        "startLine": 258,
+        "startChar": 84,
+        "endLine": 258,
+        "endChar": 102
+      },
+      "revId": "e1bba57de095fee46196ecc7931dfa050fbd8994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
