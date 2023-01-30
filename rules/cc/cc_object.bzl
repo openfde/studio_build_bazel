@@ -26,6 +26,10 @@ load(
     "sdk_version_int_to_info",
     "system_dynamic_deps_defaults",
 )
+load(
+    ":api_level.bzl",
+    "min_api_for_arch",
+)
 load(":cc_constants.bzl", "constants")
 load(":stl.bzl", "stl_info_from_attr")
 
@@ -90,7 +94,11 @@ def _cc_object_impl(ctx):
             min_sdk_version = sdk_version_int_to_info(apex_min_sdk_version)
         else:
             min_sdk_version = parse_sdk_version(ctx.attr.min_sdk_version)
-        extra_features += sdk_version_info_to_features(min_sdk_version)
+        min_arch_sdk_version = min_api_for_arch(ctx.attr._platform_utils)
+        if min_sdk_version.sdk_version > min_arch_sdk_version.sdk_version:
+            extra_features += sdk_version_info_to_features(min_sdk_version)
+        else:
+            extra_features += sdk_version_info_to_features(min_arch_sdk_version)
     elif ctx.attr.min_sdk_version:
         extra_disabled_features.append("sdk_version_default")
         extra_features += sdk_version_info_to_features(parse_sdk_version(ctx.attr.min_sdk_version))
