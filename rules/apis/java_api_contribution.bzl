@@ -22,6 +22,7 @@ JavaApiContributionInfo = provider(
         "name": "Name of the contribution target",
         "api": "Path of partial current.txt file describing the stable APIs of the library. Path is relative to workspace root",
         "api_surfaces": "List of API surfaces that this partial api file contributes to",
+        "library_name": "Name of the JAR file that hosts this API on device",
     },
 )
 
@@ -79,6 +80,7 @@ def _java_api_contribution_impl(ctx):
             name = ctx.label.name,
             api = ctx.file.api.path,
             api_surfaces = full_api_surfaces,
+            library_name = ctx.attr.library_name,
         ),
     ]
 
@@ -90,11 +92,14 @@ java_api_contribution = rule(
             allow_single_file = [".txt"],
             doc = "The partial signature file describing the APIs of this module",
         ),
-        # TODO: Better name for this
         "api_surface": attr.string(
             doc = "The partial api surface signature represented by this file. See _JAVA_FULLAPISURFACE_TO_PARTIALSIGNATUREFILE in java_api_contribution.bzl for relationship between partial signature files and full API surfaces",
             default = "publicapi",
             values = VALID_JAVA_API_SURFACES,
+        ),
+        "library_name": attr.string(
+            mandatory = True,
+            doc = "The name of the java library that hosts this API on device. A single java library can provide multiple api contribution files (public, system, module-lib), but it will have a single library_name (e.g. framework-adservices, framework-appsearch etc.)",
         ),
     },
 )
