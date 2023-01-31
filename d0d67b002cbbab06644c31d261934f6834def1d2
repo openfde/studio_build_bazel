@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier rules/kotlin/kotlinc.BUILD` to format the file, or apply the suggested fix.",
       "revId": "d0d67b002cbbab06644c31d261934f6834def1d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037110234",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2412312?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3a7b5f81_b3836753",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/kotlin/kotlinc.BUILD",
+              "range": {
+                "startLine": 41,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "    name \u003d \"kotlin_compiler\",\n    jvm_flags \u003d constants.CommonJdkFlags + [\"-Xmx\" + constants.JavacHeapSize],\n"
+            },
+            {
+              "path": "rules/kotlin/kotlinc.BUILD",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "    runtime_deps \u003d [\n        \"lib/kotlin-compiler.jar\",\n        \"lib/kotlin-stdlib.jar\",\n        \"lib/trove4j.jar\",\n    ],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8c33cc41_0f25dddd",
+        "filename": "rules/kotlin/kotlinc.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-01-31T16:17:40Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/kotlin/kotlinc.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "d0d67b002cbbab06644c31d261934f6834def1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
