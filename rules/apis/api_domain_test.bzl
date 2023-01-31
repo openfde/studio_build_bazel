@@ -136,6 +136,7 @@ def _json_output_contains_contributions_test():
     java_api_contribution(
         name = java_subject_name,
         api = java_apifile,
+        library_name = "framework",
         tags = ["manual"],
     )
     api_domain(
