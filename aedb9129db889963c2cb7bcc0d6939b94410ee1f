@@ -16,6 +16,23 @@
       "message": "i",
       "revId": "aedb9129db889963c2cb7bcc0d6939b94410ee1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ada8fe_8d4fe97f",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-02-01T18:48:08Z",
+      "side": 1,
+      "message": "It looks like ninja_log starts with a comment line, `# ninja log v5`. Should we truncate that, or ensure that each line that we count is of the expected action-reporting form?",
+      "revId": "aedb9129db889963c2cb7bcc0d6939b94410ee1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
