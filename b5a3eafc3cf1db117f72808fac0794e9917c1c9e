@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037224766",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2412633?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "45014963_b0da30ab",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/sdk_library.bzl",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "    ],\n)\n"
+            },
+            {
+              "path": "rules/java/sdk_library.bzl",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    return [\n        JavaSdkLibraryInfo(\n            public \u003d ctx.file.public,\n            system \u003d ctx.file.system,\n            module_lib \u003d ctx.file.module_lib,\n            system_server \u003d ctx.file.system_server,\n        ),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8e0ff0cf_d1b4534a",
+        "filename": "rules/java/sdk_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-01T18:36:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/sdk_library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "b5a3eafc3cf1db117f72808fac0794e9917c1c9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
