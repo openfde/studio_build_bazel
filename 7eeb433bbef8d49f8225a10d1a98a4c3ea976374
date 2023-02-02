@@ -45,6 +45,30 @@
       },
       "revId": "7eeb433bbef8d49f8225a10d1a98a4c3ea976374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b9bc95_b6840bb0",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-02-02T21:56:03Z",
+      "side": 1,
+      "message": "I think you are right, the dependency for `library_name` info seemes to be reversed here. IIRC, the reason why I implemented this Bazel rule in its current format was:\n1. These targets have a 1:1 mapping with droidstubs and it was simple enough to write a bp2build converter for droidstubs.\n2. Map (struct) properties are not well supported in Bazel. As an example, we can create public, system, ... properties in a Bazel rule to refer to its api file, but we cannot add more metadata to these api scopes. As a hypothetical example, if we want to add the removed api file for each scope, we will need to create additional `public_removed`, `public_system` ... attributes. Using the existing java_api_contribution rule, we can just add a new `removed` attribute.\n\nWill some of the risks be mitigated if `java_api_contribution` becomes an internal target that is created by the equivalent `java_sdk_library` bazel macro?\n\nI think we need to merge the two definitions at some point, but WDYT about deferring it for now and create a tracking bug for it?",
+      "parentUuid": "58b5a168_4fa1b031",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "7eeb433bbef8d49f8225a10d1a98a4c3ea976374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
