@@ -22,6 +22,29 @@
       },
       "revId": "7eeb433bbef8d49f8225a10d1a98a4c3ea976374",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b5a168_4fa1b031",
+        "filename": "rules/apis/java_api_contribution.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-02-02T19:15:38Z",
+      "side": 1,
+      "message": "I know this would change the current structure pretty significantly, but have you thought of the pros and cons of this approach vs having a single java_api_contribution per \"library_name\", with a map of api_surface to api? I say this because this looks like a way to \"group\" multiple java_api_contributions, and I think a more proper way to do this in bazel would be through some kind of dependency rather than using a string field",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "7eeb433bbef8d49f8225a10d1a98a4c3ea976374",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
