@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "badf3887_a556c3dc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-02T17:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd19623_8ce3e6c3",
+      "range": {
+        "startLine": 133,
+        "startChar": 36,
+        "endLine": 133,
+        "endChar": 41
+      },
+      "revId": "e810fce0272565a536d9db6aa063be96a194a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9906e5a1_202a7076",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-02T16:55:14Z",
       "side": 1,
       "message": "Typo in vintf.\n\nAlso, same comment as above about `empty` vs. `unset`",
+      "range": {
+        "startLine": 143,
+        "startChar": 18,
+        "endLine": 143,
+        "endChar": 54
+      },
+      "revId": "e810fce0272565a536d9db6aa063be96a194a008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc86487_3bcba3ca",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-02T17:35:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9906e5a1_202a7076",
       "range": {
         "startLine": 143,
         "startChar": 18,
