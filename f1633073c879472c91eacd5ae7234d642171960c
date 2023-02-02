@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c7e6d87_54b63782",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-02T18:40:19Z",
+      "side": 1,
+      "message": "I believe this should be `sorted_versions` since that has type `list[int]` rather than versions which has type `list[str]` here.\n\nThe variable is also used elsewhere in loop, so maybe we should rename some things so this doesn\u0027t come up in the future. My bad, I guess this is why variable shadowing is discouraged 😄",
+      "range": {
+        "startLine": 34,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "f1633073c879472c91eacd5ae7234d642171960c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a3817b_25e13b9a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-02T18:40:19Z",
+      "side": 1,
+      "message": "nit: The trailing `, but` is maybe a little terse. Could write this as \n```\nfail(\"deps in versions_with_info must specify its version; invalid dep:\", dep)\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 75,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "f1633073c879472c91eacd5ae7234d642171960c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
