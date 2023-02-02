@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d874552_7ccb16db",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-02-02T19:30:57Z",
+      "side": 1,
+      "message": "I was wondering if maybe we would want to keep the direct deps that fall under these tags, but remove just their transitive deps instead... But we can revisit this later",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 0
+      },
+      "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
