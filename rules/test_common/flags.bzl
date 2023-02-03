@@ -14,7 +14,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("@bazel_skylib//lib:new_sets.bzl", "sets")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 
 # Checks for the presence of a set of given flags in a set of given actions
@@ -23,9 +22,11 @@ load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 def _action_flags_present_only_for_mnemonic_test_impl(ctx):
     env = analysistest.begin(ctx)
 
+    seen_actions = {}
     actions = analysistest.target_actions(env)
     for action in actions:
         if action.mnemonic in ctx.attr.mnemonics:
+            seen_actions[action.mnemonic] = True
             if action.argv == None:
                 asserts.true(
                     env,
@@ -57,20 +58,33 @@ def _action_flags_present_only_for_mnemonic_test_impl(ctx):
                     ),
                 )
 
+    for mnemonic in ctx.attr.mnemonics:
+        asserts.true(
+            env,
+            mnemonic in seen_actions,
+            "could not find expected mnemonic `%s` in actions" % (
+                mnemonic,
+            ),
+        )
+
     return analysistest.end(env)
 
-action_flags_present_only_for_mnemonic_test = analysistest.make(
-    _action_flags_present_only_for_mnemonic_test_impl,
-    attrs = {
-        "mnemonics": attr.string_list(
-            doc = """
-            Actions with these mnemonics will be expected to have the flags
-            specified in expected_flags
-            """,
-        ),
-        "expected_flags": attr.string_list(doc = "The flags to be checked for"),
-    },
-)
+def action_flags_present_only_for_mnemonic_test_with_config_settings(*, config_settings = {}):
+    return analysistest.make(
+        _action_flags_present_only_for_mnemonic_test_impl,
+        attrs = {
+            "mnemonics": attr.string_list(
+                doc = """
+                Actions with these mnemonics will be expected to have the flags
+                specified in expected_flags
+                """,
+            ),
+            "expected_flags": attr.string_list(doc = "The flags to be checked for"),
+        },
+        config_settings = config_settings,
+    )
+
+action_flags_present_only_for_mnemonic_test = action_flags_present_only_for_mnemonic_test_with_config_settings()
 
 # Checks that a given set of flags are NOT present in a given set of actions.
 # Unlike the above test, this test does NOT confirm the absence of flags
@@ -79,6 +93,7 @@ action_flags_present_only_for_mnemonic_test = analysistest.make(
 def _action_flags_absent_for_mnemonic_test_impl(ctx):
     env = analysistest.begin(ctx)
 
+    seen_actions = {}
     actions = analysistest.target_actions(env)
     for action in actions:
         if action.mnemonic in ctx.attr.mnemonics and action.argv != None:
@@ -93,21 +108,34 @@ def _action_flags_absent_for_mnemonic_test_impl(ctx):
                     ),
                 )
 
+    for mnemonic in ctx.attr.mnemonics:
+        asserts.true(
+            env,
+            mnemonic in seen_actions,
+            "could not find expected mnemonic `%s` in actions" % (
+                mnemonic,
+            ),
+        )
+
     return analysistest.end(env)
 
-action_flags_absent_for_mnemonic_test = analysistest.make(
-    _action_flags_absent_for_mnemonic_test_impl,
-    attrs = {
-        "mnemonics": attr.string_list(
-            doc = """
-            Actions with these mnemonics will be expected NOT to have the flags
-            specificed in expected_flags
-            """,
-        ),
-        "expected_absent_flags": attr.string_list(
-            doc = """
-            The flags to be confirmed are absent from the actions in mnemonics
-            """,
-        ),
-    },
-)
+def action_flags_absent_for_mnemonic_test_with_config_settings(*, config_settings = {}):
+    return analysistest.make(
+        _action_flags_absent_for_mnemonic_test_impl,
+        attrs = {
+            "mnemonics": attr.string_list(
+                doc = """
+                Actions with these mnemonics will be expected NOT to have the flags
+                specificed in expected_flags
+                """,
+            ),
+            "expected_absent_flags": attr.string_list(
+                doc = """
+                The flags to be confirmed are absent from the actions in mnemonics
+                """,
+            ),
+        },
+        config_settings = config_settings,
+    )
+
+action_flags_absent_for_mnemonic_test = action_flags_absent_for_mnemonic_test_with_config_settings()
