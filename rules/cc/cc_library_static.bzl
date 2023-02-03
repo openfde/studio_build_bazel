@@ -30,6 +30,7 @@ load(
 )
 load(":stl.bzl", "stl_info_from_attr")
 load(":clang_tidy.bzl", "ClangTidyInfo", "generate_clang_tidy_actions")
+load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
@@ -249,12 +250,7 @@ def cc_library_static(
         tidy_gen_header_filter = tidy_gen_header_filter,
     )
 
-def _generate_tidy_actions(ctx):
-    with_tidy = ctx.attr._with_tidy[BuildSettingInfo].value
-    allow_local_tidy_true = ctx.attr._allow_local_tidy_true[BuildSettingInfo].value
-    if not with_tidy and not (allow_local_tidy_true and ctx.attr.tidy):
-        return []
-
+def _generate_tidy_files(ctx):
     disabled_srcs = [] + ctx.files.tidy_disabled_srcs
     tidy_timeout = ctx.attr._tidy_timeout[BuildSettingInfo].value
     if tidy_timeout != "":
@@ -302,14 +298,32 @@ def _generate_tidy_actions(ctx):
         ctx.attr.tidy_checks_as_errors,
         tidy_timeout,
     )
+    return cpp_tidy_outs + c_tidy_outs
 
-    tidy_files = depset(cpp_tidy_outs + c_tidy_outs)
+def _generate_tidy_actions(ctx):
+    transitive_tidy_files = []
+    for ts in get_dep_targets(ctx.attr, predicate = lambda t: ClangTidyInfo in t).values():
+        for t in ts:
+            transitive_tidy_files.append(t[ClangTidyInfo].transitive_tidy_files)
+
+    with_tidy = ctx.attr._with_tidy[BuildSettingInfo].value
+    allow_local_tidy_true = ctx.attr._allow_local_tidy_true[BuildSettingInfo].value
+    if with_tidy or (allow_local_tidy_true and ctx.attr.tidy):
+        direct_tidy_files = _generate_tidy_files(ctx)
+    else:
+        direct_tidy_files = None
+
+    tidy_files = depset(
+        direct = direct_tidy_files,
+        transitive = transitive_tidy_files,
+    )
     return [
         OutputGroupInfo(
             _validation = tidy_files,
         ),
         ClangTidyInfo(
             tidy_files = tidy_files,
+            transitive_tidy_files = tidy_files,
         ),
     ]
 
