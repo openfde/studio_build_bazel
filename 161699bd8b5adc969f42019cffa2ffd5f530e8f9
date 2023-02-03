@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037465434",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2419963?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5b07f72e_2fa20aec",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 262,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": "        tidy_flags \u003d [\"-header-filter\u003d\" + paths.join(ctx.genfiles_dir.path, ctx.label.package) + \".*\"]\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6548648a_d383c452",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-03T22:11:10Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "161699bd8b5adc969f42019cffa2ffd5f530e8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037465434",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2419963?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d690d5fd_a871c5ef",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/clang_tidy.bzl",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "                                 \" Currently, these are needed so that mixed-build targets can also run clang-tidy for their dependencies.\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ba5315ad_7d86c05b",
+        "filename": "rules/cc/clang_tidy.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-03T22:11:10Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/clang_tidy.bzl` to format the file, or apply the suggested fix.",
+      "revId": "161699bd8b5adc969f42019cffa2ffd5f530e8f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
