@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037465430",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2419962?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "42fd529d_bd018894",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/env.bzl",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 18,
+                "endChar": 0
+              },
+              "replacement": "load(\"@soong_injection//allowlists:env.bzl\", _CAPTURED_ENV_VARS \u003d \"env\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a2ae2640_1ebe6d6f",
+        "filename": "rules/env.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-03T22:11:04Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/env.bzl` to format the file, or apply the suggested fix.",
+      "revId": "90302a7a132ec14d115532b988fa2b21f7a53b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
