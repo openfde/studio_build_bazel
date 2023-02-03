@@ -14,12 +14,18 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//lib:new_sets.bzl", "sets")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test")
+load(
+    "//build/bazel/rules/test_common:args.bzl",
+    "get_all_args_with_prefix",
+    "get_single_arg_with_prefix",
+)
+load("//build/bazel/rules/aidl:interface.bzl", "aidl_interface")
 load(":cc_library_static.bzl", "cc_library_static")
 load(":clang_tidy.bzl", "generate_clang_tidy_actions")
-load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test")
-load("//build/bazel/rules/test_common:args.bzl", "get_all_args_with_prefix", "get_single_arg_with_prefix")
 
 _PACKAGE_HEADER_FILTER = "^build/bazel/rules/cc/"
 _DEFAULT_GLOBAL_CHECKS = [
@@ -605,6 +611,91 @@ def _test_no_clang_analyzer_on_generated_files():
         test_name,
     ]
 
+def _tidy_flags_has_generated_directory_header_filter_test_impl(ctx):
+    env = analysistest.begin(ctx)
+
+    actions = analysistest.target_actions(env)
+    clang_tidy_actions = [a for a in actions if a.mnemonic == "ClangTidy"]
+
+    action_header_filter = None
+    for action in clang_tidy_actions:
+        for arg in action.argv:
+            if arg.startswith("-header-filter="):
+                action_header_filter = arg
+
+    if action_header_filter == None:
+        asserts.true(
+            env,
+            False,
+            "did not find header-filter in ClangTidy actions: `%s`" % (
+                clang_tidy_actions
+            ),
+        )
+
+    # The genfiles path for tests and cc_libraries is different (the latter contains a
+    # configuration prefix ST-<hash>). So instead (lacking regexes) we can just check
+    # that the beginning and end of the header-filter is correct.
+    expected_header_filter_prefix = "-header-filter=" + paths.join(ctx.genfiles_dir.path)
+    expected_header_filter_prefix = expected_header_filter_prefix.removesuffix("/bin")
+    expected_header_filter_suffix = ctx.label.package + ".*"
+    asserts.true(
+        env,
+        action_header_filter.startswith(expected_header_filter_prefix),
+        "expected header-filter to start with `%s`; but was `%s`" % (
+            expected_header_filter_prefix,
+            action_header_filter,
+        ),
+    )
+    asserts.true(
+        env,
+        action_header_filter.endswith(expected_header_filter_suffix),
+        "expected header-filter to end with `%s`; but was `%s`" % (
+            expected_header_filter_suffix,
+            action_header_filter,
+        ),
+    )
+
+    return analysistest.end(env)
+
+_tidy_flags_has_generated_directory_header_filter_test = analysistest.make(
+    _tidy_flags_has_generated_directory_header_filter_test_impl,
+    config_settings = {
+        "@//build/bazel/flags/cc/tidy:allow_local_tidy_true": True,
+    },
+)
+
+def _test_aidl_interface_generated_header_filter():
+    name = "aidl_interface_generated_header_filter"
+    test_name = name + "_test"
+    aidl_library_target = name + "-cpp"
+    shared_target_under_test = aidl_library_target + "__internal_root"
+    shared_test_name = test_name + "_shared"
+    static_target_under_test = aidl_library_target + "_bp2build_cc_library_static"
+    static_test_name = test_name + "_static"
+
+    aidl_interface(
+        name = name,
+        cpp_config = {
+            "enabled": True,
+        },
+        unstable = True,
+        srcs = ["a/b/Foo.aidl"],
+        tags = ["manual"],
+    )
+
+    _tidy_flags_has_generated_directory_header_filter_test(
+        name = shared_test_name,
+        target_under_test = shared_target_under_test,
+    )
+    _tidy_flags_has_generated_directory_header_filter_test(
+        name = static_test_name,
+        target_under_test = static_target_under_test,
+    )
+    return [
+        shared_test_name,
+        static_test_name,
+    ]
+
 def clang_tidy_test_suite(name):
     native.test_suite(
         name = name,
@@ -616,5 +707,6 @@ def clang_tidy_test_suite(name):
             _test_bad_tidy_flags_fail() +
             _test_disable_global_checks() +
             _test_cc_library_static_generates_clang_tidy_actions_for_srcs() +
-            _test_no_clang_analyzer_on_generated_files(),
+            _test_no_clang_analyzer_on_generated_files() +
+            _test_aidl_interface_generated_header_filter(),
     )
