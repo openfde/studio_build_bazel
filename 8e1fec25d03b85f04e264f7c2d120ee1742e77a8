@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037497822",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2379070?revision\u003d27",
+      "fixSuggestions": [
+        {
+          "fixId": "0433c2e1_441fc1b2",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/BUILD.bazel",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "string_flag(\n    name \u003d \"test\",\n    build_setting_default \u003d \"\",\n)\n"
+            },
+            {
+              "path": "rules/tradefed/BUILD.bazel",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "    },\n"
+            },
+            {
+              "path": "rules/tradefed/BUILD.bazel",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "    },\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e4082eaf_3da7bae9",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-04T08:06:01Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "8e1fec25d03b85f04e264f7c2d120ee1742e77a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
