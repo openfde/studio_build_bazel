@@ -46,6 +46,30 @@
       },
       "revId": "11b0bef024214943a12dbf19d8afe45c4163c724",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba0820af_ff203265",
+        "filename": "rules/env.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-06T19:27:59Z",
+      "side": 1,
+      "message": "Nevermind. I was reading `\"` as `\"\"`.",
+      "parentUuid": "799ef39f_2ad8850a",
+      "range": {
+        "startLine": 28,
+        "startChar": 63,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "11b0bef024214943a12dbf19d8afe45c4163c724",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
