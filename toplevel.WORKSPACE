@@ -1,5 +1,5 @@
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
-load("//build/bazel/rules:selective_local_repository.bzl", "selective_local_repository")
+load("//build/bazel/rules:repository.bzl", "package_as_repository", "selective_local_repository")
 
 # Skylib provides common utilities for writing bazel rules and functions.
 # For docs see https://github.com/bazelbuild/bazel-skylib/blob/main/README.md
@@ -40,6 +40,11 @@ selective_local_repository(
         "BUILD.bazel",
     ],
     path = "prebuilts/gcc/linux-x86/host",
+)
+
+package_as_repository(
+    name = "boringssl",
+    path = "external/boringssl",
 )
 
 # CC toolchains
