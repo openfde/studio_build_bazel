@@ -1,4 +1,4 @@
-"""A repository rule similar to new_local_repository, but allows to ignore certain files.
+"""Custom repository rules.
 
 Requires bazel 6.0.0+ due to usage of repository_ctx.workspace_root
 """
@@ -139,6 +139,39 @@ selective_local_repository = repository_rule(
         "build_file": attr.string(doc = "A file to use as a BUILD file for this directory, relative to the main workspace.", mandatory = True),
         "ignore_filenames": attr.string_list(doc = "Base filenames to ignore.", default = []),
         "path": attr.string(doc = "A path on the local filesystem. This can be either absolute or relative to the main workspace.", mandatory = True),
+        "workspace_file": attr.string(doc = "The file to use as the WORKSPACE file for this repository, relative to the main workspace."),
+    },
+)
+
+def _package_as_repository_impl(repo_ctx):
+    src_root = _resolve_path(repo_ctx.attr.path, repo_ctx)
+    if not src_root.exists:
+        fail("Cannot create repository", repo_ctx.name, ": path", src_root, "is not found.")
+    if (src_root.get_child("WORKSPACE").exists or src_root.get_child("WORKSPACE.bazel").exists):
+        fail("Cannot create repository", repo_ctx.name, ": path", src_root, "contains WORKSPACE file - use 'local_repository' instead.")
+
+    for src in src_root.readdir():
+        dest = src.basename
+        repo_ctx.symlink(src, dest)
+
+    # Link / Create WORKSAPCE file
+    if repo_ctx.attr.workspace_file:
+        workspace_file = _resolve_path(repo_ctx.attr.workspace_file, repo_ctx)
+        if not workspace_file.exists:
+            fail("Cannot create repository", repo_ctx.name, ": WORKSPACE file", workspace_file, "is not found.")
+        repo_ctx.symlink(workspace_file, "WORKSPACE.bazel")
+    else:
+        repo_ctx.file("WORKSPACE.bazel", _default_workspace_file_content(repo_ctx.name), executable = False)
+
+package_as_repository = repository_rule(
+    implementation = _package_as_repository_impl,
+    local = True,
+    doc = "Create a repository from a workspace directory.\n" +
+          "\n" +
+          "The source path must not already contain a WORKSPACE file (use 'local_repository' otherwise)." +
+          "Currently this rule does not convert any label in the BUILD files. So it will only work if the labels in (sub)packages are all written in canonical form (@repo//...) or same-package form (:target).",
+    attrs = {
+        "path": attr.string(doc = "A path relative to the main workspace.", mandatory = True),
         "workspace_file": attr.string(doc = "The file to use as the WORKSPACE file for this repository, relative to the main workspace."),
     },
 )
