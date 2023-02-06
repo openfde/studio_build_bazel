@@ -33,6 +33,24 @@
       "message": "¿Why do we need `dicts.add`? The `dict` constructor optionally takes a parent dictionary. Thus it would suffice to write `dict(kwargs, { ... })`.",
       "revId": "cd32a38f43d6ae2cbe549eac34500681142f819f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71456f09_292b4a64",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-06T20:49:19Z",
+      "side": 1,
+      "message": "Apparently not in Starlark?\n```\nError in dict: dict() accepts no more than 1 positional argument but got 2\n```",
+      "parentUuid": "f93d2f1c_c06689dc",
+      "revId": "cd32a38f43d6ae2cbe549eac34500681142f819f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
