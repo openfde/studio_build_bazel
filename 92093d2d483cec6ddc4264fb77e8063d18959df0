@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037601746",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2423808?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "014bf6c6_f94890ff",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/repository.bzl",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "          \"\\n\" +\n          \"The source path must not already contain a WORKSPACE file (use \u0027local_repository\u0027 otherwise).\" +\n          \"Currently this rule does not convert any label in the BUILD files. So it will only work if the labels in (sub)packages are all written in canonical form (@repo//...) or same-package form (:target).\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8f049b99_b7a58294",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-06T23:06:06Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/repository.bzl` to format the file, or apply the suggested fix.",
+      "revId": "92093d2d483cec6ddc4264fb77e8063d18959df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037601746",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2423808?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c22cb71b_9bbc48c1",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "load(\"//build/bazel/rules:repository.bzl\", \"package_as_repository\", \"selective_local_repository\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "92f3e2e3_ed79e0f1",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-06T23:06:06Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toplevel.WORKSPACE` to format the file, or apply the suggested fix.",
+      "revId": "92093d2d483cec6ddc4264fb77e8063d18959df0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
