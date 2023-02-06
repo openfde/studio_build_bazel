@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1881f8e_bce35785",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-06T19:20:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e7da613_2cbe45e0",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0d7538c_3c10056f",
@@ -112,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5d72fd_447615ba",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-06T19:20:02Z",
+      "side": 1,
+      "message": "I think the `hasattr` makes more sense here rather than changing the apparent function interface. Just changed.",
+      "parentUuid": "df1112e3_9ccb0c4f",
+      "range": {
+        "startLine": 326,
+        "startChar": 7,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182e8694_dad88f32",
@@ -125,6 +173,24 @@
       "writtenOn": "2023-02-06T16:54:11Z",
       "side": 1,
       "message": "nit: Might be nice to factor and these as e.g. `default_tidy_args \u003d { ... }` and then `**`-unpack it into the argument lists. Thus the default could be consistently used in other interfaces that might also take `tidy` args.",
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1b94686_73849338",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-06T19:20:02Z",
+      "side": 1,
+      "message": "Done. These two targets share all of the same args, so I combined them. Also the tidy flags are specific to aidl.",
+      "parentUuid": "182e8694_dad88f32",
       "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -189,6 +255,30 @@
       "writtenOn": "2023-02-06T16:10:45Z",
       "side": 1,
       "message": "Should we put this test in `rules/aidl` package?",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b57b16_369f9495",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-06T19:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc0b103_ec4fb044",
       "range": {
         "startLine": 676,
         "startChar": 4,
