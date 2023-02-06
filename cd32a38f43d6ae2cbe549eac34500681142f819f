@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4181277_66467af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-02-06T20:41:03Z",
+      "side": 1,
+      "message": "Resolving possibly extraneous dependeny on `lib:dicts.bzl`",
+      "revId": "cd32a38f43d6ae2cbe549eac34500681142f819f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93d2f1c_c06689dc",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-02-06T20:41:03Z",
+      "side": 1,
+      "message": "¿Why do we need `dicts.add`? The `dict` constructor optionally takes a parent dictionary. Thus it would suffice to write `dict(kwargs, { ... })`.",
+      "revId": "cd32a38f43d6ae2cbe549eac34500681142f819f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
