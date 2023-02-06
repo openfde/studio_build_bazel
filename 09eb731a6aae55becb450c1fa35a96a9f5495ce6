@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7da613_2cbe45e0",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-06T16:10:45Z",
+      "side": 1,
+      "message": "Can we add a stringdoc for the new argument?",
+      "range": {
+        "startLine": 307,
+        "startChar": 7,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d7538c_3c10056f",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-06T16:10:45Z",
+      "side": 1,
+      "message": "If I\u0027m reading this correctly, `tidy_checks_as_errors` can\u0027t be anything other than the default `[]`. If so, why do we need to introduce the attr in the first place?",
+      "range": {
+        "startLine": 326,
+        "startChar": 7,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c29cded_add34e4e",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-06T16:10:45Z",
+      "side": 1,
+      "message": "IIUC, we\u0027re creating this new test instead of using build/bazel/rules/test_common/flags.bzl is because we need to expand the expected flags based on `ctx.label.package` and `ctx.genfiles_dir`. Is that correct?\n\nIf so, should we extend the tests in build/bazel/rules/test_common/flags.bzl to expand variables in string similar to `genrule`?\n\nThe common tests in `flags` can rely on these [predefined variables](https://bazel.build/reference/be/make-variables#predefined_variables).",
+      "range": {
+        "startLine": 614,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 63
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cc0b103_ec4fb044",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-06T16:10:45Z",
+      "side": 1,
+      "message": "Should we put this test in `rules/aidl` package?",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 676,
+        "endChar": 18
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
