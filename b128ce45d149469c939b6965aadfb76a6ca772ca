@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78f570b8_bf0f78d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "still havent been able to replicate.\n\nTried setting my PATH\u003d\"\" -- I\u0027ll try to find a new env to test in.\n\nb test $(bmod adbd_test) $(bmod adb_crypto_test) $(bmod adb_pairing_auth_test) $(bmod adb_pairing_connection_test) $(bmod adb_tls_connection_test) --config\u003dandroid --//build/bazel/rules/tradefed:runmode\u003dhost_driven_test\n\n//packages/modules/adb:adbd_test                                (cached) PASSED in 25.0s\n//packages/modules/adb/crypto/tests:adb_crypto_test             (cached) PASSED in 11.5s\n//packages/modules/adb/pairing_auth/tests:adb_pairing_auth_test (cached) PASSED in 12.6s\n//packages/modules/adb/tls/tests:adb_tls_connection_test        (cached) PASSED in 13.2s\n//packages/modules/adb/pairing_connection/tests:adb_pairing_connection_test PASSED in 10.2s",
+      "parentUuid": "91dafcb6_a84bbc46",
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "403ebfd8_349eb31e",
         "filename": "ci/target_lists.sh",
         "patchSetId": 38
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "does this still need to be libutils:all or can it be reverted?",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657bb31b_42cecf04",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "it still crashes for me. \n\n`b test --config\u003dandroid --//system/core/libutils/...`",
+      "parentUuid": "403ebfd8_349eb31e",
       "range": {
         "startLine": 45,
         "startChar": 17,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e074b7_f35103b0",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4b0314_c0728ea5",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee0285cc_3fcb659e",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "nit: call this test_binary_name because target can be overloaded/ambiguous.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b317fe_7734d95d",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee0285cc_3fcb659e",
       "range": {
         "startLine": 80,
         "startChar": 4,
@@ -133,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6b7ebf_7499fd10",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312889e6_2de9f974",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41c4fe0_a517b058",
@@ -146,6 +260,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "should this have target_compatible_with for linux as well?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7ccfb0_90b02a60",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "modified this so that it can be either android or linux.  added a comment in code.",
+      "parentUuid": "e41c4fe0_a517b058",
       "range": {
         "startLine": 97,
         "startChar": 4,
@@ -179,6 +317,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcd0be0_7d4cdbc5",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e4909a1_daaf1d15",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9b0d27_248a24df",
@@ -192,6 +354,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "Do we need `all` now? Since we\u0027re not tackling multiple test types yet.",
+      "range": {
+        "startLine": 127,
+        "startChar": 33,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9977116d_72e3b5fc",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "removed for now.\nAlso changed `tradefed:host_driven_device_test` to `tradefed:host_driven_test`",
+      "parentUuid": "0f9b0d27_248a24df",
       "range": {
         "startLine": 127,
         "startChar": 33,
@@ -225,6 +411,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "086bb4d6_b02196a7",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80ed1b09_945dcf3a",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 72
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daede7ff_d6f0c257",
@@ -248,6 +458,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83663477_a650dd3a",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daede7ff_d6f0c257",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd327aea_54da096e",
@@ -261,6 +495,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "typo: propagates",
+      "range": {
+        "startLine": 155,
+        "startChar": 50,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e3ee13_8dbc5ee7",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd327aea_54da096e",
       "range": {
         "startLine": 155,
         "startChar": 50,
@@ -317,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "769cba83_300417cf",
+        "filename": "rules/cc/cc_test_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "412b26b8_94901396",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f8aaa2e_f2c6ecd6",
@@ -330,6 +612,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "nit: for clarity, rename this to host_driven?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c089208d_30248006",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f8aaa2e_f2c6ecd6",
       "range": {
         "startLine": 23,
         "startChar": 5,
@@ -365,6 +671,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ae688b3_029b44e7",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "yes - good call. the majority of tradefed tests are host driven so we can make that the default.\n\n\nThe variable isn\u0027t currently used; but host/device driven will eventually be used for adding different dependencies.",
+      "parentUuid": "cb40dd30_edbeebd2",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d6d8449_b25bbcc8",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 38
@@ -376,6 +706,30 @@
       "writtenOn": "2023-02-07T14:26:00Z",
       "side": 1,
       "message": "as mentioned in the other CL, this should be marked cfg \u003d \u0027exec\u0027.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34384b9c_03a162cd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T22:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6d8449_b25bbcc8",
       "range": {
         "startLine": 32,
         "startChar": 5,
