@@ -16,6 +16,374 @@
       "message": "```\n$ b test $(bmod adbd_test) $(bmod adb_crypto_test) $(bmod adb_pairing_auth_test) $(bmod adb_pairing_connection_test) $(bmod adb_tls_connection_test) --config\u003dandroid --//build/bazel/rules/tradefed:runmode\u003dall --test_output\u003dstreamed\n```\n\nor just \n\n```\n$ b test //packages/modules/adb:adbd_test --config\u003dandroid --//build/bazel/rules/tradefed:runmode\u003dall\n```\n\nstill fails with \n\n```\n02-07 14:00:11 D/NativeDevice: Device 127.0.0.1:36961 state is now NOT_AVAILABLE\n02-07 14:00:11 D/NativeDevice: Device 127.0.0.1:36961 state is now ONLINE\n02-07 14:00:11 I/DeviceManager: Detected new device 127.0.0.1:36961\ncom.android.tradefed.config.ConfigurationException[CONFIGURATION_NOT_FOUND|505253|CUSTOMER_ISSUE]: Can not find local config template/atest_local_min.\n\tat com.android.tradefed.config.ConfigurationFactory$ConfigLoader.findConfigName(ConfigurationFactory.java:359)\n\tat com.android.tradefed.config.ConfigurationFactory$ConfigLoader.getConfigurationDef(ConfigurationFactory.java:280)\n\tat com.android.tradefed.config.ConfigurationFactory.getConfigurationDef(ConfigurationFactory.java:510)\n\tat com.android.tradefed.config.ConfigurationFactory.internalCreateConfigurationFromArgs(ConfigurationFactory.java:653)\n\tat com.android.tradefed.config.ConfigurationFactory.createConfigurationFromArgs(ConfigurationFactory.java:546)\n\tat com.android.tradefed.command.CommandScheduler.createConfiguration(CommandScheduler.java:1437)\n\tat com.android.tradefed.command.CommandScheduler.internalAddCommand(CommandScheduler.java:1493)\n\tat com.android.tradefed.command.CommandScheduler.addCommand(CommandScheduler.java:1320)\n\tat com.android.tradefed.command.CommandRunner.run(CommandRunner.java:141)\n\tat com.android.tradefed.command.CommandRunner.main(CommandRunner.java:193)\n```\n\nIs this something you can repro?",
       "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "403ebfd8_349eb31e",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "does this still need to be libutils:all or can it be reverted?",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4b0314_c0728ea5",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "nit: _pass_through_providers",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0285cc_3fcb659e",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "nit: call this test_binary_name because target can be overloaded/ambiguous.",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e4d6c3_37b15297",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "Some comments in the newly added block of code will be useful.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312889e6_2de9f974",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "nit: mention something about \"without_tradefed\"?",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41c4fe0_a517b058",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "should this have target_compatible_with for linux as well?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4909a1_daaf1d15",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "nit: `module_name` can be ambiguous.. how about test_identifier?",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9b0d27_248a24df",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "Do we need `all` now? Since we\u0027re not tackling multiple test types yet.",
+      "range": {
+        "startLine": 127,
+        "startChar": 33,
+        "endLine": 127,
+        "endChar": 45
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ed1b09_945dcf3a",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "Presumably this is only for mixed builds/Soong right? Can you leave a comment about that?",
+      "range": {
+        "startLine": 148,
+        "startChar": 51,
+        "endLine": 148,
+        "endChar": 72
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daede7ff_d6f0c257",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "presumably this is for Soong/Bazel mixed builds? mind leaving a comment?",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 18
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd327aea_54da096e",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "typo: propagates",
+      "range": {
+        "startLine": 155,
+        "startChar": 50,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e13579b_d6a0766e",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "Why is binary necessary?",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 10
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412b26b8_94901396",
+        "filename": "rules/cc/cc_test_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "uncomment?",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8aaa2e_f2c6ecd6",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "nit: for clarity, rename this to host_driven?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb40dd30_edbeebd2",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "should host_driven tests be default?",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6d8449_b25bbcc8",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "as mentioned in the other CL, this should be marked cfg \u003d \u0027exec\u0027.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

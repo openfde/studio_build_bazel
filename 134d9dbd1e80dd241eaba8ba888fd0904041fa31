@@ -93,6 +93,30 @@
       },
       "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cad555e_b0e751bf",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:26:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1e8f6f23_b14e29bf",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 86
+      },
+      "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
