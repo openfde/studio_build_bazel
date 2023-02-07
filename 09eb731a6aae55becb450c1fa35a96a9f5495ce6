@@ -266,6 +266,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b598baa_e760d3a2",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-07T16:29:21Z",
+      "side": 1,
+      "message": "I filed b/268145381 and wrote it down in the discussion section to bring up at the next weekly. I\u0027m curious if there is any input from others too",
+      "parentUuid": "51cf919f_c757ad0d",
+      "range": {
+        "startLine": 614,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 63
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc0b103_ec4fb044",
