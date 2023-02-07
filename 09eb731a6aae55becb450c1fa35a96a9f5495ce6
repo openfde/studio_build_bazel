@@ -242,6 +242,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40976c05_95e54a85",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-07T16:10:13Z",
+      "side": 1,
+      "message": "Yeah it\u0027s definitely out of scope for this CL. Let\u0027s file a bug to triage later.",
+      "parentUuid": "51cf919f_c757ad0d",
+      "range": {
+        "startLine": 614,
+        "startChar": 4,
+        "endLine": 614,
+        "endChar": 63
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc0b103_ec4fb044",
