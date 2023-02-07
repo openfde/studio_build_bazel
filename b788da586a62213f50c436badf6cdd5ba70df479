@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d81583_4f7ce9c1",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-02-07T18:57:45Z",
+      "side": 1,
+      "message": "Could you write documentation for this function? Also other large functions in this file.",
+      "revId": "b788da586a62213f50c436badf6cdd5ba70df479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
