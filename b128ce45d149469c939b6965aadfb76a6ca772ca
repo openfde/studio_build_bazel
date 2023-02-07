@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91dafcb6_a84bbc46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-07T14:01:23Z",
+      "side": 1,
+      "message": "```\n$ b test $(bmod adbd_test) $(bmod adb_crypto_test) $(bmod adb_pairing_auth_test) $(bmod adb_pairing_connection_test) $(bmod adb_tls_connection_test) --config\u003dandroid --//build/bazel/rules/tradefed:runmode\u003dall --test_output\u003dstreamed\n```\n\nor just \n\n```\n$ b test //packages/modules/adb:adbd_test --config\u003dandroid --//build/bazel/rules/tradefed:runmode\u003dall\n```\n\nstill fails with \n\n```\n02-07 14:00:11 D/NativeDevice: Device 127.0.0.1:36961 state is now NOT_AVAILABLE\n02-07 14:00:11 D/NativeDevice: Device 127.0.0.1:36961 state is now ONLINE\n02-07 14:00:11 I/DeviceManager: Detected new device 127.0.0.1:36961\ncom.android.tradefed.config.ConfigurationException[CONFIGURATION_NOT_FOUND|505253|CUSTOMER_ISSUE]: Can not find local config template/atest_local_min.\n\tat com.android.tradefed.config.ConfigurationFactory$ConfigLoader.findConfigName(ConfigurationFactory.java:359)\n\tat com.android.tradefed.config.ConfigurationFactory$ConfigLoader.getConfigurationDef(ConfigurationFactory.java:280)\n\tat com.android.tradefed.config.ConfigurationFactory.getConfigurationDef(ConfigurationFactory.java:510)\n\tat com.android.tradefed.config.ConfigurationFactory.internalCreateConfigurationFromArgs(ConfigurationFactory.java:653)\n\tat com.android.tradefed.config.ConfigurationFactory.createConfigurationFromArgs(ConfigurationFactory.java:546)\n\tat com.android.tradefed.command.CommandScheduler.createConfiguration(CommandScheduler.java:1437)\n\tat com.android.tradefed.command.CommandScheduler.internalAddCommand(CommandScheduler.java:1493)\n\tat com.android.tradefed.command.CommandScheduler.addCommand(CommandScheduler.java:1320)\n\tat com.android.tradefed.command.CommandRunner.run(CommandRunner.java:141)\n\tat com.android.tradefed.command.CommandRunner.main(CommandRunner.java:193)\n```\n\nIs this something you can repro?",
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
