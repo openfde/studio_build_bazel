@@ -52,6 +52,13 @@ TEST_TARGETS_LIST=(
 )
 TEST_TARGETS="${TEST_TARGETS_LIST[@]}"
 
+HOST_ONLY_TEST_TARGETS_LIST=(
+  # Test both unstripped and stripped versions of a host native unit test
+  //packages/modules/adb:adb_test
+  //packages/modules/adb:adb_test_unstripped
+)
+HOST_ONLY_TEST_TARGETS="${HOST_ONLY_TEST_TARGETS_LIST[@]}"
+
 HOST_INCOMPATIBLE_TARGETS=(
   # TODO(b/216626461): add support for host_ldlibs
   -//packages/modules/adb:all
