@@ -45,6 +45,54 @@
       },
       "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6090992_247e8c59",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T12:39:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f9cec3_03964066",
+      "range": {
+        "startLine": 84,
+        "startChar": 13,
+        "endLine": 84,
+        "endChar": 22
+      },
+      "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8f6f23_b14e29bf",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-07T12:39:55Z",
+      "side": 1,
+      "message": "yup - I\u0027m good with updating this to what they come up with in the future.",
+      "parentUuid": "9afae053_514ab84d",
+      "range": {
+        "startLine": 84,
+        "startChar": 23,
+        "endLine": 84,
+        "endChar": 86
+      },
+      "revId": "134d9dbd1e80dd241eaba8ba888fd0904041fa31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
