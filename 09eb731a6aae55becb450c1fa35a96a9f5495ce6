@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0d77ad_79ea6b6b",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-07T16:37:02Z",
+      "side": 1,
+      "message": "Yeah. `hasattr` is for this kind of scenario.",
+      "parentUuid": "cd5d72fd_447615ba",
+      "range": {
+        "startLine": 326,
+        "startChar": 7,
+        "endLine": 328,
+        "endChar": 29
+      },
+      "revId": "09eb731a6aae55becb450c1fa35a96a9f5495ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "182e8694_dad88f32",
