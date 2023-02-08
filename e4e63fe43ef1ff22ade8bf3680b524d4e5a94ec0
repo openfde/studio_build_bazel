@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd4df8fa_737aa34d",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 43
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T13:35:20Z",
+      "side": 1,
+      "message": "tag this `manual` - should fix the bp2build CI failures.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "e4e63fe43ef1ff22ade8bf3680b524d4e5a94ec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
