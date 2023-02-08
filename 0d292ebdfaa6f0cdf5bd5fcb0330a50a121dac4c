@@ -22,6 +22,54 @@
       },
       "revId": "0d292ebdfaa6f0cdf5bd5fcb0330a50a121dac4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9ca7ed_2a4d7861",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 40
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-08T12:22:28Z",
+      "side": 1,
+      "message": "https://source.android.com/docs/core/tests/tradefed/testing/through-tf/host-driven-test#why_create_a_host-driven_test_rather_than_an_instrumentation_test",
+      "parentUuid": "c5526537_c62562ba",
+      "range": {
+        "startLine": 130,
+        "startChar": 13,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "0d292ebdfaa6f0cdf5bd5fcb0330a50a121dac4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6e168b_71dacf2d",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 40
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-02-08T12:22:28Z",
+      "side": 1,
+      "message": "thanks; updated to use chaining.\n\nlets start off with support for these cases:\n* android+host_driven_test -\u003e host_driven_test (remote android device test)\n* any+host_driven_test -\u003e host_driven_test (remote android/linux device/deviceless test)\n* default -\u003e host-only test (no tradefed)\n\nthere could be lots of different types (most not supported by bazel atest either at this point). \n\nhttps://source.corp.google.com/aosp-master/build/soong/tradefed/config.go;l\u003d31?q\u003dnative_host_test_config_template\n\nhttps://source.android.com/docs/core/tests/tradefed/testing/through-tf/host-driven-test#why_create_a_host-driven_test_rather_than_an_instrumentation_test",
+      "parentUuid": "c5526537_c62562ba",
+      "range": {
+        "startLine": 130,
+        "startChar": 13,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "0d292ebdfaa6f0cdf5bd5fcb0330a50a121dac4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
