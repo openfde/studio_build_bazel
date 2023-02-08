@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c92829_8e0eb7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:04:38Z",
+      "side": 1,
+      "message": "Ack - thanks for testing the new command. I\u0027ll try to repro it locally.",
+      "parentUuid": "78f570b8_bf0f78d5",
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "403ebfd8_349eb31e",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "it still crashes for me. \n\n`b test --config\u003dandroid --//system/core/libutils/...`",
       "parentUuid": "403ebfd8_349eb31e",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 29
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1d8f2a_a9dde16e",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 38
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:04:38Z",
+      "side": 1,
+      "message": "no worries - since this is passing on CI, it\u0027s probably my local setup.",
+      "parentUuid": "657bb31b_42cecf04",
       "range": {
         "startLine": 45,
         "startChar": 17,
