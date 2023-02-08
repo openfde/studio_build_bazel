@@ -247,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f2d481_8fd65e03",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:02:27Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "c8e4d6c3_37b15297",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41c4fe0_a517b058",
@@ -284,6 +308,30 @@
       "side": 1,
       "message": "modified this so that it can be either android or linux.  added a comment in code.",
       "parentUuid": "e41c4fe0_a517b058",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 18
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bb2ae2_ffa8e3ab",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:02:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a7ccfb0_90b02a60",
       "range": {
         "startLine": 97,
         "startChar": 4,
@@ -552,6 +600,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f5c9ab_93c628ee",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:02:27Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "1e13579b_d6a0766e",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 10
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "412b26b8_94901396",
@@ -683,6 +755,30 @@
       "side": 1,
       "message": "yes - good call. the majority of tradefed tests are host driven so we can make that the default.\n\n\nThe variable isn\u0027t currently used; but host/device driven will eventually be used for adding different dependencies.",
       "parentUuid": "cb40dd30_edbeebd2",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "b128ce45d149469c939b6965aadfb76a6ca772ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d59550_0ac8db21",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 38
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:02:27Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "0ae688b3_029b44e7",
       "range": {
         "startLine": 24,
         "startChar": 8,

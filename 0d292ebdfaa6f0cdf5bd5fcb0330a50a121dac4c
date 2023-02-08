@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5526537_c62562ba",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 40
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-08T00:02:27Z",
+      "side": 1,
+      "message": "should this be a select with AND chaining of host_driven_test and platforms/os:android? also see https://bazel.build/docs/configurable-attributes#and-chaining\n\nbecause there are three cases:\n\n* android+host_driven_test -\u003e host_driven_test\n* android+device_driven_test -\u003e device_driven_test (in the future)\n* default -\u003e host-only deviceless test (no tradefed)\n\nany other combination is not valid, right?",
+      "range": {
+        "startLine": 130,
+        "startChar": 13,
+        "endLine": 130,
+        "endChar": 58
+      },
+      "revId": "0d292ebdfaa6f0cdf5bd5fcb0330a50a121dac4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
