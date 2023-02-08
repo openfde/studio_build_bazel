@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000037758357",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2379070?revision\u003d41",
+      "fixSuggestions": [
+        {
+          "fixId": "baa7516f_386e6cb6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/BUILD.bazel",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    match_all \u003d [\n        \"//build/bazel/platforms/os:android\",\n        \":host_driven_test\",\n    ],\n"
+            },
+            {
+              "path": "rules/tradefed/BUILD.bazel",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "    match_all \u003d [\n        \"//build/bazel/platforms/os:linux\",\n        \":host_driven_test\",\n    ],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "845d890e_a626dbdd",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-08T11:51:41Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "6cee0eab325e0eddf0fd4671ac2be6ec37f04207",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
