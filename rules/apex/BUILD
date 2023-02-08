@@ -9,6 +9,8 @@ load(":apex_aab_test.bzl", "apex_aab_test_suite")
 load(":apex_key_test.bzl", "apex_key_test_suite")
 load("@env//:env.bzl", "env")
 
+exports_files(["installer.py.tmpl"])
+
 string_setting(
     name = "apex_name",
     build_setting_default = "",

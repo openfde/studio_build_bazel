@@ -643,8 +643,28 @@ def _apex_rule_impl(ctx):
 
     transitive_apex_deps, transitive_unvalidated_targets_output_file, apex_deps_validation_files = _validate_apex_deps(ctx)
 
+    def _create_apex_installer(ctx, signed_apex):
+        i = ctx.actions.declare_file(ctx.attr.name + "_installer.py")
+        ctx.actions.expand_template(
+            template = ctx.file._installer,
+            output = i,
+            substitutions = {
+                "{{{APEX}}}": signed_apex.short_path,
+                "{{{BAZEL_LABEL}}}": str(ctx.label),
+            },
+            is_executable = True,
+        )
+        return i
+
+    apex_installer = _create_apex_installer(ctx, signed_apex)
+    runfiles = ctx.runfiles(files = [signed_apex])
+
     return [
-        DefaultInfo(files = depset([signed_apex])),
+        DefaultInfo(
+            executable = apex_installer,
+            files = depset([signed_apex]),
+            runfiles = runfiles,
+        ),
         ApexInfo(
             signed_output = signed_apex,
             signed_compressed_output = signed_capex,
@@ -766,6 +786,13 @@ _apex = rule(
             default = "//prebuilts/build-tools:linux-x86/bin/merge_zips",
             executable = True,
         ),
+        "_installer": attr.label(
+            doc = "The installer executable script to run adb commands to install an apex.",
+            cfg = "exec",
+            allow_single_file = True,
+            default = "//build/bazel/rules/apex:installer.py.tmpl",
+            executable = True,
+        ),
         "_platform_utils": attr.label(
             default = Label("//build/bazel/platforms:platform_utils"),
         ),
@@ -793,6 +820,7 @@ _apex = rule(
     # when the apex is not compatible with the current target (via target_compatible_with).
     toolchains = [config_common.toolchain_type("//build/bazel/rules/apex:apex_toolchain_type", mandatory = False)],
     fragments = ["platform"],
+    executable = True,
 )
 
 def apex(

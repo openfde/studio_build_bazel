@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+
+"""The apex installer executable."""
+
+import subprocess
+import sys
+import logging
+
+# Setup logging.
+logger = logging.getLogger()
+logger.setLevel(logging.INFO)
+handler = logging.StreamHandler()
+formatter = logging.Formatter('[%(filename)s:%(lineno)s %(asctime)s]: %(message)s')
+handler.setFormatter(formatter)
+logger.addHandler(handler)
+
+# These are expanded by the apex rule.
+APEX_PATH = "{{{APEX}}}"
+BAZEL_LABEL = "{{{BAZEL_LABEL}}}"
+
+def _info(msg):
+    if type(msg) == list:
+        logger.info("".join(msg).strip())
+    else:
+        logger.info(msg)
+
+def _popen(cmd):
+    process = subprocess.Popen(
+        cmd,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        env = None,
+    )
+    output = []
+    while process.stdout.readable():
+        line = process.stdout.readline()
+        if not line:
+            break
+        decoded = line.decode('utf-8')
+        output.append(decoded)
+    return output
+
+def install_apex(path):
+    # TODO(jingwen): use //prebuilts/runtime:adb?
+    return _popen(["adb", "install", path])
+
+def list_staged_sessions():
+    return _popen(["adb", "shell", "pm", "list", "staged-sessions"])
+
+def reboot():
+    return _popen(["adb", "reboot"])
+
+def latest_staging_session(before, after):
+    """Get the status of the latest staged session, before and after installation."""
+    staging_info = []
+    for i in after:
+        if i not in before:
+            staging_info.append(i)
+    return "".join(staging_info).replace("\n", "")
+
+def main():
+    # TODO(jingwen): setup args for logging levels and disabling reboot.
+    # TODO(jingwen): setup error handling.
+    # TODO(jingwen): validate installation success.
+    _info("installing " + BAZEL_LABEL)
+
+    before = list_staged_sessions()
+    _info(install_apex(APEX_PATH))
+    after = list_staged_sessions()
+
+    _info(latest_staging_session(before, after))
+    _info(reboot())
+
+if __name__ == "__main__":
+    main()
