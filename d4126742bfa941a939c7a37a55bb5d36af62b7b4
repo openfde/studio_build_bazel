@@ -22,6 +22,29 @@
       },
       "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd0c90b_7e9f0727",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-02-09T22:04:32Z",
+      "side": 1,
+      "message": "Let\u0027s probably add dex2oat to the exclusions, the tag is \"dexpreopt.dex2oatDependencyTag {BaseDependencyTag:{} LicenseAnnotationToolchainDependencyTag:{}}\"",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 0
+      },
+      "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
