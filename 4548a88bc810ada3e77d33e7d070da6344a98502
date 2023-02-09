@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5797f724_96706060",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2023-02-09T22:54:20Z",
+      "side": 1,
+      "message": "There is a presubmit error on this:\n\nError: file \u0027@soong_injection//apex_toolchain:constants.bzl\u0027 does not contain symbol \u0027apex_available_baseline\u0027\n\nit looks like some changes are missing in this CL.",
+      "range": {
+        "startLine": 18,
+        "startChar": 56,
+        "endLine": 18,
+        "endChar": 79
+      },
+      "revId": "4548a88bc810ada3e77d33e7d070da6344a98502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
