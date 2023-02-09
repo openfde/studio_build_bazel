@@ -22,6 +22,30 @@
       },
       "revId": "4548a88bc810ada3e77d33e7d070da6344a98502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de67ac2a_9ccad704",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-09T23:28:05Z",
+      "side": 1,
+      "message": "I believe this was just because my cl adding that variable had not merged to master yet. I\u0027m retrying presubmit now...",
+      "parentUuid": "5797f724_96706060",
+      "range": {
+        "startLine": 18,
+        "startChar": 56,
+        "endLine": 18,
+        "endChar": 79
+      },
+      "revId": "4548a88bc810ada3e77d33e7d070da6344a98502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
