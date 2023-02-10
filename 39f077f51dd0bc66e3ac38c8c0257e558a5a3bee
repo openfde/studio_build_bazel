@@ -146,6 +146,24 @@
       "parentUuid": "a8fae5d6_fddb7331",
       "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add9d0ee_f937d5f2",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-10T23:05:47Z",
+      "side": 1,
+      "message": "oh I see what\u0027s going here. There\u0027re two validations:\n* apex_available: we need to set anyapex here to skip it from apex_available validation.\n* apex_deps_validation: we need to skip aidl_library in apex_deps_validation to skip it from being checked against allowed_deps.txt",
+      "parentUuid": "ce91d6ad_549e6c8a",
+      "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
