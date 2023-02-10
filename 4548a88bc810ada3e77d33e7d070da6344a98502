@@ -46,6 +46,30 @@
       },
       "revId": "4548a88bc810ada3e77d33e7d070da6344a98502",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c902fcbb_a5c8c281",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-10T01:24:19Z",
+      "side": 1,
+      "message": "Yep, passed presubmit the second time.",
+      "parentUuid": "de67ac2a_9ccad704",
+      "range": {
+        "startLine": 18,
+        "startChar": 56,
+        "endLine": 18,
+        "endChar": 79
+      },
+      "revId": "4548a88bc810ada3e77d33e7d070da6344a98502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
