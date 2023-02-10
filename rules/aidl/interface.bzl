@@ -76,9 +76,6 @@ def _next_version(versions, unstable):
 
     return str(int(versions[-1]) + 1)
 
-def is_config_enabled(config):
-    return config != None and "enabled" in config and config["enabled"] == True
-
 def aidl_interface(
         name,
         deps = None,
@@ -94,6 +91,7 @@ def aidl_interface(
         versions = None,
         versions_with_info = None,
         unstable = False,
+        tags = [],
         # TODO(b/261208761): Support frozen attr
         **kwargs):
     """aidl_interface creates a versioned aidl_libraries and language-specific *_aidl_libraries
@@ -131,6 +129,9 @@ def aidl_interface(
     if flags != None:
         aidl_flags.extend(flags)
 
+    def is_config_enabled(config):
+        return config != None and config.get("enabled", False) == True
+
     enabled_backend_configs = {}
     if is_config_enabled(java_config):
         enabled_backend_configs[JAVA] = java_config
@@ -138,6 +139,16 @@ def aidl_interface(
         enabled_backend_configs[CPP] = cpp_config
     if is_config_enabled(ndk_config):
         enabled_backend_configs[NDK] = ndk_config
+
+    def verify_config_valid(config):
+        if config != None:
+            for key in config:
+                if key not in ["enabled", "min_sdk_version", "tags"]:
+                    fail("unknown property in aidl configuration: " + str(key))
+
+    verify_config_valid(java_config)
+    verify_config_valid(cpp_config)
+    verify_config_valid(ndk_config)
 
     if stability != None:
         if unstable == True:
@@ -172,6 +183,7 @@ def aidl_interface(
                 deps = version_with_info.get("deps"),
                 aidl_flags = aidl_flags,
                 backend_configs = enabled_backend_configs,
+                tags = tags,
                 **kwargs
             )
         if len(versions_with_info) > 0:
@@ -191,6 +203,7 @@ def aidl_interface(
                 deps = deps,
                 aidl_flags = aidl_flags,
                 backend_configs = enabled_backend_configs,
+                tags = tags,
                 **kwargs
             )
         if len(versions) > 0:
@@ -214,10 +227,20 @@ def aidl_interface(
             deps = deps,
             aidl_flags = aidl_flags,
             backend_configs = enabled_backend_configs,
+            tags = tags,
             **kwargs
         )
 
-def create_aidl_binding_for_backends(name, version = None, srcs = None, strip_import_prefix = "", deps = None, aidl_flags = [], backend_configs = {}, **kwargs):
+def create_aidl_binding_for_backends(
+        name,
+        version = None,
+        srcs = None,
+        strip_import_prefix = "",
+        deps = None,
+        aidl_flags = [],
+        backend_configs = {},
+        tags = [],
+        **kwargs):
     """
     Create aidl_library target and corrending <backend>_aidl_library target for a given version
 
@@ -251,6 +274,8 @@ def create_aidl_binding_for_backends(name, version = None, srcs = None, strip_im
         strip_import_prefix = strip_import_prefix,
         srcs = srcs,
         flags = aidl_flags,
+        # The language-specific backends will set more appropriate apex_available values.
+        tags = tags + ["apex_available=//apex_available:anyapex"],
         **kwargs
     )
 
@@ -264,7 +289,8 @@ def create_aidl_binding_for_backends(name, version = None, srcs = None, strip_im
             java_aidl_library(
                 name = aidl_library_name + "-java",
                 deps = [":" + aidl_library_name],
-                # TODO(b/249276008): Pass aidl_flags_for_backend to java_aidl_library
+                tags = tags + config.get("tags", []),
+                # TODO(b/249276008): Pass min_sdk_version to java_aidl_library
                 **kwargs
             )
         elif lang == CPP or lang == NDK:
@@ -294,6 +320,7 @@ def create_aidl_binding_for_backends(name, version = None, srcs = None, strip_im
                 dynamic_deps = dynamic_deps,
                 lang = lang,
                 min_sdk_version = min_sdk_version,
+                tags = tags + config.get("tags", []),
                 **kwargs
             )
 
@@ -311,6 +338,7 @@ def _cc_aidl_libraries(
         dynamic_deps = [],
         lang = None,
         min_sdk_version = "",
+        tags = [],
         **kwargs):
     """
     Generate AIDL stub code for cpp or ndk backend and wrap it in cc libraries (both shared and static variant)
@@ -336,6 +364,7 @@ def _cc_aidl_libraries(
         deps = [aidl_library],
         lang = lang,
         min_sdk_version = min_sdk_version,
+        tags = tags,
         **kwargs
     )
 
@@ -358,6 +387,7 @@ def _cc_aidl_libraries(
         tidy = True,
         tidy_checks_as_errors = tidy_checks_as_errors,
         tidy_gen_header_filter = True,
+        tags = tags,
     )
 
     cc_library_shared(
