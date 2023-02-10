@@ -128,6 +128,24 @@
       "parentUuid": "ff633692_b54f99a6",
       "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce91d6ad_549e6c8a",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-10T22:57:24Z",
+      "side": 1,
+      "message": "actually, if we remove it, it starts requiring aidl_libraries to appear in allowed_deps.txt, which they currently don\u0027t: https://cs.android.com/android/platform/superproject/+/master:packages/modules/common/build/allowed_deps.txt?q\u003df:allowed_deps.txt\u0026ss\u003dandroid\n\n`//build/bazel/rules/apex:apex_deps_validation_test` tests for that.",
+      "parentUuid": "a8fae5d6_fddb7331",
+      "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
