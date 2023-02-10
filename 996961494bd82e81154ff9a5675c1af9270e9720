@@ -33,6 +33,29 @@
       "message": "delmerico: to double check that TIDY_EXTERNAL_VENDOR\u003d1 WITH_TIDY\u003d1 m com.android.adbd --bazel-mode-staging works properly",
       "revId": "996961494bd82e81154ff9a5675c1af9270e9720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901d9774_b760dfc2",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-02-10T23:12:28Z",
+      "side": 1,
+      "message": "nit, the variable and function naming are a bit confusing: tidy_for_external is not really external specific right? it is more like if the current package is allowed for tidy; also the double negative can be avoided.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 90
+      },
+      "revId": "996961494bd82e81154ff9a5675c1af9270e9720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
