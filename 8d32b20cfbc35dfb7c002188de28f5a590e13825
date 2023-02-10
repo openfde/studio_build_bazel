@@ -16,6 +16,24 @@
       "message": "Is this validation all the attribute is doing, or should there be some other logic associated with it?",
       "revId": "8d32b20cfbc35dfb7c002188de28f5a590e13825",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c2adc8_f955e266",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-10T22:00:14Z",
+      "side": 1,
+      "message": "There\u0027re definitely more validations relying on `frozen` attribute.\n\n* b/261208761#comment2 This validation requires the presence of `owner` attribute. None of the generated aidl_interface sets `owner` attribute yet so we don\u0027t need to care about it for now.\n* b/265180304 I\u0027m working on implementation [the validations](https://cs.android.com/android/platform/system/tools/aidl/+/master:build/aidl_interface.go;l\u003d648;drc\u003dbf327b07e2a98a741c6522837d90182e3bf28fa2) on `deps` of `aidl_interface` which also relies on `frozen` attr.\n* delmerico@ is working to add `aidl_api` implicit module that do some validations which depends on `frozen` attr as well.",
+      "parentUuid": "f85abf17_0b2704d1",
+      "revId": "8d32b20cfbc35dfb7c002188de28f5a590e13825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
