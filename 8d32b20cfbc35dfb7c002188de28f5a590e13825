@@ -34,6 +34,24 @@
       "parentUuid": "f85abf17_0b2704d1",
       "revId": "8d32b20cfbc35dfb7c002188de28f5a590e13825",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ce6bf1_ead6f244",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-10T22:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8c2adc8_f955e266",
+      "revId": "8d32b20cfbc35dfb7c002188de28f5a590e13825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
