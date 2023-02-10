@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85abf17_0b2704d1",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-02-10T19:24:18Z",
+      "side": 1,
+      "message": "Is this validation all the attribute is doing, or should there be some other logic associated with it?",
+      "revId": "8d32b20cfbc35dfb7c002188de28f5a590e13825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
