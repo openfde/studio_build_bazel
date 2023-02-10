@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2871b1f8_b3641003",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-10T19:12:34Z",
+      "side": 1,
+      "message": "To make it easier for developers to write aidl rules. Right now, they can put whatever properties they like into the backend dictionary and this rule will silently ignore them. The surfaces nonsense starlark as an error.",
+      "parentUuid": "d066ddab_234ca92e",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 35
+      },
+      "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff633692_b54f99a6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-10T19:01:28Z",
       "side": 1,
       "message": "We excluded [`aidl_library`](https://cs.android.com/android/platform/build/bazel/+/master:rules/apex/apex_deps_validation.bzl;l\u003d51;drc\u003d22d14e01b191cafaa12dd24e09de5b814d00946f) from `apex_deps_validation` so that we don\u0027t need `anyapex` here. However, this allows `aidl_library` to be included in apex when it might not be (i.e. not created by `aidl_interface` for example).\n\nNow that we have this change, we should try removing `aidl_library` from [here](https://cs.android.com/android/platform/build/bazel/+/master:rules/apex/apex_deps_validation.bzl;l\u003d51;drc\u003d22d14e01b191cafaa12dd24e09de5b814d00946f).",
+      "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fae5d6_fddb7331",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-10T19:12:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff633692_b54f99a6",
       "revId": "39f077f51dd0bc66e3ac38c8c0257e558a5a3bee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

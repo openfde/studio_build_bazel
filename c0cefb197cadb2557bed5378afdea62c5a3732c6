@@ -22,6 +22,30 @@
       },
       "revId": "c0cefb197cadb2557bed5378afdea62c5a3732c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facebc5e_085a8abd",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-10T19:12:34Z",
+      "side": 0,
+      "message": "Oops, that was just a typo. Thanks for catching.",
+      "parentUuid": "3f430f69_f2c0e311",
+      "range": {
+        "startLine": 296,
+        "startChar": 16,
+        "endLine": 296,
+        "endChar": 50
+      },
+      "revId": "c0cefb197cadb2557bed5378afdea62c5a3732c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
