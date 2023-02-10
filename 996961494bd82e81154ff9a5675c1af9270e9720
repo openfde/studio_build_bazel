@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "996961494bd82e81154ff9a5675c1af9270e9720",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfe638c_df698094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-02-10T22:22:12Z",
+      "side": 1,
+      "message": "delmerico: to double check that TIDY_EXTERNAL_VENDOR\u003d1 WITH_TIDY\u003d1 m com.android.adbd --bazel-mode-staging works properly",
+      "revId": "996961494bd82e81154ff9a5675c1af9270e9720",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
