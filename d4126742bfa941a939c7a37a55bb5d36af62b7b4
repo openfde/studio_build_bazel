@@ -45,6 +45,54 @@
       },
       "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efa4a3c_0b074dee",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-02-13T22:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd0c90b_7e9f0727",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 0
+      },
+      "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc71838a_a740bafb",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-02-13T22:53:28Z",
+      "side": 1,
+      "message": "yeah, I was torn on whether to make this flag based -- I changed it be hidden behind a flag so we don\u0027t lose too much by default but can still get this.",
+      "parentUuid": "6d874552_7ccb16db",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 0
+      },
+      "revId": "d4126742bfa941a939c7a37a55bb5d36af62b7b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
