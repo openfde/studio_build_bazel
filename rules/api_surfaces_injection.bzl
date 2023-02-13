@@ -17,6 +17,18 @@ limitations under the License.
 def _impl(rctx):
     rctx.file("WORKSPACE", "")
     rctx.file("BUILD.bazel", "")
+    build_dir = str(rctx.path(Label("//:BUILD")).dirname.dirname)
+    api_surfaces_dir = build_dir + "/api_surfaces"
+    api_surfaces = [
+        "publicapi",
+        "systemapi",
+        "system-serverapi",
+        "module-libapi",
+        "testapi",
+    ]  # TODO: Add CorePlatformApi, CoreApi, IntraCoreApi
+    for api_surface in api_surfaces:
+        # Create symlinks to out/api_surfaces in the external repository
+        rctx.symlink(api_surfaces_dir + "/" + api_surface, api_surface)
 
 api_surfaces_repository = repository_rule(
     implementation = _impl,
