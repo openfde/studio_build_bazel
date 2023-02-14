@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000038246549",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2353982?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "6b5b6b6b_c73d7fbe",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/hidl_library.bzl",
+              "range": {
+                "startLine": 106,
+                "startChar": 0,
+                "endLine": 108,
+                "endChar": 0
+              },
+              "replacement": "            #            \"//frameworks/base:hwbinder.stubs\",\n            #            \"//prebuilts/sdk:public_current_android_sdk_java_import\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ef85d0c3_fa383502",
+        "filename": "rules/java/hidl_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-14T19:08:51Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/hidl_library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "82ad25b4322d1e707f95b01b13b5ce8b5cceaaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000038246549",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2353982?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "a99d75cb_6def4e8e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/java_constants_hidl_library.bzl",
+              "range": {
+                "startLine": 80,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 0
+              },
+              "replacement": "        deps \u003d java_constants_deps,\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7a6b3983_33354b5e",
+        "filename": "rules/java/java_constants_hidl_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-14T19:08:51Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/java_constants_hidl_library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "82ad25b4322d1e707f95b01b13b5ce8b5cceaaae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
