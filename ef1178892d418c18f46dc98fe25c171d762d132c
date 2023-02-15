@@ -34,6 +34,24 @@
       "parentUuid": "b813935e_b86f2359",
       "revId": "ef1178892d418c18f46dc98fe25c171d762d132c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50ae606_607c1545",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-15T18:47:21Z",
+      "side": 1,
+      "message": "\"allowlisting specifically .. for these CUJs\" - nope I am not changing the allowlists at all; I am only mentioning what is allowlisted and what is not allowlisted in our pre-existing configuration.\n\nFuture changes in the allowlists will affect the tests but that is expected.\n\nAlso some of these tests admittedly lean more towards correctness than perf measurements - I am looking forward to propose a split in the near future.",
+      "parentUuid": "57d5ec5d_e29b247e",
+      "revId": "ef1178892d418c18f46dc98fe25c171d762d132c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
