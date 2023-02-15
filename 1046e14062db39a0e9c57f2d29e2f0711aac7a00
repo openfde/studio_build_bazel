@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6eee4bb_1e855c57",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-15T15:16:34Z",
+      "side": 1,
+      "message": "earlier we were doing this 2 more time unncessarily.",
+      "revId": "1046e14062db39a0e9c57f2d29e2f0711aac7a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
