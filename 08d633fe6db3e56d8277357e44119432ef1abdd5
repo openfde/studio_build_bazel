@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8625081e_cafeddd6",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-02-15T17:39:03Z",
+      "side": 1,
+      "message": "I assume the incremental_build.py output makes it clear where to find this log?",
+      "revId": "08d633fe6db3e56d8277357e44119432ef1abdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
