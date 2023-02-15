@@ -34,6 +34,23 @@
       "parentUuid": "c4dde6b9_b0a4d4e2",
       "revId": "5f9b81c86288c7bb147b40077fd587b8534cfa7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e70779_415b003a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-15T01:53:03Z",
+      "side": 1,
+      "message": "For future build/bazel changes, please include someone from roboleaf-eng@ for awareness.",
+      "revId": "5f9b81c86288c7bb147b40077fd587b8534cfa7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
