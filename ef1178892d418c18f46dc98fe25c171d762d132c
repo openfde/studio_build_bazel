@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b813935e_b86f2359",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-02-15T17:36:03Z",
+      "side": 1,
+      "message": "What do we gain by allowlisting specificallly build/bazel and bionic for these CUJs? I would expect we see catastrophic build failures already if we did not effectively KeepExistingBuildFile for these two packages (we\u0027d have missing targets)",
+      "revId": "ef1178892d418c18f46dc98fe25c171d762d132c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
