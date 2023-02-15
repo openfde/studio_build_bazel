@@ -16,6 +16,24 @@
       "message": "What do we gain by allowlisting specificallly build/bazel and bionic for these CUJs? I would expect we see catastrophic build failures already if we did not effectively KeepExistingBuildFile for these two packages (we\u0027d have missing targets)",
       "revId": "ef1178892d418c18f46dc98fe25c171d762d132c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d5ec5d_e29b247e",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-15T18:44:33Z",
+      "side": 1,
+      "message": "The cujs don\u0027t delete any existing modules but only adds BUILD files (virtually empty) and only checks that they are merged with the generated BUILD.bazel files",
+      "parentUuid": "b813935e_b86f2359",
+      "revId": "ef1178892d418c18f46dc98fe25c171d762d132c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
