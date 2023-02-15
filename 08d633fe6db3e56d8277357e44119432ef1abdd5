@@ -16,6 +16,24 @@
       "message": "I assume the incremental_build.py output makes it clear where to find this log?",
       "revId": "08d633fe6db3e56d8277357e44119432ef1abdd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4a8976_5381d9c5",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-15T18:41:18Z",
+      "side": 1,
+      "message": "yep.\n\nAlso - I don\u0027t see a lot of value in this script and want to actually kill it eventually.\nE.g. two things it does:\n1. chooses a product based on vendor/google/build presense - incremental_build.py has a fixed one.\n2. cycle through build modes\n\nBoth of these can be easily implemented in incremental_build.py itself.",
+      "parentUuid": "8625081e_cafeddd6",
+      "revId": "08d633fe6db3e56d8277357e44119432ef1abdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
