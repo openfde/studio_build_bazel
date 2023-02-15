@@ -14,6 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load(":merged_txts_test.bzl", "merged_txts_test_suite")
 load(":sdk_library_test.bzl", "java_sdk_library_test_suite")
 
+merged_txts_test_suite(name = "merged_txts_tests")
 java_sdk_library_test_suite(name = "java_sdk_library_tests")
