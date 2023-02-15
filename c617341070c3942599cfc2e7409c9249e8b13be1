@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000038363747",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2439112?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "904d3f58_1113738c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/merged_txts.bzl",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/java/merged_txts.bzl",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/java/merged_txts.bzl",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 50,
+                "endChar": 0
+              },
+              "replacement": "        arguments \u003d [args],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6510e759_d2c56376",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-15T21:15:43Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/merged_txts.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c617341070c3942599cfc2e7409c9249e8b13be1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
