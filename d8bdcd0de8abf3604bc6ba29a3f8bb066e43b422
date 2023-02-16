@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000038423526",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2439112?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "05c5def2_0de7b9ed",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/BUILD",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5a0b0a90_9ce71f38",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-02-16T06:51:54Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "d8bdcd0de8abf3604bc6ba29a3f8bb066e43b422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
