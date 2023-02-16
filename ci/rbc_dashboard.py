@@ -243,6 +243,13 @@ async def test_one_product(product: Product, dirs: Directories) -> ProductResult
   if not product_success:
     shutil.copy2(os.path.join(dirs.out_product, 'build.log'),
                  f'{product_dashboard_folder}/product/build.log')
+    add_message = False
+    with open(f'{product_dashboard_folder}/product/build.log', 'r') as f:
+      if '/out/rbc/' in f.read():
+        add_message = True
+    if add_message:
+      with open(f'{product_dashboard_folder}/product/build.log', 'a') as f:
+        f.write(f'\nPaths involving out/rbc are actually under {dirs.out_product}\n')
 
   files = [f'build-{product.product}.ninja', f'build-{product.product}-package.ninja', 'soong/build.ninja']
   product_files = [(os.path.join(dirs.out_baseline, x), os.path.join(dirs.out_product, x)) for x in files]
@@ -286,6 +293,13 @@ async def test_one_product_quick(product: Product, dirs: Directories) -> Product
   if not product_success:
     shutil.copy2(os.path.join(dirs.out_product, 'build.log'),
                  f'{product_dashboard_folder}/product/build.log')
+    add_message = False
+    with open(f'{product_dashboard_folder}/product/build.log', 'r') as f:
+      if '/out/rbc/' in f.read():
+        add_message = True
+    if add_message:
+      with open(f'{product_dashboard_folder}/product/build.log', 'a') as f:
+        f.write(f'\nPaths involving out/rbc are actually under {dirs.out_product}\n')
 
   files = ['rbc_variable_dump.txt']
   product_files = [(os.path.join(dirs.out_baseline, x), os.path.join(dirs.out_product, x)) for x in files]
@@ -371,6 +385,7 @@ async def main():
       ], folder))
     for success in await asyncio.gather(*commands):
       if not success:
+        dump_files_to_stderr(os.path.join(folder, 'build.log'))
         sys.exit('Failed to setup output directories')
 
   with open(os.path.join(dirs.results, 'index.html'), 'w') as f:
