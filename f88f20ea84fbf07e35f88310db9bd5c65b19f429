@@ -34,6 +34,24 @@
       "parentUuid": "f39e8c3f_d77575e4",
       "revId": "f88f20ea84fbf07e35f88310db9bd5c65b19f429",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c57f5b_1490b04d",
+        "filename": "ci/rbc_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-02-16T18:25:36Z",
+      "side": 1,
+      "message": "Thanks for the context, I agree given that.",
+      "parentUuid": "df7ef56f_7e8989eb",
+      "revId": "f88f20ea84fbf07e35f88310db9bd5c65b19f429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
