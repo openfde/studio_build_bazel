@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba01258_48b4bcb7",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-16T19:27:08Z",
+      "side": 1,
+      "message": "Could you handle that in this cl?\n\nAn idea: Make a new build setting type, like `string_setting_from_product_config`, that has a dependency on `//build/bazel/product_config:product_vars`. Then in that build setting\u0027s impl function, you could replace a default sentinel value with the value from the product config.",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5509683_de1cc14d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-16T19:27:08Z",
+      "side": 1,
+      "message": "Unfinished",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23de7d90_3c8035d3",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-16T19:27:08Z",
+      "side": 1,
+      "message": "So `override_min_sdk_version` only accepts letters/codenames? At least document that because it seems like confusing behavior that one argument must be a number and the other must not be.",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ba4706_36eb748d",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-16T19:27:08Z",
+      "side": 1,
+      "message": "I presume that bazel won\u0027t let you read `//build/bazel/product_config:product_vars` here even if it was an attribute of the apex rule? If so the build setting wouldn\u0027t be necessary.",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
