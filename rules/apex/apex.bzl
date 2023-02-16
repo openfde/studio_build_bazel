@@ -41,6 +41,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
 
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
@@ -80,6 +81,8 @@ def _create_file_mapping(ctx):
 
     if platforms.get_target_bitness(ctx.attr._platform_utils) == 64:
         _add_lib_files("lib64", ctx.attr.native_shared_libs_64)
+
+        # TODO(b/269577299): Make this read from //build/bazel/product_config:product_vars instead.
         if product_vars["DeviceSecondaryArch"] != "":
             _add_lib_files("lib", ctx.attr.native_shared_libs_32)
     else:
@@ -389,6 +392,14 @@ def _run_apexer(ctx, apex_toolchain):
     min_sdk_version = ctx.attr.min_sdk_version
     if min_sdk_version == "current":
         min_sdk_version = "10000"
+
+    # TODO(b/269577299): Make this read from //build/bazel/product_config:product_vars instead.
+    override_min_sdk_version = product_vars["ApexGlobalMinSdkVersionOverride"]
+    override_api_level = api_levels[override_min_sdk_version]
+
+    # Only override version numbers upwards.
+    if int(override_api_level) > int(min_sdk_version):
+        min_sdk_version = override_api_level
 
     # TODO(b/243393960): Support API fingerprinting for APEXes for pre-release SDKs.
     args.add_all(["--min_sdk_version", min_sdk_version])
@@ -701,7 +712,13 @@ _apex = rule(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
         ),
-        "min_sdk_version": attr.string(default = "current"),
+        "min_sdk_version": attr.string(
+            default = "current",
+            doc = """The minimum SDK version that this APEX must support at minimum. This is usually set to
+the SDK version that the APEX was first introduced.
+
+When not set, defaults to 10000 (or "current").""",
+        ),
         "updatable": attr.bool(default = True),
         "installable": attr.bool(default = True),
         "compressible": attr.bool(default = False),
