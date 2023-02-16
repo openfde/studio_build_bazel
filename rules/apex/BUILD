@@ -3,6 +3,7 @@ load("//build/bazel/flags:common.bzl", "is_env_true")
 load("//build/bazel/product_variables:constants.bzl", "constants")
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
 load(":apex_test.bzl", "apex_test_suite")
 load(":apex_aab_test.bzl", "apex_aab_test_suite")
@@ -24,6 +25,13 @@ string_setting(
 string_setting(
     name = "override_apex_manifest_default_version",
     build_setting_default = env.get("OVERRIDE_APEX_MANIFEST_DEFAULT_VERSION", ""),
+    visibility = ["//visibility:public"],
+)
+
+string_setting(
+    name = "apex_global_min_sdk_version_override",
+    # TODO(b/269577299): Make this read from //build/bazel/product_config:product_vars instead.
+    build_setting_default = product_vars["ApexGlobalMinSdkVersionOverride"],
     visibility = ["//visibility:public"],
 )
 
