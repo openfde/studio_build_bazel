@@ -16,6 +16,24 @@
       "message": "Not blocking this CL, but I wonder if we\u0027re getting enough copy/paste between a lot of the code in `test_one_product()` and `test_one_product_quick()` to justify some helper functions to reduce the copy/paste.  In this case, for example, we would have only needed to address this in one (helper) function instead of in two separate places.",
       "revId": "0f29380f1a70e6aa264aaa98ac85846efe06ea5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c300e411_90a92c80",
+        "filename": "ci/rbc_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-16T21:29:55Z",
+      "side": 1,
+      "message": "yeah fair. I don\u0027t really develop this script much anymore though.",
+      "parentUuid": "b97a96f2_bb5aa448",
+      "revId": "0f29380f1a70e6aa264aaa98ac85846efe06ea5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
