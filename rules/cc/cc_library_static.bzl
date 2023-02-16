@@ -34,7 +34,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
-load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
+load("//build/bazel/rules/common:api.bzl", api_levels = "api_levels_with_previews")
 
 CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
