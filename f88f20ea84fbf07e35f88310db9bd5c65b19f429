@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39e8c3f_d77575e4",
+        "filename": "ci/rbc_dashboard.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-02-16T18:16:13Z",
+      "side": 1,
+      "message": "How much work is it to see if there\u0027s a string match for \".repo/\" in the exception, to confirm this most likely scenario, but then still bring the error message if it\u0027s something else?\n\nI don\u0027t have strong feelings on this, and don\u0027t know the work involved.  But if it\u0027s trivial, it might help us with some obscure failure in the future?",
+      "revId": "f88f20ea84fbf07e35f88310db9bd5c65b19f429",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
