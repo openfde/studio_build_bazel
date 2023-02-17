@@ -24,6 +24,8 @@ from typing import Callable
 
 from typing.io import TextIO
 
+import util
+
 NA = "   --:--"
 
 
@@ -152,6 +154,7 @@ def pretty(filename: str, include_rebuilds: bool):
 if __name__ == "__main__":
   p = argparse.ArgumentParser()
   p.add_argument('--include-rebuilds', default=False, action='store_true')
-  p.add_argument('summary_file')
+  p.add_argument('summary_file', nargs='?')
   options = p.parse_args()
-  pretty(options.summary_file, options.include_rebuilds)
+  pretty(options.summary_file or util.get_default_log_dir().joinpath(
+    util.SUMMARY_CSV), options.include_rebuilds)
