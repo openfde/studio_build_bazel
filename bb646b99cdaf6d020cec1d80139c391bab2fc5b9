@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70aa5655_d6144724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-02-17T20:13:26Z",
+      "side": 1,
+      "message": "LGTM; though ¿did you mean to check in a new, empty `BUILD.bazel` file?",
+      "revId": "bb646b99cdaf6d020cec1d80139c391bab2fc5b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
