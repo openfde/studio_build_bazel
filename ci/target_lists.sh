@@ -33,6 +33,7 @@ BUILD_TARGETS_LIST=(
   # TODO(b/266459895): remove these after re-enabling libunwindstack
   -//bionic/libc/malloc_debug:libc_malloc_debug
   -//bionic/libfdtrack:libfdtrack
+  -//frameworks/av:av-types-aidl-java
   -//frameworks/av/services/mediacodec:mediaswcodec
   -//frameworks/av/media/codec2/hidl/1.0/utils:libcodec2_hidl@1.0
   -//frameworks/native/opengl/libs:libEGL
