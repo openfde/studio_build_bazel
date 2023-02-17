@@ -16,6 +16,24 @@
       "message": "LGTM; though ¿did you mean to check in a new, empty `BUILD.bazel` file?",
       "revId": "bb646b99cdaf6d020cec1d80139c391bab2fc5b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b668cc3_e853c37f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-02-17T20:56:33Z",
+      "side": 1,
+      "message": "Yes, otherwise bazel can\u0027t find the .bzl files in the directory",
+      "parentUuid": "70aa5655_d6144724",
+      "revId": "bb646b99cdaf6d020cec1d80139c391bab2fc5b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
