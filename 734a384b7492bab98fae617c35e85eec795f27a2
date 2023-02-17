@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9cdeb9_bf8f49cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-02-17T22:43:48Z",
+      "side": 1,
+      "message": "Thanks for the fix. The [analysis tests for afdo](https://cs.android.com/android/platform/build/bazel/+/master:rules/cc/cc_library_shared_test.bzl;l\u003d459-618;drc\u003de1bba57de095fee46196ecc7931dfa050fbd8994) tests passing show that this is the right fix.\n\nI also verified the changes locally to make sure the afdo profiles are propagated correctly in real targets.",
+      "revId": "734a384b7492bab98fae617c35e85eec795f27a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
