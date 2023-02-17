@@ -16,7 +16,7 @@ limitations under the License.
 
 FDO_PROFILE_ATTR = "fdo_profile"
 
-def _fdo_profile_transition_impl(setting, attr):
+def fdo_profile_transition_impl(setting, attr):
     # https://github.com/bazelbuild/bazel/blob/8a53b0e51506d825d276ea7c9480190bd2287009/src/main/java/com/google/devtools/build/lib/rules/cpp/FdoHelper.java#L170
     # Coverage mode is not compatible with FDO optimization in Bazel cc rules
     # If both collect_code_coverage is set, disable fdo optimization
@@ -32,7 +32,7 @@ def _fdo_profile_transition_impl(setting, attr):
 # This transition reads the fdo_profile attribute of a rule and set the value
 # to //command_line_option:fdo_profile"
 fdo_profile_transition = transition(
-    implementation = _fdo_profile_transition_impl,
+    implementation = fdo_profile_transition_impl,
     inputs = [
         "//command_line_option:collect_code_coverage",
     ],
