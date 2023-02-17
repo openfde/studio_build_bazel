@@ -20,6 +20,7 @@ load(":cc_hidl_library_test.bzl", "cc_hidl_library_test_suite")
 load(":cc_library_common_test.bzl", "cc_library_common_test_suites")
 load(":cc_library_shared_test.bzl", "cc_library_shared_test_suite")
 load(":cc_library_static_test.bzl", "cc_library_static_test_suite")
+load(":cc_lto_transitions_test.bzl", "cc_lto_transition_test_suite")
 load(":cc_object_test.bzl", "cc_object_test_suite")
 load(":cc_proto_test.bzl", "cc_proto_test_suite")
 load(":cc_sysprop_library_test.bzl", "cc_gen_sysprop_test_suite")
@@ -66,6 +67,8 @@ cc_library_common_test_suites("cc_library_common_tests")
 cc_library_shared_test_suite(name = "cc_library_shared_tests")
 
 cc_library_static_test_suite(name = "cc_library_static_tests")
+
+cc_lto_transition_test_suite(name = "cc_lto_transition_tests")
 
 cc_gen_sysprop_test_suite(name = "cc_gen_sysprop_tests")
 
