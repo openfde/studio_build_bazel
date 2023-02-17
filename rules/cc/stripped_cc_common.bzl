@@ -17,6 +17,7 @@ limitations under the License.
 """A macro to handle shared library stripping."""
 
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+load(":cc_lto_transitions.bzl", "lto_deps_transition")
 load(":cc_library_common.bzl", "CcAndroidMkInfo")
 load(":clang_tidy.bzl", "collect_deps_clang_tidy_info")
 
@@ -210,7 +211,12 @@ def _stripped_binary_impl(ctx):
 
 _rule_attrs = dict(
     common_strip_attrs,
-    src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
+    src = attr.label(
+        mandatory = True,
+        allow_single_file = True,
+        providers = [CcInfo],
+        cfg = lto_deps_transition,
+    ),
     runtime_deps = attr.label_list(
         providers = [CcInfo],
         doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
@@ -222,7 +228,11 @@ _rule_attrs = dict(
     unstripped = attr.label(
         mandatory = True,
         allow_single_file = True,
+        cfg = lto_deps_transition,
         doc = "Unstripped binary to be returned by ",
+    ),
+    _allowlist_function_transition = attr.label(
+        default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
     ),
 )
 

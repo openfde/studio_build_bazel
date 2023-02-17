@@ -15,6 +15,11 @@ limitations under the License.
 """
 
 load(
+    ":cc_composed_transitions.bzl",
+    "cc_lto_and_fdo_profile_incoming_transition",
+    "cc_lto_and_fdo_profile_outgoing_transition",
+)
+load(
     ":cc_library_common.bzl",
     "CcAndroidMkInfo",
     "add_lists_defaulting_to_none",
@@ -472,21 +477,32 @@ def _cc_library_shared_proxy_impl(ctx):
 _cc_library_shared_proxy = rule(
     implementation = _cc_library_shared_proxy_impl,
     # Incoming transition to override outgoing transition from rdep
-    cfg = fdo_profile_transition,
+    cfg = cc_lto_and_fdo_profile_incoming_transition,
     attrs = {
         FDO_PROFILE_ATTR: attr.label(),
-        "shared": attr.label(mandatory = True, providers = [CcSharedLibraryInfo], cfg = fdo_profile_transition),
-        "shared_debuginfo": attr.label(mandatory = True, cfg = fdo_profile_transition),
+        "shared": attr.label(
+            mandatory = True,
+            providers = [CcSharedLibraryInfo],
+            cfg = cc_lto_and_fdo_profile_outgoing_transition,
+        ),
+        "shared_debuginfo": attr.label(
+            mandatory = True,
+            cfg = cc_lto_and_fdo_profile_outgoing_transition,
+        ),
         # "deps" should be a single element: the root target of the shared library.
         # See _cc_library_shared_proxy_impl comment for explanation.
-        "deps": attr.label_list(mandatory = True, providers = [CcInfo], cfg = fdo_profile_transition),
+        "deps": attr.label_list(
+            mandatory = True,
+            providers = [CcInfo],
+            cfg = cc_lto_and_fdo_profile_outgoing_transition,
+        ),
         "output_file": attr.output(mandatory = True),
         "table_of_contents": attr.label(
             mandatory = True,
             # TODO(b/217908237): reenable allow_single_file
             # allow_single_file = True,
             providers = [CcTocInfo],
-            cfg = fdo_profile_transition,
+            cfg = cc_lto_and_fdo_profile_outgoing_transition,
         ),
         "has_stubs": attr.bool(default = False),
         # fdo_profile does not get propagated to runtime_deps.
