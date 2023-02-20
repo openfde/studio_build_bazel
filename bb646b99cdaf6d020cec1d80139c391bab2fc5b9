@@ -34,6 +34,23 @@
       "parentUuid": "70aa5655_d6144724",
       "revId": "bb646b99cdaf6d020cec1d80139c391bab2fc5b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a216cd_f2ec3e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-20T08:55:24Z",
+      "side": 1,
+      "message": "Adding Cole for product config review.",
+      "revId": "bb646b99cdaf6d020cec1d80139c391bab2fc5b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
