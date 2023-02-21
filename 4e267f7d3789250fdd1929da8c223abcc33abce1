@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5d9edd7_0bcb26cf",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "My bad. Done.",
+      "parentUuid": "5128a41d_929510be",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8365e6b4_9455a412",
         "filename": "rules/java/merged_txts.bzl",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-21T18:53:49Z",
       "side": 1,
       "message": "it looks like we\u0027re missing a number of args: https://cs.android.com/android/platform/superproject/+/master:frameworks/base/api/api.go;l\u003d121-122;drc\u003da934428b53e0414a8a158f752364d4ccd69284c9",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b21394_9b1b15ff",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "8365e6b4_9455a412",
       "range": {
         "startLine": 36,
         "startChar": 28,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8110895b_790554c9",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "fdafae47_4e23e214",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc96f776_bad6030f",
         "filename": "rules/java/merged_txts.bzl",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-21T18:53:49Z",
       "side": 1,
       "message": "should this be required to be non-empty as well?",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9961c01d_6d21db38",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "fc96f776_bad6030f",
       "range": {
         "startLine": 59,
         "startChar": 9,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13eee03d_916ddc1e",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "this attr is no longer used.",
+      "parentUuid": "8775599e_546f6ebb",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfa0bca1_509e62f1",
         "filename": "rules/java/merged_txts_test.bzl",
         "patchSetId": 5
@@ -129,6 +249,30 @@
       "writtenOn": "2023-02-21T18:53:49Z",
       "side": 1,
       "message": "it\u0027s not clear what this test is verifying? Perhaps rather than verifying the output path, we can verify that the file corresponding with the appropriate scope is used in generating the merged_txt output?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d932f55_23462dd3",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-21T23:36:54Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I have updated the test to verify correct files are used to generate the output.",
+      "parentUuid": "dfa0bca1_509e62f1",
       "range": {
         "startLine": 44,
         "startChar": 4,
