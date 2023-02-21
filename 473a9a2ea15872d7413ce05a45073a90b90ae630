@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abcf9852_ff853d91",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-21T15:14:41Z",
+      "side": 1,
+      "message": "I\u0027m going to be OOO for a bit, so if you\u0027re ok with this implementation, let\u0027s submit it (and enable Go module build testing that uses this variable). I\u0027ll look into standardization of product var accessors when I\u0027m back.",
+      "parentUuid": "8257881e_2ba1020f",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5509683_de1cc14d",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 5
