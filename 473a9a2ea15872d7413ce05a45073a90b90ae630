@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8257881e_2ba1020f",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-21T14:36:46Z",
+      "side": 1,
+      "message": "I tried to do this after our discussion. \n\nWhile I can create `string_setting_from_product_config` that sets its value from `//build/bazel/product_config:product_vars`, reading `settings[\"string_setting_from_product_config\"]` in the outgoing apex transition returns the value of `string_setting_from_product_config`\u0027s `build_setting_default`, which can only be set outside of the impl function. If I set `build_setting_default` to `foo`, then the transition would always read `foo`, even if I replaced the impl function to return a different value, like \n\n```\nreturn BuildSettingInfo(value \u003d\n  ctx.attr._android_product_variables[platform_common.TemplateVariableInfo].variables[\"ApexGlobalMinSdkVersionOverride\"])\n```\n\nHowever, reading `string_setting_from_product_config[BuildSettingInfo].value` in the apex impl function returns the expected value.\n\nThis is surprising behavior to me. Not sure if this is WAI with the analysis order of build setting impl, rule impl, and transition impl. I\u0027ll have to look into this more.",
+      "parentUuid": "5ba01258_48b4bcb7",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5509683_de1cc14d",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-16T19:27:08Z",
       "side": 1,
       "message": "Unfinished",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59164b78_0a832890",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 811,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-21T14:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5509683_de1cc14d",
       "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2023-02-16T19:27:08Z",
       "side": 1,
       "message": "I presume that bazel won\u0027t let you read `//build/bazel/product_config:product_vars` here even if it was an attribute of the apex rule? If so the build setting wouldn\u0027t be necessary.",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "921bde50_fbc907c9",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-21T14:36:46Z",
+      "side": 1,
+      "message": "The closest I got to that was making `//build/bazel/product_config:product_vars` as an `_android_product_vars` Label attribute on the apex rule, but reading it with `attr._android_product_vars` in the transition only returns the `Label`, not resolved `Target`. It appears that `attr` is meant to parameterized transitions with labels (and other primitive types), but not Targets or Providers. \n\nThis would be nice, but I think we need to go with another route.\n\nAlso see the other comment re: analysis order of implementation functions.",
+      "parentUuid": "16ba4706_36eb748d",
       "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
