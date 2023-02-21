@@ -90,7 +90,7 @@ function run() {
     build ${bazel_mode:+"$bazel_mode"} -c "${cujs[@]}" -- "${targets[*]}"
   else
     # Clean full build, then a no-change build
-    build ${bazel_mode:+"$bazel_mode"} -c "no change" "no change" -- droid
+    build ${bazel_mode:+"$bazel_mode"} -c "clean" "no change" -- droid
     build ${bazel_mode:+"$bazel_mode"} -c 'create bionic/unreferenced.txt' 'modify Android.bp' -- droid
     build ${bazel_mode:+"$bazel_mode"} -c 'modify bionic/.*/stdio.cpp' -- libc
     build ${bazel_mode:+"$bazel_mode"} -c 'modify .*/adb/daemon/main.cpp' -- adbd
