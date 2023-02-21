@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0dcf0a_8c758c8d",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-02-21T15:10:36Z",
+      "side": 1,
+      "message": "No, it also accepts string-typed numbers. I updated the function and doc to be clearer.",
+      "parentUuid": "23de7d90_3c8035d3",
+      "revId": "473a9a2ea15872d7413ce05a45073a90b90ae630",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ba4706_36eb748d",
