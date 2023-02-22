@@ -196,6 +196,7 @@ cc_aidl_code_gen = rule(
             values = ["cpp", "ndk"],
         ),
         "min_sdk_version": attr.string(),
+        "api_validation": attr.label(),
         "_aidl": attr.label(
             allow_single_file = True,
             executable = True,

@@ -88,7 +88,7 @@ def _is_config_enabled(config):
 
 def aidl_interface(
         name,
-        deps = None,
+        deps = [],
         strip_import_prefix = "",
         srcs = None,
         flags = None,
@@ -169,6 +169,14 @@ def aidl_interface(
     # https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface.go;l=791?q=system%2Ftools%2Faidl%2Fbuild%2Faidl_interface.go
     next_version = None
 
+    # api_validation_deps = []
+    # if deps
+    api_validation_rule(
+        name = name + "_api_validation",
+        enabled_langs = enabled_backend_configs.keys(),
+        deps = [d.rstrip("-V1") + "_api_validation" for d in deps],
+    )
+
     # versions will be deprecated after all migrated to versions_with_info
     if versions_with_info != None and len(versions_with_info) > 0:
         versions = _check_versions([
@@ -185,6 +193,7 @@ def aidl_interface(
                 aidl_flags = aidl_flags,
                 backend_configs = enabled_backend_configs,
                 tags = tags,
+                api_validation = name + "_api_validation",
                 **kwargs
             )
         if len(versions_with_info) > 0:
@@ -206,6 +215,7 @@ def aidl_interface(
                 aidl_flags = aidl_flags,
                 backend_configs = enabled_backend_configs,
                 tags = tags,
+                api_validation = name + "_api_validation",
                 **kwargs
             )
         if len(versions) > 0:
@@ -231,11 +241,13 @@ def aidl_interface(
             aidl_flags = aidl_flags,
             backend_configs = enabled_backend_configs,
             tags = tags,
+            api_validation = name + "_api_validation",
             **kwargs
         )
 
 def create_aidl_binding_for_backends(
         name,
+        api_validation,
         version = None,
         srcs = None,
         strip_import_prefix = "",
@@ -293,6 +305,7 @@ def create_aidl_binding_for_backends(
                 name = aidl_library_name + "-java",
                 deps = [":" + aidl_library_name],
                 tags = tags + config.get("tags", []),
+                api_validation = api_validation,
                 # TODO(b/249276008): Pass min_sdk_version to java_aidl_library
                 **kwargs
             )
@@ -324,6 +337,7 @@ def create_aidl_binding_for_backends(
                 lang = lang,
                 min_sdk_version = min_sdk_version,
                 tags = tags + config.get("tags", []),
+                api_validation = api_validation,
                 **kwargs
             )
 
@@ -336,6 +350,7 @@ def create_aidl_binding_for_backends(
 # or shared lib
 def _cc_aidl_libraries(
         name,
+        api_validation,
         aidl_library = None,
         implementation_deps = [],
         dynamic_deps = [],
@@ -368,6 +383,7 @@ def _cc_aidl_libraries(
         lang = lang,
         min_sdk_version = min_sdk_version,
         tags = tags,
+        api_validation = api_validation,
         **kwargs
     )
 
@@ -401,3 +417,31 @@ def _cc_aidl_libraries(
         name = name + "_bp2build_cc_library_static",
         **shared_arguments_with_kwargs
     )
+
+# TEST
+ApiValidationInfo = provider(
+    "ApiValidationInfo contains info for validating aidl_interface's api",
+    fields = [
+        "enabled_langs",
+    ],
+)
+
+def _api_validation_impl(ctx):
+    for api_validation_info in [d[ApiValidationInfo] for d in ctx.attr.deps]:
+        if ctx.attr.enabled_langs != api_validation_info.enabled_langs:
+            fail("failing lang")
+
+    return [
+        ApiValidationInfo(
+            enabled_langs = ctx.attr.enabled_langs,
+        ),
+    ]
+
+api_validation_rule = rule(
+    implementation = _api_validation_impl,
+    attrs = {
+        "deps": attr.label_list(),
+        "enabled_langs": attr.string_list(),
+    },
+    provides = [ApiValidationInfo],
+)
