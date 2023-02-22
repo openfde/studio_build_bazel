@@ -84,6 +84,7 @@ java_aidl_library = rule(
             providers = [AidlGenInfo],
             aspects = [_java_aidl_gen_aspect],
         ),
+        "versions": attr.string_list(),
     },
     provides = [JavaInfo],
 )
