@@ -18,7 +18,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("//build/bazel/rules/aidl:aidl_interface.bzl", "aidl_interface")
 load("//build/bazel/rules/aidl:aidl_library.bzl", "AidlGenInfo")
-load("//build/bazel/rules/test_common:rules.bzl", "target_under_test_exist_test")
+load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test", "target_under_test_exist_test")
 
 def _ndk_backend_test_impl(ctx):
     env = analysistest.begin(ctx)
@@ -406,6 +406,42 @@ def _test_aidl_interface_sets_flags_to_cc_libraries():
         static_test_name,
     ]
 
+def _test_aidl_interface_langs_disabled():
+    name = "aidl_interface_langs_disabled"
+    test_name = name + "_test"
+
+    aidl_interface(
+        name = name + "_dep",
+        versions_with_info = [
+            {
+                "version": "1",
+            },
+        ],
+        tags = ["manual"],
+    )
+
+    aidl_interface(
+        name = name,
+        versions_with_info = [
+            {
+                "version": "1",
+                "deps": [name + "_dep" + "-V1"],
+            },
+        ],
+        java_config = {
+            "enabled": True,
+        },
+        tags = ["manual"],
+    )
+
+    expect_failure_test(
+        name = test_name,
+        target_under_test = name + "_api_validation",
+        failure_message = "@//build/bazel/rules/aidl:aidl_interface_langs_disabled_dep_api_validation does not enable all langs that are enabled by @//build/bazel/rules/aidl:aidl_interface_langs_disabled_api_validation",
+    )
+
+    return test_name
+
 def aidl_interface_test_suite(name):
     native.test_suite(
         name = name,
@@ -417,6 +453,7 @@ def aidl_interface_test_suite(name):
                 _ndk_config_test(),
                 _next_version_for_unversioned_stable_interface_test(),
                 _next_version_for_versioned_stable_interface_test(),
+                _test_aidl_interface_langs_disabled(),
             ] +
             _test_aidl_interface_generated_header_filter() +
             _test_aidl_interface_passes_flags_to_aidl_libraries() +
