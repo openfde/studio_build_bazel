@@ -53,6 +53,7 @@ _IGNORED_RULE_KINDS = [
     "aidl_library",
     "hidl_library",
     "sysprop_library",
+    "api_validation",
 
     # Build settings, these have no built artifact and thus will not be
     # included in an apex.

@@ -12,7 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_skylib//lib:new_sets.bzl", "sets")
 load("//build/bazel/rules/aidl:aidl_library.bzl", "aidl_library")
+load("//build/bazel/rules/aidl:api_validation.bzl", "api_validation")
 load("//build/bazel/rules/cc:cc_aidl_code_gen.bzl", "cc_aidl_code_gen")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
@@ -25,6 +27,13 @@ NDK = "ndk"
 
 def _hash_file(name, version):
     return "aidl_api/{}/{}/.hash".format(name, version)
+
+def _get_aidl_interface_name_from_versioned_dep(versioned_dep):
+    parts = versioned_dep.split("-V")
+    if len(parts) == 1 or not parts[-1].isdigit():
+        fail("{}'s version is not parsable", versioned_dep)
+
+    return parts[0]
 
 def _check_versions_with_info(versions_with_info):
     for version_with_info in versions_with_info:
@@ -90,7 +99,7 @@ def _is_config_enabled(config):
 
 def aidl_interface(
         name,
-        deps = None,
+        deps = [],
         strip_import_prefix = "",
         srcs = None,
         flags = None,
@@ -98,7 +107,7 @@ def aidl_interface(
         cpp_config = None,
         ndk_config = None,
         stability = None,
-        versions_with_info = None,
+        versions_with_info = [],
         unstable = False,
         tags = [],
         # TODO(b/261208761): Support frozen attr
@@ -127,10 +136,10 @@ def aidl_interface(
 
     # When versions_with_info is set, versions is no-op.
     # TODO(b/244349745): Modify bp2build to skip convert versions if versions_with_info is set
-    if (versions_with_info == None and srcs == None):
+    if (len(versions_with_info) == 0 and srcs == None):
         fail("must specify at least versions_with_info or srcs")
 
-    if versions_with_info == None:
+    if len(versions_with_info) == 0:
         if frozen == True:
             fail("frozen cannot be set without versions_with_info attr being set")
     elif unstable == True:
@@ -167,6 +176,32 @@ def aidl_interface(
     # https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface.go;l=791?q=system%2Ftools%2Faidl%2Fbuild%2Faidl_interface.go
     next_version = None
 
+    hash_files = []
+    api_validation_deps = sets.make([
+        _get_aidl_interface_name_from_versioned_dep(d) + "_api_validation"
+        for d in deps
+    ])
+
+    for version_with_info in versions_with_info:
+        hash_files.append("aidl_api/{}/{}/.hash".format(name, version_with_info["version"]))
+        if version_with_info.get("deps"):
+            for dep in version_with_info["deps"]:
+                sets.insert(
+                    api_validation_deps,
+                    _get_aidl_interface_name_from_versioned_dep(dep) + "_api_validation",
+                )
+
+    api_validation(
+        name = name + "_api_validation",
+        enabled_langs = enabled_backend_configs.keys(),
+        deps = sets.to_list(api_validation_deps),
+        hash_files = hash_files,
+        aidl_files = native.glob(["aidl_api/**/*.aidl"]),
+        tags = tags,
+        **kwargs
+    )
+
+    # versions will be deprecated after all migrated to versions_with_info
     if versions_with_info != None and len(versions_with_info) > 0:
         _check_versions_with_info(versions_with_info)
         next_version = _next_version(versions_with_info, False)
@@ -182,6 +217,7 @@ def aidl_interface(
                 aidl_flags = aidl_flags,
                 backend_configs = enabled_backend_configs,
                 tags = tags,
+                api_validation = name + "_api_validation",
                 **kwargs
             )
 
@@ -207,11 +243,13 @@ def aidl_interface(
             aidl_flags = aidl_flags,
             backend_configs = enabled_backend_configs,
             tags = tags,
+            api_validation = name + "_api_validation",
             **kwargs
         )
 
 def create_aidl_binding_for_backends(
         name,
+        api_validation,
         version = None,
         hash_file = None,
         srcs = None,
@@ -272,6 +310,7 @@ def create_aidl_binding_for_backends(
                 name = aidl_library_name + "-java",
                 deps = [":" + aidl_library_name],
                 tags = tags + config.get("tags", []),
+                api_validation = api_validation,
                 # TODO(b/249276008): Pass min_sdk_version to java_aidl_library
                 **(kwargs | {"target_compatible_with": ["//build/bazel/platforms/os:android"]})
             )
@@ -308,6 +347,7 @@ def create_aidl_binding_for_backends(
                 min_sdk_version = min_sdk_version,
                 tags = tags + config.get("tags", []),
                 cppflags = cppflags,
+                api_validation = api_validation,
                 **kwargs
             )
 
@@ -320,6 +360,7 @@ def create_aidl_binding_for_backends(
 # or shared lib
 def _cc_aidl_libraries(
         name,
+        api_validation,
         aidl_library = None,
         implementation_deps = [],
         dynamic_deps = [],
@@ -353,6 +394,7 @@ def _cc_aidl_libraries(
         lang = lang,
         min_sdk_version = min_sdk_version,
         tags = tags,
+        api_validation = api_validation,
         **kwargs
     )
 
