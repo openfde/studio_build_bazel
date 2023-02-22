@@ -13,7 +13,6 @@
 # limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
-load("//build/bazel/rules:common.bzl", "get_dep_targets", "strip_bp2build_label_suffix")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo")
 load(":apex_available.bzl", "ApexAvailableInfo")
 load(":apex_info.bzl", "ApexInfo")
@@ -53,6 +52,7 @@ _IGNORED_RULE_KINDS = [
     "aidl_library",
     "hidl_library",
     "sysprop_library",
+    "api_validation",
 
     # Build settings, these have no built artifact and thus will not be
     # included in an apex.
@@ -163,19 +163,6 @@ apex_deps_validation_aspect = aspect(
     provides = [ApexDepsInfo],
 )
 
-def _min_sdk_version_string(version):
-    if version.apex_inherit:
-        return "apex_inherit"
-    elif version.min_sdk_version == None:
-        return "(no version)"
-    return version.min_sdk_version
-
-def _apex_dep_to_string(apex_dep_info):
-    return "{name}(minSdkVersion:{min_sdk_version})".format(
-        name = strip_bp2build_label_suffix(apex_dep_info.label.name),
-        min_sdk_version = _min_sdk_version_string(apex_dep_info.min_sdk_version),
-    )
-
 def apex_dep_infos_to_allowlist_strings(apex_dep_infos):
     """apex_dep_infos_to_allowlist_strings converts outputs a string that can be compared against allowed_deps.txt
 
@@ -185,7 +172,7 @@ def apex_dep_infos_to_allowlist_strings(apex_dep_infos):
         a list of strings conforming to the format of allowed_deps.txt
     """
     return [
-        _apex_dep_to_string(d)
+        (d)
         for d in apex_dep_infos
         if not d.is_external
     ]

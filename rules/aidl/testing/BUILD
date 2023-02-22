@@ -29,6 +29,9 @@ test_scope = [
 aidl_interface(
     name = "foo",
     srcs = ["Test.aidl"],
+    java_config = {
+        "enabled": True,
+    },
     tags = ["manual"],
 )
 
