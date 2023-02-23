@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7c9c548_4dcb3be7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-02-23T00:34:29Z",
+      "side": 1,
+      "message": "if you use new_local_repository with build_file\u003d\"external/boringssl/BUILD\" does that still overwrite the BUILD file?\n\nAlternatively, would //external/boringssl:bssl work instead of a repository rule?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "278edcc408413ecf396d8a6dd971147ce7ed87d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
