@@ -16,6 +16,24 @@
       "message": "why not use a default on the summary file here?",
       "revId": "c5a2ce15c0ff22c6480d200775dbbb7fc7b50327",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f776df73_084403c9",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-23T02:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6f3ad4b_74c47052",
+      "revId": "c5a2ce15c0ff22c6480d200775dbbb7fc7b50327",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
