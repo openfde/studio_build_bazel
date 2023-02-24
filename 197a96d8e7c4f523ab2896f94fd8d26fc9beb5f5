@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b27b3f_bdc6e88f",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-02-24T18:37:46Z",
+      "side": 1,
+      "message": "nit: `active_codenames \u003d product_vars.get(\"Platform_version_active_codenames\", [])` and remove the if statement.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "197a96d8e7c4f523ab2896f94fd8d26fc9beb5f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
