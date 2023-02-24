@@ -20,6 +20,7 @@ load(
 )
 load("android_app_certificate.bzl", "android_app_certificate_with_default_cert")
 load("android_app_keystore.bzl", "android_app_keystore")
+load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
 
 def _android_binary_helper(**attrs):
     """ Duplicates the logic in top-level android_binary macro in
@@ -51,6 +52,11 @@ def android_binary(
         name,
         certificate = None,
         certificate_name = None,
+        sdk_version = None,
+        java_version = None,
+        tags = [],
+        target_compatible_with = [],
+        visibility = None,
         **kwargs):
     """ android_binary macro wrapper that handles custom attrs needed in AOSP
        Bazel macro to find and create a keystore to use for debug_signing_keys
@@ -91,8 +97,49 @@ def android_binary(
 
         debug_signing_keys.append(app_keystore_name)
 
-    _android_binary_helper(
+    bin_name = name + "_private"
+    android_binary_sdk_transition(
         name = name,
+        sdk_version = sdk_version,
+        java_version = java_version,
+        deps = bin_name,
+        tags = tags,
+        target_compatible_with = target_compatible_with,
+        visibility = visibility,
+    )
+    _android_binary_helper(
+        name = bin_name,
         debug_signing_keys = debug_signing_keys,
+        target_compatible_with = target_compatible_with,
+        tags = tags + ["manual"],
+        visibility = ["//visibility:private"],
         **kwargs
     )
+
+def _android_binary_sdk_transition_impl(ctx):
+    return [
+        ctx.attr.deps[0][AndroidIdlInfo],
+        ctx.attr.deps[0][InstrumentedFilesInfo],
+        ctx.attr.deps[0][DataBindingV2Info],
+        ctx.attr.deps[0][JavaInfo],
+        ctx.attr.deps[0][AndroidIdeInfo],
+        ctx.attr.deps[0][ApkInfo],
+        ctx.attr.deps[0][AndroidPreDexJarInfo],
+        ctx.attr.deps[0][AndroidFeatureFlagSet],
+        ctx.attr.deps[0][OutputGroupInfo],
+        ctx.attr.deps[0][DefaultInfo],
+    ]
+
+android_binary_sdk_transition = rule(
+    implementation = _android_binary_sdk_transition_impl,
+    attrs = {
+        "deps": attr.label(
+            cfg = sdk_transition,
+        ),
+        "java_version": attr.string(),
+        "sdk_version": attr.string(),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+    },
+)
