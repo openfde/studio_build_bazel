@@ -161,7 +161,14 @@ def _next_version_for_versioned_stable_interface_test():
 
     aidl_interface(
         name = name,
-        versions = ["1", "2"],
+        versions_with_info = [
+            {
+                "version": "1",
+            },
+            {
+                "version": "2",
+            },
+        ],
         srcs = ["Foo.aidl"],
         tags = ["manual"],
     )
