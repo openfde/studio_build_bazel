@@ -22,6 +22,30 @@
       },
       "revId": "278edcc408413ecf396d8a6dd971147ce7ed87d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435d2d51_83673303",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-02-24T02:40:35Z",
+      "side": 1,
+      "message": "Yeah the new_local_repository trick works.\n\nboringSSL is used by grpc and grpc defines it as \"@boringssl//\". Otherwise grpc will just download its own copy which I\u0027m not sure is what we want.",
+      "parentUuid": "f7c9c548_4dcb3be7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "278edcc408413ecf396d8a6dd971147ce7ed87d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
