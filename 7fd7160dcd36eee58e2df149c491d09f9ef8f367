@@ -16,6 +16,23 @@
       "message": "cycle through multiple build types",
       "revId": "7fd7160dcd36eee58e2df149c491d09f9ef8f367",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a72291_0e41902b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-02-24T22:05:50Z",
+      "side": 1,
+      "message": "a bit of a rubber stamp here",
+      "revId": "7fd7160dcd36eee58e2df149c491d09f9ef8f367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
