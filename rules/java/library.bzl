@@ -18,10 +18,65 @@ load(
     "@rules_java//java:defs.bzl",
     _java_library = "java_library",
 )
+load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
 
-def java_library(name = "", srcs = [], deps = [], javacopts = [], **kwargs):
-    # Disable the error prone check of HashtableContains by default. See https://errorprone.info/bugpattern/HashtableContains
-    # HashtableContains error is reported when compiling //external/bouncycastle:bouncycastle-bcpkix-unbundled
+def java_library(
+        name = "",
+        srcs = [],
+        deps = [],
+        javacopts = [],
+        sdk_version = None,
+        java_version = None,
+        tags = [],
+        target_compatible_with = [],
+        visibility = None,
+        **kwargs):
+    lib_name = name + "_private"
+    java_library_sdk_transition(
+        name = name,
+        sdk_version = sdk_version,
+        java_version = java_version,
+        deps = lib_name,
+        tags = tags,
+        target_compatible_with = target_compatible_with,
+        visibility = ["//visibility:public"],
+    )
+
+    #    Disable the error prone check of HashtableContains by default. See https://errorprone.info/bugpattern/HashtableContains
+    #    HashtableContains error is reported when compiling //external/bouncycastle:bouncycastle-bcpkix-unbundled
     opts = ["-Xep:HashtableContains:OFF"] + javacopts
 
-    _java_library(name = name, srcs = srcs, deps = deps, javacopts = opts, **kwargs)
+    _java_library(
+        name = lib_name,
+        srcs = srcs,
+        deps = deps,
+        javacopts = opts,
+        tags = tags + ["manual"],
+        target_compatible_with = target_compatible_with,
+        visibility = ["//visibility:private"],
+        **kwargs
+    )
+
+def _java_library_sdk_transition_impl(ctx):
+    return [
+        ctx.attr.deps[0][JavaInfo],
+        ctx.attr.deps[0][InstrumentedFilesInfo],
+        ctx.attr.deps[0][ProguardSpecProvider],
+        ctx.attr.deps[0][OutputGroupInfo],
+        ctx.attr.deps[0][DefaultInfo],
+    ]
+
+java_library_sdk_transition = rule(
+    implementation = _java_library_sdk_transition_impl,
+    attrs = {
+        "deps": attr.label(
+            cfg = sdk_transition,
+        ),
+        "java_version": attr.string(),
+        "sdk_version": attr.string(),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+    },
+    provides = [JavaInfo],
+)
