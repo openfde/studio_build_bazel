@@ -1,5 +1,6 @@
 """android_library rule."""
 
+load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
 load(
     "@rules_android//rules:attrs.bzl",
     _attrs = "attrs",
@@ -32,6 +33,7 @@ load(
     _attrs_metadata = "attrs_metadata",
     _make_rule = "make_rule",
 )
+load("@rules_android//rules:providers.bzl", "AndroidLintRulesInfo", "StarlarkAndroidResourcesInfo")
 load("@rules_kotlin//kotlin:common.bzl", _kt_common = "common")
 load("@rules_kotlin//kotlin:compiler_opt.bzl", "merge_kotlincopts")
 load("@rules_kotlin//kotlin:compiler_opt.bzl", "kotlincopts_attrs")
@@ -245,10 +247,60 @@ android_library = _make_rule(
     additional_toolchains = [_kt_jvm_toolchains.type],
 )
 
-def android_library_macro(**attrs):
+def android_library_macro(name, sdk_version = None, java_version = None, target_compatible_with = [], visibility = [], **attrs):
     """AOSP android_library rule.
 
     Args:
       **attrs: Rule attributes
     """
-    android_library(**_attrs_metadata(attrs))
+
+    lib_name = name + "_private"
+    android_library_sdk_transition(
+        name = name,
+        sdk_version = sdk_version,
+        java_version = java_version,
+        deps = lib_name,
+        target_compatible_with = target_compatible_with,
+        visibility = visibility,
+    )
+
+    android_library(**_attrs_metadata(attrs |
+                                      {
+                                          "name": lib_name,
+                                          "target_compatible_with": target_compatible_with,
+                                          "tags": ["manual"],
+                                          "visibility": ["//visibility:private"],
+                                      }))
+
+def _android_library_sdk_transition_impl(ctx):
+    return [
+        ctx.attr.deps[0][StarlarkAndroidResourcesInfo],
+        ctx.attr.deps[0][AndroidLibraryResourceClassJarProvider],
+        ctx.attr.deps[0][AndroidIdlInfo],
+        ctx.attr.deps[0][DataBindingV2Info],
+        ctx.attr.deps[0][JavaInfo],
+        ctx.attr.deps[0][ProguardSpecProvider],
+        ctx.attr.deps[0][AndroidProguardInfo],
+        ctx.attr.deps[0][AndroidNativeLibsInfo],
+        ctx.attr.deps[0][AndroidCcLinkParamsInfo],
+        ctx.attr.deps[0][AndroidIdeInfo],
+        ctx.attr.deps[0][InstrumentedFilesInfo],
+        ctx.attr.deps[0][Actions],
+        ctx.attr.deps[0][OutputGroupInfo],
+        ctx.attr.deps[0][DefaultInfo],
+    ]
+
+android_library_sdk_transition = rule(
+    implementation = _android_library_sdk_transition_impl,
+    attrs = {
+        "deps": attr.label(
+            cfg = sdk_transition,
+        ),
+        "java_version": attr.string(),
+        "sdk_version": attr.string(),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+    },
+    provides = [StarlarkAndroidResourcesInfo, AndroidLibraryResourceClassJarProvider, AndroidIdlInfo, DataBindingV2Info, JavaInfo, ProguardSpecProvider, AndroidProguardInfo, AndroidNativeLibsInfo, AndroidCcLinkParamsInfo, AndroidIdeInfo, InstrumentedFilesInfo, Actions, OutputGroupInfo],
+)
