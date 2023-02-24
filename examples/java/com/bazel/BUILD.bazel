@@ -1,11 +1,33 @@
+load("//build/bazel/rules/java:rules.bzl", "java_binary", "java_import", "java_library")
+load("//build/bazel/rules/kotlin:rules.bzl", "kt_jvm_library")
+
 java_binary(
     name = "hello_java",
     srcs = ["example/HelloWorld.java"],
     main_class = "com.bazel.example.HelloWorld",
-    deps = [":hello_java_lib"],
+    target_compatible_with = select({
+        "//build/bazel/platforms/os:android": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
+    deps = [
+        ":hello_java_lib",
+        ":some_kotlin_lib",
+    ],
 )
 
 java_library(
     name = "hello_java_lib",
     srcs = ["example_lib/HelloLib.java"],
+    sdk_version = "current",
+)
+
+java_import(
+    name = "hello_java_import",
+    jars = ["hello_java_import.jar"],
+)
+
+kt_jvm_library(
+    name = "some_kotlin_lib",
+    srcs = ["example_lib/SomeKotlin.kt"],
+    sdk_version = "current",
 )

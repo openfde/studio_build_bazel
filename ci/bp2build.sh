@@ -43,6 +43,23 @@ host_targets+=( "${HOST_ONLY_TEST_TARGETS[@]}" )
 
 build_for_host ${host_targets[@]}
 
+#########################################################################
+# Check that rule wrappers have the same providers as the rules they wrap
+#########################################################################
+
+for target in ${EXAMPLE_WRAPPER_TARGETS[@]}; do
+  private_providers="$(build/bazel/bin/bazel ${STARTUP_FLAGS[@]} \
+    cquery ${FLAGS[@]} --config=android "${target}_private" \
+    --starlark:expr="sorted(providers(target).keys())" --output=starlark|uniq)"
+  wrapper_providers="$(build/bazel/bin/bazel ${STARTUP_FLAGS[@]} \
+    cquery ${FLAGS[@]} --config=android "${target}" \
+    --starlark:expr="sorted(providers(target).keys())" --output=starlark|uniq)"
+  if [[ ! $(cmp -s <(echo "${private_providers}") <(echo "${wrapper_providers}")) ]]; then
+    echo "${target} and ${target}_private should have the same providers. Diff:"
+    diff <(echo "${private_providers}") <(echo "${wrapper_providers}")
+  fi
+done
+
 ###################
 # bp2build progress
 ###################

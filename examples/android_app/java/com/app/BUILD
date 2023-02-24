@@ -1,10 +1,11 @@
-load("//build/bazel/rules/android:rules.bzl", "android_binary", "android_library")
+load("//build/bazel/rules/android:rules.bzl", "aar_import", "android_binary", "android_library")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 
 android_binary(
     name = "app",
     manifest = "AndroidManifest.xml",
+    sdk_version = "current",
     target_compatible_with = ["//build/bazel/platforms/os:android"],
     deps = [
         ":applib",
@@ -15,6 +16,7 @@ android_binary(
     name = "app-cert-string",
     certificate_name = "platform",
     manifest = "AndroidManifest.xml",
+    sdk_version = "current",
     target_compatible_with = ["//build/bazel/platforms/os:android"],
     deps = [
         ":applib",
@@ -25,6 +27,7 @@ android_binary(
     name = "app-cert-module",
     certificate = "//build/make/target/product/security:aosp-testkey",
     manifest = "AndroidManifest.xml",
+    sdk_version = "current",
     target_compatible_with = ["//build/bazel/platforms/os:android"],
     deps = [
         ":applib",
@@ -40,6 +43,7 @@ android_library(
     ],
     manifest = "AndroidManifest.xml",
     resource_files = glob(["res/**"]),
+    sdk_version = "current",
     target_compatible_with = ["//build/bazel/platforms/os:android"],
     deps = [
         # TODO(b/240555494): re-enable JNI when it is supported
@@ -51,6 +55,7 @@ android_library(
 android_library(
     name = "lib",
     srcs = ["Lib.java"],
+    sdk_version = "current",
     target_compatible_with = ["//build/bazel/platforms/os:android"],
 )
 
@@ -65,4 +70,11 @@ cc_library_static(
     srcs = ["jni_dep.cc"],
     hdrs = ["jni_dep.h"],
     deps = ["//libnativehelper:jni_headers"],
+)
+
+aar_import(
+    name = "import",
+    aar = "dummy.aar",
+    sdk_version = "32",
+    target_compatible_with = ["//build/bazel/platforms/os:android"],
 )
