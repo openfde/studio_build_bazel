@@ -14,6 +14,9 @@
 """Constants and utility functions relating to Java versions and how they map to SDK versions.
 """
 
+# The default java version used absent any java_version or sdk_version specification.
+_DEFAULT_VERSION = 17
+
 # All available java versions
 _ALL_VERSIONS = [7, 8, 9, 11, 17]
 
@@ -32,7 +35,32 @@ def _compatible_versions_for_api_level(api_level_string):
         return [7, 8, 9, 11]
     return [7, 8, 9, 11, 17]
 
+_NORMALIZED_VERSIONS = {
+    "1.7": 7,
+    "7": 7,
+    "1.8": 8,
+    "8": 8,
+    "1.9": 9,
+    "9": 9,
+    "11": 11,
+    "17": 17,
+}
+
+def _default_version(api_level_string):
+    """Returns the default java version for the input api level."""
+    return max(_compatible_versions_for_api_level(api_level_string))
+
+def _get_version(java_version = None, api_level_string = None):
+    """Returns the java version to use for a given target based on the java_version set by this target and the api_level_string extracted from sdk_version."""
+    if java_version:
+        return _NORMALIZED_VERSIONS[java_version]
+    elif api_level_string:
+        return _default_version(api_level_string)
+    return _DEFAULT_VERSION
+
 versions = struct(
     ALL_VERSIONS = _ALL_VERSIONS,
     compatible_versions_for_api_level = _compatible_versions_for_api_level,
+    get_version = _get_version,
+    default_version = _default_version,
 )
