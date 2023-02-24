@@ -118,7 +118,7 @@ def _apex_bundle(ctx, module_name, merged_base_file, bundle_config_file):
     )
     return bundle_file
 
-def _sign_bundle(ctx, aapt2, avbtool, module_name, bundle_file, apex_info):
+def _sign_bundle(ctx, aapt2, avbtool, module_name, bundle_file, apex_info, java_runtime):
     """ Run dev_sign_bundle to sign the bundle_file."""
 
     # Python3 interpreter for dev_sign_bundle to run other python scripts.
@@ -309,7 +309,7 @@ def _apex_aab_impl(ctx):
     package_name = apex_info.package_name
 
     if ctx.attr.dev_sign_bundle and ctx.attr.dev_keystore and (package_name.startswith("com.google.android") or package_name.startswith("com.google.mainline")):
-        signed_files = _sign_bundle(ctx, apex_toolchain.aapt2, apex_toolchain.avbtool, module_name, bundle_file, apex_info)
+        signed_files = _sign_bundle(ctx, apex_toolchain.aapt2, apex_toolchain.avbtool, module_name, bundle_file, apex_info, ctx.attr._java_runtime[java_common.JavaRuntimeInfo])
         return [
             DefaultInfo(files = depset([bundle_file] + signed_files)),
             OutputGroupInfo(apex_files = depset(prefixed_apex_files), signed_files = signed_files),

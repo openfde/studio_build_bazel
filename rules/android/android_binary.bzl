@@ -15,11 +15,15 @@
 load("@rules_android//rules:rules.bzl", _android_binary = "android_binary")
 load("android_app_certificate.bzl", "android_app_certificate_with_default_cert")
 load("android_app_keystore.bzl", "android_app_keystore")
+load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
 
 def android_binary(
         name,
         certificate = None,
         certificate_name = None,
+        sdk_version = "",
+        java_version = "",
+        target_compatible_with = [],
         **kwargs):
     """Bazel macro to find and create a keystore to use for debug_signing_keys
        with @rules_android android_binary.
@@ -55,9 +59,51 @@ def android_binary(
         )
 
         debug_signing_keys.append(app_keystore_name)
-
-    _android_binary(
+    bin_name = name + "_private"
+    android_binary_sdk_transition(
         name = name,
+        sdk_version = sdk_version,
+        java_version = java_version,
+        deps = bin_name,
+        target_compatible_with = target_compatible_with,
+    )
+    _android_binary(
+        name = bin_name,
         debug_signing_keys = debug_signing_keys,
+        target_compatible_with = target_compatible_with,
+        tags = ["manual"],
         **kwargs
     )
+
+def _android_binary_sdk_transition_impl(ctx):
+    return [
+        ctx.attr.deps[0][AndroidIdlInfo],
+        ctx.attr.deps[0][InstrumentedFilesInfo],
+        ctx.attr.deps[0][DataBindingV2Info],
+        ctx.attr.deps[0][JavaInfo],
+        ctx.attr.deps[0][AndroidIdeInfo],
+        ctx.attr.deps[0][ApkInfo],
+        ctx.attr.deps[0][AndroidPreDexJarInfo],
+        ctx.attr.deps[0][AndroidFeatureFlagSet],
+        ctx.attr.deps[0][OutputGroupInfo],
+        ctx.attr.deps[0][DefaultInfo],
+    ]
+
+android_binary_sdk_transition = rule(
+    implementation = _android_binary_sdk_transition_impl,
+    attrs = {
+        "deps": attr.label(
+            cfg = sdk_transition,
+        ),
+        "java_version": attr.string(
+            default = "",
+        ),
+        "sdk_version": attr.string(
+            default = "",
+        ),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+    },
+    provides = [AndroidIdlInfo, InstrumentedFilesInfo, DataBindingV2Info, JavaInfo, AndroidIdeInfo, ApkInfo, AndroidPreDexJarInfo, AndroidFeatureFlagSet, OutputGroupInfo],
+)

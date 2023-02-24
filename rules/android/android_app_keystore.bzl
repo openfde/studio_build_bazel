@@ -85,6 +85,7 @@ def _pk12_to_keystore(ctx, pk12_file, keystore_file):
         executable = keytool,
         tools = [java_runtime.files],
         outputs = [keystore_file],
+        tools = [java_runtime_info.files],
         arguments = [args],
         mnemonic = "CreateKeystore",
     )
