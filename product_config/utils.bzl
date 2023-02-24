@@ -24,6 +24,9 @@ load(
 load("@//prebuilts/sdk:utils.bzl", "utils")
 load("@//build/bazel/rules/java:versions.bzl", "versions")
 
+def java_sdk_platform_suffix(java_version, sdk_version):
+    return "__internal_java_%s_android_%s" % (java_version, sdk_version)
+
 def product_variable_constraint_settings(variables):
     constraints = []
 
@@ -150,7 +153,7 @@ def android_product(name, soong_variables):
         )
         for java_version in versions.JAVA_VERSIONS:
             native.platform(
-                name = name + "__internal_java_%s_android_none" % java_version,
+                name = name + java_sdk_platform_suffix(java_version, "none"),
                 constraint_values = common_constraints + [
                     "@//build/bazel/platforms/arch:" + arch.arch,
                     "@//build/bazel/platforms/os:android",
@@ -165,8 +168,9 @@ def android_product(name, soong_variables):
         for api_level in utils.API_LEVELS:
             for java_version in versions.compatible_java_versions_for_api_level(api_level):
                 for kind in utils.available_sdk_kinds_for_api_level(api_level):
+                    sdk_version = "%s_%s" % (kind, api_level)
                     native.platform(
-                        name = name + "__internal_java_%s_android_%s_%s" % (java_version, kind, api_level),
+                        name = name + java_sdk_platform_suffix(java_version, sdk_version),
                         constraint_values = common_constraints + [
                             "@//build/bazel/platforms/arch:" + arch.arch,
                             "@//build/bazel/platforms/os:android",
