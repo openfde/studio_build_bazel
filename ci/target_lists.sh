@@ -29,6 +29,8 @@ BUILD_TARGETS=(
   -//external/e2fsprogs/resize:all
   -//external/e2fsprogs/debugfs:all
   -//external/e2fsprogs/e2fsck:all
+  -//external/ow2-asm:all
+  -//external/error_prone:all
 
   # TODO(b/215230098): remove after handling sdk_version for aidl
   -//frameworks/av:av-types-aidl-java
