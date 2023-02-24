@@ -16,7 +16,10 @@ limitations under the License.
 
 load(":merged_txts_test.bzl", "merged_txts_test_suite")
 load(":sdk_library_test.bzl", "java_sdk_library_test_suite")
+load(":versions_test.bzl", "versions_test_suite")
 
 java_sdk_library_test_suite(name = "java_sdk_library_tests")
 
 merged_txts_test_suite(name = "merged_txts_tests")
+
+versions_test_suite(name = "versions_tests")
