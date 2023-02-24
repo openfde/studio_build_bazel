@@ -65,12 +65,8 @@ local_repository(
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
 
-    # For Starlark Android rules
-    "//prebuilts/sdk:android_default_toolchain",
-    "//prebuilts/sdk:android_sdk_tools",
-
-    # For native android_binary
-    "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
+    # For Android rules
+    "//prebuilts/sdk:all",
 
     # For APEX rules
     "//build/bazel/rules/apex:all",
