@@ -8,9 +8,9 @@ build --platform_mappings=build/bazel/platforms/platform_mappings
 # Use toolchain resolution to find the cc toolchain.
 build --incompatible_enable_cc_toolchain_resolution
 
-# Ensure that the host_javabase always use @local_jdk, the checked-in JDK.
-build --tool_java_runtime_version=local_jdk
-build --java_runtime_version=local_jdk
+# Ensure that the host_javabase always use the checked-in JDK.
+build --tool_java_runtime_version=jdk11
+build --java_runtime_version=jdk11
 
 # Disable errorprone to continue making progress on java and android conversion
 # while we determine how errorprone will be handled in Bazel-only builds b/227504307.
@@ -83,7 +83,8 @@ try-import %workspace%/user.bazelrc
 # (i.e. //command_line_option:fdo_profile) is set back to None
 build --experimental_output_directory_naming_scheme=diff_against_baseline
 common --experimental_google_legacy_api
-build --android_sdk=//prebuilts/sdk:android_sdk
+build --android_sdk=//prebuilts/sdk:android_sdk_public_current_java_11
+build --incompatible_enable_android_toolchain_resolution
 common --experimental_enable_android_migration_apis
 common --incompatible_java_common_parameters
 build --android_databinding_use_v3_4_args

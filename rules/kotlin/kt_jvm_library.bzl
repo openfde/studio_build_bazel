@@ -15,6 +15,7 @@ limitations under the License.
 """
 
 load("@rules_kotlin//kotlin:jvm_library.bzl", _kt_jvm_library = "kt_jvm_library")
+load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
 
 def _kotlin_resources_impl(ctx):
     output_file = ctx.actions.declare_file("kt_resources.jar")
@@ -61,8 +62,19 @@ def kt_jvm_library(
         deps = None,
         resources = None,
         resource_strip_prefix = None,
+        java_version = None,
+        sdk_version = None,
+        target_compatible_with = [],
         **kwargs):
     "Bazel macro wrapping for kt_jvm_library"
+    lib_name = name + "_private"
+    kt_jvm_library_sdk_transition(
+        name = name,
+        sdk_version = sdk_version,
+        java_version = java_version,
+        deps = lib_name,
+        target_compatible_with = target_compatible_with,
+    )
 
     if resource_strip_prefix != None:
         java_import_name = name + "resources"
@@ -81,7 +93,37 @@ def kt_jvm_library(
         deps = deps + [":" + java_import_name]
 
     _kt_jvm_library(
-        name = name,
+        name = lib_name,
         deps = deps,
+        target_compatible_with = target_compatible_with,
+        tags = ["manual"],
         **kwargs
     )
+
+def _kt_jvm_library_sdk_transition_impl(ctx):
+    return [
+        ctx.attr.deps[0][JavaInfo],
+        ctx.attr.deps[0][InstrumentedFilesInfo],
+        ctx.attr.deps[0][OutputGroupInfo],
+        ctx.attr.deps[0][DefaultInfo],
+    ]
+
+kt_jvm_library_sdk_transition = rule(
+    implementation = _kt_jvm_library_sdk_transition_impl,
+    attrs = {
+        "deps": attr.label(
+            cfg = sdk_transition,
+            providers = [JavaInfo, InstrumentedFilesInfo, OutputGroupInfo],
+        ),
+        "java_version": attr.string(
+            default = "",
+        ),
+        "sdk_version": attr.string(
+            default = "",
+        ),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+    },
+    provides = [JavaInfo],
+)

@@ -1,0 +1,6 @@
+package(default_visibility = ["//visibility:public"])
+
+alias(
+    name = "jar",
+    actual = "@//prebuilts/jdk/jdk11/linux-x86:jar",
+)
