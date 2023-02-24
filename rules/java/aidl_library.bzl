@@ -48,15 +48,6 @@ _java_aidl_gen_aspect = aspect(
             cfg = "exec",
             default = Label("//prebuilts/build-tools:linux-x86/bin/aidl"),
         ),
-        "_sdk_dependency": attr.label_list(
-            default = [
-                # TODO(b/215230098) remove forced dependency on current public android.jar
-                "//prebuilts/sdk:system_current_android_sdk_java_import",
-                # TODO(b/229251008) remove hard-coded dependency on framework-connectivity
-                "//prebuilts/sdk:current_module_lib_framework_connectivity",
-            ],
-            providers = [JavaInfo],
-        ),
     },
     toolchains = ["@bazel_tools//tools/jdk:toolchain_type"],
     fragments = ["java"],
