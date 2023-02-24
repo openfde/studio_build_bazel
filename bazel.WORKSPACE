@@ -59,12 +59,8 @@ local_repository(
 register_toolchains(
     "//prebuilts/build-tools:py_toolchain",
 
-    # For Starlark Android rules
-    "//prebuilts/sdk:android_default_toolchain",
-    "//prebuilts/sdk:android_sdk_tools",
-
-    # For native android_binary
-    "//prebuilts/sdk:android_sdk_tools_for_native_android_binary",
+    # For Android rules
+    "//prebuilts/sdk:all",
 
     # For APEX rules
     "//build/bazel/rules/apex:all",
@@ -99,6 +95,11 @@ local_repository(
     path = "build/bazel_common_rules/rules/coverage/remote_coverage_tools",
 )
 
+
+local_repository(
+    name = "local_jdk",
+    path = "build/bazel/rules/java/stub_local_jdk",
+)
 # The following 2 repositories contain prebuilts that are necessary to the Java Rules.
 # They are vendored locally to avoid the need for CI bots to download them.
 local_repository(
@@ -118,7 +119,7 @@ local_repository(
     path = "build/bazel/rules/java/rules_java",
 )
 
-register_toolchains("@local_jdk//:all")
+register_toolchains("//prebuilts/jdk/jdk11/linux-x86:all")
 
 local_repository(
     name = "kotlin_maven_interface",
