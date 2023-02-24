@@ -7,6 +7,7 @@ load(
     "variant_constraints",
     "variant_name",
 )
+load("@//prebuilts/sdk:sdk_constants.bzl", "API_LEVELS", "JAVA_VERSIONS", "to_java_versions", "to_kinds")
 
 def product_variable_constraint_settings(variables):
     constraints = []
@@ -132,6 +133,39 @@ def android_product(name, soong_variables):
                 _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
             )],
         )
+        for java_version in JAVA_VERSIONS:
+            for sdk_version in ["none", "core_platform"]:
+                native.platform(
+                    name = name + "__internal_java_%s_android_%s" % (java_version, sdk_version),
+                    constraint_values = common_constraints + [
+                        "@//build/bazel/platforms/arch:" + arch.arch,
+                        "@//build/bazel/platforms/os:android",
+                    ] + ["@" + v for v in variant_constraints(
+                        arch,
+                        _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
+                    )] + [
+                        "@//build/bazel/platforms/sdk:%s" % java_version,
+                        "@//build/bazel/platforms/sdk:%s" % sdk_version,
+                    ],
+                    visibility = ["@//prebuilts/sdk:__subpackages__"],
+                )
+        for api_level in API_LEVELS:
+            for java_version in to_java_versions(api_level):
+                for kind in to_kinds(api_level):
+                    native.platform(
+                        name = name + "__internal_java_%s_android_%s_%s" % (java_version, kind, api_level),
+                        constraint_values = common_constraints + [
+                            "@//build/bazel/platforms/arch:" + arch.arch,
+                            "@//build/bazel/platforms/os:android",
+                        ] + ["@" + v for v in variant_constraints(
+                            arch,
+                            _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
+                        )] + [
+                            "@//build/bazel/platforms/sdk:%s" % java_version,
+                            "@//build/bazel/platforms/sdk:%s_%s" % (kind, api_level),
+                        ],
+                        visibility = ["@//prebuilts/sdk:__subpackages__"],
+                    )
         if len(arch_configs) > 1:
             secondary_arch = arch_configs[1]
             native.platform(

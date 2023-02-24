@@ -49,7 +49,7 @@ def _get_java_source_extensions(module):
     return out
   if "Java" not in module["Module"]:
     return out
-  if "SourceExtensions" not in module["Module"]["Java"]:
+if "SourceExtensions" not in module["Module"]["Java"]:
     return out
   if module["Module"]["Java"]["SourceExtensions"]:
     out.update(module["Module"]["Java"]["SourceExtensions"])
