@@ -39,9 +39,13 @@ aidl_interface(
         "enabled": True,
     },
     tags = ["manual"],
-    versions = [
-        "1",
-        "2",
+    versions_with_info = [
+        {
+            "version": "1",
+        },
+        {
+            "version": "2",
+        },
     ],
     deps = [":aidl_library_test"],
 )
