@@ -19,6 +19,10 @@
 # This verification script is designed to be used for continuous integration
 # tests, though may also be used for manual developer verification.
 
+# Checkif we can add a line in Android.bp
+echo  >> ./Android.bp
+
+
 if [[ -z ${OUT_DIR+x} ]]; then
   OUT_DIR="out"
 fi
