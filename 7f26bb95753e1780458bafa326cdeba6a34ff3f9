@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a20d809_c4d2ec6f",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-02-27T22:27:30Z",
+      "side": 1,
+      "message": "just curious: toc needs the transition as well?",
+      "range": {
+        "startLine": 497,
+        "startChar": 12,
+        "endLine": 497,
+        "endChar": 15
+      },
+      "revId": "7f26bb95753e1780458bafa326cdeba6a34ff3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f005b26_2e28ffe0",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-02-27T22:27:30Z",
+      "side": 1,
+      "message": "Just curious: so it is calling the implementation function of a transition directly? is this something ok to do?",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "7f26bb95753e1780458bafa326cdeba6a34ff3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
