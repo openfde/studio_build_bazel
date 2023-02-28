@@ -244,8 +244,18 @@ def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
   raise RuntimeError(f'No suitable directory for {patterns}')
 
 
+<<<<<<< PATCH SET (dd070f date time truncated to millisenconds)
+def bytes_to_human(b: int) -> str:
+  if b < 1024:
+    return f'{b}B'
+  for level in ['K', 'M', 'G']:
+    b /= 1024
+    if b < 1024:
+      return f'{b:0.3f}{level}'
+=======
 def hhmmss(t: datetime.timedelta) -> str:
   h, f = divmod(t.seconds, 60 * 60)
   m, f = divmod(f, 60)
   s = f + t.microseconds / 1000_000
   return f'{h:02d}:{m:02d}:{s:06.3f}'
+>>>>>>> BASE      (7092a0 tagging description to CUJs)
