@@ -54,7 +54,7 @@ class DependencyAnalysisTest(unittest.TestCase):
     dependency_analysis.visit_json_module_graph_post_order(
         graph, set(), only_a, visit)
 
-    expected_visited = ['d', 'b', 'e', 'c', 'a']
+    expected_visited = ['fail']
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_skips_ignored_by_name_and_transitive(
