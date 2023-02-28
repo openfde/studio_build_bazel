@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e97a2f2_d239c07f",
+        "filename": "rules/cc/lto_transitions.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-02-28T22:19:45Z",
+      "side": 1,
+      "message": "I don\u0027t see this in use anywhere",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "01adaa96b6e2d15401f20925128ab3e835454528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
