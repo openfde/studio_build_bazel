@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import datetime
 import os
 
 import pytest
@@ -19,6 +20,7 @@ from util import _next_path_helper
 from util import any_match
 from util import get_top_dir
 from util import bytes_to_human
+from util import hhmmss
 
 
 @pytest.mark.parametrize('pattern, expected', [
@@ -89,3 +91,12 @@ def test_any_match():
 ])
 def test_bytes_to_human(b: int, expected: str):
   assert bytes_to_human(b) == expected
+
+
+@pytest.mark.parametrize('ts, expected', [
+  (datetime.timedelta(seconds=(2 * 60 + 45)), '00:02:45.000'),
+  (datetime.timedelta(seconds=(3600 + 23 * 60 + 45.897898)),
+   '01:23:45.898'),
+])
+def test_hhmmss(ts: datetime.timedelta, expected: str):
+  assert hhmmss(ts) == expected

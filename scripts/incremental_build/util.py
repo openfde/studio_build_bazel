@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import csv
+import datetime
 import functools
 import glob
 import logging
@@ -241,6 +242,13 @@ def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
     children.sort()
     bfs.extend(children)
   raise RuntimeError(f'No suitable directory for {patterns}')
+
+
+def hhmmss(t: datetime.timedelta) -> str:
+  h, f = divmod(t.seconds, 60 * 60)
+  m, f = divmod(f, 60)
+  s = f + t.microseconds / 1000_000
+  return f'{h:02d}:{m:02d}:{s:.3f}'
 
 
 def bytes_to_human(b: int) -> str:
