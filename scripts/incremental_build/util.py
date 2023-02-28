@@ -30,9 +30,9 @@ RUN_DIR_PREFIX: Final[str] = 'run'
 BUILD_INFO_JSON: Final[str] = 'build_info.json'
 
 _IMPORTANT_METRICS: set[str] = {r'soong/bootstrap', r'soong_build/\*\.bazel',
-                               r'ninja/ninja', r'bp2build/',
-                               r'symlink_forest/',
-                               r'.*write_files.*'}
+                                r'ninja/ninja', r'bp2build/',
+                                r'symlink_forest/',
+                                r'.*write_files.*'}
 
 
 @functools.cache
@@ -241,3 +241,12 @@ def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
     children.sort()
     bfs.extend(children)
   raise RuntimeError(f'No suitable directory for {patterns}')
+
+
+def bytes_to_human(b: int) -> str:
+  if b < 1024:
+    return f'{b}B'
+  for level in ['K', 'M', 'G']:
+    b /= 1024
+    if b < 1024:
+      return f'{b:0.3f}{level}'
