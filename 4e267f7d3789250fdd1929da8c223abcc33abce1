@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c84aba_011c7fa4",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d9edd7_0bcb26cf",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8365e6b4_9455a412",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "done",
       "parentUuid": "8365e6b4_9455a412",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b84bd50_cd257c29",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b21394_9b1b15ff",
       "range": {
         "startLine": 36,
         "startChar": 28,
@@ -142,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca40f5f_38b7e8d4",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8110895b_790554c9",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 53,
+        "endChar": 27
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc96f776_bad6030f",
@@ -179,6 +251,30 @@
       "side": 1,
       "message": "done",
       "parentUuid": "fc96f776_bad6030f",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06654756_acdab6b5",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9961c01d_6d21db38",
       "range": {
         "startLine": 59,
         "startChar": 9,
@@ -236,6 +332,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "012edf25_53536830",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13eee03d_916ddc1e",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfa0bca1_509e62f1",
@@ -273,6 +393,30 @@
       "side": 1,
       "message": "Thanks for the suggestion. I have updated the test to verify correct files are used to generate the output.",
       "parentUuid": "dfa0bca1_509e62f1",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "4e267f7d3789250fdd1929da8c223abcc33abce1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbb41d1_b1c1ef7e",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-02-28T17:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d932f55_23462dd3",
       "range": {
         "startLine": 44,
         "startChar": 4,
