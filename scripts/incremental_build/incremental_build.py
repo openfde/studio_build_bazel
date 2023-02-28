@@ -87,7 +87,8 @@ def _build_file_sha() -> str:
 
 def _build_file_size() -> int:
   build_file = util.get_out_dir().joinpath('soong/build.ninja')
-  return os.path.getsize(build_file) if build_file.exists() else 0
+  return util.bytes_to_human(
+    os.path.getsize(build_file)) if build_file.exists() else 0
 
 
 BuildInfo = dict[str, any]
