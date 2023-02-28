@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3fd899_d625d617",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-02-28T19:47:03Z",
+      "side": 1,
+      "message": "can just be version in api_levels",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "96658eeae9b958954f9790fd7c59510957813516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
