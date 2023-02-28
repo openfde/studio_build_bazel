@@ -53,6 +53,7 @@ if [[ -e "$log_dir" ]]; then
     usage
   fi
 fi
+mkdir -p "$log_dir"
 
 # Pretty print the results
 function pretty() {
