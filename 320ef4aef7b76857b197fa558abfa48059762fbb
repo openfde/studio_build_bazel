@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9155b921_e1cddb1a",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-02-28T18:55:19Z",
+      "side": 1,
+      "message": "Say the root or source tree is T and the user had supplied `--log-dir\u003dT/../log-here` then resolve will ensure that the path doesn\u0027t appear relative to T anymore",
+      "revId": "320ef4aef7b76857b197fa558abfa48059762fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
