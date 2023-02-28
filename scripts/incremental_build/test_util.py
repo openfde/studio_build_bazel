@@ -18,15 +18,16 @@ import pytest
 from util import _next_path_helper
 from util import any_match
 from util import get_top_dir
+from util import bytes_to_human
 
 
 @pytest.mark.parametrize('pattern, expected', [
-    ('output', 'output-1'),
-    ('output.x', 'output-1.x'),
-    ('output.x.y', 'output-1.x.y'),
-    ('output-1', 'output-2'),
-    ('output-9', 'output-10'),
-    ('output-10', 'output-11'),
+  ('output', 'output-1'),
+  ('output.x', 'output-1.x'),
+  ('output.x.y', 'output-1.x.y'),
+  ('output-1', 'output-2'),
+  ('output-9', 'output-10'),
+  ('output-10', 'output-11'),
 ])
 def test_next_path_helper(pattern: str, expected: str):
   assert _next_path_helper(pattern) == expected
@@ -71,3 +72,20 @@ def test_any_match():
   for _, dirs, files in os.walk(path):
     assert 'BUILD' not in dirs
     assert 'BUILD' not in files
+
+
+@pytest.mark.parametrize('b, expected', [
+  (1, '1B'),
+  (1023, '1023B'),
+  (1024, '1.000K'),
+  (1025, '1.001K'),
+  (1024 * 1024, '1.000M'),
+  (1024 * 1024 + 10, '1.000M'),
+  (1044 * 1024 + 1000, '1.020M'),
+  (3040 * 1024 + 1000, '2.970M'),
+  (656 * 1024 * 1024 + 123 * 1024 + 345, '656.120M'),
+  (1024 * 1024 * 1024, '1.000G'),
+  (4196 * 1024 * 1024, '4.098G'),
+])
+def test_bytes_to_human(b: int, expected: str):
+  assert bytes_to_human(b) == expected
