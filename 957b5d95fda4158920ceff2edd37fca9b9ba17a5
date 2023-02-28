@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "874b4e51_f08c23cd",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-02-28T20:29:14Z",
+      "side": 1,
+      "message": "can you expand this to describe what the attribute is before saying what it is for?",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "957b5d95fda4158920ceff2edd37fca9b9ba17a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
