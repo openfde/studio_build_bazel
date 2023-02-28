@@ -11,6 +11,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import datetime
 import os
 
 import pytest
@@ -18,15 +19,16 @@ import pytest
 from util import _next_path_helper
 from util import any_match
 from util import get_top_dir
+from util import hhmmss
 
 
 @pytest.mark.parametrize('pattern, expected', [
-    ('output', 'output-1'),
-    ('output.x', 'output-1.x'),
-    ('output.x.y', 'output-1.x.y'),
-    ('output-1', 'output-2'),
-    ('output-9', 'output-10'),
-    ('output-10', 'output-11'),
+  ('output', 'output-1'),
+  ('output.x', 'output-1.x'),
+  ('output.x.y', 'output-1.x.y'),
+  ('output-1', 'output-2'),
+  ('output-9', 'output-10'),
+  ('output-10', 'output-11'),
 ])
 def test_next_path_helper(pattern: str, expected: str):
   assert _next_path_helper(pattern) == expected
@@ -71,3 +73,12 @@ def test_any_match():
   for _, dirs, files in os.walk(path):
     assert 'BUILD' not in dirs
     assert 'BUILD' not in files
+
+
+@pytest.mark.parametrize('ts, expected', [
+  (datetime.timedelta(seconds=(2 * 60 + 5)), '00:02:05.000'),
+  (datetime.timedelta(seconds=(3600 + 23 * 60 + 45.897898)),
+   '01:23:45.898'),
+])
+def test_hhmmss(ts: datetime.timedelta, expected: str):
+  assert hhmmss(ts) == expected
