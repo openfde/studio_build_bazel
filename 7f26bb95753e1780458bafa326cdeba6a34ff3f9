@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3dd03a0_88cc434b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-02-28T21:42:17Z",
+      "side": 1,
+      "message": "Yes. The ToC depends on a shared library and, if we don\u0027t apply the transition to it, we\u0027ll end up with two different configurations for the same library.",
+      "parentUuid": "3a20d809_c4d2ec6f",
+      "range": {
+        "startLine": 497,
+        "startChar": 12,
+        "endLine": 497,
+        "endChar": 15
+      },
+      "revId": "7f26bb95753e1780458bafa326cdeba6a34ff3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f005b26_2e28ffe0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-27T22:27:30Z",
       "side": 1,
       "message": "Just curious: so it is calling the implementation function of a transition directly? is this something ok to do?",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "7f26bb95753e1780458bafa326cdeba6a34ff3f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67eddcde_222e8475",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-02-28T21:42:17Z",
+      "side": 1,
+      "message": "Discussed with Liz, and looks like we\u0027d prefer to extract it out to a function for readability. Done",
+      "parentUuid": "0f005b26_2e28ffe0",
       "range": {
         "startLine": 21,
         "startChar": 23,
