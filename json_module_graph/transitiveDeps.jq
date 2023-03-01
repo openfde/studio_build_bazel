@@ -3,5 +3,5 @@
 include "library";
 
 (moduleGraphNoVariants | removeSelfEdges) as $m |
-  [$arg] |
+  ($arg | split(",")) |
   transitiveDeps($m)
