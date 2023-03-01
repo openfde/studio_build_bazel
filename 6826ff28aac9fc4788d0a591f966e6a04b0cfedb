@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00ebc346_cab98818",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-01T16:08:46Z",
+      "side": 1,
+      "message": "nit: We have some logic in `create_aidl_binding_for_backends` that branches if `deps \u003d\u003d None`. This change won\u0027t actually affect the logic there, but could we also make the default value for `deps` to be `None` in that function as well so that they are consistent?\n\nDynamic typing 😢",
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "937d0ac1_f885fca5",
         "filename": "rules/aidl/interface.bzl",
         "patchSetId": 4
