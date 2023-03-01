@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff1afd7_fd96db8b",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-01T13:48:46Z",
+      "side": 1,
+      "message": "What kind of error message do we get for just casting to an int? It may be nicer to have an explicit error message rather than failing to cast",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8b91ec_8c33de3d",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-01T13:48:46Z",
+      "side": 1,
+      "message": "This could never fail given that we\u0027ve sorted the list -- we should instead be comparing the elements in the unsorted list to the sorted list if the goal is to verify the ordering",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937d0ac1_f885fca5",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-01T13:48:46Z",
+      "side": 1,
+      "message": "nit: could simplify this:\n\n```\ndeps_for_version \u003d version_with_info.get(\"deps\", [])\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 175,
+        "endChar": 83
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b7f6de0_54a9e0b8",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-01T13:48:46Z",
+      "side": 1,
+      "message": "given we have `next_version`, why don\u0027t we re-use that here?",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 69
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b76a9b8_710bb588",
+        "filename": "rules/aidl/testing/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-01T13:48:46Z",
+      "side": 1,
+      "message": "can you add some testing that fail the error checking that would have helped identify the case where we don\u0027t detect unsorted versions_with_info",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
