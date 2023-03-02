@@ -4,6 +4,7 @@ load("//build/bazel/product_variables:constants.bzl", "constants")
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
 load("@soong_injection//api_levels:api_levels.bzl", "api_levels")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load(":apex_test.bzl", "apex_test_suite")
 load(":apex_aab_test.bzl", "apex_aab_test_suite")
 load(":apex_key_test.bzl", "apex_key_test_suite")
@@ -118,6 +119,12 @@ string_setting(
 bool_flag(
     name = "unsafe_disable_apex_allowed_deps_check",
     build_setting_default = is_env_true(env.get("UNSAFE_DISABLE_APEX_ALLOWED_DEPS_CHECK")),
+    visibility = ["//visibility:public"],
+)
+
+bool_setting(
+    name = "unbundled_build",
+    build_setting_default = product_vars["Unbundled_build"],
     visibility = ["//visibility:public"],
 )
 
