@@ -22,6 +22,29 @@
       },
       "revId": "957b5d95fda4158920ceff2edd37fca9b9ba17a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a392a1_eeb6a40d",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2023-03-02T17:24:58Z",
+      "side": 1,
+      "message": "looks to be duplicated for each test, can you just share the code and just pass in the strings? (I think the \"dep\" could be named the same thing in each, though)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "957b5d95fda4158920ceff2edd37fca9b9ba17a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
