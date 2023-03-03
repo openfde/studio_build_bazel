@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bce652f_f70d6eb6",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-03T22:48:54Z",
+      "side": 1,
+      "message": "removing did not cause the action to fail",
+      "parentUuid": "aef21e68_9e630a5f",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "6cc189f65bb7bcbc3b519963af1991008069951b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37422989_8aa37862",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-03T20:46:27Z",
       "side": 1,
       "message": "maybe something like, \"Package srcs into a jar, with the option of stripping a path prefix\"",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "6cc189f65bb7bcbc3b519963af1991008069951b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a88c0df_152f949f",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-03T22:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37422989_8aa37862",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69173bae_4491c2c2",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-03T22:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa1850f0_82a23403",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "6cc189f65bb7bcbc3b519963af1991008069951b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b76bfd2_1a8e5db3",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-03T20:46:27Z",
       "side": 1,
       "message": "Let\u0027s add a doc for this attribute, something similar to https://bazel.build/reference/be/java#java_library.resource_strip_prefix (or maybe a link to this doc.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "6cc189f65bb7bcbc3b519963af1991008069951b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6a8343_13812cd4",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-03T22:48:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b76bfd2_1a8e5db3",
       "range": {
         "startLine": 45,
         "startChar": 0,
