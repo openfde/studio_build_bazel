@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296bf447_d1940aca",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-03T08:39:39Z",
+      "side": 1,
+      "message": "Can we centralize this into a build_setting on the apex rule and follow the pattern with `ApexGlobalMinSdkVersionOverride`? \n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/BUILD;l\u003d30-35;drc\u003d780df512e347118a9fcec5a3ae2830b2aaedaec7\n\nThis will allow analysis tests like this: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_test.bzl;l\u003d447-452;drc\u003da6bbb62d415607e84c7a92a40fbf9eb4d2a286b5\n\n(and please add tests)",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "2cc6910c30700c3964186e3dfe47bfb65fd84e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
