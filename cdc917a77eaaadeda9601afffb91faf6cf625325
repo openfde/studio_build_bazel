@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d149747_8ec64373",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-03T20:15:41Z",
+      "side": 1,
+      "message": "do we want instead a single option of whether to include staging/not?\n\nI don\u0027t know the reasoning for removing it in the first place, so it\u0027s hard to know what makes sense going forward.",
+      "range": {
+        "startLine": 81,
+        "startChar": 25,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "cdc917a77eaaadeda9601afffb91faf6cf625325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
