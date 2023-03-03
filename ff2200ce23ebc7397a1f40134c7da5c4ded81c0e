@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21764012_274df866",
+        "filename": "rules/cc/cc_prebuilt_library_static_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-03T21:06:40Z",
+      "side": 1,
+      "message": "I think we can remove this now?",
+      "revId": "ff2200ce23ebc7397a1f40134c7da5c4ded81c0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
