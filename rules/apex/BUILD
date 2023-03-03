@@ -128,6 +128,17 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
+bool_setting(
+    name = "compression_enabled",
+    # https://cs.android.com/android/platform/superproject/+/master:build/soong/android/config.go;drc=5ca657189aac546af0aafaba11bbc9c5d889eab3;l=1501
+    # In Soong, we don't check whether the current apex is part of Unbundled_apps.
+    # Hence, we might simplify the logic by just checking product_vars["Unbundled_build"]
+    # TODO(b/271474456): Eventually we might default to unbundled mode in bazel-only mode
+    # so that we don't need to check Unbundled_apps.
+    build_setting_default = product_vars["CompressedApex"] and len(product_vars.get("Unbundled_apps", [])) == 0,
+    visibility = ["//visibility:public"],
+)
+
 toolchain_type(name = "apex_toolchain_type")
 
 apex_toolchain(
