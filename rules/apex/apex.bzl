@@ -217,9 +217,9 @@ def _generate_canned_fs_config(ctx, filepaths):
     # The order of entries is significant. Later entries are preferred over
     # earlier entries. Keep this consistent with Soong.
     config_lines = []
-    config_lines += ["/ 1000 1000 0755"]
-    config_lines += ["/apex_manifest.json 1000 1000 0644"]
-    config_lines += ["/apex_manifest.pb 1000 1000 0644"]
+    config_lines.append("/ 1000 1000 0755")
+    config_lines.append("/apex_manifest.json 1000 1000 0644")
+    config_lines.append("/apex_manifest.pb 1000 1000 0644")
 
     filepaths = sorted(filepaths)
 
@@ -637,7 +637,7 @@ def _apex_rule_impl(ctx):
 
     _run_signapk(ctx, unsigned_apex, signed_apex, private_key, public_key, "BazelApexSigning")
 
-    if ctx.attr.compressible:
+    if ctx.attr.compressible and ctx.attr._compression_enabled[BuildSettingInfo].value:
         compressed_apex_output_file = _run_apex_compression_tool(ctx, apex_toolchain, signed_apex, ctx.attr.name + ".capex.unsigned")
         signed_capex = ctx.outputs.capex_output
         _run_signapk(ctx, compressed_apex_output_file, signed_capex, private_key, public_key, "BazelCompressedApexSigning")
@@ -810,6 +810,10 @@ When not set, defaults to 10000 (or "current").""",
             default = "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
             doc = "If specified, override the min_sdk_version of this apex and in the transition and checks for dependencies.",
         ),
+        "_compression_enabled": attr.label(
+            default = "//build/bazel/rules/apex:compression_enabled",
+            doc = "If specified along with compressible attribute, run compression tool",
+        ),
     },
     # The apex toolchain is not mandatory so that we don't get toolchain resolution errors even
     # when the apex is not compatible with the current target (via target_compatible_with).
@@ -854,7 +858,14 @@ def apex(
 
     apex_output = name + ".apex"
     capex_output = None
-    if compressible:
+
+    # Whether the compression is enabled is dependent on the CompressedApex
+    # and the build is not building for unbundled apps
+    # The logic that checks product vars is duplicate with //build/bazel/rules/apex:compression_enabled bool_setting.
+    # Because apex is a macro, we need to use product_vars from @soong_injection directly
+    if compressible and \
+       product_vars["CompressedApex"] and \
+       len(product_vars.get("Unbundled_apps", [])) == 0:
         capex_output = name + ".capex"
 
     if certificate and certificate_name:
