@@ -22,6 +22,30 @@
       },
       "revId": "2cc6910c30700c3964186e3dfe47bfb65fd84e91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c99c23_fa40d711",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-03T18:19:47Z",
+      "side": 1,
+      "message": "Thanks for the suggestion!\n\nI was looking for a way to mock to @soong_injection but couldn\u0027t. Centralize this into a bool_setting makes it testable.\n\nPTAL at https://android-review.git.corp.google.com/c/platform/build/bazel/+/2466933/2..4.",
+      "parentUuid": "296bf447_d1940aca",
+      "range": {
+        "startLine": 183,
+        "startChar": 23,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "2cc6910c30700c3964186e3dfe47bfb65fd84e91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
