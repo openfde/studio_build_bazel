@@ -23,6 +23,8 @@ readonly ZIPPER=$(rlocation bazel_tools/tools/zip/zipper/zipper)
 readonly -a AAB_FILES=(
   "BundleConfig.pb"
   "base/apex.pb"
+  "base/apex/arm64-v8a.armeabi-v7a.build_info.pb"
+  "base/apex/arm64-v8a.armeabi-v7a.img"
   "base/apex/arm64-v8a.build_info.pb"
   "base/apex/arm64-v8a.img"
   "base/apex/armeabi-v7a.build_info.pb"
@@ -31,6 +33,8 @@ readonly -a AAB_FILES=(
   "base/apex/x86.img"
   "base/apex/x86_64.build_info.pb"
   "base/apex/x86_64.img"
+  "base/apex/x86_64.x86.build_info.pb"
+  "base/apex/x86_64.x86.img"
   "base/manifest/AndroidManifest.xml"
   "base/root/apex_manifest.pb"
 )
