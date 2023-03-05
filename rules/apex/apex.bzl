@@ -12,15 +12,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
-load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate_with_default_cert")
-load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "ApexCcMkInfo", "apex_cc_aspect")
-load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
-load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
-load("//build/bazel/rules/cc:clang_tidy.bzl", "collect_deps_clang_tidy_info")
+load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
 load("//build/bazel/rules:sh_binary.bzl", "ShBinaryInfo")
 load("//build/bazel/rules:toolchain_utils.bzl", "verify_toolchain_exists")
+load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate_with_default_cert")
+load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "ApexCcMkInfo", "apex_cc_aspect")
+load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
+load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
+load("//build/bazel/rules/cc:clang_tidy.bzl", "collect_deps_clang_tidy_info")
+load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
+load("//build/bazel/rules/common:api.bzl", "default_app_target_sdk")
 load(
     "//build/bazel/rules/license:license_aspect.bzl",
     "RuleLicensedDependenciesInfo",
@@ -29,18 +36,11 @@ load(
     "license_map_notice_files",
     "license_map_to_json",
 )
-load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load(":apex_available.bzl", "ApexAvailableInfo", "apex_available_aspect")
-load(":apex_key.bzl", "ApexKeyInfo")
-load(":apex_info.bzl", "ApexInfo", "ApexMkInfo")
-load(":bundle.bzl", "apex_zip_files")
 load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_deps_validation_aspect", "validate_apex_deps")
-load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
-load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
-load("@soong_injection//product_config:product_variables.bzl", "product_vars")
-load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
-load("//build/bazel/rules/common:api.bzl", "default_app_target_sdk")
+load(":apex_info.bzl", "ApexInfo", "ApexMkInfo")
+load(":apex_key.bzl", "ApexKeyInfo")
+load(":bundle.bzl", "apex_zip_files")
 
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
@@ -212,14 +212,10 @@ def _generate_canned_fs_config(ctx, filepaths):
             for i in range(1, len(dirs) + 1):
                 apex_subdirs_set["/".join(dirs[:i])] = True
 
-    # The order of entries is significant. Later entries are preferred over
-    # earlier entries. Keep this consistent with Soong.
     config_lines = []
-    config_lines += ["/ 1000 1000 0755"]
-    config_lines += ["/apex_manifest.json 1000 1000 0644"]
-    config_lines += ["/apex_manifest.pb 1000 1000 0644"]
-
-    filepaths = sorted(filepaths)
+    config_lines.append("/ 1000 1000 0755")
+    config_lines.append("/apex_manifest.json 1000 1000 0644")
+    config_lines.append("/apex_manifest.pb 1000 1000 0644")
 
     # Readonly if not executable.
     config_lines += ["/" + f + " 1000 1000 0644" for f in filepaths if not f.startswith("bin/")]
@@ -231,6 +227,8 @@ def _generate_canned_fs_config(ctx, filepaths):
     config_lines += ["/" + d + " 0 2000 0755" for d in sorted(apex_subdirs_set.keys())]
 
     file = ctx.actions.declare_file(ctx.attr.name + "_canned_fs_config.txt")
+
+    # Soong also sorts the config lines to be consistent with bazel
     ctx.actions.write(file, "\n".join(sorted(config_lines)) + "\n")
 
     return file
@@ -257,22 +255,20 @@ def _mark_manifest_as_test_only(ctx, apex_toolchain):
     if ctx.file.android_manifest == None:
         return None
 
-    args = ctx.actions.args()
-    args.add("--test-only")
-
     android_manifest = ctx.file.android_manifest
     dir_name = android_manifest.dirname
     base_name = android_manifest.basename
     android_manifest_fixed = ctx.actions.declare_file(paths.join(dir_name, "manifest_fixer", base_name))
 
-    args.add(android_manifest)
-    args.add(android_manifest_fixed)
-
     ctx.actions.run(
         inputs = [android_manifest],
         outputs = [android_manifest_fixed],
         executable = apex_toolchain.manifest_fixer[DefaultInfo].files_to_run,
-        arguments = [args],
+        arguments = [
+            "--test-only",
+            android_manifest.path,
+            android_manifest_fixed.path,
+        ],
         mnemonic = "MarkAndroidManifestTestOnly",
     )
 
@@ -309,8 +305,6 @@ def _generate_notices(ctx, apex_toolchain):
     # Run HTML notice file generator.
     notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
     notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
-    args = ctx.actions.args()
-    args.add_all(["-o", notice_file, licenses_file])
 
     # TODO(asmundak): should we extend it with license info for self
     # (the case when APEX itself has applicable_licenses attribute)?
@@ -321,7 +315,7 @@ def _generate_notices(ctx, apex_toolchain):
         outputs = [notice_file],
         executable = notice_generator,
         tools = [notice_generator],
-        arguments = [args],
+        arguments = ["-o", notice_file.path, licenses_file.path],
     )
     return notice_file
 
@@ -471,15 +465,8 @@ def _run_apexer(ctx, apex_toolchain):
         make_modules_to_install = make_modules_to_install,
     )
 
-# Sign a file with signapk.
 def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemonic):
-    # Arguments
-    args = ctx.actions.args()
-    args.add_all(["-a", 4096])
-    args.add_all(["--align-file-size"])
-    args.add_all([public_key, private_key])
-    args.add_all([unsigned_file, signed_file])
-
+    """Sign a file with signapk."""
     ctx.actions.run(
         inputs = [
             unsigned_file,
@@ -489,7 +476,15 @@ def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemo
         ],
         outputs = [signed_file],
         executable = ctx.executable._signapk,
-        arguments = [args],
+        arguments = [
+            "-a",
+            "4096",
+            "--align-file-size",
+            public_key.path,
+            private_key.path,
+            unsigned_file.path,
+            signed_file.path,
+        ],
         mnemonic = mnemonic,
     )
 
@@ -503,14 +498,6 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
     # Outputs
     compressed_file = ctx.actions.declare_file(output_file_name)
 
-    # Arguments
-    args = ctx.actions.args()
-    args.add_all(["compress"])
-    tool_dirs = [apex_toolchain.soong_zip.dirname, avbtool_files.executable.dirname]
-    args.add_all(["--apex_compression_tool", ":".join(tool_dirs)])
-    args.add_all(["--input", input_file])
-    args.add_all(["--output", compressed_file])
-
     ctx.actions.run(
         inputs = [input_file],
         tools = [
@@ -520,7 +507,15 @@ def _run_apex_compression_tool(ctx, apex_toolchain, input_file, output_file_name
         ],
         outputs = [compressed_file],
         executable = apex_compression_tool_files,
-        arguments = [args],
+        arguments = [
+            "compress",
+            "--apex_compression_tool",
+            ":".join([apex_toolchain.soong_zip.dirname, avbtool_files.executable.dirname]),
+            "--input",
+            input_file.path,
+            "--output",
+            compressed_file.path,
+        ],
         mnemonic = "BazelApexCompressing",
     )
     return compressed_file
@@ -694,30 +689,45 @@ STANDARD_PAYLOAD_ASPECTS = [
 _apex = rule(
     implementation = _apex_rule_impl,
     attrs = {
-        # Attributes that configure the APEX container.
-        "manifest": attr.label(allow_single_file = [".json"]),
+        "allowed_apex_deps_manifest": attr.label(
+            allow_single_file = True,
+            default = "//packages/modules/common/build:allowed_deps.txt",
+        ),
         "android_manifest": attr.label(allow_single_file = [".xml"]),
-        "package_name": attr.string(),
-        "logging_parent": attr.string(),
-        "file_contexts": attr.label(allow_single_file = True, mandatory = True),
-        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+
+        # APEX predefined outputs.
+        "apex_output": attr.output(doc = "signed .apex output"),
+        "base_apex_name": attr.string(
+            default = "",
+            doc = "The name of the base apex of this apex. For example, the AOSP variant of this apex.",
+        ),
+        "binaries": attr.label_list(
+            providers = [
+                # The dependency must produce _all_ of the providers in _one_ of these lists.
+                [ShBinaryInfo, RuleLicensedDependenciesInfo],  # sh_binary
+                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo, ApexCcMkInfo, RuleLicensedDependenciesInfo],  # cc_binary (stripped)
+            ],
+            cfg = apex_transition,
+            aspects = [apex_cc_aspect] + STANDARD_PAYLOAD_ASPECTS,
+        ),
+        "capex_output": attr.output(doc = "signed .capex output"),
         "certificate": attr.label(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
         ),
+        "compressible": attr.bool(default = False),
+        "file_contexts": attr.label(allow_single_file = True, mandatory = True),
+        "installable": attr.bool(default = True),
+        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "logging_parent": attr.string(),
+        # Attributes that configure the APEX container.
+        "manifest": attr.label(allow_single_file = [".json"]),
         "min_sdk_version": attr.string(
             default = "current",
             doc = """The minimum SDK version that this APEX must support at minimum. This is usually set to
 the SDK version that the APEX was first introduced.
 
 When not set, defaults to 10000 (or "current").""",
-        ),
-        "updatable": attr.bool(default = True),
-        "installable": attr.bool(default = True),
-        "compressible": attr.bool(default = False),
-        "base_apex_name": attr.string(
-            default = "",
-            doc = "The name of the base apex of this apex. For example, the AOSP variant of this apex.",
         ),
 
         # Attributes that contribute to the payload.
@@ -733,47 +743,25 @@ When not set, defaults to 10000 (or "current").""",
             cfg = shared_lib_transition_64,
             doc = "The libs compiled for 64-bit",
         ),
-        "binaries": attr.label_list(
-            providers = [
-                # The dependency must produce _all_ of the providers in _one_ of these lists.
-                [ShBinaryInfo, RuleLicensedDependenciesInfo],  # sh_binary
-                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo, ApexCcMkInfo, RuleLicensedDependenciesInfo],  # cc_binary (stripped)
-            ],
-            cfg = apex_transition,
-            aspects = [apex_cc_aspect] + STANDARD_PAYLOAD_ASPECTS,
-        ),
+        "package_name": attr.string(),
         "prebuilts": attr.label_list(
             providers = [PrebuiltFileInfo, RuleLicensedDependenciesInfo],
             cfg = apex_transition,
             aspects = STANDARD_PAYLOAD_ASPECTS,
         ),
-
-        # APEX predefined outputs.
-        "apex_output": attr.output(doc = "signed .apex output"),
-        "capex_output": attr.output(doc = "signed .capex output"),
+        "updatable": attr.bool(default = True),
 
         # Required to use apex_transition. This is an acknowledgement to the risks of memory bloat when using transitions.
         "_allowlist_function_transition": attr.label(default = "@bazel_tools//tools/allowlists/function_transition_allowlist"),
+        "_apex_global_min_sdk_version_override": attr.label(
+            default = "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
+            doc = "If specified, override the min_sdk_version of this apex and in the transition and checks for dependencies.",
+        ),
 
-        # Tools that are not part of the apex_toolchain.
-        "_staging_dir_builder": attr.label(
-            cfg = "exec",
-            doc = "The staging dir builder to avoid the problem where symlinks are created inside apex image.",
-            executable = True,
-            default = "//build/bazel/rules:staging_dir_builder",
-        ),
-        "_signapk": attr.label(
-            cfg = "exec",
-            doc = "The signapk tool.",
-            executable = True,
-            default = "//build/make/tools/signapk",
-        ),
-        "_zip2zip": attr.label(
-            cfg = "exec",
-            allow_single_file = True,
-            doc = "The tool zip2zip. Used to convert apex file to the expected directory structure.",
-            default = "//build/soong/cmd/zip2zip:zip2zip",
-            executable = True,
+        # Build settings.
+        "_apexer_verbose": attr.label(
+            default = "//build/bazel/rules/apex:apexer_verbose",
+            doc = "If enabled, make apexer log verbosely.",
         ),
         "_merge_zips": attr.label(
             cfg = "exec",
@@ -782,31 +770,36 @@ When not set, defaults to 10000 (or "current").""",
             default = "//prebuilts/build-tools:linux-x86/bin/merge_zips",
             executable = True,
         ),
+        "_override_apex_manifest_default_version": attr.label(
+            default = "//build/bazel/rules/apex:override_apex_manifest_default_version",
+            doc = "If specified, override 'version: 0' in apex_manifest.json with this value instead of the branch default. Non-zero versions will not be changed.",
+        ),
         "_platform_utils": attr.label(
             default = Label("//build/bazel/platforms:platform_utils"),
+        ),
+        "_signapk": attr.label(
+            cfg = "exec",
+            doc = "The signapk tool.",
+            executable = True,
+            default = "//build/make/tools/signapk",
+        ),
+        "_staging_dir_builder": attr.label(
+            cfg = "exec",
+            doc = "The staging dir builder to avoid the problem where symlinks are created inside apex image.",
+            executable = True,
+            default = "//build/bazel/rules:staging_dir_builder",
         ),
 
         # allowed deps check
         "_unsafe_disable_apex_allowed_deps_check": attr.label(
             default = "//build/bazel/rules/apex:unsafe_disable_apex_allowed_deps_check",
         ),
-        "allowed_apex_deps_manifest": attr.label(
+        "_zip2zip": attr.label(
+            cfg = "exec",
             allow_single_file = True,
-            default = "//packages/modules/common/build:allowed_deps.txt",
-        ),
-
-        # Build settings.
-        "_apexer_verbose": attr.label(
-            default = "//build/bazel/rules/apex:apexer_verbose",
-            doc = "If enabled, make apexer log verbosely.",
-        ),
-        "_override_apex_manifest_default_version": attr.label(
-            default = "//build/bazel/rules/apex:override_apex_manifest_default_version",
-            doc = "If specified, override 'version: 0' in apex_manifest.json with this value instead of the branch default. Non-zero versions will not be changed.",
-        ),
-        "_apex_global_min_sdk_version_override": attr.label(
-            default = "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
-            doc = "If specified, override the min_sdk_version of this apex and in the transition and checks for dependencies.",
+            doc = "The tool zip2zip. Used to convert apex file to the expected directory structure.",
+            default = "//build/soong/cmd/zip2zip:zip2zip",
+            executable = True,
         ),
     },
     # The apex toolchain is not mandatory so that we don't get toolchain resolution errors even
