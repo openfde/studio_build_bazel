@@ -44,6 +44,8 @@ load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
 load("//build/bazel/rules/common:api.bzl", "default_app_target_sdk")
 
+SDK_VERSION_SUFFIX = ".$$(cat out/soong/api_fingerprint.txt)"
+
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
 
@@ -327,6 +329,15 @@ def _generate_notices(ctx, apex_toolchain):
     )
     return notice_file
 
+def _use_api_fingerprint(ctx):
+    if not product_vars["Unbundled_build"]:
+        return False
+    if product_vars["Always_use_prebuilt_sdks"]:
+        return False
+    if not ctx.attr._unbundled_build_target_sdk_with_api_fingerprint:
+        return False
+    return True
+
 # apexer - generate the APEX file.
 def _run_apexer(ctx, apex_toolchain):
     # Inputs
@@ -341,6 +352,7 @@ def _run_apexer(ctx, apex_toolchain):
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
     notices_file = _generate_notices(ctx, apex_toolchain)
+    api_fingerprint_file = []
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
     ctx.actions.write(file_mapping_file, json.encode({k: v.path for k, v in file_mapping.items()}))
@@ -384,7 +396,13 @@ def _run_apexer(ctx, apex_toolchain):
         args.add_all(["--logging_parent", ctx.attr.logging_parent])
 
     # TODO(b/243393960): Support API fingerprinting for APEXes for pre-release SDKs.
-    args.add_all(["--target_sdk_version", default_app_target_sdk()])
+    use_api_fingerprint = _use_api_fingerprint(ctx)
+    target_sdk_version = default_app_target_sdk()
+    if use_api_fingerprint:
+        target_sdk_version = str(product_vars.get("Platform_sdk_version")) + SDK_VERSION_SUFFIX
+        api_fingerprint_file = ctx.file._api_fingerprint_txt
+        args.add(api_fingerprint_file.path)
+    args.add_all(["--target_sdk_version", target_sdk_version])
 
     # TODO(b/215339575): This is a super rudimentary way to convert "current" to a numerical number.
     # Generalize this to API level handling logic in a separate Starlark utility, preferably using
@@ -397,6 +415,10 @@ def _run_apexer(ctx, apex_toolchain):
     min_sdk_version = maybe_override_min_sdk_version(min_sdk_version, override_min_sdk_version)
 
     # TODO(b/243393960): Support API fingerprinting for APEXes for pre-release SDKs.
+    if use_api_fingerprint:
+        min_sdk_version = str(product_vars.get("Platform_sdk_version")) + SDK_VERSION_SUFFIX
+        api_fingerprint_file = ctx.file._api_fingerprint_txt
+        args.add(api_fingerprint_file.path)
     args.add_all(["--min_sdk_version", min_sdk_version])
 
     # apexer needs the list of directories containing all auxilliary tools invoked during
@@ -809,6 +831,15 @@ When not set, defaults to 10000 (or "current").""",
         "_apex_global_min_sdk_version_override": attr.label(
             default = "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
             doc = "If specified, override the min_sdk_version of this apex and in the transition and checks for dependencies.",
+        ),
+
+        # Api_fingerprint
+        "_unbundled_build_target_sdk_with_api_fingerprint": attr.label(
+            default = "//build/bazel/rules/apex:_unbundled_build_target_sdk_with_api_fingerprint",
+        ),
+        "_api_fingerprint_txt": attr.label(
+            default = "//frameworks/base/api:api_fingerprint",
+            allow_single_file = True,
         ),
     },
     # The apex toolchain is not mandatory so that we don't get toolchain resolution errors even
