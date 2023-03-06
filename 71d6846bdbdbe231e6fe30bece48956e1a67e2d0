@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6794d4_b25530b8",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:32:05Z",
+      "side": 0,
+      "message": "It\u0027s recommended to use ctx.actions.args() generally, and avoiding File#path for deferred string expansion: https://bazel.build/rules/performance#ctx-actions-args\n\nI don\u0027t think we need to make these changes to args. Please restore.",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 52
+      },
+      "revId": "71d6846bdbdbe231e6fe30bece48956e1a67e2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20cb2e7_c355e937",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:32:05Z",
+      "side": 0,
+      "message": "Restore this sort - the original ordering was meaningful. The new order messes up the comments. I believe you can add a `# do not sort` pragma in the list for buildifier.",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 55
+      },
+      "revId": "71d6846bdbdbe231e6fe30bece48956e1a67e2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
