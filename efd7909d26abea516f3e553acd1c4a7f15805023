@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d781f8_6389985a",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T12:08:22Z",
+      "side": 1,
+      "message": "can you turn this into a function and reuse it in the BUILD file?",
+      "range": {
+        "startLine": 867,
+        "startChar": 7,
+        "endLine": 868,
+        "endChar": 55
+      },
+      "revId": "efd7909d26abea516f3e553acd1c4a7f15805023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
