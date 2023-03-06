@@ -16,6 +16,24 @@
       "message": "Should we have a test (either this one or an additional test) where\n```\nconfig_settings \u003d {\n    \"@//build/bazel/rules/apex:compression_enabled\": False,\n},\n```\nand\n```\ntest_apex(\n    name \u003d name,\n    compressible \u003d True\n)\n```\n?",
       "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b558f41_39142543",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-06T21:38:34Z",
+      "side": 1,
+      "message": "That\u0027s a good point. We should but it\u0027s not possible to do so because apex is a macro.\n\nIf we mock the config setting to False and compressible attr to True, the conditions aren\u0027t enough for the macro to skip declaring the output file because the apex macro uses [`compression_enabled()`](https://android-review.git.corp.google.com/c/platform/build/bazel/+/2470780/4/rules/apex/apex.bzl#870) which is purely from `product_vars`. There is not way to mock the loaded product_vars with the current testing infra.\n\nHence, the test you mentioned (which is nice-to-have) will result to the file missing generating action.",
+      "parentUuid": "b0c33f5c_a354f23b",
+      "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
