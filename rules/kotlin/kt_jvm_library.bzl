@@ -67,7 +67,7 @@ def kt_jvm_library(
     if resource_strip_prefix != None:
         java_import_name = name + "resources"
         kt_res_jar_name = name + "resources_jar"
-        native.java_import(
+        java_import(
             name = java_import_name,
             jars = [":" + kt_res_jar_name],
         )
