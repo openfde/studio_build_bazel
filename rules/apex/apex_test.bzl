@@ -24,6 +24,7 @@ load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules/test_common:rules.bzl", "expect_failure_test", "target_under_test_exist_test")
 load("//build/bazel/rules:prebuilt_file.bzl", "prebuilt_file")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
+load(":apex.bzl", "SDK_VERSION_SUFFIX")
 load(":apex_info.bzl", "ApexInfo", "ApexMkInfo")
 load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_dep_infos_to_allowlist_strings")
 load(":apex_test_helpers.bzl", "test_apex")
@@ -2363,6 +2364,67 @@ def _test_apex_in_bundled_build():
 
     return test_name
 
+def _min_target_sdk_version_api_fingerprint_test(ctx):
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+
+    apexer_action = None
+    for action in actions:
+        if action.argv == None:
+            continue
+        if "--min_sdk_version" in action.argv:
+            apexer_action = action
+            break
+
+    asserts.true(
+        env,
+        apexer_action != None,
+        "There is no apexer action in all the actions",
+    )
+
+    argv = apexer_action.argv
+    expected_sdk_version = "123" + SDK_VERSION_SUFFIX
+
+    asserts.equals(
+        env,
+        expected = expected_sdk_version,
+        actual = argv[argv.index("--min_sdk_version") + 1],
+    )
+
+    asserts.equals(
+        env,
+        expected = expected_sdk_version,
+        actual = argv[argv.index("--target_sdk_version") + 1],
+    )
+
+    return analysistest.end(env)
+
+min_target_sdk_version_api_fingerprint_test = analysistest.make(
+    _min_target_sdk_version_api_fingerprint_test,
+    config_settings = {
+        "@//build/bazel/rules/apex:unbundled_build": True,
+        "@//build/bazel/rules/apex:always_use_prebuilt_sdks": False,
+        "@//build/bazel/rules/apex:unbundled_build_target_sdk_with_api_fingerprint": True,
+        "@//build/bazel/rules/apex:platform_sdk_codename": "123",
+    },
+)
+
+def _test_min_target_sdk_version_api_fingerprint():
+    name = "min_target_sdk_version_api_fingerprint"
+    test_name = name + "_test"
+
+    test_apex(
+        name = name,
+        min_sdk_version = "current",
+    )
+
+    min_target_sdk_version_api_fingerprint_test(
+        name = test_name,
+        target_under_test = name,
+    )
+
+    return test_name
+
 def apex_test_suite(name):
     native.test_suite(
         name = name,
@@ -2412,5 +2474,6 @@ def apex_test_suite(name):
             _test_directly_included_stubs_lib_with_indirectly_static_variant(),
             _test_apex_in_unbundled_build(),
             _test_apex_in_bundled_build(),
+            _test_min_target_sdk_version_api_fingerprint(),
         ] + _test_apex_transition(),
     )
