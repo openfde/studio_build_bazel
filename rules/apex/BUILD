@@ -135,6 +135,24 @@ bool_setting(
     visibility = ["//visibility:public"],
 )
 
+bool_flag(
+    name = "unbundled_build_target_sdk_with_api_fingerprint",
+    build_setting_default = is_env_true(env.get("UNBUNDLED_BUILD_TARGET_SDK_WITH_API_FINGERPRINT")),
+    visibility = ["//visibility:public"],
+)
+
+bool_setting(
+    name = "always_use_prebuilt_sdks",
+    build_setting_default = product_vars["Always_use_prebuilt_sdks"],
+    visibility = ["//visibility:public"],
+)
+
+string_setting(
+    name = "platform_sdk_codename",
+    build_setting_default = product_vars["Platform_sdk_codename"],
+    visibility = ["//visibility:public"],
+)
+
 toolchain_type(name = "apex_toolchain_type")
 
 apex_toolchain(
