@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38090ee9_cc6b3e9e",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T14:55:01Z",
+      "side": 1,
+      "message": "Yes - sorry!",
+      "parentUuid": "156c729f_59cfbe1b",
+      "range": {
+        "startLine": 2165,
+        "startChar": 4,
+        "endLine": 2165,
+        "endChar": 21
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d429d097_e0110de0",
@@ -142,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae2df86_a6354737",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T14:55:01Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "8821d660_979bd44b",
+      "range": {
+        "startLine": 2218,
+        "startChar": 4,
+        "endLine": 2218,
+        "endChar": 13
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6fd8aa1_66fa253f",
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "I believe the manual tag is already there?",
       "parentUuid": "f6fd8aa1_66fa253f",
+      "range": {
+        "startLine": 2269,
+        "startChar": 4,
+        "endLine": 2269,
+        "endChar": 13
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7543a0c_22c71843",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T14:55:01Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "3e927ecd_6185e886",
       "range": {
         "startLine": 2269,
         "startChar": 4,
