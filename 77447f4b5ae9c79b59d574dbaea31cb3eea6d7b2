@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c33f5c_a354f23b",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-06T20:39:38Z",
+      "side": 1,
+      "message": "Should we have a test (either this one or an additional test) where\n```\nconfig_settings \u003d {\n    \"@//build/bazel/rules/apex:compression_enabled\": False,\n},\n```\nand\n```\ntest_apex(\n    name \u003d name,\n    compressible \u003d True\n)\n```\n?",
+      "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
