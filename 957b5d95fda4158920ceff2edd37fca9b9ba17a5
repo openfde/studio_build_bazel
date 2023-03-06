@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e77207f_6012c601",
+        "filename": "rules/java/merged_txts.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-03-06T02:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874b4e51_f08c23cd",
+      "range": {
+        "startLine": 71,
+        "startChar": 19,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "957b5d95fda4158920ceff2edd37fca9b9ba17a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a392a1_eeb6a40d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-02T17:24:58Z",
       "side": 1,
       "message": "looks to be duplicated for each test, can you just share the code and just pass in the strings? (I think the \"dep\" could be named the same thing in each, though)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "957b5d95fda4158920ceff2edd37fca9b9ba17a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef59166_8382a197",
+        "filename": "rules/java/merged_txts_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-03-06T02:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a392a1_eeb6a40d",
       "range": {
         "startLine": 65,
         "startChar": 0,
