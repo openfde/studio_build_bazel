@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5386ceb3_e7ffe3f0",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2165,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:47:10Z",
+      "side": 1,
+      "message": "add `manual` tag?",
+      "range": {
+        "startLine": 2165,
+        "startChar": 4,
+        "endLine": 2165,
+        "endChar": 21
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d429d097_e0110de0",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2180,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:47:10Z",
+      "side": 1,
+      "message": "add `manual` tag?",
+      "range": {
+        "startLine": 2180,
+        "startChar": 4,
+        "endLine": 2180,
+        "endChar": 17
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e0c2a4_9ab25542",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:47:10Z",
+      "side": 1,
+      "message": "add `manual` tag?",
+      "range": {
+        "startLine": 2218,
+        "startChar": 4,
+        "endLine": 2218,
+        "endChar": 13
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fd8aa1_66fa253f",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2269,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-06T07:47:10Z",
+      "side": 1,
+      "message": "add `manual` tag?",
+      "range": {
+        "startLine": 2269,
+        "startChar": 4,
+        "endLine": 2269,
+        "endChar": 13
+      },
+      "revId": "2310110e972113d03af1560302cbf48ec2b42897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
