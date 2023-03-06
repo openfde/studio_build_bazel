@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b121a95_9b48afc6",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-06T19:12:39Z",
+      "side": 0,
+      "message": "oh, sorry, `path` being a property lead me to think it was free. Done.",
+      "parentUuid": "9b6794d4_b25530b8",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 313,
+        "endChar": 52
+      },
+      "revId": "71d6846bdbdbe231e6fe30bece48956e1a67e2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20cb2e7_c355e937",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-06T07:32:05Z",
       "side": 0,
       "message": "Restore this sort - the original ordering was meaningful. The new order messes up the comments. I believe you can add a `# do not sort` pragma in the list for buildifier.",
+      "range": {
+        "startLine": 697,
+        "startChar": 0,
+        "endLine": 697,
+        "endChar": 55
+      },
+      "revId": "71d6846bdbdbe231e6fe30bece48956e1a67e2d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1aa2e0a_c151665d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-06T19:12:39Z",
+      "side": 0,
+      "message": "Restored, and for some reason `buildifier -lint\u003dfix` is not sorting it anymore even without that comment.",
+      "parentUuid": "d20cb2e7_c355e937",
       "range": {
         "startLine": 697,
         "startChar": 0,
