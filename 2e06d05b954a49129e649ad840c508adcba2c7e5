@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cb9cbb_3fd8107b",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-06T19:28:53Z",
+      "side": 1,
+      "message": "This likely needs to be moved to a more product config-centric location, as other rule types could need to read it, and the mechanism for transitioning into another product needs to be more standardized to not only transition on --platforms, but also these extra build settings.\n\nDepending on how much bazel gets in our way, we may not even need the separate build setting, and instead reading the secondary arch properly from a transition-capable product config would be enough.\n\nBut we can leave it here for now.",
+      "revId": "2e06d05b954a49129e649ad840c508adcba2c7e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
