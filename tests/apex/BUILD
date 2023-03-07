@@ -24,6 +24,21 @@ apex_compression_test(
 )
 
 genrule(
+    name = "build.bazel.examples.apex.minimal_aapt2_badging",
+    testonly = True,
+    srcs = ["//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal.apex"],
+    outs = ["minimal_apex_aapt2_badging.txt"],
+    cmd = "$(location //frameworks/base/tools/aapt2) dump badging $< > $@",
+    tools = ["//frameworks/base/tools/aapt2"],
+)
+
+diff_test(
+    name = "minimal_apex_aapt2_badging_test",
+    file1 = "minimal_apex_aapt2_badging.txt",
+    file2 = "minimal_apex_aapt2_badging.golden",
+)
+
+genrule(
     name = "adbd_aab_zipinfo",
     testonly = True,
     srcs = ["//build/bazel/vendor/google:com.android.adbd_apex_aab"],
