@@ -34,6 +34,24 @@
       "parentUuid": "b0c33f5c_a354f23b",
       "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea04c02_5384fb7a",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-07T14:27:04Z",
+      "side": 1,
+      "message": "Ah I see. Would we be able to write this test if the `capex` attr was an `attr.string` instead of an `attr.output` (and then we instead declare the file inside the `_apex` rule)?\n\nNot asking for this CL specifically, just wondering in general now.",
+      "parentUuid": "1b558f41_39142543",
+      "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
