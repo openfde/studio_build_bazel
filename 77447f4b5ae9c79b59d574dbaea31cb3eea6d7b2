@@ -52,6 +52,24 @@
       "parentUuid": "1b558f41_39142543",
       "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217def28_00c1158a",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-07T15:13:29Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. Apparently, the current implementation is by design to allow building the outputs directly.\n\nSee https://cs.android.com/android/platform/build/bazel/+/master:rules/apex/apex.bzl;l\u003d895-903;drc\u003d71d6846bdbdbe231e6fe30bece48956e1a67e2d0",
+      "parentUuid": "bea04c02_5384fb7a",
+      "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
