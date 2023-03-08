@@ -70,6 +70,24 @@
       "parentUuid": "bea04c02_5384fb7a",
       "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e33ab47_0b960d77",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-08T09:40:46Z",
+      "side": 1,
+      "message": "I believe named .capex outputs was implemented to reference them directly in BUILD files, but it\u0027s not strictly necessary. If it makes it more testable, please feel free to change it.\n\n1) mixed builds - rely on providers to request the .capex.\n2) standalone builds - we could switch to using `--output_groups\u003dcapex` on the command line and `filegroup.output_groups` on the BUILD file instead of named outputs.",
+      "parentUuid": "217def28_00c1158a",
+      "revId": "77447f4b5ae9c79b59d574dbaea31cb3eea6d7b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
