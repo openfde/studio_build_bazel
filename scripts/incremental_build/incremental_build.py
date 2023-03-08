@@ -224,7 +224,8 @@ def main():
 
   perf_metrics.tabulate_metrics_csv(user_input.log_dir)
   perf_metrics.display_tabulated_metrics(user_input.log_dir)
-  pretty.pretty(user_input.log_dir, True)
+  pretty.summarize_metrics(user_input.log_dir, False)
+  pretty.display_summarized_metrics(user_input.log_dir)
 
 
 if __name__ == '__main__':

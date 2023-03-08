@@ -15,10 +15,12 @@
 # limitations under the License.
 import argparse
 import csv
-import functools
+import datetime
+import logging
 import re
 import statistics
-import sys
+import subprocess
+import textwrap
 from decimal import Decimal
 from pathlib import Path
 from typing import Callable
@@ -26,8 +28,6 @@ from typing import Callable
 from typing.io import TextIO
 
 import util
-
-NA = "   --:--"
 
 
 def normalize_rebuild(line: dict) -> dict:
@@ -46,41 +46,16 @@ def groupby(xs: list[dict], keyfn: Callable[[dict], str]) -> dict[
 
 
 def pretty_time(t_secs: Decimal) -> str:
-  s = int(t_secs.to_integral_exact())
-  h = int(s / 3600)
-  s = s % 3600
-  m = int(s / 60)
-  s = s % 60
-  if h > 0:
-    as_str = f'{h}:{m:02d}:{s:02d}'
-  elif m > 0:
-    as_str = f'{m}:{s:02d}'
-  else:
-    as_str = str(s)
-  return f'{as_str:>8s}'
+  t = datetime.timedelta(seconds=float(t_secs))
+  return util.hhmmss(t)
 
 
 def write_table(out: TextIO, rows: list[list[str]]):
-  def cell_width(prev, row):
-    for i in range(len(row)):
-      if len(prev) <= i:
-        prev.append(0)
-      prev[i] = max(prev[i], len(str(row[i])))
-    return prev
-
-  widths = functools.reduce(cell_width, rows, [])
-  fmt = "  ".join([f"%-{width}s" for width in widths]) + "\n"
-
-  def draw_separator():
-    table_width: int = functools.reduce(lambda a, b: a + b + 2, widths)
-    out.write("—" * table_width + "\n")
-
-  draw_separator()
-  out.write(fmt % tuple(str(header) for header in rows[0]))
-  draw_separator()
-  for r in rows[1:]:
-    out.write(fmt % tuple([str(cell) for cell in r]))
-  draw_separator()
+  for r in rows:
+    for c in r:
+      out.write(str(c) + ',')
+    out.write('\n')
+  return
 
 
 def seconds(s, acc=Decimal(0.0)) -> Decimal:
@@ -105,8 +80,8 @@ def _get_build_types(xs: list[dict]) -> list[str]:
   return build_types
 
 
-def pretty(log_dir: Path, include_rebuilds: bool):
-  filename = log_dir if log_dir.is_file() else log_dir.joinpath(util.CSV_FILE)
+def summarize_metrics(log_dir: Path, include_rebuilds: bool):
+  filename = log_dir if log_dir.is_file() else log_dir.joinpath(util.METRICS_TABLE)
   with open(filename) as f:
     csv_lines = [normalize_rebuild(line) for line in
                  csv.DictReader(f) if
@@ -134,7 +109,7 @@ def pretty(log_dir: Path, include_rebuilds: bool):
       for build_type in build_types:
         selected_lines = by_build_type.get(build_type)
         if not selected_lines:
-          row.append(NA)
+          row.append('')
         else:
           times = [seconds(l['time']) for l in selected_lines]
           cell = pretty_time(statistics.median(times))
@@ -143,13 +118,27 @@ def pretty(log_dir: Path, include_rebuilds: bool):
           row.append(cell)
       rows.append(row)
 
-  write_table(sys.stdout, rows)
+  with open(log_dir.joinpath(util.SUMMARY_TABLE), mode='wt') as f:
+    write_table(f, rows)
+
+
+def display_summarized_metrics(log_dir: Path):
+  cmd = f'column -t -s, {log_dir.joinpath(util.SUMMARY_TABLE)}'
+  output = subprocess.check_output(cmd, shell=True, text=True)
+  logging.info(textwrap.dedent(f'''
+  %s
+  TIPS:
+  To view condensed overview:
+  %s
+  '''), output, cmd)
 
 
 if __name__ == "__main__":
+  logging.root.setLevel(logging.INFO)
   p = argparse.ArgumentParser()
   p.add_argument('--include-rebuilds', default=False, action='store_true')
   p.add_argument('log_dir', nargs='?', type=Path,
                  default=util.get_default_log_dir())
   options = p.parse_args()
-  pretty(options.log_dir, options.include_rebuilds)
+  summarize_metrics(options.log_dir, options.include_rebuilds)
+  display_summarized_metrics(options.log_dir)

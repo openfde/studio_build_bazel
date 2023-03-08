@@ -26,7 +26,8 @@ from typing import Final
 from typing import Generator
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
-CSV_FILE: Final[str] = 'metrics.csv'
+METRICS_TABLE: Final[str] = 'metrics.csv'
+SUMMARY_TABLE: Final[str] = 'summary.csv'
 RUN_DIR_PREFIX: Final[str] = 'run'
 BUILD_INFO_JSON: Final[str] = 'build_info.json'
 
@@ -49,7 +50,7 @@ def get_csv_columns_cmd(d: Path) -> str:
   :param d: the log directory
   :return: a quick shell command to view columns in metrics.csv
   """
-  csv_file = d.joinpath(CSV_FILE)
+  csv_file = d.joinpath(METRICS_TABLE)
   return f'head -n 1 "{csv_file.absolute()}" | sed "s/,/\\n/g" | nl'
 
 
@@ -58,7 +59,7 @@ def get_cmd_to_display_tabulated_metrics(d: Path) -> str:
   :param d: the log directory
   :return: a quick shell command to view some collected metrics
   """
-  csv_file = d.joinpath(CSV_FILE)
+  csv_file = d.joinpath(METRICS_TABLE)
   headers: list[str] = []
   if csv_file.exists():
     with open(csv_file) as r:
