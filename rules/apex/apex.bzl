@@ -469,6 +469,7 @@ def _run_apexer(ctx, apex_toolchain):
         java_symbols_used_by_apex = _generate_java_symbols_used_by_apex(ctx, apex_toolchain),
         installed_files = _generate_installed_files_list(ctx, file_mapping),
         make_modules_to_install = make_modules_to_install,
+        staging_dir = staging_dir,
     )
 
 # Sign a file with signapk.
@@ -660,7 +661,11 @@ def _apex_rule_impl(ctx):
     transitive_apex_deps, transitive_unvalidated_targets_output_file, apex_deps_validation_files = _validate_apex_deps(ctx)
 
     return [
-        DefaultInfo(files = depset([signed_apex])),
+        DefaultInfo(files = depset([
+            signed_apex,
+            # force building staging_dir
+            apexer_outputs.staging_dir,
+        ])),
         ApexInfo(
             signed_output = signed_apex,
             signed_compressed_output = signed_capex,
