@@ -15,7 +15,7 @@
 # limitations under the License.
 import argparse
 import csv
-import functools
+import datetime
 import re
 import statistics
 import sys
@@ -52,41 +52,16 @@ def groupby(xs: list[dict], keyfn: Callable[[dict], str]) -> dict[
 
 
 def pretty_time(t_secs: Decimal) -> str:
-  s = int(t_secs.to_integral_exact())
-  h = int(s / 3600)
-  s = s % 3600
-  m = int(s / 60)
-  s = s % 60
-  if h > 0:
-    as_str = f'{h}:{m:02d}:{s:02d}'
-  elif m > 0:
-    as_str = f'{m}:{s:02d}'
-  else:
-    as_str = str(s)
-  return f'{as_str:>8s}'
+  t = datetime.timedelta(seconds=float(t_secs))
+  return util.hhmmss(t)
 
 
 def write_table(out: TextIO, rows: list[list[str]]):
-  def cell_width(prev, row):
-    for i in range(len(row)):
-      if len(prev) <= i:
-        prev.append(0)
-      prev[i] = max(prev[i], len(str(row[i])))
-    return prev
-
-  widths = functools.reduce(cell_width, rows, [])
-  fmt = "  ".join([f"%-{width}s" for width in widths]) + "\n"
-
-  def draw_separator():
-    table_width: int = functools.reduce(lambda a, b: a + b + 2, widths)
-    out.write("—" * table_width + "\n")
-
-  draw_separator()
-  out.write(fmt % tuple(str(header) for header in rows[0]))
-  draw_separator()
-  for r in rows[1:]:
-    out.write(fmt % tuple([str(cell) for cell in r]))
-  draw_separator()
+  for r in rows:
+    for c in r:
+      out.write(str(c) + ',')
+    out.write('\n')
+  return
 
 
 def seconds(s, acc=Decimal(0.0)) -> Decimal:

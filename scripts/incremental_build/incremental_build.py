@@ -221,7 +221,7 @@ def main():
 
   perf_metrics.write_summary_csv(user_input.log_dir)
   perf_metrics.show_summary(user_input.log_dir)
-  pretty.pretty(str(user_input.log_dir.joinpath(util.SUMMARY_CSV)), True)
+  pretty.pretty(str(user_input.log_dir.joinpath(util.SUMMARY_CSV)), False)
 
 
 if __name__ == '__main__':
