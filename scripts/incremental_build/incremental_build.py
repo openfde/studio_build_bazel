@@ -224,7 +224,7 @@ def main():
 
   perf_metrics.write_csv(user_input.log_dir)
   perf_metrics.show_csv(user_input.log_dir)
-  pretty.pretty(user_input.log_dir, True)
+  pretty.pretty(user_input.log_dir, False)
 
 
 if __name__ == '__main__':

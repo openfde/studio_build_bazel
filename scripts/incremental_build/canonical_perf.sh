@@ -89,4 +89,4 @@ else
   build -c 'modify .*/adb/daemon/main.cpp' --append-csv adbd
 fi
 
-pretty ${$log_dir:"$log_dir/metrics.csv"}
+pretty ${$log_dir:"$log_dir/metrics.csv"} | column -t -s,
