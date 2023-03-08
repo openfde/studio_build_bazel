@@ -16,6 +16,23 @@
       "message": "I am not 100% sure if this is the correct approach, so I am open to other suggestions.",
       "revId": "6897ee6808ab9bf1a539f0162f5ec8b436479752",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382d61a4_251f8d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-08T09:19:39Z",
+      "side": 1,
+      "message": "Do I understand correctly that @api_surfaces behave more like @soong_injection now (which warrants this rule) and will behave more like @rules_android or @rules_license in the future (which will work with local_repository)?\n\nIf so, LGTM.",
+      "revId": "6897ee6808ab9bf1a539f0162f5ec8b436479752",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
