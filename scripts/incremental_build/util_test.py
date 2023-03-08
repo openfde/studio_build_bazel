@@ -78,9 +78,9 @@ class UtilTest(unittest.TestCase):
 
   def test_hhmmss(self):
     examples = [
-        (datetime.timedelta(seconds=(2 * 60 + 5)), '00:02:05.000'),
+        (datetime.timedelta(seconds=(2 * 60 + 5)), '02:05.000'),
         (datetime.timedelta(seconds=(3600 + 23 * 60 + 45.897898)),
-         '01:23:45.898'),
+         '1:23:45.898'),
     ]
     for (ts, expected) in examples:
       self.subTest(ts=ts, expected=expected)
