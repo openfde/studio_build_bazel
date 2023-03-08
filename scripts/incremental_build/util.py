@@ -27,6 +27,7 @@ from typing import Generator
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
 CSV_FILE: Final[str] = 'metrics.csv'
+REDUCED_CSV_FILE: Final[str] = 'reduced.csv'
 RUN_DIR_PREFIX: Final[str] = 'run'
 BUILD_INFO_JSON: Final[str] = 'build_info.json'
 

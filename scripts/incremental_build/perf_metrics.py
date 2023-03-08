@@ -46,7 +46,7 @@ class PerfInfoOrEvent:
     if isinstance(self.start_time, int):
       epoch = datetime.datetime(1970, 1, 1, tzinfo=datetime.timezone.utc)
       self.start_time = epoch + datetime.timedelta(
-        microseconds=self.start_time / 1000)
+          microseconds=self.start_time / 1000)
 
 
 SOONG_PB = 'soong_metrics'
@@ -245,14 +245,15 @@ def show_csv(log_dir: Path):
   1 To view key metrics in metrics.csv:
     %s
   2 To view column headers:
-    %s'''), output, csv_cmd, util.get_csv_columns_cmd(log_dir))
+    %s
+    '''), output, csv_cmd, util.get_csv_columns_cmd(log_dir))
 
 
 def main():
   p = argparse.ArgumentParser(
-    formatter_class=argparse.RawTextHelpFormatter,
-    description='read archived perf metrics from [LOG_DIR] and '
-                f'summarize them into {util.CSV_FILE}')
+      formatter_class=argparse.RawTextHelpFormatter,
+      description='read archived perf metrics from [LOG_DIR] and '
+                  f'summarize them into {util.CSV_FILE}')
   default_log_dir = util.get_default_log_dir()
   p.add_argument('-l', '--log-dir', type=Path, default=default_log_dir,
                  help=textwrap.dedent('''
