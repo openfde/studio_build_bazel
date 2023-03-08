@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b7286f4_2eb8e993",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-08T23:41:09Z",
+      "side": 1,
+      "message": "`default_app_target_sdk` returns the result of `_parse_api_level_from_version`, which always returns an int now, so is calling `api_final_or_future` necessary? Is it so that we convert `9001`, `9002`, etc, into `10000`?",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87f63ef6_d34842d2",
         "filename": "rules/common/api.bzl",
         "patchSetId": 11
