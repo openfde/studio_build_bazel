@@ -90,6 +90,7 @@ def build_staging_dir(file_mapping_path, staging_dir_path, command_argv):
         # /usr/local/google/home/.../out/bazel/output_user_root/b1ed7e1e9af3ebbd1403e9cf794e4884/
         # execroot/__main__/bazel-out/android_target-fastbuild/bin/system/timezone/apex/
         # apex_manifest.pb
+        print("path_in_bazel", path_in_bazel)
         if os.path.islink(path_in_bazel):
             path_in_bazel = os.readlink(path_in_bazel)
 
@@ -98,7 +99,12 @@ def build_staging_dir(file_mapping_path, staging_dir_path, command_argv):
                 path_in_bazel = os.readlink(path_in_bazel)
 
         os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
+        # shutil.copy copies the file data and the file's permission mode.
+        # file's permission mode is helpful for tools, such as build/soong/scripts/gen_ndk_usedby_apex.sh,
+        # that rely on the permission mode of the artifacts.
         shutil.copyfile(path_in_bazel, path_in_staging_dir, follow_symlinks=False)
+        print(path_in_bazel, oct(os.stat(path_in_bazel).st_mode))
+        print(path_in_staging_dir, oct(os.stat(path_in_staging_dir).st_mode))
 
     result = subprocess.run(command_argv)
 
@@ -114,6 +120,7 @@ def main():
     Example:
     staging_dir_builder file_mapping.json path/to/staging_dir path/to/apexer --various-apexer-flags path/to/out.apex.unsigned
     '''
+
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "file_mapping_path",

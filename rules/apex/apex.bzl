@@ -660,7 +660,7 @@ def _apex_rule_impl(ctx):
     transitive_apex_deps, transitive_unvalidated_targets_output_file, apex_deps_validation_files = _validate_apex_deps(ctx)
 
     return [
-        DefaultInfo(files = depset([signed_apex])),
+        DefaultInfo(files = depset([signed_apex, apexer_outputs.symbols_used_by_apex])),
         ApexInfo(
             signed_output = signed_apex,
             signed_compressed_output = signed_capex,
