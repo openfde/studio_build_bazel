@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f63ef6_d34842d2",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-08T23:38:02Z",
+      "side": 1,
+      "message": "nit: I would put these private variables up with the other ones above the functions.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 91
+      },
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93da36e6_c7d4706b",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-08T23:38:02Z",
+      "side": 1,
+      "message": "Add finalized codenames as a possible input.",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3906e3f8_ca94572c",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-08T23:38:02Z",
+      "side": 1,
+      "message": "Is this still accurate? I think we always return ints now.",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbb6a7d_b01fdf52",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-08T23:38:02Z",
+      "side": 1,
+      "message": "Can\u0027t you just as well use `api_levels_released_versions` instead of `_api_levels_with_final_codenames` here? Because `_api_levels_with_final_codenames` only differs by the addition of a `\"current\"` entry, but you\u0027ve already checked for current and returned above.",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
