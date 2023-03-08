@@ -28,7 +28,7 @@ load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_t
 load("//build/bazel/rules/cc:clang_tidy.bzl", "collect_deps_clang_tidy_info")
 load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
 load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
-load("//build/bazel/rules/common:api.bzl", "api_final_or_future", "default_app_target_sdk")
+load("//build/bazel/rules/common:api.bzl", "api")
 load(
     "//build/bazel/rules/license:license_aspect.bzl",
     "RuleLicensedDependenciesInfo",
