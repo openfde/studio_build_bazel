@@ -45,11 +45,6 @@ shift $((OPTIND - 1))
 
 readonly -a cujs=("$@")
 
-# Pretty print the results
-function pretty() {
-  python3 "$(dirname "$0")/pretty.py" "$1"
-}
-
 # TODO: Switch to oriole when it works
 if [[ -e vendor/google/build ]]; then
   export TARGET_PRODUCT=cf_x86_64_phone
@@ -71,22 +66,13 @@ function build() {
 }
 
 if [[ ${#cujs[@]} -ne "0" ]]; then
-  echo "you might want to add \"clean\" as the first CUJ to mitigate caching issues"
-else
   if [[ ${#targets[@]} -ne "0" ]]; then
-    echo "you must specify cujs as well"
-    usage
+    build -c "${cujs[@]}" -- "${targets[*]}"
+  else
+    build -c "${cujs[@]}"
   fi
-fi
-
-clean_tree
-
-if [[ ${#cujs[@]} -ne "0" ]]; then
-  build -c "${cujs[@]}" -- "${targets[*]}"
 else
   build -c 'clean' 'create bionic/unreferenced.txt' 'modify Android.bp' -- droid
   build -c 'modify bionic/.*/stdio.cpp' --append-csv libc
   build -c 'modify .*/adb/daemon/main.cpp' --append-csv adbd
 fi
-
-pretty ${$log_dir:"$log_dir/metrics.csv"}
