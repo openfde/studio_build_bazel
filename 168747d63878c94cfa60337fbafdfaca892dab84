@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409a420f_7fc770db",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-09T15:04:51Z",
+      "side": 1,
+      "message": "add something here about how it can also return a string, when the input get returned unmodified",
+      "revId": "168747d63878c94cfa60337fbafdfaca892dab84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506b4499_fa6daaa2",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-09T15:04:51Z",
+      "side": 1,
+      "message": "Should we also return an error here in the Soong version so that both Soong and Bazel do the same thing?",
+      "revId": "168747d63878c94cfa60337fbafdfaca892dab84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
