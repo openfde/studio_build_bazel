@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebc1db5_a8d0835a",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-09T22:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4976d344_d5b932ae",
+      "revId": "851b9cf071b6a672e3e29dfcc8c77c75f42363bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81e26f1a_5af577be",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-09T21:25:04Z",
       "side": 1,
       "message": "Nit: please make this not an argument and instead retrieved directly from `ctx` in `_sign_bundle`.",
+      "revId": "851b9cf071b6a672e3e29dfcc8c77c75f42363bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07b5993_b7e3d9c0",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-09T22:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e26f1a_5af577be",
       "revId": "851b9cf071b6a672e3e29dfcc8c77c75f42363bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
