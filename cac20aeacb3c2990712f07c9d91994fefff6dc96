@@ -22,6 +22,30 @@
       },
       "revId": "cac20aeacb3c2990712f07c9d91994fefff6dc96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "478b4413_5ac354f2",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T23:40:51Z",
+      "side": 1,
+      "message": "Will fix in a follow up.",
+      "parentUuid": "b1476376_a11c9138",
+      "range": {
+        "startLine": 88,
+        "startChar": 50,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "cac20aeacb3c2990712f07c9d91994fefff6dc96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
