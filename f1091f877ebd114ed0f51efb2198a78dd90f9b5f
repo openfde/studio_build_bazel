@@ -16,6 +16,24 @@
       "message": "Can you add a sh_test against this behavior?",
       "revId": "f1091f877ebd114ed0f51efb2198a78dd90f9b5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5bde3d_e07f4622",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-09T00:12:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39605649_c56505a3",
+      "revId": "f1091f877ebd114ed0f51efb2198a78dd90f9b5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
