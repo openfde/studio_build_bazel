@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192ed982_3435f9ed",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T08:05:17Z",
+      "side": 1,
+      "message": "Yes. This is a transliteration of the Soong code, which uses FinalOrFutureInt to convert 900x preview (non-final) levels to 10000.",
+      "parentUuid": "4b7286f4_2eb8e993",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f63ef6_d34842d2",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-08T23:38:02Z",
       "side": 1,
       "message": "nit: I would put these private variables up with the other ones above the functions.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 91
+      },
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144e28fe_411be1dc",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T08:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f63ef6_d34842d2",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14474042_40d39612",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T08:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93da36e6_c7d4706b",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3906e3f8_ca94572c",
@@ -75,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776bef5b_a73f9940",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T08:05:17Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "3906e3f8_ca94572c",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bbb6a7d_b01fdf52",
@@ -88,6 +166,24 @@
       "writtenOn": "2023-03-08T23:38:02Z",
       "side": 1,
       "message": "Can\u0027t you just as well use `api_levels_released_versions` instead of `_api_levels_with_final_codenames` here? Because `_api_levels_with_final_codenames` only differs by the addition of a `\"current\"` entry, but you\u0027ve already checked for current and returned above.",
+      "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3595b0e6_4b807291",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T08:05:17Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "1bbb6a7d_b01fdf52",
       "revId": "905b9a9223bb648d8ad179cbee7ec46ded99a42b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
