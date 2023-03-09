@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4976d344_d5b932ae",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-09T21:25:04Z",
+      "side": 1,
+      "message": "No need to do list concatenation if you\u0027re making your own list here, just put `java_runtime.files` inside the main list.",
+      "revId": "851b9cf071b6a672e3e29dfcc8c77c75f42363bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81e26f1a_5af577be",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-09T21:25:04Z",
+      "side": 1,
+      "message": "Nit: please make this not an argument and instead retrieved directly from `ctx` in `_sign_bundle`.",
+      "revId": "851b9cf071b6a672e3e29dfcc8c77c75f42363bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
