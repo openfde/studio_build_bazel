@@ -46,6 +46,30 @@
       },
       "revId": "2adcad93825401b7ebddf0519ef7db395e16895c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bfb43b_d713b261",
+        "filename": "rules/apis/api_surface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-09T19:09:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd051386_50c89c4d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "2adcad93825401b7ebddf0519ef7db395e16895c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
