@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b58ad985_3b7a23f7",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T15:54:34Z",
+      "side": 1,
+      "message": "Can you give an example input that would return a string? I noticed that api_levels_released_versions always has ints as values.",
+      "parentUuid": "409a420f_7fc770db",
+      "revId": "168747d63878c94cfa60337fbafdfaca892dab84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "506b4499_fa6daaa2",
         "filename": "rules/common/api.bzl",
         "patchSetId": 14
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-09T15:04:51Z",
       "side": 1,
       "message": "Should we also return an error here in the Soong version so that both Soong and Bazel do the same thing?",
+      "revId": "168747d63878c94cfa60337fbafdfaca892dab84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673f6ff2_0df1dbd2",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-09T15:54:34Z",
+      "side": 1,
+      "message": "I don\u0027t think so - the Soong version returns None and the callers do different things with it, so erroring it will be quite a widespread refactor. I suspect that we will need expand this to handle different edge cases in the future. But for now, let\u0027s stub this out with an error in Bazel, instead of returning FUTURE, which doesn\u0027t match Soong anyway.",
+      "parentUuid": "506b4499_fa6daaa2",
       "revId": "168747d63878c94cfa60337fbafdfaca892dab84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
