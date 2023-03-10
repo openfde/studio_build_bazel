@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5ab26e_f3613632",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2023-03-10T19:03:10Z",
+      "side": 1,
+      "message": "Use prebuilts/build-tools/path/linux-x86/md5sum (Inside the build, prebuilts/build-tools/path/linux-x86 is prepended to $PATH, so `md5sum` would just use our version).\n\nThat also makes it work on Mac, which normally does not have `md5sum`",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "fa82458075bbb701209df6b9cfb2d7314046e628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
