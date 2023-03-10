@@ -55,3 +55,6 @@ if [ -L "$LIBC_OUTPUT_FILE" ]; then
 fi
 
 echo "libc.so verified."
+
+echo "run_integration_tests.sh"
+build/bazel/scripts/incremental_build/incremental_build.sh --ignore-repo-diff
