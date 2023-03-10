@@ -54,4 +54,6 @@ if [ -L "$LIBC_OUTPUT_FILE" ]; then
   exit 1
 fi
 
+md5sum $LIBC_OUTPUT_FILE
+
 echo "libc.so verified."
