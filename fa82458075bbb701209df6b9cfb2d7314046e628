@@ -22,6 +22,30 @@
       },
       "revId": "fa82458075bbb701209df6b9cfb2d7314046e628",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c49d9c7_4fcb4da2",
+        "filename": "ci/mixed_libc.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2023-03-10T19:03:50Z",
+      "side": 1,
+      "message": "(mac: well, if you make it smart enough to use prebuilts/build-tools/path/darwin-x86 instead)",
+      "parentUuid": "fd5ab26e_f3613632",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 6
+      },
+      "revId": "fa82458075bbb701209df6b9cfb2d7314046e628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
