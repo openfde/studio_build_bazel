@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c9adf7_ea3f7dc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-13T15:04:04Z",
+      "side": 1,
+      "message": "nit:files",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "3246b5b6a15405c52e13e6c827ba120611582d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfdd25b_6c3d0d2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-13T15:04:04Z",
+      "side": 1,
+      "message": "nit:Create\n(generally the first line of a commit is written as an order)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "3246b5b6a15405c52e13e6c827ba120611582d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56600af7_ffa9a076",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-13T15:04:04Z",
+      "side": 1,
+      "message": "maybe something like \"This change makes loading java/kotlin/android rules more consistent. In particular, we won\u0027t need to change bp2build code every time we need a new wrapper.\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "3246b5b6a15405c52e13e6c827ba120611582d20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
