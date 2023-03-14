@@ -1,3 +1,17 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 load("@//build/bazel/platforms:product_variables/product_platform.bzl", "determine_target_arches_from_config", "product_variables_providing_rule")
 load("@//build/bazel/platforms/arch/variants:constants.bzl", _variant_constants = "constants")
 load("//build/bazel/product_variables:constants.bzl", "constants")
@@ -7,6 +21,11 @@ load(
     "variant_constraints",
     "variant_name",
 )
+load("@//prebuilts/sdk:utils.bzl", prebuilt_sdk_utils = "utils")
+load("@//build/bazel/rules/java:versions.bzl", java_versions = "versions")
+
+def java_sdk_platform_suffix(java_version, sdk_version):
+    return "__internal_java_%s_android_%s" % (java_version, sdk_version)
 
 def product_variable_constraint_settings(variables):
     constraints = []
@@ -106,6 +125,30 @@ def _define_platform_for_arch(name, common_constraints, arch, secondary_arch = N
         )],
     )
 
+def _define_java_sdk_platforms(name, common_constraints, arch):
+    for java_version in java_versions.ALL_VERSIONS:
+        _define_platform_for_arch(
+            name + java_sdk_platform_suffix(java_version, "none"),
+            common_constraints + [
+                "@//build/bazel/platforms/java:%s" % java_version,
+                "@//build/bazel/platforms/sdk:none",
+            ],
+            arch,
+        )
+    for api_level in prebuilt_sdk_utils.API_LEVELS:
+        for java_version in java_versions.compatible_versions_for_api_level(api_level):
+            for kind in prebuilt_sdk_utils.available_kinds_for_api_level(api_level):
+                sdk_version = "%s_%s" % (kind, api_level)
+                _define_platform_for_arch(
+                    name + java_sdk_platform_suffix(java_version, sdk_version),
+                    common_constraints + [
+                        "@//build/bazel/platforms/java:%s" % java_version,
+                        "@//build/bazel/platforms/sdk:%s" % kind,
+                        "@//build/bazel/platforms/sdk:%s" % api_level,
+                    ],
+                    arch,
+                )
+
 def android_product(name, soong_variables):
     """
     android_product integrates product variables into Bazel platforms.
@@ -140,6 +183,7 @@ def android_product(name, soong_variables):
     # TODO(b/258802089): figure out how to deal with multiple arches for target
     if len(arch_configs) > 0:
         arch = arch_configs[0]
+        _define_java_sdk_platforms(name, common_constraints, arch)
         secondary_arch = None
         if len(arch_configs) > 1:
             secondary_arch = arch_configs[1]
