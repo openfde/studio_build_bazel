@@ -488,6 +488,7 @@ def _run_apexer(ctx, apex_toolchain):
         java_symbols_used_by_apex = _generate_java_symbols_used_by_apex(ctx, apex_toolchain),
         installed_files = _generate_installed_files_list(ctx, file_mapping),
         make_modules_to_install = make_modules_to_install,
+        file_mapping = file_mapping,
     )
 
 def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemonic):
@@ -687,6 +688,28 @@ def _apex_rule_impl(ctx):
 
     transitive_apex_deps, transitive_unvalidated_targets_output_file, apex_deps_validation_files = _validate_apex_deps(ctx)
 
+    def transform(i):
+        o = []
+        seenNames = {}
+        for k, v in i.items():
+            mkModuleName = "bazel__" + stem
+            if seenNames.get(mkModuleName):
+                mkModuleName += "__second"
+            seenNames[mkModuleName] = True
+            install_dir = "/".join(k.split("/")[:-1])
+            stem = k.split("/")[-1]
+            file_info = {
+                "built_file": v.path,
+                "install_dir": install_dir,
+                "class": "nativeSharedLib" if install_dir != "bin" else "nativeExecutable",
+                "mkModuleName": mkModuleName,
+                "custom_stem": stem,
+            }
+            o.append(file_info)
+        return o
+
+    files_info = transform(apexer_outputs.file_mapping)
+
     return [
         DefaultInfo(files = depset([signed_apex])),
         ApexInfo(
@@ -714,7 +737,10 @@ def _apex_rule_impl(ctx):
             _validation = apex_deps_validation_files,
         ),
         ApexDepsInfo(transitive_deps = transitive_apex_deps),
-        ApexMkInfo(make_modules_to_install = apexer_outputs.make_modules_to_install),
+        ApexMkInfo(
+            make_modules_to_install = apexer_outputs.make_modules_to_install,
+            files_info = files_info,
+        ),
         collect_deps_clang_tidy_info(ctx),
     ]
 
