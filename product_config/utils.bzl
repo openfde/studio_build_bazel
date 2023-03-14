@@ -1,3 +1,17 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 load("@//build/bazel/platforms:product_variables/product_platform.bzl", "determine_target_arches_from_config", "product_variables_providing_rule")
 load("@//build/bazel/platforms/arch/variants:constants.bzl", _variant_constants = "constants")
 load("//build/bazel/product_variables:constants.bzl", "constants")
@@ -7,6 +21,8 @@ load(
     "variant_constraints",
     "variant_name",
 )
+load("@//prebuilts/sdk:utils.bzl", prebuilt_sdk_utils = "utils")
+load("@//build/bazel/rules/java:versions.bzl", java_versions = "versions")
 
 def product_variable_constraint_settings(variables):
     constraints = []
@@ -132,6 +148,37 @@ def android_product(name, soong_variables):
                 _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
             )],
         )
+        for java_version in java_versions.ALL_VERSIONS:
+            native.platform(
+                name = name + "__internal_java_%s_android_none" % java_version,
+                constraint_values = common_constraints + [
+                    "@//build/bazel/platforms/arch:" + arch.arch,
+                    "@//build/bazel/platforms/os:android",
+                ] + ["@" + v for v in variant_constraints(
+                    arch,
+                    _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
+                )] + [
+                    "@//build/bazel/platforms/java:%s" % java_version,
+                    "@//build/bazel/platforms/sdk:none",
+                ],
+            )
+        for api_level in prebuilt_sdk_utils.API_LEVELS:
+            for java_version in java_versions.compatible_versions_for_api_level(api_level):
+                for kind in prebuilt_sdk_utils.available_kinds_for_api_level(api_level):
+                    native.platform(
+                        name = name + "__internal_java_%s_android_%s_%s" % (java_version, kind, api_level),
+                        constraint_values = common_constraints + [
+                            "@//build/bazel/platforms/arch:" + arch.arch,
+                            "@//build/bazel/platforms/os:android",
+                        ] + ["@" + v for v in variant_constraints(
+                            arch,
+                            _variant_constants.AndroidArchToVariantToFeatures[arch.arch],
+                        )] + [
+                            "@//build/bazel/platforms/java:%s" % java_version,
+                            "@//build/bazel/platforms/sdk:%s" % kind,
+                            "@//build/bazel/platforms/sdk:%s" % api_level,
+                        ],
+                    )
         if len(arch_configs) > 1:
             secondary_arch = arch_configs[1]
             native.platform(
