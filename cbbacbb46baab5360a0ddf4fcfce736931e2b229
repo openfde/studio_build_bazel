@@ -52,6 +52,24 @@
       "parentUuid": "b38d76c9_60a9c88b",
       "revId": "cbbacbb46baab5360a0ddf4fcfce736931e2b229",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc5c8f7_ade88560",
+        "filename": "ci/mixed_e2e.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-03-14T20:15:35Z",
+      "side": 1,
+      "message": "Yes, I think what we have here is better than adding a dependency on shell_utils.sh just to have TOP set to an equivalent value.",
+      "parentUuid": "eb02f1de_59eb5ca7",
+      "revId": "cbbacbb46baab5360a0ddf4fcfce736931e2b229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
