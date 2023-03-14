@@ -33,6 +33,24 @@
       "message": "LGTM, modulo remaining comment.",
       "revId": "8cb9590a46b59c6ca69e7a7ac3bf02c5b89c95b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d009278_feb3ed1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-03-14T18:34:52Z",
+      "side": 1,
+      "message": "Will do in a later cl, updating bug to reflect this.",
+      "parentUuid": "d12d428f_fcd94143",
+      "revId": "8cb9590a46b59c6ca69e7a7ac3bf02c5b89c95b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
