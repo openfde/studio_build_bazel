@@ -16,6 +16,23 @@
       "message": "Since the bp2build change is going to apply to android_library as well, we should either duplicate this step in the android_library macro or file a bug to support kotlin flags for android library/binary later",
       "revId": "8cb9590a46b59c6ca69e7a7ac3bf02c5b89c95b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e7a954_999cad65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-14T15:04:37Z",
+      "side": 1,
+      "message": "LGTM, modulo remaining comment.",
+      "revId": "8cb9590a46b59c6ca69e7a7ac3bf02c5b89c95b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
