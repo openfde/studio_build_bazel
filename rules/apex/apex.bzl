@@ -26,7 +26,7 @@ load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "ApexCcMkInfo", "apex_cc_a
 load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/rules/cc:clang_tidy.bzl", "collect_deps_clang_tidy_info")
-load("//build/bazel/rules/cc:stripped_cc_common.bzl", "StrippedCcBinaryInfo")
+load("//build/bazel/rules/cc:stripped_cc_common.bzl", "CcUnstrippedInfo", "StrippedCcBinaryInfo")
 load("//build/bazel/rules/common:api.bzl", "api")
 load(
     "//build/bazel/rules/license:license_aspect.bzl",
@@ -45,23 +45,53 @@ load(":bundle.bzl", "apex_zip_files")
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
 
-    This returns a Dict[File, str] where the dictionary keys
-    are paths in the apex staging dir / filesystem image, and
-    the values are the files that should be installed there.
+    This returns a
+
+    Dict[str, { file: File, class: str, install_dir: str, basename: str, make_module_name: str, multilib: str })]
+
+    where the dictionary keys are paths in the apex staging dir / filesystem
+    image, and the values are the files and other metadata that should be
+    installed there.
     """
 
-    # Dictionary mapping from paths in the apex to the files to be put there
+    # Dictionary mapping from paths in the apex to the files and associated metadata to be put there
     file_mapping = {}
     requires = {}
     provides = {}
     make_modules_to_install = {}
 
-    def add_file_mapping(installed_path, bazel_file):
-        if installed_path in file_mapping and file_mapping[installed_path] != bazel_file:
+    arch = platforms.get_target_arch(ctx.attr._platform_utils)
+
+    def add_file_mapping(install_dir, basename, bazel_file, klass, owner, multilib = None, unstripped = None):
+        installed_path = paths.join(install_dir, basename)
+        if not file_mapping.get(installed_path):
+            file_mapping[installed_path] = {}
+        elif file_mapping[installed_path]["file"] != bazel_file:
             # TODO: we should figure this out and make it a failure
             print("Warning: %s in this apex is already installed to %s, overwriting it with %s" %
-                  (file_mapping[installed_path].path, installed_path, bazel_file.path))
-        file_mapping[installed_path] = bazel_file
+                  (file_mapping[installed_path]["file"].path, installed_path, bazel_file.path))
+        file_mapping[installed_path]["file"] = bazel_file  # File object
+        file_mapping[installed_path]["class"] = klass
+        file_mapping[installed_path]["install_dir"] = install_dir
+        file_mapping[installed_path]["basename"] = basename
+        file_mapping[installed_path]["package"] = owner.package
+        file_mapping[installed_path]["make_module_name"] = owner.name
+        file_mapping[installed_path]["arch"] = arch
+
+        # TODO(jingwen): simplify
+        if multilib:
+            file_mapping[installed_path]["multilib"] = multilib
+            if multilib == "lib32":
+                if arch == "arm" or arch == "arm64":
+                    file_mapping[installed_path]["arch"] = "arm"
+                elif arch == "x86" or arch == "x86_64":
+                    file_mapping[installed_path]["arch"] = "x86"
+            elif arch == "arm" or arch == "arm64":
+                file_mapping[installed_path]["arch"] = "arm64"
+            elif arch == "x86" or arch == "x86_64":
+                file_mapping[installed_path]["arch"] = "x86_64"
+        if unstripped:
+            file_mapping[installed_path]["unstripped_file"] = unstripped  # File object
 
     def _add_lib_files(directory, libs):
         for dep in libs:
@@ -71,7 +101,22 @@ def _create_file_mapping(ctx):
             for lib in apex_cc_info.provides_native_libs.to_list():
                 provides[lib] = True
             for lib_file in apex_cc_info.transitive_shared_libs.to_list():
-                add_file_mapping(paths.join(directory, lib_file.basename), lib_file)
+                multilib = None
+                if directory == "lib":
+                    multilib = "lib32"
+                elif directory == "lib64":
+                    multilib = "lib64"
+                stripped = lib_file.stripped
+                unstripped = lib_file.unstripped
+                add_file_mapping(
+                    directory,
+                    stripped.basename,
+                    stripped,
+                    "nativeSharedLib",
+                    stripped.owner,
+                    unstripped = unstripped,
+                    multilib = multilib,
+                )
 
             # For bundled builds.
             apex_cc_mk_info = dep[ApexCcMkInfo]
@@ -89,8 +134,9 @@ def _create_file_mapping(ctx):
 
     backing_libs = []
     for lib in file_mapping.values():
-        if lib.basename not in backing_libs:
-            backing_libs.append(lib.basename)
+        basename = lib["file"].basename
+        if basename not in backing_libs:
+            backing_libs.append(basename)
     backing_libs = sorted(backing_libs)
 
     # Handle prebuilts
@@ -100,7 +146,7 @@ def _create_file_mapping(ctx):
             filename = prebuilt_file_info.filename
         else:
             filename = dep.label.name
-        add_file_mapping(paths.join(prebuilt_file_info.dir, filename), prebuilt_file_info.src)
+        add_file_mapping(prebuilt_file_info.dir, filename, prebuilt_file_info.src, "etc", dep.label)
 
     # Handle binaries
     for dep in ctx.attr.binaries:
@@ -116,11 +162,20 @@ def _create_file_mapping(ctx):
                 if sh_binary_info.filename:
                     filename = sh_binary_info.filename
 
-                add_file_mapping(paths.join(directory, filename), dep[DefaultInfo].files_to_run.executable)
+                add_file_mapping(directory, filename, dep[DefaultInfo].files_to_run.executable, "shBinary", dep.label)
         elif ApexCcInfo in dep:
             # cc_binary just takes the final executable from the runfiles.
-            add_file_mapping(paths.join("bin", dep.label.name), dep[DefaultInfo].files_to_run.executable)
+            add_file_mapping(
+                "bin",
+                dep.label.name,
+                dep[DefaultInfo].files_to_run.executable,
+                "nativeExecutable",
+                dep.label,
+                multilib = "lib64",
+                unstripped = dep[CcUnstrippedInfo].unstripped.files.to_list()[0],
+            )
 
+            # Add transitive shared lib deps of apex binaries to the apex.
             if platforms.get_target_bitness(ctx.attr._platform_utils) == 64:
                 _add_lib_files("lib64", [dep])
             else:
@@ -289,9 +344,9 @@ def _generate_installed_files_list(ctx, file_mapping):
     installed_files = ctx.actions.declare_file(ctx.attr.name + "-installed-files.txt")
     command = []
     for device_path, bazel_file in file_mapping.items():
-        command.append("echo $(stat -L -c %%s %s) ./%s" % (bazel_file.path, device_path))
+        command.append("echo $(stat -L -c %%s %s) ./%s" % (bazel_file["file"].path, device_path))
     ctx.actions.run_shell(
-        inputs = file_mapping.values(),
+        inputs = [f["file"] for f in file_mapping.values()],
         outputs = [installed_files],
         mnemonic = "GenerateApexInstalledFileList",
         command = "(" + "; ".join(command) + ") | sort -nr > " + installed_files.path,
@@ -349,7 +404,7 @@ def _run_apexer(ctx, apex_toolchain):
     api_fingerprint_file = None
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
-    ctx.actions.write(file_mapping_file, json.encode({k: v.path for k, v in file_mapping.items()}))
+    ctx.actions.write(file_mapping_file, json.encode({k: v["file"].path for k, v in file_mapping.items()}))
 
     # Outputs
     apex_output_file = ctx.actions.declare_file(ctx.attr.name + ".apex.unsigned")
@@ -453,7 +508,7 @@ def _run_apexer(ctx, apex_toolchain):
         privkey,
         pubkey,
         android_jar,
-    ] + file_mapping.values()
+    ] + [f["file"] for f in file_mapping.values()]
     if use_api_fingerprint:
         inputs.append(api_fingerprint_file)
 
@@ -488,7 +543,34 @@ def _run_apexer(ctx, apex_toolchain):
         java_symbols_used_by_apex = _generate_java_symbols_used_by_apex(ctx, apex_toolchain),
         installed_files = _generate_installed_files_list(ctx, file_mapping),
         make_modules_to_install = make_modules_to_install,
+        make_files_info = _generate_files_info_for_make(file_mapping),
     )
+
+# Generate a str -> str dictionary to define Make modules and variables for the
+# packaging step in a mixed build. This is necessary as long as there are
+# Make-derived actions that operate on bazel's outputs. If we move all Make
+# packaging actions to Bazel, there's no need for this data flow.
+def _generate_files_info_for_make(file_mapping):
+    files_info = []
+
+    for k, v in file_mapping.items():
+        make_module_name = v["make_module_name"]
+        file_info = {
+            "built_file": v["file"].path,
+            "unstripped_built_file": "",
+            "install_dir": v["install_dir"],
+            "class": v["class"],
+            "make_module_name": v["make_module_name"],
+            "basename": v["basename"],
+            "package": v["package"],
+            "arch": v["arch"],
+            "multilib": v.get("multilib", ""),
+        }
+        if "unstripped_file" in v:
+            file_info["unstripped_built_file"] = v["unstripped_file"].path
+        files_info.append(file_info)
+
+    return files_info
 
 def _run_signapk(ctx, unsigned_file, signed_file, private_key, public_key, mnemonic):
     """Sign a file with signapk."""
@@ -714,7 +796,10 @@ def _apex_rule_impl(ctx):
             _validation = apex_deps_validation_files,
         ),
         ApexDepsInfo(transitive_deps = transitive_apex_deps),
-        ApexMkInfo(make_modules_to_install = apexer_outputs.make_modules_to_install),
+        ApexMkInfo(
+            make_modules_to_install = apexer_outputs.make_modules_to_install,
+            files_info = apexer_outputs.make_files_info,
+        ),
         collect_deps_clang_tidy_info(ctx),
     ]
 
