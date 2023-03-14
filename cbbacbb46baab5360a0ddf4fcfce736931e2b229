@@ -70,6 +70,24 @@
       "parentUuid": "eb02f1de_59eb5ca7",
       "revId": "cbbacbb46baab5360a0ddf4fcfce736931e2b229",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17abf695_ef5c8595",
+        "filename": "ci/mixed_e2e.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-03-14T21:15:15Z",
+      "side": 1,
+      "message": "resolving",
+      "parentUuid": "8dc5c8f7_ade88560",
+      "revId": "cbbacbb46baab5360a0ddf4fcfce736931e2b229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
