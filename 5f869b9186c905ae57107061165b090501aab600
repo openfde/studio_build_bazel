@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0689009_4d753490",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T16:20:23Z",
+      "side": 1,
+      "message": "Ack I think both are grammatically correct",
+      "parentUuid": "f72d3fa8_a4361ec7",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dcb5feb_09b8dd6d",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b364c8_1929a103",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T16:20:23Z",
+      "side": 1,
+      "message": "I think this is a common pattern for notebooks that the cells are intended to run sequentially. I.e. you must have run everything above the cell you are currently trying to run.\n\nI\u0027d rather keep the functions where they are defined. Using more code blocks allows you to make ad-hoc that don\u0027t affect other definitions.",
+      "parentUuid": "8dcb5feb_09b8dd6d",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c716e48c_d1eb76ad",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-12T02:41:49Z",
       "side": 1,
       "message": "given how everyone is supposed to edit this line, can we maybe deduce this path relative to the current script?",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d20b69_5f35e968",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T16:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c716e48c_d1eb76ad",
       "revId": "5f869b9186c905ae57107061165b090501aab600",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -75,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0437113_bf3903cb",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T16:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c966f9c_9c51594c",
+      "range": {
+        "startLine": 147,
+        "startChar": 66,
+        "endLine": 147,
+        "endChar": 67
+      },
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a82d5bad_d52bd1f1",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-11-30T16:27:12Z",
       "side": 1,
       "message": "I think it might be better to extend this to run aquery on `deps(target)`. Let\u0027s take a cc mainline apex target for example. We want to be interested in the actions of cc deps of the apex target, not just the actions of the apex target.\n\nInstead of\n```\nf\"\\\"{target}\\\"\",\n```\nwe could have\n```\nf\"{expr}\"\n```\n\nIn the notebook, we can have\n\n```\nbzl_actions \u003d get_bazel_actions(\n    config\u003d\"android\",\n    target\u003d\"deps(//vendor/google/modules/AdbdGoogle:com.google.android.adbd)\",\n    mnemonic\u003d\"CppCompile\",\n)\n```\nor\n```\nbzl_actions \u003d get_bazel_actions(\n    config\u003d\"android\",\n    target\u003d\"deps(\\\"//external/libcxx:libc++\\\")\",\n    mnemonic\u003d\"CppCompile\",\n)\n```",
+      "revId": "5f869b9186c905ae57107061165b090501aab600",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25b6b6a_6c9aebb6",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T16:20:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82d5bad_d52bd1f1",
       "revId": "5f869b9186c905ae57107061165b090501aab600",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
