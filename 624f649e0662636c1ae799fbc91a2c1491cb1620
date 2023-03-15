@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7baa2bfa_21e697a9",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-15T22:11:35Z",
+      "side": 1,
+      "message": "Consider making the filesinfo be a separate list of structs from the files_mapping. Because ideally we\u0027d remove this eventually, and in `_generate_files_info_for_make` you don\u0027t use the dictionary key.",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bcb021_759c8454",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-15T22:11:35Z",
+      "side": 1,
+      "message": "This class and the `shBinary` class you use below [would never be produced by soong](https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/androidmk.go;l\u003d39;drc\u003d63dff468d07219ac3bb5b9862c265ebd2b1419ac), why are we introducing them here?",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95feca1a_9fd2be22",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 7
@@ -31,6 +65,23 @@
       "writtenOn": "2023-03-15T16:41:13Z",
       "side": 1,
       "message": "Consider giving the parameter a more robust name.",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7cef1f_d8333dc5",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-15T22:11:35Z",
+      "side": 1,
+      "message": "you can just use `.get()` with a default value to inline these assignments into the dictionary literal.",
       "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
