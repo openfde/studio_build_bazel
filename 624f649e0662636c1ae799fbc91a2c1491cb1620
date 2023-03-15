@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deb2b43_3497d071",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-03-15T16:41:13Z",
+      "side": 1,
+      "message": "I think this is missing the `package` and `unstripped_file` attributes. Also, consider formatting it across multiple lines.",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95feca1a_9fd2be22",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-03-15T16:41:13Z",
+      "side": 1,
+      "message": "Consider giving the parameter a more robust name.",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
