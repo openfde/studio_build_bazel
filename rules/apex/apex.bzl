@@ -19,6 +19,7 @@ load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
 load("//build/bazel/rules:prebuilt_file.bzl", "PrebuiltFileInfo")
+load("//build/bazel/rules:common.bzl", "get_name_from_label_str")
 load("//build/bazel/rules:sh_binary.bzl", "ShBinaryInfo")
 load("//build/bazel/rules:toolchain_utils.bzl", "verify_toolchain_exists")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate_with_default_cert")
@@ -128,14 +129,14 @@ def _create_file_mapping(ctx):
 
     return (
         file_mapping,
-        sorted(requires.keys(), key = lambda x: x.name),  # sort on just the name of the target, not package
-        sorted(provides.keys(), key = lambda x: x.name),
+        sorted(requires.keys(), key = lambda x: get_name_from_label_str(x)),  # sort on just the name of the target, not package
+        sorted(provides.keys(), key = lambda x: get_name_from_label_str(x)),
         backing_libs,
         sorted(make_modules_to_install),
     )
 
-def _add_so(label):
-    return label.name + ".so"
+def _add_so(label_str):
+    return label_str + ".so"
 
 def _add_apex_manifest_information(
         ctx,

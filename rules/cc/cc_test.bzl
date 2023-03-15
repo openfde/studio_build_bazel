@@ -110,6 +110,7 @@ def cc_test(
         template_test_config = select({
             "//build/bazel/rules/tradefed:android_host_driven_tradefed_test": "//build/make/core:native_test_config_template.xml",
             "//build/bazel/rules/tradefed:linux_host_driven_tradefed_test": "//build/make/core:native_host_test_config_template.xml",
+            "//conditions:default": without_tradefed_test_name,
         })
     tradefed_host_driven_test(
         name = tradefed_host_driven_test_name,
@@ -131,6 +132,7 @@ def cc_test(
             "//build/bazel/rules/tradefed:linux_host_driven_tradefed_test": tradefed_host_driven_test_name,
             "//conditions:default": without_tradefed_test_name,
         }),
+        tags = ["tradefed"],
     )
 
 def _cc_runner_test_impl(ctx):

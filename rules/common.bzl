@@ -12,6 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+def get_name_from_label_str(label_str):
+    return Label(label_str).name
+
 def get_dep_targets(attrs, *, predicate = lambda _: True):
     """get_dep_targets returns all targets listed in the current rule's attributes
 

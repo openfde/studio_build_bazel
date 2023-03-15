@@ -520,12 +520,12 @@ def _apex_native_libs_requires_provides_test(ctx):
     target_under_test = analysistest.target_under_test(env)
     asserts.equals(
         env,
-        [t.label for t in ctx.attr.requires_native_libs],  # expected
+        [t.label.name for t in ctx.attr.requires_native_libs],  # expected
         target_under_test[ApexInfo].requires_native_libs,  # actual
     )
     asserts.equals(
         env,
-        [t.label for t in ctx.attr.provides_native_libs],
+        [t.label.name for t in ctx.attr.provides_native_libs],
         target_under_test[ApexInfo].provides_native_libs,
     )
     asserts.equals(
@@ -615,9 +615,9 @@ def _test_apex_manifest_dependencies_cc_library_shared_bionic_deps():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [
-            "//bionic/libc",
-            "//bionic/libdl",
-            "//bionic/libm",
+            "@//bionic/libc",
+            "@//bionic/libdl",
+            "@//bionic/libm",
         ],
         provides_native_libs = [],
         make_modules_to_install = [],
@@ -644,9 +644,9 @@ def _test_apex_manifest_dependencies_cc_binary_bionic_deps():
         name = test_name,
         target_under_test = name,
         requires_native_libs = [
-            "//bionic/libc",
-            "//bionic/libdl",
-            "//bionic/libm",
+            "@//bionic/libc",
+            "@//bionic/libdl",
+            "@//bionic/libm",
         ],
         provides_native_libs = [],
         make_modules_to_install = [],
@@ -680,7 +680,7 @@ def _test_apex_manifest_dependencies_requires():
     cc_stub_suite(
         name = name + "_lib_with_dep_stub_libs",
         soname = name + "_lib_with_dep.so",
-        source_library = ":" + name + "_lib_with_dep",
+        source_library_label_str = ":" + name + "_lib_with_dep",
         symbol_file = name + "_lib_with_dep.map.txt",
         versions = ["30"],
     )
@@ -703,7 +703,7 @@ def _test_apex_manifest_dependencies_requires():
     cc_stub_suite(
         name = name + "_libfoo_stub_libs",
         soname = name + "_libfoo.so",
-        source_library = ":" + name + "_libfoo",
+        source_library_label_str = ":" + name + "_libfoo",
         symbol_file = name + "_libfoo.map.txt",
         versions = ["30"],
     )
@@ -747,7 +747,7 @@ def _test_apex_manifest_dependencies_provides():
     cc_stub_suite(
         name = name + "_libfoo_stub_libs",
         soname = name + "_libfoo.so",
-        source_library = ":" + name + "_libfoo",
+        source_library_label_str = ":" + name + "_libfoo",
         symbol_file = name + "_libfoo.map.txt",
         versions = ["30"],
     )
@@ -794,7 +794,7 @@ def _test_apex_manifest_dependencies_selfcontained():
     cc_stub_suite(
         name = name + "_lib_with_dep_stub_libs",
         soname = name + "_lib_with_dep.so",
-        source_library = ":" + name + "_lib_with_dep",
+        source_library_label_str = ":" + name + "_lib_with_dep",
         symbol_file = name + "_lib_with_dep.map.txt",
         versions = ["30"],
     )
@@ -817,7 +817,7 @@ def _test_apex_manifest_dependencies_selfcontained():
     cc_stub_suite(
         name = name + "_libfoo_stub_libs",
         soname = name + "_libfoo.so",
-        source_library = ":" + name + "_libfoo",
+        source_library_label_str = ":" + name + "_libfoo",
         symbol_file = name + "_libfoo.map.txt",
         versions = ["30"],
     )
@@ -894,7 +894,7 @@ def _test_apex_manifest_dependencies_cc_binary():
     cc_stub_suite(
         name = name + "_librequires_stub_libs",
         soname = name + "_librequires.so",
-        source_library = ":" + name + "_librequires",
+        source_library_label_str = ":" + name + "_librequires",
         symbol_file = name + "_librequires.map.txt",
         versions = ["30"],
     )
@@ -917,7 +917,7 @@ def _test_apex_manifest_dependencies_cc_binary():
     cc_stub_suite(
         name = name + "_librequires2_stub_libs",
         soname = name + "_librequires2.so",
-        source_library = ":" + name + "_librequires2",
+        source_library_label_str = ":" + name + "_librequires2",
         symbol_file = name + "_librequires2.map.txt",
         versions = ["30"],
     )
@@ -2250,7 +2250,7 @@ def cc_library_shared_with_stubs(name):
     cc_stub_suite(
         name = name + "_stub_libs",
         soname = name + ".so",
-        source_library = ":" + name,
+        source_library_label_str = ":" + name,
         symbol_file = name + ".map.txt",
         versions = ["30"],
         tags = ["manual"],

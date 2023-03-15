@@ -14,6 +14,7 @@
 
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("//build/bazel/rules/apis:api_surface.bzl", "MODULE_LIB_API")
+load("//build/bazel/rules:common.bzl", "get_name_from_label_str")
 load("//build/bazel/rules/common:api.bzl", "api")
 load(":cc_library_headers.bzl", "cc_library_headers")
 load(":cc_library_shared.bzl", "CcStubLibrariesInfo")
@@ -92,7 +93,7 @@ cc_stub_gen = rule(
 
 CcStubLibrarySharedInfo = provider(
     fields = {
-        "source_library": "The source library label of the cc_stub_library_shared",
+        "source_library_label_str": "The source library label of the cc_stub_library_shared",
     },
 )
 
@@ -100,7 +101,7 @@ CcStubLibrarySharedInfo = provider(
 # from a library's .map.txt files and ndkstubgen. The top level target returns the same
 # providers as a cc_library_shared, with the addition of a CcStubInfo
 # containing metadata files and versions of the stub library.
-def cc_stub_library_shared(name, stubs_symbol_file, version, export_includes, soname, source_library, deps, target_compatible_with, features, tags):
+def cc_stub_library_shared(name, stubs_symbol_file, version, export_includes, soname, source_library_label_str, deps, target_compatible_with, features, tags):
     # Call ndkstubgen to generate the stub.c source file from a .map.txt file. These
     # are accessible in the CcStubInfo provider of this target.
     cc_stub_gen(
@@ -173,7 +174,7 @@ def cc_stub_library_shared(name, stubs_symbol_file, version, export_includes, so
         stub_target = name + "_files",
         library_target = name + "_so",
         deps = [name + "_root"],
-        source_library = source_library,
+        source_library_label_str = source_library_label_str,
         version = version,
         tags = tags,
     )
@@ -187,7 +188,7 @@ def _cc_stub_library_shared_impl(ctx):
         fail("Exactly one 'deps' must be specified for cc_stub_library_shared")
 
     api_level = str(api.parse_api_level_from_version(ctx.attr.version))
-    version_macro_name = "__" + ctx.attr.source_library.label.name.upper() + "__API__=" + api_level
+    version_macro_name = "__" + get_name_from_label_str(ctx.attr.source_library_label_str).upper() + "__API__=" + api_level
     compilation_context = cc_common.create_compilation_context(
         defines = depset([version_macro_name]),
     )
@@ -203,7 +204,7 @@ def _cc_stub_library_shared_impl(ctx):
         cc_info,
         CcStubLibrariesInfo(has_stubs = True),
         OutputGroupInfo(rule_impl_debug_files = depset()),
-        CcStubLibrarySharedInfo(source_library = ctx.attr.source_library),
+        CcStubLibrarySharedInfo(source_library_label_str = ctx.attr.source_library_label_str),
     ]
 
 _cc_stub_library_shared = rule(
@@ -218,7 +219,7 @@ _cc_stub_library_shared = rule(
         # "deps" should be a single element: the root target of the stub library.
         # See _cc_stub_library_shared_impl comment for explanation.
         "deps": attr.label_list(mandatory = True),
-        "source_library": attr.label(mandatory = True),
+        "source_library_label_str": attr.string(mandatory = True),
         "version": attr.string(mandatory = True),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
@@ -226,7 +227,7 @@ _cc_stub_library_shared = rule(
     },
 )
 
-def cc_stub_suite(name, source_library, versions, symbol_file, export_includes = [], soname = "", deps = [], data = [], target_compatible_with = [], features = [], tags = ["manual"]):
+def cc_stub_suite(name, source_library_label_str, versions, symbol_file, export_includes = [], soname = "", deps = [], data = [], target_compatible_with = [], features = [], tags = ["manual"]):
     # Implicitly add "current" to versions. This copies the behavior from Soong (aosp/1641782)
     if "current" not in versions:
         versions.append("current")
@@ -239,7 +240,7 @@ def cc_stub_suite(name, source_library, versions, symbol_file, export_includes =
             stubs_symbol_file = symbol_file,
             export_includes = export_includes,
             soname = soname,
-            source_library = source_library,
+            source_library_label_str = source_library_label_str,
             deps = deps,
             target_compatible_with = target_compatible_with,
             features = features,

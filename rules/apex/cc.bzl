@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("//build/bazel/rules:common.bzl", "get_name_from_label_str")
 load("//build/bazel/rules/cc:cc_library_common.bzl", "parse_apex_sdk_version")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcStubLibrariesInfo")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubLibrarySharedInfo")
@@ -42,15 +43,13 @@ ApexCcMkInfo = provider(
 # NOTE: Keep this list in sync with the Soong list.
 #
 # See cc/binary.go#install for more information.
-def _installed_to_bootstrap(label):
-    label = str(label)
-
+def _installed_to_bootstrap(label_str):
     # hwasan
-    if label == "@//prebuilts/clang/host/linux-x86:libclang_rt.hwasan":
+    if label_str == "@//prebuilts/clang/host/linux-x86:libclang_rt.hwasan":
         return True
 
     # bionic libs
-    if label in [
+    if label_str in [
         "@//bionic/libc:libc",
         "@//bionic/libm:libm",
         "@//bionic/libdl:libdl",
@@ -90,9 +89,9 @@ def has_cc_stubs(target):
 # Check if this target is specified as a direct dependency of the APEX,
 # as opposed to a transitive dependency, as the transitivity impacts
 # the files that go into an APEX.
-def is_apex_direct_dep(target, ctx):
+def is_apex_direct_dep(target_label_str, ctx):
     apex_direct_deps = ctx.attr._apex_direct_deps[BuildSettingInfo].value
-    return str(target.label) in apex_direct_deps
+    return target_label_str in apex_direct_deps
 
 MinSdkVersionInfo = provider(
     "MinSdkVersionInfo provides metadata about the min_sdk_version attribute of a target",
@@ -153,7 +152,7 @@ def _apex_cc_aspect_impl(target, ctx):
     # Whether this dep is a direct dep of an APEX or makes a difference in dependency
     # traversal, and aggregation of libs that are required from the platform/other APEXes,
     # and libs that this APEX will provide to others.
-    is_direct_dep = is_apex_direct_dep(target, ctx)
+    is_direct_dep = is_apex_direct_dep(str(target.label), ctx)
 
     provides = []
     requires = []
@@ -172,21 +171,22 @@ def _apex_cc_aspect_impl(target, ctx):
             # Mark this target as "stub-providing" exports of this APEX,
             # which the system and other APEXes can depend on, and propagate
             # this list.
-            provides.append(target.label)
+            provides.append(str(target.label))
         else:
             # If this is not a direct dep and the build is in not unbundled mode,
             # and stubs are available, don't propagate the libraries.
 
             # Mark this target as required from the system either via
             # the system partition, or another APEX, and propagate this list.
-            source_library = target[CcStubLibrarySharedInfo].source_library
+            source_library_label_str = target[CcStubLibrarySharedInfo].source_library_label_str
 
             # If a stub library is in the "provides" of the apex, it doesn't need to be in the "requires"
-            if not is_apex_direct_dep(source_library, ctx):
-                requires.append(source_library.label)
-                if not ctx.attr._unbundled_build[BuildSettingInfo].value and not _installed_to_bootstrap(source_library.label):
+            if not is_apex_direct_dep(source_library_label_str, ctx):
+                print(source_library_label_str)
+                requires.append(source_library_label_str)
+                if not ctx.attr._unbundled_build[BuildSettingInfo].value and not _installed_to_bootstrap(source_library_label_str):
                     # It's sufficient to pass the make module name, not the fully qualified bazel label.
-                    make_modules_to_install.append(source_library.label.name)
+                    make_modules_to_install.append(get_name_from_label_str(source_library_label_str))
 
             return [
                 ApexCcInfo(
