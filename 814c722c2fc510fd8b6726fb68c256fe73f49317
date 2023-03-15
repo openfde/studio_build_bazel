@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0fb9a0_a853c21d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T14:02:18Z",
+      "side": 1,
+      "message": "I think that \"never\" is representative, but \"always\" is not necessarily accurate (since these actions are always guarded by envvars). \n\nWhat about \"local_true\", \"never\", \"\"? I\u0027m having trouble coming up with a good label for the positive state (\"enabled\", \"env\", \"sometimes\" ;), ...). The semantics of the positive state are that it is enabled for WITH_TIDY\u003d1 and ALLOW_LOCAL_TIDY_TRUE\u003d1 whereas the neutral state is only enabled for WITH_TIDY\u003d1.\n\nI\u0027m not a huge fan of the 1,0,-1 because I felt that it was a little opaque and required me to read the docs to understand which value I should choose. Also if we want to add a state later, I think the strings would be more meaningful.",
+      "parentUuid": "92e3fead_3a0b28ac",
+      "range": {
+        "startLine": 11,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "814c722c2fc510fd8b6726fb68c256fe73f49317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f4bb3aa5_abd81a5f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-15T13:15:22Z",
       "side": 1,
       "message": "nit: it might be helpful to add \"with_tidy_false\" or something of that sort to the name?",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 30
+      },
+      "revId": "814c722c2fc510fd8b6726fb68c256fe73f49317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93d9329_22c63185",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T14:02:18Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f4bb3aa5_abd81a5f",
       "range": {
         "startLine": 627,
         "startChar": 0,
