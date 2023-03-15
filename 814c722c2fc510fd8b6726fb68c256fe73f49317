@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e3fead_3a0b28ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-15T13:15:22Z",
+      "side": 1,
+      "message": "strings of booleans seems a bit odd here.\n\none option might be to consider 1,0,-1, similar to: (https://bazel.build/reference/be/c-cpp#cc_test.stamp)\n\nAnother option may be to give more meaningful names here perhaps? would something more like \"always\", \"never\", \"\" be meaningful (note: i\u0027m not sure these names represent the actual behavior).\n\nThis can be non-blocking but lets file a bug to consider cleaning it up before we check in build files?",
+      "range": {
+        "startLine": 11,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "814c722c2fc510fd8b6726fb68c256fe73f49317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bb3aa5_abd81a5f",
+        "filename": "rules/cc/clang_tidy_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-15T13:15:22Z",
+      "side": 1,
+      "message": "nit: it might be helpful to add \"with_tidy_false\" or something of that sort to the name?",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 30
+      },
+      "revId": "814c722c2fc510fd8b6726fb68c256fe73f49317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
