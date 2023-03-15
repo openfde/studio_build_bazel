@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f991267a_7dec1f1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-15T14:10:15Z",
+      "side": 1,
+      "message": "Done. Went with \"local\".",
+      "parentUuid": "ce0fb9a0_a853c21d",
+      "range": {
+        "startLine": 11,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "814c722c2fc510fd8b6726fb68c256fe73f49317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f4bb3aa5_abd81a5f",
         "filename": "rules/cc/clang_tidy_test.bzl",
         "patchSetId": 1
