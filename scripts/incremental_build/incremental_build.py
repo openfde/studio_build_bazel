@@ -80,7 +80,7 @@ def _prepare_env() -> (Mapping[str, str], str):
         sys.exit(1)
     else:
       logging.warning(
-        f'Using {target_product}-{variant} instead of {default_product}-eng')
+          f'Using {target_product}-{variant} instead of {default_product}-eng')
   env['TARGET_PRODUCT'] = target_product
   env['TARGET_BUILD_VARIANT'] = variant
   pretty_env_str = [f'{k}={v}' for (k, v) in env.items()]
@@ -214,7 +214,9 @@ def main():
   # probably attributable to OS caches. While we may want a warm-up run for each
   # build type, i.e. inside the following loop, this seems to be sufficient.
   for build_type in user_input.build_types:
-    for cuj_index in [cuj_catalog.warmup_index(), *user_input.chosen_cujgroups]:
+    cuj_indexes = user_input.chosen_cujgroups if warmed_up else \
+      [cuj_catalog.warmup_index(), *user_input.chosen_cujgroups]
+    for cuj_index in cuj_indexes:
       cujgroup = cuj_catalog.get_cujgroups()[cuj_index]
       for cujstep in cujgroup.steps:
         desc = cujstep.verb
