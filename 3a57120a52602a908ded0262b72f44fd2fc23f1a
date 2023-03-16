@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22308ba6_514ebef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:26:04Z",
+      "side": 1,
+      "message": "Yeah, good catch, I recall commenting on the original CL that there\u0027s no need to pass the full target around.",
+      "revId": "3a57120a52602a908ded0262b72f44fd2fc23f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
