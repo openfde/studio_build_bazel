@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b9ebb9_4b97e6b7",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-16T15:42:18Z",
+      "side": 1,
+      "message": "Since we\u0027re only allowing \"\", \"never\", \"local\" downstream, should we make the default value `\"\"`?",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "1d89e136da4fb964aa6bdc073a94f0f83fe2316b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
