@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa01d19_2e31471e",
+        "filename": "rules/cc/cc_aidl_code_gen.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-16T20:26:40Z",
+      "side": 1,
+      "message": "We already set `--version` here https://android-review.git.corp.google.com/c/platform/build/bazel/+/2494935/1/rules/aidl/interface.bzl#272 and pass it into the aidl_library.\n\nI believe we can get the version here from `AidlInfo`.",
+      "revId": "d0d1807068fb808be05eb6406d954539c49c4ab6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
