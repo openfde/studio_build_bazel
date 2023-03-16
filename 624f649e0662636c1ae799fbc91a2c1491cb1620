@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85d9ce5a_f5f7449b",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7baa2bfa_21e697a9",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851a8169_aadb8e86",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:09:21Z",
+      "side": 1,
+      "message": "I reworded this, PTAL. The make_files_info (as per Cole\u0027s suggestion) is now directly passed to ApexMkInfo as well.",
+      "parentUuid": "7deb2b43_3497d071",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58bcb021_759c8454",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-15T22:11:35Z",
       "side": 1,
       "message": "This class and the `shBinary` class you use below [would never be produced by soong](https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/androidmk.go;l\u003d39;drc\u003d63dff468d07219ac3bb5b9862c265ebd2b1419ac), why are we introducing them here?",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678e3d0c_c1521849",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:09:21Z",
+      "side": 1,
+      "message": "Aren\u0027t these classes on line 43 and 45 respectively?",
+      "parentUuid": "58bcb021_759c8454",
       "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab9d701_b4e4d14c",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:09:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95feca1a_9fd2be22",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee7cef1f_d8333dc5",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-03-15T22:11:35Z",
       "side": 1,
       "message": "you can just use `.get()` with a default value to inline these assignments into the dictionary literal.",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0cfb68_78cf79ca",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T15:09:21Z",
+      "side": 1,
+      "message": "Done for multilib, but not for unstripped_file, since that needs to call .path.",
+      "parentUuid": "ee7cef1f_d8333dc5",
       "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
