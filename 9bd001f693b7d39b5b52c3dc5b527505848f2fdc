@@ -34,6 +34,24 @@
       "parentUuid": "723ff9d4_71c61a99",
       "revId": "9bd001f693b7d39b5b52c3dc5b527505848f2fdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6eb97f_a763ef0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-16T17:18:45Z",
+      "side": 1,
+      "message": "Presubmit builds with the change are OK.",
+      "parentUuid": "8995d1da_09cf03a9",
+      "revId": "9bd001f693b7d39b5b52c3dc5b527505848f2fdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
