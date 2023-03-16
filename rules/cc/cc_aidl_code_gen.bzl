@@ -164,6 +164,9 @@ def _compile_aidl_srcs(ctx, aidl_info, lang):
     if ctx.attr.min_sdk_version != "":
         args.add("--min_sdk_version={}".format(ctx.attr.min_sdk_version))
 
+    if ctx.attr.interface_version != "":
+        args.add("--version={}".format(ctx.attr.interface_version))
+
     args.add_all([
         "--ninja",
         "--lang={}".format(lang),
@@ -179,6 +182,7 @@ def _compile_aidl_srcs(ctx, aidl_info, lang):
         executable = ctx.executable._aidl,
         arguments = [args],
         progress_message = "Compiling AIDL binding",
+        mnemonic = "CcAidlCodeGen",
     )
 
     return ret
@@ -196,6 +200,7 @@ cc_aidl_code_gen = rule(
             values = ["cpp", "ndk"],
         ),
         "min_sdk_version": attr.string(),
+        "interface_version": attr.string(),
         "_aidl": attr.label(
             allow_single_file = True,
             executable = True,

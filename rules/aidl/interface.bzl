@@ -320,6 +320,7 @@ def create_aidl_binding_for_backends(
             _cc_aidl_libraries(
                 name = "{}-{}".format(aidl_library_name, lang),
                 aidl_library = ":" + aidl_library_name,
+                version = version,
                 dynamic_deps = dynamic_deps,
                 lang = lang,
                 min_sdk_version = min_sdk_version,
@@ -337,6 +338,7 @@ def create_aidl_binding_for_backends(
 def _cc_aidl_libraries(
         name,
         aidl_library = None,
+        version = None,
         implementation_deps = [],
         dynamic_deps = [],
         lang = None,
@@ -367,6 +369,7 @@ def _cc_aidl_libraries(
         deps = [aidl_library],
         lang = lang,
         min_sdk_version = min_sdk_version,
+        interface_version = version,
         tags = tags,
         **kwargs
     )
