@@ -16,6 +16,24 @@
       "message": "Thanks. Can we also make the repo upload hook to fix Starlark locally similar to go?",
       "revId": "994cde3606c50bdcfa10791451951212df044674",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f58cf4d_ee85b19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-16T18:33:04Z",
+      "side": 1,
+      "message": "Custom repo hooks can\u0027t offer fixes, it has to be a python hook built-in to repo. But yeah maybe we should consider adding such a hook.",
+      "parentUuid": "bb62816b_dc32a2d2",
+      "revId": "994cde3606c50bdcfa10791451951212df044674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
