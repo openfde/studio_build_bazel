@@ -304,6 +304,7 @@ def cc_binary_test_suite(name):
         name = name,
         tests = [
             _cc_binary_strip_default(),
+            _cc_binary_strip_none(),
             _cc_binary_strip_keep_symbols(),
             _cc_binary_strip_keep_symbols_and_debug_frame(),
             _cc_binary_strip_keep_symbols_list(),
