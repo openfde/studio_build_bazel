@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6f193b_dfcf8bf0",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 18
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-16T17:59:50Z",
+      "side": 1,
+      "message": "file_mapping no longer contains dictionaries, I think this if statement can go back to how it was before.",
+      "revId": "d68b2dfc3ea67458427f36561641ac71383d4afe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

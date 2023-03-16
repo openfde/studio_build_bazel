@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f33585d_8449027e",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-16T17:59:50Z",
+      "side": 1,
+      "message": "oh my bad, I thought you were passing the direct name that make would use, but it\u0027s actually the soong enum name.",
+      "parentUuid": "678e3d0c_c1521849",
+      "revId": "624f649e0662636c1ae799fbc91a2c1491cb1620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95feca1a_9fd2be22",
