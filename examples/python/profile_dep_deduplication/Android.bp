@@ -1,0 +1,8 @@
+python_binary_host {
+    name: "profile_dep_deduplication",
+    main: "profile_dep_deduplication.py",
+    srcs: [
+        "profile_dep_deduplication.py",
+        "metrics.proto",
+    ],
+}
