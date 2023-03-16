@@ -46,6 +46,30 @@
       },
       "revId": "1d89e136da4fb964aa6bdc073a94f0f83fe2316b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e27f12_6d1d7724",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-16T15:50:35Z",
+      "side": 1,
+      "message": "Yes, the `None` case should be covered by [this test case](https://android.googlesource.com/platform/build/bazel/+/refs/changes/15/2488015/2/rules/cc/clang_tidy_test.bzl#693) since I don\u0027t set a value for `tidy`.\n\nI think I\u0027d prefer to leave it as is then.",
+      "parentUuid": "e9ae48e9_c420cff9",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "1d89e136da4fb964aa6bdc073a94f0f83fe2316b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
