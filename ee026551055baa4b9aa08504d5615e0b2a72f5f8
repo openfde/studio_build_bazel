@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60ad5a2_e71f4657",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-16T14:46:37Z",
+      "side": 1,
+      "message": "It would have to be either `android` or `linux_x86_64` afaik. This is the `--config\u003d` flag to Bazel.\n\nI was just trying to give an example of how to use the function, but you can put whatever you want here",
+      "parentUuid": "21b7921c_88efb4f5",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "ee026551055baa4b9aa08504d5615e0b2a72f5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86284809_06f53f39",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T14:32:08Z",
       "side": 1,
       "message": "How do we know for sure the first target is what we\u0027re interested in?\n\nIn the `expr`, we might want to do something like `target in deps(ancestor-target)` to filter to just a single action.",
+      "range": {
+        "startLine": 126,
+        "startChar": 20,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "ee026551055baa4b9aa08504d5615e0b2a72f5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43e7d15_a4e57b5b",
+        "filename": "scripts/difftool/action_diff_notebook.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-16T14:46:37Z",
+      "side": 1,
+      "message": "We don\u0027t know which target is the one we want, so I just inspected the list once to see which one to grab. I meant for this script to have some manual intervention to use it. See https://android.googlesource.com/platform/build/bazel/+/refs/changes/08/2258408/19/scripts/difftool/action_diff_notebook.py#88\n\nThis is also just an example of how to use the script.\n\nI\u0027m not really using this script anymore and I\u0027d rather just get it submitted now. Feel free to add that feature if it would be useful to you.",
+      "parentUuid": "86284809_06f53f39",
       "range": {
         "startLine": 126,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43b927f_be10bdf4",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-16T14:46:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8514004a_6798f5a6",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "ee026551055baa4b9aa08504d5615e0b2a72f5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db841e0_9bc434ff",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-16T14:32:08Z",
       "side": 1,
       "message": "Apparently, there seems to be a bug in `aquery` that makes using query operations with `aquery` not working well.\n\nIn your example, since we\u0027re directly passing in a target to `expr`, it works fine. But if we pass in `deps(targets)` which might return many targets because there are more than 1 actions with mnemonic.\n\nWe can have an `expr` as `\u003ctarget\u003e in deps(\u003cancestor-target\u003e)` (when we want to validate a transition) but `aquery` won\u0027t return anything if we do that.\n\nI filed a bug https://github.com/bazelbuild/bazel/issues/17546 to the Bazel team.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 19
+      },
+      "revId": "ee026551055baa4b9aa08504d5615e0b2a72f5f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dc4f9d_30300e9e",
+        "filename": "scripts/difftool/difftool.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-16T14:46:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2db841e0_9bc434ff",
       "range": {
         "startLine": 152,
         "startChar": 0,
