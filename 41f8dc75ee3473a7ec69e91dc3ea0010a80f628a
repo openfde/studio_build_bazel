@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5266c5e7_afcfc286",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-17T20:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28a188f_91dcae39",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d9877b_6d418910",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-17T15:07:30Z",
       "side": 1,
       "message": "Does this work as expect?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 58
+      },
+      "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da63231_2133cfc4",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-17T20:20:13Z",
+      "side": 1,
+      "message": "yes? It made the target build lol, and I don\u0027t *think* it should have any weird side effects.",
+      "parentUuid": "c7d9877b_6d418910",
       "range": {
         "startLine": 266,
         "startChar": 0,
