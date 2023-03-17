@@ -16,6 +16,24 @@
       "message": "Registering `:all` here caused some headache for the cc toolchains. Could consider writing a function to ensure that registration order is what you expect. More details in aosp/2221685.",
       "revId": "2c8a695e2ddc77190dafa48eea626c7bf571fc69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984d115a_6786517f",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-17T20:42:16Z",
+      "side": 1,
+      "message": "In this case I expect there won\u0027t be a hierarchy of specifity, i.e. every device toolchain will map to a specific java_version X sdk_version constraint setting pair, and every host toolchain will map to a specific java_version, so we should be ok with arbitrary order registration",
+      "parentUuid": "c8bada4f_36c28c91",
+      "revId": "2c8a695e2ddc77190dafa48eea626c7bf571fc69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
