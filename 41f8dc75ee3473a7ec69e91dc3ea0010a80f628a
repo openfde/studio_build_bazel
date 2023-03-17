@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28a188f_91dcae39",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-17T15:07:30Z",
+      "side": 1,
+      "message": "Does this work as expected? Can you add some test to `aidl_interface_test.bzl` to guard this behavior?\n\nFrom what I understand, we either have `srcs` or `version`. So this change probably won\u0027t make any difference.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d9877b_6d418910",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-17T15:07:30Z",
+      "side": 1,
+      "message": "Does this work as expect?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 58
+      },
+      "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
