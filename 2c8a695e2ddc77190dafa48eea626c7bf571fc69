@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bada4f_36c28c91",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-17T20:36:55Z",
+      "side": 1,
+      "message": "Registering `:all` here caused some headache for the cc toolchains. Could consider writing a function to ensure that registration order is what you expect. More details in aosp/2221685.",
+      "revId": "2c8a695e2ddc77190dafa48eea626c7bf571fc69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
