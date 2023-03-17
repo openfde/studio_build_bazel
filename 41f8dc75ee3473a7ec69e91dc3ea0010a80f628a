@@ -93,6 +93,30 @@
       },
       "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf71222_c619dd1e",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-17T20:20:40Z",
+      "side": 1,
+      "message": "I realized we could probably use a lot more unit testing of the interface. I\u0027ll try and send some more tests in soon",
+      "parentUuid": "6da63231_2133cfc4",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 58
+      },
+      "revId": "41f8dc75ee3473a7ec69e91dc3ea0010a80f628a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
