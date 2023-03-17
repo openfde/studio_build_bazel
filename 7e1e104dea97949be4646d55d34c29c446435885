@@ -22,6 +22,30 @@
       },
       "revId": "7e1e104dea97949be4646d55d34c29c446435885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ad6733_7a962286",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-03-17T20:19:02Z",
+      "side": 0,
+      "message": "All of the cc libs having aidl depends on `libbinder`. And `libbinder` already [reexports libbinder_headers](https://cs.android.com/android/platform/frameworks/native/+/master:libs/binder/Android.bp;l\u003d168;drc\u003dd3ee802e353246d7ade45daae1c277fd352c8343) so we shouldn\u0027t need `libbinder_headers` here.",
+      "parentUuid": "85a8135a_85f8678f",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "7e1e104dea97949be4646d55d34c29c446435885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
