@@ -14,6 +14,10 @@ aidl_library(
 cc_aidl_library(
     name = "abcd_cc_aidl_library",
     deps = [":abcd"],
+    implementation_dynamic_deps = [
+            "//frameworks/native/libs/binder:libbinder",
+            "//system/core/libutils:libutils",
+    ],
 )
 
 aidl_library(
