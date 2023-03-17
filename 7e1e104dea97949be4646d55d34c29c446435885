@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a8135a_85f8678f",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-17T15:48:52Z",
+      "side": 0,
+      "message": "Does this already happen? I removed these lines with the assumption that this dep will just come thru the new `implementation_deps`",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "7e1e104dea97949be4646d55d34c29c446435885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
