@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197e2d42_cba1132c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-03-20T23:24:49Z",
+      "side": 1,
+      "message": "Nit: in the CL description, did you mean \"lenient\"?",
+      "revId": "cd6ce05fce46439a547da798a3cb8ad5ff52dbeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
