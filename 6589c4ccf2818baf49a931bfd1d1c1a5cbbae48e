@@ -33,6 +33,24 @@
       "message": "https://r.android.com/c/2496275 looks like the relevant CL, not this one. You are likely hitting this issue if tradefed is a slim branch and you probably need to add https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/ to your manifest.",
       "revId": "6589c4ccf2818baf49a931bfd1d1c1a5cbbae48e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c43aee8_d27e7d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-20T19:13:09Z",
+      "side": 1,
+      "message": "Confirmed locally that reverting this cl didn\u0027t fix the breakage.",
+      "parentUuid": "3b9bf7e4_4053b661",
+      "revId": "6589c4ccf2818baf49a931bfd1d1c1a5cbbae48e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
