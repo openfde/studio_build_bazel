@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be4a068_4b633928",
+        "filename": "tool.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-03-20T17:17:50Z",
+      "side": 1,
+      "message": "interesting find and thanks for filing a bug with the bazel team!",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "d1ab3b7191f3d030060334974aa6f7125cdca8d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
