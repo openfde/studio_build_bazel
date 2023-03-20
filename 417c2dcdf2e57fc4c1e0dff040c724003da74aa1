@@ -16,6 +16,24 @@
       "message": "Is http://google3/third_party/bazel_rules/rules_android/src/tools/enforce_min_sdk_floor/enforce_min_sdk_floor_test.py;l\u003d84-97;rcl\u003d505996954. + the allowlisted targets sufficient testing? Or should there be more testing got either android_binary/android_binary_aosp_internal?",
       "revId": "417c2dcdf2e57fc4c1e0dff040c724003da74aa1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51155171_c20408d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-20T15:00:28Z",
+      "side": 1,
+      "message": "I think it\u0027s sufficient",
+      "parentUuid": "23e1abc0_16a886e4",
+      "revId": "417c2dcdf2e57fc4c1e0dff040c724003da74aa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
