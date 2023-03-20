@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9bf7e4_4053b661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-20T18:21:46Z",
+      "side": 1,
+      "message": "Let me take a look into this for a minute before we submit it, as we just did a big bazel launch this morning and reverting this cl could cause breakages there",
+      "revId": "6589c4ccf2818baf49a931bfd1d1c1a5cbbae48e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
