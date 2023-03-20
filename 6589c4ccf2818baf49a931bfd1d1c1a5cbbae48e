@@ -87,6 +87,24 @@
       "parentUuid": "9c43aee8_d27e7d49",
       "revId": "6589c4ccf2818baf49a931bfd1d1c1a5cbbae48e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fde2fe8_a0277d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2023-03-20T19:19:51Z",
+      "side": 1,
+      "message": "\"Feel free to send a CL to fix the manifest if that\u0027s need\n\nto be clear",
+      "parentUuid": "15fc7b17_a717a823",
+      "revId": "6589c4ccf2818baf49a931bfd1d1c1a5cbbae48e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
