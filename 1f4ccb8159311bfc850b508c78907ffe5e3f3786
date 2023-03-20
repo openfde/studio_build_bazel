@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd308428_0e488929",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-03-20T18:31:56Z",
+      "side": 1,
+      "message": "This is necessary to get buildifier hook to not complain.",
+      "revId": "1f4ccb8159311bfc850b508c78907ffe5e3f3786",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
