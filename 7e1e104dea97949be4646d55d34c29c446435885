@@ -46,6 +46,30 @@
       },
       "revId": "7e1e104dea97949be4646d55d34c29c446435885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de48ef83_6db43305",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-21T16:52:29Z",
+      "side": 0,
+      "message": "Shouldn\u0027t `libbinder` only be added for targets associated with `aidl_interface`  (https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface_backends.go;l\u003d112;drc\u003d5b50f76bda17bfc09860742ddd107d3a1093f3f1) not general cc libraries that contain .aidl files?",
+      "parentUuid": "37ad6733_7a962286",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "7e1e104dea97949be4646d55d34c29c446435885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
