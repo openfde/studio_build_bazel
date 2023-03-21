@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#load(":cc_library_common.bzl", "create_cc_prebuilt_library_info")
+
 def cc_prebuilt_library_static(
         name,
         static_library,
@@ -27,3 +29,24 @@ def cc_prebuilt_library_static(
         static_library = static_library,
         **kwargs
     )
+
+"""
+def _cc_prebuilt_library_static(ctx):
+    #cc_info = create_cc_prebuilt_library_info(ctx, ctx.attr.static_library.files)
+    return [DefaultInfo(files = ctx.attr.static_library.files), ]#cc_info, ] # TODO
+
+cc_prebuilt_library_static_ = rule(
+    implementation = _cc_prebuilt_library_static,
+    attrs = dict(
+        static_library = attr.label(
+            mandatory = True,
+            allow_single_file = [".a"],
+        ),
+        alwayslink = attr.bool(default = False),
+        export_includes = attr.string_list(),
+        export_system_includes = attr.string_list(),
+        _platform_utils = attr.label(default = Label("//build/bazel/platforms:platform_utils")),
+    ),
+    toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
+)
+"""

@@ -1,5 +1,5 @@
 """
-Copyright (C) 2022 The Android Open Source Project
+Copyright (C) 2023 The Android Open Source Project
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -45,8 +45,8 @@ _cc_prebuilt_library_static_alwayslink_test = analysistest.make(
     attrs = {"expected_lib": attr.string()},
 )
 
-def _cc_prebuilt_library_static_given_alwayslink_lib():
-    name = "_cc_prebuilt_library_static_given_alwayslink_lib"
+def _cc_prebuilt_library_static_alwayslink_lib():
+    name = "_cc_prebuilt_library_static_alwayslink_lib"
     test_name = name + "_test"
     lib = "libfoo.a"
 
@@ -65,10 +65,81 @@ def _cc_prebuilt_library_static_given_alwayslink_lib():
 
     return test_name
 
+def _cc_prebuilt_library_static_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    target = analysistest.target_under_test(env)
+    expected_lib = ctx.attr.expected_lib
+    expected_includes = ctx.attr.expected_includes
+    expected_system_includes = ctx.attr.expected_system_includes
+
+    cc_info = target[CcInfo]
+    compilation_context = cc_info.compilation_context
+    linker_inputs = cc_info.linking_context.linker_inputs.to_list()
+    libs_to_link = []
+    for lib in linker_inputs:
+        libs_to_link += lib.libraries
+
+    # Basic existence check of our expected library
+    asserts.true(
+        env,
+        expected_lib in [lib.static_library.basename for lib in libs_to_link],
+        "\nExpected the target to include the static library %s; but instead got:\n\t%s\n" % (expected_lib, libs_to_link),
+    )
+
+    # Checking for the expected {,system_}includes
+    assert_template = "\nExpected the %s for " + expected_lib + " to be:\n\t%s\n, but instead got:\n\t%s\n"
+
+    includes = None
+    for include in expected_includes:
+        includes = compilation_context.includes.to_list()
+        asserts.true(env, include in includes, assert_template % ("includes", expected_includes, includes))
+
+    system_includes = None
+    for include in expected_system_includes:
+        system_includes = compilation_context.system_includes.to_list()
+        asserts.true(env, include in system_includes, assert_template % ("system_includes", expected_system_includes, system_includes))
+
+    return analysistest.end(env)
+
+_cc_prebuilt_library_static_test = analysistest.make(
+    _cc_prebuilt_library_static_test_impl,
+    attrs = dict(
+        expected_lib = attr.string(mandatory = True),
+        expected_includes = attr.string_list(),
+        expected_system_includes = attr.string_list(),
+    ),
+)
+
+def _cc_prebuilt_library_static_has_all_includes():
+    name = "_cc_prebuilt_library_static_has_all_includes"
+    test_name = name + "_test"
+    lib = "libfoo.a"
+    includes = ["includes"]
+    system_includes = ["system_includes"]
+
+    cc_prebuilt_library_static(
+        name = name,
+        static_library = lib,
+        export_includes = includes,
+        export_system_includes = system_includes,
+        tags = ["manual"],
+    )
+
+    _cc_prebuilt_library_static_test(
+        name = test_name,
+        target_under_test = name,
+        expected_lib = lib,
+        expected_includes = includes,
+        expected_system_includes = system_includes,
+    )
+
+    return test_name
+
 def cc_prebuilt_library_static_test_suite(name):
     native.test_suite(
         name = name,
         tests = [
-            _cc_prebuilt_library_static_given_alwayslink_lib(),
+            _cc_prebuilt_library_static_alwayslink_lib(),
+            _cc_prebuilt_library_static_has_all_includes(),
         ],
     )

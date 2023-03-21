@@ -402,3 +402,25 @@ def create_cc_androidmk_provider(*, static_deps, whole_archive_deps, dynamic_dep
         local_whole_static_libs = local_whole_static_libs,
         local_shared_libs = local_shared_libs,
     )
+
+def create_cc_prebuilt_library_info(ctx, libs):
+    "Create the CcInfo for a prebuilt_library_{shared,static}"
+
+    compilation_context = cc_common.create_compilation_context(
+        includes = depset(get_includes_paths(ctx, ctx.attr.export_includes)),
+        system_includes = depset(get_includes_paths(ctx, ctx.attr.export_system_includes)),
+    )
+
+    # [lib for input in tgt[CcInfo].linking_context.linker_inputs.to_list() for lib in input.libraries]
+    linker_input = cc_common.create_linker_input(
+        owner = ctx.label,
+        libraries = libs,
+    )
+    linking_context = cc_common.create_linking_context(
+        linker_inputs = depset(direct = [linker_input]),
+    )
+
+    return CcInfo(
+        compilation_context = compilation_context,
+        linking_context = linking_context,
+    )
