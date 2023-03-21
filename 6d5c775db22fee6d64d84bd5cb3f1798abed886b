@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f23b9f2_a5221a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-21T14:28:49Z",
+      "side": 1,
+      "message": "LGTM; small nit. Very good testing; ¡thanks!",
+      "revId": "6d5c775db22fee6d64d84bd5cb3f1798abed886b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbf8c0f_d2f7421d",
+        "filename": "rules/java/bootclasspath.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-21T14:28:49Z",
+      "side": 1,
+      "message": "nit: I think it\u0027d be cleaner to factor this expression into a variable and reuse it below.",
+      "range": {
+        "startLine": 5,
+        "startChar": 72,
+        "endLine": 5,
+        "endChar": 106
+      },
+      "revId": "6d5c775db22fee6d64d84bd5cb3f1798abed886b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
