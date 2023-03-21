@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000040964591",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2500378?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c1e1b1c5_571d3c6a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "platforms/arch/BUILD",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2ac98a54_6bfdbf61",
+        "filename": "platforms/arch/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-03-21T21:09:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier platforms/arch/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "d692ded4cfd119932aed1b51870515f7f060a86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000040964591",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2500378?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "def8ecbe_b656be3b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "product_config/utils.bzl",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"\n"
+            },
+            {
+              "path": "product_config/utils.bzl",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"\n"
+            },
+            {
+              "path": "product_config/utils.bzl",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 150,
+                "endChar": 0
+              },
+              "replacement": "            _define_platform_for_arch(name + \"_secondary\", common_constraints, secondary_arch)\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4360ac6e_3b81ca3f",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-03-21T21:09:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier product_config/utils.bzl` to format the file, or apply the suggested fix.",
+      "revId": "d692ded4cfd119932aed1b51870515f7f060a86e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
