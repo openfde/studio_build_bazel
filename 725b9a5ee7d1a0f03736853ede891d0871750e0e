@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000040945336",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2494984?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "fb8b1dbe_a20c093c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/cc/aidl/BUILD",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "    implementation_dynamic_deps \u003d [\n        \"//frameworks/native/libs/binder:libbinder\",\n        \"//system/core/libutils:libutils\",\n    ],\n"
+            },
+            {
+              "path": "examples/cc/aidl/BUILD",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b8d518e7_5c751f63",
+        "filename": "examples/cc/aidl/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-03-21T17:46:09Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/cc/aidl/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "725b9a5ee7d1a0f03736853ede891d0871750e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
