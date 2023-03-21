@@ -70,6 +70,30 @@
       },
       "revId": "7e1e104dea97949be4646d55d34c29c446435885",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ed5efd_ffa9649f",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-21T17:46:25Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "de48ef83_6db43305",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "7e1e104dea97949be4646d55d34c29c446435885",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
