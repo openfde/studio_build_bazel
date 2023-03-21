@@ -186,6 +186,8 @@ def android_product(name, soong_variables):
         # These variants are mostly for mixed builds, which may request a
         # module with a certain arch
         for arch, variants in arch_to_variants.items():
+            if not variants:
+                variants = [struct(arch_variant = None, cpu_variant = None)]
             for variant in variants:
                 native.platform(
                     name = name + "_android_" + arch + variant_name(variant),
