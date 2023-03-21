@@ -16,6 +16,24 @@
       "message": "nit: Do you need to add the aosp licensing info at the beginning of each newly added file?",
       "revId": "c80e97f21ee65566471e6ad15a3431a7cc24ef72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47c0466_7c090639",
+        "filename": "rules/java/bootclasspath.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-21T16:54:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d7e9546_f0508324",
+      "revId": "c80e97f21ee65566471e6ad15a3431a7cc24ef72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
