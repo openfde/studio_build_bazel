@@ -39,6 +39,30 @@
       },
       "revId": "6d5c775db22fee6d64d84bd5cb3f1798abed886b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba72ef85_3a2d25e6",
+        "filename": "rules/java/bootclasspath.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-21T15:08:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbf8c0f_d2f7421d",
+      "range": {
+        "startLine": 5,
+        "startChar": 72,
+        "endLine": 5,
+        "endChar": 106
+      },
+      "revId": "6d5c775db22fee6d64d84bd5cb3f1798abed886b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
