@@ -46,6 +46,23 @@
       },
       "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb72fb3_973ed6fa",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-22T17:41:59Z",
+      "side": 1,
+      "message": "How will these platforms be used?\n\nIf I\u0027m reading it correctly, these platforms don\u0027t depend on anything in the product config. Doesn\u0027t this mean that we could make standalone platforms outside of `android_product()` that only set the java version and sdk version constraints? And then you transition into those, and it will set those constraints on top of the regular constraints we got from the main `android_product()` platform.",
+      "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
