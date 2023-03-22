@@ -464,6 +464,10 @@ def _run_apexer(ctx, apex_toolchain):
         args.add(api_fingerprint_file.path)
     args.add_all(["--min_sdk_version", min_sdk_version])
 
+    if len(ctx.attr.fingerprint_prefixes) > 0:
+        for prefix in ctx.attr.fingerprint:
+            args.add_all(["--fingeprint-prefix", prefix])
+
     # apexer needs the list of directories containing all auxilliary tools invoked during
     # the creation of an apex
     avbtool_files = apex_toolchain.avbtool[DefaultInfo].files_to_run
@@ -755,6 +759,7 @@ def _apex_rule_impl(ctx):
             java_symbols_used_by_apex = apexer_outputs.java_symbols_used_by_apex,
             base_file = zip_files.apex_only,
             base_with_config_zip = zip_files.apex_with_config,
+            fingerprint_prefixes = ctx.attr.fingerprint_prefixes,
         ),
         OutputGroupInfo(
             coverage_files = [apexer_outputs.symbols_used_by_apex],
@@ -807,6 +812,10 @@ When not set, defaults to 10000 (or "current").""",
         "base_apex_name": attr.string(
             default = "",
             doc = "The name of the base apex of this apex. For example, the AOSP variant of this apex.",
+        ),
+        "fingerprint_prefixes": attr.string_list(
+            default = [],
+            doc = "The list of build fingerprint prefixes allowlisted to install this APEX.",
         ),
 
         # Attributes that contribute to the payload.
@@ -952,6 +961,7 @@ def apex(
         # TODO(b/255400736): tests are not fully supported yet.
         tests = [],
         target_compatible_with = [],
+        fingerprint_prefixes = [],
         **kwargs):
     "Bazel macro to correspond with the APEX bundle Soong module."
 
@@ -1007,7 +1017,7 @@ def apex(
         prebuilts = prebuilts,
         package_name = package_name,
         logging_parent = logging_parent,
-
+        fingerprint_prefixes = fingerprint_prefixes,
         # Enables predeclared output builds from command line directly, e.g.
         #
         # $ bazel build //path/to/module:com.android.module.apex

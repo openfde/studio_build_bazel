@@ -29,6 +29,7 @@ ApexInfo = provider(
         "signed_output": "Signed .apex file.",
         "symbols_used_by_apex": "Symbol list used by this APEX.",
         "unsigned_output": "Unsigned .apex file.",
+        "fingerprint_prefixes": "A list of build fingerprint prefixes allowlisted to install this APEX.",
     },
 )
 
