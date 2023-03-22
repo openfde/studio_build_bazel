@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a274dde_8b22d591",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-22T01:10:38Z",
+      "side": 1,
+      "message": "idk why this failed bp2build-incremental, but my identical aosp/2500381 passed it",
+      "revId": "fe5310688cdcfa1e5ad9480432fd71205277efee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
