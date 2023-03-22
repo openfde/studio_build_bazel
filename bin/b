@@ -62,6 +62,7 @@ else
     for arg in $bazel_args; do
         if [[ $arg == "--" && $config_set -ne 1 ]]; # if we find --, insert config argument here
         then
+            bazel_args_with_config+=("--profile=$PROFILE_OUT/bazel_metrics-profile ")
             bazel_args_with_config+=("--config=bp2build -- ")
             config_set=1
         else
@@ -69,11 +70,13 @@ else
         fi
     done
     if [[ $config_set -ne 1 ]]; then
+        bazel_args_with_config+=("--profile=$PROFILE_OUT/bazel_metrics-profile ")
         bazel_args_with_config+=("--config=bp2build ")
     fi
 
     # Call Bazel.
-    "$TOP/build/bazel/bin/bazel" ${bazel_args_with_config[@]} --profile=$PROFILE_OUT/bazel_metrics-profile
+    echo ${bazel_args_with_config[@]} 
+    "$TOP/build/bazel/bin/bazel" ${bazel_args_with_config[@]} 
     "$TOP/build/bazel/bin/bazel" analyze-profile $PROFILE_OUT/bazel_metrics-profile > $PROFILE_OUT/analyzed_bazel_profile.txt
     rm $PROFILE_OUT/bazel_metrics-profile
     "$TOP/build/soong/soong_ui.bash" --upload-metrics-only
