@@ -29,6 +29,7 @@ ApexInfo = provider(
         "installed_files": "File containing all files installed by the APEX",
         "base_file": "A zip file used to create aab files.",
         "base_with_config_zip": "A zip file used to create aab files within mixed builds.",
+        "fingerprint_prefixes": "A list of build fingerprint prefixes allowlisted to install this APEX.",
     },
 )
 
