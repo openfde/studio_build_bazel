@@ -1041,6 +1041,27 @@ def _test_logging_parent_flag():
 
     return test_name
 
+def _test_fingerprint_prefixes_flag():
+    name = "fingerprint_prefixes"
+    test_name = name + "_test"
+
+    test_apex(
+        name = name,
+        fingerprint_prefixes = ["foo"],
+    )
+
+    action_args_test(
+        name = test_name,
+        target_under_test = name,
+        action_mnemonic = "Apexer",
+        expected_args = [
+            "--fingerprint_prefix",
+            "foo",
+        ],
+    )
+
+    return test_name
+
 def _test_default_apex_manifest_version():
     name = "default_apex_manifest_version"
     test_name = name + "_test"
@@ -2606,6 +2627,7 @@ def apex_test_suite(name):
             _test_apex_manifest_dependencies_selfcontained(),
             _test_apex_manifest_dependencies_cc_binary(),
             _test_logging_parent_flag(),
+            _test_fingerprint_prefixes_flag(),
             _test_generate_file_contexts(),
             _test_default_apex_manifest_version(),
             _test_override_apex_manifest_version(),
