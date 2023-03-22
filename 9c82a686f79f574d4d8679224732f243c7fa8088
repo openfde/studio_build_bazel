@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e64f0c3_bdab0eef",
+        "filename": "platforms/sdk/BUILD",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-22T16:51:04Z",
+      "side": 1,
+      "message": "Why isn\u0027t this split up into sdk_kind and sdk_api_level, since you could group them at the platform level anyway in utils.bzl?\n\nDoes it make sense to have the cross product for all kinds and api_levels or are some of them undefined?",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
