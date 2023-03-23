@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd53efdf_6b7fbc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-23T07:13:58Z",
+      "side": 1,
+      "message": "IIUC these cannot be simply build settings because resolving the right java_toolchain, which sets bootclasspath and other toolchain level deps, is conditional on these values.",
+      "revId": "81b88e5c042056e55c870d685e42f93f9d691829",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
