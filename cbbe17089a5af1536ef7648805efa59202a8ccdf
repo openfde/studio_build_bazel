@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65551798_8edc9080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-23T20:56:17Z",
+      "side": 1,
+      "message": "Cole suggested using a single toolchain with a big select on the bootclasspath instead of relying on platform switching, it seems to be working so I\u0027m going to put this on hold",
+      "revId": "cbbe17089a5af1536ef7648805efa59202a8ccdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
