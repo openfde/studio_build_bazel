@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da5e41f_018082be",
+        "filename": "platforms/sdk/BUILD",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-23T02:52:51Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "9c58a41c_30d392e8",
+      "range": {
+        "startLine": 8,
+        "startChar": 12,
+        "endLine": 8,
+        "endChar": 23
+      },
+      "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfb72fb3_973ed6fa",
@@ -61,6 +85,24 @@
       "writtenOn": "2023-03-22T17:41:59Z",
       "side": 1,
       "message": "How will these platforms be used?\n\nIf I\u0027m reading it correctly, these platforms don\u0027t depend on anything in the product config. Doesn\u0027t this mean that we could make standalone platforms outside of `android_product()` that only set the java version and sdk version constraints? And then you transition into those, and it will set those constraints on top of the regular constraints we got from the main `android_product()` platform.",
+      "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e31e70_391042db",
+        "filename": "product_config/utils.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-03-23T02:52:51Z",
+      "side": 1,
+      "message": "They will be transitioned into from a transition created in a child CL. I tried the approach you proposed (see Patchset 10) by creating these platforms outside of android_product(), but then got errors like:\n\nERROR: Target //frameworks/ex/common:android-common is incompatible and cannot be built, but was explicitly requested.\nDependency chain:\n    //frameworks/ex/common:android-common (ca97a7)\n    //frameworks/ex/common:android-common_private (9f502a)   \u003c-- target platform (//build/bazel/platforms/java_sdk:java_7_android_public_8) didn\u0027t satisfy constraint //build/bazel/platforms/os:android\n\nSo I\u0027m reverting to the original change for now",
+      "parentUuid": "bfb72fb3_973ed6fa",
       "revId": "9c82a686f79f574d4d8679224732f243c7fa8088",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
