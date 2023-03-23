@@ -16,6 +16,23 @@
       "message": "Introducing simple unit test first, as foundation for the coming testing of export{,_system}_includes",
       "revId": "0826a495e4e222b8b7565d43ccba1fc98fe8cc36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cbbe2e_2b84a8eb",
+        "filename": "rules/cc/cc_prebuilt_library_shared_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-03-23T20:49:33Z",
+      "side": 1,
+      "message": "Nit: I personally would remove this comment. I feel like the assert and its error message explain pretty well what\u0027s going on here.",
+      "revId": "0826a495e4e222b8b7565d43ccba1fc98fe8cc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
