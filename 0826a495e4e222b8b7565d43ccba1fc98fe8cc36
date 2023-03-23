@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a152c742_e04fa7c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-23T21:14:58Z",
+      "side": 1,
+      "message": "If presubmit fails for some reason, I\u0027ll take out the comment and resubmit. Otherwise, it\u0027s harmless enough to avoid another presubmit wait.",
+      "revId": "0826a495e4e222b8b7565d43ccba1fc98fe8cc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04cbbe2e_2b84a8eb",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-03-23T20:49:33Z",
       "side": 1,
       "message": "Nit: I personally would remove this comment. I feel like the assert and its error message explain pretty well what\u0027s going on here.",
+      "revId": "0826a495e4e222b8b7565d43ccba1fc98fe8cc36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9025c6fa_f441de30",
+        "filename": "rules/cc/cc_prebuilt_library_shared_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-23T21:14:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04cbbe2e_2b84a8eb",
       "revId": "0826a495e4e222b8b7565d43ccba1fc98fe8cc36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
