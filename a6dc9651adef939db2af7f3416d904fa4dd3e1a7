@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41972f42_9210afec",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T16:38:52Z",
+      "side": 1,
+      "message": "nit: the comments could include hidl and sysprop?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "a6dc9651adef939db2af7f3416d904fa4dd3e1a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
