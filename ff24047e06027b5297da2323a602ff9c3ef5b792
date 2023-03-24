@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0eb474_ba4c0d91",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-24T17:27:37Z",
+      "side": 1,
+      "message": "Can we change the bp2build converter to tag the filegroup as `//apex_available:anyapex` instead?",
+      "revId": "ff24047e06027b5297da2323a602ff9c3ef5b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
