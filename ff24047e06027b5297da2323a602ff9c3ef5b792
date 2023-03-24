@@ -16,6 +16,29 @@
       "message": "Can we change the bp2build converter to tag the filegroup as `//apex_available:anyapex` instead?",
       "revId": "ff24047e06027b5297da2323a602ff9c3ef5b792",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb69e5e_8ae3dfcb",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T17:29:57Z",
+      "side": 1,
+      "message": "do we need include proto_library as well as we do similar conversion",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "ff24047e06027b5297da2323a602ff9c3ef5b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
