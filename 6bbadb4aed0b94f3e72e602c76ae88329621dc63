@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e36cf6_229b1a06",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T23:52:35Z",
+      "side": 1,
+      "message": "maybe you can reuse create_ccinfo_for_includes which takes care of some cases where the headers are not in source by calling get_includes_paths? we may have to revisit the logic of latter though.",
+      "range": {
+        "startLine": 417,
+        "startChar": 36,
+        "endLine": 417,
+        "endChar": 62
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1daf94_9f288c52",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T23:52:35Z",
+      "side": 1,
+      "message": "nit: you can access single file directly with ctx.file.shared_library",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ff88d1_42b462a9",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T23:52:35Z",
+      "side": 1,
+      "message": "nit: I think the convention is to use rulename_impl",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e0079e_90ba7fae",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T23:52:35Z",
+      "side": 1,
+      "message": "nit: no need to use a dict",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f871c39_954b2b94",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-24T23:52:35Z",
+      "side": 1,
+      "message": "is this used anywhere?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
