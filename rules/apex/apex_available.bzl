@@ -36,9 +36,6 @@ ApexAvailableInfo = provider(
 # apex_available to tags properly in the bp2build converters yet. See associated
 # bugs for more information.
 _unchecked_apexes = [
-    # TODO(b/260694842): support aidl and hidl apex_available props.
-    "com.android.neuralnetworks",
-    "com.android.media.swcodec",
 ]
 
 # Validates if a target is made available as a transitive dependency of an APEX. The return
@@ -63,6 +60,12 @@ def _validate_apex_available(target, ctx, *, apex_available_tags, apex_name, bas
 
     if "//apex_available:anyapex" in apex_available_tags:
         return "//apex_available:anyapex"
+
+    if ctx.rule.kind == "filegroup":
+        return "filegroup"
+
+    if ctx.rule.kind == "aidl_library":
+        return "aidl_library"
 
     if apex_name in _unchecked_apexes:
         # Skipped unchecked APEXes.
