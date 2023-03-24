@@ -16,6 +16,24 @@
       "message": "does this ever need to be reset?",
       "revId": "e17d0dd524c17dd3ff6c44f6798ea26ba70e5c3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05066337_a4931db5",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-03-24T00:50:24Z",
+      "side": 1,
+      "message": "nope because the NINJA_ARGS var is read at the start of this process and is passed along to each invocation of `soong_ui.bash` and thus all of them will be dry runs",
+      "parentUuid": "e7fa047b_c209e2bc",
+      "revId": "e17d0dd524c17dd3ff6c44f6798ea26ba70e5c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
