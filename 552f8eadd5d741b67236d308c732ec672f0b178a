@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a6d7cf_45652038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-24T18:52:29Z",
+      "side": 1,
+      "message": "LGTM; tho nit. Thanks for the utilities~!",
+      "revId": "552f8eadd5d741b67236d308c732ec672f0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac85e9af_c28b8029",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-24T18:52:29Z",
+      "side": 1,
+      "message": "nit: since `actions` doesn\u0027t get another use, this may be/read slightly better as `for action in analysistest.target_actions(env)`",
+      "revId": "552f8eadd5d741b67236d308c732ec672f0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
