@@ -33,6 +33,24 @@
       "message": "nit: since `actions` doesn\u0027t get another use, this may be/read slightly better as `for action in analysistest.target_actions(env)`",
       "revId": "552f8eadd5d741b67236d308c732ec672f0b178a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f112dbea_be983158",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-03-24T19:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac85e9af_c28b8029",
+      "revId": "552f8eadd5d741b67236d308c732ec672f0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
