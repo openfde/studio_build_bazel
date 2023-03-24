@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38dc6d06_12b1e90d",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-24T18:03:56Z",
+      "side": 1,
+      "message": "Done. \n\nIt\u0027s a bit odd because we\u0027re basically adding `//apex_available:anyapex` for all `aidl_library` -- and don\u0027t have a good way of specifying an apex_available for an `aidl_library` that\u0027s part of an `aidl_interface`, but I\u0027ll file a bug for figuring out how to make the `aidl_interface` case better and we can rely on reviewers of BUILD files when we check them in to suggest a more specific `apex_available` for the filegroups.",
+      "parentUuid": "0b0eb474_ba4c0d91",
+      "revId": "ff24047e06027b5297da2323a602ff9c3ef5b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fb69e5e_8ae3dfcb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-24T17:29:57Z",
       "side": 1,
       "message": "do we need include proto_library as well as we do similar conversion",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 37
+      },
+      "revId": "ff24047e06027b5297da2323a602ff9c3ef5b792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9489afa7_9b7b4764",
+        "filename": "rules/apex/apex_available.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-24T18:03:56Z",
+      "side": 1,
+      "message": "proto_library targets were being handled by making them available to any apex, i\u0027ve updated the code to do the same for aidl.",
+      "parentUuid": "5fb69e5e_8ae3dfcb",
       "range": {
         "startLine": 59,
         "startChar": 25,
