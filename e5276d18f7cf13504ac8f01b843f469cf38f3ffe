@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c521398_c5220c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-25T04:41:10Z",
+      "side": 1,
+      "message": "Let\u0027s also add a sh_test that deapexes the .apks file and ensures the files match the expected arch?",
+      "revId": "e5276d18f7cf13504ac8f01b843f469cf38f3ffe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
