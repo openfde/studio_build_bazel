@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6414933_4fce890c",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-27T15:35:41Z",
+      "side": 1,
+      "message": "I\u0027d been using `get_include_paths` prior, but that makes it untestable as the paths thus became e.g. dependent upon the target, e.g. \"bazel-out/.../target/.../\".",
+      "parentUuid": "a0e36cf6_229b1a06",
+      "range": {
+        "startLine": 417,
+        "startChar": 36,
+        "endLine": 417,
+        "endChar": 62
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b1daf94_9f288c52",
         "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
         "patchSetId": 3
