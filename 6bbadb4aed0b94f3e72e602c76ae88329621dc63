@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b4cd32_07d17421",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-27T16:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b1daf94_9f288c52",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ff88d1_42b462a9",
@@ -84,6 +108,30 @@
       "writtenOn": "2023-03-24T23:52:35Z",
       "side": 1,
       "message": "nit: I think the convention is to use rulename_impl",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d245704_c82237ad",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-27T16:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91ff88d1_42b462a9",
       "range": {
         "startLine": 38,
         "startChar": 21,
@@ -119,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea717d0e_c2effad9",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-27T16:04:07Z",
+      "side": 1,
+      "message": "I do so such that it\u0027s possible in the future to add a parent dictionary without having to refactor the entire expression to use `dict` instead of a map literal, as this has come up in a few other cases. ¿Would you still have me change it to a map literal?",
+      "parentUuid": "d3e0079e_90ba7fae",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f871c39_954b2b94",
         "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
         "patchSetId": 3
@@ -130,6 +202,30 @@
       "writtenOn": "2023-03-24T23:52:35Z",
       "side": 1,
       "message": "is this used anywhere?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780111e5_2c732ca1",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-03-27T16:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f871c39_954b2b94",
       "range": {
         "startLine": 46,
         "startChar": 8,
