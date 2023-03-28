@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d34a3b_a38c5ec4",
+        "filename": "product_config/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-28T16:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8b573c_6412a38e",
+      "range": {
+        "startLine": 16,
+        "startChar": 64,
+        "endLine": 16,
+        "endChar": 82
+      },
+      "revId": "b0debf05cc34504aa9ea49bba81c4c799f5f6491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad22e43_f1409f2b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-28T10:26:22Z",
       "side": 1,
       "message": "One shortcoming of using a provider is that it can\u0027t be read in a macro/loading phase. Let\u0027s document that with a recommendation on what to do if ones needs to access a var in a macro (or totally disallow it)?",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 92
+      },
+      "revId": "b0debf05cc34504aa9ea49bba81c4c799f5f6491",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0e0a46_447f6de3",
+        "filename": "product_config/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-28T16:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad22e43_f1409f2b",
       "range": {
         "startLine": 28,
         "startChar": 27,
