@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6180592c_4db916d8",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-29T19:21:52Z",
+      "side": 1,
+      "message": "can you ask the team if this is still relevant: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_library_common.bzl;l\u003d167? if yes then not using get_include_paths will not work in that case.",
+      "parentUuid": "b6414933_4fce890c",
+      "range": {
+        "startLine": 417,
+        "startChar": 36,
+        "endLine": 417,
+        "endChar": 62
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b1daf94_9f288c52",
         "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
         "patchSetId": 3
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I do so such that it\u0027s possible in the future to add a parent dictionary without having to refactor the entire expression to use `dict` instead of a map literal, as this has come up in a few other cases. ¿Would you still have me change it to a map literal?",
       "parentUuid": "d3e0079e_90ba7fae",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c85976_470265aa",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-03-29T19:21:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ea717d0e_c2effad9",
       "range": {
         "startLine": 39,
         "startChar": 12,
