@@ -31,7 +31,7 @@ load(
     ":fdo_profile_transitions.bzl",
     "FDO_PROFILE_ATTR_KEY",
 )
-load(":generate_toc.bzl", "CcTocInfo", "generate_toc")
+load(":generate_toc.bzl", "generate_toc")
 load(":lto_transitions.bzl", "lto_deps_transition")
 load(":stl.bzl", "stl_info_from_attr")
 load(":stripped_cc_common.bzl", "CcUnstrippedInfo", "stripped_shared_library")
