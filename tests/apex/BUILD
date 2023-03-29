@@ -68,6 +68,75 @@ diff_test(
 )
 
 genrule(
+    name = "adbd_apks_arches",
+    testonly = True,
+    srcs = ["//build/bazel/vendor/google:com.android.adbd_apks"],
+    outs = ["adb_apks_arches.actual"],
+    cmd = """python3 -c "
+import tempfile
+import zipfile
+import subprocess
+import os
+
+deapexer = '$(location //system/apex/tools:deapexer)'
+readelf = '$(location //prebuilts/clang/host/linux-x86:llvm-readelf)'
+debugfs = '$(location //external/e2fsprogs/debugfs)'
+blkid = '$(location //external/e2fsprogs/misc:blkid)'
+fsckerofs = '$(location //external/erofs-utils:fsck.erofs)'
+
+with tempfile.TemporaryDirectory() as d:
+    with zipfile.ZipFile('$<') as zip:
+        zip.extractall(d)
+    result = ''
+    for name in os.listdir(os.path.join(d, 'standalones')):
+        extractedDir = os.path.join(d, 'standalones', name+'_extracted')
+        subprocess.run([
+            deapexer,
+            '--debugfs_path',
+            debugfs,
+            '--blkid_path',
+            blkid,
+            '--fsckerofs_path',
+            fsckerofs,
+            'extract',
+            os.path.join(d, 'standalones', name),
+            extractedDir,
+        ], check=True)
+
+        result += name + ':\\n'
+        for root, _, files in os.walk(extractedDir):
+            for f in files:
+                if f == 'libcutils.so':
+                    readOutput = subprocess.check_output([
+                        readelf,
+                        '-h',
+                        os.path.join(root, f),
+                    ], text=True)
+                    arch = [x.strip().removeprefix('Machine:').strip() for x in readOutput.split('\\n') if x.strip().startswith('Machine:')][0]
+                    rel = os.path.relpath(os.path.join(root, f), extractedDir)
+                    result += f'  {rel}: {arch}\\n'
+
+    with open('$@', 'w') as f:
+        f.write(result)
+"
+""",
+    tags = ["manual"],
+    tools = [
+        "//external/e2fsprogs/debugfs",
+        "//external/e2fsprogs/misc:blkid",
+        "//external/erofs-utils:fsck.erofs",
+        "//prebuilts/clang/host/linux-x86:llvm-readelf",
+        "//system/apex/tools:deapexer",
+    ],
+)
+
+diff_test(
+    name = "apks_arch_diff_test",
+    file1 = "adb_apks_arches.golden",
+    file2 = "adb_apks_arches.actual",
+)
+
+genrule(
     name = "adbd_apks_zipinfo",
     testonly = True,
     srcs = ["//build/bazel/vendor/google:com.android.adbd_apks"],
