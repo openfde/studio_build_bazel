@@ -115,3 +115,6 @@ build --experimental_writable_outputs
 
 # Make the Linux sandbox work under /tmp
 build --incompatible_sandbox_hermetic_tmp
+
+# b/275690057
+build --noexperimental_link_static_libraries_once
