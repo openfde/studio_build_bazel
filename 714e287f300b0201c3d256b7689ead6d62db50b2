@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efbd08ec_430c654a",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-30T12:11:06Z",
+      "side": 1,
+      "message": "this should be fingerprint_prefixes",
+      "range": {
+        "startLine": 484,
+        "startChar": 31,
+        "endLine": 484,
+        "endChar": 42
+      },
+      "revId": "714e287f300b0201c3d256b7689ead6d62db50b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
