@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5895ca49_5b7ace4e",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-30T12:03:06Z",
+      "side": 1,
+      "message": "Why not move this to a py_binary in this genrule.tools? You could still pass the locations of inputs/outputs into the py_binary as args.\n\nIt\u0027ll be hard to maintain this code in a BUILD file.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "445717bb4b3e9836a225595a6533077497e37cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
