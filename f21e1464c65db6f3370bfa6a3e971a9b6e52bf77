@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier product_config/android_product.bzl` to format the file, or apply the suggested fix.",
       "revId": "f21e1464c65db6f3370bfa6a3e971a9b6e52bf77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000041700682",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2514261?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "44c0f50d_d6b7e724",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "product_config/android_product.bzl",
+              "range": {
+                "startLine": 211,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "    my_label \u003d native.repository_name() + \"//\" + native.package_name() + \":\" + name\n"
+            },
+            {
+              "path": "product_config/android_product.bzl",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 219,
+                "endChar": 0
+              },
+              "replacement": "         \"//build/bazel/product_config/android_product.bzl. By default the products generated \" +\n         \"from legacy android product configurations are included, additional platforms (like \" +\n         \"testing-specific platforms) must be manually listed.\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7bc584af_a41ff2a2",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-03-30T18:31:27Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier product_config/android_product.bzl` to format the file, or apply the suggested fix.",
+      "revId": "f21e1464c65db6f3370bfa6a3e971a9b6e52bf77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
