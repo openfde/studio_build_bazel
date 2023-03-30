@@ -22,6 +22,30 @@
       },
       "revId": "445717bb4b3e9836a225595a6533077497e37cf2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b98d0c3_e2f56164",
+        "filename": "tests/apex/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-30T18:52:58Z",
+      "side": 1,
+      "message": "I thought it would be more confusing to introduce another file and build target for something that\u0027s only used once, but done.",
+      "parentUuid": "5895ca49_5b7ace4e",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "445717bb4b3e9836a225595a6533077497e37cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
