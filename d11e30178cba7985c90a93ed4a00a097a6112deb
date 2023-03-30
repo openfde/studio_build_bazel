@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6db32c_b2531c05",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-30T14:42:13Z",
+      "side": 1,
+      "message": "https://bazel.build/rules/lib/native#repository_name?",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 75
+      },
+      "revId": "d11e30178cba7985c90a93ed4a00a097a6112deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4800223_ff509ab1",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-30T14:42:13Z",
+      "side": 1,
+      "message": "Maybe useful to mention why this product isn\u0027t listed in the variable?",
+      "range": {
+        "startLine": 222,
+        "startChar": 64,
+        "endLine": 222,
+        "endChar": 90
+      },
+      "revId": "d11e30178cba7985c90a93ed4a00a097a6112deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
