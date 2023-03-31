@@ -16,6 +16,24 @@
       "message": "Consider creating a `deps: Set[ModuleInfo]` in `ModuleInfo` instead of this `DepInfo` class and the `modules: Dict[ModuleInfo, DepInfo]` map. This could replace the `num_deps` count in `ModuleInfo`, and I think overall improve the clarity of the program.\n\nTransitive deps could be retrieved by another method on `ModuleInfo` rather than another field.",
       "revId": "8478cfc9455e115632d1b32177246e8e614f9913",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24df71d_374146f1",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-03-31T22:56:20Z",
+      "side": 1,
+      "message": "Unfortunately while this would be quite nice, it introduces a whole other set of complications because by adding a `Set` to `ModuleInfo`, it is no longer hashable.\n\nWe cannot change `Deps` to a `FrozenSet` because we may see the same module multiple times in our traversal and need to update the dependencies or we would need to make module-info non-frozen in order to set `Deps` later, which would again make it unhashable.",
+      "parentUuid": "9d6ede7d_785acc09",
+      "revId": "8478cfc9455e115632d1b32177246e8e614f9913",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
