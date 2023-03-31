@@ -13,7 +13,6 @@
 # limitations under the License.
 
 load("@//build/bazel/tests/products:product_labels.bzl", _test_product_labels = "product_labels")
-load("@soong_injection//product_config_platforms:product_labels.bzl", _product_labels = "product_labels")
 load("//build/bazel/platforms/arch/variants:constants.bzl", _arch_constants = "constants")
 load("//build/bazel/product_variables:constants.bzl", "constants")
 load(
@@ -24,7 +23,7 @@ load(
 )
 load(":product_variables_providing_rule.bzl", "product_variables_providing_rule")
 
-all_android_product_labels = _product_labels + _test_product_labels
+all_android_product_labels = _test_product_labels
 
 def _is_variant_default(arch, variant):
     return variant == None or variant in (arch, "generic")
