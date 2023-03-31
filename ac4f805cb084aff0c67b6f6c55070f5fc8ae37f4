@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9371abaa_81bbc404",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-31T21:33:45Z",
+      "side": 1,
+      "message": "did you happen to test this with `b build //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks --config\u003dandroid`?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "ac4f805cb084aff0c67b6f6c55070f5fc8ae37f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5e298f_0d3195ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-31T21:33:45Z",
+      "side": 1,
+      "message": "Nice looks good!",
+      "revId": "ac4f805cb084aff0c67b6f6c55070f5fc8ae37f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683c842b_eb6fbff8",
+        "filename": "rules/cc/cc_aidl_library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-03-31T21:33:45Z",
+      "side": 1,
+      "message": "can remove?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "ac4f805cb084aff0c67b6f6c55070f5fc8ae37f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
