@@ -22,6 +22,30 @@
       },
       "revId": "ff0c7ecb94bd3a6141465d1d833871f15d296700",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c22ddb_39883a9f",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-03-31T14:30:22Z",
+      "side": 1,
+      "message": "Awesome debugging with the TF env variable.\nI was able to finally replicate - and found that the stabelest way to add the dependencies is to have them symlinked to the same folder.",
+      "parentUuid": "e7393fb2_924780bb",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 57
+      },
+      "revId": "ff0c7ecb94bd3a6141465d1d833871f15d296700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

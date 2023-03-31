@@ -16,6 +16,24 @@
       "message": "Can you add tests please?",
       "revId": "9f6618cd933eceb36e2a76aeb991c8dc77e5e7e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af33d5d8_fa917ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-03-31T14:30:22Z",
+      "side": 1,
+      "message": "added the missing jars to the unit tests.\nwe will follow up with integration tests.",
+      "parentUuid": "6882c04c_efd880db",
+      "revId": "9f6618cd933eceb36e2a76aeb991c8dc77e5e7e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
