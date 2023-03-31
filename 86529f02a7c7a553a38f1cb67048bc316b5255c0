@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/aidl/interface_test.bzl` to format the file, or apply the suggested fix.",
       "revId": "86529f02a7c7a553a38f1cb67048bc316b5255c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000041799579",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2455088?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "9d638202_f4f7d5ed",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/aidl/interface_test.bzl",
+              "range": {
+                "startLine": 177,
+                "startChar": 0,
+                "endLine": 178,
+                "endChar": 0
+              },
+              "replacement": "            },\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1e741b8a_0ac89f70",
+        "filename": "rules/aidl/interface_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-03-31T19:33:08Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/aidl/interface_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "86529f02a7c7a553a38f1cb67048bc316b5255c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
