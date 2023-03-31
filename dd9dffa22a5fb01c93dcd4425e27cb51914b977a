@@ -16,6 +16,29 @@
       "message": "I\u0027m not sure why this is failing bp2build-incremental. I bp2build.sh locally and it passed.",
       "revId": "dd9dffa22a5fb01c93dcd4425e27cb51914b977a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75af7c2c_5a4dbb76",
+        "filename": "tests/apex/apks_binary_arches.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-03-31T02:45:33Z",
+      "side": 1,
+      "message": "is os.walk deterministic? maybe try putting the result into a dict, then print the the dict with sorted keys?",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "dd9dffa22a5fb01c93dcd4425e27cb51914b977a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
