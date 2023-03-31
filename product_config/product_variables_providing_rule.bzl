@@ -19,6 +19,8 @@ ProductVariablesInfo = provider(
         "CompressedApex": "Boolean indicating if apexes are compressed or not.",
         "DefaultAppCertificate": "The default certificate to sign APKs and APEXes with. The $(dirname) of this certificate will also be used to find additional certificates when modules only give their names.",
         "Unbundled_apps": "List of apps to build as unbundled.",
+        "ManifestPackageNameOverrides": "",
+        "CertificateOverrides": "",
     },
 )
 
@@ -37,6 +39,8 @@ def _product_variables_providing_rule_impl(ctx):
             CompressedApex = vars.get("CompressedApex", False),
             DefaultAppCertificate = vars.get("DefaultAppCertificate", None),
             Unbundled_apps = vars.get("Unbundled_apps", []),
+            ManifestPackageNameOverrides = vars.get("ManifestPackageNameOverrides", []),
+            CertificateOverrides = vars.get("CertificateOverrides", []),
         ),
         ProductVariablesDepsInfo(
             DefaultAppCertificateFiles = ctx.files.default_app_certificate_filegroup,

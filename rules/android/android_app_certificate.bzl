@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
+load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("//build/bazel/product_config:product_variables_providing_rule.bzl", "ProductVariablesDepsInfo", "ProductVariablesInfo")
 
 AndroidAppCertificateInfo = provider(
@@ -24,9 +25,62 @@ AndroidAppCertificateInfo = provider(
     },
 )
 
+def _search_cert_files(cert_name, cert_files_to_search, cert_dir):
+    for file in cert_files_to_search:
+        if file.basename == cert_name + ".pk8":
+            pk8 = file
+        elif file.basename == cert_name + ".x509.pem":
+            pem = file
+    if not pk8 or not pem:
+        fail("Could not find .x509.pem and/or .pk8 file with name '%s' in package '%s'" % (cert_name, cert_dir))
+    return pk8, pem
+
+def _maybe_override(ctx, cert_name, cert_overrides):
+    if not cert_name:
+        fail("cert_name cannot be None")
+    apex_name = ctx.attr._apex_name[BuildSettingInfo].value
+    if not apex_name:
+        # Only override in the apex configuration, because the apex module name is used as the key for overriding
+        return cert_name, None, None
+
+    default_app_cert_dir = ctx.attr._product_variables[ProductVariablesInfo].DefaultAppCertificate
+    default_app_cert_files = ctx.attr._product_variables[ProductVariablesDeps].DefaultAppCertificateFiles
+
+    if not default_app_cert_dir and default_app_cert_files:
+        # nothing to override with
+        return cert_name, None, None
+
+    matches = [o for o in cert_overrides if o.split(":")[0] == apex_name]
+
+    if not matches:
+        # no matches, no override.
+        return cert_name, None, None
+
+    if len(matches) > 1:
+        fail("unexpected multiple certificate overrides for %s in: %s" % (apex_name, matches))
+
+    # e.g. com.google.android.tzdata5.certificate
+    new_cert_name = matches[0].split(":")[1]
+    new_cert_basename = new_cert_name.rstrip(".certificate")
+    pk8, pem = _search_cert_files(new_cert_basename, default_app_cert_files, default_app_cert_dir)
+
+    return new_cert_name, pk8, pem
+
 def _android_app_certificate_rule_impl(ctx):
+    cert_name = ctx.attr.certificate
+    pk8 = ctx.file.pk8
+    pem = ctx.file.pem
+
+    cert_overrides = ctx.attr._product_variables[ProductVariablesInfo].CertificateOverrides
+    if cert_overrides:
+        overridden_cert_name, overridden_pk8, overridden_pem = _maybe_override(ctx, cert_name, cert_overrides)
+        if overridden_cert_name != ctx.attr.certificate:
+            cert_name = overridden_cert_name
+            pk8 = overridden_pk8
+            pem = overridden_pem
+
     return [
-        AndroidAppCertificateInfo(pem = ctx.file.pem, pk8 = ctx.file.pk8, key_name = ctx.attr.certificate),
+        AndroidAppCertificateInfo(pem = pem, pk8 = pk8, key_name = cert_name),
     ]
 
 _android_app_certificate = rule(
@@ -35,6 +89,13 @@ _android_app_certificate = rule(
         "pem": attr.label(mandatory = True, allow_single_file = [".pem"]),
         "pk8": attr.label(mandatory = True, allow_single_file = [".pk8"]),
         "certificate": attr.string(mandatory = True),
+        "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
+        "_product_variables": attr.label(
+            default = "//build/bazel/product_config:product_vars",
+        ),
+        "_hardcoded_certs": attr.label(
+            default = "//build/make/target/product/security:android_certificate_directory",
+        ),
     },
 )
 
@@ -75,15 +136,11 @@ def _android_app_certificate_with_default_cert_impl(ctx):
     else:
         cert_files_to_search = ctx.files._hardcoded_certs
 
-    pk8 = None
-    pem = None
-    for file in cert_files_to_search:
-        if file.basename == cert_name + ".pk8":
-            pk8 = file
-        elif file.basename == cert_name + ".x509.pem":
-            pem = file
-    if not pk8 or not pem:
-        fail("Could not find .x509.pem and/or .pk8 file with name '%s' in package '%s'" % (cert_name, cert_dir))
+    cert_overrides = ctx.attr._product_variables[ProductVariablesInfo].CertificateOverrides
+    if cert_overrides:
+        cert_name = _maybe_override(ctx, cert_name, cert_overrides)
+
+    pk8, pem = _search_cert_files(cert_name, cert_files_to_search, cert_dir)
 
     return [
         AndroidAppCertificateInfo(
@@ -93,8 +150,27 @@ def _android_app_certificate_with_default_cert_impl(ctx):
         ),
     ]
 
+<<<<<<< HEAD
 android_app_certificate_with_default_cert = rule(
     doc = """
+=======
+_android_app_certificate_with_default_cert = rule(
+    implementation = _android_app_certificate_with_default_cert_impl,
+    attrs = {
+        "cert_name": attr.string(),
+        "_product_variables": attr.label(
+            default = "//build/bazel/product_config:product_vars",
+        ),
+        "_hardcoded_certs": attr.label(
+            default = "//build/make/target/product/security:android_certificate_directory",
+        ),
+        "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
+    },
+)
+
+def android_app_certificate_with_default_cert(name, cert_name = None):
+    """
+>>>>>>> 3a95872 (Override apex cert.)
     This rule is the equivalent of an android_app_certificate, but uses the
     certificate with the given name from a certain folder, or the default
     certificate.
