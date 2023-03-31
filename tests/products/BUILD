@@ -45,3 +45,33 @@ android_product(
         {"CompressedApex": False},
     ),
 )
+
+android_product(
+    name = "aosp_arm64_for_testing_manifest_package_name_overrides",
+    soong_variables = dicts.add(
+        _soong_variables_arm64,
+        {"ManifestPackageNameOverrides": [
+            "foo.com:bar.com",
+            "example.net:example.com",
+        ]},
+    ),
+)
+
+android_product(
+    name = "aosp_arm64_for_testing_certificate_overrides",
+    soong_variables = dicts.add(
+        _soong_variables_arm64,
+        {"CertificateOverrides": [
+            "a:b.certificate",
+            "c:d.certificate",
+        ]},
+    ),
+)
+
+android_product(
+    name = "aosp_arm64_for_testing_default_app_cert_dir",
+    soong_variables = dicts.add(
+        _soong_variables_arm64,
+        {"DefaultAppCertificate": "build/bazel/rules/apex/testdata/devkey"},
+    ),
+)
