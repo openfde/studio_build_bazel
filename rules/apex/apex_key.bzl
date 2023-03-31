@@ -14,6 +14,7 @@
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")
+load("//build/bazel/product_config:product_variables_providing_rule.bzl", "ProductVariablesDepsInfo", "ProductVariablesInfo")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "default_cert_directory")
 
 ApexKeyInfo = provider(
@@ -28,6 +29,18 @@ def _apex_key_rule_impl(ctx):
     public_key = ctx.file.public_key
     private_key = ctx.file.private_key
 
+    # If the DefaultAppCertificate directory is specified, then look for this
+    # key in that directory instead, with the exact same basenames for both the
+    # avbpubkey and pem files.
+    product_var_cert = ctx.attr._product_variables[ProductVariablesInfo].DefaultAppCertificate
+    cert_files_to_search = ctx.attr._product_variables[ProductVariablesDepsInfo].DefaultAppCertificateFiles
+    if product_var_cert and cert_files_to_search:
+        for f in cert_files_to_search:
+            if f.basename == ctx.file.public_key.basename:
+                public_key = f
+            elif f.basename == ctx.file.private_key.basename:
+                private_key = f
+
     public_keyname = paths.split_extension(public_key.basename)[0]
     private_keyname = paths.split_extension(private_key.basename)[0]
     if public_keyname != private_keyname:
@@ -39,7 +52,10 @@ def _apex_key_rule_impl(ctx):
         ))
 
     return [
-        ApexKeyInfo(public_key = ctx.file.public_key, private_key = ctx.file.private_key),
+        ApexKeyInfo(
+            public_key = public_key,
+            private_key = private_key,
+        ),
     ]
 
 _apex_key = rule(
@@ -47,6 +63,9 @@ _apex_key = rule(
     attrs = {
         "private_key": attr.label(mandatory = True, allow_single_file = True),
         "public_key": attr.label(mandatory = True, allow_single_file = True),
+        "_product_variables": attr.label(
+            default = "//build/bazel/product_config:product_vars",
+        ),
     },
 )
 
