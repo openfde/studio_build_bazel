@@ -39,6 +39,30 @@
       },
       "revId": "dd9dffa22a5fb01c93dcd4425e27cb51914b977a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329ed023_48d2201f",
+        "filename": "tests/apex/apks_binary_arches.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-03-31T22:58:01Z",
+      "side": 1,
+      "message": "that appears to be the issue, thanks!",
+      "parentUuid": "75af7c2c_5a4dbb76",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "dd9dffa22a5fb01c93dcd4425e27cb51914b977a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
