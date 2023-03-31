@@ -5,9 +5,10 @@ TEST_PATH="${TEST_SRCDIR}"
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 PATH_ADDITIONS="{PATH_ADDITIONS}"
 
-# Add tradefed dependencies to PATH
+# Add tradefed dependencies to PATH and TF_PATH
 for dep in ${PATH_ADDITIONS//:/ }; do
     export PATH="${TEST_SRCDIR}/${TEST_WORKSPACE}/$dep:${PATH}"
+    export TF_PATH="${TEST_SRCDIR}/${TEST_WORKSPACE}/$dep:${TF_PATH}"
 done
 
 export PATH="$SCRIPT_DIR:${PATH}"

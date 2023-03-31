@@ -142,9 +142,11 @@ def _tradefed_test_impl(ctx):
     # Gather directories of runfiles to put on the PATH.
     dependency_paths = {}
     for f in runfiles.files.to_list():
-        dependency_paths[f.dirname] = True
+        relative_path = f.dirname.split("bin/", 1)[-1]
+        dependency_paths[relative_path] = True
     for f in runfiles.symlinks.to_list():
-        dependency_paths[f.dirname] = True
+        relative_path = f.dirname.split("bin/", 1)[-1]
+        dependency_paths[relative_path] = True
     path_additions = ":".join(dependency_paths.keys())
 
     # Generate script to run tradefed.
