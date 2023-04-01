@@ -16,6 +16,7 @@ ProductVariablesInfo = provider(
     "ProductVariablesInfo provides the android product config variables.",
     fields = {
         "CompressedApex": "Boolean indicating if apexes are compressed or not.",
+        "DefaultAppCertificate": "The default certificate to sign apps with. The $(dirname) of this certificate will also be used to find additional certificates when modules only give their names.",
         "Unbundled_apps": "List of apps to build as unbundled.",
     },
 )
@@ -26,6 +27,7 @@ def _product_variables_providing_rule_impl(ctx):
         platform_common.TemplateVariableInfo(ctx.attr.attribute_vars),
         ProductVariablesInfo(
             CompressedApex = vars.get("CompressedApex", False),
+            DefaultAppCertificate = vars.get("DefaultAppCertificate", None),
             Unbundled_apps = vars.get("Unbundled_apps", []),
         ),
     ]
