@@ -22,6 +22,30 @@
       },
       "revId": "14d2c48e62558cb3b68c19b45cb1f47394baf8e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42305518_2c345da9",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1959240
+      },
+      "writtenOn": "2023-04-03T10:01:29Z",
+      "side": 1,
+      "message": "I tried it out and it seems to run ok.\n\nTo test I copied adbd_test to adbd_test2 in the same BUILD file.\n\n```\nb test //packages/modules/adb/... --config\u003dandroid  --//build/bazel/rules/tradefed:runmode\u003dhost_driven_test --test_output\u003dstreamed --cache_test_results\u003dno\n\n//packages/modules/adb:adbd_test                                         PASSED in 24.9s\n//packages/modules/adb:adbd_test2                                        PASSED in 25.4s\n//packages/modules/adb/crypto/tests:adb_crypto_test                      PASSED in 9.7s\n//packages/modules/adb/pairing_auth/tests:adb_pairing_auth_test          PASSED in 10.0s\n//packages/modules/adb/pairing_connection/tests:adb_pairing_connection_test PASSED in 10.1s\n//packages/modules/adb/tls/tests:adb_tls_connection_test                 PASSED in 9.9s\n```",
+      "parentUuid": "1c18af6d_c5d0af08",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "14d2c48e62558cb3b68c19b45cb1f47394baf8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
