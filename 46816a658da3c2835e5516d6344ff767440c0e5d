@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63ff1d6_38fe219f",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-03T21:42:25Z",
+      "side": 1,
+      "message": "From the [code you linked](https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/compiler.go;l\u003d618;drc\u003df9754735f24227bf753164ae5d238c5acd367084), this doesn\u0027t look specific to only cc_aidl_library modules, should it be added more broadly (e.g. to the toolchain)?",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 71
+      },
+      "revId": "46816a658da3c2835e5516d6344ff767440c0e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
