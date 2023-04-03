@@ -19,6 +19,8 @@ load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 _ALLOWED_MANUAL_INTERFACE_PATHS = [
     "vendor/",
     "hardware/",
+    # for testing
+    "build/bazel/rules/cc",
 ]
 
 def cc_aidl_library(
