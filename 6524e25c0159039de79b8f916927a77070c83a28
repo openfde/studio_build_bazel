@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d7d3d94_dd200708",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-04-03T14:40:05Z",
+      "side": 1,
+      "message": "add comment/documentation explaining what sort of values we expect for sdk version, a string with sdk_kind + \"_\" + api_level(including string values). Probs also on what it returns. it can be unclear what the difference between sdk_spec/sdk_version is",
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4d603e_8fab3a02",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-04-03T14:40:05Z",
+      "side": 1,
+      "message": "check that sdk_version is string first?",
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4084623_8b41b5e4",
         "filename": "rules/java/BUILD",
         "patchSetId": 19
@@ -152,6 +186,23 @@
         "endLine": 32,
         "endChar": 61
       },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e127439c_39608f7a",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-04-03T14:40:05Z",
+      "side": 1,
+      "message": "Why return this list and not _ALL_VERSIONS when they\u0027re the same (same for 42) ?",
       "revId": "6524e25c0159039de79b8f916927a77070c83a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
