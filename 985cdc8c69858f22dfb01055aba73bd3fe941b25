@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d203b6a_0370bb2c",
+        "filename": "rules/aidl/aidl_interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-03T20:14:09Z",
+      "side": 0,
+      "message": "these checks can be omitted if we don\u0027t call this function, so I didn\u0027t copy them over",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 0
+      },
+      "revId": "985cdc8c69858f22dfb01055aba73bd3fe941b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396dc90c_b9b87c8c",
+        "filename": "rules/aidl/aidl_interface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-03T20:14:09Z",
+      "side": 0,
+      "message": "this is now in the cc_aidl_library macro",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 0
+      },
+      "revId": "985cdc8c69858f22dfb01055aba73bd3fe941b25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
