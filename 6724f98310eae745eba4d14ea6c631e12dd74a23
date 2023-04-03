@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000041917983",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2520935?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12999918_958613cd",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-04-03T19:54:09Z",
+      "side": 1,
+      "message": "syntax error near indent",
+      "range": {
+        "startLine": 53,
+        "startChar": 9,
+        "endLine": 53,
+        "endChar": 9
+      },
+      "revId": "6724f98310eae745eba4d14ea6c631e12dd74a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
