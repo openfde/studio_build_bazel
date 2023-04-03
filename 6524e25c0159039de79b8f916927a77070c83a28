@@ -135,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33424c6d_e7aa8862",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T19:25:37Z",
+      "side": 1,
+      "message": "I\u0027m going to resolve this so I can move to the next set of CLs for this but I\u0027m filing b/276771347 to follow up",
+      "parentUuid": "46b817e5_16bd42bc",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 43
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b53b38c_7a5d6cf5",
