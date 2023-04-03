@@ -16,6 +16,10 @@ load("//build/bazel/rules/cc:cc_aidl_code_gen.bzl", "cc_aidl_code_gen")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 
+_ALLOWED_MANUAL_INTERFACE_PATHS = [
+    "vendor/",
+    "hardware/",
+]
 
 def cc_aidl_library(
         name,
@@ -50,6 +54,12 @@ def cc_aidl_library(
         # seems yes since aidl_code_gen doesn't take any other attrs
     )
 
+    for path in _ALLOWED_MANUAL_INTERFACE_PATHS:
+        if native.package_name().startswith(path):
+            copts = copts + ["-DDO_NOT_CHECK_MANUAL_BINDER_INTERFACES"]
+            break
+
+    arguments_with_kwargs = dict(
         kwargs,
         srcs = [":" + aidl_code_gen],
         copts = copts,
