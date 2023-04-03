@@ -52,6 +52,7 @@ BUILD_TARGETS=(
 
 TEST_TARGETS=(
   //build/bazel/...
+  //prebuilts/clang/host/linux_x86_64:all
 )
 
 HOST_ONLY_TEST_TARGETS=(
