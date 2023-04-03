@@ -33,6 +33,24 @@
       "message": "¿Are these comment questions intended to be submitted?",
       "revId": "8e00b003b0c5cfda94592c7a7ce2adf5b51857c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bf310c_af11f29d",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-03T20:43:51Z",
+      "side": 1,
+      "message": "Oh yeah I was meaning to ask Vinh about these lol. I knew I\u0027d forget so I wrote them in the code. I\u0027ll remove them after.\n\n@vinhdaitran@google.com wdyt?\n\n1) Can we remove `kwargs` from this target? Or are there some builtins that this will need? \n2) I think we can pass min_sdk_version directly here, though it wasn\u0027t being passed before. Or do we not want that for non-aidl_interface cc_aidl_libraries?",
+      "parentUuid": "7a0a1af3_80d70e18",
+      "revId": "8e00b003b0c5cfda94592c7a7ce2adf5b51857c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
