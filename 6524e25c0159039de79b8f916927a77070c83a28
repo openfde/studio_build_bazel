@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e388dfd_db23ed8e",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d7d3d94_dd200708",
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4d603e_8fab3a02",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-03T14:40:05Z",
       "side": 1,
       "message": "check that sdk_version is string first?",
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8747601_c34f24b7",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4d603e_8fab3a02",
       "revId": "6524e25c0159039de79b8f916927a77070c83a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -77,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46b817e5_16bd42bc",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "I\u0027m thinking of https://github.com/bazelbuild/bazel/blob/master/src/tools/android/java/com/google/devtools/build/android/r8/BUILD.tools in particular. I don\u0027t know about the builtins mechanism bu if you give me some pointers I can look into this.",
+      "parentUuid": "f4084623_8b41b5e4",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 43
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b53b38c_7a5d6cf5",
         "filename": "rules/java/BUILD",
         "patchSetId": 19
@@ -88,6 +148,30 @@
       "writtenOn": "2023-04-03T14:25:00Z",
       "side": 1,
       "message": "Instead of defining new platforms, these should probably use the new testing product platforms where product variables can be set as fixtures as well: https://cs.android.com/android/platform/superproject/+/master:build/bazel/tests/products/BUILD?q\u003df:tests%2Fproducts%2FBUILD\n\nYou should be able to use `@//build/bazel/tests/products:aosp_arm64_for_testing_darwin_x86_64` and `@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64` in the analysis tests.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11333b3d_a0c50d77",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done. Nice, thanks!",
+      "parentUuid": "3b53b38c_7a5d6cf5",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -123,6 +207,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c79225c_a928e586",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Yeah I\u0027m using exec and host interchangeably because I think the check I really want is \"are we targetting an Android device or not\", and \"host_java_version\" really means, \"non_device_java_version\", whether it\u0027s host or exec...  Not sure what the best way to check this is in this context",
+      "parentUuid": "daade6b2_729acf10",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c31d6df0_dd4e7da4",
         "filename": "rules/java/sdk_transition_test.bzl",
         "patchSetId": 19
@@ -134,6 +242,30 @@
       "writtenOn": "2023-04-03T14:25:00Z",
       "side": 1,
       "message": "Please add `fields`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc9728c_402763af",
+        "filename": "rules/java/sdk_transition_test.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31d6df0_dd4e7da4",
       "range": {
         "startLine": 19,
         "startChar": 12,
@@ -167,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57b1022_6eb8afd1",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee7a5d6_1fd70d36",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b49763fd_bf9582af",
@@ -190,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91d9758_79433d83",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "None API is used for bootstrapping the core, it maps to \"no SDK\", nothing on the bootclasspath.\nIt\u0027s not needed in the short term for that purpose, but in the child CL to this one I am using sdk_kind\u003d\"none\" and api_level\u003d\"none API level\" as the default setting for things that don\u0027t define a sdk_version in Soong, e.g. java_import. It is mostly a convention just to make sure that we don\u0027t build the same java_import with multiple sdk_version though so we don\u0027t necessarily have to use this one, it just felt like it made the most sense. In fact I\u0027ve talked myself into making this the default when transitioning to exec/host as well",
+      "parentUuid": "b49763fd_bf9582af",
+      "range": {
+        "startLine": 32,
+        "startChar": 47,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e127439c_39608f7a",
@@ -203,6 +383,24 @@
       "writtenOn": "2023-04-03T14:40:05Z",
       "side": 1,
       "message": "Why return this list and not _ALL_VERSIONS when they\u0027re the same (same for 42) ?",
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e05f75f_f722285a",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T15:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e127439c_39608f7a",
       "revId": "6524e25c0159039de79b8f916927a77070c83a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
