@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4352b888_828e383b",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-03T18:39:41Z",
+      "side": 1,
+      "message": "Could we get a comment explaining why host java is different?",
+      "parentUuid": "7c79225c_a928e586",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c31d6df0_dd4e7da4",
         "filename": "rules/java/sdk_transition_test.bzl",
         "patchSetId": 19
