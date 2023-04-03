@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ba2c1e_7ff3b96e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-04-03T20:38:42Z",
+      "side": 1,
+      "message": "LGTM; ¡thanks for the cleanup! +2, modulo nit-checking",
+      "revId": "8e00b003b0c5cfda94592c7a7ce2adf5b51857c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0a1af3_80d70e18",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-04-03T20:38:42Z",
+      "side": 1,
+      "message": "¿Are these comment questions intended to be submitted?",
+      "revId": "8e00b003b0c5cfda94592c7a7ce2adf5b51857c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
