@@ -16,6 +16,115 @@
       "message": "This needs the other cls that add filegroups to the certificate dirs to go in first, but it can be reviewed now",
       "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845d5f1f_ed5802db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T11:50:37Z",
+      "side": 1,
+      "message": "Clean implementation. Nice.",
+      "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faae37ae_8736a076",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T11:50:37Z",
+      "side": 1,
+      "message": "APK and APEX containers?",
+      "range": {
+        "startLine": 20,
+        "startChar": 66,
+        "endLine": 20,
+        "endChar": 70
+      },
+      "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502f90b2_0de8500a",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T11:50:37Z",
+      "side": 1,
+      "message": "How about ProductVariablesDepsInfo?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2d93d2_51f1c05b",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T11:50:37Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the current name.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfd58c3_9bf84bee",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T11:50:37Z",
+      "side": 1,
+      "message": "docstring?",
+      "range": {
+        "startLine": 52,
+        "startChar": 50,
+        "endLine": 52,
+        "endChar": 58
+      },
+      "revId": "6d8bd48e361f01d064a81f32e142441e59aeb0e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
