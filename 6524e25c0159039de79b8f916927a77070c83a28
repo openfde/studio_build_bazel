@@ -16,6 +16,144 @@
       "message": "Updated the change to account for Cole\u0027s suggestion to just use build settings and selects in a single toolchain, instead of multiple platforms, PTAL",
       "revId": "6524e25c0159039de79b8f916927a77070c83a28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4084623_8b41b5e4",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "What are these? I wonder if we can leverage the Bazel builtins mechanism to also override the java_* rules used by @bazel_tools to add the wrapper.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 43
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b53b38c_7a5d6cf5",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 19
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "Instead of defining new platforms, these should probably use the new testing product platforms where product variables can be set as fixtures as well: https://cs.android.com/android/platform/superproject/+/master:build/bazel/tests/products/BUILD?q\u003df:tests%2Fproducts%2FBUILD\n\nYou should be able to use `@//build/bazel/tests/products:aosp_arm64_for_testing_darwin_x86_64` and `@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64` in the analysis tests.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daade6b2_729acf10",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "this is a little misleading given host might not always be the same as exec. add a comment to clarify?",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31d6df0_dd4e7da4",
+        "filename": "rules/java/sdk_transition_test.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "Please add `fields`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee7a5d6_1fd70d36",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "nit: Consider using a multiline list to make future blames easier to read. Here and below.",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49763fd_bf9582af",
+        "filename": "rules/java/versions.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-03T14:25:00Z",
+      "side": 1,
+      "message": "What\u0027s the semantic meaning of a none API here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 47,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
