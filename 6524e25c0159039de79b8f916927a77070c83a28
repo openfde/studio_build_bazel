@@ -253,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9c077a_39f10112",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T18:53:28Z",
+      "side": 1,
+      "message": "It\u0027s kind of a hacky workaround, I have long comment under the definition of the //build/bazel/rules/java:host_version build setting, I\u0027ve pointed to it in this comment",
+      "parentUuid": "4352b888_828e383b",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "6524e25c0159039de79b8f916927a77070c83a28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c31d6df0_dd4e7da4",

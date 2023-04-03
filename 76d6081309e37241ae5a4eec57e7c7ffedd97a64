@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64350cf0_bc1a1f3a",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T18:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad4b251_528c56e3",
+      "revId": "76d6081309e37241ae5a4eec57e7c7ffedd97a64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1f0bfe_7d815498",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-03T18:39:41Z",
       "side": 1,
       "message": "These two inputs aren\u0027t used, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 49
+      },
+      "revId": "76d6081309e37241ae5a4eec57e7c7ffedd97a64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1623895e_c7476788",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-03T18:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf1f0bfe_7d815498",
       "range": {
         "startLine": 44,
         "startChar": 0,
