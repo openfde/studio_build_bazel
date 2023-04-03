@@ -35,6 +35,13 @@ load(":clang_tidy.bzl", "ClangTidyInfo", "clang_tidy_for_dir", "generate_clang_t
 load(":lto_transitions.bzl", "lto_deps_transition")
 load(":stl.bzl", "stl_info_from_attr")
 
+_ALLOWED_MANUAL_INTERFACE_PATHS = [
+    "vendor/",
+    "hardware/",
+    # for testing
+    "build/bazel/rules/cc",
+]
+
 CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
 def cc_library_static(
@@ -174,6 +181,11 @@ def cc_library_static(
             ("linkopts", linkopts),
         ],
     )
+
+    for path in _ALLOWED_MANUAL_INTERFACE_PATHS:
+        if native.package_name().startswith(path):
+            copts += ["-DDO_NOT_CHECK_MANUAL_BINDER_INTERFACES"]
+            break
 
     # TODO(b/231574899): restructure this to handle other images
     copts += select({
