@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267e729c_03f638a0",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-03T19:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8b91ec_8c33de3d",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ebc346_cab98818",
@@ -60,6 +84,24 @@
       "writtenOn": "2023-03-01T16:08:46Z",
       "side": 1,
       "message": "nit: We have some logic in `create_aidl_binding_for_backends` that branches if `deps \u003d\u003d None`. This change won\u0027t actually affect the logic there, but could we also make the default value for `deps` to be `None` in that function as well so that they are consistent?\n\nDynamic typing 😢",
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8769cce_032bc7fb",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-03T19:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ebc346_cab98818",
       "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -87,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "607d37f3_8cf69fbf",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-03T19:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "937d0ac1_f885fca5",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 175,
+        "endChar": 83
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7f6de0_54a9e0b8",
@@ -100,6 +166,30 @@
       "writtenOn": "2023-03-01T13:48:46Z",
       "side": 1,
       "message": "given we have `next_version`, why don\u0027t we re-use that here?",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 69
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f683f37_e8665914",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-03T19:56:50Z",
+      "side": 1,
+      "message": "next_version (`int(versions_with_info[-1][\"version\"]) + 1`) is the implicit version after the latest frozen which is not the same as the one used here.",
+      "parentUuid": "6b7f6de0_54a9e0b8",
       "range": {
         "startLine": 189,
         "startChar": 11,
