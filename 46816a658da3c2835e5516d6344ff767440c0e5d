@@ -46,6 +46,30 @@
       },
       "revId": "46816a658da3c2835e5516d6344ff767440c0e5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac9eedf_bee18841",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-04T16:01:55Z",
+      "side": 1,
+      "message": "Typically we\u0027ve been making common copt changes in the toolchain. This should help reduce the burden of identifying where a flag comes from in the future rather than them being scattered throughout and helps ensure correct ordering between different features",
+      "parentUuid": "69e3ca9a_02b715b2",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 71
+      },
+      "revId": "46816a658da3c2835e5516d6344ff767440c0e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
