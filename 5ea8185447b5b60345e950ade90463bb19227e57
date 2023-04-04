@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "199218ce_8c3b8c66",
+        "filename": "rules/android/aar_import.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-04T14:43:40Z",
+      "side": 1,
+      "message": "Definitely don\u0027t have strong feelings about this and don\u0027t love \"private\" as it\u0027s not very descriptive.. __sdk_java_version_transitioned? 😐",
+      "parentUuid": "8dca4a9f_eddc986c",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "5ea8185447b5b60345e950ade90463bb19227e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db8feac_38d07868",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-04-04T14:15:08Z",
       "side": 1,
       "message": "same comment as in aar_import",
+      "revId": "5ea8185447b5b60345e950ade90463bb19227e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c55260_630cd73a",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-04T14:43:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2db8feac_38d07868",
       "revId": "5ea8185447b5b60345e950ade90463bb19227e57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
