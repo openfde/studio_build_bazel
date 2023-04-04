@@ -6,4 +6,5 @@ product_labels = [
     "@//build/bazel/tests/products:aosp_arm64_for_testing_no_compression",
     "@//build/bazel/tests/products:aosp_arm64_for_testing_unbundled_build",
     "@//build/bazel/tests/products:aosp_arm64_for_testing_with_overrides_and_app_cert",
+    "@//build/bazel/tests/products:aosp_arm64_for_testing_min_sdk_version_override_tiramisu",
 ]
