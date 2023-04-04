@@ -31,18 +31,12 @@ https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/a
 """
 
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
-load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
 
-def _create_apex_configuration(settings, attr, additional = {}):
-    min_sdk_version = maybe_override_min_sdk_version(
-        attr.min_sdk_version,
-        settings["//build/bazel/rules/apex:apex_global_min_sdk_version_override"],
-    )
-
+def _create_apex_configuration(_settings, attr, additional = {}):
     return dicts.add({
         "//build/bazel/rules/apex:apex_name": attr.name,  # Name of the APEX
         "//build/bazel/rules/apex:base_apex_name": attr.base_apex_name,  # Name of the base APEX, if exists
-        "//build/bazel/rules/apex:min_sdk_version": min_sdk_version,
+        "//build/bazel/rules/apex:raw_min_sdk_version": attr.min_sdk_version,
         "//build/bazel/rules/apex:within_apex": True,  # Building a APEX
     }, additional)
 
@@ -60,15 +54,13 @@ def _impl(settings, attr):
         "//build/bazel/rules/apex:apex_direct_deps": direct_deps,
     })
 
-_TRANSITION_INPUTS = [
-    "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
-]
+_TRANSITION_INPUTS = []
 
 _TRANSITION_OUTPUTS = [
     "//build/bazel/rules/apex:apex_name",
     "//build/bazel/rules/apex:base_apex_name",
     "//build/bazel/rules/apex:within_apex",
-    "//build/bazel/rules/apex:min_sdk_version",
+    "//build/bazel/rules/apex:raw_min_sdk_version",
     "//build/bazel/rules/apex:apex_direct_deps",
 ]
 

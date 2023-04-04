@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_apex_min_sdk_version")
 load(":cc_constants.bzl", "constants")
 load(
     ":cc_library_common.bzl",
@@ -78,7 +79,7 @@ def _cc_object_impl(ctx):
         extra_features.append("non_external_compiler_flags")
         extra_disabled_features.append("external_compiler_flags")
 
-    apex_min_sdk_version = ctx.attr._apex_min_sdk_version[BuildSettingInfo].value
+    apex_min_sdk_version = maybe_override_apex_min_sdk_version(ctx, ctx.attr._apex_raw_min_sdk_version[BuildSettingInfo].value)
     if ctx.attr.crt and apex_min_sdk_version:
         extra_disabled_features.append("sdk_version_default")
         extra_features += parse_sdk_version(apex_min_sdk_version)
@@ -108,7 +109,7 @@ def _cc_object_impl(ctx):
     for includes_dep in ctx.attr.includes_deps:
         compilation_contexts.append(includes_dep[CcInfo].compilation_context)
 
-    product_variables = ctx.attr._android_product_variables[platform_common.TemplateVariableInfo]
+    product_variables = ctx.attr._product_variables[platform_common.TemplateVariableInfo]
     asflags = [ctx.expand_make_variables("asflags", flag, product_variables.variables) for flag in ctx.attr.asflags]
 
     srcs_c, srcs_as, private_hdrs = split_srcs_hdrs(ctx.files.srcs + ctx.files.srcs_as)
@@ -198,12 +199,12 @@ _cc_object = rule(
         "sdk_version": attr.string(),
         "min_sdk_version": attr.string(),
         "crt": attr.bool(default = False),
-        "_android_product_variables": attr.label(
+        "_product_variables": attr.label(
             default = Label("//build/bazel/product_config:product_vars"),
             providers = [platform_common.TemplateVariableInfo],
         ),
-        "_apex_min_sdk_version": attr.label(
-            default = "//build/bazel/rules/apex:min_sdk_version",
+        "_apex_raw_min_sdk_version": attr.label(
+            default = "//build/bazel/rules/apex:raw_min_sdk_version",
         ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",

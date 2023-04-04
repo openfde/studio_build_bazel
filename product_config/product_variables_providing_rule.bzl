@@ -16,6 +16,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 ProductVariablesInfo = provider(
     "ProductVariablesInfo provides the android product config variables.",
     fields = {
+        "ApexGlobalMinSdkVersionOverride": "An sdk version to override the min_sdk_version of all the apexes with.",
         "CompressedApex": "Boolean indicating if apexes are compressed or not.",
         "DefaultAppCertificate": "The default certificate to sign APKs and APEXes with. The $(dirname) of this certificate will also be used to find additional certificates when modules only give their names.",
         "TidyChecks": "List of clang tidy checks to enable.",
@@ -39,6 +40,7 @@ def _product_variables_providing_rule_impl(ctx):
     return [
         platform_common.TemplateVariableInfo(ctx.attr.attribute_vars),
         ProductVariablesInfo(
+            ApexGlobalMinSdkVersionOverride = vars.get("ApexGlobalMinSdkVersionOverride", ""),
             CompressedApex = vars.get("CompressedApex", False),
             DefaultAppCertificate = vars.get("DefaultAppCertificate", None),
             TidyChecks = tidy_checks,
