@@ -1,7 +1,6 @@
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
 load("@env//:env.bzl", "env")
 load("@soong_injection//api_levels:platform_versions.bzl", "platform_versions")
-load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/flags:common.bzl", "is_env_true")
 load("//build/bazel/product_variables:constants.bzl", "constants")
 load("//build/bazel/rules/apex:toolchain.bzl", "apex_toolchain")
@@ -10,6 +9,7 @@ load(":apex_aab_test.bzl", "apex_aab_test_suite")
 load(":apex_key_test.bzl", "apex_key_test_suite")
 load(":apex_mk_test.bzl", "apex_mk_test_suite")
 load(":apex_test.bzl", "apex_test_suite")
+load(":sdk_versions.bzl", "apex_min_sdk_version_helper", "min_sdk_version_with_override_and_mixed_builds_config_setting")
 
 string_setting(
     name = "apex_name",
@@ -26,13 +26,6 @@ string_setting(
 string_setting(
     name = "override_apex_manifest_default_version",
     build_setting_default = env.get("OVERRIDE_APEX_MANIFEST_DEFAULT_VERSION", ""),
-    visibility = ["//visibility:public"],
-)
-
-string_setting(
-    name = "apex_global_min_sdk_version_override",
-    # TODO(b/269577299): Make this read from //build/bazel/product_config:product_vars instead.
-    build_setting_default = product_vars.get("ApexGlobalMinSdkVersionOverride", ""),
     visibility = ["//visibility:public"],
 )
 
@@ -108,21 +101,85 @@ bool_flag(
     visibility = ["//visibility:public"],
 )
 
+# This constraint setting represents ApexGlobalMinSdkVersionOverride from product config.
+# it's a constraint setting because:
+#   - Transitions can't read providers on targets, so the apex transition can't read it directly
+#     from the product_vars target.
+#   - We can't set build settings easily/atomically from the command line
+# TODO(b/278776709): Remove this after we can express the apex min_sdk_version global override as a build setting
+constraint_setting(name = "apex_global_min_sdk_version_override")
+
+[
+    constraint_value(
+        name = "apex_global_min_sdk_version_override_" + str(level),
+        constraint_setting = ":apex_global_min_sdk_version_override",
+        visibility = ["//visibility:public"],
+    )
+    for level in api.api_levels.values()
+]
+
+# raw_min_sdk_version is a build setting that will hold the min_sdk_version attribute of an
+# apex during the processing of it's dependencies. Instead of reading this value directly,
+# use apex_min_sdk_version_helper instead, which will augment this value with product config's
+# override and the mixed build override.
+# TODO(b/278776709): Rename this back to just min_sdk_verison after we can express the apex min_sdk_version global override as a build setting
 string_setting(
-    name = "min_sdk_version",
+    name = "raw_min_sdk_version",
+    build_setting_default = "",
+    visibility = ["//visibility:private"],
+)
+
+[
+    config_setting(
+        name = "raw_min_sdk_version_" + str(level),
+        flag_values = {
+            ":raw_min_sdk_version": str(level),
+        },
+        visibility = ["//visibility:private"],
+    )
+    for level in api.api_levels.values()
+]
+
+# An override of both raw_min_sdk_version and apex_global_min_sdk_version_override for use in
+# mixed builds. If we could store the apex_global_min_sdk_version_override in a build setting, this
+# would not be necessary because we could make a transition to set a min_sdk_version build setting
+# that takes into account both raw_min_sdk_version and apex_global_min_sdk_version_override, and
+# then change that build setting in mixed builds.
+# TODO(b/278776709): Remove this after we can express the apex min_sdk_version global override as a build setting
+string_setting(
+    name = "mixed_builds_min_sdk_version",
     build_setting_default = "",
     visibility = ["//visibility:public"],
 )
 
 [
     config_setting(
-        name = "min_sdk_version_" + str(level),
+        name = "mixed_builds_min_sdk_version_" + str(level),
         flag_values = {
-            ":min_sdk_version": str(level),
+            ":mixed_builds_min_sdk_version": str(level),
         },
+        visibility = ["//visibility:public"],
     )
     for level in api.api_levels.values()
 ]
+
+# These min_sdk_version_ config settings are the equivalent of apex_min_sdk_version_helper
+[
+    min_sdk_version_with_override_and_mixed_builds_config_setting(
+        name = "min_sdk_version_" + str(level),
+        min_sdk_version = level,
+    )
+    for level in api.api_levels.values()
+]
+
+# A rule that provides ApexMinSdkVersionProvider, which gives you the valud of the min_sdk_version
+# of the current apex, while taking into account the product config's min_sdk_version override
+# and the mixed build override.
+# TODO(b/278776709): Remove this after we can express the apex min_sdk_version global override as a build setting
+apex_min_sdk_version_helper(
+    name = "apex_min_sdk_version_helper",
+    visibility = ["//visibility:public"],
+)
 
 bool_flag(
     name = "unsafe_disable_apex_allowed_deps_check",
