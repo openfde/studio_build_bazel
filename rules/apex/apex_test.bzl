@@ -494,7 +494,7 @@ apex_manifest_test = analysistest.make(
 
 apex_manifest_global_min_sdk_override_tiramisu_test = analysistest.make(
     config_settings = {
-        "@//build/bazel/rules/apex:apex_global_min_sdk_version_override": "Tiramisu",
+        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_min_sdk_version_override_tiramisu",
     },
     **apex_manifest_test_attr
 )
@@ -1455,7 +1455,7 @@ min_sdk_version_apex_inherit_test = analysistest.make(
 
 min_sdk_version_apex_inherit_override_min_sdk_tiramisu_test = analysistest.make(
     config_settings = {
-        "@//build/bazel/rules/apex:apex_global_min_sdk_version_override": "Tiramisu",
+        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_min_sdk_version_override_tiramisu",
     },
     **min_sdk_version_apex_inherit_test_attrs
 )
