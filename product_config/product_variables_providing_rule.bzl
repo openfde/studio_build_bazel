@@ -15,6 +15,7 @@
 ProductVariablesInfo = provider(
     "ProductVariablesInfo provides the android product config variables.",
     fields = {
+        "ApexGlobalMinSdkVersionOverride": "An sdk version to override the min_sdk_version of all the apexes with.",
         "CompressedApex": "Boolean indicating if apexes are compressed or not.",
         "Unbundled_apps": "List of apps to build as unbundled.",
     },
@@ -25,6 +26,7 @@ def _product_variables_providing_rule_impl(ctx):
     return [
         platform_common.TemplateVariableInfo(ctx.attr.attribute_vars),
         ProductVariablesInfo(
+            ApexGlobalMinSdkVersionOverride = vars.get("ApexGlobalMinSdkVersionOverride", ""),
             CompressedApex = vars.get("CompressedApex", False),
             Unbundled_apps = vars.get("Unbundled_apps", []),
         ),

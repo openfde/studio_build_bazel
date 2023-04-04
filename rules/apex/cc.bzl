@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_apex_min_sdk_version")
 load("//build/bazel/rules/cc:cc_library_common.bzl", "parse_apex_sdk_version")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "CcSharedLibraryOutputInfo", "CcStubLibrariesInfo")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubLibrarySharedInfo")
@@ -141,7 +142,7 @@ def get_min_sdk_version(ctx):
 
 def _validate_min_sdk_version(ctx):
     dep_min_version = get_min_sdk_version(ctx).min_sdk_version
-    apex_min_version = parse_apex_sdk_version(ctx.attr._min_sdk_version[BuildSettingInfo].value)
+    apex_min_version = parse_apex_sdk_version(maybe_override_apex_min_sdk_version(ctx, ctx.attr._raw_min_sdk_version[BuildSettingInfo].value))
     if dep_min_version and apex_min_version < dep_min_version:
         fail("The apex %s's min_sdk_version %s cannot be lower than the dep's min_sdk_version %s" %
              (ctx.attr._apex_name[BuildSettingInfo].value, apex_min_version, dep_min_version))
@@ -291,8 +292,11 @@ apex_cc_aspect = aspect(
         "testonly": attr.bool(default = False),
         "_apex_direct_deps": attr.label(default = "//build/bazel/rules/apex:apex_direct_deps"),
         "_apex_name": attr.label(default = "//build/bazel/rules/apex:apex_name"),
-        "_min_sdk_version": attr.label(default = "//build/bazel/rules/apex:min_sdk_version"),
+        "_raw_min_sdk_version": attr.label(default = "//build/bazel/rules/apex:raw_min_sdk_version"),
         "_unbundled_build": attr.label(default = "//build/bazel/rules/apex:unbundled_build"),
+        "_product_variables": attr.label(
+            default = "//build/bazel/product_config:product_vars",
+        ),
     },
     attr_aspects = CC_ATTR_ASPECTS,
     # TODO: Have this aspect also propagate along attributes of native_shared_libs?

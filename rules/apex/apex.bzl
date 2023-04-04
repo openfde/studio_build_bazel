@@ -15,7 +15,6 @@
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@soong_injection//apex_toolchain:constants.bzl", "default_manifest_version")
-load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("//build/bazel/product_config:product_variables_providing_rule.bzl", "ProductVariablesInfo")
 load("//build/bazel/rules:common.bzl", "get_dep_targets")
@@ -24,7 +23,7 @@ load("//build/bazel/rules:sh_binary.bzl", "ShBinaryInfo")
 load("//build/bazel/rules:toolchain_utils.bzl", "verify_toolchain_exists")
 load("//build/bazel/rules/android:android_app_certificate.bzl", "AndroidAppCertificateInfo", "android_app_certificate_with_default_cert")
 load("//build/bazel/rules/apex:cc.bzl", "ApexCcInfo", "ApexCcMkInfo", "apex_cc_aspect")
-load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
+load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_apex_min_sdk_version")
 load("//build/bazel/rules/apex:transition.bzl", "apex_transition", "shared_lib_transition_32", "shared_lib_transition_64")
 load("//build/bazel/rules/cc:clang_tidy.bzl", "collect_deps_clang_tidy_info")
 load("//build/bazel/rules/cc:stripped_cc_common.bzl", "CcUnstrippedInfo", "StrippedCcBinaryInfo")
@@ -472,8 +471,7 @@ def _run_apexer(ctx, apex_toolchain):
     if min_sdk_version == "current":
         min_sdk_version = "10000"
 
-    override_min_sdk_version = ctx.attr._apex_global_min_sdk_version_override[BuildSettingInfo].value
-    min_sdk_version = maybe_override_min_sdk_version(min_sdk_version, override_min_sdk_version)
+    min_sdk_version = maybe_override_apex_min_sdk_version(ctx, min_sdk_version)
 
     if min_sdk_version == "10000" and use_api_fingerprint:
         min_sdk_version = ctx.attr._platform_sdk_codename[BuildSettingInfo].value + sdk_version_suffix
@@ -940,10 +938,6 @@ APEX is truly updatable. To be updatable, min_sdk_version should be set as well.
         "_override_apex_manifest_default_version": attr.label(
             default = "//build/bazel/rules/apex:override_apex_manifest_default_version",
             doc = "If specified, override 'version: 0' in apex_manifest.json with this value instead of the branch default. Non-zero versions will not be changed.",
-        ),
-        "_apex_global_min_sdk_version_override": attr.label(
-            default = "//build/bazel/rules/apex:apex_global_min_sdk_version_override",
-            doc = "If specified, override the min_sdk_version of this apex and in the transition and checks for dependencies.",
         ),
         "_product_variables": attr.label(
             default = "//build/bazel/product_config:product_vars",
