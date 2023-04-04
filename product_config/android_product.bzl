@@ -16,6 +16,7 @@ load("@//build/bazel/tests/products:product_labels.bzl", _test_product_labels = 
 load("@soong_injection//product_config_platforms:product_labels.bzl", _product_labels = "product_labels")
 load("//build/bazel/platforms/arch/variants:constants.bzl", _arch_constants = "constants")
 load("//build/bazel/product_variables:constants.bzl", "constants")
+load("//build/bazel/rules/common:api.bzl", "api")
 load(
     "//prebuilts/clang/host/linux-x86:cc_toolchain_constants.bzl",
     "arch_to_variants",
@@ -169,6 +170,16 @@ def _product_variable_constraint_settings(variables):
 
         if add_constraint:
             constraints.append("@//build/bazel/product_variables:" + constraint_var)
+
+    # ApexGlobalMinSdkVersionOverride is read in select() statements, so it needs to be its own
+    # constraint setting instead of just being read from the product_vars target.
+    if local_vars.get("ApexGlobalMinSdkVersionOverride"):
+        override_min_sdk_version = local_vars["ApexGlobalMinSdkVersionOverride"]
+        if str(override_min_sdk_version).isdigit():
+            override_api_level = int(override_min_sdk_version)
+        else:
+            override_api_level = api.api_levels.get(override_min_sdk_version, -1)
+        constraints.append("@//build/bazel/rules/apex:apex_global_min_sdk_version_override_" + str(override_api_level))
 
     return constraints, attribute_vars
 

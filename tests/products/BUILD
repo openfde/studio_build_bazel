@@ -70,3 +70,11 @@ android_product(
         },
     ),
 )
+
+android_product(
+    name = "aosp_arm64_for_testing_min_sdk_version_override_tiramisu",
+    soong_variables = dicts.add(
+        _soong_variables_arm64,
+        {"ApexGlobalMinSdkVersionOverride": "Tiramisu"},
+    ),
+)

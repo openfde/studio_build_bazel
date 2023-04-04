@@ -54,7 +54,7 @@ _min_sdk_version_target_flag_test = _create_min_sdk_version_target_flag_test()
 _apex_min_sdk_version = "25"
 
 _min_sdk_version_target_flag_with_apex_test = _create_min_sdk_version_target_flag_test({
-    "@//build/bazel/rules/apex:min_sdk_version": _apex_min_sdk_version,
+    "@//build/bazel/rules/apex:raw_min_sdk_version": _apex_min_sdk_version,
 })
 
 def _crt_cc_object_min_sdk_version_overriden_by_apex_min_sdk_version():
