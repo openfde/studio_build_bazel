@@ -22,6 +22,30 @@
       },
       "revId": "46816a658da3c2835e5516d6344ff767440c0e5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e3ca9a_02b715b2",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-04T14:40:26Z",
+      "side": 1,
+      "message": "Yes, thanks for pointing that out. I was thinking it only applied when a cc library had .aidl sources, but I must have just misread that.\n\nQuestion: are we preferring to put flags like this as features rather than including them in the macro definition? If so, I\u0027ll put up a new CL with that impl.",
+      "parentUuid": "a63ff1d6_38fe219f",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 71
+      },
+      "revId": "46816a658da3c2835e5516d6344ff767440c0e5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
