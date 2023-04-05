@@ -22,6 +22,30 @@
       },
       "revId": "a0f47e5ac840c04e18af57a36e4ecd7b74ac1a1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d2ee4e_5328e6a0",
+        "filename": "rules/java/host_for_device_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-05T13:33:07Z",
+      "side": 1,
+      "message": "Yeah it\u0027s not super clear to me if this is actually the exec platform that hasn\u0027t been renamed for compatibility reasons",
+      "parentUuid": "97f9fd5f_474746ac",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "a0f47e5ac840c04e18af57a36e4ecd7b74ac1a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
