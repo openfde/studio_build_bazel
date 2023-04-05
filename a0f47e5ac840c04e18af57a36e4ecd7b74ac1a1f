@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f9fd5f_474746ac",
+        "filename": "rules/java/host_for_device_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-05T13:17:33Z",
+      "side": 1,
+      "message": "aside: weird that this struct doesn\u0027t have an exec platform, right?",
+      "range": {
+        "startLine": 33,
+        "startChar": 38,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "a0f47e5ac840c04e18af57a36e4ecd7b74ac1a1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
