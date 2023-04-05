@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da3b140_b173e5e5",
+        "filename": "rules/test_common/transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-05T15:44:34Z",
+      "side": 1,
+      "message": "The aspect implementation isn\u0027t rule-agnostic so it might not make sense to have it as generic in `rules/test_common`. I think we should either\n1. Move this to under `rules/cc`\n2. Or refractor this to be reusable by any rule",
+      "revId": "1673666b8361bdf1cf2c266563c80de68548d171",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
