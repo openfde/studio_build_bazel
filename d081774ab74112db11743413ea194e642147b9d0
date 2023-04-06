@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa993707_b5090d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "in general lgtm",
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ac1a95_7824ad26",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "do we have a bug filed for what\u0027s failing here?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84677c8f_1fc9a600",
+        "filename": "rules/android/android_library.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "Could/should we sort these/document how we identified these if we need to update?\n\nAnd thinking about this, for everywhere that we\u0027re effectively just forwarding providers from a non-Roboleaf ruleset through our own rule, should we introduce something like a shell test that just compares provider keys between the underlying rule and our wrapper to make sure we\u0027re forwarding everything?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff998a6_d65c3bfb",
+        "filename": "rules/android/rules.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "no need to change anything now, but we should restructure this to have one file per type to avoid the problem of widely loaded .bzl files which can cause unnecessary performance regressions when they change.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e84c535_d8120968",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "nit: throughout docs please? or a bug to add docs",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd75a35_f8b6f72e",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "nit, optional for readability: should the order be swapped between these two?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bf3379_c1d81f10",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "are we missing any relevant providers here? with a `cquery`, I see some additional, it\u0027d be good to ensure whether we can/should drop them.",
+      "range": {
+        "startLine": 50,
+        "startChar": 69,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4f414e_4453674c",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "nit: throughout -- would something like \"root\" or \"import\" or something be a more meaningful name, or is deps required for e.g. aspects to work -- if it\u0027s the latter can we document why we\u0027re using this name?",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0400c394_8b60f335",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "why do we want the upstream java_library rather than the one with the transition here, I would expect us to need transitions here as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36be0946_4a746270",
+        "filename": "rules/java/rules.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-06T18:00:28Z",
+      "side": 1,
+      "message": "same here as with Android, not necessary now, but we should avoid the put all the rules in one file structure.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
