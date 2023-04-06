@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce941c9d_dd183589",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2023-04-06T01:24:14Z",
+      "side": 1,
+      "message": "For fully custom things, look at multiproduct_kati, which links in a bunch of logic as go packages. For something in the middle, it can switch into drastically different modes (though they\u0027re similar enough that the common logic may not make sense for some things these days): https://cs.android.com/android/platform/superproject/+/master:build/soong/cmd/soong_ui/main.go;drc\u003d036b5a3ed3b1ad452889b1e2bbf3f69e3d34720d;l\u003d65",
+      "parentUuid": "580c1678_58f7e8db",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09ad3343_3a89badf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
