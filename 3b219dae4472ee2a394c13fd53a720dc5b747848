@@ -16,6 +16,46 @@
       "message": "LGTM; ¡thanks for the refactoring!",
       "revId": "3b219dae4472ee2a394c13fd53a720dc5b747848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b00622_0229d8f3",
+        "filename": "rules/cc/testing/transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-06T16:38:47Z",
+      "side": 1,
+      "message": "Each of these rules have a specific list of attributes to propagate the arg list from.\n\n* _cc_library_combiner: deps, roots, includes\n* _cc_includes: deps\n* _cc_library_shared_proxy: deps\n* stripped_binary: androidmk_deps\n\nTogether, we combined these attributes to a list and pass it to the aspect\u0027s `attr_aspects`. Even though some of the attribute names are the same, we shouldn\u0027t convolute them all into a single list as of now.\n\nTo make this aspect to be reused generally in cc, I think it\u0027s worth a clean-up for readability and extensibility.\n\nGenerally, I think we should at least refractor this into\n\n```\nATTR_ASPECTS \u003d {\n  \"_cc_library_combiner\": [\"deps\", roots\", includes\"],\n  \"_cc_includes\": [\"deps\"],\n  \"_cc_library\": [\"deps\"],\n  \"stripped_binary\": [\"androidmk_deps\"],\n}\n\ndef _get_unique_attr_aspect():\n  return sets.to_list(sets.make(ATTR_ASPECTS.values())\n\ndef _compile_action_argv_aspect_impl():\n  if ctx.rule.kind in ATTR_ASPECTS.keys():\n    attrs \u003d ATTR_ASPECTS.get(ctx.rule.kind, [])\n    for attr in attrs:\n      ...\n  // we might also add an `mnemonic` attr to the aspect so that it works for more actions other than just `CppCompile`.\n\ncompile_action_args_aspect \u003d aspect(\n  implementation \u003d _compile_action_argv_aspect_impl,\n  attr_aspects \u003d _get_unique_attr_aspects(),\n  provides \u003d [ActionArgsInfo]\n)\n```",
+      "revId": "3b219dae4472ee2a394c13fd53a720dc5b747848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6eeb5e0_f9422ea1",
+        "filename": "rules/cc/testing/transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-06T16:38:47Z",
+      "side": 1,
+      "message": "Can we make a function that return an aspect so that we can dynamically define `attr_aspects` for specific tests? I\u0027m afraid that this list will make make the tests unnecessarily slow because we might not always need to propagate from all these attrs.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "3b219dae4472ee2a394c13fd53a720dc5b747848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
