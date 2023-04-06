@@ -195,6 +195,23 @@
       "parentUuid": "e1b05f98_6365e2a1",
       "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330c6374_7cb6f20d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-06T06:50:06Z",
+      "side": 1,
+      "message": "Mind fixing https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/build_with_bazel.sh;l\u003d54;drc\u003d583b39c88dfbbf9f5c6f6d26c3d329ea539b29d2 as well? (another CL is fine)",
+      "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
