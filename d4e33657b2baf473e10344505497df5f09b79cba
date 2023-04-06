@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1995a8e_08775a31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-06T19:39:35Z",
+      "side": 1,
+      "message": "could we add a test in the example aidl_interface in `system/tools/aidl/build/tests_bp2build`?",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9839b177_c1d7c059",
+        "filename": "rules/aidl/aidl_interface.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-06T19:39:35Z",
+      "side": 1,
+      "message": "nit: don\u0027t need this check anymore",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 37
+      },
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c396e75_0cc97261",
+        "filename": "rules/aidl/aidl_library.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-06T19:39:35Z",
+      "side": 1,
+      "message": "should it be an error if a version is set without a hash file?",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eddd932a_983b6095",
+        "filename": "rules/java/java_aidl_library.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-06T19:39:35Z",
+      "side": 1,
+      "message": "is this being used?",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
