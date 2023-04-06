@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97d6c06_410af8bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T06:42:50Z",
+      "side": 1,
+      "message": "Using the prebuilt tar still had the timestamp issue, so using it would only be for idealistic purposes. Since we use a lot of other host tools in this script and other scripts, I\u0027d like to just keep it as is for now. Though maybe we should consider making all of our scripts hermetic in the future.",
+      "parentUuid": "ce941c9d_dd183589",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ad3343_3a89badf",
@@ -151,6 +175,24 @@
       "side": 1,
       "message": "This worked, aosp_arm64 is no longer reported as having differing bp2build files. If aosp/2526580 doesn\u0027t work lets just go with this.",
       "parentUuid": "09ad3343_3a89badf",
+      "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a42104b_fd1604c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T06:42:50Z",
+      "side": 1,
+      "message": "aosp/2526580 also has the timestamp issue, so let\u0027s just go with this.",
+      "parentUuid": "e1b05f98_6365e2a1",
       "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
