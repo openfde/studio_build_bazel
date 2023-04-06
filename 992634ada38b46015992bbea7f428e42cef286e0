@@ -16,6 +16,80 @@
       "message": "Rebased to master.",
       "revId": "992634ada38b46015992bbea7f428e42cef286e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88feb43_43492df8",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T18:49:31Z",
+      "side": 1,
+      "message": "Well the idea was that we could add more places the labels are loaded from if we start making more products in different locations, but this is fine.",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94169137_befc05d3",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T18:49:31Z",
+      "side": 1,
+      "message": "Does this need to fall back to `build/make/target/product/security` if DefaultAppCertificate is not set?",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac82fbe3_58635d02",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T18:49:31Z",
+      "side": 1,
+      "message": "Remove",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039c5489_3ef74435",
+        "filename": "rules/apex/apex_key.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T18:49:31Z",
+      "side": 1,
+      "message": "Nit: can\u0027t the package_name be removed and just use the leading colon syntax?",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
