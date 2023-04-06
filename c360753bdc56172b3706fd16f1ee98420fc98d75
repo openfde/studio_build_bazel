@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78906672_60ef021c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-06T01:11:30Z",
+      "side": 1,
+      "message": "Interesting idea, I uploaded a test at aosp/2526580. I think it\u0027s reasonably likely it\u0027s an environment variable or something that\u0027s affecting tar\u0027s behavior though.\n\nI think ideally we should either wrap scripts like this in something that sets up the `$PATH` to point to the prebuilts (maybe `b run`ning a `sh_binary` will do that?), or use python with `b run`. Because there are still lots of other opportunities for system differences besides `tar` when using shell scripts.",
+      "parentUuid": "1db74b77_6dff2b9b",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "c360753bdc56172b3706fd16f1ee98420fc98d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09ad3343_3a89badf",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
