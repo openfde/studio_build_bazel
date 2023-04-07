@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93c0e02_3b0e2708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T16:00:29Z",
+      "side": 1,
+      "message": "Yeah aosp/2455028 has the tests.",
+      "parentUuid": "3bb1e578_faed7856",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9839b177_c1d7c059",
@@ -76,6 +94,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3bc90e1_3ef3f2f3",
+        "filename": "rules/aidl/aidl_library.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T16:00:29Z",
+      "side": 1,
+      "message": "Apparently, I think our implementation for aidl_interface misses handling the current folder. If we handle the current folder, I believe version can be \"current\" and the hash file can be undefined.\n\nI filed b/277338935 for us to triage this further.",
+      "parentUuid": "9c396e75_0cc97261",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eddd932a_983b6095",
@@ -89,6 +125,24 @@
       "writtenOn": "2023-04-06T19:39:35Z",
       "side": 1,
       "message": "is this being used?",
+      "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314dc7c2_64354260",
+        "filename": "rules/java/java_aidl_library.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T16:00:29Z",
+      "side": 1,
+      "message": "Good catch. Removed.",
+      "parentUuid": "eddd932a_983b6095",
       "revId": "d4e33657b2baf473e10344505497df5f09b79cba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
