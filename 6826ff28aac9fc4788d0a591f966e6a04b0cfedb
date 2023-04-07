@@ -269,6 +269,30 @@
       },
       "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015c3388_ec4c1951",
+        "filename": "rules/aidl/testing/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T22:42:28Z",
+      "side": 1,
+      "message": "we have not established a way to test this scenario. aosp/2528440 introduces a pattern to this loading failure and adds a test for this at the same time.",
+      "parentUuid": "2b76a9b8_710bb588",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
