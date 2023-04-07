@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d2459b_7e8ec050",
+        "filename": "rules/cc/cc_aidl_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T19:13:13Z",
+      "side": 1,
+      "message": "Can we add a comment for this new attr?",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "8248462812e034a9592a6c28832f31dba09e5205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
