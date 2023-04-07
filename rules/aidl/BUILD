@@ -20,3 +20,9 @@ load(":aidl_library_test.bzl", "aidl_library_test_suite")
 aidl_library_test_suite(name = "aidl_library_tests")
 
 aidl_interface_test_suite(name = "aidl_interface_tests")
+
+# sh_test(
+#     name = "shell_tests",
+#     srcs = "aidl_interface_test.sh",
+
+# )

@@ -1,0 +1,23 @@
+aidl_library(
+  name = "foo-V1",
+  tags = ["apex_available=//apex_available:anyapex", "manual"],
+  srcs = [],
+  hash_file = "//build/bazel/ci/loading_tests/aidl_interface:aidl_api/foo/1/.hash",
+  strip_import_prefix = "aidl_api/foo/1",
+  flags = ["--structured", "--version=1"],
+)
+
+aidl_library(
+  name = "foo-V2",
+  tags = ["apex_available=//apex_available:anyapex", "manual"],
+  srcs = [],
+  hash_file = "//build/bazel/ci/loading_tests/aidl_interface:aidl_api/foo/2/.hash",
+  strip_import_prefix = "aidl_api/foo/2",
+  flags = ["--structured", "--version=2"],
+)
+
+alias(
+  name = "foo-latest",
+  tags = ["manual"],
+  actual = "//build/bazel/ci/loading_tests/aidl_interface:foo-V2",
+)
