@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e800f41_3fa4c356",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-04-07T00:03:25Z",
+      "side": 1,
+      "message": "technically it depends on the CcFeatureConfigInfo provider right?",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "db8383c3f033a2b9dc235389ff5303aaa441ad7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
