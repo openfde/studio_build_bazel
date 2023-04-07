@@ -28,13 +28,15 @@ def _hash_file(name, version):
 
 def _check_versions(versions):
     sorted_versions = sorted([int(i) for i in versions])  # ensure that all versions are ints
+    versions = [int(i) for i in versions]
+
+    if versions != sorted_versions:
+        fail("versions should be sorted")
 
     for i, v in enumerate(sorted_versions):
         if i > 0:
             if v == sorted_versions[i - 1]:
                 fail("duplicate version found:", v)
-            if v < sorted_versions[i - 1]:
-                fail("versions should be sorted")
         if v <= 0:
             fail("all versions should be > 0, but found version:", v)
     return [str(i) for i in sorted_versions]
