@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4454ce4_174b87c2",
+        "filename": "rules/aidl/aidl_interface.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T22:41:03Z",
+      "side": 0,
+      "message": "This has been a no-op for a while. Because of lacking testing techniques, this has been an oversight. Hopefully, this new testing pattern will avoid similar scenario in the future.",
+      "revId": "ee8327d8abe7bffa76c3e7c4a19382b2fa015b0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
