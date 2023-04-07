@@ -22,6 +22,30 @@
       },
       "revId": "db8383c3f033a2b9dc235389ff5303aaa441ad7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023a0e0a_82b6992a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-04-07T00:25:19Z",
+      "side": 1,
+      "message": "Yes. Any rule returning the provider would work.",
+      "parentUuid": "5e800f41_3fa4c356",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "db8383c3f033a2b9dc235389ff5303aaa441ad7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
