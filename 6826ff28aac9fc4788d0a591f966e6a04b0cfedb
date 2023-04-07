@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd99d45b_2f421d79",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T21:03:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff1afd7_fd96db8b",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a8b91ec_8c33de3d",
@@ -190,6 +214,30 @@
       "side": 1,
       "message": "next_version (`int(versions_with_info[-1][\"version\"]) + 1`) is the implicit version after the latest frozen which is not the same as the one used here.",
       "parentUuid": "6b7f6de0_54a9e0b8",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 69
+      },
+      "revId": "6826ff28aac9fc4788d0a591f966e6a04b0cfedb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87624706_18c334d4",
+        "filename": "rules/aidl/interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-07T21:03:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f683f37_e8665914",
       "range": {
         "startLine": 189,
         "startChar": 11,
