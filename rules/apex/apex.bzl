@@ -33,15 +33,33 @@ load(
     "//build/bazel/rules/license:license_aspect.bzl",
     "RuleLicensedDependenciesInfo",
     "license_aspect",
-    "license_map",
-    "license_map_notice_files",
-    "license_map_to_json",
 )
 load(":apex_available.bzl", "ApexAvailableInfo", "apex_available_aspect")
 load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_deps_validation_aspect", "validate_apex_deps")
 load(":apex_info.bzl", "ApexInfo", "ApexMkInfo")
 load(":apex_key.bzl", "ApexKeyInfo")
 load(":bundle.bzl", "apex_zip_files")
+
+def _create_files_info(
+        bazel_file,
+        klass,
+        install_dir,
+        basename,
+        owner,
+        arch = None,
+        unstripped = None):
+    files_info = {
+        "built_file": bazel_file.path,
+        "class": klass,
+        "install_dir": install_dir,
+        "basename": basename,
+        "package": owner.package,
+        "make_module_name": owner.name,
+        "arch": arch,
+    }
+    if unstripped:
+        files_info["unstripped_built_file"] = unstripped.path
+    return files_info
 
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
@@ -79,19 +97,15 @@ def _create_file_mapping(ctx):
             print("Warning: %s in this apex is already installed to %s, overwriting it with %s" %
                   (file_mapping[installed_path].path, installed_path, bazel_file.path))
         file_mapping[installed_path] = bazel_file
-
-        files_info = {
-            "built_file": bazel_file.path,
-            "class": klass,
-            "install_dir": install_dir,
-            "basename": basename,
-            "package": owner.package,
-            "make_module_name": owner.name,
-            "arch": arch,
-        }
-        if unstripped:
-            files_info["unstripped_built_file"] = unstripped.path
-        make_files_info[installed_path] = files_info
+        make_files_info[installed_path] = _create_files_info(
+            bazel_file,
+            klass,
+            install_dir,
+            basename,
+            owner,
+            arch,
+            unstripped,
+        )
 
     def _add_lib_files(directory, libs, arch):
         for dep in libs:
@@ -364,21 +378,70 @@ def _generate_installed_files_list(ctx, file_mapping):
     )
     return installed_files
 
-def _generate_notices(ctx, apex_toolchain):
-    licensees = license_map(ctx.attr.binaries + ctx.attr.prebuilts + ctx.attr.native_shared_libs_32 + ctx.attr.native_shared_libs_64)
-    licenses_file = ctx.actions.declare_file(ctx.attr.name + "_licenses.json")
-    ctx.actions.write(licenses_file, "[\n%s\n]\n" % ",\n".join(license_map_to_json(licensees)))
+def _collect_files_for_installed_path(ctx, info, installed_path):
+    transitive_meta_lic = info.transitive_meta_lic.to_list()
+    new_meta_lics = []
+    for i in transitive_meta_lic:
+        o = ctx.actions.declare_file(installed_path.replace("/", "__") + "--" + i.path)
+        ctx.actions.run_shell(
+            inputs = [i],
+            outputs = [o],
+            mnemonic = "AppendInstalledPath",
+            command = 'cp {i} {o} && echo -e \'\ninstalled: \"{installed_path}\"\' >> {o}'.format(
+                i = i.path,
+                o = o.path,
+                installed_path = installed_path,
+            ),
+        )
+        new_meta_lics.append(o)
+    return new_meta_lics, info.transitive_license_texts.to_list()
+
+def _generate_notices(ctx, apex_toolchain, make_files_info):
+    deps = ctx.attr.binaries + \
+           ctx.attr.prebuilts + \
+           ctx.attr.native_shared_libs_32 + \
+           ctx.attr.native_shared_libs_64
 
     # Run HTML notice file generator.
     notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
-    notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
+    notice_generator = apex_toolchain.notice_generator.files_to_run
+
+    transitive_meta_lic_files = []
+    transitive_license_texts = []
+
+    for d in deps:
+        if d and RuleLicensedDependenciesInfo in d:
+            install_dir = None
+            install_basename = None
+            for i in make_files_info:
+                if i["package"] == d.label.package and i["make_module_name"] == d.label.name:
+                    install_dir = i["install_dir"]
+                    install_basename = i["basename"]
+                    break
+
+            installed_path = "/".join([ctx.label.name, install_dir, install_basename])
+            info = d[RuleLicensedDependenciesInfo]
+            meta_lics, texts = _collect_files_for_installed_path(ctx, info, installed_path)
+            transitive_meta_lic_files.extend(meta_lics)
+            transitive_license_texts.extend(texts)
+
+    if ctx.attr.key and RuleLicensedDependenciesInfo in ctx.attr.key:
+        installed_path = "/".join([ctx.label.name, "apex_pubkey"])
+        info = ctx.attr.key[RuleLicensedDependenciesInfo]
+        meta_lics, texts = _collect_files_for_installed_path(ctx, info, installed_path)
+        transitive_meta_lic_files.extend(meta_lics)
+        transitive_license_texts.extend(texts)
+
+    inputs = []
+    inputs.extend(transitive_meta_lic_files)
+    inputs.extend(transitive_license_texts)
 
     args = ctx.actions.args()
-    args.add_all(["-o", notice_file, licenses_file])
+    args.add_all(["-title", ctx.label.name])
+    args.add_all(["-product", "myproduct"])
+    args.add_all(["-o", notice_file])
+    args.add_all(transitive_meta_lic_files)
 
-    # TODO(asmundak): should we extend it with license info for self
-    # (the case when APEX itself has applicable_licenses attribute)?
-    inputs = license_map_notice_files(licensees) + [licenses_file]
     ctx.actions.run(
         mnemonic = "GenerateNoticeFile",
         inputs = inputs,
@@ -411,7 +474,10 @@ def _run_apexer(ctx, apex_toolchain):
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
-    notices_file = _generate_notices(ctx, apex_toolchain)
+
+    # NOTICE.html.gz
+    notices_file = _generate_notices(ctx, apex_toolchain, make_files_info)
+
     api_fingerprint_file = None
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
@@ -822,7 +888,11 @@ _apex = rule(
     implementation = _apex_rule_impl,
     attrs = {
         # Attributes that configure the APEX container.
-        "manifest": attr.label(allow_single_file = [".json"]),
+        "manifest": attr.label(
+            allow_single_file = [".json"],
+            aspects = [license_aspect],
+            doc = "Path to the apex_manifest.json file.",
+        ),
         "android_manifest": attr.label(allow_single_file = [".xml"]),
         "package_name": attr.string(),
         "logging_parent": attr.string(),
@@ -838,7 +908,7 @@ path_or_glob is a path or glob pattern for a file or set of files, uid/gid
 are numerial values of user ID and group ID, mode is octal value for the
 file mode, and cap is hexadecimal value for the capability.""",
         ),
-        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "key": attr.label(providers = [ApexKeyInfo], mandatory = True, aspects = [license_aspect]),
         "certificate": attr.label(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
