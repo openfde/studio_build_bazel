@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d171589f_d8385901",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-10T18:38:45Z",
+      "side": 1,
+      "message": "Aren\u0027t we not doing that in the latest patchset though? I would expect something like:\n\n```\n    overridden_cert_name, overridden \u003d _maybe_override(ctx, cert_name)\n    if overridden:\n        cert_name \u003d overridden_cert_name\n        cert_dir \u003d ctx.attr._product_variables[ProductVariablesInfo].DefaultAppCertificate\n        cert_files_to_search \u003d ctx.attr._product_variables[ProductVariablesDepsInfo].DefaultAppCertificateFiles\n        if not cert_dir:\n            cert_dir \u003d \"build/make/target/product/security\"\n            cert_files_to_search \u003d ctx.attr._hardcoded_files\n        pk8, pem \u003d _search_cert_files(cert_name, cert_files_to_search, cert_dir)\n```",
+      "parentUuid": "bae6f2c5_306faa41",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac82fbe3_58635d02",
         "filename": "rules/apex/apex.bzl",
         "patchSetId": 13
