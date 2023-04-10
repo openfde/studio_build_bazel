@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1f4990_8bcdb633",
+        "filename": "ci/loading_tests/loading_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-10T13:43:39Z",
+      "side": 1,
+      "message": "TODO: After this approach looks good to folks, I\u0027ll need to call this script from a presubmit script to enable the tests on presubmit.",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
