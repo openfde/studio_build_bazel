@@ -91,6 +91,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7604a09_20b3c52e",
+        "filename": "ci/loading_tests/aidl_interface/expected_output",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-10T17:36:36Z",
+      "side": 1,
+      "message": "What is the goal of this test?\n\nI worry right now that it would primarily function as a change detection test and we\u0027re already are/could be testing much of this functionality in https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/aidl_interface_test.bzl",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 13
+      },
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702d7ba7_7613998d",
+        "filename": "ci/loading_tests/aidl_unordered_versions/expected_output",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-10T17:36:36Z",
+      "side": 1,
+      "message": "I personally find the many files make it really hard to the test case + expectations.\n\nSomething like we have for the bp2build testing (https://cs.android.com/android/platform/superproject/+/master:build/soong/tests/bp2build_bazel_test.sh;l\u003d348;drc\u003d68bcbb588af08cd06a147ea6830af0c02e731a9f ) would be much clearer.\n\nIt\u0027s also much more similar to bazel tests: http://cs/github/bazelbuild/bazel/src/test/shell/integration/toolchain_test.sh;l\u003d224;rcl\u003d60add796092caae6477331294759f30c7a53dd43",
+      "range": {
+        "startLine": 1,
+        "startChar": 32,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf1f4990_8bcdb633",
         "filename": "ci/loading_tests/loading_tests.sh",
         "patchSetId": 4
@@ -102,6 +148,29 @@
       "writtenOn": "2023-04-10T13:43:39Z",
       "side": 1,
       "message": "TODO: After this approach looks good to folks, I\u0027ll need to call this script from a presubmit script to enable the tests on presubmit.",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ec0034_7c44fa5a",
+        "filename": "ci/loading_tests/loading_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-10T17:36:36Z",
+      "side": 1,
+      "message": "I don\u0027t think we need an echo like this at the top.\n\nWe should have for a shell script:\n\n`set -eux`\n\nwe would also need copyright headers for all files",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
       "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -147,6 +216,29 @@
         "startChar": 4,
         "endLine": 12,
         "endChar": 28
+      },
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c488293_f6a2b4c0",
+        "filename": "ci/loading_tests/loading_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-10T17:36:36Z",
+      "side": 1,
+      "message": "this feels very specific to one of the tests and not necessary for the other. structuring this more terms of each test having it\u0027s own setup will likely be much clearer\n\nI\u0027d prefer if we didn\u0027t have to keep everything in separate files, but at the very least, constructing the command line and specifying the expected output (or file) for each seems much clearer and easier to handle if we need to temporarily disable a test at some point.",
+      "range": {
+        "startLine": 14,
+        "startChar": 51,
+        "endLine": 14,
+        "endChar": 65
       },
       "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
