@@ -55,6 +55,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23dbb3bd_b07d48da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-10T14:55:20Z",
+      "side": 1,
+      "message": "It\u0027s not because we want to catch the failure and check the failure content.",
+      "parentUuid": "359ed4a2_614dde3f",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f755dc4_abdc9413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-10T14:55:20Z",
+      "side": 1,
+      "message": "The drawback of doing that is that we\u0027ll then need to establish a pattern for searching for the the tests because the script needs to know where to run bazel query on.\n\nBut we can definitely establish some pattern here.",
+      "parentUuid": "7e012e27_7e81fd80",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf1f4990_8bcdb633",
         "filename": "ci/loading_tests/loading_tests.sh",
         "patchSetId": 4
