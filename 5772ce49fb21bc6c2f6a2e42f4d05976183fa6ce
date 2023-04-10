@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18e9c54_dc11bdd2",
+        "filename": "rules/cc/testing/transitions.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-10T13:38:58Z",
+      "side": 1,
+      "message": "I think that was a mistake. There are no relevant rule types with that attribute.",
+      "parentUuid": "c47f5d1f_2dfe411c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "5772ce49fb21bc6c2f6a2e42f4d05976183fa6ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fcb5bd1_2e0824ca",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-07T19:02:01Z",
       "side": 1,
       "message": "should we consider having each test (or a group of related tests) define their own dict rather than providing a default one?\n\nIt seems like doing so would make the tests more [DAMP](http://go/tott/643). Mainly thinking about a situation where the default changes and a test silently becomes less effective.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "5772ce49fb21bc6c2f6a2e42f4d05976183fa6ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffd9599_f3106892",
+        "filename": "rules/cc/testing/transitions.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-10T13:38:58Z",
+      "side": 1,
+      "message": "Do you know if there are nontrivial performance concerns to having multiple instances of the same aspect object?",
+      "parentUuid": "0fcb5bd1_2e0824ca",
       "range": {
         "startLine": 67,
         "startChar": 0,
