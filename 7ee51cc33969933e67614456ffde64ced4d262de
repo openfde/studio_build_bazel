@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7c4111_5a1df39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-10T14:13:30Z",
+      "side": 1,
+      "message": "could we move these tests into `bazel/rules/aidl/loading_tests.sh`?",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1f4990_8bcdb633",
@@ -14,6 +31,52 @@
       "writtenOn": "2023-04-10T13:43:39Z",
       "side": 1,
       "message": "TODO: After this approach looks good to folks, I\u0027ll need to call this script from a presubmit script to enable the tests on presubmit.",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7218b90c_afc95805",
+        "filename": "ci/loading_tests/loading_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-10T14:13:30Z",
+      "side": 1,
+      "message": "can maybe use `package\u003d$(basename dir}` here instead of indexing the string?",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746c97dc_d5e25595",
+        "filename": "ci/loading_tests/loading_tests.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-10T14:13:30Z",
+      "side": 1,
+      "message": "nit we probably don\u0027t need to make temp files here. We could just pipe everything into a variable and then check the variable in the `if` statement",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 28
+      },
       "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
