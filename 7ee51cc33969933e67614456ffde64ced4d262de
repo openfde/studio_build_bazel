@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "359ed4a2_614dde3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-10T14:19:28Z",
+      "side": 1,
+      "message": "is it possible to use `genquery` like we do in [`build/bazel/rules/aidl/testing/BUILD`](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/aidl/testing/BUILD)?",
+      "revId": "7ee51cc33969933e67614456ffde64ced4d262de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf1f4990_8bcdb633",
         "filename": "ci/loading_tests/loading_tests.sh",
         "patchSetId": 4
