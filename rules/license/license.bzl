@@ -48,7 +48,7 @@ def _remap_license_kind(license_kind):
 # buildifier: disable=function-docstring-args
 def android_license(
         name,
-        license_text = "__NO_LICENSE__",  # needed as `license` expects it
+        license_text = None,  # needed as `license` expects it
         visibility = ["//visibility:public"],
         license_kinds = [],
         copyright_notice = None,
@@ -67,6 +67,9 @@ def android_license(
                      an application.
       tags: list(str) tags applied to the rule
     """
+
+    if not package_name:
+        package_name = native.package_name()
 
     license(
         name = name,

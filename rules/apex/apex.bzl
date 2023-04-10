@@ -364,6 +364,77 @@ def _generate_installed_files_list(ctx, file_mapping):
     )
     return installed_files
 
+def _generate_new_notices(ctx, apex_toolchain, make_files_info):
+    deps = ctx.attr.binaries + \
+           ctx.attr.prebuilts + \
+           ctx.attr.native_shared_libs_32 + \
+           ctx.attr.native_shared_libs_64 + \
+           [ctx.attr.key] + \
+           [ctx.attr.android_manifest]
+
+    # Run HTML notice file generator.
+    notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
+    notice_generator = ctx.executable._htmlnotice
+
+    transitive_meta_lic_files = []
+    transitive_license_texts = []
+
+    seen = {}
+    for d in deps:
+        if d and RuleLicensedDependenciesInfo in d:
+            install_info = None
+            for i in make_files_info:
+                if i["package"] == d.label.package and i["make_module_name"] == d.label.name:
+                    install_info = i
+            if not install_info:
+                # TODO(jingwen): do nothing for now
+                # this affects apex_key and android_manifest, do something about it (add to file_mapping).
+                continue
+
+            transitive_meta_lic = d[RuleLicensedDependenciesInfo].transitive_meta_lic.to_list()
+            installed_path = "/".join([ctx.label.name, install_info["install_dir"], install_info["basename"]])
+            outputs = []
+            for i in transitive_meta_lic:
+                if seen.get(i.path):
+                    continue
+                seen[i.path] = True
+                o = ctx.actions.declare_file(i.path)
+                outputs.append(o)
+                ctx.actions.run_shell(
+                    inputs = [i],
+                    outputs = [o],
+                    mnemonic = "AppendInstalledPath",
+                    command = 'cp {i} {o} && echo -e \'\ninstalled: \"{installed_path}\"\' >> {o}'.format(
+                        i = i.path,
+                        o = o.path,
+                        installed_path = installed_path,
+                    ),
+                )
+            transitive_meta_lic_files.extend(outputs)
+
+            # transitive_meta_lic_files.extend(transitive_meta_lic)
+            transitive_license_texts.extend(d[RuleLicensedDependenciesInfo].transitive_license_texts.to_list())
+
+    inputs = []
+    inputs.extend(transitive_meta_lic_files)
+    inputs.extend(transitive_license_texts)
+
+    args = ctx.actions.args()
+    args.add_all(["-title", ctx.label.name])
+    args.add_all(["-product", "myproduct"])
+    args.add_all(["-o", notice_file])
+    args.add_all(transitive_meta_lic_files)
+
+    ctx.actions.run(
+        mnemonic = "GenerateNoticeFile",
+        inputs = inputs,
+        outputs = [notice_file],
+        executable = notice_generator,
+        tools = [notice_generator],
+        arguments = [args],
+    )
+    return notice_file
+
 def _generate_notices(ctx, apex_toolchain):
     licensees = license_map(ctx.attr.binaries + ctx.attr.prebuilts + ctx.attr.native_shared_libs_32 + ctx.attr.native_shared_libs_64)
     licenses_file = ctx.actions.declare_file(ctx.attr.name + "_licenses.json")
@@ -411,7 +482,9 @@ def _run_apexer(ctx, apex_toolchain):
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
-    notices_file = _generate_notices(ctx, apex_toolchain)
+
+    # notices_file = _generate_notices(ctx, apex_toolchain)
+    new_notices_file = _generate_new_notices(ctx, apex_toolchain, make_files_info)
     api_fingerprint_file = None
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
@@ -446,7 +519,7 @@ def _run_apexer(ctx, apex_toolchain):
     args.add_all(["--pubkey", pubkey.path])
     args.add_all(["--payload_type", "image"])
     args.add_all(["--payload_fs_type", "ext4"])
-    args.add_all(["--assets_dir", notices_file.dirname])
+    args.add_all(["--assets_dir", new_notices_file.dirname])
 
     # Override the package name, if it's expicitly specified
     if ctx.attr.package_name:
@@ -515,7 +588,7 @@ def _run_apexer(ctx, apex_toolchain):
         canned_fs_config,
         apex_manifest_pb,
         file_contexts,
-        notices_file,
+        new_notices_file,
         privkey,
         pubkey,
         android_jar,
@@ -823,7 +896,7 @@ _apex = rule(
     attrs = {
         # Attributes that configure the APEX container.
         "manifest": attr.label(allow_single_file = [".json"]),
-        "android_manifest": attr.label(allow_single_file = [".xml"]),
+        "android_manifest": attr.label(allow_single_file = [".xml"], aspects = [license_aspect]),
         "package_name": attr.string(),
         "logging_parent": attr.string(),
         "file_contexts": attr.label(allow_single_file = True, mandatory = True),
@@ -838,7 +911,7 @@ path_or_glob is a path or glob pattern for a file or set of files, uid/gid
 are numerial values of user ID and group ID, mode is octal value for the
 file mode, and cap is hexadecimal value for the capability.""",
         ),
-        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "key": attr.label(providers = [ApexKeyInfo], mandatory = True, aspects = [license_aspect]),
         "certificate": attr.label(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
@@ -966,6 +1039,7 @@ APEX is truly updatable. To be updatable, min_sdk_version should be set as well.
             default = "//frameworks/base/api:api_fingerprint",
             allow_single_file = True,
         ),
+        "_htmlnotice": attr.label(default = "//build/bazel/compliance/tools:htmlnotice", allow_single_file = True, cfg = "exec", executable = True),
     },
     # The apex toolchain is not mandatory so that we don't get toolchain resolution errors even
     # when the apex is not compatible with the current target (via target_compatible_with).
