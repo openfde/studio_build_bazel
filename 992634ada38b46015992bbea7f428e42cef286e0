@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae6f2c5_306faa41",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-10T07:56:11Z",
+      "side": 1,
+      "message": "yes - we\u0027d want to fall back if the directory / cert isn\u0027t set.",
+      "parentUuid": "94169137_befc05d3",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac82fbe3_58635d02",
@@ -69,6 +87,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de777af_96323c8d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-10T07:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac82fbe3_58635d02",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "039c5489_3ef74435",
@@ -82,6 +118,30 @@
       "writtenOn": "2023-04-06T18:49:31Z",
       "side": 1,
       "message": "Nit: can\u0027t the package_name be removed and just use the leading colon syntax?",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 41
+      },
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59bd828c_40477236",
+        "filename": "rules/apex/apex_key.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-10T07:56:11Z",
+      "side": 1,
+      "message": "yes, good catch, done.",
+      "parentUuid": "039c5489_3ef74435",
       "range": {
         "startLine": 79,
         "startChar": 11,
