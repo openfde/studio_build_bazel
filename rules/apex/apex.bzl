@@ -30,11 +30,9 @@ load("//build/bazel/rules/cc:stripped_cc_common.bzl", "CcUnstrippedInfo", "Strip
 load("//build/bazel/rules/common:api.bzl", "api")
 load(
     "//build/bazel/rules/license:license_aspect.bzl",
-    "RuleLicensedDependenciesInfo",
+    "AndroidLicenseInfo",
+    "create_meta_lics",
     "license_aspect",
-    "license_map",
-    "license_map_notice_files",
-    "license_map_to_json",
 )
 load(":apex_available.bzl", "ApexAvailableInfo", "apex_available_aspect")
 load(":apex_deps_validation.bzl", "ApexDepsInfo", "apex_deps_validation_aspect", "validate_apex_deps")
@@ -363,24 +361,87 @@ def _generate_installed_files_list(ctx, file_mapping):
     )
     return installed_files
 
-def _generate_notices(ctx, apex_toolchain):
-    licensees = license_map(ctx.attr.binaries + ctx.attr.prebuilts + ctx.attr.native_shared_libs_32 + ctx.attr.native_shared_libs_64)
-    licenses_file = ctx.actions.declare_file(ctx.attr.name + "_licenses.json")
-    ctx.actions.write(licenses_file, "[\n%s\n]\n" % ",\n".join(license_map_to_json(licensees)))
+def _collect_files_for_installed_path(ctx, info, installed_path):
+    transitive_meta_lic = info.transitive_meta_lic.to_list()
+    meta_lics = []
+    seen = {}
+    for meta_lic in transitive_meta_lic:
+        output_stem = paths.join(installed_path.replace("/", "_"), meta_lic.path)
+        o = ctx.actions.declare_file(
+            paths.join(
+                ctx.attr.name + "_meta_lic_postprocessed",
+                output_stem,
+            ),
+        )
+
+        ctx.actions.run_shell(
+            inputs = [meta_lic],
+            outputs = [o],
+            mnemonic = "AppendInstalledPathForMetaLic",
+            command = """cp {meta_lic} {o} && echo -e \'\ninstalled: "{installed_path}"\' >> {o}""".format(
+                meta_lic = meta_lic.path,
+                o = o.path,
+                installed_path = installed_path,
+            ),
+        )
+        meta_lics.append(o)
+    return meta_lics, info.transitive_license_texts.to_list()
+
+def _generate_notices(ctx, apex_toolchain, make_files_info):
+    payload_deps = ctx.attr.binaries + \
+                   ctx.attr.prebuilts + \
+                   ctx.attr.native_shared_libs_32 + \
+                   ctx.attr.native_shared_libs_64
 
     # Run HTML notice file generator.
     notice_file = ctx.actions.declare_file(ctx.attr.name + "_notice_dir/NOTICE.html.gz")
-    notice_generator = apex_toolchain.notice_generator[DefaultInfo].files_to_run
+    notice_generator = apex_toolchain.notice_generator.files_to_run
+
+    transitive_meta_lic_files = []
+    transitive_license_texts = []
+
+    for d in payload_deps:
+        if d and AndroidLicenseInfo in d:
+            info = d[AndroidLicenseInfo]
+            install_dir = None
+            install_basename = None
+            for i in make_files_info:
+                if i["package"] == d.label.package and i["make_module_name"] == d.label.name:
+                    install_dir = i["install_dir"]  # could be lib or lib64 (multilib)
+                    install_basename = i["basename"]
+                    installed_path = paths.join(ctx.label.name, install_dir, install_basename)
+                    meta_lics, texts = _collect_files_for_installed_path(ctx, info, installed_path)
+                    transitive_meta_lic_files.extend(meta_lics)
+                    transitive_license_texts.extend(texts)
+
+    # meta_lic for apex_pubkey.
+    if ctx.attr.key and AndroidLicenseInfo in ctx.attr.key:
+        installed_path = paths.join(ctx.label.name, "apex_pubkey")
+        info = ctx.attr.key[AndroidLicenseInfo]
+        meta_lics, texts = _collect_files_for_installed_path(ctx, info, installed_path)
+        transitive_meta_lic_files.extend(meta_lics)
+        transitive_license_texts.extend(texts)
+
+    # meta_lic for this apex itself.
+    installed_path = paths.join("apex", ctx.label.name)
+    meta_lic, license_texts = create_meta_lics(ctx, ctx, ctx.label, [], is_container = True)
+    info = AndroidLicenseInfo(
+        transitive_meta_lic = depset([meta_lic]),
+        transitive_license_texts = depset(license_texts),
+    )
+    meta_lics, texts = _collect_files_for_installed_path(ctx, info, installed_path)
+    transitive_meta_lic_files.extend(meta_lics)
+    transitive_license_texts.extend(texts)
 
     args = ctx.actions.args()
-    args.add_all(["-o", notice_file, licenses_file])
+    args.add("-title", ctx.label.name)
+    args.add("-product", "myproduct")
+    args.add("-o", notice_file)
+    args.add_all(transitive_meta_lic_files)
 
-    # TODO(asmundak): should we extend it with license info for self
-    # (the case when APEX itself has applicable_licenses attribute)?
-    inputs = license_map_notice_files(licensees) + [licenses_file]
     ctx.actions.run(
         mnemonic = "GenerateNoticeFile",
-        inputs = inputs,
+        inputs = transitive_meta_lic_files + transitive_license_texts,
         outputs = [notice_file],
         executable = notice_generator,
         tools = [notice_generator],
@@ -411,7 +472,8 @@ def _run_apexer(ctx, apex_toolchain):
     file_contexts = _generate_file_contexts(ctx)
     full_apex_manifest_json = _add_apex_manifest_information(ctx, apex_toolchain, requires_native_libs, provides_native_libs)
     apex_manifest_pb = _convert_apex_manifest_json_to_pb(ctx, apex_toolchain, full_apex_manifest_json)
-    notices_file = _generate_notices(ctx, apex_toolchain)
+    notices_file = _generate_notices(ctx, apex_toolchain, make_files_info)
+
     api_fingerprint_file = None
 
     file_mapping_file = ctx.actions.declare_file(ctx.attr.name + "_apex_file_mapping.json")
@@ -844,11 +906,15 @@ _apex = rule(
     implementation = _apex_rule_impl,
     attrs = {
         # Attributes that configure the APEX container.
-        "manifest": attr.label(allow_single_file = [".json"]),
+        "manifest": attr.label(
+            allow_single_file = [".json"],
+            aspects = [license_aspect],
+            doc = "Path to the apex_manifest.json file.",
+        ),
         "android_manifest": attr.label(allow_single_file = [".xml"]),
         "package_name": attr.string(),
         "logging_parent": attr.string(),
-        "file_contexts": attr.label(allow_single_file = True, mandatory = True),
+        "file_contexts": attr.label(allow_single_file = True, mandatory = True, aspects = [license_aspect]),
         "canned_fs_config": attr.label(
             allow_single_file = True,
             doc = """Path to the canned fs config file for customizing file's
@@ -860,7 +926,7 @@ path_or_glob is a path or glob pattern for a file or set of files, uid/gid
 are numerial values of user ID and group ID, mode is octal value for the
 file mode, and cap is hexadecimal value for the capability.""",
         ),
-        "key": attr.label(providers = [ApexKeyInfo], mandatory = True),
+        "key": attr.label(providers = [ApexKeyInfo], mandatory = True, aspects = [license_aspect]),
         "certificate": attr.label(
             providers = [AndroidAppCertificateInfo],
             mandatory = True,
@@ -886,13 +952,13 @@ APEX is truly updatable. To be updatable, min_sdk_version should be set as well.
 
         # Attributes that contribute to the payload.
         "native_shared_libs_32": attr.label_list(
-            providers = [ApexCcInfo, ApexCcMkInfo, RuleLicensedDependenciesInfo],
+            providers = [ApexCcInfo, ApexCcMkInfo, AndroidLicenseInfo],
             aspects = [apex_cc_aspect] + STANDARD_PAYLOAD_ASPECTS,
             cfg = shared_lib_transition_32,
             doc = "The libs compiled for 32-bit",
         ),
         "native_shared_libs_64": attr.label_list(
-            providers = [ApexCcInfo, ApexCcMkInfo, RuleLicensedDependenciesInfo],
+            providers = [ApexCcInfo, ApexCcMkInfo, AndroidLicenseInfo],
             aspects = [apex_cc_aspect] + STANDARD_PAYLOAD_ASPECTS,
             cfg = shared_lib_transition_64,
             doc = "The libs compiled for 64-bit",
@@ -900,14 +966,14 @@ APEX is truly updatable. To be updatable, min_sdk_version should be set as well.
         "binaries": attr.label_list(
             providers = [
                 # The dependency must produce _all_ of the providers in _one_ of these lists.
-                [ShBinaryInfo, RuleLicensedDependenciesInfo],  # sh_binary
-                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo, ApexCcMkInfo, RuleLicensedDependenciesInfo],  # cc_binary (stripped)
+                [ShBinaryInfo, AndroidLicenseInfo],  # sh_binary
+                [StrippedCcBinaryInfo, CcInfo, ApexCcInfo, ApexCcMkInfo, AndroidLicenseInfo],  # cc_binary (stripped)
             ],
             cfg = apex_transition,
             aspects = [apex_cc_aspect] + STANDARD_PAYLOAD_ASPECTS,
         ),
         "prebuilts": attr.label_list(
-            providers = [PrebuiltFileInfo, RuleLicensedDependenciesInfo],
+            providers = [PrebuiltFileInfo, AndroidLicenseInfo],
             cfg = apex_transition,
             aspects = STANDARD_PAYLOAD_ASPECTS,
         ),
