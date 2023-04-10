@@ -157,6 +157,7 @@ def cc_library_shared(
     # the static-variant srcs are different than the shared-variant srcs.
     cc_library_static(
         name = shared_root_name,
+        soong_linking = False,
         hdrs = hdrs,
         srcs = srcs,
         srcs_c = srcs_c,
@@ -207,24 +208,13 @@ def cc_library_shared(
     # Below we define stub roots (which themselves have no srcs) in order to facilitate
     # this.
     imp_deps_stub = name + "_implementation_deps"
-    deps_stub = name + "_deps"
     native.cc_library(
         name = imp_deps_stub,
-        deps = (
-            implementation_deps +
-            implementation_whole_archive_deps +
-            stl_info.static_deps +
-            implementation_dynamic_deps +
+        deps = implementation_dynamic_deps +
             system_dynamic_deps +
             stl_info.shared_deps +
-            [sanitizer_deps_name]
-        ),
-        target_compatible_with = target_compatible_with,
-        tags = ["manual"],
-    )
-    native.cc_library(
-        name = deps_stub,
-        deps = deps + dynamic_deps,
+            dynamic_deps +
+            [sanitizer_deps_name],
         target_compatible_with = target_compatible_with,
         tags = ["manual"],
     )
@@ -244,7 +234,7 @@ def cc_library_shared(
         user_link_flags = linkopts + [soname_flag],
         dynamic_deps = shared_dynamic_deps,
         additional_linker_inputs = additional_linker_inputs,
-        deps = [shared_root_name, imp_deps_stub, deps_stub],
+        deps = [shared_root_name, imp_deps_stub],
         features = features,
         target_compatible_with = target_compatible_with,
         tags = ["manual"],

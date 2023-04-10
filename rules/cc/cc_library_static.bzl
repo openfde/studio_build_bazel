@@ -46,6 +46,7 @@ CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
 def cc_library_static(
         name,
+        soong_linking = True,
         deps = [],
         implementation_deps = [],
         dynamic_deps = [],
@@ -223,6 +224,7 @@ def cc_library_static(
     # Root target to handle combining of the providers of the language-specific targets.
     _cc_library_combiner(
         name = name,
+        soong_linking = soong_linking,
         roots = [cpp_name, c_name, asm_name],
         deps = whole_archive_deps + implementation_whole_archive_deps,
         additional_sanitizer_deps = (
@@ -410,9 +412,20 @@ def _cc_library_combiner_impl(ctx):
         old_owner_labels.append(dep.label)
         cc_infos.append(dep[CcInfo])
 
+    direct_owner_labels = []
+    if not ctx.attr.soong_linking:
+        for dep in ctx.attr.static_deps:
+            if dep.label in old_owner_labels:
+                continue
+            direct_owner_labels.append(dep.label)
+            cc_info = dep[CcInfo]
+            # do not propagate includes, hdrs, etc, already handled by roots
+            cc_infos.append(CcInfo(linking_context = cc_info.linking_context))
+
     combined_info = cc_common.merge_cc_infos(cc_infos = cc_infos)
 
     objects_to_link = []
+    extra_linker_inputs = []
 
     prebuilt_deps = []
 
@@ -426,11 +439,15 @@ def _cc_library_combiner_impl(ctx):
                 # This is a prebuilt library, we have to handle it separately
                 if not lib.objects and lib.static_library:
                     prebuilt_deps.append(lib.static_library)
+        elif not ctx.attr.soong_linking:
+            if old_linker_input.owner in direct_owner_labels:
+                extra_linker_inputs.append(old_linker_input)
         else:
             # Android macros don't handle transitive linker dependencies because
             # it's unsupported in legacy. We may want to change this going forward,
             # but for now it's good to validate that this invariant remains.
-            fail("cc_static_library %s given transitive linker dependency from %s" % (ctx.label, old_linker_input.owner))
+            fail("cc_static_library %s given transitive linker dependency from %s %s" % (ctx.label, old_linker_input.owner, old_owner_labels))
+            continue
 
     cc_toolchain = find_cpp_toolchain(ctx)
 
@@ -440,6 +457,7 @@ def _cc_library_combiner_impl(ctx):
         requested_features = ctx.features + ["archiver_flags"],
         unsupported_features = ctx.disabled_features + ["linker_flags"],
     )
+
 
     out_name = ctx.label.name
     if prebuilt_deps:
@@ -466,9 +484,13 @@ def _cc_library_combiner_impl(ctx):
                 objects = objects_to_link,
                 alwayslink = ctx.attr.alwayslink,
             ),
-        ]),
+        ],
+        ),
     )
-    linking_context = cc_common.create_linking_context(linker_inputs = depset(direct = [linker_input]))
+    linking_context = cc_common.create_linking_context(
+        linker_inputs = depset(direct = [linker_input], transitive=[depset(direct=extra_linker_inputs)],
+        ),
+    )
 
     providers = [
         DefaultInfo(files = depset(direct = [output_file]), data_runfiles = ctx.runfiles(files = [output_file])),
@@ -504,6 +526,10 @@ _cc_library_combiner = rule(
         "deps": attr.label_list(
             providers = [CcInfo],
             cfg = lto_deps_transition,
+        ),
+        "soong_linking": attr.bool(
+            doc = "Whether to link as Soong did, rather than Bazel defaults.",
+            default = True,
         ),
         "additional_sanitizer_deps": attr.label_list(
             providers = [CcInfo],
