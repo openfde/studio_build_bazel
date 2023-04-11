@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bff107_33ad252a",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-11T01:47:14Z",
+      "side": 1,
+      "message": "actually, apex_key use .avbpubkeys and .pems, and there are no apex-specific avbpubkeys in build/make/target/product/security, so this shouldn\u0027t fall back to the directory. The fallback should use the original local keys in each module directory.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/target/product/security/\n\nKeeping this as-is for now.",
+      "parentUuid": "d171589f_d8385901",
+      "revId": "992634ada38b46015992bbea7f428e42cef286e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac82fbe3_58635d02",
