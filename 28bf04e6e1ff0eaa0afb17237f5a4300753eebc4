@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000042518136",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2531259?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f41c5aa6_a618b734",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_shared.bzl",
+              "range": {
+                "startLine": 214,
+                "startChar": 0,
+                "endLine": 218,
+                "endChar": 0
+              },
+              "replacement": "               system_dynamic_deps +\n               stl_info.shared_deps +\n               dynamic_deps +\n               [sanitizer_deps_name],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1f52f29f_a53e959b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-04-11T13:34:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_shared.bzl` to format the file, or apply the suggested fix.",
+      "revId": "28bf04e6e1ff0eaa0afb17237f5a4300753eebc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000042518136",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2531259?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "501d0070_a99eafac",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 422,
+                "startChar": 0,
+                "endLine": 422,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 462,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 478,
+                "startChar": 0,
+                "endLine": 488,
+                "endChar": 0
+              },
+              "replacement": "        libraries \u003d depset(\n            direct \u003d [\n                cc_common.create_library_to_link(\n                    actions \u003d ctx.actions,\n                    feature_configuration \u003d feature_configuration,\n                    cc_toolchain \u003d cc_toolchain,\n                    static_library \u003d output_file,\n                    objects \u003d objects_to_link,\n                    alwayslink \u003d ctx.attr.alwayslink,\n                ),\n            ],\n"
+            },
+            {
+              "path": "rules/cc/cc_library_static.bzl",
+              "range": {
+                "startLine": 491,
+                "startChar": 0,
+                "endLine": 492,
+                "endChar": 0
+              },
+              "replacement": "        linker_inputs \u003d depset(\n            direct \u003d [linker_input],\n            transitive \u003d [depset(direct \u003d extra_linker_inputs)],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5e59e510_ccace5d1",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-04-11T13:34:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_static.bzl` to format the file, or apply the suggested fix.",
+      "revId": "28bf04e6e1ff0eaa0afb17237f5a4300753eebc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
