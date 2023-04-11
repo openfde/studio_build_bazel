@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bf81caf_adf7a077",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-11T22:41:17Z",
+      "side": 1,
+      "message": "After Colin convincing me to switch to a protobuf using a supported binary to write license metadata files, I am not a fan of going back to writing plain text outside of the protobuf mechanism.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6adc479a_16c7f385",
         "filename": "rules/license/license_aspect.bzl",
         "patchSetId": 12
