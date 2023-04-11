@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e612e7f8_6fc2f3b2",
+        "filename": "rules/cc/cc_prebuilt_library_shared_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-04-11T19:13:31Z",
+      "side": 1,
+      "message": "nit: none?",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "f481afca6ccf215e8b235837fa9984c4a8f0e558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
