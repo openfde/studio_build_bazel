@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe96ca3_7b6b3f31",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1887575
+      },
+      "writtenOn": "2023-04-11T18:59:28Z",
+      "side": 1,
+      "message": "I now leverage `get_output_and_package_dir_based_path` in the tests to add the appropriate execution path prefix, and thus can use `get_include_paths` here.",
+      "parentUuid": "6180592c_4db916d8",
+      "range": {
+        "startLine": 417,
+        "startChar": 36,
+        "endLine": 417,
+        "endChar": 62
+      },
+      "revId": "6bbadb4aed0b94f3e72e602c76ae88329621dc63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b1daf94_9f288c52",
