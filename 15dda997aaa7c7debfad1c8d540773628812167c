@@ -33,6 +33,23 @@
       "message": "ag/22575016 is required to be submitted so the certs\u0027 packages can be looked up.",
       "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0d709f_b0dd7653",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T16:55:20Z",
+      "side": 1,
+      "message": "Because it\u0027s now possible for there to be two certificates with the same name but in different directories, could you check for that here and fail with an error if duplicates were found?",
+      "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
