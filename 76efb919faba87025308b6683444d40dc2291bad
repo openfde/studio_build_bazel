@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87e6653_cdd5bf60",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T21:55:18Z",
+      "side": 1,
+      "message": "nit: use skylib\u0027s `paths.join` for this and the ones below",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a1d6ac_66289f3e",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T21:55:18Z",
+      "side": 1,
+      "message": "Nit: I think this would be clearer if you inlined it into the `ctx.actions.run` as `transitive_meta_lic_files + transitive_license_texts`",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13acb80b_6acf0a88",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T21:55:18Z",
+      "side": 1,
+      "message": "nit: for all of these, and I think we should change this across more of our code too, use `args.add(\"-title\", ctx.label.name)` instead of add_all with a list. This should be more performant by avoiding the list.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a62485_247762ad",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T21:55:18Z",
+      "side": 1,
+      "message": "I think this should be a depset of file objects, instead of a depset of strings.\n\nCurrently, you have an action in the apex _collect_files_for_installed_path that writes out these strings to files, but you could instead make the actions to write out the files as part of the aspect. And if you do it in the aspect, you can make it more memory-efficient by composing the file at execution time instead of analysis time, and not materializing depsets to lists.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adc479a_16c7f385",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-11T21:55:18Z",
+      "side": 1,
+      "message": "This could use `getattr(rule.attr, \u0027applicable_licenses\u0027, [])`, and then you could remove the if statement checking for applicable_licenses in the main aspect impl function.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
