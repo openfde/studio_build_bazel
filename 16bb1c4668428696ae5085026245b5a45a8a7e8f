@@ -16,6 +16,29 @@
       "message": "Tests WIP.",
       "revId": "16bb1c4668428696ae5085026245b5a45a8a7e8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7f1b25_01a520c3",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-11T20:10:16Z",
+      "side": 1,
+      "message": "Note that it\u0027s also possible to make this propagate a file (i.e. create an action here) that represents the .meta_lic for this target, but given that we need to append the installed entry into this file again at the APEX level, I chose to keep meta_lic info in memory here, and use a single action at the APEX later to materialize the file.\n\nThat essentially halves the number of actions to create .meta_lic inputs to htmlnotice.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "16bb1c4668428696ae5085026245b5a45a8a7e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
