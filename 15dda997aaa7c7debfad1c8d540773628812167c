@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e0a657_547c88aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-11T14:47:05Z",
+      "side": 1,
+      "message": "Please see Patchset 2+ for the fix-forward. \n\nThe root cause of the breakage was due to an internal product setting DefaultAppCertificate to a directory that doesn\u0027t actually contain the certificates that are used for overriding. \n\nThe current proposed fix is to read the module names of those certificates, get their corresponding android_certificate_directory filegroups, and use those filegroups when overriding is needed in the android_app_certificate rule.",
+      "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
