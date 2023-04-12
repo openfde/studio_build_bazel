@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36f5097_15198df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-04-12T14:55:52Z",
+      "side": 1,
+      "message": "if one runs `incremental_build.sh -b mixed_prod soong ...`\ndoes that properly show the events for soong rows in the metrcis.csv and summary.csv files?",
+      "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
