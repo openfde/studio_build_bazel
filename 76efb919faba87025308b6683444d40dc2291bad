@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc3d6a6f_91db666b",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-12T02:41:22Z",
+      "side": 1,
+      "message": "Where are the dependencies and dependency annotations?",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bf81caf_adf7a077",
         "filename": "rules/license/license_aspect.bzl",
         "patchSetId": 12
@@ -99,6 +116,23 @@
       "writtenOn": "2023-04-11T21:55:18Z",
       "side": 1,
       "message": "This could use `getattr(rule.attr, \u0027applicable_licenses\u0027, [])`, and then you could remove the if statement checking for applicable_licenses in the main aspect impl function.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec44d52c_c5318440",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-12T02:41:22Z",
+      "side": 1,
+      "message": "At some point, the license kinds have to be largely replaced with the licenseclassifier as the source for license conditions. I don\u0027t know exactly where the licenseclassifier was integrated into blaze or how that maps to bazel.\n\nBut, but writing conditions here, I believe you may be committing yourself to calling the licenseclassifier here.",
       "revId": "76efb919faba87025308b6683444d40dc2291bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
