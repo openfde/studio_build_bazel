@@ -33,6 +33,42 @@
       "message": "How did you test this?\n\n1. In your Test line, did you verify the metrics files were still present at their expected location?\n2. Did you try running this with --logs-dir, which is what the CI config uses?",
       "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c94d043_641c4faa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-12T21:06:38Z",
+      "side": 1,
+      "message": "Tested using \n```\n$ build/bazel/scripts/incremental_build/incremental_build.sh -b \u0027mixed_prod\u0027 -l \u0027../../../../../../../../../../../../../../../../a/timing\u0027 --ignore-repo-diff --cujs \u0027clean\u0027 -- nothing\n```\n1. Yes, I checked and the metrics were both existent in the output directory and the log directory I selected.\n2.\nYes and it works.",
+      "parentUuid": "1f4a4a5e_66aeafca",
+      "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f76b851_3b46b300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-12T21:06:38Z",
+      "side": 1,
+      "message": "Tested using \n```\n$ build/bazel/scripts/incremental_build/incremental_build.sh -b \u0027mixed_prod\u0027 -l \u0027../../../../../../../../../../../../../../../../a/timing\u0027 --ignore-repo-diff --cujs \u0027clean\u0027 -- nothing\n```\nAnd\n```\n$ build/bazel/scripts/incremental_build/incremental_build.sh -b \u0027soong_only\u0027 -l \u0027../../../../../../../../../../../../../../../../a/timing\u0027 --ignore-repo-diff --cujs \u0027clean\u0027 -- nothing\n```\n\nThe prod mode will not leave behind bp2build metrics file that would be irrelevant for the soong mode build",
+      "parentUuid": "b36f5097_15198df7",
+      "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
