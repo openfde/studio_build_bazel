@@ -16,6 +16,23 @@
       "message": "if one runs `incremental_build.sh -b mixed_prod soong ...`\ndoes that properly show the events for soong rows in the metrcis.csv and summary.csv files?",
       "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4a4a5e_66aeafca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-12T14:58:16Z",
+      "side": 1,
+      "message": "How did you test this?\n\n1. In your Test line, did you verify the metrics files were still present at their expected location?\n2. Did you try running this with --logs-dir, which is what the CI config uses?",
+      "revId": "42d03d0e426a2f7194f2c350145b164d51cdb4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
