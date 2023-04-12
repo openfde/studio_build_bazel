@@ -29,7 +29,7 @@ def _check_versions_with_info(versions_with_info):
         for dep in version_with_info.get("deps", []):
             parts = dep.split("-V")
             if len(parts) < 2 or not parts[-1].isdigit():
-                fail("deps in versions_with_info must specify its version, but", dep)
+                fail("deps in versions_with_info must specify its version, but {}. To import an unstable aidl_interface, use deps attribute".format(dep))
 
     versions = []
 
@@ -106,7 +106,7 @@ def aidl_interface(
         unstable = False,
         tags = [],
         # TODO(b/261208761): Support frozen attr
-        frozen = False,
+        frozen = None,
         **kwargs):
     """aidl_interface creates a versioned aidl_libraries and language-specific *_aidl_libraries
 
