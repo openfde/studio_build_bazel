@@ -22,6 +22,30 @@
       },
       "revId": "782ac1b54fe43eee5d842054e544705bdafa5f00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29c8eec7_d255c0fe",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T15:57:53Z",
+      "side": 1,
+      "message": "Moved to its own script, but I don\u0027t think it can be an analysis test because of the need to enumerate all providers, which I think can only be done with cquery\u0027s \"providers\" function",
+      "parentUuid": "9060f987_0bc40aed",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "782ac1b54fe43eee5d842054e544705bdafa5f00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
