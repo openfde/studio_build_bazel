@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9b667e_cd0f78c0",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-12T21:52:57Z",
+      "side": 1,
+      "message": "please update the internal bp2build.sh if necessary for any testing we want to make sure happens in internal as well.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1422b0f_acad1552",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-12T21:52:57Z",
+      "side": 1,
+      "message": "again, perhaps jin can weigh in on the license targets / if needed for prebuilts.",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf440095_48b6cc0a",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-12T21:52:57Z",
+      "side": 1,
+      "message": "copyright header please",
+      "range": {
+        "startLine": 1,
+        "startChar": 87,
+        "endLine": 1,
+        "endChar": 88
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fdba7e_78d83a9a",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-12T21:52:57Z",
+      "side": 1,
+      "message": "@jingwen@google.com is there anything we need to do to handle licensing for this prebuilt (e.g. I think there is a license module type)",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183f0a3a_44b97344",
+        "filename": "examples/java/com/bazel/example_lib/SomeKotlin.kt",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-12T21:52:57Z",
+      "side": 1,
+      "message": "does this need copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
