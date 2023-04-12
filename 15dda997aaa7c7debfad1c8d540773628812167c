@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d10925b_52beb68c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-12T06:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe22aa2f_c2809fbd",
+      "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b0d709f_b0dd7653",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-11T16:55:20Z",
       "side": 1,
       "message": "Because it\u0027s now possible for there to be two certificates with the same name but in different directories, could you check for that here and fail with an error if duplicates were found?",
+      "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba3f152_9639ab90",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-12T06:50:19Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll do this in a follow up, if this change sticks..",
+      "parentUuid": "1b0d709f_b0dd7653",
       "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
