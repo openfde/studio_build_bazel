@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac426b4_d70176ba",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 13
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T22:12:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd9b667e_cd0f78c0",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1422b0f_acad1552",
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83454182_e2c20ec6",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf440095_48b6cc0a",
+      "range": {
+        "startLine": 1,
+        "startChar": 87,
+        "endLine": 1,
+        "endChar": 88
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30fdba7e_78d83a9a",
@@ -106,6 +154,30 @@
       "writtenOn": "2023-04-12T21:52:57Z",
       "side": 1,
       "message": "does this need copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 18,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a14ae8_06ae3bfe",
+        "filename": "examples/java/com/bazel/example_lib/SomeKotlin.kt",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T22:12:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "183f0a3a_44b97344",
       "range": {
         "startLine": 1,
         "startChar": 18,
