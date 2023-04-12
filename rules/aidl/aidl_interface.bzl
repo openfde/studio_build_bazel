@@ -29,7 +29,7 @@ def _check_versions_with_info(versions_with_info):
         for dep in version_with_info.get("deps", []):
             parts = dep.split("-V")
             if len(parts) < 2 or not parts[-1].isdigit():
-                fail("deps in versions_with_info must specify its version, but", dep)
+                fail("deps in versions_with_info must specify its version, but {}. To import an unstable aidl_interface, use deps attribute".format(dep))
 
     versions = []
 
@@ -106,7 +106,7 @@ def aidl_interface(
         unstable = False,
         tags = [],
         # TODO(b/261208761): Support frozen attr
-        frozen = False,
+        frozen = None,
         **kwargs):
     """aidl_interface creates a versioned aidl_libraries and language-specific *_aidl_libraries
 
@@ -137,9 +137,12 @@ def aidl_interface(
     if len(versions_with_info) == 0:
         if frozen == True:
             fail("frozen cannot be set without versions_with_info attr being set")
-    elif unstable == True:
-        # https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface.go;l=872;drc=5390d9a42f5e4f99ccb3a84068f554d948cb62b9
-        fail("cannot have versions for unstable interface")
+    else:
+        if unstable == True:
+            # https://cs.android.com/android/platform/superproject/+/master:system/tools/aidl/build/aidl_interface.go;l=872;drc=5390d9a42f5e4f99ccb3a84068f554d948cb62b9
+            fail("cannot have versions for unstable interface")
+        if frozen == None:
+            fail("frozen must be explicitly True or False when there is at least one version defined in versions_with_info")
 
     aidl_flags = ["--structured"]
     if flags != None:
