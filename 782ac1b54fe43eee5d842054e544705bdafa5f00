@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9060f987_0bc40aed",
+        "filename": "ci/bp2build.sh",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-12T05:54:29Z",
+      "side": 1,
+      "message": "Move this to its own script and source it here?\n\nAlso, could this be an analysis test instead?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "782ac1b54fe43eee5d842054e544705bdafa5f00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
