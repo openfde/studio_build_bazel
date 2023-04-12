@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "760e44f9_c49d9f5e",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ac1a95_7824ad26",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84677c8f_1fc9a600",
@@ -66,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cae93fd1_06cf150b",
+        "filename": "rules/android/android_library.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Done. There\u0027s still a chance we might be missing some, if they\u0027re only output under some conditions that the examples used to generate the list don\u0027t exercise, but I\u0027ve added a warning and a test that will run as part of bp2build CI",
+      "parentUuid": "84677c8f_1fc9a600",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7ff998a6_d65c3bfb",
         "filename": "rules/android/rules.bzl",
         "patchSetId": 10
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-06T18:00:28Z",
       "side": 1,
       "message": "no need to change anything now, but we should restructure this to have one file per type to avoid the problem of widely loaded .bzl files which can cause unnecessary performance regressions when they change.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9f65c8_f7f92e6d",
+        "filename": "rules/android/rules.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Filed a bug (b/277800767)",
+      "parentUuid": "7ff998a6_d65c3bfb",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -112,6 +184,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb6f8520_f34a32c4",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e84c535_d8120968",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8cd75a35_f8b6f72e",
         "filename": "rules/java/import.bzl",
         "patchSetId": 10
@@ -123,6 +219,30 @@
       "writtenOn": "2023-04-06T18:00:28Z",
       "side": 1,
       "message": "nit, optional for readability: should the order be swapped between these two?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8751a5ce_bfc91704",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd75a35_f8b6f72e",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f02db9_448b2601",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Added ProguardSpecProvider + OutputGroupInfo, and a test to ensure they stay in sync",
+      "parentUuid": "71bf3379_c1d81f10",
+      "range": {
+        "startLine": 50,
+        "startChar": 69,
+        "endLine": 50,
+        "endChar": 70
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4f414e_4453674c",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "578ff0d3_7e2af60e",
+        "filename": "rules/java/import.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "It must be one of \"deps\", \"exports\", \"runtime_deps\", \"runtime\" for the [DexArchiveAspect](https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/rules/android/DexArchiveAspect.java;l\u003d119-134;drc\u003df7829f855bc31aaf0c0fcef55ef56adec84daa9e) to propagate. Maybe exports is more appropriate actually. I\u0027m changing it and adding a comment (moved to sdk_transition.bzl).",
+      "parentUuid": "7e4f414e_4453674c",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0400c394_8b60f335",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-04-06T18:00:28Z",
       "side": 1,
       "message": "why do we want the upstream java_library rather than the one with the transition here, I would expect us to need transitions here as well?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "d081774ab74112db11743413ea194e642147b9d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b6cf62_219b1dbb",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-12T02:35:06Z",
+      "side": 1,
+      "message": "Discussed offline. Replaced with the wrapper, with a default sdk_version of core_current if not provided",
+      "parentUuid": "0400c394_8b60f335",
       "range": {
         "startLine": 16,
         "startChar": 0,
