@@ -15,6 +15,7 @@
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("@soong_injection//android:constants.bzl", android_constants = "constants")
 load("@soong_injection//api_levels:platform_versions.bzl", "platform_versions")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/rules:common.bzl", "strip_bp2build_label_suffix")
 load("//build/bazel/rules/common:api.bzl", "api")
 
@@ -63,6 +64,33 @@ CcSanitizerLibraryInfo = provider(
                                  "the current target. False otherwise"),
     },
 )
+
+package_name_attr = attr.string(
+    mandatory = True,
+    doc = "Just the path to the target package. Used by transitions.",
+)
+
+def get_applicable_cfi_feature():
+    path = native.package_name()
+    if (
+        not product_vars.get("EnableCFI", False) or
+        path_in_list(path, product_vars.get("CFIExcludePaths", []))
+    ):
+        return select({
+            "//conditions:default": ["-android_cfi"],
+        })
+    elif path_in_list(path, product_vars.get("CFIIncludePaths", [])):
+        return select({
+            "//build/bazel/platforms/os:android": ["android_cfi"],
+            "//conditions:default": [],
+        })
+    return None
+
+def path_in_list(path, list):
+    for value in list:
+        if path.startswith(value):
+            return True
+    return False
 
 # Must be called from within a rule (not a macro) so that the features select
 # has been resolved.

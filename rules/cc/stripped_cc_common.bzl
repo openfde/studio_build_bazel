@@ -14,12 +14,12 @@
 
 """A macro to handle shared library stripping."""
 
-load(":cc_library_common.bzl", "CcAndroidMkInfo")
+load(":cc_library_common.bzl", "CcAndroidMkInfo", "package_name_attr")
 load(":clang_tidy.bzl", "collect_deps_clang_tidy_info")
+load(":composed_transitions.bzl", "lto_and_sanitizer_deps_transition")
 load(
-    ":lto_transitions.bzl",
-    "drop_lto_transition",
-    "lto_deps_transition",
+    ":composed_transitions.bzl",
+    "drop_lto_and_sanitizer_transition",
 )
 
 CcUnstrippedInfo = provider(
@@ -215,7 +215,7 @@ _rule_attrs = dict(
         mandatory = True,
         allow_single_file = True,
         providers = [CcInfo],
-        cfg = lto_deps_transition,
+        cfg = lto_and_sanitizer_deps_transition,
     ),
     runtime_deps = attr.label_list(
         providers = [CcInfo],
@@ -228,8 +228,12 @@ _rule_attrs = dict(
     unstripped = attr.label(
         mandatory = True,
         allow_single_file = True,
-        cfg = lto_deps_transition,
+        cfg = lto_and_sanitizer_deps_transition,
         doc = "Unstripped binary to be returned by ",
+    ),
+    package_name = package_name_attr,
+    _platform_utils = attr.label(
+        default = "//build/bazel/platforms:platform_utils",
     ),
     _allowlist_function_transition = attr.label(
         default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
@@ -238,7 +242,7 @@ _rule_attrs = dict(
 
 stripped_binary = rule(
     implementation = _stripped_binary_impl,
-    cfg = drop_lto_transition,
+    cfg = drop_lto_and_sanitizer_transition,
     attrs = _rule_attrs,
     executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
@@ -246,7 +250,7 @@ stripped_binary = rule(
 
 stripped_test = rule(
     implementation = _stripped_binary_impl,
-    cfg = drop_lto_transition,
+    cfg = drop_lto_and_sanitizer_transition,
     attrs = _rule_attrs,
     test = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
