@@ -15,6 +15,7 @@
 load(
     ":cc_library_common.bzl",
     "add_lists_defaulting_to_none",
+    "get_applicable_cfi_feature",
     "parse_sdk_version",
     "sanitizer_deps",
     "system_dynamic_deps_defaults",
@@ -84,6 +85,11 @@ def cc_binary(
 
     if min_sdk_version:
         toolchain_features += parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+
+    cfi_feature = get_applicable_cfi_feature()
+    if cfi_feature != None:
+        toolchain_features.append(cfi_feature)
+
     toolchain_features += features
 
     system_dynamic_deps = []
@@ -205,7 +211,9 @@ def cc_binary(
         target_compatible_with = target_compatible_with,
         tags = tags,
         unstripped = unstripped_name,
+        features = toolchain_features,
         testonly = generate_cc_test,
         androidmk_deps = [root_name],
+        package_name = native.package_name(),
         **strip
     )
