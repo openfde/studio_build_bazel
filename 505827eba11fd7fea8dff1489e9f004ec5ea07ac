@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34dee82c_b8fd73f4",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-13T07:34:29Z",
+      "side": 1,
+      "message": "yes, good catch, please add `package(default_applicable_licenses \u003d [\"//build/soong/licenses:Android-Apache-2.0\"])`.",
+      "parentUuid": "e1422b0f_acad1552",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf440095_48b6cc0a",
         "filename": "examples/java/com/bazel/BUILD.bazel",
         "patchSetId": 13
@@ -131,6 +155,30 @@
       "writtenOn": "2023-04-12T21:52:57Z",
       "side": 1,
       "message": "@jingwen@google.com is there anything we need to do to handle licensing for this prebuilt (e.g. I think there is a license module type)",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1425a8_d7fc006b",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-13T07:34:29Z",
+      "side": 1,
+      "message": "see other comment.",
+      "parentUuid": "30fdba7e_78d83a9a",
       "range": {
         "startLine": 26,
         "startChar": 13,
