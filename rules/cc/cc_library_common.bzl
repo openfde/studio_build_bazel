@@ -64,6 +64,17 @@ CcSanitizerLibraryInfo = provider(
     },
 )
 
+package_name_attr = attr.string(
+    mandatory = True,
+    doc = "Just the path to the target package. Used by transitions.",
+)
+
+def path_in_list(path, list):
+    for value in list:
+        if path.startswith(value):
+            return True
+    return False
+
 # Must be called from within a rule (not a macro) so that the features select
 # has been resolved.
 def get_sanitizer_lib_info(features, deps):
