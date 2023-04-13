@@ -18,11 +18,14 @@ load(
     ":cc_library_common.bzl",
     "CcAndroidMkInfo",
     "add_lists_defaulting_to_none",
+    "get_applicable_cfi_feature",
+    "package_name_attr",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
 )
 load(":cc_library_static.bzl", "cc_library_static")
 load(":clang_tidy.bzl", "collect_deps_clang_tidy_info")
+load(":composed_transitions.bzl", "lto_and_sanitizer_deps_transition")
 load(
     ":composed_transitions.bzl",
     "lto_and_fdo_profile_incoming_transition",
@@ -32,7 +35,6 @@ load(
     "FDO_PROFILE_ATTR_KEY",
 )
 load(":generate_toc.bzl", "CcTocInfo", "generate_toc")
-load(":lto_transitions.bzl", "lto_deps_transition")
 load(":stl.bzl", "stl_info_from_attr")
 load(":stripped_cc_common.bzl", "CcUnstrippedInfo", "stripped_shared_library")
 load(":versioned_cc_common.bzl", "versioned_shared_library")
@@ -149,6 +151,10 @@ def cc_library_shared(
             "//build/bazel/rules/cc:android_coverage_lib_flag": ["//system/extras/toolchain-extras:libprofile-clang-extras"],
             "//conditions:default": [],
         })
+
+    cfi_feature = get_applicable_cfi_feature()
+    if cfi_feature != None:
+        features = features + cfi_feature
 
     # The static library at the root of the shared library.
     # This may be distinct from the static version of the library if e.g.
@@ -302,6 +308,7 @@ def cc_library_shared(
         runtime_deps = runtime_deps,
         abi_dump = abi_dump_name,
         fdo_profile = fdo_profile,
+        package_name = native.package_name(),
         tags = tags,
     )
 
@@ -436,18 +443,18 @@ _cc_library_shared_proxy = rule(
         "shared": attr.label(
             mandatory = True,
             providers = [CcSharedLibraryInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "shared_debuginfo": attr.label(
             mandatory = True,
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         # "deps" should be a single element: the root target of the shared library.
         # See _cc_library_shared_proxy_impl comment for explanation.
         "deps": attr.label_list(
             mandatory = True,
             providers = [CcInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "output_file": attr.output(mandatory = True),
         "has_stubs": attr.bool(default = False),
@@ -456,6 +463,10 @@ _cc_library_shared_proxy = rule(
             doc = "Deps that should be installed along with this target. Read by the apex cc aspect.",
         ),
         "abi_dump": attr.label(providers = [AbiDiffInfo]),
+        "package_name": package_name_attr,
+        "_platform_utils": attr.label(
+            default = "//build/bazel/platforms:platform_utils",
+        ),
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
         ),
