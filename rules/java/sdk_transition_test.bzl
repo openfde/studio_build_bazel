@@ -12,9 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load(":sdk_transition.bzl", "sdk_transition")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load(":sdk_transition.bzl", "sdk_transition")
 
 SdkConfig = provider(
     "Info about the config settings of the leaf dependency (in a linear dependency chain only)",
@@ -103,8 +103,8 @@ sdk_transition_host_test = analysistest.make(
         "expected_host_java_version": attr.string(),
     },
     config_settings = {
-        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64",
-        "//command_line_option:host_platform": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64",
+        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_glibc_x86_64",
+        "//command_line_option:host_platform": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_glibc_x86_64",
     },
 )
 
@@ -117,7 +117,7 @@ sdk_transition_device_test = analysistest.make(
     },
     config_settings = {
         "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing",
-        "//command_line_option:host_platform": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64",
+        "//command_line_option:host_platform": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_glibc_x86_64",
     },
 )
 
