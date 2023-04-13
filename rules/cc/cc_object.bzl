@@ -21,7 +21,7 @@ load(
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
 )
-load(":lto_transitions.bzl", "lto_deps_transition")
+load(":composed_transitions.bzl", "lto_and_sanitizer_deps_transition")
 load(":stl.bzl", "stl_info_from_attr")
 
 # "cc_object" module copts, taken from build/soong/cc/object.go
@@ -191,7 +191,7 @@ _cc_object = rule(
         "linkopts": attr.string_list(),
         "objs": attr.label_list(
             providers = [CcInfo, CcObjectInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "includes_deps": attr.label_list(providers = [CcInfo]),
         "linker_script": attr.label(allow_single_file = True),

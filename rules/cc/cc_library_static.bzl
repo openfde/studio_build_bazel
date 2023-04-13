@@ -32,7 +32,7 @@ load(
     "system_dynamic_deps_defaults",
 )
 load(":clang_tidy.bzl", "ClangTidyInfo", "clang_tidy_for_dir", "generate_clang_tidy_actions")
-load(":lto_transitions.bzl", "lto_deps_transition")
+load(":composed_transitions.bzl", "lto_and_sanitizer_deps_transition")
 load(":stl.bzl", "stl_info_from_attr")
 
 _ALLOWED_MANUAL_INTERFACE_PATHS = [
@@ -125,7 +125,7 @@ def cc_library_static(
 
     for path in _ALLOWED_MANUAL_INTERFACE_PATHS:
         if native.package_name().startswith(path):
-            toolchain_features += ["do_not_check_manual_binder_interfaces"]
+            toolchain_features.append("do_not_check_manual_binder_interfaces")
             break
 
     if min_sdk_version:
@@ -499,15 +499,15 @@ _cc_library_combiner = rule(
     attrs = {
         "roots": attr.label_list(
             providers = [CcInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "deps": attr.label_list(
             providers = [CcInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "additional_sanitizer_deps": attr.label_list(
             providers = [CcInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
             doc = "Deps used only to check for sanitizer enablement",
         ),
         "runtime_deps": attr.label_list(
@@ -540,7 +540,7 @@ _cc_library_combiner = rule(
         ),
         "exports": attr.label(
             providers = [CcInfo],
-            cfg = lto_deps_transition,
+            cfg = lto_and_sanitizer_deps_transition,
         ),
         "_cc_toolchain": attr.label(
             default = Label("@local_config_cc//:toolchain"),
@@ -563,7 +563,7 @@ _cc_library_combiner = rule(
         "copts_cpp": attr.string_list(),
         "copts_c": attr.string_list(),
         "hdrs": attr.label_list(allow_files = True),
-        "includes": attr.label_list(cfg = lto_deps_transition),
+        "includes": attr.label_list(cfg = lto_and_sanitizer_deps_transition),
         "tidy_checks": attr.string_list(),
         "tidy_checks_as_errors": attr.string_list(),
         "tidy_flags": attr.string_list(),
