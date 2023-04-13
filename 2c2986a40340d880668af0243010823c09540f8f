@@ -16,6 +16,24 @@
       "message": "Optional: consider using `os.walk` instead of a recursive function.",
       "revId": "2c2986a40340d880668af0243010823c09540f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d204b4fb_de3926da",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-04-13T18:34:25Z",
+      "side": 1,
+      "message": "I think os.walk doesn\u0027t have a way of conditionally skipping walking a directory.\nBut now looking back I could simply skip all symlinks anyways.",
+      "parentUuid": "291be926_738955a7",
+      "revId": "2c2986a40340d880668af0243010823c09540f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
