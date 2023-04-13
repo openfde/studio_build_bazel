@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbd115f_597c5cf3",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-13T14:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34dee82c_b8fd73f4",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf440095_48b6cc0a",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "see other comment.",
       "parentUuid": "30fdba7e_78d83a9a",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "505827eba11fd7fea8dff1489e9f004ec5ea07ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7872fa41_a217df36",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-13T14:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1425a8_d7fc006b",
       "range": {
         "startLine": 26,
         "startChar": 13,
