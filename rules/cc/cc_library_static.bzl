@@ -28,6 +28,7 @@ load(
     "get_non_header_srcs",
     "get_sanitizer_lib_info",
     "is_external_directory",
+    "package_name_attr",
     "parse_sdk_version",
     "system_dynamic_deps_defaults",
 )
@@ -242,6 +243,7 @@ def cc_library_static(
         exports = exports_name,
         tags = tags,
         features = toolchain_features,
+        package_name = native.package_name(),
 
         # clang-tidy attributes
         tidy = tidy,
@@ -593,6 +595,7 @@ _cc_library_combiner = rule(
             symbols in these object files are being searched by the linker.""",
             default = False,
         ),
+        "package_name": package_name_attr,
 
         # Clang-tidy attributes
         "tidy": attr.string(values = ["", "local", "never"]),
@@ -651,6 +654,9 @@ _cc_library_combiner = rule(
         ),
         "_product_variables": attr.label(
             default = "//build/bazel/product_config:product_vars",
+        ),
+        "_platform_utils": attr.label(
+            default = "//build/bazel/platforms:platform_utils",
         ),
     },
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
