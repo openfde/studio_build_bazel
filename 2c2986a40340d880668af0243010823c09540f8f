@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291be926_738955a7",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-13T17:59:03Z",
+      "side": 1,
+      "message": "Optional: consider using `os.walk` instead of a recursive function.",
+      "revId": "2c2986a40340d880668af0243010823c09540f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
