@@ -124,7 +124,7 @@ action_flags_present_only_for_mnemonic_aosp_arm64_test = action_flags_present_on
 })
 
 action_flags_present_only_for_mnemonic_aosp_arm64_host_test = action_flags_present_only_for_mnemonic_test_with_config_settings({
-    "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64",
+    "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_glibc_x86_64",
 })
 
 # Checks that a given set of flags are NOT present in a given set of actions.
@@ -176,5 +176,5 @@ action_flags_absent_for_mnemonic_aosp_arm64_test = action_flags_absent_for_mnemo
 })
 
 action_flags_absent_for_mnemonic_aosp_arm64_host_test = action_flags_absent_for_mnemonic_test_with_config_settings({
-    "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_x86_64",
+    "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_linux_glibc_x86_64",
 })
