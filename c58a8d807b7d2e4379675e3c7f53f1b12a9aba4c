@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ec5707_07f70263",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T09:14:03Z",
+      "side": 1,
+      "message": "Mind adding comments on why this variable is singled out?",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 54
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb092b18_b2b762f7",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T09:14:03Z",
+      "side": 1,
+      "message": "can this visibility be minimized?",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc01653_5c072e54",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T09:14:03Z",
+      "side": 1,
+      "message": "This could be moved to line 42, or did you mean to return this on line 35?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 112
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e9bc8a_dcf9cb09",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T09:14:03Z",
+      "side": 1,
+      "message": "I\u0027ve read this several times over and still don\u0027t get it :( and I suspect that it\u0027s going to be difficult to maintain down the road. \n\nCould you help to sketch out, roughly, what this CL would look like if we do have platform-settable build settings? I think that will help inform the blaze configurability team on the necessity of the feature as well.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
