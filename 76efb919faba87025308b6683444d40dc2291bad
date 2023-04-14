@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86a90fa_371a074f",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87e6653_cdd5bf60",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5a1d6ac_66289f3e",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb7b656_bb0e9c67",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a1d6ac_66289f3e",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13acb80b_6acf0a88",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-11T21:55:18Z",
       "side": 1,
       "message": "nit: for all of these, and I think we should change this across more of our code too, use `args.add(\"-title\", ctx.label.name)` instead of add_all with a list. This should be more performant by avoiding the list.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8315f0b6_d206c766",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13acb80b_6acf0a88",
       "revId": "76efb919faba87025308b6683444d40dc2291bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6753101b_ed8b6f68",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "Yeah also see https://android-review.git.corp.google.com/c/platform/build/bazel/+/2525593/comment/ad7f1b25_01a520c3/ - I\u0027m going back on forth about this, but leaning towards flattening the depsets and generating one gigantic meta_lic file towards the top, and updating htmlnotice to work with that. \n\n Given that this will either blow up the action graph (number of write_file actions) or cquery graph (especially in mixed builds), I need to think about this a bit more.",
+      "parentUuid": "77a62485_247762ad",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc3d6a6f_91db666b",
         "filename": "rules/license/license_aspect.bzl",
         "patchSetId": 12
@@ -82,6 +154,24 @@
       "writtenOn": "2023-04-12T02:41:22Z",
       "side": 1,
       "message": "Where are the dependencies and dependency annotations?",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948a9b3c_e2a27fb5",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "TODO. Leaving unresolved.",
+      "parentUuid": "cc3d6a6f_91db666b",
       "revId": "76efb919faba87025308b6683444d40dc2291bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc653ed8_78fddf60",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "While there\u0027s no direct typed Starlark code, there\u0027s `proto.encode_text(struct)`, which is better than writing plain text. Updated, looks cleaner.",
+      "parentUuid": "6bf81caf_adf7a077",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6adc479a_16c7f385",
@@ -120,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9833b3ee_4b538d42",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "I do want the function to return early up the graph if there\u0027s no applicable licenses, though, so it shouldn\u0027t have to reach this `_create_meta_lics` stage.\n\nChanged the early return to use `getattr`.",
+      "parentUuid": "6adc479a_16c7f385",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec44d52c_c5318440",
@@ -133,6 +259,24 @@
       "writtenOn": "2023-04-12T02:41:22Z",
       "side": 1,
       "message": "At some point, the license kinds have to be largely replaced with the licenseclassifier as the source for license conditions. I don\u0027t know exactly where the licenseclassifier was integrated into blaze or how that maps to bazel.\n\nBut, but writing conditions here, I believe you may be committing yourself to calling the licenseclassifier here.",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58e69ff_7e7f8d20",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T10:41:09Z",
+      "side": 1,
+      "message": "I think that\u0027s fine when we have to do that. Calling actions with a tool is straightforward in an aspect.",
+      "parentUuid": "ec44d52c_c5318440",
       "revId": "76efb919faba87025308b6683444d40dc2291bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
