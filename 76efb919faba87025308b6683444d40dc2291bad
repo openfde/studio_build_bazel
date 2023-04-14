@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b21c009_8691b0be",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-14T15:00:21Z",
+      "side": 1,
+      "message": "As currently implemented, one large meta_lic file doesn\u0027t work. The dependencies and their annotations are important.\n\nLet\u0027s meet next week when Tyler is back to discuss what you are trying to do and whether this approach achieves that in a way compliance will sign off on.\n\nWhen I first mentioned the `$(DIST_DIR)/licensetexts/`, I was told the build script for bazel would just build the license text using aspects without going through Make. This is a major departure from that, and I am not sure it will work.",
+      "parentUuid": "6753101b_ed8b6f68",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc3d6a6f_91db666b",
         "filename": "rules/license/license_aspect.bzl",
         "patchSetId": 12
@@ -213,6 +231,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2423c593_e00c0c7e",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-14T15:00:21Z",
+      "side": 1,
+      "message": "That\u0027s an incremental improvement, but not as good as calling the supported binary to write the license metadata.",
+      "parentUuid": "bc653ed8_78fddf60",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6adc479a_16c7f385",
         "filename": "rules/license/license_aspect.bzl",
         "patchSetId": 12
@@ -277,6 +313,24 @@
       "side": 1,
       "message": "I think that\u0027s fine when we have to do that. Calling actions with a tool is straightforward in an aspect.",
       "parentUuid": "ec44d52c_c5318440",
+      "revId": "76efb919faba87025308b6683444d40dc2291bad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8f9bc22_e3471596",
+        "filename": "rules/license/license_aspect.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1359095
+      },
+      "writtenOn": "2023-04-14T15:00:21Z",
+      "side": 1,
+      "message": "If you can call the licenseclassifier to get conditions to write here, then presumably you can call the build_license_metadata tool to write the license metadata here.",
+      "parentUuid": "f58e69ff_7e7f8d20",
       "revId": "76efb919faba87025308b6683444d40dc2291bad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
