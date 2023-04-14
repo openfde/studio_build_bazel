@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff00b180_60a839cf",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-14T04:54:16Z",
+      "side": 1,
+      "message": "I think we should be very, very careful about the memory consumption with this approach. Transitions are created regardless of the product var state, which means this has the potential of blowing up the analysis graph N times for N splits. Coupled with other splits further up the graph (e.g. apex_aab -\u003e apex), it can become an MxN problem.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "05a4e2500e9bf998a532a41fbecd39949d34e647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
