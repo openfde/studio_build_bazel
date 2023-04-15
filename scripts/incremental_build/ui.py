@@ -186,21 +186,13 @@ def get_user_input() -> UserInput:
   if not options.ignore_repo_diff and util.has_uncommitted_changes():
     error_message = 'THERE ARE UNCOMMITTED CHANGES (TIP: repo status).' \
                     'Use --ignore-repo-diff to skip this check.'
-    if not util.is_interactive_shell():
-      sys.exit(error_message)
-    response = input(f'{error_message}\nContinue?[Y/n]')
-    if response.upper() != 'Y':
-      sys.exit(1)
+    sys.exit(error_message)
 
   log_dir = Path(options.log_dir).resolve()
   if not options.append_csv and log_dir.exists():
     error_message = f'{log_dir} already exists. ' \
                     'Use --append-csv to skip this check.'
-    if not util.is_interactive_shell():
-      sys.exit(error_message)
-    response = input(f'{error_message}\nContinue?[Y/n]')
-    if response.upper() != 'Y':
-      sys.exit(1)
+    sys.exit(error_message)
 
   return UserInput(
     build_types=build_types,

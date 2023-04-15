@@ -75,14 +75,8 @@ def _prepare_env() -> (Mapping[str, str], str):
   variant = os.environ.get('TARGET_BUILD_VARIANT') or 'eng'
 
   if target_product != default_product or variant != 'eng':
-    if util.is_interactive_shell():
-      response = input(f'Are you sure you want {target_product}-{variant} '
-                       f'and not {default_product}-eng? [Y/n]')
-      if response.upper() != 'Y':
-        sys.exit(1)
-    else:
-      logging.warning(
-        f'Using {target_product}-{variant} instead of {default_product}-eng')
+    logging.warning(
+      f'Using {target_product}-{variant} instead of {default_product}-eng')
   env['TARGET_PRODUCT'] = target_product
   env['TARGET_BUILD_VARIANT'] = variant
   pretty_env_str = [f'{k}={v}' for (k, v) in env.items()]
