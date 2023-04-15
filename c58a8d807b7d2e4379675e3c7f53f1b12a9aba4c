@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda97d6d_e59935a1",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-15T01:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ec5707_07f70263",
+      "range": {
+        "startLine": 174,
+        "startChar": 23,
+        "endLine": 174,
+        "endChar": 54
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb092b18_b2b762f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-14T09:14:03Z",
       "side": 1,
       "message": "can this visibility be minimized?",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4677c757_a9d11bcd",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-15T01:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb092b18_b2b762f7",
       "range": {
         "startLine": 127,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe46e74_95f959dc",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-15T01:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc01653_5c072e54",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 112
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0e9bc8a_dcf9cb09",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-14T09:14:03Z",
       "side": 1,
       "message": "I\u0027ve read this several times over and still don\u0027t get it :( and I suspect that it\u0027s going to be difficult to maintain down the road. \n\nCould you help to sketch out, roughly, what this CL would look like if we do have platform-settable build settings? I think that will help inform the blaze configurability team on the necessity of the feature as well.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "c58a8d807b7d2e4379675e3c7f53f1b12a9aba4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb6349d_0d11dfbf",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-15T01:15:54Z",
+      "side": 1,
+      "message": "I refactored this to hopefully be a little clearer.\n\nIf we had platform-settible build settings, we could set `apex_global_min_sdk_version_override` as a build setting, which means the apex transition would be able to read it. Then we could just keep one min_sdk_version build setting, instead of splitting it out into the raw one, the override constraint setting, and the mixed builds build setting.",
+      "parentUuid": "e0e9bc8a_dcf9cb09",
       "range": {
         "startLine": 101,
         "startChar": 4,
