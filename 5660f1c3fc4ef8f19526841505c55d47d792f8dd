@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f36d47_214bbebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-04-17T16:11:00Z",
+      "side": 1,
+      "message": "Warnings tend to get ignored. So, I am not fully onboard with this change. Maybe a `--non-interactive` flag instead?",
+      "revId": "5660f1c3fc4ef8f19526841505c55d47d792f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
