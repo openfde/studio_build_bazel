@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5e5fb2_63311c02",
+        "filename": "tests/products/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-17T19:07:56Z",
+      "side": 1,
+      "message": "Just confirming: We won\u0027t be setting `TARGET_MAX_PAGE_SIZE_SUPPORTED` for aosp_arm/arm64, right? If so, we should just update the aosp_arm/arm64.variables file here instead of adding a mock value.",
+      "revId": "70082b4455dce5e0c9fe9d346ad084f3621ee619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
