@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2338f892_b2739b2f",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-04-17T20:06:05Z",
+      "side": 0,
+      "message": "this modification of global state was raising NPE",
+      "revId": "255c05926ba22e3d43cd0f51aa2a81939c3c0a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
