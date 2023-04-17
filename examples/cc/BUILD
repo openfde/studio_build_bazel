@@ -13,10 +13,29 @@
 # limitations under the License.
 
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
+load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
+load("//build/bazel/rules/cc:cc_prebuilt_library_shared.bzl", "cc_prebuilt_library_shared")
 
 package(default_visibility = ["//build/bazel:__subpackages__"])
 
 cc_library_static(
     name = "foo_static",
     srcs = ["foo.cpp"],
+)
+
+cc_library_shared(
+    name = "foo_shared",
+    srcs = ["foo.cpp"],
+)
+
+cc_prebuilt_library_shared(
+    name = "foo_prebuilt_library_shared",
+    shared_library = "foo_shared.so",
+)
+
+cc_binary(
+    name = "foo_binary",
+    srcs = ["main.cpp"],
+    dynamic_deps = ["foo_prebuilt_library_shared"],
 )
