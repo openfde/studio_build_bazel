@@ -34,6 +34,24 @@
       "parentUuid": "29f36d47_214bbebb",
       "revId": "5660f1c3fc4ef8f19526841505c55d47d792f8dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1e2915_250cb935",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-04-17T16:13:05Z",
+      "side": 1,
+      "message": "Can we stop making this script more and more complicated?  How about letting the user provide a TARGET_PRODUCT, and supplying a default if they don\u0027t.  Why do we need to micromanage this?",
+      "parentUuid": "fc387db5_bee46146",
+      "revId": "5660f1c3fc4ef8f19526841505c55d47d792f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
