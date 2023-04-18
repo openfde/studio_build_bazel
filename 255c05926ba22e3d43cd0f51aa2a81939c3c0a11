@@ -34,6 +34,24 @@
       "parentUuid": "2338f892_b2739b2f",
       "revId": "255c05926ba22e3d43cd0f51aa2a81939c3c0a11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a43ba5_adc580b1",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-04-18T01:06:49Z",
+      "side": 0,
+      "message": "I added the specific unit test which takes seconds to run. Canonical_perf.sh would take several hours. Besides if there are failures with it we will know it (and that\u0027s why they are set as post-submit tests)",
+      "parentUuid": "f148eaed_9fb213bf",
+      "revId": "255c05926ba22e3d43cd0f51aa2a81939c3c0a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
