@@ -69,6 +69,24 @@
       "parentUuid": "02d52ffd_3fa91604",
       "revId": "22bedfe1d05d0f00e2ad8d8e4db69c8bc8107035",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2853ea_9aa4c0aa",
+        "filename": "tests/products/aosp_arm64.variables.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-18T19:23:29Z",
+      "side": 1,
+      "message": "The variable won\u0027t be _used_ on x86, but it\u0027s still _defined_. If you `lunch aosp_x86-userdebug`, `get_build_var TARGET_MAX_PAGE_SIZE_SUPPORTED`, you still get a value like 4096, right? We want to ensure that value is still present in the `_for_testing` products.",
+      "parentUuid": "68844f64_005da20d",
+      "revId": "22bedfe1d05d0f00e2ad8d8e4db69c8bc8107035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
