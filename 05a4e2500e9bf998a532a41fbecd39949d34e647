@@ -46,6 +46,30 @@
       },
       "revId": "05a4e2500e9bf998a532a41fbecd39949d34e647",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e9d315_19096098",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-18T13:31:27Z",
+      "side": 1,
+      "message": "Apologies, upon a second read I realized I misunderstood the current impl. \n\nIf a transition is 1:1, using transitions to propagate features is completely fine (i.e what you\u0027re doing here with a single CLI_FEATURES_KEY). \n\nIf a transition is split, i.e. 1:N, then we have be careful about it, depending on where and how often this transition is applied. IIUC if you can\u0027t read the product vars directly here, Cole\u0027s suggestion was to use split transitions and select the right branch at the parent target, which would be expensive. `N` in this case would be 2 - CFI on and CFI off.\n\nThe other main split is at apex_aab: https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/apex/apex_aab.bzl;l\u003d20-55;drc\u003d8f2368eb192c28e98e35eb014b0b2ee9cf416e70",
+      "parentUuid": "4a9165b2_46310ca8",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "05a4e2500e9bf998a532a41fbecd39949d34e647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
