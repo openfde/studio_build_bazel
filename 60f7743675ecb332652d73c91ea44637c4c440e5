@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7cc66207_0c057f78",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-18T21:55:35Z",
+      "side": 1,
+      "message": "The bazel feature request is likely going to take quite a while to materialize, so I\u0027d like to get this in if possible so that other uses aren\u0027t tempted to load product variables directly. I filed b/278776709 and added TODOs on all the relevant additions to remove this afterwards though.",
+      "parentUuid": "13d5a200_7afa36e9",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "60f7743675ecb332652d73c91ea44637c4c440e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac53d21_a032f524",
         "filename": "utils/BUILD",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-18T13:04:17Z",
       "side": 1,
       "message": "Why is stamp used?",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "60f7743675ecb332652d73c91ea44637c4c440e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae312ab1_ef52699a",
+        "filename": "utils/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-04-18T21:55:35Z",
+      "side": 1,
+      "message": "Added a comment explaining it.",
+      "parentUuid": "aac53d21_a032f524",
       "range": {
         "startLine": 10,
         "startChar": 13,
