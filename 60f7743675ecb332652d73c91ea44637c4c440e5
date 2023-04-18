@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d5a200_7afa36e9",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-18T13:04:17Z",
+      "side": 1,
+      "message": "I still think that this (and the new constraint/build/config setting pairs) is _way_ too complex and confusing for something that, if we can express product config overrides in transitions, would be as simple as it gets. \n\nAs discussed offline, if this is something that doesn\u0027t impact the correctness of the upcoming b launches, then I\u0027d suggest escalating the configurability feature requests to the Bazel team instead of carrying this complexity past the finish line.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "60f7743675ecb332652d73c91ea44637c4c440e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac53d21_a032f524",
+        "filename": "utils/BUILD",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-04-18T13:04:17Z",
+      "side": 1,
+      "message": "Why is stamp used?",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "60f7743675ecb332652d73c91ea44637c4c440e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
