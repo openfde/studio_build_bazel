@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec9dc43_c42862e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-04-18T23:08:57Z",
+      "side": 1,
+      "message": "Just curious, for this target, I see foo1.o gets pull into the foo3__internal_root.a, is this expected? I think soong will just link foo1 as a whole archive.\n\ncc_library_shared(\n    name \u003d \"libfoo3_shared\",\n    srcs \u003d [\"foo3.cc\",],\n    hdrs \u003d [\"foo3.h\"],\n    whole_archive_deps \u003d [\":libfoo1_static\"],\n)\n\nyudiliu@yudiliu:~/android/aosp/master$ nm -C bazel-bin/cc_test/liblibfoo3_shared__internal_root.a\n\nfoo1.o:\n0000000000000000 T foo1(int)\n\nfoo3.o:\n0000000000000000 T foo3()",
+      "revId": "701316ad47c34b7004872218ba0f946fd08e9fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
