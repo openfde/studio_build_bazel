@@ -455,8 +455,9 @@ def _apex_manifest_test(ctx):
     conv_apex_manifest_action = [a for a in actions if a.mnemonic == "ConvApexManifest"][0]
 
     apexer_action = [a for a in actions if a.mnemonic == "Apexer"][0]
-    manifest_index = apexer_action.argv.index("--manifest")
-    manifest_path = apexer_action.argv[manifest_index + 1]
+    shell_argv = apexer_action.argv[-1].split(" ")
+    manifest_index = shell_argv.index("--manifest")
+    manifest_path = shell_argv[manifest_index + 1]
 
     asserts.equals(
         env,
@@ -471,8 +472,8 @@ def _apex_manifest_test(ctx):
     )
 
     if ctx.attr.expected_min_sdk_version != "":
-        flag_index = apexer_action.argv.index("--min_sdk_version")
-        min_sdk_version_argv = apexer_action.argv[flag_index + 1]
+        flag_index = shell_argv.index("--min_sdk_version")
+        min_sdk_version_argv = shell_argv[flag_index + 1]
         asserts.equals(
             env,
             ctx.attr.expected_min_sdk_version,
@@ -578,6 +579,7 @@ def _apex_native_libs_requires_provides_test(ctx):
         target_under_test[ApexInfo].provides_native_libs,
         "did not get expected provides_native_libs",
     )
+    print(ctx.attr.make_modules_to_install, target_under_test[ApexMkInfo])
     asserts.equals(
         env,
         ctx.attr.make_modules_to_install,
@@ -2572,8 +2574,11 @@ def _min_target_sdk_version_api_fingerprint_test(ctx):
     for action in actions:
         if action.argv == None:
             continue
-        if "--min_sdk_version" in action.argv:
-            apexer_action = action
+        for a in action.argv:
+            if "--min_sdk_version" in a:
+                apexer_action = action
+                break
+        if apexer_action != None:
             break
 
     asserts.true(
@@ -2582,7 +2587,7 @@ def _min_target_sdk_version_api_fingerprint_test(ctx):
         "There is no apexer action in all the actions",
     )
 
-    argv = apexer_action.argv
+    argv = apexer_action.argv[-1].split(" ")
     api_fingerprint_in_input = False
     api_fingerprint_path = None
     for f in apexer_action.inputs.to_list():
@@ -2597,21 +2602,25 @@ def _min_target_sdk_version_api_fingerprint_test(ctx):
         "api_fingerprint.txt is not in the input files",
     )
 
-    expected_target_sdk_version = "123" + ".$$(cat {})".format(api_fingerprint_path)
+    expected_target_sdk_version = "123" + ".$(cat {})".format(api_fingerprint_path)
+    target_sdk_version_index = argv.index("--target_sdk_version")
     asserts.equals(
         env,
         expected = expected_target_sdk_version,
-        actual = argv[argv.index("--target_sdk_version") + 1],
+        actual = argv[target_sdk_version_index + 1] + " " + argv[target_sdk_version_index + 2],
     )
 
+    min_sdk_version_index = argv.index("--min_sdk_version")
     if ctx.attr.min_sdk_version in ["current", "10000"]:
-        expected_min_sdk_version = "123" + ".$$(cat {})".format(api_fingerprint_path)
+        expected_min_sdk_version = "123" + ".$(cat {})".format(api_fingerprint_path)
+        actual_min_sdk_version = argv[min_sdk_version_index + 1] + " " + argv[min_sdk_version_index + 2]
     else:
         expected_min_sdk_version = ctx.attr.min_sdk_version
+        actual_min_sdk_version = argv[min_sdk_version_index + 1]
     asserts.equals(
         env,
         expected = expected_min_sdk_version,
-        actual = argv[argv.index("--min_sdk_version") + 1],
+        actual = actual_min_sdk_version,
     )
 
     return analysistest.end(env)
@@ -2666,6 +2675,9 @@ def _test_min_target_sdk_version_api_fingerprint_min_sdk_version_not_specified()
 def apex_test_suite(name):
     native.test_suite(
         name = name,
+        #        tests = [
+        #            _test_canned_fs_config_basic(),
+        #        ],
         tests = [
             _test_canned_fs_config_basic(),
             _test_canned_fs_config_custom(),
@@ -2677,17 +2689,23 @@ def apex_test_suite(name):
             _test_canned_fs_config_runtime_deps(),
             _test_apex_manifest(),
             _test_apex_manifest_min_sdk_version(),
+            # _test_apex_manifest_min_sdk_version_current(),
             _test_apex_manifest_min_sdk_version_current(),
             _test_apex_manifest_min_sdk_version_override(),
             _test_apex_manifest_dependencies_nodep(),
             _test_apex_manifest_dependencies_cc_binary_bionic_deps(),
             _test_apex_manifest_dependencies_cc_library_shared_bionic_deps(),
+            #    _test_apex_manifest_dependencies_requires(),
             _test_apex_manifest_dependencies_requires(),
             _test_apex_manifest_dependencies_provides(),
             _test_apex_manifest_dependencies_selfcontained(),
+            #    _test_apex_manifest_dependencies_cc_binary(),
             _test_apex_manifest_dependencies_cc_binary(),
+            # _test_logging_parent_flag(),
             _test_logging_parent_flag(),
+            # _test_package_name(),
             _test_package_name(),
+            # _test_package_name_override_from_config(),
             _test_package_name_override_from_config(),
             _test_generate_file_contexts(),
             _test_default_apex_manifest_version(),
@@ -2702,6 +2720,7 @@ def apex_test_suite(name):
             _test_min_sdk_version_apex_inherit_override_min_sdk_tiramisu(),
             _test_apex_testonly_with_manifest(),
             _test_apex_provides_base_zip_files(),
+            # _test_apex_testonly_without_manifest(),
             _test_apex_testonly_without_manifest(),
             _test_apex_backing_file(),
             _test_apex_symbols_used_by_apex(),
