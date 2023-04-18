@@ -87,6 +87,24 @@
       "parentUuid": "68844f64_005da20d",
       "revId": "22bedfe1d05d0f00e2ad8d8e4db69c8bc8107035",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647765ad_73849b6f",
+        "filename": "tests/products/aosp_arm64.variables.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-04-18T19:43:52Z",
+      "side": 1,
+      "message": "I see what you meant. I included the variable in the aosp_x86 files and ran the tests below:\n\n```\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_linker_alignment_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_flag_order_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_env_based_flags_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_ubsan_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_thinlto_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_pack_relocation_tests\nb test --config\u003dandroid //prebuilts/clang/host/linux-x86:cc_toolchain_features_cfi_tests\n```",
+      "parentUuid": "0c2853ea_9aa4c0aa",
+      "revId": "22bedfe1d05d0f00e2ad8d8e4db69c8bc8107035",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
