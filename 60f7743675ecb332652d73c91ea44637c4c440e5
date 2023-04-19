@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eea0412_8736a5d7",
+        "filename": "rules/apex/sdk_versions.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-19T19:55:31Z",
+      "side": 1,
+      "message": "My strong preference would be to avoid the complexity and performance implications to this change while we work out:\n\na) Bazel feature request\nb) materialized needs outside of mainline bundles for changing product within a single bazel invocation.\n\nCurrently the risk is currently very low for there to be any incorrectness in creating build_settings for product config from a hard-coded file:\n\n1. this (and the CFI) variables are effectively constants for any particular branch\n2. mainline modules products only differ by a small number of variables.\n\nFor added stability, we could consider:\n\n* removing specifically the variables that vary across mainline modules \n* having a small allowlist that we support based on our risk assessment of the variable and whether it is needed in a transition.",
+      "parentUuid": "7cc66207_0c057f78",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 0
+      },
+      "revId": "60f7743675ecb332652d73c91ea44637c4c440e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac53d21_a032f524",
         "filename": "utils/BUILD",
         "patchSetId": 6
