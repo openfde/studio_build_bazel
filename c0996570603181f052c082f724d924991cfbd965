@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177f17aa_756ced50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-20T16:38:45Z",
+      "side": 1,
+      "message": "can we verify this with a starlark test rather than checking in a prebuilt shared library?\n\ncan we test both cc_library_shared -\u003e cc_prebuilt_library_shared and cc_binary -\u003e cc_prebuilt_library_shared in the unit tests?",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "c0996570603181f052c082f724d924991cfbd965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b915512_041e27eb",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-20T16:38:45Z",
+      "side": 1,
+      "message": "can we omit this? It\u0027s going to be removed in future bazel releases regardless",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "c0996570603181f052c082f724d924991cfbd965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
