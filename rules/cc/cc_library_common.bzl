@@ -32,17 +32,17 @@ _bionic_stub_targets = [
 # used if no value for system_dynamic_deps is specified.
 system_dynamic_deps_defaults = select({
     "//build/bazel/rules/apex:android-in_apex": _bionic_stub_targets,
-    "//build/bazel/rules/apex:android-non_apex": _bionic_targets,
+    "//build/bazel/rules/apex:android-non_apex": _bionic_stub_targets,
     "//build/bazel/rules/apex:linux_bionic-in_apex": _bionic_stub_targets,
-    "//build/bazel/rules/apex:linux_bionic-non_apex": _bionic_targets,
+    "//build/bazel/rules/apex:linux_bionic-non_apex": _bionic_stub_targets,
     "//conditions:default": [],
 })
 
 system_static_deps_defaults = select({
     "//build/bazel/rules/apex:android-in_apex": _bionic_stub_targets,
-    "//build/bazel/rules/apex:android-non_apex": _static_bionic_targets,
+    "//build/bazel/rules/apex:android-non_apex": _bionic_stub_targets,
     "//build/bazel/rules/apex:linux_bionic-in_apex": _bionic_stub_targets,
-    "//build/bazel/rules/apex:linux_bionic-non_apex": _static_bionic_targets,
+    "//build/bazel/rules/apex:linux_bionic-non_apex": _bionic_stub_targets,
     "//conditions:default": [],
 })
 
