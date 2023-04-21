@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c697b3e_d48e5d2a",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-04-21T23:56:56Z",
+      "side": 1,
+      "message": "my understanding is the action name has to be a standard one listed here: https://github.com/bazelbuild/bazel/blob/master/tools/build_defs/cc/action_names.bzl",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "c5d71f33ee1bea5ccd812532311fbc63e8332c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0124dd_c8a5945c",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-04-21T23:56:56Z",
+      "side": 1,
+      "message": "mind adding an analysis test in cc_object_test.bzl?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "c5d71f33ee1bea5ccd812532311fbc63e8332c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
