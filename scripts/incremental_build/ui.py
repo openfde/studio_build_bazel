@@ -59,6 +59,9 @@ class BuildType(Enum):
 class UserInput:
   build_types: list[BuildType]
   chosen_cujgroups: list[int]
+  # if the user specified a single cuj group, then skipper and subsequent steps
+  # will have their changes applied but no build will be run
+  skipper: Optional['cuj_catalog.CujStep']
   description: Optional[str]
   log_dir: Path
   targets: list[str]
@@ -68,8 +71,10 @@ class UserInput:
 @functools.cache
 def get_user_input() -> UserInput:
   cujgroups = cuj_catalog.get_cujgroups()
+  skippers: list[cuj_catalog.CujStep] = []
 
   def validate_cujgroups(input_str: str) -> list[int]:
+    nonlocal skippers
     if input_str.isnumeric():
       i = int(input_str)
       if 0 <= i < len(cujgroups):
@@ -78,12 +83,19 @@ def get_user_input() -> UserInput:
       pattern = re.compile(input_str)
 
       def matches(cujgroup: cuj_catalog.CujGroup) -> bool:
+        skipper: Optional[cuj_catalog.CujStep] = None
+        matched = False
         for cujstep in cujgroup.steps:
           # because we should run all cujsteps in a group we will select
           # a group if any of its steps match the pattern
           if pattern.search(f'{cujstep.verb} {cujgroup.description}'):
-            return True
-        return False
+            skipper = None
+            matched = True
+          else:
+            skipper = cujstep
+        if matched and skipper is not None:
+          skippers.append(skipper)
+        return matched
 
       matching_cuj_groups = [i for i, cujgroup in enumerate(cujgroups) if
                              matches(cujgroup)]
@@ -220,6 +232,7 @@ def get_user_input() -> UserInput:
 
   return UserInput(
       build_types=build_types,
+      skipper=skippers.pop() if single_cuj_chosen else None,
       chosen_cujgroups=chosen_cujgroups,
       description=options.description,
       log_dir=Path(options.log_dir).resolve(),

@@ -151,14 +151,14 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
     action_count_after = get_action_count()
 
   return (p.returncode, {
-    'build_type': build_type.to_flag(),
-    'build.ninja': _build_file_sha(),
-    'build.ninja.size': _build_file_size(),
-    'targets': ' '.join(ui.get_user_input().targets),
-    'log': str(run_dir.relative_to(ui.get_user_input().log_dir)),
-    'ninja_explains': util.count_explanations(logfile),
-    'actions': action_count_after - action_count_before,
-    'time': util.hhmmss(datetime.timedelta(microseconds=elapsed_ns / 1000))
+      'build_type': build_type.to_flag(),
+      'build.ninja': _build_file_sha(),
+      'build.ninja.size': _build_file_size(),
+      'targets': ' '.join(ui.get_user_input().targets),
+      'log': str(run_dir.relative_to(ui.get_user_input().log_dir)),
+      'ninja_explains': util.count_explanations(logfile),
+      'actions': action_count_after - action_count_before,
+      'time': util.hhmmss(datetime.timedelta(microseconds=elapsed_ns / 1000))
   })
 
 
@@ -215,20 +215,24 @@ def main():
   run_dir_gen = util.next_path(user_input.log_dir.joinpath(util.RUN_DIR_PREFIX))
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
+    skip_build = False
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
       desc = f'{desc} {user_input.description}'.strip()
+      if user_input.skipper == cujstep:
+        skip_build = True
       logging.info('START %s %s [%s]', build_type.name,
                    ' '.join(user_input.targets), desc)
       cujstep.apply_change()
       run = -1
-      for run in range(0, MAX_RUN_COUNT):
-        run_dir = next(run_dir_gen)
-        build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
-        perf_metrics.archive_run(run_dir, build_info)
-        if build_info['ninja_explains'] == 0:
-          break
+      if not skip_build:
+        for run in range(0, MAX_RUN_COUNT):
+          run_dir = next(run_dir_gen)
+          build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
+          perf_metrics.archive_run(run_dir, build_info)
+          if build_info['ninja_explains'] == 0:
+            break
       if run != -1 and desc == 'no change WARMUP':
         global FIRST_RUN_AFTER_WARMUP
         FIRST_RUN_AFTER_WARMUP = run + 2
