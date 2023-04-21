@@ -34,6 +34,63 @@
       "parentUuid": "cec9dc43_c42862e5",
       "revId": "701316ad47c34b7004872218ba0f946fd08e9fbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e565b723_613da417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-21T17:38:40Z",
+      "side": 1,
+      "message": "Is this something that will work correctly with the current Bazel binary, too? Or is this something that only works with a new Bazel?",
+      "revId": "701316ad47c34b7004872218ba0f946fd08e9fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32784b1_8ea6b133",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-21T17:38:40Z",
+      "side": 1,
+      "message": "Why is this needed? Does fail not exit?",
+      "revId": "701316ad47c34b7004872218ba0f946fd08e9fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11173c97_cf0439e5",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-21T17:38:40Z",
+      "side": 1,
+      "message": "Can you add a few more details here? in isolation this doesn\u0027t tell too much :\\",
+      "range": {
+        "startLine": 539,
+        "startChar": 56,
+        "endLine": 539,
+        "endChar": 60
+      },
+      "revId": "701316ad47c34b7004872218ba0f946fd08e9fbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
