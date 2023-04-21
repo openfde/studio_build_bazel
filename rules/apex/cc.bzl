@@ -171,7 +171,7 @@ def _apex_cc_aspect_impl(target, ctx):
     # If a stub-providing lib is in the transitive deps of an apex, then the
     # apex requires the symbols from the platform or other apexes.
     if has_cc_stubs(target):
-        if is_direct_dep:
+        if is_direct_dep or ctx.attr.testonly:
             # Mark this target as "stub-providing" exports of this APEX,
             # which the system and other APEXes can depend on, and propagate
             # this list.
