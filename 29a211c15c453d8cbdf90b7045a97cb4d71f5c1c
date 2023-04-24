@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2394c3_0b506995",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-24T18:59:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f4638c_7d6136f2",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "29a211c15c453d8cbdf90b7045a97cb4d71f5c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd74d1af_17707283",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-24T18:29:19Z",
       "side": 1,
       "message": "Can we just set this to None?",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "29a211c15c453d8cbdf90b7045a97cb4d71f5c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de34f86_a7706250",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-24T18:59:34Z",
+      "side": 1,
+      "message": "I think you may be right. But one concern I have is that it might have unintended side effects.\n\nlto is a single element in cli_features_key, and if we return an empty list, it might drop the other transitions too.",
+      "parentUuid": "cd74d1af_17707283",
       "range": {
         "startLine": 59,
         "startChar": 26,

@@ -22,6 +22,30 @@
       },
       "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce6ed8a_862aa5b4",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-24T18:59:34Z",
+      "side": 0,
+      "message": "Ah you are right, I have removed this function altogether for now.",
+      "parentUuid": "c8500c6e_f5846d3e",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
