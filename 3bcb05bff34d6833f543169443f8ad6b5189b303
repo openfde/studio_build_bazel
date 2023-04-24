@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32edb257_02be8f74",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:23:48Z",
+      "side": 1,
+      "message": "Discussed offline. Will address in followup CL.",
+      "parentUuid": "4ff5cee0_aaea7d16",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd3ded0f_7b589be1",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4422d6_7e16f383",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:23:48Z",
+      "side": 1,
+      "message": "Discussed offline. Will address in followup CL.",
+      "parentUuid": "bd3ded0f_7b589be1",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7f85da_38f9adcf",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-04-24T21:09:49Z",
       "side": 1,
       "message": "And one for FDO https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/fdo_profile_transitions.bzl;l\u003d50",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d0014f_85299cdd",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:23:48Z",
+      "side": 1,
+      "message": "Discussed offline. Will address in followup CL.",
+      "parentUuid": "2e7f85da_38f9adcf",
       "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
