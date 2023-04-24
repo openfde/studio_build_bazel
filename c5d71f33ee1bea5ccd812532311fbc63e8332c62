@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb7fe327_db43c24b",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-04-24T22:28:53Z",
+      "side": 1,
+      "message": "There isn\u0027t a matching one there, objcopy_embed_data is closest but a different use of the objcopy tool than being done here.\n\nI can also make this work more like stripped_cc_common.bzl if you prefer, passing objcopy as an executable attribute with a default value.",
+      "parentUuid": "5c697b3e_d48e5d2a",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 64
+      },
+      "revId": "c5d71f33ee1bea5ccd812532311fbc63e8332c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c0124dd_c8a5945c",
         "filename": "rules/cc/cc_object.bzl",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-21T23:56:56Z",
       "side": 1,
       "message": "mind adding an analysis test in cc_object_test.bzl?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "c5d71f33ee1bea5ccd812532311fbc63e8332c62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ff5f53_25e92629",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2023-04-24T22:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c0124dd_c8a5945c",
       "range": {
         "startLine": 215,
         "startChar": 0,
