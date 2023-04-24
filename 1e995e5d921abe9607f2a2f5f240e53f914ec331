@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8500c6e_f5846d3e",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-24T18:29:19Z",
+      "side": 0,
+      "message": "`drop_fdo_profile_transition` isn\u0027t used anywhere per this CL. We should consider removing it from the bzl file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 38,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
