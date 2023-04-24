@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811d121d_8ebdd665",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-24T15:46:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177f17aa_756ced50",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "c0996570603181f052c082f724d924991cfbd965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b915512_041e27eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-20T16:38:45Z",
       "side": 1,
       "message": "can we omit this? It\u0027s going to be removed in future bazel releases regardless",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "c0996570603181f052c082f724d924991cfbd965",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5deb0ca3_9fccdf72",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-24T15:46:41Z",
+      "side": 1,
+      "message": "Unfortunately not, removing it gives this error:\n```\nERROR: /usr/local/google/home/delmerico/android/aosp-master-with-phones/out/soong/workspace/build/bazel/examples/cc/BUILD:37:10: in cc_binary rule //build/bazel/examples/cc:foo_binary_unstripped:\nTraceback (most recent call last):\n        File \"/virtual_builtins_bzl/common/cc/cc_binary.bzl\", line 910, column 44, in _impl\n        File \"/virtual_builtins_bzl/common/cc/cc_binary.bzl\", line 735, column 133, in cc_binary_impl\n        File \"/virtual_builtins_bzl/common/cc/cc_binary.bzl\", line 494, column 98, in _create_transitive_linking_actions\n        File \"/virtual_builtins_bzl/common/cc/cc_binary.bzl\", line 367, column 59, in _filter_libraries_that_are_linked_dynamically\n        File \"/virtual_builtins_bzl/common/cc/cc_binary.bzl\", line 359, column 54, in _get_preloaded_deps_from_dynamic_deps\nError: \u0027CcSharedLibraryInfo\u0027 value has no field or method \u0027preloaded_deps\u0027\nAvailable attributes: dynamic_deps, exports, link_once_static_libs, linker_input\n```",
+      "parentUuid": "9b915512_041e27eb",
       "range": {
         "startLine": 44,
         "startChar": 0,

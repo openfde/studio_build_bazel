@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cb066c_5f2b7dba",
+        "filename": "rules/cc/cc_prebuilt_library_shared.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-24T15:46:41Z",
+      "side": 1,
+      "message": "Not having this field caused this error:\n```\nERROR: /usr/local/google/home/delmerico/android/aosp-master-with-phones/out/soong/workspace/build/bazel/rules/cc/BUILD.bazel:67:30: in cc_shared_library rule //build/bazel/rules/cc:cc_prebuilt_library_shared_is_valid_dynamic_dep_shared_unstripped:\nTraceback (most recent call last):\n        File \"/virtual_builtins_bzl/common/cc/experimental_cc_shared_library.bzl\", line 559, column 59, in _cc_shared_library_impl\nError: \u0027OutputGroupInfo\u0027 value has no field or method \u0027rule_impl_debug_files\u0027\nAvailable attributes: _hidden_top_level_INTERNAL_\nERROR: /usr/local/google/home/delmerico/android/aosp-master-with-phones/out/soong/workspace/build/bazel/rules/cc/BUILD.bazel:67:30: Analysis of target \u0027//build/bazel/rules/cc:cc_prebuilt_library_shared_is_valid_dynamic_dep_shared_unstripped\u0027 failed\nERROR: Analysis of target \u0027//build/bazel/rules/cc:cc_prebuilt_library_shared_is_valid_dynamic_dep_shared_test\u0027 failed; build aborted:\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "907e0cbbc8b01b58c913246fdd8820184acd23b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
