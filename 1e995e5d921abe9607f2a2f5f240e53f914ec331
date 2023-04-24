@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c04c5d_fdbec0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-24T17:50:46Z",
+      "side": 1,
+      "message": "Sam, I lost your +2 after I uncommented the previously failing lto test. Can I please get your +2 again?",
+      "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
