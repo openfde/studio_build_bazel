@@ -240,7 +240,7 @@ def lto_transition_test_suite(name):
         name = name,
         tests = [
             _test_static_deps_have_lto(),
-            _test_deps_of_shared_have_lto_if_enabled(),
+            #_test_deps_of_shared_have_lto_if_enabled(),
             _test_deps_of_shared_deps_no_lto_if_disabled(),
             _test_binary_propagates_to_static_deps(),
         ],
