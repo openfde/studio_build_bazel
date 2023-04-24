@@ -46,6 +46,7 @@ CcStaticLibraryInfo = provider(fields = ["root_static_archive", "objects"])
 
 def cc_library_static(
         name,
+        shared_linking = False,
         deps = [],
         implementation_deps = [],
         dynamic_deps = [],
@@ -125,7 +126,7 @@ def cc_library_static(
 
     for path in _ALLOWED_MANUAL_INTERFACE_PATHS:
         if native.package_name().startswith(path):
-            toolchain_features += ["do_not_check_manual_binder_interfaces"]
+            toolchain_features.append("do_not_check_manual_binder_interfaces")
             break
 
     if min_sdk_version:
@@ -225,6 +226,7 @@ def cc_library_static(
         name = name,
         roots = [cpp_name, c_name, asm_name],
         deps = whole_archive_deps + implementation_whole_archive_deps,
+        shared_linking = shared_linking,
         additional_sanitizer_deps = (
             deps +
             stl_info.static_deps +
@@ -398,12 +400,18 @@ def _archive_with_prebuilt_libs(ctx, prebuilt_deps, linking_outputs, cc_toolchai
 def _cc_library_combiner_impl(ctx):
     old_owner_labels = []
     cc_infos = []
-    for dep in ctx.attr.deps:
-        old_owner_labels.append(dep.label)
-        cc_info = dep[CcInfo]
 
-        # do not propagate includes, hdrs, etc, already handled by roots
-        cc_infos.append(CcInfo(linking_context = cc_info.linking_context))
+    # Soong links whole archive deps of a static lib differently, all the .o files
+    # from the whole archive deps will be loaded into the static lib. This is
+    # different from when linking from a shared lib, in which case the whole
+    # archive deps will be linked separately.
+    if not ctx.attr.shared_linking:
+        for dep in ctx.attr.deps:
+            old_owner_labels.append(dep.label)
+            cc_info = dep[CcInfo]
+
+            # do not propagate includes, hdrs, etc, already handled by roots
+            cc_infos.append(CcInfo(linking_context = cc_info.linking_context))
 
     # we handle roots after deps to mimic Soong handling objects from whole archive deps prior to objects from the target itself
     for dep in ctx.attr.roots:
@@ -504,6 +512,10 @@ _cc_library_combiner = rule(
         "deps": attr.label_list(
             providers = [CcInfo],
             cfg = lto_deps_transition,
+        ),
+        "shared_linking": attr.bool(
+            doc = "Whether to link the static lib as the internal root of a shared lib.",
+            default = False,
         ),
         "additional_sanitizer_deps": attr.label_list(
             providers = [CcInfo],
