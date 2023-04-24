@@ -59,7 +59,21 @@ kotlin_resources = rule(
     },
 )
 
-# TODO(b/277801336): document these attributes.
+def get_kotlincflags(
+        name,
+        kotlincflags = None):
+    custom_kotlincopts = None
+    if kotlincflags != None:
+        ktcopts_name = name + "_kotlincopts"
+        kt_compiler_opt(
+            name = ktcopts_name,
+            opts = kotlincflags,
+        )
+        custom_kotlincopts = [":" + ktcopts_name]
+
+    return custom_kotlincopts
+
+# TODO(b/277801336): document these attributes
 def kt_jvm_library(
         name,
         deps = None,
@@ -89,14 +103,7 @@ def kt_jvm_library(
 
         deps = deps + [":" + java_import_name]
 
-    custom_kotlincopts = None
-    if kotlincflags != None:
-        ktcopts_name = name + "_kotlincopts"
-        kt_compiler_opt(
-            name = ktcopts_name,
-            opts = kotlincflags,
-        )
-        custom_kotlincopts = [":" + ktcopts_name]
+    custom_kotlincopts = get_kotlincflags(name, kotlincflags)
 
     lib_name = name + "_private"
     _kt_jvm_library(

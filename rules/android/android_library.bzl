@@ -20,6 +20,7 @@ load(
     "android_library_aosp_internal_macro",
 )
 load("@rules_android//rules:providers.bzl", "StarlarkAndroidResourcesInfo")
+load("//build/bazel/rules/kotlin:kt_jvm_library.bzl", "get_kotlincflags")
 
 # TODO(b/277801336): document these attributes.
 def android_library(
@@ -29,9 +30,9 @@ def android_library(
         tags = [],
         target_compatible_with = [],
         visibility = None,
+        kotlincflags = None,
         **attrs):
     """ android_library macro wrapper that handles custom attrs needed in AOSP
-
     Args:
       name: the wrapper rule name.
       sdk_version: string representing which sdk_version to build against. See
@@ -42,11 +43,14 @@ def android_library(
       **attrs: Rule attributes
     """
     lib_name = name + "_private"
+    custom_kotlincopts = get_kotlincflags(name, kotlincflags)
+
     android_library_aosp_internal_macro(
         name = lib_name,
         tags = tags + ["manual"],
         target_compatible_with = target_compatible_with,
         visibility = ["//visibility:private"],
+        custom_kotlincopts = custom_kotlincopts,
         **attrs
     )
 
