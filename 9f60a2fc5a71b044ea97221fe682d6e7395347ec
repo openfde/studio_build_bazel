@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f235d97_c41563c3",
+        "filename": "rules/cc/lto_transitions_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-24T01:47:35Z",
+      "side": 1,
+      "message": "TODO (spandandas): This test raises the following error. Figure out the correct solution\n```\nERROR: /buildbot/src/android/master/out/soong/workspace/build/bazel/rules/cc/BUILD.bazel:89:26: in cc_shared_library rule //build/bazel/rules/cc:deps_of_shared_have_lto_if_enabled_shared_dep_unstripped: \nTraceback (most recent call last):\n\tFile \"/virtual_builtins_bzl/common/cc/experimental_cc_shared_library.bzl\", line 458, column 60, in _cc_shared_library_impl\n\tFile \"/virtual_builtins_bzl/common/cc/experimental_cc_shared_library.bzl\", line 141, column 21, in _build_exports_map_from_only_dynamic_deps\nError in fail: Two shared libraries in dependencies export the same symbols. Both _solib_android_arm/libST-a83167643366_bionic_Slibc_Sliblibc_Ustub_Ulibs-current_Uso.so and _solib_android_arm/libST-1cbe46a194cd_bionic_Slibc_Sliblibc_Ustub_Ulibs-current_Uso.so export @//bionic/libc:libc_stub_libs-current_root\n```",
+      "range": {
+        "startLine": 243,
+        "startChar": 13,
+        "endLine": 243,
+        "endChar": 53
+      },
+      "revId": "9f60a2fc5a71b044ea97221fe682d6e7395347ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
