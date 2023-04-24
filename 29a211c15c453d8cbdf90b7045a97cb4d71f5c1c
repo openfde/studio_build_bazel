@@ -93,6 +93,30 @@
       },
       "revId": "29a211c15c453d8cbdf90b7045a97cb4d71f5c1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef28f856_e0286f6d",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-04-24T19:18:10Z",
+      "side": 1,
+      "message": "Yeah. You\u0027re right. The fact that `CLI_FEATURES_KEY` is loaded from `lto_transitions` made me think it\u0027s only for lto.",
+      "parentUuid": "7de34f86_a7706250",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "29a211c15c453d8cbdf90b7045a97cb4d71f5c1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
