@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fab02f4_c4ed6546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:09:49Z",
+      "side": 1,
+      "message": "Let\u0027s talk offline about the requirements here. There are multiple transitions for LTO, and I want to make sure we\u0027re applying everything we need to.",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff5cee0_aaea7d16",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:09:49Z",
+      "side": 1,
+      "message": "CLI_FEATURES_KEY is the same regardless of which thing it\u0027s being used for. In a CL I\u0027m currently working on, I actually extract it out.",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3ded0f_7b589be1",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:09:49Z",
+      "side": 1,
+      "message": "There\u0027s already a transition that does this for LTO you could apply here.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/lto_transitions.bzl",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e7f85da_38f9adcf",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:09:49Z",
+      "side": 1,
+      "message": "And one for FDO https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/fdo_profile_transitions.bzl;l\u003d50",
+      "revId": "3bcb05bff34d6833f543169443f8ad6b5189b303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

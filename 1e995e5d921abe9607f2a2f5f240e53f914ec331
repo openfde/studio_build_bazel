@@ -46,6 +46,23 @@
       },
       "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18df2ac6_e1754fd3",
+        "filename": "rules/cc/fdo_profile_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-24T21:09:49Z",
+      "side": 0,
+      "message": "I think you should leave the core implementation here, rather than moving it to composed transitions, but I think it should look something like this:\n\n```\napply_drop_fdo_profile():\n    return {\n         CLI_FDO_KEY: None,\n    }\n```\n\nCall it from `composed_transitions.bzl`",
+      "revId": "1e995e5d921abe9607f2a2f5f240e53f914ec331",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
