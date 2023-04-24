@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b4a370_216733d3",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-04-24T13:54:23Z",
+      "side": 1,
+      "message": "nit: should we do away with the select?",
+      "revId": "a2b8d4e39973841a77daab0a70d66afb549b99b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
