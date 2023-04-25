@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08001293_20d02051",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-25T00:11:15Z",
+      "side": 1,
+      "message": "This can be in a followup CL, but should we have an assert here that there is exactly one element in this list?",
+      "range": {
+        "startLine": 194,
+        "startChar": 72,
+        "endLine": 194,
+        "endChar": 90
+      },
+      "revId": "83756af876d3f233ecd13f2dc2770a12214ade6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
