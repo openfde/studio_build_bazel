@@ -237,11 +237,14 @@ def generate_report(report_data):
     )
 
   total = len(report_data.total_deps)
-  unconverted = len(report_data.unconverted_deps)
-  converted = total - unconverted
-  percent = converted / total * 100
-  report_lines.append(f"Percent converted: {percent:.2f} ({converted}/{total})")
-  report_lines.append(f"Total unique unconverted dependencies: {unconverted}")
+  if total > 0:
+    unconverted = len(report_data.unconverted_deps)
+    converted = total - unconverted
+    percent = converted / total * 100
+    report_lines.append(f"Percent converted: {percent:.2f} ({converted}/{total})")
+    report_lines.append(f"Total unique unconverted dependencies: {unconverted}")
+  else:
+    report_lines.append("Percent converted: N/A (No dependencies found)")
 
   report_lines.append("Ignored module types: %s\n" %
                       sorted(dependency_analysis.IGNORED_KINDS))
