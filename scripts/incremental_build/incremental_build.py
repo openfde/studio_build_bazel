@@ -240,6 +240,9 @@ def main():
   perf_metrics.display_tabulated_metrics(user_input.log_dir)
   pretty.summarize_metrics(user_input.log_dir)
   pretty.display_summarized_metrics(user_input.log_dir)
+  # Temporary fix to let CI metrics copied to the right position
+  # Will later create a flag to control the trigger of the below function.
+  perf_metrics.copy_metrics_to(user_input.log_dir.parent)
 
 
 if __name__ == '__main__':
