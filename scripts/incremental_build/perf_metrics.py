@@ -69,6 +69,17 @@ def _copy_pbs_to(d: Path):
   if bp2build_pb.exists():
     shutil.copy(bp2build_pb, d.joinpath(BP2BUILD_PB))
 
+def copy_metrics_to(d: Path):
+  # This function will only be used in CI
+  soong_pb = util.get_out_dir().joinpath(SOONG_PB)
+  soong_build_pb = util.get_out_dir().joinpath(SOONG_BUILD_PB)
+  bp2build_pb = util.get_out_dir().joinpath(BP2BUILD_PB)
+  if soong_pb.exists():
+    shutil.copy(soong_pb, d.joinpath(SOONG_PB))
+  if soong_build_pb.exists():
+    shutil.copy(soong_build_pb, d.joinpath(SOONG_BUILD_PB))
+  if bp2build_pb.exists():
+    shutil.copy(bp2build_pb, d.joinpath(BP2BUILD_PB))
 
 def archive_run(d: Path, build_info: dict[str, any]):
   _copy_pbs_to(d)
