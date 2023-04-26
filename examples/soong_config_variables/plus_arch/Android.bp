@@ -1,0 +1,69 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+soong_config_string_variable {
+    name: "bazel_test_string_var",
+    values: [
+        "value1",
+        "value2",
+    ],
+}
+
+soong_config_module_type {
+    name: "bazel_test_soong_config_cc_binary",
+    module_type: "cc_binary",
+    config_namespace: "my_namespace",
+    variables: ["bazel_test_string_var"],
+    properties: [
+        "target.android.cflags",
+        "target.host.cflags",
+        "cflags",
+    ],
+}
+
+bazel_test_soong_config_cc_binary {
+    name: "build.bazel.examples.soong_config_variables.plus_arch",
+    srcs: ["main.cpp"],
+    host_supported: true,
+    soong_config_variables: {
+        bazel_test_string_var: {
+            value1: {
+                cflags: ["-DVALUE1"],
+                target: {
+                    android: {
+                        cflags: ["-DVALUE1_PLUS_ANDROID"],
+                    },
+                    // TODO: Host
+                    //host: {
+                    //    cflags: ["-DVALUE1_PLUS_HOST"],
+                    //},
+                },
+            },
+            value2: {
+                cflags: ["-DVALUE2"],
+                target: {
+                    android: {
+                        cflags: ["-DVALUE2_PLUS_ANDROID"],
+                    },
+                    // TODO: Host
+                    //host: {
+                    //    cflags: ["-DVALUE2_PLUS_HOST"],
+                    //},
+                },
+            },
+            conditions_default: {
+                cflags: ["-DDEFAULT"],
+                target: {
+                    android: {
+                        cflags: ["-DDEFAULT_PLUS_ANDROID"],
+                    },
+                    // TODO: Host
+                    //host: {
+                    //    cflags: ["-DDEFAULT_PLUS_HOST"],
+                    //},
+                },
+            },
+        },
+    },
+}
