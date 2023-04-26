@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe531dd_f6b13366",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-26T21:04:44Z",
+      "side": 0,
+      "message": "I\u0027m not sure if this changed since you first uploaded it, but this is now in use by providing CcTocInfo below. Is that accurate?",
+      "revId": "d224cc99c9611c92dd647a115a72ffbf133e2c6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
