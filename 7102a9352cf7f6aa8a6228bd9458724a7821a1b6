@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd1abc7_f133fb46",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-04-26T16:28:03Z",
+      "side": 1,
+      "message": "nit: Add the name of `library_target` as well in the error message.",
+      "range": {
+        "startLine": 199,
+        "startChar": 78,
+        "endLine": 199,
+        "endChar": 101
+      },
+      "revId": "7102a9352cf7f6aa8a6228bd9458724a7821a1b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
