@@ -97,8 +97,9 @@ rm -f out/ninja_build
 # Ignore defaults and test rules.
 APEX_QUERY='attr(updatable, 1, //...) - kind("_defaults rule", //...) - kind("apex_test_ rule", //...)'
 APEX_VNDK_QUERY="kind(\"apex_vndk rule\", //...)"
+CTS_QUERY="attr(\"test_suites\", \"cts\", //...)"
 
-BP2BUILD_PROGRESS_MODULES+=( $(get_soong_names_from_queryview "${APEX_QUERY}"" + ""${APEX_VNDK_QUERY}" ) )
+BP2BUILD_PROGRESS_MODULES+=( $(get_soong_names_from_queryview "${APEX_QUERY}"" + ""${APEX_VNDK_QUERY}"" + ""${CTS_QUERY}" ) )
 
 bp2build_progress_script="//build/bazel/scripts/bp2build_progress:bp2build_progress"
 bp2build_progress_output_dir="${DIST_DIR}/bp2build-progress"
