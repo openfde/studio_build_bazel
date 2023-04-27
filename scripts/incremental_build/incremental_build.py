@@ -230,7 +230,6 @@ def main():
         if build_info['ninja_explains'] == 0:
           break
       if run != -1 and desc == 'no change WARMUP':
-        print('finish_warm_up_run ', run)
         global FIRST_RUN_AFTER_WARMUP
         FIRST_RUN_AFTER_WARMUP = run + 2
       logging.info(' DONE %s %s [%s]', build_type.name,
@@ -242,7 +241,9 @@ def main():
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
 
-  perf_metrics.copy_non_revert_metrics_to(user_input.log_dir, FIRST_RUN_AFTER_WARMUP)
+  if user_input.ci_mode:
+    perf_metrics.copy_first_metrics_after_warmup(user_input.log_dir,
+    user_input.log_dir.parent.joinpath('logs'), FIRST_RUN_AFTER_WARMUP)
   perf_metrics.tabulate_metrics_csv(user_input.log_dir)
   perf_metrics.display_tabulated_metrics(user_input.log_dir)
   pretty.summarize_metrics(user_input.log_dir)
