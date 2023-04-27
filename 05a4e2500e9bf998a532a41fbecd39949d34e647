@@ -70,6 +70,30 @@
       },
       "revId": "05a4e2500e9bf998a532a41fbecd39949d34e647",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6258711_4219fbd5",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-04-27T14:14:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7e9d315_19096098",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "05a4e2500e9bf998a532a41fbecd39949d34e647",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
