@@ -236,6 +236,9 @@ def main():
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
 
+  # TODO(juu): Change the boolean once gcl command has 'ci-mode' flag
+  if not user_input.ci_mode:
+    perf_metrics.copy_non_revert_metrics_to(user_input.log_dir)
   perf_metrics.tabulate_metrics_csv(user_input.log_dir)
   perf_metrics.display_tabulated_metrics(user_input.log_dir)
   pretty.summarize_metrics(user_input.log_dir)

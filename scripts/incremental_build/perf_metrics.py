@@ -69,6 +69,23 @@ def _copy_pbs_to(d: Path):
   if bp2build_pb.exists():
     shutil.copy(bp2build_pb, d.joinpath(BP2BUILD_PB))
 
+def copy_non_revert_metrics_to(d: Path):
+  # This function will only be used in CI
+  dirs = glob.glob(f'{util.RUN_DIR_PREFIX}*', root_dir=d)
+  dirs.sort(key=lambda x: int(x[1 + len(util.RUN_DIR_PREFIX):]))
+  if len(dirs) <= 1:
+    raise RuntimeError('revert build has not run!')
+  last_non_revert_run = dirs[-2]
+  last_non_revert_run_path = d.joinpath(last_non_revert_run)
+  soong_pb = last_non_revert_run_path.joinpath(SOONG_PB)
+  soong_build_pb = last_non_revert_run_path.joinpath(SOONG_BUILD_PB)
+  bp2build_pb = last_non_revert_run_path.joinpath(BP2BUILD_PB)
+  if soong_pb.exists():
+    shutil.copy(soong_pb, d.parent / 'logs')
+  if soong_build_pb.exists():
+    shutil.copy(soong_build_pb, d.parent / 'logs')
+  if bp2build_pb.exists():
+    shutil.copy(bp2build_pb, d.parent / 'logs')
 
 def archive_run(d: Path, build_info: dict[str, any]):
   _copy_pbs_to(d)
