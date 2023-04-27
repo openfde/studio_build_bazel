@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000043699268",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2565433?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "e6cac97e_ebaff20b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "utils/cmake.cquery.bzl",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "utils/cmake.cquery.bzl",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "utils/cmake.cquery.bzl",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "        i\n        for i in quote_includes + system_includes + includes\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5e7f1412_e80f8716",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-04-27T00:33:05Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier utils/cmake.cquery.bzl` to format the file, or apply the suggested fix.",
+      "revId": "3a995a8fd9f775b9a5103cf842a41322baab2b86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
