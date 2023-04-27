@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79dc9b11_510389fd",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-04-27T15:23:09Z",
+      "side": 1,
+      "message": "are these the -isystem includes? We have a compiler generator script that creates \"g++/gcc\" wrappers that will set these (See https://source.corp.google.com/android/external/qemu/android/scripts/unix/gen-android-sdk-toolchain.sh;rcl\u003ddefcbe0518efee581fda783a9b17bd7db9412679;l\u003d615).",
+      "revId": "d8449f3fd34b9e6c90e31c22188d61ab29fc3f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be8f83da_64d1d9d0",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-04-27T15:23:09Z",
+      "side": 1,
+      "message": "would set([....]) work or does that not exist in bzl?",
+      "revId": "d8449f3fd34b9e6c90e31c22188d61ab29fc3f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
