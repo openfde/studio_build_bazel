@@ -62,6 +62,7 @@ class UserInput:
   description: Optional[str]
   log_dir: Path
   targets: list[str]
+  ci_mode: bool
 
 
 @functools.cache
@@ -145,6 +146,9 @@ def get_user_input() -> UserInput:
   p.add_argument('targets', nargs='*', default=['nothing'],
                  help='Targets to run, e.g. "libc adbd". '
                       'Defaults to %(default)s')
+  p.add_argument('--ci-mode', default=False, action='store_true',
+                 help='Only use it for CI runs.It will copy the '
+                      'non-revert metrics to the logs directory in CI')
 
   options = p.parse_args()
 
@@ -207,4 +211,5 @@ def get_user_input() -> UserInput:
     chosen_cujgroups=chosen_cujgroups,
     description=options.description,
     log_dir=Path(options.log_dir).resolve(),
-    targets=options.targets)
+    targets=options.targets,
+    ci_mode=options.ci_mode)
