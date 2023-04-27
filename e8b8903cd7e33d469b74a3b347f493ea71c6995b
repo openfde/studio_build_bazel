@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12048eb0_48393f65",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-27T21:03:11Z",
+      "side": 1,
+      "message": "Why are we doing things this way? The current state kind of seems like the opposite of what you want, no ? If it\u0027s ci-mode, then you want to copy the metrics...",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef5781ce_879ae26c",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-27T21:03:11Z",
+      "side": 1,
+      "message": "Isn\u0027t it the case that some script runs might not actually end with a revert? Like what about our `benchmark_prod-droid-clean` run? This runs just --cuj clean, which has runs:\n\n```\nno change WARMUP\nclean\n```\n\nWouldn\u0027t your change do the wrong thing, then? It would grab the WARMUP phase logs.",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df558809_0fe4db4e",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-27T21:03:11Z",
+      "side": 1,
+      "message": "Would it make sense to have a bidirectional source/destination map, to be consistent with _copy_pbs_to ? That way we ensure these remain in-sync?",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419afa99_474d4528",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-27T21:03:11Z",
+      "side": 1,
+      "message": "This should probably describe what the important differences are, as well as explaining \"you should only ever use this with CI runs\" :)",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
