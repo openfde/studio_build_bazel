@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e27baaf_c764f1f7",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-04-27T18:34:33Z",
+      "side": 1,
+      "message": "These are not the `-isystem` set in the toolchain, but the library-level includes that you would normally set with `-I`.\n\nBazel\u0027s cpp rules somehow choose to not using `-I` in most cases, but `-isystem` and `-iquote` together (and relies on ordering to make sure library-level includes are picked up first).\n\nSo joining them gives you the includes that you can use with `-I`.",
+      "parentUuid": "79dc9b11_510389fd",
+      "revId": "d8449f3fd34b9e6c90e31c22188d61ab29fc3f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be8f83da_64d1d9d0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-27T15:23:09Z",
       "side": 1,
       "message": "would set([....]) work or does that not exist in bzl?",
+      "revId": "d8449f3fd34b9e6c90e31c22188d61ab29fc3f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db01fee_6a34719a",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-04-27T18:34:33Z",
+      "side": 1,
+      "message": "No bazel uses starlark which does not have sets, only dicts.",
+      "parentUuid": "be8f83da_64d1d9d0",
       "revId": "d8449f3fd34b9e6c90e31c22188d61ab29fc3f5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
