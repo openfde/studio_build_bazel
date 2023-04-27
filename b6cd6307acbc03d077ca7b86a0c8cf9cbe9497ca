@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae118a8_0eca9aa2",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-04-27T19:35:31Z",
+      "side": 1,
+      "message": "Can we call this \"make_kt_compiler_opt\" so it\u0027s more clear that a target is generated in this function?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "b6cd6307acbc03d077ca7b86a0c8cf9cbe9497ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
