@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89814452_c13c50c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T19:28:35Z",
+      "side": 1,
+      "message": "I see. Did you also verify that this continues to operate as intended with a successful build?\n\nTo verify --upload-only actually took place, you could add a print statement hack in soong. But it\u0027s up to you. It\u0027s your responsibility to ensure that you\u0027ve done sufficient manual testing for this CL.",
+      "parentUuid": "591e2896_527d562c",
+      "revId": "f1da264485bc2153798508a733845fcbb7ffa229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c998cf82_b634b392",
         "filename": "bin/b",
         "patchSetId": 1
