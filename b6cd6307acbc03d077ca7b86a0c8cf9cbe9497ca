@@ -22,6 +22,30 @@
       },
       "revId": "b6cd6307acbc03d077ca7b86a0c8cf9cbe9497ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b19370_1ea432b3",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-04-28T15:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae118a8_0eca9aa2",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "b6cd6307acbc03d077ca7b86a0c8cf9cbe9497ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
