@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e071ed35_e3820392",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-04-28T18:34:10Z",
+      "side": 1,
+      "message": "not blocking, but we should check if we need similar behavior for cc_binary targets as well or a different sorting.",
+      "range": {
+        "startLine": 410,
+        "startChar": 15,
+        "endLine": 410,
+        "endChar": 19
+      },
+      "revId": "ab2d9d0402e1cbd7ccc47d938f851e8595623cc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
