@@ -13,8 +13,8 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
-load(":host_for_device.bzl", "java_host_for_device")
-load(":import.bzl", "java_import")
+load(":java_host_for_device.bzl", "java_host_for_device")
+load(":java_import.bzl", "java_import")
 
 Platform = provider(
     "Platform of the leaf dependency in a linear dependency chain",

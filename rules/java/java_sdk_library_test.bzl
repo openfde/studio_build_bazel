@@ -13,7 +13,7 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
-load(":sdk_library.bzl", "JavaSdkLibraryInfo", "java_sdk_library")
+load(":java_sdk_library.bzl", "JavaSdkLibraryInfo", "java_sdk_library")
 
 def _basic_java_sdk_library_test_impl(ctx):
     env = analysistest.begin(ctx)

@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("//build/bazel/rules/java:sdk_library.bzl", "JavaSdkLibraryInfo")
+load("//build/bazel/rules/java:java_sdk_library.bzl", "JavaSdkLibraryInfo")
 
 METALAVA_ARGS = [
     "--quiet",

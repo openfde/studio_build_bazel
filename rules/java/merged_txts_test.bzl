@@ -16,8 +16,8 @@ limitations under the License.
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load(":java_sdk_library.bzl", "java_sdk_library")
 load(":merged_txts.bzl", "merged_txts")
-load(":sdk_library.bzl", "java_sdk_library")
 
 SCOPE_TO_JAVA_SDK_LIBRARY_FILE = {
     "public": "sdk_public.txt",
