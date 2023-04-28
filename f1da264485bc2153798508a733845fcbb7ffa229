@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9a2438_35a8d60e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-04-28T20:08:36Z",
+      "side": 1,
+      "message": "I verified with prints in upload.go for all cases. Thanks for the diligent review!",
+      "parentUuid": "89814452_c13c50c9",
+      "revId": "f1da264485bc2153798508a733845fcbb7ffa229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c998cf82_b634b392",
