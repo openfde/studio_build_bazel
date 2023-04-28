@@ -17,11 +17,11 @@ load(
     _java_binary = "java_binary",
 )
 load(
-    "//build/bazel/rules/java:import.bzl",
+    "//build/bazel/rules/java:java_import.bzl",
     _java_import = "java_import",
 )
 load(
-    "//build/bazel/rules/java:library.bzl",
+    "//build/bazel/rules/java:java_library.bzl",
     _java_library = "java_library",
 )
 
