@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4820fd_1f2c07c2",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-28T01:23:46Z",
+      "side": 1,
+      "message": "Because currently the CI runs do not have the `--ci-mode` flag. I would like to have this changes merged first to fix current directory issues. And I will have 1. another CL to switch back to correct boolean along with the 2. CI change(add ci-mode tag in build command). 1 and 2 would be merged in the same time.",
+      "parentUuid": "12048eb0_48393f65",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef5781ce_879ae26c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-27T21:03:11Z",
       "side": 1,
       "message": "Isn\u0027t it the case that some script runs might not actually end with a revert? Like what about our `benchmark_prod-droid-clean` run? This runs just --cuj clean, which has runs:\n\n```\nno change WARMUP\nclean\n```\n\nWouldn\u0027t your change do the wrong thing, then? It would grab the WARMUP phase logs.",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa315caa_cf9f60c0",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-28T01:23:46Z",
+      "side": 1,
+      "message": "Not really. \n1`no change WARMUP` contains the process of \n1.1 build\n1.2. rebuild\n1.3. rebuild\n1.4. rebuild\n\n2`clean` contains the process of \n2.1. build\n2.2 rebuild\n2.3 rebuild\n\nThis will capture the 2.2 rebuild.",
+      "parentUuid": "ef5781ce_879ae26c",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da021f7_3cf4c30c",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-28T01:23:46Z",
+      "side": 1,
+      "message": "For instance, I run code `build/bazel/scripts/incremental_build/incremental_build.sh -b \u0027mixed_prod\u0027  --ci-mode --ignore-repo-diff --cujs clean -- nothing`\n\n_copy_pbs_to() will copy the metrics from outdir to user/timing-Apr27/run- #` each time it finishes the build. Let’s assume there are 10 runs total. \ncopy_non_revert_metrics_to() will then copy the metrics from user/timing-Apr27/run- 9 to user/logs\n\nCould you please elaborate what will be saved in the bidirectional dictionary? Thanks!",
+      "parentUuid": "df558809_0fe4db4e",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419afa99_474d4528",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-04-27T21:03:11Z",
       "side": 1,
       "message": "This should probably describe what the important differences are, as well as explaining \"you should only ever use this with CI runs\" :)",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa23adb8_5dccc805",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-04-28T01:23:46Z",
+      "side": 1,
+      "message": "Updated. Thanks!",
+      "parentUuid": "419afa99_474d4528",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
