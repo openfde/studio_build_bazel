@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e025cea_97525657",
+        "filename": "ci/ensure_allowlist_integrity.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T20:52:03Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s any harm in the per se, but why do we need a clean step?",
+      "revId": "7fba4a1a42035f0c450c45b081dca1d9030ef332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ccd548_efb2b3a1",
+        "filename": "ci/ensure_allowlist_integrity.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T20:52:03Z",
+      "side": 1,
+      "message": "The other e2e tests in mixed_e2e are resilient to the product variables (and out / dist_dir) not being set -- they\u0027ll set them for you.\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/determinism_test.sh;l\u003d31-44;drc\u003d34650543637c25081525c3b729f4e6e5925046d9\n\nCan we ensure this test is equally resilient?",
+      "revId": "7fba4a1a42035f0c450c45b081dca1d9030ef332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
