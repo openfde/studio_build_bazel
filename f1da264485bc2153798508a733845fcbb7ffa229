@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663e20d4_30284ab6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:00:43Z",
+      "side": 1,
+      "message": "In your manual test here, how did you verify that the behavior worked as intended? \n\n1. Isn\u0027t `b nothing` meaningless? Don\u0027t you need to `b build //targetname` ?\n2. Did you verify that the exit code of your `b` invocation, with failure, was correct?\n3. How did you verify `--upload-only` took place?",
+      "revId": "f1da264485bc2153798508a733845fcbb7ffa229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c998cf82_b634b392",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:00:43Z",
+      "side": 1,
+      "message": "There\u0027s some ramifications to this change... We might find that certain subcommands failed, but the script will attempt to proceed. This may mask certain issues, and make this script more difficult to debug.\n\nConsider using exit traps instead? http://redsymbol.net/articles/bash-exit-traps/ \n\nYou can use an exit trap on the bulk of this script to ensure that --upload-metrics-only is called no matter where the script fails.",
+      "revId": "f1da264485bc2153798508a733845fcbb7ffa229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94dc0dfb_92de7d67",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:00:43Z",
+      "side": 1,
+      "message": "Should we exit with the same exit code that bp2build failed with? Otherwise, I think it appears to the bash caller of `b` here that the command succeeded?",
+      "revId": "f1da264485bc2153798508a733845fcbb7ffa229",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
