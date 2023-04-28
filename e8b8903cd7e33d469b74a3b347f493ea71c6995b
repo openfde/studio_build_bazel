@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39bc2ce9_54ecb552",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:55:28Z",
+      "side": 1,
+      "message": "Did you verify the copied-back metrics are as expected? Based on my other comment, it might be that we\u0027re copying back for a rebuild run, which will not have the correct data.\n\nAlso, have you verified this for a CUJ which actually *does* do a revert?",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12048eb0_48393f65",
         "filename": "scripts/incremental_build/incremental_build.py",
         "patchSetId": 3
@@ -32,6 +49,41 @@
       "side": 1,
       "message": "Because currently the CI runs do not have the `--ci-mode` flag. I would like to have this changes merged first to fix current directory issues. And I will have 1. another CL to switch back to correct boolean along with the 2. CI change(add ci-mode tag in build command). 1 and 2 would be merged in the same time.",
       "parentUuid": "12048eb0_48393f65",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b120a62_9a1e452b",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:55:28Z",
+      "side": 1,
+      "message": "Using this approach complicates the rollout procedure of this feature considerably, with little value.\n\nWhy not prepare a CL to change CI to add --ci-mode, and submit *this* change and *that* change close together?\n\nYour proposal:\n1. Commit this change\n    \u003c--- We start seeing metrics changes in CI here\n2. Commit two simultaneous changes  (and, they need to be simultaneous!)\n  2a. Change this code to use --ci-mode correctly\n  2b. Change CI to include --ci-mode\n\n\nAlternative:\n1. Commit a change similar to this but --ci-mode is implemented correctly\n2. Commit a change to add --ci-mode to CI\n   \u003c--- we start seeing metrics changes in CI here\n\n\nThe alternative circumvents the need for an additional change.",
+      "parentUuid": "cf4820fd_1f2c07c2",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5343f7_ca8b63a5",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:55:28Z",
+      "side": 1,
+      "message": "This is not really copying metrics to `d`, it\u0027s copying them to `d.parent/logs`. Perhaps you should modify this function to copy directly to `d`, and make it the caller\u0027s responsibility to specify `d.parent/logs` as the argument?",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -73,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e29b35_c8fadf88",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:55:28Z",
+      "side": 1,
+      "message": "Your explanation highlights an even *worse* issue here, then. Isn\u0027t it the case that 2.2 rebuild will be *fast* (effectively a no-op change from 2.1)? What we really want is the logs from 2.1, right? That\u0027s the actual large build time.\n\nThe code is also then dishonest -- your code to \"remove a revert\" is not actually always removing a revert -- it\u0027s removing the last build. This might not always be a revert.",
+      "parentUuid": "aa315caa_cf9f60c0",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df558809_0fe4db4e",
         "filename": "scripts/incremental_build/perf_metrics.py",
         "patchSetId": 3
@@ -102,6 +172,24 @@
       "side": 1,
       "message": "For instance, I run code `build/bazel/scripts/incremental_build/incremental_build.sh -b \u0027mixed_prod\u0027  --ci-mode --ignore-repo-diff --cujs clean -- nothing`\n\n_copy_pbs_to() will copy the metrics from outdir to user/timing-Apr27/run- #` each time it finishes the build. Let’s assume there are 10 runs total. \ncopy_non_revert_metrics_to() will then copy the metrics from user/timing-Apr27/run- 9 to user/logs\n\nCould you please elaborate what will be saved in the bidirectional dictionary? Thanks!",
       "parentUuid": "df558809_0fe4db4e",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60acda7_f755704d",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-04-28T16:55:28Z",
+      "side": 1,
+      "message": "In pseudocode, _copy_pbs_to() effectively does:\n\n- Copy soong_metrics to $d/soong_metrics\n- Copy soong_build_metrics.pb to $d/soong_build_metrics.pb\n- Copy bp2build_metrics.pb to $d/bp2build_metrics.pb\n\nYour code reverses that, right?\n\n- Copy $runpath/soong_metrics to ../logs/soong_metrics\n- Copy $runpath/soong_build_metrics.pb to ../logs/soong_build_metrics.pb\n- Copy $runpath/bp2build_metrics.pb to ../logs/bp2build_metrics.pb\n\n\nThese two functions can get out of sync, and we might not notice. Imagine we added a new metrics file foo.pb, and only updated _copy_pbs_to(). That\u0027d be maybe hard to catch!\n\nMaybe not a bidirecitonal map, but you should have a constant which contains a list of all metrics files we expect to copy:\n\n[SOONG_PB, SOONG_BUILD_PB, BP2BUILD_BP]\n\nThen you can iterate through the list and copy each element in it, and do that from both functions.",
+      "parentUuid": "9da021f7_3cf4c30c",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
