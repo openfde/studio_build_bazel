@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8585b3f1_977570cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-01T18:34:06Z",
+      "side": 1,
+      "message": "Updated and verified to copy the first run after warmup.\nYes, the revert run is executed.",
+      "parentUuid": "39bc2ce9_54ecb552",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12048eb0_48393f65",
@@ -71,6 +89,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e41f622_58fd15db",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-01T18:34:06Z",
+      "side": 1,
+      "message": "Agreed and I will mail a CI CL. I implemented this way because that\u0027s the way I could use for abtd test(given that CI command does not have flag). And CI change usually would take longer time to get approved. I initially thought this CL would get approved much sooner than CI changes and want to have more data in CI runs.",
+      "parentUuid": "5b120a62_9a1e452b",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de5343f7_ca8b63a5",
@@ -84,6 +120,24 @@
       "writtenOn": "2023-04-28T16:55:28Z",
       "side": 1,
       "message": "This is not really copying metrics to `d`, it\u0027s copying them to `d.parent/logs`. Perhaps you should modify this function to copy directly to `d`, and make it the caller\u0027s responsibility to specify `d.parent/logs` as the argument?",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8c262d_2b5f2bdc",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-01T18:34:06Z",
+      "side": 1,
+      "message": "Updated. Thanks!",
+      "parentUuid": "de5343f7_ca8b63a5",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -141,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7912e1_053cb742",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-01T18:34:06Z",
+      "side": 1,
+      "message": "Yeah you are right. Updated to copy the first run after warmup.",
+      "parentUuid": "97e29b35_c8fadf88",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df558809_0fe4db4e",
@@ -190,6 +262,24 @@
       "side": 1,
       "message": "In pseudocode, _copy_pbs_to() effectively does:\n\n- Copy soong_metrics to $d/soong_metrics\n- Copy soong_build_metrics.pb to $d/soong_build_metrics.pb\n- Copy bp2build_metrics.pb to $d/bp2build_metrics.pb\n\nYour code reverses that, right?\n\n- Copy $runpath/soong_metrics to ../logs/soong_metrics\n- Copy $runpath/soong_build_metrics.pb to ../logs/soong_build_metrics.pb\n- Copy $runpath/bp2build_metrics.pb to ../logs/bp2build_metrics.pb\n\n\nThese two functions can get out of sync, and we might not notice. Imagine we added a new metrics file foo.pb, and only updated _copy_pbs_to(). That\u0027d be maybe hard to catch!\n\nMaybe not a bidirecitonal map, but you should have a constant which contains a list of all metrics files we expect to copy:\n\n[SOONG_PB, SOONG_BUILD_PB, BP2BUILD_BP]\n\nThen you can iterate through the list and copy each element in it, and do that from both functions.",
       "parentUuid": "9da021f7_3cf4c30c",
+      "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59510d7_f1b92cd7",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-01T18:34:06Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated to call the _copy_pbs_to() in copy_first_metrics_after_warmup() to make sure it stays sync.",
+      "parentUuid": "c60acda7_f755704d",
       "revId": "e8b8903cd7e33d469b74a3b347f493ea71c6995b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
