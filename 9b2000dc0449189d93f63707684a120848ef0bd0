@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfaea0e7_81c98823",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-01T23:22:28Z",
+      "side": 1,
+      "message": "Is \"no change WARMUP\" ever not the first run?\nCould the first run be something else?\n\nIt strikes me that --ci-only generally means that we expect runs of a certain format:\n\n1. no change WARMUP\n2. Change X\n3. Revert X\n\nOR\n\n1. no change WARMUP\n2. clean\n\nIs that correct? Are there any other cases I\u0027m missing?\n\n\nCould you add a little extra validation that this approach is correct? I don\u0027t even mean just one-off double checking, but the script should take some steps to verify that taking the second run is the correct approach, and that there\u0027s nothing strange going on here. In fact, I\u0027d say that, with --ci-only, we should ensure that:\n\n1. There\u0027s only one --cuj specified (doing otherwise would do select to upload the wrong run)\n2. The first run is always \"no change WARMUP\" ? \n3. Anything else you can think of?",
+      "revId": "9b2000dc0449189d93f63707684a120848ef0bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452b7142_b17a5785",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-01T23:22:28Z",
+      "side": 1,
+      "message": "Maybe you should rename this to `_copy_pbs` instead?",
+      "revId": "9b2000dc0449189d93f63707684a120848ef0bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
