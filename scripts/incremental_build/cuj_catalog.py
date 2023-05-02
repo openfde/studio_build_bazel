@@ -30,6 +30,7 @@ from typing import TypeAlias
 
 import util
 import ui
+import replicate
 
 """
 Provides some representative CUJs. If you wanted to manually run something but
@@ -474,9 +475,22 @@ def get_cujgroups() -> list[CujGroup]:
     if util.get_out_dir().exists():
       shutil.rmtree(util.get_out_dir())
 
+  baks: list[Path] = []
+
+  def rebak():
+    while len(baks):
+      b = baks.pop()
+      p = b.with_name(f'{b.name.removesuffix(".bak")}')
+      logging.info(f'Renaming {b} to {p}')
+      shutil.move(b, p)
+
   return [
       CujGroup('', [CujStep('clean', clean)]),
       Warmup,
+      CujGroup('replicate', [
+          CujStep('clone',
+                  lambda: baks.extend(replicate.main_method(['adbd'], int(os.environ.get('REPLICAS'))))),
+          CujStep('revert', rebak)]),
 
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
