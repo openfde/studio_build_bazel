@@ -58,7 +58,7 @@ def _prepare_env() -> (Mapping[str, str], str):
         sys.exit(1)
     else:
       logging.warning(
-        f'Using {target_product}-{variant} instead of {default_product}-eng')
+          f'Using {target_product}-{variant} instead of {default_product}-eng')
   env['TARGET_PRODUCT'] = target_product
   env['TARGET_BUILD_VARIANT'] = variant
   pretty_env_str = [f'{k}={v}' for (k, v) in env.items()]
@@ -103,14 +103,14 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
 
   def recompact_ninja_log():
     subprocess.run([
-      util.get_top_dir().joinpath(
-        'prebuilts/build-tools/linux-x86/bin/ninja'),
-      '-f',
-      util.get_out_dir().joinpath(
-        f'combined-{env.get("TARGET_PRODUCT", "aosp_arm")}.ninja'),
-      '-t', 'recompact'],
-      check=False, cwd=util.get_top_dir(), shell=False,
-      stdout=f, stderr=f)
+        util.get_top_dir().joinpath(
+            'prebuilts/build-tools/linux-x86/bin/ninja'),
+        '-f',
+        util.get_out_dir().joinpath(
+            f'combined-{env.get("TARGET_PRODUCT", "aosp_arm")}.ninja'),
+        '-t', 'recompact'],
+        check=False, cwd=util.get_top_dir(), shell=False,
+        stdout=f, stderr=f)
 
   with open(logfile, mode='w') as f:
     action_count_before = get_action_count()
@@ -139,8 +139,15 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
 
 def _run_cuj(run_dir: Path, build_type: ui.BuildType,
     cujstep: cuj_catalog.CujStep, desc: str, run) -> BuildInfo:
-  run_dir.mkdir(parents=True, exist_ok=False)
+  splits = cujstep.verb.split('-')
+  original = ui.get_user_input().targets
+  if len(splits) == 2 and splits[0] == 'clone':
+    n = int(splits[1])
+    ui.get_user_input().targets = ['adbd']
+    for i in range(1, n + 1):
+      ui.get_user_input().targets.append(f'adbd-{i}')
   (exit_code, build_info) = _build(build_type, run_dir)
+  ui.get_user_input().targets = original
   # if build was successful, run test
   if exit_code != 0:
     build_result = cuj_catalog.BuildResult.FAILED.name
@@ -155,8 +162,8 @@ def _run_cuj(run_dir: Path, build_type: ui.BuildType,
   # summarize
   log_desc = desc if run == 0 else f'rebuild-{run} after {desc}'
   build_info = {
-                 'description': log_desc,
-                 'build_result': build_result
+                   'description': log_desc,
+                   'build_result': build_result
                } | build_info
   logging.info('%s after %s: %s',
                build_info["build_result"], build_info["time"], log_desc)
