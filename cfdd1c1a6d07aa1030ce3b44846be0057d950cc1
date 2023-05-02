@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3b37a2d_c616a948",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2023-05-02T17:32:10Z",
+      "side": 1,
+      "message": "I\u0027ll need to check the data. We can close this for now.",
+      "parentUuid": "4e04f7a5_fcdb4d05",
+      "range": {
+        "startLine": 10,
+        "startChar": 58,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee8d7e2_6819bf07",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -144,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ecdb61f_5ad6a3cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2023-05-02T17:32:10Z",
+      "side": 1,
+      "message": "Great. We could set up the ATP/AnTS export pipeline to get the results in presubmit via AnTS. WDYT?",
+      "parentUuid": "d8d24580_a1dde185",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e7e0a97_5e671237",
         "filename": "tests/deviceless/BUILD",
         "patchSetId": 2
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "Can you elaborate?\n\nI went with this so it\u0027s easy to type `b test //b/b/t/deviceless` as a flagless command.",
       "parentUuid": "3e7e0a97_5e671237",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b3771_95ead92e",
+        "filename": "tests/deviceless/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2023-05-02T17:32:10Z",
+      "side": 1,
+      "message": "Having a hard-coded list would lead to N teams having to touch that file. We prefer the tag-based approach since every team touches their own code. That being said, it\u0027s fine if this is an intermediate step.",
+      "parentUuid": "68bfde95_d678c14e",
       "range": {
         "startLine": 4,
         "startChar": 12,
