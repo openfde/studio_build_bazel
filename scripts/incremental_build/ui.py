@@ -55,7 +55,7 @@ class BuildType(Enum):
     return self.name.lower()
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass(frozen=False)
 class UserInput:
   build_types: list[BuildType]
   chosen_cujgroups: list[int]
