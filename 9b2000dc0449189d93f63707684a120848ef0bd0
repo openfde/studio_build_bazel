@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8478f5_41373d71",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-02T06:23:24Z",
+      "side": 1,
+      "message": "Warmup will always be the first to execute based on the build command in CI andhow it is implemented in https://cs.android.com/android/platform/superproject/+/master:build/bazel/scripts/incremental_build/incremental_build.py;drc\u003d74a9785737ef9401e09558c365239e75243aab0a;l\u003d235. All the CI runs are exact the same format as what you mentioned above.\n\nI also added the script to ensure when running ci-mode\n1. Only one CUJ group will be allowed.\n2. Only one build type will be allowed.\n3. With 1 and 2, we can ensure warmup run will only be the first to execute in CI-mode.\n\nThanks!",
+      "parentUuid": "dfaea0e7_81c98823",
+      "revId": "9b2000dc0449189d93f63707684a120848ef0bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452b7142_b17a5785",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-01T23:22:28Z",
       "side": 1,
       "message": "Maybe you should rename this to `_copy_pbs` instead?",
+      "revId": "9b2000dc0449189d93f63707684a120848ef0bd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "518d7b02_cae8eb81",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-02T06:23:24Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated.",
+      "parentUuid": "452b7142_b17a5785",
       "revId": "9b2000dc0449189d93f63707684a120848ef0bd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
