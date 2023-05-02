@@ -98,6 +98,9 @@ def cc_library_shared(
         tidy_disabled_srcs = None,
         tidy_timeout_srcs = None,
         tidy_gen_header_filter = None,
+
+        # For android_binary compatibility
+        so_for_android_binary = None,
         **kwargs):
     "Bazel macro to correspond with the cc_library_shared Soong module."
 
@@ -305,6 +308,19 @@ def cc_library_shared(
         fdo_profile = fdo_profile,
         tags = tags,
     )
+
+    if so_for_android_binary:
+        native.genrule(
+            name = so_for_android_binary + "_copy",
+            srcs = [stripped_name],
+            outs = [so_for_android_binary + ".copied.so"],
+            cmd = "cp $< $@",
+        )
+
+        native.cc_import(
+            name = so_for_android_binary,
+            shared_library = so_for_android_binary + ".copied.so",
+        )
 
 def _create_dynamic_library_linker_input_for_file(ctx, shared_info, output):
     cc_toolchain = find_cpp_toolchain(ctx)

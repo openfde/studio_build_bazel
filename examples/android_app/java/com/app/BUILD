@@ -12,7 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("//build/bazel/rules/android:rules.bzl", "aar_import", "android_binary", "android_library")
+load("//build/bazel/rules/android:rules.bzl",
+    "aar_import",
+    "android_binary",
+    "android_library")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
 
@@ -26,7 +29,7 @@ android_binary(
     deps = [
         ":applib",
         # TODO(b/240555494): re-enable JNI when it is supported
-        # ":jni",
+        ":jni.compat.so",
     ],
 )
 
@@ -79,6 +82,7 @@ cc_library_shared(
     name = "jni",
     srcs = ["jni.cc"],
     deps = [":jni_dep"],
+    so_for_android_binary = "jni.compat.so",
 )
 
 cc_library_static(
