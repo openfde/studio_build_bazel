@@ -240,6 +240,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9973dc40_bf10fb8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2023-05-02T18:35:18Z",
+      "side": 1,
+      "message": "https://g3doc.corp.google.com/wireless/android/busytown/ants_watcher/g3doc/configuring-bazel.md?cl\u003dhead",
+      "parentUuid": "da69b210_2d0ddaad",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e7e0a97_5e671237",
         "filename": "tests/deviceless/BUILD",
         "patchSetId": 2
