@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e04f7a5_fcdb4d05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-02T17:24:41Z",
+      "side": 1,
+      "message": "No it doesn\u0027t. Is `atest --host` actually used by general developers locally or more of an atest developer feature?",
+      "parentUuid": "3a243b1d_972d0ce6",
+      "range": {
+        "startLine": 10,
+        "startChar": 58,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ee8d7e2_6819bf07",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-02T16:58:04Z",
       "side": 1,
       "message": "Could you put the actual command?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc95c01_46367337",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-02T17:24:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee8d7e2_6819bf07",
       "range": {
         "startLine": 12,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d24580_a1dde185",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-02T17:24:41Z",
+      "side": 1,
+      "message": "yes, https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/bp2build.sh;l\u003d39-44;drc\u003da2008d3d2d71265db3ecf0224975bed1fb61da66 and https://cs.android.com/android/platform/superproject/+/master:build/bazel/ci/build_with_bazel.sh;l\u003d88-95;drc\u003da2008d3d2d71265db3ecf0224975bed1fb61da66 triggers this as `b test //build/...`.",
+      "parentUuid": "decb6198_3f712542",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e7e0a97_5e671237",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-02T16:58:04Z",
       "side": 1,
       "message": "QQ. Why not use tags?",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 22
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68bfde95_d678c14e",
+        "filename": "tests/deviceless/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-02T17:24:41Z",
+      "side": 1,
+      "message": "Can you elaborate?\n\nI went with this so it\u0027s easy to type `b test //b/b/t/deviceless` as a flagless command.",
+      "parentUuid": "3e7e0a97_5e671237",
       "range": {
         "startLine": 4,
         "startChar": 12,
