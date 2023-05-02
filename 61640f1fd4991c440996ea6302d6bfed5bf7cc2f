@@ -66,6 +66,73 @@
       "message": "File is not formatted. Run `buildifier examples/android_app/java/com/app/BUILD` to format the file, or apply the suggested fix.",
       "revId": "61640f1fd4991c440996ea6302d6bfed5bf7cc2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044049255",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2576390?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ef121792_9a856fe9",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/android_app/java/com/app/BUILD",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 16,
+                "endChar": 0
+              },
+              "replacement": "load(\n    \"//build/bazel/rules/android:rules.bzl\",\n"
+            },
+            {
+              "path": "examples/android_app/java/com/app/BUILD",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "    \"android_library\",\n)\n"
+            },
+            {
+              "path": "examples/android_app/java/com/app/BUILD",
+              "range": {
+                "startLine": 84,
+                "startChar": 0,
+                "endLine": 84,
+                "endChar": 0
+              },
+              "replacement": "    so_for_android_binary \u003d \"jni.compat.so\",\n"
+            },
+            {
+              "path": "examples/android_app/java/com/app/BUILD",
+              "range": {
+                "startLine": 85,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "17a4b852_ccf5c3ea",
+        "filename": "examples/android_app/java/com/app/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-02T18:34:13Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/android_app/java/com/app/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "61640f1fd4991c440996ea6302d6bfed5bf7cc2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
