@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1493e524_e05edfe1",
+        "filename": "examples/soong_config_variables/plus_os/test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-04T18:22:44Z",
+      "side": 1,
+      "message": "I\u0027d rather not make infrastructure for this test that needs to run both soong and bazel, but I added a pure starlark test that will be run on CI.",
+      "parentUuid": "393bb58d_92f029b8",
+      "range": {
+        "startLine": 3,
+        "startChar": 24,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548dd117_234f05b6",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b03602a_5fccfed6",
+        "filename": "utils/config_setting_boolean_algebra.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-04T18:22:44Z",
+      "side": 1,
+      "message": "Yes, exactly. We could upstream it but I don\u0027t think it\u0027s a big deal for now.",
+      "parentUuid": "548dd117_234f05b6",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55ff2fac_1df2dde0",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-04T11:29:00Z",
       "side": 1,
       "message": "Can you elaborate on this comment with the final generated aliases and config setting groups?\n\nb query --output\u003dbuild should flatten everything as BUILD file format.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a437de8_87d344a9",
+        "filename": "utils/config_setting_boolean_algebra.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-04T18:22:44Z",
+      "side": 1,
+      "message": "Added a comment that there are more internal config settings, but I don\u0027t want to document exactly what they are, because we could change them in updates to this method. For example, the current implementation creates more internal config settings than necessary and could be optimized.",
+      "parentUuid": "55ff2fac_1df2dde0",
       "range": {
         "startLine": 62,
         "startChar": 1,
