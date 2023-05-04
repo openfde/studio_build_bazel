@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f702f19_1a57ab18",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-04T23:36:27Z",
+      "side": 1,
+      "message": "it\u0027s an empty string if uninitialized. I verified by adding an \"exit 1\" after the bp2build call",
+      "parentUuid": "2bbdf825_58deaf03",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323baeb1_223044bc",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eeafe9_d5b80eae",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-04T23:36:27Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "323baeb1_223044bc",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a234104_1dc0098a",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-04T22:11:22Z",
       "side": 1,
       "message": "Why do we need bazel_exit_code_string ? Can we just leverage bazel_exit_code?",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bea9e9c_ee91ec48",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-04T23:36:27Z",
+      "side": 1,
+      "message": "This way is cleaner - it\u0027s unset if bazel hasn\u0027t run",
+      "parentUuid": "7a234104_1dc0098a",
       "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

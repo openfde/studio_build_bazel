@@ -16,6 +16,24 @@
       "message": "Did you mean to remove this?",
       "revId": "d4e80ef809a7bab027e46ac8a241ce87048db56c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9acf5f_9b1b36c9",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-04T23:36:27Z",
+      "side": 0,
+      "message": "yes - that way if bazel fails, the script proceeds.",
+      "parentUuid": "8a46151b_488ee0ab",
+      "revId": "d4e80ef809a7bab027e46ac8a241ce87048db56c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
