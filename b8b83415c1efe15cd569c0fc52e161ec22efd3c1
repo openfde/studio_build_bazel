@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbdf825_58deaf03",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-04T22:11:22Z",
+      "side": 1,
+      "message": "What happens if this trap triggers without bazel_exit_code_string set?",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323baeb1_223044bc",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-04T22:11:22Z",
+      "side": 1,
+      "message": "Accidental inclusion?",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a234104_1dc0098a",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-04T22:11:22Z",
+      "side": 1,
+      "message": "Why do we need bazel_exit_code_string ? Can we just leverage bazel_exit_code?",
+      "revId": "b8b83415c1efe15cd569c0fc52e161ec22efd3c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
