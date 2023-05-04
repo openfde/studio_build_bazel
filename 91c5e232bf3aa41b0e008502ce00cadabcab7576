@@ -16,6 +16,75 @@
       "message": "e",
       "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393bb58d_92f029b8",
+        "filename": "examples/soong_config_variables/plus_os/test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-04T11:29:00Z",
+      "side": 1,
+      "message": "can we split this to the device and deviceless test so that we can run the deviceless one on CI?\n\nor conditionally only run the device one if calling adb finds a device.",
+      "range": {
+        "startLine": 3,
+        "startChar": 24,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548dd117_234f05b6",
+        "filename": "utils/config_setting_boolean_algebra.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-04T11:29:00Z",
+      "side": 1,
+      "message": "Am I understanding correct that this is an abstraction over config_setting_group for easier nesting?\n\nMight this be useful for upstreaming to skylib\u0027s selects.bzl?",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ff2fac_1df2dde0",
+        "filename": "utils/config_setting_boolean_algebra.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-04T11:29:00Z",
+      "side": 1,
+      "message": "Can you elaborate on this comment with the final generated aliases and config setting groups?\n\nb query --output\u003dbuild should flatten everything as BUILD file format.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
