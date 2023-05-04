@@ -262,6 +262,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2ff487_b279360d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-04T09:01:09Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve added you to a thread with Chris to discuss metrics collection and test result exports.",
+      "parentUuid": "9973dc40_bf10fb8d",
+      "range": {
+        "startLine": 13,
+        "startChar": 6,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "cfdd1c1a6d07aa1030ce3b44846be0057d950cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e7e0a97_5e671237",
