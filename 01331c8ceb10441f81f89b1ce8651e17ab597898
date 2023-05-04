@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316c7899_62211672",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-04T22:53:03Z",
+      "side": 1,
+      "message": "BuildVersionTags is a list, so this should be an empty list",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "01331c8ceb10441f81f89b1ce8651e17ab597898",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
