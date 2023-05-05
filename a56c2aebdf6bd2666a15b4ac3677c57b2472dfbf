@@ -133,6 +133,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76c99ec_7bd79cd7",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T21:32:34Z",
+      "side": 1,
+      "message": "For consistency with [skylib](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/selects.bzl#L114), an error seems most appropriate and the least confusing behavior here.",
+      "parentUuid": "c6adef10_ffa173c8",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "48ced86d_d7795dc5",
