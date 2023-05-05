@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbe6018_00dda36b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "In general, LGTM, biggest questions are around the test that can\u0027t run on CI and the choice for AND/OR with an empty list.",
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791e0427_4f91ca23",
+        "filename": "examples/soong_config_variables/plus_os/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "nit: throughout can you make sure we have licensing headers?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a58523_700ba12d",
+        "filename": "product_variables/settings.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "any example here might be helpful or a reference to the example below.\n\nIs this alias primarily for use in the conditions default + arch or would it be expected to ever appear in an actual BUILD file?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 73
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e402a0e_e188846d",
+        "filename": "utils/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "nit: can we use the one in skylib rather than copying it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec99ca5_e94addd4",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "nit: an actual struct may be more readable here",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6adef10_ffa173c8",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "the `AND` and `OR` with an empty list are a bit interesting case the behavior of these is not obvious to me. At the least, I\u0027d expect them to have the same outcome or an error.\n\nWhy did we choose always_on for `and` with an empty list but always_off for `or` with an empty list ?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ced86d_d7795dc5",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-05T19:34:18Z",
+      "side": 1,
+      "message": "nit: a description may be more helpful both to understanding the test and debugging",
+      "range": {
+        "startLine": 108,
+        "startChar": 31,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
