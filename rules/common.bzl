@@ -51,3 +51,9 @@ def strip_bp2build_label_suffix(name):
     for suffix in _BP2BUILD_LABEL_SUFFIXES:
         name = name.removesuffix(suffix)
     return name
+
+MetadataFileInfo = provider(
+    fields = {
+        "metadata_file": "METADATA file of a module",
+    },
+)
