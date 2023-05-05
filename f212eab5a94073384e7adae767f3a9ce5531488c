@@ -16,6 +16,24 @@
       "message": "I feel like the description doesn\u0027t really express what this CL is doing.",
       "revId": "f212eab5a94073384e7adae767f3a9ce5531488c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ef77d0_28082348",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-05T19:36:37Z",
+      "side": 1,
+      "message": "Accidentally marked this resolved.",
+      "parentUuid": "f70a858f_0c05ce41",
+      "revId": "f212eab5a94073384e7adae767f3a9ce5531488c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
