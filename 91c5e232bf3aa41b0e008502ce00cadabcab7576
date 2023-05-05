@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46bf24e5_9f37335d",
+        "filename": "examples/soong_config_variables/plus_os/test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-05T03:25:09Z",
+      "side": 1,
+      "message": "We already have those in build/soong/tests, e.g apex_comparison_tests: https://cs.android.com/android/platform/superproject/+/master:build/soong/tests/apex_comparison_tests.sh\n\nI think manual test code that don\u0027t run continuously will eventually bitrot and lose its utility/coverage.\n\nBut the analysis test looks fine.",
+      "parentUuid": "1493e524_e05edfe1",
+      "range": {
+        "startLine": 3,
+        "startChar": 24,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548dd117_234f05b6",
