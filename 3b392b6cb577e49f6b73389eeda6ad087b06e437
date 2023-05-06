@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4850d998_0a3e015a",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-05-06T03:09:32Z",
+      "side": 1,
+      "message": "It would be better if this logic was in bp2build, and could tag the apex with the correct name.  We do control the apex rule.",
+      "revId": "3b392b6cb577e49f6b73389eeda6ad087b06e437",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
