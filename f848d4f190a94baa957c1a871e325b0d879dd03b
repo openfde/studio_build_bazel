@@ -16,6 +16,24 @@
       "message": "Would it be better to only use `set +e` to the specific command where we do not want to exit out immediately so that the other command can still exit immediately when an error occurs?",
       "revId": "f848d4f190a94baa957c1a871e325b0d879dd03b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9733d3_405062c9",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-08T19:14:06Z",
+      "side": 1,
+      "message": "This was discussed in chat. I don\u0027t see the value of this since there are only two major \"failure\" points.\n\n1. The bp2build invocation - handled on l54\n2. The bazel command - which we explicitly want the exit code for and wrote this CL to handle.\n\nLet me know if you have a further proposed change",
+      "parentUuid": "b573f9f0_4b734202",
+      "revId": "f848d4f190a94baa957c1a871e325b0d879dd03b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
