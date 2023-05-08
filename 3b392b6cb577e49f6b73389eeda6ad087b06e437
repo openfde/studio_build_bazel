@@ -16,6 +16,24 @@
       "message": "It would be better if this logic was in bp2build, and could tag the apex with the correct name.  We do control the apex rule.",
       "revId": "3b392b6cb577e49f6b73389eeda6ad087b06e437",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68967cf_1dee00da",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-08T18:47:22Z",
+      "side": 1,
+      "message": "Agreed, the tagging is now done in bp2build (aosp/2582550)",
+      "parentUuid": "4850d998_0a3e015a",
+      "revId": "3b392b6cb577e49f6b73389eeda6ad087b06e437",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
