@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b573f9f0_4b734202",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-08T18:55:20Z",
+      "side": 1,
+      "message": "Would it be better to only use `set +e` to the specific command where we do not want to exit out immediately so that the other command can still exit immediately when an error occurs?",
+      "revId": "f848d4f190a94baa957c1a871e325b0d879dd03b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
