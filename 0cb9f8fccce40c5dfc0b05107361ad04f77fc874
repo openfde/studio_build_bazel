@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4da854e_10b6d65b",
+        "filename": "rules/apex/apex_deps_validation.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-08T17:45:52Z",
+      "side": 1,
+      "message": "Can\u0027t you just add `apex_available\u003d//apex_available:anyapex` to this module in the bp2build converter instead of ignoring it here?",
+      "revId": "0cb9f8fccce40c5dfc0b05107361ad04f77fc874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
