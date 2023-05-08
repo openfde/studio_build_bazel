@@ -34,6 +34,24 @@
       "parentUuid": "b573f9f0_4b734202",
       "revId": "f848d4f190a94baa957c1a871e325b0d879dd03b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b2628b_4ddf2f47",
+        "filename": "bin/b",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-08T20:20:16Z",
+      "side": 1,
+      "message": "+1 to Jason\u0027s suggestion. There are potential for failures outside of Bazel here, especially with future changes to `b`. \n\nIt\u0027s more brittle to assume that the script can only fail in expected ways. There\u0027s also some strange ways that things *could* fail today:\n\n- What if `$BASH_SOURCE` is set incorrectly?\n- What if $PROFILE_OUT is a file that exists? (mkdir -p will fail)\n \nUsing `set +e` here around the bp2build and b invocations is not that much additional work, and makes this script resilient to unexpected behavior.",
+      "parentUuid": "bb9733d3_405062c9",
+      "revId": "f848d4f190a94baa957c1a871e325b0d879dd03b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
