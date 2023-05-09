@@ -67,7 +67,6 @@ cc_toolchain_import(
     ),
     dynamic_mode_libs = [
         target_linux_x64 + "/lib/x86_64-unknown-linux-gnu/libc++.so",
-        target_linux_x64 + "/lib/x86_64-unknown-linux-gnu/libc++.so.1",
     ],
     include_paths = [
         target_linux_x64 + "/include/c++/v1",
