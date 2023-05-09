@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f39568a_21753588",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-09T15:47:33Z",
+      "side": 1,
+      "message": "Unit test would be easier to write if we had a pattern to test macro as introduced in aosp/2528440. I can get back to the CL to get it to a usable state.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 4
+      },
+      "revId": "50cb43790e3f98733072b0a22dd8f7d37d6df5fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
