@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af44cfc3_ceae3bd9",
+        "filename": "examples/soong_config_variables/plus_os/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791e0427_4f91ca23",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45a58523_700ba12d",
@@ -89,6 +113,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f8d4bb91_116e349f",
+        "filename": "utils/BUILD",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "The concept is copied from skylib, but skylib doesn\u0027t actually expose simple always on/off config settings, it instead creates them as part of the config_setting_group macro. Added a comment.",
+      "parentUuid": "3e402a0e_e188846d",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1ec99ca5_e94addd4",
         "filename": "utils/config_setting_boolean_algebra_test.bzl",
         "patchSetId": 5
@@ -100,6 +148,30 @@
       "writtenOn": "2023-05-05T19:34:18Z",
       "side": 1,
       "message": "nit: an actual struct may be more readable here",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44c2fec_31df2607",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "Done, although I find it less readable having to parse 5 lines per test instead of 1.",
+      "parentUuid": "1ec99ca5_e94addd4",
       "range": {
         "startLine": 76,
         "startChar": 8,
@@ -159,6 +231,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "caff4000_b290ba1a",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "You can think of AND/OR as \"match all\" and \"match any\". Do all 0 items match? Yes. Do any items match? No.\n\nAnother way to think of it is if you chain ands/ors, you can add `True` to the chain of ands in order to keep it unchanged, but you add `False` to a chain of ors to keep in unchanged.\n\n`True and a and b`\n`False or a or b`\n\nSo then if we start shortening these chains down to 0 items by removing a/b, we end up with `True` for the and list, and `False` for the or list.\n\nThis matters somewhat if you have `{AND: [some_var, {AND: []}]}`. You want the empty list to not affect the outer AND, so it should be True. And same for ORs, but with False.\n\nIt\u0027s convenient to not have them be an error because you often want to have a variable number of config settings that may end up being empty, like `[\"//build/bazel/rules/apex:apex_global_min_sdk_version_override_\" + str(level) for level in api.api_levels.values() if level \u003e min_sdk_version]`. For that, I had to make a \"match_any_or_false\" utility even before I made the config_setting_boolean_algebra, because the skylib behavior of it being an error was not useful: https://android-review.git.corp.google.com/c/platform/build/bazel/+/2526304/4/rules/apex/sdk_versions.bzl#89\n\nBut yes, it\u0027s interesting, I was thinking of these examples / ways of thinking about it while writing it.",
+      "parentUuid": "c6adef10_ffa173c8",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "48ced86d_d7795dc5",
         "filename": "utils/config_setting_boolean_algebra_test.bzl",
         "patchSetId": 5
@@ -170,6 +266,30 @@
       "writtenOn": "2023-05-05T19:34:18Z",
       "side": 1,
       "message": "nit: a description may be more helpful both to understanding the test and debugging",
+      "range": {
+        "startLine": 108,
+        "startChar": 31,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96cf6d8_ccad292e",
+        "filename": "utils/config_setting_boolean_algebra_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "48ced86d_d7795dc5",
       "range": {
         "startLine": 108,
         "startChar": 31,

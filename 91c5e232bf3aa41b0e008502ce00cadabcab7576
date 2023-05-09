@@ -113,6 +113,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f89b750_68bd82b6",
+        "filename": "examples/soong_config_variables/plus_os/test.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:31:15Z",
+      "side": 1,
+      "message": "I don\u0027t want to add it to soong/tests because those tests are very brittle, I\u0027ve had to change them 4 times already just purely out of rote maintenance instead of actual meaningful changes: aosp/2400020, aosp/2316418, aosp/2323093, aosp/2044703.\n\nI removed this test.sh instead so it doesn\u0027t bitrot.",
+      "parentUuid": "dd548bac_ee98f92d",
+      "range": {
+        "startLine": 3,
+        "startChar": 24,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "91c5e232bf3aa41b0e008502ce00cadabcab7576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548dd117_234f05b6",
