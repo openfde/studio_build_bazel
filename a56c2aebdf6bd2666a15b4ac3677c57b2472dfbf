@@ -90,6 +90,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d5bcba38_f2281d35",
+        "filename": "product_variables/settings.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-05-09T22:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a58523_700ba12d",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 73
+      },
+      "revId": "a56c2aebdf6bd2666a15b4ac3677c57b2472dfbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e402a0e_e188846d",
         "filename": "utils/BUILD",
         "patchSetId": 5
