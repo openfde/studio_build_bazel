@@ -1098,3 +1098,10 @@ def apex(
         flat = True,
         data = [name + "_dist_files"],
     )
+
+    apex_aab(
+        name = name + "_aab",
+        testonly = testonly,
+        mainline_module = name,
+        target_compatible_with = target_compatible_with,
+    )
