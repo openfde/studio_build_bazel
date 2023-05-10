@@ -89,3 +89,12 @@ EXAMPLE_WRAPPER_TARGETS=(
   # aar_import wrapper
   //build/bazel/examples/android_app/java/com/app:import
 )
+
+# These targets are used for testing the .dist macro verb for writing a subset of
+# files into the $DIST_DIR.
+DIST_TARGETS=(
+  //frameworks/av/apex:com.android.media.swcodec.dist
+  //packages/modules/adb/apex:com.android.adbd.dist
+  //system/timezone/apex:com.android.tzdata.dist
+  //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks.dist
+)

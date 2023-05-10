@@ -35,6 +35,7 @@ FLAGS=(
 function build_for_device() {
   local -n build_targets=$1
   local -n test_targets=$2
+  local -n dist_targets=$3
   ###########
   # Iterate over various products supported in the platform build.
   ###########
@@ -79,9 +80,14 @@ function build_for_device() {
 
     # 3. Dist mainline modules.
     build/bazel/bin/bazel ${device_startup_flags[@]} \
-      run //build/bazel/ci/dist:mainline_modules ${FLAGS[@]} \
-      --config=android -- \
-      --dist_dir="${DIST_DIR}/mainline_modules_${arch}"
+      build ${FLAGS[@]} --config=android \
+      ${dist_targets[@]}
+    for t in ${dist_targets[@]}; do
+      build/bazel/bin/bazel ${device_startup_flags[@]} \
+        run  ${FLAGS[@]} --config=android \
+        ${t} \
+        -- --dist_dir="${DIST_DIR}/mainline-modules_${arch}"
+    done
   done
 }
 

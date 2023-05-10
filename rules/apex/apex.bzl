@@ -824,6 +824,13 @@ def _apex_rule_impl(ctx):
             base_with_config_zip = zip_files.apex_with_config,
         ),
         OutputGroupInfo(
+            dist_files = [
+                signed_apex,  # .apex
+                zip_files.apex_only,  # -base.zip
+                apexer_outputs.symbols_used_by_apex,  # native usedby
+                apexer_outputs.backing_libs,  # native backedby
+                apexer_outputs.java_symbols_used_by_apex,  # java usedby
+            ],
             coverage_files = [apexer_outputs.symbols_used_by_apex],
             java_coverage_files = [apexer_outputs.java_symbols_used_by_apex],
             backing_libs = depset([apexer_outputs.backing_libs]),
@@ -1077,4 +1084,17 @@ def apex(
         testonly = testonly,
         target_compatible_with = target_compatible_with,
         **kwargs
+    )
+
+    native.filegroup(
+        name = name + "_dist_files",
+        srcs = [name],
+        output_group = "dist_files",
+    )
+
+    copy_to_dist_dir(
+        name = name + ".dist",
+        testonly = testonly,
+        flat = True,
+        data = [name + "_dist_files"],
     )
