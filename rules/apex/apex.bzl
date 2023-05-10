@@ -1,3 +1,6 @@
+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load(":apex_aab.bzl", "apex_aab")
+
 # Copyright (C) 2021 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -1097,4 +1100,11 @@ def apex(
         testonly = testonly,
         flat = True,
         data = [name + "_dist_files"],
+    )
+
+    apex_aab(
+        name = name + "_aab",
+        testonly = testonly,
+        mainline_module = name,
+        target_compatible_with = target_compatible_with,
     )

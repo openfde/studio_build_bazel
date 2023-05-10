@@ -32,10 +32,31 @@ FLAGS=(
   --keep_going
 )
 
+function dist() {
+  local -n dist_targets=$1
+  local -n dist_dir=$2
+  shift 2
+
+  # build all dist targets
+  build/bazel/bin/bazel ${device_startup_flags[@]} \
+    build ${FLAGS[@]} --config=android \
+    ${dist_targets[@]}
+
+  # then execute the dist script
+  for t in ${dist_targets[@]}; do
+    build/bazel/bin/bazel ${device_startup_flags[@]} \
+      run  ${FLAGS[@]} --config=android \
+      ${t} \
+      -- --dist_dir="${dist_dir}"
+  done
+}
+
 function build_for_device() {
   local -n build_targets=$1
   local -n test_targets=$2
-  local -n dist_targets=$3
+  local -n arch_dependent_dist_targets=$3
+  local -n arch_independent_dist_targets=$4
+  shift 4
   ###########
   # Iterate over various products supported in the platform build.
   ###########
@@ -79,16 +100,10 @@ function build_for_device() {
       ${test_targets[@]}
 
     # 3. Dist mainline modules.
-    build/bazel/bin/bazel ${device_startup_flags[@]} \
-      build ${FLAGS[@]} --config=android \
-      ${dist_targets[@]}
-    for t in ${dist_targets[@]}; do
-      build/bazel/bin/bazel ${device_startup_flags[@]} \
-        run  ${FLAGS[@]} --config=android \
-        ${t} \
-        -- --dist_dir="${DIST_DIR}/mainline-modules_${arch}"
-    done
+    dist $arch_dependent_dist_targets "${DIST_DIR}/mainline-modules_${arch}"
   done
+
+  dist $arch_independent_dist_targets "${DIST_DIR}/mainline-modules"
 }
 
 function build_for_host() {

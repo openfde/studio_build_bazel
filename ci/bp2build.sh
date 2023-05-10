@@ -33,7 +33,11 @@ source "$(dirname $0)/target_lists.sh"
 # Build and test targets for device target platform.
 ###############
 
-build_for_device BUILD_TARGETS TEST_TARGETS DIST_TARGETS
+build_for_device \
+  BUILD_TARGETS \
+  TEST_TARGETS \
+  ARCH_DEPENDENT_DIST_TARGETS \
+  ARCH_INDEPENDENT_DIST_TARGETS
 
 declare -a host_targets
 host_targets+=( "${BUILD_TARGETS[@]}" )

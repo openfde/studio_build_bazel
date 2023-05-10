@@ -90,11 +90,21 @@ EXAMPLE_WRAPPER_TARGETS=(
   //build/bazel/examples/android_app/java/com/app:import
 )
 
-# These targets are used for testing the .dist macro verb for writing a subset of
-# files into the $DIST_DIR.
-DIST_TARGETS=(
+# These targets are used for testing the .dist macro verb for writing a subset
+# of files into the $DIST_DIR.
+#
+# These are arch-dependent so the product is important.
+ARCH_DEPENDENT_DIST_TARGETS=(
   //frameworks/av/apex:com.android.media.swcodec.dist
+  //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks.dist
   //packages/modules/adb/apex:com.android.adbd.dist
   //system/timezone/apex:com.android.tzdata.dist
-  //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks.dist
+)
+
+# These are arch-independent so don't run these in the product loop.
+ARCH_INDEPENDENT_DIST_TARGETS=(
+  //frameworks/av/apex:com.android.media.swcodec_aab.dist
+  //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks_aab.dist
+  //packages/modules/adb/apex:com.android.adbd_aab.dist
+  //system/timezone/apex:com.android.tzdata_aab.dist
 )
