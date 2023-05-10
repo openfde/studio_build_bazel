@@ -25,6 +25,32 @@
       },
       "revId": "87a132d0fe89f52e80ece3c75a61d35019a4f50e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044593575",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2584036?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5b15355e_570b9ddf",
+        "filename": "rules/apex/apex_aab.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-10T08:27:17Z",
+      "side": 1,
+      "message": "unexpected input character \u0027\\\\\u0027",
+      "range": {
+        "startLine": 302,
+        "startChar": 37,
+        "endLine": 302,
+        "endChar": 37
+      },
+      "revId": "87a132d0fe89f52e80ece3c75a61d35019a4f50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
