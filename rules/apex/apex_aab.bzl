@@ -453,3 +453,30 @@ def apex_aab(
         target_compatible_with = target_compatible_with,
         **kwargs
     )
+
+    dist_output_groups = ["bundle_file", "apex_files", "signed_files"]
+    for output_group in dist_output_groups:
+        native.filegroup(
+            name = name + "_" + output_group,
+            testonly = testonly,
+            srcs = [name],
+            output_group = output_group,
+        )
+
+        copy_to_dist_dir(
+            name = name + ".dist_" + output_group,
+            testonly = testonly,
+            strip_components = native.package_name().count("/") + 1,
+            prefix = name,
+            data = [name + "_" + output_group],
+        )
+
+    exec(
+        name = name + ".dist",
+        testonly = testonly,
+        data = [name + ".dist_" + output_group for output_group in dist_output_groups],
+        script = "\n".join([
+            "$(rootpath %s.dist_%s) $@" % (name, output_group)
+            for output_group in dist_output_groups
+        ]),
+    )
