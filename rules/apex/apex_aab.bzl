@@ -1,3 +1,6 @@
+load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
+load("//build/bazel_common_rules/exec:exec.bzl", "exec")
+
 # Copyright (C) 2022 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -299,16 +302,27 @@ def _apex_aab_impl(ctx):
     apex_info = ctx.attr.mainline_module[0][ApexInfo]
     package_name = apex_info.package_name
 
-    if ctx.attr.dev_sign_bundle and ctx.attr.dev_keystore and (package_name.startswith("com.google.android") or package_name.startswith("com.google.mainline")):
+    if ctx.attr.dev_sign_bundle and \
+       ctx.attr.dev_keystore and \
+       (package_name.startswith("com.google.android") or
+        package_name.startswith("com.google.mainline")):
         signed_files = _sign_bundle(ctx, apex_toolchain.aapt2, apex_toolchain.avbtool, module_name, bundle_file, apex_info)
         return [
             DefaultInfo(files = depset([bundle_file] + signed_files)),
-            OutputGroupInfo(apex_files = depset(prefixed_apex_files), signed_files = signed_files),
+            OutputGroupInfo(
+                bundle_file = depset([bundle_file]),
+                apex_files = depset(prefixed_apex_files),
+                signed_files = signed_files,
+            ),
         ]
 
     return [
         DefaultInfo(files = depset([bundle_file])),
-        OutputGroupInfo(apex_files = depset(prefixed_apex_files)),
+        OutputGroupInfo(
+            bundle_file = depset([bundle_file]),
+            apex_files = depset(prefixed_apex_files),
+            signed_files = depset(),
+        ),
     ]
 
 # apex_aab rule creates multi-arch outputs of a Mainline module, such as the
@@ -418,7 +432,14 @@ _apex_aab = rule(
     },
 )
 
-def apex_aab(name, mainline_module, dev_sign_bundle = None, dev_keystore = None, target_compatible_with = [], **kwargs):
+def apex_aab(
+        name,
+        mainline_module,
+        dev_sign_bundle = None,
+        dev_keystore = None,
+        target_compatible_with = [],
+        testonly = False,
+        **kwargs):
     target_compatible_with = select({
         "//build/bazel/platforms/os:android": [],
         "//conditions:default": ["@platforms//:incompatible"],
