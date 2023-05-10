@@ -94,7 +94,11 @@ EXAMPLE_WRAPPER_TARGETS=(
 # files into the $DIST_DIR.
 DIST_TARGETS=(
   //frameworks/av/apex:com.android.media.swcodec.dist
-  //packages/modules/adb/apex:com.android.adbd.dist
-  //system/timezone/apex:com.android.tzdata.dist
+  //frameworks/av/apex:com.android.media.swcodec_aab.dist
   //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks.dist
+  //packages/modules/NeuralNetworks/apex:com.android.neuralnetworks_aab.dist
+  //packages/modules/adb/apex:com.android.adbd.dist
+  //packages/modules/adb/apex:com.android.adbd_aab.dist
+  //system/timezone/apex:com.android.tzdata.dist
+  //system/timezone/apex:com.android.tzdata_aab.dist
 )
