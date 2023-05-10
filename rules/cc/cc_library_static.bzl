@@ -93,6 +93,7 @@ def cc_library_static(
         tidy_disabled_srcs = None,
         tidy_timeout_srcs = None,
         tidy_gen_header_filter = None,
+        tidy_propagate_transitive_tidy_files = None,
         native_coverage = True):
     "Bazel macro to correspond with the cc_library_static Soong module."
 
@@ -257,6 +258,7 @@ def cc_library_static(
         tidy_disabled_srcs = tidy_disabled_srcs,
         tidy_timeout_srcs = tidy_timeout_srcs,
         tidy_gen_header_filter = tidy_gen_header_filter,
+        tidy_propagate_transitive_tidy_files = tidy_propagate_transitive_tidy_files,
     )
 
 def _generate_tidy_files(ctx):
@@ -311,9 +313,10 @@ def _generate_tidy_files(ctx):
 
 def _generate_tidy_actions(ctx):
     transitive_tidy_files = []
-    for ts in get_dep_targets(ctx.attr, predicate = lambda t: ClangTidyInfo in t).values():
-        for t in ts:
-            transitive_tidy_files.append(t[ClangTidyInfo].transitive_tidy_files)
+    if ctx.attr.tidy_propagate_transitive_tidy_files:
+        for ts in get_dep_targets(ctx.attr, predicate = lambda t: ClangTidyInfo in t).values():
+            for t in ts:
+                transitive_tidy_files.append(t[ClangTidyInfo].transitive_tidy_files)
 
     with_tidy = ctx.attr._with_tidy[BuildSettingInfo].value
     allow_local_tidy_true = ctx.attr._allow_local_tidy_true[BuildSettingInfo].value
@@ -614,6 +617,9 @@ _cc_library_combiner = rule(
         "tidy_disabled_srcs": attr.label_list(allow_files = True),
         "tidy_timeout_srcs": attr.label_list(allow_files = True),
         "tidy_gen_header_filter": attr.bool(),
+        "tidy_propagate_transitive_tidy_files": attr.bool(
+            default = True,
+        ),
         "_clang_tidy_sh": attr.label(
             default = Label("@//prebuilts/clang/host/linux-x86:clang-tidy.sh"),
             allow_single_file = True,
