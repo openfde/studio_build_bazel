@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce82407_b5ffd84b",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-05-11T23:42:53Z",
+      "side": 1,
+      "message": "nit: I wonder if we should explicitly list the attrs that should contribute to the transitive tidy files? I understand that will add extra work when updating the attrs of the combiner, but on the other hand it can prevent from adding attrs that shouldn\u0027t be there.",
+      "range": {
+        "startLine": 314,
+        "startChar": 30,
+        "endLine": 314,
+        "endChar": 45
+      },
+      "revId": "afbd6f17e95037f8650b8e2ad3763abfd7aa1e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
