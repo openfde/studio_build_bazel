@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044745800",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2585713?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "9314f6d2_ee4a4ee6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "load(\"//build/bazel/rules:repository.bzl\", \"macos_sdk_repository\", \"selective_local_repository\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8a4a83a3_fe9ace1d",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-11T21:46:50Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toplevel.WORKSPACE` to format the file, or apply the suggested fix.",
+      "revId": "bdb81a5af17db4f2709863468fd230bddbf3f948",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
