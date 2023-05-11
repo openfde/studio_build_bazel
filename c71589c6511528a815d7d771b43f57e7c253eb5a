@@ -408,6 +408,73 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2584924?revision\u003d2",
       "fixSuggestions": [
         {
+          "fixId": "4569c0f5_6458f5f6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_yacc_library.bzl",
+              "range": {
+                "startLine": 149,
+                "startChar": 0,
+                "endLine": 158,
+                "endChar": 0
+              },
+              "replacement": "        name,\n        src,\n        flags \u003d [],\n        gen_location_hh \u003d False,\n        gen_position_hh \u003d False,\n        local_includes \u003d [],\n        implementation_deps \u003d [],\n        implementation_dynamic_deps \u003d [],\n        **kwargs):\n"
+            },
+            {
+              "path": "rules/cc/cc_yacc_library.bzl",
+              "range": {
+                "startLine": 170,
+                "startChar": 0,
+                "endLine": 171,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs\n"
+            },
+            {
+              "path": "rules/cc/cc_yacc_library.bzl",
+              "range": {
+                "startLine": 176,
+                "startChar": 0,
+                "endLine": 177,
+                "endChar": 0
+              },
+              "replacement": "        deps \u003d [_output_parser],  # Generated hdrs\n"
+            },
+            {
+              "path": "rules/cc/cc_yacc_library.bzl",
+              "range": {
+                "startLine": 180,
+                "startChar": 0,
+                "endLine": 181,
+                "endChar": 0
+              },
+              "replacement": "        **kwargs\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c26b747d_2cdf4013",
+        "filename": "rules/cc/cc_yacc_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-11T09:42:58Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_yacc_library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c71589c6511528a815d7d771b43f57e7c253eb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044657429",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2584924?revision\u003d2",
+      "fixSuggestions": [
+        {
           "fixId": "3c130af1_c0fb0120",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -739,6 +806,63 @@
         "id": 1757831
       },
       "writtenOn": "2023-05-11T09:00:59Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_yacc_library_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c71589c6511528a815d7d771b43f57e7c253eb5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044657429",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2584924?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "30045653_4ced1c55",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_yacc_library_test.bzl",
+              "range": {
+                "startLine": 57,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_yacc_library_test.bzl",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/cc/cc_yacc_library_test.bzl",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1cda60b9_c3d060ad",
+        "filename": "rules/cc/cc_yacc_library_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-11T09:42:58Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/cc/cc_yacc_library_test.bzl` to format the file, or apply the suggested fix.",
       "revId": "c71589c6511528a815d7d771b43f57e7c253eb5a",
