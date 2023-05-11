@@ -1884,12 +1884,19 @@ analysis_success_test = analysistest.make(_analysis_success_test)
 def _test_apex_available():
     name = "apex_available"
     test_name = name + "_test"
+    unnecessary_dep = name + "_unneeded_shared_dep"
     static_lib_name = name + "_lib_cc_static"
     lib_headers_name = name + "_lib_cc_headers"
 
+    cc_library_shared(
+        name = unnecessary_dep,
+        srcs = [unnecessary_dep + ".cc"],
+        tags = ["manual"],
+    )
     cc_library_static(
         name = static_lib_name,
         srcs = ["src.cc"],
+        dynamic_deps = [unnecessary_dep],
         tags = [
             "manual",
             "apex_available_checked_manual_for_testing",
