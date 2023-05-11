@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044744099",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2585713?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "055e1c80_cc239833",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/repository.bzl",
+              "range": {
+                "startLine": 237,
+                "startChar": 0,
+                "endLine": 239,
+                "endChar": 0
+              },
+              "replacement": "            doc \u003d \"The SDK versions to look for in the toolchain (e.g. 12.4, \" +\n                  \"13.3). The first version found will be used. An empty \" +\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0caa3c75_385b3a60",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-11T21:29:26Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/repository.bzl` to format the file, or apply the suggested fix.",
+      "revId": "965f5bfc0307cdd9c8f6d1b16647951b6f9ae88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000044744099",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2585713?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "7f0ba07f_423e5f30",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": "load(\"//build/bazel/rules:repository.bzl\", \"macos_sdk_repository\", \"selective_local_repository\")\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fc6cbe09_2d47c8cf",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-11T21:29:26Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toplevel.WORKSPACE` to format the file, or apply the suggested fix.",
+      "revId": "965f5bfc0307cdd9c8f6d1b16647951b6f9ae88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
