@@ -311,8 +311,12 @@ def _generate_tidy_files(ctx):
 
 def _generate_tidy_actions(ctx):
     transitive_tidy_files = []
-    for ts in get_dep_targets(ctx.attr, predicate = lambda t: ClangTidyInfo in t).values():
-        for t in ts:
+    for attr, attr_targets in get_dep_targets(ctx.attr, predicate = lambda t: ClangTidyInfo in t).items():
+        if attr != "deps" and not ctx.attr.shared_linking:
+            # for static libraries, we only want to propagate tidy actions
+            # from whole_archive_deps; these come in through the deps attr
+            continue
+        for t in attr_targets:
             transitive_tidy_files.append(t[ClangTidyInfo].transitive_tidy_files)
 
     with_tidy = ctx.attr._with_tidy[BuildSettingInfo].value
