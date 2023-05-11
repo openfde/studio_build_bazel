@@ -33,9 +33,18 @@ https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/a
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("//build/bazel/rules/apex:sdk_versions.bzl", "maybe_override_min_sdk_version")
 
+# For test apexes that override AOSP test apexes, create a map of the AOSP apex module name to API domain.
+_overridden_test_apex_to_api_domain = {
+    "test_com.android.media.swcodec": "com.android.media.swcodec",
+}
+
 def _get_api_domain(apex_name, base_apex_name):
     # AOSP and Google variants of apexes are part of the same API domain.
     # Test apexes and source apexes are part of the same API domain.
+    # Override test apexes should return the api domain of the overriden test apex
+    if base_apex_name in _overridden_test_apex_to_api_domain:
+        return _overridden_test_apex_to_api_domain.get(base_apex_name)
+
     # Return base_apex_name if it is not empty.
     return base_apex_name or apex_name
 
