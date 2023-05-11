@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e9e8f06_7a528e5f",
+        "filename": "toolchains/cc/rules.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-05-11T20:40:01Z",
+      "side": 1,
+      "message": "nit: can you add a doc attribute for this rule?",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "0561bdbabf48ed8cedace366860e7ebf16a4eeaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
