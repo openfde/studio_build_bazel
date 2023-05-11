@@ -80,7 +80,6 @@ def has_cc_stubs(target):
       If the target has cc stubs
     """
     if CcStubLibrarySharedInfo in target:
-        # This is a stub lib (direct or transitive).
         return True
 
     if CcStubLibrariesInfo in target and target[CcStubLibrariesInfo].has_stubs:
@@ -170,7 +169,9 @@ def _apex_cc_aspect_impl(target, ctx):
     #
     # If a stub-providing lib is in the transitive deps of an apex, then the
     # apex requires the symbols from the platform or other apexes.
-    if has_cc_stubs(target):
+    is_stub_lib = CcStubLibrarySharedInfo in target
+    has_stub_lib = CcStubLibrariesInfo in target and target[CcStubLibrariesInfo].has_stubs
+    if is_stub_lib or has_stub_lib:
         if is_direct_dep:
             # Mark this target as "stub-providing" exports of this APEX,
             # which the system and other APEXes can depend on, and propagate
@@ -182,7 +183,12 @@ def _apex_cc_aspect_impl(target, ctx):
 
             # Mark this target as required from the system either via
             # the system partition, or another APEX, and propagate this list.
-            source_library_label = target[CcStubLibrarySharedInfo].source_library_label
+            if is_stub_lib:
+                # this is the stubs library, so we should add the source library label
+                source_library_label = target[CcStubLibrarySharedInfo].source_library_label
+            else:
+                # this is the implmentation library, so we can add its label directly
+                source_library_label = target.label
 
             # If a stub library is in the "provides" of the apex, it doesn't need to be in the "requires"
             if not is_apex_direct_dep(source_library_label, ctx):
