@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eda6e4c_31b0ddbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-12T19:05:10Z",
+      "side": 1,
+      "message": "nit: There are two change_id in your cl description",
+      "revId": "ecd280a9c4633b270df7786d28bda20514f2b521",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
