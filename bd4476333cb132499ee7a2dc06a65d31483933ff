@@ -16,6 +16,24 @@
       "message": "Forrest run started at https://android-build.googleplex.com/builds/abtd/run/L41600000960630276",
       "revId": "bd4476333cb132499ee7a2dc06a65d31483933ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d012de0_7736cab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-12T18:49:21Z",
+      "side": 1,
+      "message": "I believe the forrest run would run into the stub issue tracked in b/282042844. Could we include https://android-review.git.corp.google.com/c/platform/build/bazel/+/2583680 in the forrest run as well?",
+      "parentUuid": "7866f17d_52b24ad5",
+      "revId": "bd4476333cb132499ee7a2dc06a65d31483933ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
