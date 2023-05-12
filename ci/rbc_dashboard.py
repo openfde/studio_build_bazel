@@ -1,62 +1,10 @@
-#!/usr/bin/env python3
-"""Generates a dashboard for the current RBC product/board config conversion status."""
-# pylint: disable=line-too-long
-
-import argparse
-import asyncio
-import dataclasses
-import datetime
-import itertools
-import os
-import re
-import shutil
-import socket
-import subprocess
-import sys
-import time
-from typing import List, Tuple
-import xml.etree.ElementTree as ET
-
-_PRODUCT_REGEX = re.compile(r'([a-zA-Z_][a-zA-Z0-9_]*)(?:-(user|userdebug|eng))?')
-
-
-@dataclasses.dataclass(frozen=True)
-class Product:
-  """Represents a TARGET_PRODUCT and TARGET_BUILD_VARIANT."""
-  product: str
-  variant: str
-
-  def __post_init__(self):
-    if not _PRODUCT_REGEX.match(str(self)):
-      raise ValueError(f'Invalid product name: {self}')
+#!/usr/bin/env pytho  def __post_init__(s      raise ValueError(f'Invalid product name: {self}')
 
   def __str__(self):
     return self.product + '-' + self.variant
-
-
-@dataclasses.dataclass(frozen=True)
-class ProductResult:
-  product: Product
-  baseline_success: bool
-  product_success: bool
-  product_has_diffs: bool
-
-  def success(self) -> bool:
-    return not self.baseline_success or (
-        self.product_success
-        and not self.product_has_diffs)
-
-
-@dataclasses.dataclass(frozen=True)
-class Directories:
-  out: str
-  out_baseline: str
-  out_product: str
-  results: str
-
-
+class ProductResult:  baseline_success: bool    return not self.baseline_success or (
+  out: st
 def get_top() -> str:
-  path = '.'
   while not os.path.isfile(os.path.join(path, 'build/soong/soong_ui.bash')):
     if os.path.abspath(path) == '/':
       sys.exit('Could not find android source tree root.')
