@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9136fa82_47b5766c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-12T17:12:02Z",
+      "side": 1,
+      "message": "Sorry for the confusion. I ran this after m nothing --bazel-mode-staging. I have updated the test desc.",
+      "parentUuid": "533abd8e_d24d9bf5",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 66
+      },
+      "revId": "c5c30184edcab73c57021979eed9fd61f1509b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f4c35e_ebde8956",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "+1 should we just remove `test_` prefix if testonly is true?",
       "parentUuid": "41f4c35e_ebde8956",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "c5c30184edcab73c57021979eed9fd61f1509b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cc9400_387343fa",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-12T17:12:02Z",
+      "side": 1,
+      "message": "I think for AOSP test apexes, we already strip out the `test_` prefix in bp2build (aosp/2582550). For Google ones, I have updated the CL to remove the `test_` prefix in Bazel.\n\n(In the long term, I am hoping this can be replaced by the `apex_name` property)",
+      "parentUuid": "d95be2e1_12b5ce24",
       "range": {
         "startLine": 39,
         "startChar": 4,
