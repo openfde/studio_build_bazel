@@ -22,6 +22,30 @@
       },
       "revId": "afbd6f17e95037f8650b8e2ad3763abfd7aa1e47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b72428b_cc2f9c1b",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T12:31:45Z",
+      "side": 1,
+      "message": "Yeah that might be a good idea. Similar to what we do for androidmk contributions.\n\nNot sure if I should merge this now and follow up with that change, or if we want to get CI back to green before adding more changes.",
+      "parentUuid": "1ce82407_b5ffd84b",
+      "range": {
+        "startLine": 314,
+        "startChar": 30,
+        "endLine": 314,
+        "endChar": 45
+      },
+      "revId": "afbd6f17e95037f8650b8e2ad3763abfd7aa1e47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
