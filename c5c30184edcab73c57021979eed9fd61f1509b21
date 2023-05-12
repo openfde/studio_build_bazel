@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "533abd8e_d24d9bf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-12T13:01:27Z",
+      "side": 1,
+      "message": "yes, the failure was in an analysis phase, not build",
+      "parentUuid": "158103b7_11649573",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 66
+      },
+      "revId": "c5c30184edcab73c57021979eed9fd61f1509b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41f4c35e_ebde8956",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-12T05:04:56Z",
       "side": 1,
       "message": "There are many other test_ APEXes as well. Some also internal-only (Google variants).\n\n```\n_test_modules \u003d [\n    # adbd\n    \"//packages/modules/adb/apex:test_com.android.adbd\",\n\n    # tzdata\n    \"//system/timezone/testing/data/test1/apex:test1_com.android.tzdata\",\n    \"//system/timezone/testing/data/test3/apex:test3_com.android.tzdata\",\n    \n    # neuralnetworks\n    \"//packages/modules/NeuralNetworks/apex/testing:test_com.android.neuralnetworks\",\n\n    # swcodec\n    \"//frameworks/av/apex/testing:test_com.android.media.swcodec\",\n]\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 66
+      },
+      "revId": "c5c30184edcab73c57021979eed9fd61f1509b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95be2e1_12b5ce24",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-12T13:01:27Z",
+      "side": 1,
+      "message": "+1 should we just remove `test_` prefix if testonly is true?",
+      "parentUuid": "41f4c35e_ebde8956",
       "range": {
         "startLine": 39,
         "startChar": 4,
