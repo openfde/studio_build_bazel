@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e8c6f7_e75def06",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T19:41:20Z",
+      "side": 1,
+      "message": "While we\u0027re doing this, can we make the [existing config_settings](https://cs.android.com/android/platform/superproject/+/master:build/bazel/platforms/os_arch/BUILD.bazel;drc\u003d78b3b0f18d09bf45f7522c70511f16c6bb76eec2) use this dictionary so that it\u0027s not duplicated?",
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc59726_a1fb911f",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T19:41:20Z",
+      "side": 1,
+      "message": "I think this could be errorprone: e.g.\n```\ndir_list \u003d [\"dir1\", \"dir2\"]\npath_in_list(\"dir1_with_extension\", dir_list) \u003d\u003d True\n```\nI just made a change in the toolchain for a similar thing: https://cs.android.com/android/platform/superproject/+/master:prebuilts/clang/host/linux-x86/cc_toolchain_config.bzl;l\u003d78-84;drc\u003dde6e8f95da7a333409b16d2c8f2c48bb82bd5ef5",
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c359fe_70ced1f3",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T19:41:20Z",
+      "side": 1,
+      "message": "nit maybe DISABLE_CFI_FEATURE?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84c0626_cd0b96de",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T19:41:20Z",
+      "side": 1,
+      "message": "can we reuse this from cc_lib_common?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
