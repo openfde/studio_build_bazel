@@ -34,6 +34,24 @@
       "parentUuid": "7866f17d_52b24ad5",
       "revId": "bd4476333cb132499ee7a2dc06a65d31483933ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4f07ec_77eb0285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-12T19:02:59Z",
+      "side": 1,
+      "message": "Yeah I was a little surprised that it didn\u0027t fail already. I tried one with this change from patchset 1 that passed: https://android-build.googleplex.com/builds/abtd/run/L07700000960638782.\n\nSeems a little suspicious though",
+      "parentUuid": "2d012de0_7736cab2",
+      "revId": "bd4476333cb132499ee7a2dc06a65d31483933ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
