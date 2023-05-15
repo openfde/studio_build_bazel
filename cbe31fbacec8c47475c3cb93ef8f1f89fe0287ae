@@ -39,6 +39,30 @@
       },
       "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d355a6_db1afc94",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-15T17:16:34Z",
+      "side": 1,
+      "message": "Agreed, the naming convention does not cover all these cases. More generally, determining something using naming convention feels brittle.\n\nFor the apexes in the CS query you provided, this naming convention heuristic does not impact them immediately though. The existing use case of the `api_domain` build setting is stub/impl selection for cc code, and the `tzdata` apexes do not contain any cc code.\n\nWe _will_ run into this issue when we start building the overrides of AOSP CC test apexes like `test_broken_com.android.data`\n\nLeaving this comment unresolved because I have not addressed the underlying issue",
+      "parentUuid": "d084c097_54fd301e",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
