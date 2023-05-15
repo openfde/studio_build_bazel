@@ -67,12 +67,6 @@ HOST_ONLY_TEST_TARGETS=(
   -//system/libbase:libbase_test
 )
 
-HOST_INCOMPATIBLE_TARGETS=(
-  # TODO(b/216626461): add support for host_ldlibs
-  -//packages/modules/adb:all
-  -//packages/modules/adb/pairing_connection:all
-)
-
 # These targets are used to ensure that the aosp-specific rule wrappers forward
 # all providers of the underlying rule.
 EXAMPLE_WRAPPER_TARGETS=(
