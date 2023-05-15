@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd14429_50896330",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-15T23:28:33Z",
+      "side": 1,
+      "message": "perhaps rephrase as \"return whether all build runs are successful\"\n\nNit: maybe \"summerize_and_verify_metrics\" or \"summarize_metrics_and_verify_success\"?",
+      "revId": "85c158a21e463544f15c14eea45ebc9c00c7aa99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
