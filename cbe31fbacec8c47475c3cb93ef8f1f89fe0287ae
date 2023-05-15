@@ -16,6 +16,29 @@
       "message": "The presubmit failures seem unrelated, and are being tracked in b/282200986 and b/282192806",
       "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d084c097_54fd301e",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-15T05:24:29Z",
+      "side": 1,
+      "message": "this doesn\u0027t work for https://cs.android.com/search?q\u003dname%5C:%5C%20%5C%22test%5B%5Cd%2B%5D_com%20f:Android.bp (and a couple more in internal search)",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
