@@ -63,6 +63,30 @@
       },
       "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6362b186_4b935ccc",
+        "filename": "rules/apex/transition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-05-15T17:24:36Z",
+      "side": 1,
+      "message": "Given that we have a TODO to remove this special handling, I\u0027d prefer to get this CL submitted and then work on longer term solutions.",
+      "parentUuid": "c9d355a6_db1afc94",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "cbe31fbacec8c47475c3cb93ef8f1f89fe0287ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
