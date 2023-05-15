@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8193570_9d733f99",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-15T15:40:45Z",
+      "side": 1,
+      "message": "Returning a bool that represents \"isBuildSuccessful\" from this method seems a bit odd - the function name doesn\u0027t suggest that at all.\n\nI don\u0027t have a great suggestion though - do Chris or Usta have python readability?",
+      "revId": "d4b5a093bd8c7a0d179e30d0a260778c637850c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
