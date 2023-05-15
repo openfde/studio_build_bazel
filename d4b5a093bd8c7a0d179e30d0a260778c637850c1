@@ -34,6 +34,24 @@
       "parentUuid": "e8193570_9d733f99",
       "revId": "d4b5a093bd8c7a0d179e30d0a260778c637850c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74afadbe_1831fec2",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-15T18:30:26Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated the comments.",
+      "parentUuid": "a2fe118f_3458cfac",
+      "revId": "d4b5a093bd8c7a0d179e30d0a260778c637850c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
