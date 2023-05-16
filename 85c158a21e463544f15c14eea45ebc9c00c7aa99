@@ -16,6 +16,24 @@
       "message": "perhaps rephrase as \"return whether all build runs are successful\"\n\nNit: maybe \"summerize_and_verify_metrics\" or \"summarize_metrics_and_verify_success\"?",
       "revId": "85c158a21e463544f15c14eea45ebc9c00c7aa99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09b14e4_39b84907",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-16T15:27:34Z",
+      "side": 1,
+      "message": "Updated based on the suggestions. Thanks!",
+      "parentUuid": "4cd14429_50896330",
+      "revId": "85c158a21e463544f15c14eea45ebc9c00c7aa99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
