@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20624d1_74b99404",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-16T00:39:05Z",
+      "side": 1,
+      "message": "If adding these two tests to a denylist sounds reasonable, I can create a tracking bug.",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "eb62de0f4f4dcaf612d33059d0923f04c1dd3f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
