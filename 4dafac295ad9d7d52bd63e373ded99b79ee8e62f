@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492a021a_725335cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-16T03:48:26Z",
+      "side": 1,
+      "message": "This is not the only reference. There are more: https://cs.android.com/search?q\u003d(%22soong%2Fbuild.ninja%22%20OR%20%22build.ninja%22)%20f:%5Ebuild%2Fbazel\u0026sq\u003d",
+      "revId": "4dafac295ad9d7d52bd63e373ded99b79ee8e62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
