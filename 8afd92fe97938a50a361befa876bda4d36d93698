@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c7338e_419a8922",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2023-05-16T15:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a2bd6c_03504fe5",
+      "range": {
+        "startLine": 783,
+        "startChar": 4,
+        "endLine": 783,
+        "endChar": 18
+      },
+      "revId": "8afd92fe97938a50a361befa876bda4d36d93698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb4bd8cc_c92ac03d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-12T08:13:40Z",
       "side": 1,
       "message": "nit: put this into metadata.bzl.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "8afd92fe97938a50a361befa876bda4d36d93698",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad2ac18_b43df145",
+        "filename": "rules/common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2023-05-16T15:15:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4bd8cc_c92ac03d",
       "range": {
         "startLine": 55,
         "startChar": 0,
