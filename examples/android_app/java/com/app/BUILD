@@ -15,6 +15,7 @@
 load("//build/bazel/rules/android:rules.bzl", "aar_import", "android_binary", "android_library")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/android:compat.bzl", "aosp_cc_library_shared_android_binary_compat")
 
 package(default_applicable_licenses = ["//build/soong/licenses:Android-Apache-2.0"])
 
@@ -26,8 +27,14 @@ android_binary(
     deps = [
         ":applib",
         # TODO(b/240555494): re-enable JNI when it is supported
-        # ":jni",
+        ":jni_compat",
     ],
+)
+
+aosp_cc_library_shared_android_binary_compat(
+    name = "jni_compat",
+    cc_library_shared_target = ":jni",
+    output_so = "jni_compat.so",
 )
 
 android_binary(
