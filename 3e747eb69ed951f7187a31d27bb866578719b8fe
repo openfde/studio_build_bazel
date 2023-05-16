@@ -16,6 +16,24 @@
       "message": "So, if in ci_mode, we have a build failure -- it\u0027s just the case that we won\u0027t upload the metrics, but everything else is the same? That is, the cell on ab/ will still appear green?\n\nCan we return a non-zero exit code from the benchmarking script if we have a failure? That way, it will appear on ab/ as red, and we\u0027ll thus know pretty quickly that benchmarking builds have stopped recording. (Otherwise -- imagine: the benchmarking script is broken for a couple of days, and we start silently missing data!)\n\nIn what circumstances do we actually want the benchmarking script to continue in the event of failures? I would think that the benchmarking results would be completely unusable if any of the CUJs fail. Maybe the solution is to revert any changes, and exit early with a failure code?",
       "revId": "3e747eb69ed951f7187a31d27bb866578719b8fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c81729_ac4761e4",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-16T18:01:36Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated to fail the CI runs after all the CUJs finish. By implementing this way, we can tell which CUJs would fail and which CUJs would be good. For instance, warmup runs build successfully but the runs after modify bp fail.",
+      "parentUuid": "986155d1_f23340ba",
+      "revId": "3e747eb69ed951f7187a31d27bb866578719b8fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
