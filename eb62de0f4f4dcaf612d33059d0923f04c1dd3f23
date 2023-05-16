@@ -46,6 +46,30 @@
       },
       "revId": "eb62de0f4f4dcaf612d33059d0923f04c1dd3f23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3681e27_fa96c0fc",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-16T17:02:44Z",
+      "side": 1,
+      "message": "Thanks Jin, I have created a tracking bug for this.",
+      "parentUuid": "11381601_909ed1ea",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "eb62de0f4f4dcaf612d33059d0923f04c1dd3f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
