@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier rules/android/compat.bzl` to format the file, or apply the suggested fix.",
       "revId": "4f50e0efde5759c113a78756512979ba294f0e77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000045010314",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2592390?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a2310541_30e08055",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/compat.bzl",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "        name,\n        cc_library_shared_target,\n        output_so \u003d \"\"):\n"
+            },
+            {
+              "path": "rules/android/compat.bzl",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b8c54bcc_0862cc7e",
+        "filename": "rules/android/compat.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-05-16T21:06:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/compat.bzl` to format the file, or apply the suggested fix.",
+      "revId": "4f50e0efde5759c113a78756512979ba294f0e77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
