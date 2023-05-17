@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8067bc3_e90bff56",
+        "filename": "rules/apex/cc.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T07:59:07Z",
+      "side": 1,
+      "message": "Can you add a comment here to explain that cc_library_combiner is explicitly omitted?",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 115
+      },
+      "revId": "a4fe2238ba5f3ce5ac4612ea3d687f745c6e5659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
