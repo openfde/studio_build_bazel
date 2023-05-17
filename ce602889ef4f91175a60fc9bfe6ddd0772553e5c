@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b63724_91037f36",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-17T23:06:50Z",
+      "side": 1,
+      "message": "Thanks for making it more clear and straightforward. Can you please take a look about the change(aosp/2587187) that I am about to submit? It seems like there may have some conflicts between our CLs.",
+      "revId": "ce602889ef4f91175a60fc9bfe6ddd0772553e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
