@@ -212,8 +212,10 @@ def main():
   '''))
 
   run_dir_gen = util.next_path(user_input.log_dir.joinpath(util.RUN_DIR_PREFIX))
+  stop_building = False
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
+    nonlocal stop_building
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
@@ -222,11 +224,14 @@ def main():
                    ' '.join(user_input.targets), desc)
       cujstep.apply_change()
       for run in range(0, MAX_RUN_COUNT):
+        if stop_building:
+          logging.warning('SKIPPING BUILD')
+          break
         run_dir = next(run_dir_gen)
         build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
         perf_metrics.archive_run(run_dir, build_info)
         if user_input.ci_mode and cuj_group != cuj_catalog.Warmup:
-          # TODO(b/280492115): Reduce the time and resource of CUJ CI run
+          stop_building = True
           logs_dir_for_ci = user_input.log_dir.parent.joinpath('logs')
           if build_info['build_result'] == 'FAILED':
             sys.exit('Failed CI build runs detected!')
