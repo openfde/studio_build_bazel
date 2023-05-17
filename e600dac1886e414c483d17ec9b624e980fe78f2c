@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b26e87c_f2c92d91",
+        "filename": "examples/android_app/java/com/app/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-17T21:37:21Z",
+      "side": 1,
+      "message": "Ah, this makes sense now. Could you leave a comment here describing that this was done to prevent the error?\n\nAlternatively, we can also consider adding `features \u003d [\"-warnings_as_errors\"]` to this specific target",
+      "parentUuid": "dfed4663_2f5b5f38",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a959991_06f518aa",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 3
