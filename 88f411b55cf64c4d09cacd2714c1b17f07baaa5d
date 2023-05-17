@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271bb769_67ec8db2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T12:24:11Z",
+      "side": 1,
+      "message": "generally LGTM, but I\u0027ll leave the +2 to someone more familiar with the CFI requirements.",
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fde0a3f_f96ceb64",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T12:24:11Z",
+      "side": 1,
+      "message": "nit: inline? prefer DAMP over DRY here. it\u0027s fine to have a bit of duplicated code in favor of readability.",
+      "range": {
+        "startLine": 202,
+        "startChar": 24,
+        "endLine": 202,
+        "endChar": 41
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911ea999_ce76221e",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T12:24:11Z",
+      "side": 1,
+      "message": "nit: `platform`. The key is plural, but it doesn\u0027t support more than one platform value.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8ddadc_a40ce577",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T12:24:11Z",
+      "side": 1,
+      "message": "`platforms` will never have len \u003e1, so remove the loop.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
