@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6ca71b_39fc500e",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-17T08:17:45Z",
+      "side": 1,
+      "message": "in theory this can be a `metadata()` macro that expands to a filegroup that forcibly sets `applicable_licenses \u003d []`.\n```\ndef metadata(name, metadata):\n    native.filegroup(\n        name \u003d name,\n        srcs \u003d [metadata],\n        applicable_licenses \u003d [],\n    )\n```\n    \n...\n\n```\nmetadata(name \u003d \"default_metadata_file\", metadata \u003d \"METADATA\")\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "8efceb357b097cf977cb06ad9dc4f5b3089f9d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
