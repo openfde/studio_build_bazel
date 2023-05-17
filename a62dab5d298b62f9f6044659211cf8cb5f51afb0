@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b378669d_cb33c9e9",
+        "filename": "platforms/os_arch/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:20:25Z",
+      "side": 1,
+      "message": "Could we do this inline with \n```\n[\n        native.config_setting(\n            name \u003d name,\n            constraint_values \u003d constraints,\n        )\n        for name, constraints in host_platforms.items()\n]\n```\nI think this would save some indirection while reading",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "a62dab5d298b62f9f6044659211cf8cb5f51afb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7aab8f_00972a8c",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:20:25Z",
+      "side": 1,
+      "message": "I think we still need `linux_x86[_64]` in this list. Though I\u0027m not quite sure of the difference between that and the glibc version",
+      "revId": "a62dab5d298b62f9f6044659211cf8cb5f51afb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
