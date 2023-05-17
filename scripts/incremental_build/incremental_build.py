@@ -212,8 +212,10 @@ def main():
   '''))
 
   run_dir_gen = util.next_path(user_input.log_dir.joinpath(util.RUN_DIR_PREFIX))
+  keep_building = True
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
+    nonlocal keep_building
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
@@ -221,16 +223,17 @@ def main():
       logging.info('START %s %s [%s]', build_type.name,
                    ' '.join(user_input.targets), desc)
       cujstep.apply_change()
-      for run in range(0, MAX_RUN_COUNT):
-        run_dir = next(run_dir_gen)
-        build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
-        perf_metrics.archive_run(run_dir, build_info)
-        if user_input.ci_mode and cuj_group != cuj_catalog.Warmup:
-          # TODO(b/280492115): Reduce the time and resource of CUJ CI run
-          logs_dir_for_ci = user_input.log_dir.parent.joinpath('logs')
-          perf_metrics.archive_run(logs_dir_for_ci, build_info)
-        if build_info['ninja_explains'] == 0:
-          break
+      if keep_building:
+        for run in range(0, MAX_RUN_COUNT):
+          run_dir = next(run_dir_gen)
+          build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
+          perf_metrics.archive_run(run_dir, build_info)
+          if user_input.ci_mode and cuj_group != cuj_catalog.Warmup:
+            logs_dir_for_ci = user_input.log_dir.parent.joinpath('logs')
+            perf_metrics.archive_run(logs_dir_for_ci, build_info)
+            keep_building = False
+          if build_info['ninja_explains'] == 0:
+            break
       logging.info(' DONE %s %s [%s]', build_type.name,
                    ' '.join(user_input.targets), desc)
 
