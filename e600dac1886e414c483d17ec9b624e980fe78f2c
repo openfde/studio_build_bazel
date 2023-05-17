@@ -46,6 +46,52 @@
       },
       "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9566c2d_2e090ea8",
+        "filename": "examples/android_app/java/com/app/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-05-17T21:31:26Z",
+      "side": 1,
+      "message": "still need this?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a959991_06f518aa",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-05-17T21:31:26Z",
+      "side": 1,
+      "message": "should this be startswith?",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
