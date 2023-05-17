@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c84f7b7e_b657f827",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-05-17T16:38:59Z",
+      "side": 1,
+      "message": "mind linking a bug for cleaning this up?",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcc59726_a1fb911f",
         "filename": "rules/cc/cc_library_common.bzl",
         "patchSetId": 9
