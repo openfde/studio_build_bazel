@@ -22,6 +22,30 @@
       },
       "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfed4663_2f5b5f38",
+        "filename": "examples/android_app/java/com/app/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:30:16Z",
+      "side": 1,
+      "message": "Yeah `jclass` was unused in this function, so it triggered the error unfortunately.",
+      "parentUuid": "1b92c3c3_6e5d73a4",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
