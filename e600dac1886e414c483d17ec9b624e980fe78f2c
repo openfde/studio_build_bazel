@@ -95,6 +95,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0469c744_3e06a9d6",
+        "filename": "examples/android_app/java/com/app/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:39:29Z",
+      "side": 1,
+      "message": "I changed this to add it to the string being built which stands out a little less.",
+      "parentUuid": "5b26e87c_f2c92d91",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a9905a_6bd2ed58",
+        "filename": "examples/android_app/java/com/app/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:39:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9566c2d_2e090ea8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a959991_06f518aa",
@@ -108,6 +156,30 @@
       "writtenOn": "2023-05-17T21:31:26Z",
       "side": 1,
       "message": "should this be startswith?",
+      "range": {
+        "startLine": 121,
+        "startChar": 29,
+        "endLine": 121,
+        "endChar": 31
+      },
+      "revId": "e600dac1886e414c483d17ec9b624e980fe78f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f6463e_890ca3fb",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-05-17T21:39:29Z",
+      "side": 1,
+      "message": "Yes thanks!",
+      "parentUuid": "5a959991_06f518aa",
       "range": {
         "startLine": 121,
         "startChar": 29,
