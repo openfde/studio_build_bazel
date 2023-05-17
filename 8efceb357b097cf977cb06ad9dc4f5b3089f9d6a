@@ -22,6 +22,30 @@
       },
       "revId": "8efceb357b097cf977cb06ad9dc4f5b3089f9d6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2af0b02_08914abb",
+        "filename": "rules/apex/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2023-05-17T19:18:29Z",
+      "side": 1,
+      "message": "good idea, in case I have to wait for another round of presubmit, let me do this in another CL.",
+      "parentUuid": "fc6ca71b_39fc500e",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "8efceb357b097cf977cb06ad9dc4f5b3089f9d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
