@@ -138,3 +138,7 @@ build --noexperimental_link_static_libraries_once
 #
 # See also message in https://github.com/bazelbuild/bazel/commit/2e558ed5dccdcc72622df52bf6d4dfe90ddc390c
 build --noincompatible_python_disallow_native_rules
+
+test:host_driven_device_test --//build/bazel/rules/tradefed:runmode=host_driven_test
+test:host_driven_device_test --config=android
+test:host_driven_device_test --build_tests_only
