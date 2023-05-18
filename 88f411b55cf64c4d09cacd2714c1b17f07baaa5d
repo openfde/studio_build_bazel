@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e288a2_cb3195ab",
+        "filename": "rules/cc/cc_object.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fde0a3f_f96ceb64",
+      "range": {
+        "startLine": 202,
+        "startChar": 24,
+        "endLine": 202,
+        "endChar": 41
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "911ea999_ce76221e",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "251f9f10_ed91749a",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Ok, weird. For what reason is it stored in a list?",
+      "parentUuid": "911ea999_ce76221e",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8ddadc_a40ce577",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-17T12:24:11Z",
       "side": 1,
       "message": "`platforms` will never have len \u003e1, so remove the loop.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "88f411b55cf64c4d09cacd2714c1b17f07baaa5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c569904_004885b0",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8ddadc_a40ce577",
       "range": {
         "startLine": 87,
         "startChar": 8,

@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d137bc_a9f89518",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5213d13_510f94eb",
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84f7b7e_b657f827",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-05-17T16:38:59Z",
       "side": 1,
       "message": "mind linking a bug for cleaning this up?",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 43
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d164120_24da8d8d",
+        "filename": "rules/cc/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c84f7b7e_b657f827",
       "range": {
         "startLine": 57,
         "startChar": 34,
@@ -76,6 +118,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae803df_9085873d",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc59726_a1fb911f",
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c359fe_70ced1f3",
@@ -99,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fd3b56_9771cd6c",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c359fe_70ced1f3",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d84c0626_cd0b96de",
@@ -112,6 +196,30 @@
       "writtenOn": "2023-05-12T19:41:20Z",
       "side": 1,
       "message": "can we reuse this from cc_lib_common?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "a5b4e1bcb945de4a35c52fbddf310153c5e5c436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e626aad_cff318e0",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-18T21:35:17Z",
+      "side": 1,
+      "message": "I actually meant to remove the one in `cc_library_common`, it\u0027s an artifact from a discarded approach.",
+      "parentUuid": "d84c0626_cd0b96de",
       "range": {
         "startLine": 69,
         "startChar": 0,
