@@ -280,6 +280,35 @@ def _cc_binary_provides_androidmk_info():
         linux_test_name,
     ]
 
+def _cc_bad_linkopts_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    asserts.expect_failure(env)
+    return analysistest.end(env)
+
+cc_bad_linkopts_test = analysistest.make(
+    _cc_bad_linkopts_test_impl,
+    expect_failure = True,
+)
+
+# Test that user requested library is available in the toolchain
+def _cc_binary_bad_linkots():
+    subject_name = "cc_binary_bad_linkopts"
+    test_name = subject_name + "_test"
+
+    cc_binary(
+        name = subject_name,
+        linkopts = select({
+            "//build/bazel/platforms/os:android": [],
+            "//build/bazel/platforms/os:linux": ["-lunknown"],
+        }),
+        tags = ["manual"],
+    )
+    cc_bad_linkopts_test(
+        name = test_name,
+        target_under_test = subject_name,
+    )
+    return test_name
+
 def cc_binary_test_suite(name):
     native.test_suite(
         name = name,
@@ -291,5 +320,6 @@ def cc_binary_test_suite(name):
             _cc_binary_strip_all(),
             _cc_binary_suffix(),
             _cc_binary_empty_suffix(),
+            _cc_binary_bad_linkots(),
         ] + _cc_binary_provides_androidmk_info(),
     )
