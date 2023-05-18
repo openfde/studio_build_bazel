@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c31cd99b_2b4ae3bc",
+        "filename": "platforms/os_arch/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-18T04:37:28Z",
+      "side": 1,
+      "message": "Drive by +1. BUILD files should be explicit. \n\nIdeally macros should also have a name parameter corresponding to the \"main\" target. https://bazel.build/rules/bzl-style",
+      "parentUuid": "b378669d_cb33c9e9",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "a62dab5d298b62f9f6044659211cf8cb5f51afb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea7aab8f_00972a8c",
         "filename": "product_config/android_product.bzl",
         "patchSetId": 1
