@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0035db6f_1b40641f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1480888
+      },
+      "writtenOn": "2023-05-18T16:34:14Z",
+      "side": 1,
+      "message": "Why should the user know the type of the test and need to specify the correct config? The way we dealt with this in Bazel mode is to have separate top-level test targets (e.g. X-device and X-host). This way you could technically run all tests in a directory in both their host and device variants.",
+      "range": {
+        "startLine": 13,
+        "startChar": 40,
+        "endLine": 13,
+        "endChar": 74
+      },
+      "revId": "e768c21f290737801c8cae9f2b3270d66c97f110",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
