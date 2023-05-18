@@ -33,6 +33,24 @@
       "message": "```suggestion\ndef _cc_binary_bad_linkopts():\n```",
       "revId": "1922349d7878c4919eb8840187b097a591ae5010",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f8f49_23288d61",
+        "filename": "rules/cc/cc_binary_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-18T15:57:40Z",
+      "side": 1,
+      "message": "Fix applied. Thanks!",
+      "parentUuid": "589475bf_d6bee63e",
+      "revId": "1922349d7878c4919eb8840187b097a591ae5010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
