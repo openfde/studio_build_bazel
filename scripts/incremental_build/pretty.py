@@ -61,7 +61,6 @@ def _get_build_types(xs: list[dict]) -> list[str]:
 
 
 def summarize_metrics(log_dir: Path):
-  """Summarize the metrics and return whether all build runs are successful"""
   filename = log_dir if log_dir.is_file() else log_dir.joinpath(
       util.METRICS_TABLE)
   with open(filename) as f:
