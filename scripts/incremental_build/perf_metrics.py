@@ -227,7 +227,8 @@ def tabulate_metrics_csv(log_dir: Path):
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
 
   def row2line(r):
-    return ','.join([str(r.get(col) or '') for col in headers])
+    #if a column value is missing, use '-' as a placeholder
+    return ','.join([str(r.get(col, '-')) for col in headers])
 
   lines = [','.join(headers)]
   lines.extend(row2line(r) for r in rows)
@@ -238,7 +239,9 @@ def tabulate_metrics_csv(log_dir: Path):
 
 def display_tabulated_metrics(log_dir: Path):
   cmd_str = util.get_cmd_to_display_tabulated_metrics(log_dir)
+  print('cmd_str: ', cmd_str)
   output = subprocess.check_output(cmd_str, shell=True, text=True)
+  print('output: ', output)
   logging.info(textwrap.dedent(f'''
   %s
   TIPS:
@@ -247,3 +250,4 @@ def display_tabulated_metrics(log_dir: Path):
   2 To view column headers:
     %s
     '''), output, cmd_str, util.get_csv_columns_cmd(log_dir))
+  print('util.get_csv_columns_cmd(log_dir): ', util.get_csv_columns_cmd(log_dir))
