@@ -36,7 +36,7 @@ import pretty
 import ui
 import util
 
-MAX_RUN_COUNT: int = 5
+MAX_RUN_COUNT: int = 1
 
 
 @functools.cache
