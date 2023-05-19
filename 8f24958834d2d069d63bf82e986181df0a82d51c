@@ -22,6 +22,30 @@
       },
       "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404137c5_eb32b1bf",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-05-19T20:18:21Z",
+      "side": 1,
+      "message": "What would be the preferred approach to making this change defensively, in this case? `fail()` if `len(platform) !\u003d 1`?",
+      "parentUuid": "0c8f618f_68bcac06",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
