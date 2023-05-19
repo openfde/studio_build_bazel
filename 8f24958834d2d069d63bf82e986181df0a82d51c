@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8f618f_68bcac06",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-19T04:06:49Z",
+      "side": 1,
+      "message": "instead of doing this, make _os_is_android (defensively) accept a single string, not a list.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
