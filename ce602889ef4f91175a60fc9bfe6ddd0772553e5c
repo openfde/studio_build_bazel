@@ -52,6 +52,24 @@
       "parentUuid": "cf0c5314_d85b00f6",
       "revId": "ce602889ef4f91175a60fc9bfe6ddd0772553e5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c803b6_1ec96830",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-19T02:49:39Z",
+      "side": 1,
+      "message": "yes: see https://android-build.googleplex.com/builds/legacy-branch-dashboard/git_master-bazel?build_id\u003dP56975552 for example.\n\nNote\n1. [build.log](https://android-build.corp.google.com/artifact/pending/P56975552/benchmark_prod-droid-modify-bp/latest/view/logs%2Fbuild.log) has\n```\n INFO:root:START MIXED_PROD droid [no change WARMUP]\n INFO:root:Command: [\u0027build/soong/soong_ui.bash\u0027...\n INFO:root:Command: [\u0027build/soong/soong_ui.bash\u0027...\n INFO:root:Command: [\u0027build/soong/soong_ui.bash\u0027...\n INFO:root:Command: [\u0027build/soong/soong_ui.bash\u0027...\n INFO:root: DONE MIXED_PROD droid [no change WARMUP]\n\n INFO:root:START MIXED_PROD droid [modify Android.bp]\n INFO:root:Command: [\u0027build/soong/soong_ui.bash\u0027...\n WARNING:root:SKIPPING BUILD\n INFO:root: DONE MIXED_PROD droid [modify Android.bp]\n\n INFO:root:START MIXED_PROD droid [revert Android.bp]\n WARNING:root:SKIPPING BUILD\n INFO:root: DONE MIXED_PROD droid [revert Android.bp]\n```\n2. there are metrics files in logs folder and they are the same as the ones in timing/run-5\n3. there is no timing/run-6 directory (i.e. no build for the revert)",
+      "parentUuid": "6b110a56_b66bc6d7",
+      "revId": "ce602889ef4f91175a60fc9bfe6ddd0772553e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
