@@ -536,10 +536,12 @@ def main():
       action="store_true",
       help="whether to run Soong in a banchan configuration rather than lunch",
   )
+  # TODO(b/283512659): Fix the bug and update the README file
   parser.add_argument(
       "--proto-file",
       help="Path to write proto output",
   )
+  # TODO(b/283512659): Fix the bug and update the README file
   parser.add_argument(
       "--out-file",
       "-o",
