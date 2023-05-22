@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973429ed_e2223c9a",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-22T21:37:47Z",
+      "side": 1,
+      "message": "I tested in abtd and this would not work, it has to be something like \" \" or \u0027-\u0027see aosp/2598627.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 73
+      },
+      "revId": "e202aceac7494f9f05955cf0685ef783de89e130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
