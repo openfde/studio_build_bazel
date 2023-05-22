@@ -50,6 +50,98 @@
       "message": "Done",
       "revId": "846e0c01b97ecd1d04363b3ff4608ccf609f391e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3f8dea_ff5b1c32",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T21:32:07Z",
+      "side": 1,
+      "message": "`b run //package/foo` is equivalent to `b run //package/foo:foo`. So we can shorten the target to just `//build/bazel/scripts/bp2build_progress`\n\n```\nb run //build/bazel/scripts/bp2build_progress-- \u003cmode\u003e -m \u003cmodule-name\u003e \u003cflags\u003e\n```\n\n`-m \u003cmodule-name\u003e` is part of `\u003cflags\u003e` so we don\u0027t need to include it here. Let\u0027s add a line for `-m` in the list below.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 64
+      },
+      "revId": "846e0c01b97ecd1d04363b3ff4608ccf609f391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc63afba_1c622e53",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T21:32:07Z",
+      "side": 1,
+      "message": "Can we be consistent with whether we capitalize the first word here?",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "846e0c01b97ecd1d04363b3ff4608ccf609f391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad41f0c_716f93b0",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T21:32:07Z",
+      "side": 1,
+      "message": "Nit: graph",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "846e0c01b97ecd1d04363b3ff4608ccf609f391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259a5f81_0df8a35f",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T21:32:07Z",
+      "side": 1,
+      "message": "Let\u0027s add a note under here to indicate that relative path doesn\u0027t work per the filed bug.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "846e0c01b97ecd1d04363b3ff4608ccf609f391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
