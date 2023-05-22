@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dbb446b_c9161cb2",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T15:56:29Z",
+      "side": 1,
+      "message": "Nit: in report mode",
+      "range": {
+        "startLine": 25,
+        "startChar": 75,
+        "endLine": 25,
+        "endChar": 78
+      },
+      "revId": "8a2871933dd9c78d50d53665036271aefc01c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d72618b_43c3a0d1",
         "filename": "scripts/bp2build_progress/README.md",
         "patchSetId": 1
@@ -61,6 +84,30 @@
       "side": 1,
       "message": "Or:\n```\nb run //build/bazel/scripts/bp2build_progress:bp2build_progress \\\n  -- graph -m adbd --out-file /tmp/graph.in \u0026\u0026 \\\n  dot -Tpng -o /tmp/graph.png /tmp/graph.in\n```\nwdyt Vinh?",
       "parentUuid": "6d72618b_43c3a0d1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "8a2871933dd9c78d50d53665036271aefc01c03a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bcdaa0_0af8f008",
+        "filename": "scripts/bp2build_progress/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-05-22T15:56:29Z",
+      "side": 1,
+      "message": "Yeah per b/283512659, there\u0027s seemingly a bug in `--out-file`. Given that `--out-file /tmp/graph.in` works as expected, I\u0027m good with using `b` instead of the expanded ` m bp2build --skip-soong-tests \u0026\u0026 bazel run`.",
+      "parentUuid": "8aff2139_66d769ef",
       "range": {
         "startLine": 52,
         "startChar": 0,
