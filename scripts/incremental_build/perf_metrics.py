@@ -227,7 +227,7 @@ def tabulate_metrics_csv(log_dir: Path):
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
 
   def row2line(r):
-    return ','.join([str(r.get(col) or '') for col in headers])
+    return ','.join([str(r[col] if col in r else '-') for col in headers])
 
   lines = [','.join(headers)]
   lines.extend(row2line(r) for r in rows)
