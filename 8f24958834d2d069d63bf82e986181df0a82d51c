@@ -46,6 +46,30 @@
       },
       "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2def35eb_5a5b79f4",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-22T07:03:24Z",
+      "side": 1,
+      "message": "Use https://cs.android.com/android/platform/superproject/+/master:external/bazel-skylib/lib/types.bzl;l\u003d143;drc\u003d3154dbbc41da755a345afd8545e3152726e17c16.",
+      "parentUuid": "404137c5_eb32b1bf",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
