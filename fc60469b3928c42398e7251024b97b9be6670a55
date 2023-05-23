@@ -16,6 +16,24 @@
       "message": "Why do we not want \u0027bp2build/\u0027?",
       "revId": "fc60469b3928c42398e7251024b97b9be6670a55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27bdd036_51edf26e",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-23T22:31:25Z",
+      "side": 0,
+      "message": "it\u0027s already there in the line above - just removing the duplication",
+      "parentUuid": "e31f90a9_611ff46b",
+      "revId": "fc60469b3928c42398e7251024b97b9be6670a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
