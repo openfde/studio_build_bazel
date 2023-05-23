@@ -22,6 +22,30 @@
       },
       "revId": "e202aceac7494f9f05955cf0685ef783de89e130",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87479c33_8fadd5a6",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-23T03:54:44Z",
+      "side": 1,
+      "message": "yes. this CL wasn\u0027t intended to fix formatting issues. This was for retaining 0 values (e.g. for the actions column).\n\nI have, however, changed this to also use \u0027-\u0027 as the placeholder instead (which fixes the CI formatting issue which seemingly get tripped.",
+      "parentUuid": "973429ed_e2223c9a",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 73
+      },
+      "revId": "e202aceac7494f9f05955cf0685ef783de89e130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
