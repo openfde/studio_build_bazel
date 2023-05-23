@@ -94,6 +94,30 @@
       },
       "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0271aac_594ae734",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-23T04:16:42Z",
+      "side": 1,
+      "message": "Yeah it\u0027s really not that complicated, `_os_is_android(x)` should ensure that x is a string and not a list. It\u0027s confusing otherwise. Up to you on which approach to take.",
+      "parentUuid": "4ded8679_b3610355",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
