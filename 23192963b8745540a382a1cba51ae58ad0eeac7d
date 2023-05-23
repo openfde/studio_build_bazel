@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac25d41_869cdc10",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-23T22:13:33Z",
+      "side": 1,
+      "message": "By doing this, if the logs directory does not exist in the real CI runs, we might not be able to catch the error?\nCurrently, I tested by changing the naming of the logs directory to current date.",
+      "revId": "23192963b8745540a382a1cba51ae58ad0eeac7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
