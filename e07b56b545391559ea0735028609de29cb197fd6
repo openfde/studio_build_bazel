@@ -16,6 +16,24 @@
       "message": "nit: these two could probably be DRY\u0027ed a bit",
       "revId": "e07b56b545391559ea0735028609de29cb197fd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58bc60af_afd4d5a0",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-23T21:59:48Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated to make it DRY.",
+      "parentUuid": "5bab3b3c_5771c3c2",
+      "revId": "e07b56b545391559ea0735028609de29cb197fd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
