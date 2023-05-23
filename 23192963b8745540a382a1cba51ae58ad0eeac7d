@@ -16,6 +16,24 @@
       "message": "By doing this, if the logs directory does not exist in the real CI runs, we might not be able to catch the error?\nCurrently, I tested by changing the naming of the logs directory to current date.",
       "revId": "23192963b8745540a382a1cba51ae58ad0eeac7d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847b39cb_68206ff4",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-23T22:33:29Z",
+      "side": 1,
+      "message": "O I thought the logs directory creation was never the responsibility of this script.\nBut also if the logs directory didn\u0027t exist, wouldn\u0027t `archve_run()` fail anyways?",
+      "parentUuid": "2ac25d41_869cdc10",
+      "revId": "23192963b8745540a382a1cba51ae58ad0eeac7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
