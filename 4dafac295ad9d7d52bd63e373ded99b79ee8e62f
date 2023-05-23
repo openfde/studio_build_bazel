@@ -16,6 +16,24 @@
       "message": "This is not the only reference. There are more: https://cs.android.com/search?q\u003d(%22soong%2Fbuild.ninja%22%20OR%20%22build.ninja%22)%20f:%5Ebuild%2Fbazel\u0026sq\u003d",
       "revId": "4dafac295ad9d7d52bd63e373ded99b79ee8e62f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bcc8dd_94ac3176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413436
+      },
+      "writtenOn": "2023-05-23T04:49:52Z",
+      "side": 1,
+      "message": "I updated all the references (mostly from test codes)",
+      "parentUuid": "492a021a_725335cb",
+      "revId": "4dafac295ad9d7d52bd63e373ded99b79ee8e62f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
