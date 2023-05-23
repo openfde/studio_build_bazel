@@ -86,6 +86,23 @@
       "parentUuid": "1b0d709f_b0dd7653",
       "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3ddbe1_9143ff78",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1343613
+      },
+      "writtenOn": "2023-05-23T10:34:15Z",
+      "side": 1,
+      "message": "The \u0027name\u0027 and \u0027certificate\u0027 attr in the \u0027Android.bp\u0027 with \u0027android_app_certificate\u0027.  But the \u0027name\u0027 attr value remove the suffix \u0027.certificate\u0027 is not necessarily the value of the \u0027certificate\u0027 attr.\n\nsuch as:\n\nandroid_app_certificate {\n    name: \"com.android.adbd.oplus.certificate\",\n    certificate: \"com.android.adbd\",\n}\n\nBut this is the legal definition for \u0027android_app_certificate\u0027.\n\n@jingwen@google.com",
+      "revId": "15dda997aaa7c7debfad1c8d540773628812167c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
