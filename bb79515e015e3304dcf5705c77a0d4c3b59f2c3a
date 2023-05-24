@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d29bebd_c17e1e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-05-24T15:28:39Z",
+      "side": 1,
+      "message": "Did you test this with other options, e.g. a different soong metrics file location and with --save-proto-output-file?",
+      "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b8ac8c_f949b146",
