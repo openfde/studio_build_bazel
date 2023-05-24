@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44747a8_6a526420",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-24T15:53:39Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of delaying mkdir?",
+      "revId": "830665e0beea6466c920cee14fdd44f8c75c4413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
