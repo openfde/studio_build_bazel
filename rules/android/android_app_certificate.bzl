@@ -77,6 +77,7 @@ def _android_app_certificate_rule_impl(ctx):
         pk8, pem = _search_cert_files(cert_name, cert_files_to_search)
 
     return [
+        DefaultInfo(files = depset([pem, pk8])),
         AndroidAppCertificateInfo(pem = pem, pk8 = pk8, key_name = cert_name),
     ]
 
@@ -111,6 +112,14 @@ def android_app_certificate(
         pk8 = certificate + ".pk8",
         certificate = certificate,
         **kwargs
+    )
+
+    native.filegroup(
+        name = name + "_files",
+        srcs = [
+            certificate + ".x509.pem",
+            certificate + ".pk8",
+        ],
     )
 
 default_cert_directory = "build/make/target/product/security"

@@ -131,6 +131,7 @@ def product_variables_providing_rule(
             if pkg:
                 # not everything is converted.
                 cert_filegroups["@" + pkg + ":android_certificate_directory"] = True
+                cert_filegroups["@" + pkg + ":" + module_name + "_files"] = True
 
     _product_variables_providing_rule(
         name = name,
