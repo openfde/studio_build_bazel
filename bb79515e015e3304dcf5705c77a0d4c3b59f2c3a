@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b33b72_a6b32315",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-24T15:24:16Z",
+      "side": 1,
+      "message": "note: this is similar to the change I made for incremental_build.py; however I haven\u0027t figured out how to debug such python code with a proper debugger. LMK if u know how.",
+      "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85b8ac8c_f949b146",
+        "filename": "scripts/analyze_build",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-24T15:24:16Z",
+      "side": 1,
+      "message": "should this instead be \"$TOP/out\"",
+      "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
