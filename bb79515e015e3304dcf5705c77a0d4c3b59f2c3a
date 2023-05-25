@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b0584a_e2ea7d99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-25T14:34:30Z",
+      "side": 1,
+      "message": "I have not figured that out. Will let you know.",
+      "parentUuid": "f7b33b72_a6b32315",
+      "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85b8ac8c_f949b146",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-24T15:24:16Z",
       "side": 1,
       "message": "should this instead be \"$TOP/out\"",
+      "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2df2b6c_2fc1ce24",
+        "filename": "scripts/analyze_build",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-05-25T14:34:30Z",
+      "side": 1,
+      "message": "excellent catch. Thanks!",
+      "parentUuid": "85b8ac8c_f949b146",
       "revId": "bb79515e015e3304dcf5705c77a0d4c3b59f2c3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
