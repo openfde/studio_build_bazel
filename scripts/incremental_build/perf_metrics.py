@@ -101,8 +101,8 @@ def read_pbs(d: Path) -> dict[str, str]:
           if not isinstance(item, PerfInfo):
             break
           events.append(
-            PerfInfoOrEvent(item.name, item.real_time, item.start_time,
-                            item.description))
+              PerfInfoOrEvent(item.name, item.real_time, item.start_time,
+                              item.description))
 
   if soong_pb.exists():
     metrics_base = MetricsBase()
@@ -110,8 +110,8 @@ def read_pbs(d: Path) -> dict[str, str]:
       metrics_base.ParseFromString(f.read())
     extract_perf_info(metrics_base)
 
+  soong_build_metrics = SoongBuildMetrics()
   if soong_build_pb.exists():
-    soong_build_metrics = SoongBuildMetrics()
     with open(soong_build_pb, "rb") as f:
       soong_build_metrics.ParseFromString(f.read())
     extract_perf_info(soong_build_metrics)
@@ -122,15 +122,24 @@ def read_pbs(d: Path) -> dict[str, str]:
       bp2build_metrics.ParseFromString(f.read())
     for event in bp2build_metrics.events:
       events.append(
-        PerfInfoOrEvent(event.name, event.real_time, event.start_time, ''))
+          PerfInfoOrEvent(event.name, event.real_time, event.start_time, ''))
 
   events.sort(key=lambda e: e.start_time)
 
   def normalize(desc: str) -> str:
     return re.sub(r'^(?:soong_build|mixed_build)', '*', desc)
 
-  return {f'{m.name}/{normalize(m.description)}': util.hhmmss(m.real_time) for m
-          in events}
+  retval = {}
+  if soong_build_metrics.mixed_builds_info:
+    ll = soong_build_metrics.mixed_builds_info.mixed_build_enabled_modules
+    if ll:
+      retval['mixed.enabled'] = len(ll)
+    ll = soong_build_metrics.mixed_builds_info.mixed_build_disabled_modules
+    if ll:
+      retval['mixed.disabled'] = len(ll)
+  for m in events:
+    retval[f'{m.name}/{normalize(m.description)}'] = util.hhmmss(m.real_time)
+  return retval
 
 
 Row = dict[str, any]
@@ -227,7 +236,9 @@ def tabulate_metrics_csv(log_dir: Path):
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
 
   def row2line(r):
-    #if a column value is missing, use '-' as a placeholder
+    # if a column value is missing, use '-' as a placeholder
+    # to circumvent a bug in `column` implementation prior to util-linux 2.23
+    # where empty columns ge squashed greedily!
     return ','.join([str(r.get(col, '-')) for col in headers])
 
   lines = [','.join(headers)]
