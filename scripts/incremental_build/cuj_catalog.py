@@ -19,6 +19,7 @@ import io
 import logging
 import os
 import shutil
+import subprocess
 import tempfile
 import textwrap
 import uuid
@@ -30,6 +31,7 @@ from typing import TypeAlias
 
 import util
 import ui
+import replicate
 
 """
 Provides some representative CUJs. If you wanted to manually run something but
@@ -476,9 +478,30 @@ def get_cujgroups() -> list[CujGroup]:
     if util.get_out_dir().exists():
       shutil.rmtree(util.get_out_dir())
 
+  def revert():
+    subprocess.run([
+        'git',
+        '-C', util.get_top_dir().joinpath('packages/modules/adb'),
+        'reset', '--hard'
+    ], cwd=util.get_top_dir(), shell=False)
+
+  def clone(n: int):
+    revert()
+    replicate.main_method(['adbd'], n)
+    args = []
+    for i in range(1, n + 1):
+      args.append(f'adbd-{i}')
+    replicate.bpmodify("-m", "com.android.adbd-defaults",
+                       "-property", "binaries", "-a", ','.join(args),
+                       "-w", "packages/modules/adb")
+
   return [
       CujGroup('', [CujStep('clean', clean)]),
       CujGroup('', Warmup.steps),
+      CujGroup('replicate', [
+          CujStep(str(n), lambda: clone(n)) for n in
+          [1, 100, 500, 1000, 2000, 4000, 6000, 8000, 12000, 16000]
+      ] + [CujStep('revert', revert)]),
 
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
