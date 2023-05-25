@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "788e4bb5_6d0ac957",
+        "filename": "rules/java/java_xsd_config_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-25T19:40:14Z",
+      "side": 1,
+      "message": "Thanks Romain for listing the alternatives. I think one of the difficulties in option 1 and 2 is that the list of generated .java files is unknown during analysis. \n\ne.g. for [hal_manifest.xsd](https://cs.android.com/android/_/android/platform/system/libvintf/+/d946e83a04f967acc0ad601a3695d63fd9d4ccef:xsd/halManifest/hal_manifest.xsd;l\u003d36,58,64,69,75,81,86;drc\u003dcfe06dde7dcb0e8e9d522e35b1541de7052dc477;bpv\u003d0;bpt\u003d0), the output files are\n- Hal.java\n- Interface.java\n- Sepolicy.java\n...\n\nPlus some additional util java files that are internal to xsdc\u0027s implementation.\n\nDo we have any recommended patterns in Bazel for actions where the outputs are unknown during analysis? (I believe soong uses the zip technique for such actions).",
+      "parentUuid": "b749a7a6_cae4722c",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "bd5721a6484db9155588445d57d2fa42ecebeb97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eae79494_e00a49e8",
