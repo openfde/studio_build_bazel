@@ -70,6 +70,9 @@ def summarize_metrics(log_dir: Path):
   for line in csv_lines:
     if line["build_result"] == "FAILED":
       logging.warning(f"{line['description']} / {line['build_type']}")
+    # remove "revert" and "delete" when summarized
+    if line["description"].startswith("revert" or "delete"):
+      continue
     else:
       lines.append(line)
 
@@ -90,7 +93,8 @@ def summarize_metrics(log_dir: Path):
         else:
           times = [util.period_to_seconds(sl['time']) for sl in selected_lines]
           cell = util.hhmmss(
-              datetime.timedelta(seconds=statistics.median(times)))
+              datetime.timedelta(seconds=statistics.median(times)),
+              decimal_precision=False)
           if len(selected_lines) > 1:
             cell = f'{cell}[N={len(selected_lines)}]'
           row.append(cell)
