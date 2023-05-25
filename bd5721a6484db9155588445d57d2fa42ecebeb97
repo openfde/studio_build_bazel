@@ -69,6 +69,30 @@
       },
       "revId": "bd5721a6484db9155588445d57d2fa42ecebeb97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d78936_9b8ef09d",
+        "filename": "rules/java/java_xsd_config_library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-25T19:47:21Z",
+      "side": 1,
+      "message": "You are right, I have fixed it now",
+      "parentUuid": "eae79494_e00a49e8",
+      "range": {
+        "startLine": 57,
+        "startChar": 53,
+        "endLine": 57,
+        "endChar": 74
+      },
+      "revId": "bd5721a6484db9155588445d57d2fa42ecebeb97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
