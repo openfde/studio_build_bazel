@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32db0804_d4e9f5f5",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-25T13:33:34Z",
+      "side": 0,
+      "message": "mkdir already happens in _build() function",
+      "revId": "496b5088fb12ba98b8c339ee1d67517568c9fcb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
