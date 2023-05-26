@@ -14,6 +14,7 @@
 
 """A macro to handle shared library stripping."""
 
+load("@bazel_skylib//lib:paths.bzl", "paths")
 load(":cc_library_common.bzl", "CcAndroidMkInfo", "check_valid_ldlibs")
 load(":clang_tidy.bzl", "collect_deps_clang_tidy_info")
 load(
@@ -58,10 +59,17 @@ def _get_strip_args(attrs):
     return strip_args
 
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/builder.go;l=131-146;drc=master
-def stripped_impl(ctx, prefix = "", suffix = "", extension = ""):
+def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = ""):
     check_valid_ldlibs(ctx, ctx.attr.linkopts)
 
-    out_file = ctx.actions.declare_file(prefix + ctx.attr.name + suffix + extension)
+    filename_stem = stem or ctx.attr.name
+    out_file = ctx.actions.declare_file(
+        paths.join(
+            # TODO: Add why or fix the underlying issue
+            ctx.attr.name + ".intermediates",  # Prevent name collision by generating in a directory unique to the target
+            prefix + filename_stem + suffix + extension,
+        ),
+    )
     if not _needs_strip(ctx):
         ctx.actions.symlink(
             output = out_file,
@@ -212,7 +220,7 @@ def _stripped_binary_impl(ctx):
         for d in ctx.attr.androidmk_deps
     ]
 
-    out_file = stripped_impl(ctx, suffix = ctx.attr.suffix)
+    out_file = stripped_impl(ctx, stem = ctx.attr.stem, suffix = ctx.attr.suffix)
 
     return [
         DefaultInfo(
@@ -236,6 +244,7 @@ _rule_attrs = dict(
     androidmk_deps = attr.label_list(
         providers = [CcAndroidMkInfo],
     ),
+    stem = attr.string(),
     suffix = attr.string(),
     unstripped = attr.label(
         mandatory = True,
