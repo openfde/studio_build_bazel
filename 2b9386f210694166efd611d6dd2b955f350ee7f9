@@ -16,6 +16,41 @@
       "message": "IMO this is very fragile, i.e. there is no enforcement of what the naming convention is.",
       "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260dafb0_890bb57c",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-26T18:09:57Z",
+      "side": 1,
+      "message": "Instead of modifying what is written on to the file, simply change the display command to have a `| grep -v revert | grep -v delete`\nin `pretty.py#display_summarized_metrics`",
+      "parentUuid": "a5d29ea9_fa2168dd",
+      "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b37b4d2_d93ebe47",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-26T18:09:57Z",
+      "side": 1,
+      "message": "this truncates, maybe we should round instead, i.e. use `{s:02.0f}` instead of `{f:02}` for the seconds position",
+      "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
