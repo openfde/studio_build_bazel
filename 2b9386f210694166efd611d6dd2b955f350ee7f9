@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4640069_acd75f1d",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-26T18:50:57Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated and I also removed \u0027grep -v warmup\u0027 as Joe requested.",
+      "parentUuid": "260dafb0_890bb57c",
+      "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b37b4d2_d93ebe47",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-05-26T18:09:57Z",
       "side": 1,
       "message": "this truncates, maybe we should round instead, i.e. use `{s:02.0f}` instead of `{f:02}` for the seconds position",
+      "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a72ce2_06e3366f",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-26T18:50:57Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated.",
+      "parentUuid": "4b37b4d2_d93ebe47",
       "revId": "2b9386f210694166efd611d6dd2b955f350ee7f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
