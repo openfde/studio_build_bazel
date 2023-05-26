@@ -59,7 +59,7 @@ def _prepare_env() -> (Mapping[str, str], str):
         sys.exit(1)
     else:
       logging.warning(
-        f'Using {target_product}-{variant} instead of {default_product}-eng')
+          f'Using {target_product}-{variant} instead of {default_product}-eng')
   env['TARGET_PRODUCT'] = target_product
   env['TARGET_BUILD_VARIANT'] = variant
   pretty_env_str = [f'{k}={v}' for (k, v) in env.items()]
@@ -140,7 +140,7 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
 
 
 def _run_cuj(run_dir: Path, build_type: ui.BuildType,
-    cujstep: cuj_catalog.CujStep, desc: str, run) -> BuildInfo:
+    cujstep: cuj_catalog.CujStep) -> BuildInfo:
   (exit_code, build_info) = _build(build_type, run_dir)
   # if build was successful, run test
   if exit_code != 0:
@@ -153,12 +153,7 @@ def _run_cuj(run_dir: Path, build_type: ui.BuildType,
       logging.error(e)
       build_result = (cuj_catalog.BuildResult.TEST_FAILURE.name +
                       ':' + str(e))
-  # summarize
-  log_desc = desc if run == 0 else f'rebuild-{run} after {desc}'
-  build_info = {
-                 'description': log_desc,
-                 'build_result': build_result
-               } | build_info
+  build_info['build_result'] = build_result
   return build_info
 
 
@@ -204,8 +199,12 @@ def main():
           logging.warning('SKIPPING BUILD')
           break
         run_dir = next(run_dir_gen)
-        build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
-        logging.info(json.dumps(build_info,indent=2))
+        build_info = _run_cuj(run_dir, build_type, cujstep)
+        build_info['description'] = desc if run == 0 \
+          else f'rebuild-{run} after {desc}'
+        build_info['warmup'] = cuj_group == cuj_catalog.Warmup
+        build_info['rebuild'] = run != 0
+        logging.info(json.dumps(build_info, indent=2))
         if user_input.ci_mode:
           if build_info['build_result'] == 'FAILED':
             sys.exit('Failed CI build runs detected!')
@@ -215,6 +214,8 @@ def main():
             if logs_dir_for_ci.exists():
               perf_metrics.archive_run(logs_dir_for_ci, build_info)
         perf_metrics.archive_run(run_dir, build_info)
+        # we are doing tabulation and summarize after each run
+        # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
         pretty.summarize_metrics(user_input.log_dir)
         if build_info['actions'] == 0:
@@ -232,7 +233,7 @@ def main():
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
 
-  perf_metrics.display_tabulated_metrics(user_input.log_dir, user_input.ci_mode)
+  perf_metrics.display_tabulated_metrics(user_input.log_dir)
   pretty.display_summarized_metrics(user_input.log_dir)
 
 
