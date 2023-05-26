@@ -288,8 +288,12 @@ def main():
         with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
           pretty.summarize_metrics(mf, sf)
         if run == 0:
+<<<<<<< PATCH SET (d8848e analyze metrics.csv)
+          perf_metrics.display_tabulated_metrics(user_input.log_dir)
+=======
           perf_metrics.display_tabulated_metrics(user_input.log_dir,
                                                  user_input.ci_mode)
+>>>>>>> BASE      (84f314 Merge "Add bp2build mode to analyze_build")
           pretty.display_summarized_metrics(user_input.log_dir)
         if build_info.actions == 0:
           # build has stabilized
