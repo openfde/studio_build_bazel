@@ -258,7 +258,7 @@ def main():
         with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
           pretty.summarize_metrics(mf, sf)
         if run == 0:
-          perf_metrics.display_tabulated_metrics(user_input.log_dir, user_input.ci_mode)
+          perf_metrics.display_tabulated_metrics(user_input.log_dir)
           pretty.display_summarized_metrics(user_input.log_dir)
         if build_info.actions == 0:
           # build has stabilized
