@@ -48,6 +48,8 @@ import dependency_analysis
 class GraphFilterInfo:
   module_names: Set[str] = dataclasses.field(default_factory=set)
   module_types: Set[str] = dataclasses.field(default_factory=set)
+  package_dir: str = dataclasses.field(default_factory=str)
+  recursive: bool = dataclasses.field(default_factory=bool)
 
 @dataclasses.dataclass(frozen=True, order=True)
 class ModuleInfo:
@@ -112,9 +114,9 @@ class ReportData:
   kind_of_unconverted_modules: Set[str]
   converted: Set[str]
   show_converted: bool
+  package_dir: str
   input_modules: Set[InputModule] = dataclasses.field(default_factory=set)
   input_types: Set[str] = dataclasses.field(default_factory=set)
-
 
 # Generate a dot file containing the transitive closure of the module.
 def generate_dot_file(modules: Dict[ModuleInfo, DepInfo],
@@ -176,7 +178,8 @@ def get_transitive_unconverted_deps(
 def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
                          converted: Set[str],
                          graph_filter: GraphFilterInfo,
-                         show_converted: bool = False) -> ReportData:
+                         show_converted: bool = False,
+                         recursive: bool = False) -> ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
   blocked_modules = collections.defaultdict(set)
@@ -230,7 +233,12 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
       dirs_with_unconverted_modules.add(module.dirname)
       kind_of_unconverted_modules[module.kind] += 1
 
-    if module.name in graph_filter.module_names or module.kind in graph_filter.module_types:
+    if ((graph_filter.package_dir == None and module.name in graph_filter.module_names
+        or module.kind in graph_filter.module_types) or
+        (graph_filter.package_dir != None and recursive
+        and module.dirname.startswith(graph_filter.package_dir)) or
+        (graph_filter.package_dir != None and not recursive
+        and module.dirname == graph_filter.package_dir )):
       transitive_deps = dep_info.all_deps()
       input_modules.add(InputModule(module, len(transitive_deps), len(unconverted_transitive_deps)))
       input_all_deps.update(transitive_deps)
@@ -250,6 +258,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
       kind_of_unconverted_modules=kinds,
       converted=converted,
       show_converted=show_converted,
+      package_dir=graph_filter.package_dir
   )
 
 
@@ -273,14 +282,17 @@ def generate_proto(report_data, file_name):
 
 def generate_report(report_data):
   report_lines = []
-  if len(report_data.input_types) > 0:
-    input_module_str = ", ".join(
-        str(i) for i in sorted(report_data.input_types))
-  else:
-    input_module_str = ", ".join(
-        str(i) for i in sorted(report_data.input_modules))
 
-  report_lines.append("# bp2build progress report for: %s\n" % input_module_str)
+  if report_data.package_dir != None:
+      report_lines.append("# bp2build progress report for modules under: %s\n" % report_data.package_dir)
+  else:
+    if len(report_data.input_types) > 0:
+      input_module_str = ", ".join(
+        str(i) for i in sorted(report_data.input_types))
+    else:
+      input_module_str = ", ".join(
+        str(i) for i in sorted(report_data.input_modules))
+    report_lines.append("# bp2build progress report for: %s\n" % input_module_str)
 
   if report_data.show_converted:
     report_lines.append(
@@ -314,7 +326,10 @@ def generate_report(report_data):
         module=module, deps=", ".join(sorted(unconverted_deps))))
 
   report_lines.append("\n")
-  report_lines.append("# Unconverted deps of {}:\n".format(input_module_str))
+  if report_data.package_dir != None:
+      report_lines.append("# Unconverted deps under {}:\n".format(report_data.package_dir))
+  else:
+    report_lines.append("# Unconverted deps of {}:\n".format(input_module_str))
   for count, dep in sorted(
       ((len(unconverted), dep)
        for dep, unconverted in report_data.all_unconverted_modules.items()),
@@ -351,6 +366,11 @@ def adjacency_list_from_json(
     collect_transitive_dependencies: bool = True,
 ) -> Dict[ModuleInfo, Set[ModuleInfo]]:
   def filtering(json):
+    if graph_filter.package_dir != None:
+      if graph_filter.recursive == True:
+        return json["Blueprint"].startswith(graph_filter.package_dir)
+      else:
+        return json["Blueprint"].endswith(graph_filter.package_dir + "/Android.bp") or json["Blueprint"].endswith(graph_filter.package_dir + "Android.bp")
     return json["Name"] in graph_filter.module_names or json["Type"] in graph_filter.module_types
 
   module_adjacency_list = {}
@@ -455,6 +475,7 @@ def get_module_adjacency_list(
           collect_transitive_dependencies)
     else:
       module_graph = dependency_analysis.get_json_module_info(banchan_mode)
+
       module_adjacency_list = adjacency_list_from_json(
           module_graph,
           ignore_by_name,
@@ -513,6 +534,18 @@ def main():
       help="type(s) of Soong module(s). Multiple modules only supported for report"
   )
   parser.add_argument(
+      "--package-dir",
+      "-p",
+      action="store",
+      help="package directory for Soon modules. Single module only supported for report."
+  )
+  parser.add_argument(
+      "--recursive",
+      "-r",
+      action="store_true",
+      help="whether to perform recursive search or not"
+  )
+  parser.add_argument(
       "--use-queryview",
       action="store_true",
       help="whether to use queryview or module_info")
@@ -565,10 +598,13 @@ def main():
   banchan_mode = args.banchan
   modules = set(args.module) if args.module is not None else set()
   types = set(args.type) if args.type is not None else set()
-  graph_filter = GraphFilterInfo(modules,types)
+  recursive = args.recursive
+  package_dir = args.package_dir
+  graph_filter = GraphFilterInfo(modules,types, package_dir, recursive)
 
-  if len(modules) == 0 and len(types) == 0:
-    sys.exit("Must specify at least one module or type.")
+
+  if len(modules) == 0 and len(types) == 0 and package_dir == None:
+    sys.exit("Must specify at least one module or type or package directory.")
   if len(modules) > 0 and len(types) > 0 and args.use_queryview:
     sys.exit("Can only support either of modules or types with use-queryview")
   if len(modules) > 1 and args.mode == "graph":
@@ -587,7 +623,7 @@ def main():
       banchan_mode=banchan_mode)
 
   if len(module_adjacency_list) == 0:
-    sys.exit(f"Found no modules, verify that the modules ({args.modules}) or types ({args.types}) you requested are valid.")
+    sys.exit(f"Found no modules, verify that the modules ({args.module}) or types ({args.type}) you requested are valid.")
 
   converted = add_created_by_to_converted(converted, module_adjacency_list)
 
