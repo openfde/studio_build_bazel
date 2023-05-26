@@ -16,6 +16,24 @@
       "message": "I double we want to include \"warm-up\" rows because their metrics depend upon what the previous state was.",
       "revId": "3d23c59b3f56005b310085f0f7facbf1c8cc1fc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3975215d_7cb17d33",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-05-26T21:01:56Z",
+      "side": 1,
+      "message": "Talked offline. Will use another CL to handle \"warm-up\" related lines.",
+      "parentUuid": "047631e1_f46ba67e",
+      "revId": "3d23c59b3f56005b310085f0f7facbf1c8cc1fc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
