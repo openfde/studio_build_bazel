@@ -1,4 +1,4 @@
-# CMD: Returns modules defined under the directory $arg
+# CMD: Returns modules recursively defined under the directory $arg
 
 include "library";
 

@@ -195,6 +195,20 @@ def get_json_module_info(banchan_mode=False):
 out/soong/module-graph.json
 JSONDecodeError: {err}""")
 
+def get_json_module_package_dir_info(package_dir, recursive=False, banchan_mode=False):
+  """Returns the list of transitive dependencies of input module filtered by package dir as provided by Soong's json module graph."""
+  _build_with_soong("json-module-graph")
+  # Run query.sh on the module graph for the top level module type
+  result = subprocess.check_output(
+      [
+          "build/bazel/json_module_graph/query.sh",
+          "filterSubtreeRecursive" if recursive else "filterSubtreeNonRecursive",
+          "out/soong/module-graph.json",
+          package_dir
+      ],
+      cwd=SRC_ROOT_DIR,
+  )
+  return json.loads(result)
 
 def _ignore_json_module(json_module, ignore_by_name):
   # windows is not a priority currently

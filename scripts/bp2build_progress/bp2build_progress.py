@@ -48,6 +48,8 @@ import dependency_analysis
 class GraphFilterInfo:
   module_names: Set[str] = dataclasses.field(default_factory=set)
   module_types: Set[str] = dataclasses.field(default_factory=set)
+  package_dir: str = dataclasses.field(default_factory=str)
+  recursive: str = dataclasses.field(default_factory=str)
 
 @dataclasses.dataclass(frozen=True, order=True)
 class ModuleInfo:
@@ -454,7 +456,14 @@ def get_module_adjacency_list(
           module_graph, graph_filter, ignore_by_name,
           collect_transitive_dependencies)
     else:
-      module_graph = dependency_analysis.get_json_module_info(banchan_mode)
+      if graph_filter.package_dir != None:
+        module_graph = dependency_analysis.get_json_module_package_dir_info(graph_filter.package_dir, graph_filter.recursive, banchan_mode)
+      else:
+        module_graph = dependency_analysis.get_json_module_info(banchan_mode)
+
+
+      print("module_graph:")
+      print(module_graph)
       module_adjacency_list = adjacency_list_from_json(
           module_graph,
           ignore_by_name,
@@ -513,6 +522,19 @@ def main():
       help="type(s) of Soong module(s). Multiple modules only supported for report"
   )
   parser.add_argument(
+      "--package-dir",
+      "-p",
+      action="store",
+      help="package directory for Soon modules. Single module only supported for report."
+  )
+  parser.add_argument(
+      "--recursive",
+      "-r",
+      action="store_true",
+      default=True,
+      help="whether to perform recursive search or not"
+  )
+  parser.add_argument(
       "--use-queryview",
       action="store_true",
       help="whether to use queryview or module_info")
@@ -565,10 +587,14 @@ def main():
   banchan_mode = args.banchan
   modules = set(args.module) if args.module is not None else set()
   types = set(args.type) if args.type is not None else set()
-  graph_filter = GraphFilterInfo(modules,types)
+  recursive = args.recursive
+  package_dir = args.package_dir
 
-  if len(modules) == 0 and len(types) == 0:
-    sys.exit("Must specify at least one module or type.")
+  graph_filter = GraphFilterInfo(modules,types, package_dir, recursive)
+
+
+  if len(modules) == 0 and len(types) == 0 and package_dir == None:
+    sys.exit("Must specify at least one module or type or package directory.")
   if len(modules) > 0 and len(types) > 0 and args.use_queryview:
     sys.exit("Can only support either of modules or types with use-queryview")
   if len(modules) > 1 and args.mode == "graph":
@@ -587,7 +613,7 @@ def main():
       banchan_mode=banchan_mode)
 
   if len(module_adjacency_list) == 0:
-    sys.exit(f"Found no modules, verify that the modules ({args.modules}) or types ({args.types}) you requested are valid.")
+    sys.exit(f"Found no modules, verify that the modules ({args.module}) or types ({args.type}) you requested are valid.")
 
   converted = add_created_by_to_converted(converted, module_adjacency_list)
 
