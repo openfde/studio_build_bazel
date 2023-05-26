@@ -101,8 +101,8 @@ def read_pbs(d: Path) -> dict[str, str]:
           if not isinstance(item, PerfInfo):
             break
           events.append(
-            PerfInfoOrEvent(item.name, item.real_time, item.start_time,
-                            item.description))
+              PerfInfoOrEvent(item.name, item.real_time, item.start_time,
+                              item.description))
 
   if soong_pb.exists():
     metrics_base = MetricsBase()
@@ -122,7 +122,7 @@ def read_pbs(d: Path) -> dict[str, str]:
       bp2build_metrics.ParseFromString(f.read())
     for event in bp2build_metrics.events:
       events.append(
-        PerfInfoOrEvent(event.name, event.real_time, event.start_time, ''))
+          PerfInfoOrEvent(event.name, event.real_time, event.start_time, ''))
 
   events.sort(key=lambda e: e.start_time)
 
@@ -246,8 +246,8 @@ def tabulate_metrics_csv(log_dir: Path):
     f.writelines(f'{line}\n' for line in lines)
 
 
-def display_tabulated_metrics(log_dir: Path, ci_mode: bool):
-  cmd_str = util.get_cmd_to_display_tabulated_metrics(log_dir, ci_mode)
+def display_tabulated_metrics(log_dir: Path):
+  cmd_str = util.get_cmd_to_display_tabulated_metrics(log_dir)
   output = subprocess.check_output(cmd_str, shell=True, text=True)
   logging.info(textwrap.dedent(f'''
   %s
