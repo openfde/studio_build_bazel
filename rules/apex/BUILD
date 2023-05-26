@@ -1,4 +1,6 @@
 load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "bool_setting", "string_list_setting", "string_setting")
+
+# load(":flags.bzl", "product_independent_bool_flag")
 load("@env//:env.bzl", "env")
 load("@soong_injection//api_levels:platform_versions.bzl", "platform_versions")
 load("@soong_injection//product_config:product_variables.bzl", "product_vars")

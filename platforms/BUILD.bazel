@@ -12,7 +12,39 @@
 # These model after the arch and OS definitions in build/soong/android/arch.go.
 
 load(":platform_utils.bzl", "platform_utils")
+load("//build/bazel/product_config:android_product.bzl", "android_product")
+load("@//build/bazel/tests/products:aosp_arm.variables.bzl", _soong_variables_arm = "variables")
 
 package(default_visibility = ["//visibility:public"])
 
 platform_utils(name = "platform_utils")
+
+constraint_setting(
+    name = "partition",
+)
+
+constraint_value(
+    name = "system",
+    constraint_setting = ":partition",
+)
+
+constraint_value(
+    name = "vendor",
+    constraint_setting = ":partition",
+)
+
+android_product(
+    name = "arm_system",
+    additional_constraints = [
+        ":system",
+    ],
+    soong_variables = _soong_variables_arm,
+)
+
+android_product(
+    name = "arm_vendor",
+    additional_constraints = [
+        ":vendor",
+    ],
+    soong_variables = _soong_variables_arm,
+)

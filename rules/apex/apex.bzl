@@ -458,7 +458,10 @@ def _run_apexer(ctx, apex_toolchain):
     # start of apexer cmd
     command.append(apexer_files.executable.path)
     if ctx.attr._apexer_verbose[BuildSettingInfo].value:
-        command.append("--verbose")
+        if not ctx.target_platform_has_constraint(ctx.attr._system_constraint[platform_common.ConstraintValueInfo]):
+            fail("can't use this build setting for non-system partition modules")
+        else:
+            command.append("--verbose")
 
     command.append("--force")
     command.append("--include_build_info")
@@ -1081,6 +1084,9 @@ APEX is truly updatable. To be updatable, min_sdk_version should be set as well.
         "_api_fingerprint_txt": attr.label(
             default = "//frameworks/base/api:api_fingerprint",
             allow_single_file = True,
+        ),
+        "_system_constraint": attr.label(
+            default = Label("//build/bazel/platforms:system"),
         ),
     },
     # The apex toolchain is not mandatory so that we don't get toolchain resolution errors even
