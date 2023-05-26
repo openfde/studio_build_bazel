@@ -31,19 +31,10 @@ SUMMARY_TABLE: Final[str] = 'summary.csv'
 RUN_DIR_PREFIX: Final[str] = 'run'
 BUILD_INFO_JSON: Final[str] = 'build_info.json'
 
-
-@functools.cache
-def _is_important(column) -> bool:
-  patterns = {
-      'description', 'build_type', r'build\.ninja(\.size)?', 'targets',
-      'log', 'actions', 'time',
-      'soong/soong', 'bp2build/', 'symlink_forest/', r'soong_build/\*',
-      r'soong_build/\*\.bazel', 'kati/kati build', 'ninja/ninja'
-  }
-  for pattern in patterns:
-    if re.fullmatch(pattern, column):
-      return True
-  return False
+_FIXED_COLUMNS: Final[list[str]] = [
+    'description', 'build_type', 'build.ninja',
+    'targets', 'log', 'actions', 'time'
+]
 
 
 def get_csv_columns_cmd(d: Path) -> str:
@@ -55,25 +46,50 @@ def get_csv_columns_cmd(d: Path) -> str:
   return f'head -n 1 "{csv_file.absolute()}" | sed "s/,/\\n/g" | nl'
 
 
-def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
+def get_cmd_to_display_tabulated_metrics(d: Path) -> str:
   """
   :param d: the log directory
   :return: a quick shell command to view some collected metrics
   """
   csv_file = d.joinpath(METRICS_TABLE)
-  headers: list[str] = []
+  headers: list[str] = _FIXED_COLUMNS.copy()
+  columns: list[int]
+
   if csv_file.exists():
     with open(csv_file) as r:
       reader = csv.DictReader(r)
-      headers = reader.fieldnames or []
+      candidates = [c for c in reader.fieldnames if c not in headers]
+      rows = [row for row in reader if
+              not row.get('rebuild') and not row.get('warmup')]
+      for (row1, row2) in zip(rows, rows[1:]):
+        if len(candidates) == 0:
+          break
+        if row1['targets'] != row2['targets']:
+          continue
 
-  columns: list[int] = [i for i, h in enumerate(headers) if _is_important(h)]
-  if ci_mode:
-    # ci mode contains all information about the top level events
-    for i, h in enumerate(headers):
-      if re.match(r'^\w+/[^.]+$', h) and i not in columns:
-        columns.append(i)
-  f = ','.join(str(i + 1) for i in columns)
+        def jumps(col: str, jump_size: float) -> bool:
+          """Do two "adjacent" rows differ for `col` > `jump_size` fraction?"""
+          a = row1.get(col)
+          b = row2.get(col)
+          if not a or not b:
+            return False
+          try:
+            a = period_to_seconds(a)
+            b = period_to_seconds(b)
+            if a < 1 and b < 1:
+              return False
+          except ValueError:
+            return False
+          return abs(a - b) / a > jump_size
+
+        interesting: list[str] = [c for c in candidates if jumps(c, 0.1)]
+        headers.extend(interesting)
+        candidates = [c for c in candidates if c not in interesting]
+    columns = [i for i, h in enumerate(reader.fieldnames, 1) if h in headers]
+  else:
+    columns = [1]  # just to make the command syntactically correct
+
+  f = ','.join(str(i) for i in columns)
   return f'grep -v rebuild- "{csv_file}" | grep -v WARMUP | grep -v FAILED | ' \
          f'cut -d, -f{f} | column -t -s,'
 
