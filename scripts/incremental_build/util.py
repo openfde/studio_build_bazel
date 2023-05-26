@@ -31,19 +31,10 @@ SUMMARY_TABLE: Final[str] = 'summary.csv'
 RUN_DIR_PREFIX: Final[str] = 'run'
 BUILD_INFO_JSON: Final[str] = 'build_info.json'
 
-
-@functools.cache
-def _is_important(column) -> bool:
-  patterns = {
-      'description', 'build_type', r'build\.ninja(\.size)?', 'targets',
-      'log', 'actions', 'time',
-      'soong/soong', 'bp2build/', 'symlink_forest/', r'soong_build/\*',
-      r'soong_build/\*\.bazel', 'kati/kati build', 'ninja/ninja'
-  }
-  for pattern in patterns:
-    if re.fullmatch(pattern, column):
-      return True
-  return False
+_FIXED_COLUMNS: Final[list[str]] = [
+    'description', 'build_type', 'build.ninja',
+    'targets', 'log', 'actions', 'time'
+]
 
 
 def get_csv_columns_cmd(d: Path) -> str:
@@ -55,32 +46,58 @@ def get_csv_columns_cmd(d: Path) -> str:
   return f'head -n 1 "{csv_file.absolute()}" | sed "s/,/\\n/g" | nl'
 
 
-def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
+def get_cmd_to_display_tabulated_metrics(d: Path) -> str:
   """
   :param d: the log directory
-  :param ci_mode: if true all top-level events are displayed
   :return: a quick shell command to view some collected metrics
   """
   csv_file = d.joinpath(METRICS_TABLE)
-  headers: list[str] = []
+  headers: list[str] = _FIXED_COLUMNS.copy()
+  columns: list[int]
+  min_abs: Final[float] = 1.0  # ignore sub-second phases
+  min_rel: Final[float] = 0.10  # ignore diffs less than 10%
+
+  def val_if_significant(s: str) -> float | None:
+    if not s:
+      return None
+    try:
+      abs = period_to_seconds(s)
+      if abs > min_abs:
+        return abs
+    except ValueError:
+      return None
+
   if csv_file.exists():
     with open(csv_file) as r:
       reader = csv.DictReader(r)
-      headers = reader.fieldnames or []
+      candidates = [c for c in reader.fieldnames if c not in headers]
+      rows = [row for row in reader if
+              not row.get('rebuild') and not row.get('warmup')]
+      if len(rows) == 1:
+        headers = [c for c in candidates
+                   if re.match(r'^\w+/[^.]+$', c)
+                   and val_if_significant(rows[0].get(c))]
+      for (row1, row2) in zip(rows, rows[1:]):
+        if len(candidates) == 0:
+          break
+        if row1['targets'] != row2['targets']:
+          # only compare if the targets are the same
+          continue
 
-  columns: list[int] = [i for i, h in enumerate(headers) if _is_important(h)]
-  if ci_mode:
-    # ci mode contains all information about the top level events
-    for i, h in enumerate(headers):
-      if re.match(r'^\w+/[^.]+$', h) and i not in columns:
-        columns.append(i)
+        def jumps(col: str) -> bool:
+          """Do two "adjacent" rows differ for `col` > `jump_size` fraction?"""
+          a = val_if_significant(row1.get(col))
+          b = val_if_significant(row2.get(col))
+          return a and b and abs(a - b) / a > min_rel
 
-  if len(columns):
-    # just so that the command is "correct" even if the file doesn't exist
-    # or is empty
-    columns.append(1)
+        interesting: list[str] = [c for c in candidates if jumps(c)]
+        headers.extend(interesting)
+        candidates = [c for c in candidates if c not in interesting]
+    columns = [i for i, h in enumerate(reader.fieldnames, 1) if h in headers]
+  else:
+    columns = [1]  # just to make the command syntactically correct
 
-  f = ','.join(str(i + 1) for i in columns)
+  f = ','.join(str(i) for i in columns)
   # the sed invocations are to account for
   # https://man7.org/linux/man-pages/man1/column.1.html#BUGS
   # example: if a row were `,,,hi,,,,`
