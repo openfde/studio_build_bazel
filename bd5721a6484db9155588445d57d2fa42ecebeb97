@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b677a99_06ad8ef3",
+        "filename": "rules/java/java_xsd_config_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-05-26T03:04:57Z",
+      "side": 1,
+      "message": "Thanks! I have used `declare_directory` to split this into two actions and thereby take advantage of Bazel\u0027s efficient Args data structure.",
+      "parentUuid": "69baf9f5_7848c7c5",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "bd5721a6484db9155588445d57d2fa42ecebeb97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eae79494_e00a49e8",
         "filename": "rules/java/java_xsd_config_library_test.bzl",
         "patchSetId": 3
