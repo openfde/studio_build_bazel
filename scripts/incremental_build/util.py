@@ -91,7 +91,7 @@ def get_cmd_to_display_tabulated_metrics(d: Path) -> str:
     columns = [1]  # just to make the command syntactically correct
 
   f = ','.join(str(i) for i in columns)
-  return f'grep -v rebuild- "{csv_file}" | grep -v WARMUP | grep -v FAILED | ' \
+  return f'grep -v "WARMUP\\|rebuild-\\|FAILED" "{csv_file}" | ' \
          f'cut -d, -f{f} | column -t -s,'
 
 
