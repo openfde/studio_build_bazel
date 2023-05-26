@@ -120,8 +120,8 @@ def display_summarized_metrics(log_dir: Path):
   logging.info(textwrap.dedent(f'''
   %s
   TIPS:
-  To view condensed summary:
-  %s
+    To view condensed summary:
+    %s
   '''), output, cmd)
 
 
