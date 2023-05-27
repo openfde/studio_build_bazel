@@ -24,6 +24,7 @@ import itertools
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 import textwrap
@@ -96,12 +97,19 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
   ninja_log_file = util.get_out_dir().joinpath('.ninja_log')
   target_product = env.get("TARGET_PRODUCT", "aosp_arm")
 
-  def get_action_count() -> int:
+  def get_action_count(previous_action_count: int = 0) -> int:
     if not ninja_log_file.exists():
       return 0
+    action_count: int = 0
     with open(ninja_log_file, 'r') as ninja_log:
-      # subtracting 1 to account for "# ninja log v5" in the first line
-      return sum(1 for _ in ninja_log) - 1
+      for line in ninja_log:
+        # note "# ninja log v5" is the first line in `.nina_log`
+        if line.startswith('#'):
+          continue
+        action_count += 1
+        if 0 < previous_action_count < action_count:
+          logging.debug('ninja action: ' + re.sub(r'\s*\d+\s*', '', line))
+      return action_count - previous_action_count
 
   def recompact_ninja_log():
     subprocess.run([
@@ -126,7 +134,7 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
     p = subprocess.run(cmd, check=False, cwd=util.get_top_dir(), env=env,
                        shell=False, stdout=f, stderr=f)
     elapsed_ns = time.perf_counter_ns() - start_ns
-    action_count_after = get_action_count()
+    action_count_delta = get_action_count(action_count_before)
 
   return (p.returncode, {
       'build_type': build_type.to_flag(),
@@ -134,7 +142,7 @@ def _build(build_type: ui.BuildType, run_dir: Path) -> (int, BuildInfo):
       'build.ninja.size': _build_file_size(target_product),
       'targets': ' '.join(ui.get_user_input().targets),
       'log': str(run_dir.relative_to(ui.get_user_input().log_dir)),
-      'actions': action_count_after - action_count_before,
+      'actions': action_count_delta,
       'time': util.hhmmss(datetime.timedelta(microseconds=elapsed_ns / 1000),
                           decimal_precision=True)
   })
