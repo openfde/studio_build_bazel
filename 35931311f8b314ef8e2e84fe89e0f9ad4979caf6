@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9987923d_686871d3",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-27T15:43:29Z",
+      "side": 1,
+      "message": "tuples are immutable - so preferring these",
+      "revId": "35931311f8b314ef8e2e84fe89e0f9ad4979caf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe6561e_c494e2b8",
+        "filename": "scripts/incremental_build/ui.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-27T15:43:29Z",
+      "side": 1,
+      "message": "If you omit this, you get\n`incremental_build.py: error: the following arguments are required: -c/--cujs`",
+      "revId": "35931311f8b314ef8e2e84fe89e0f9ad4979caf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
