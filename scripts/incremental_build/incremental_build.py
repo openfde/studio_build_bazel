@@ -70,7 +70,7 @@ def _prepare_env() -> (Mapping[str, str], str):
 def _build_file_sha(target_product: str) -> str:
   build_file = util.get_out_dir().joinpath(f'soong/build.{target_product}.ninja')
   if not build_file.exists():
-    return '--'
+    return ''
   with open(build_file, mode="rb") as f:
     h = hashlib.sha256()
     for block in iter(lambda: f.read(4096), b''):
