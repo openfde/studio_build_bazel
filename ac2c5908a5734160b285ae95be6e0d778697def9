@@ -16,6 +16,24 @@
       "message": "I\u0027m somewhat torn on this. When doing comparisons, this doesn\u0027t seem like a particularly useful column (as it should almost always be consistent per-column). That said, what\u0027s one more column which is useful for rare cases? 😊",
       "revId": "ac2c5908a5734160b285ae95be6e0d778697def9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee27ca1a_4bd37fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-30T18:35:46Z",
+      "side": 1,
+      "message": "yep. I had actually been thinking if I should remove `build.ninja.sha` column (for a similar reason), which takes a few seconds to evaluate as well (taking sha256 of 3GB or more).",
+      "parentUuid": "8a3201fc_a8577b0e",
+      "revId": "ac2c5908a5734160b285ae95be6e0d778697def9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
