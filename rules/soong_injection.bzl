@@ -29,4 +29,7 @@ def _impl(rctx):
 
 soong_injection_repository = repository_rule(
     implementation = _impl,
+    environ = [
+    	"ANDROID_BUILD_TOP",
+    ],
 )
