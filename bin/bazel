@@ -104,7 +104,6 @@ build --action_env=PATH=${RESTRICTED_PATH}
 # --config=bp2build. We'll use --noannounce_rc for that, because
 # --noannounce_rc is the default.
 
-
 # Run bazel query from the workspace, without cd'ing into \$OUT_DIR/soong/queryview
 common:queryview --noannounce_rc
 build:queryview --package_path=${ABSOLUTE_OUT_DIR}/soong/queryview
@@ -236,7 +235,8 @@ else
 fi
 
 # TODO(b/240354506): Re-enable hsperfdata file creation without causing SIGBUS errors
-JAVA_HOME="${ANDROID_BAZEL_JDK_PATH}" "${ANDROID_BAZEL_PATH}" \
+PATH="${RESTRICTED_PATH}" JAVA_HOME="${ANDROID_BAZEL_JDK_PATH}" \
+  "${ANDROID_BAZEL_PATH}" \
   --server_javabase="${ANDROID_BAZEL_JDK_PATH}" \
   --output_user_root="${BAZEL_METADATA_OUT}/output_user_root" \
   --host_jvm_args=-Djava.io.tmpdir="${BAZEL_METADATA_OUT}/javatmp" \
