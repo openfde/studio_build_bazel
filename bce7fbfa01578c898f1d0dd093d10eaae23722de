@@ -16,6 +16,24 @@
       "message": "nit: if one were to run this locally after lunching two different things, the `ls` would return more than 1, nope? (of course that is not expected to happen on CI)",
       "revId": "bce7fbfa01578c898f1d0dd093d10eaae23722de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0cc4fe_79e7ac1a",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-05-31T17:16:23Z",
+      "side": 1,
+      "message": "good catch, I didn\u0027t think about that. Let me submit this first to fix the breakage, and follow up with that.",
+      "parentUuid": "7f16ef3c_25dd1b47",
+      "revId": "bce7fbfa01578c898f1d0dd093d10eaae23722de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
