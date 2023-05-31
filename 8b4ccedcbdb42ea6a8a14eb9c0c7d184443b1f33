@@ -34,6 +34,24 @@
       "parentUuid": "38083de0_144cab68",
       "revId": "8b4ccedcbdb42ea6a8a14eb9c0c7d184443b1f33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b276ad_0ed97f10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-05-31T18:07:38Z",
+      "side": 1,
+      "message": "In that way are we going to lose the props that only belong to java_test_host, or we will add java_test_host macro to handle the attrs later?\ne.g. https://source.corp.google.com/h/android/platform/superproject/+/refs/heads/master:build/soong/java/java.go;drc\u003d7346c436e5a11ce08f6a80dcfeb8ef941ca30176;l\u003d970?q\u003djava.go\u0026ss\u003dh%2Fandroid%2Fplatform%2Fsuperproject%2F%2B%2Fmaster",
+      "parentUuid": "38083de0_144cab68",
+      "revId": "8b4ccedcbdb42ea6a8a14eb9c0c7d184443b1f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
