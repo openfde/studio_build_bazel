@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f16ef3c_25dd1b47",
+        "filename": "ci/mixed_mode_toggle.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-05-31T14:54:05Z",
+      "side": 1,
+      "message": "nit: if one were to run this locally after lunching two different things, the `ls` would return more than 1, nope? (of course that is not expected to happen on CI)",
+      "revId": "bce7fbfa01578c898f1d0dd093d10eaae23722de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
