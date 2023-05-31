@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38083de0_144cab68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-05-31T17:50:32Z",
+      "side": 1,
+      "message": "I think we can drop this and directly use java_test from @rules_java//java:defs.bzl in the bp2build converter for now",
+      "revId": "8b4ccedcbdb42ea6a8a14eb9c0c7d184443b1f33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
