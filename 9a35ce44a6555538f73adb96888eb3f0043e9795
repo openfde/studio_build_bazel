@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29be5bd9_2a5c8a12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "nit: from a given",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 73
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf037806_bfe045ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "nit: I wouldn\u0027t necessarily call this a refactoring CL since you are adding a new feature. Would just remove this statement",
+      "range": {
+        "startLine": 8,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b34a3a_bdf42264",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "it looks like you\u0027re never calling this function with this argument explicitly specified. I think it should just be removed and `recursive` can be read from the `GraphFilterInfo` arg",
+      "range": {
+        "startLine": 182,
+        "startChar": 26,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc3302f_46428ff9",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "This conditional has become quite hard to read, maybe take it to a separate function, something like `module_matches_filter`",
+      "range": {
+        "startLine": 236,
+        "startChar": 7,
+        "endLine": 241,
+        "endChar": 57
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079f03a8_507f73cf",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "I think there\u0027s some overlap between the logic of this function and the one that I\u0027m asking you to create above because of the long conditional, maybe try to reuse the function you create above here",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 22
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a5db1c_d279c2a4",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "I think this `\u003d\u003d True` is redundant for booleans",
+      "range": {
+        "startLine": 370,
+        "startChar": 32,
+        "endLine": 370,
+        "endChar": 39
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bca130d_595e22dc",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "You can use [`os.path.dirname`](https://docs.python.org/3/library/os.path.html#os.path.dirname) on `json[\"Blueprint\"]` to get a dirname guaranteed without a slash at the end (per [`split` doc](https://docs.python.org/3/library/os.path.html#os.path.split). You\u0027ll also have to normalize the input package_dir to make sure it doesn\u0027t have one either.",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 154
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2095a9_6056a41f",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "nit: Soong",
+      "range": {
+        "startLine": 540,
+        "startChar": 34,
+        "endLine": 540,
+        "endChar": 38
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82241b99_70eb84ac",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "Maybe some language here to make it clear that this only makes sense when package_dir is set",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 55
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1667fcb_4cfc3d2b",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-01T13:59:41Z",
+      "side": 1,
+      "message": "Maybe now this should be module, type, or package name",
+      "range": {
+        "startLine": 626,
+        "startChar": 49,
+        "endLine": 626,
+        "endChar": 95
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
