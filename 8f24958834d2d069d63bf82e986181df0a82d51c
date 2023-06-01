@@ -118,6 +118,30 @@
       },
       "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24105437_dae6d020",
+        "filename": "rules/cc/cfi_transitions.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-01T20:56:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0271aac_594ae734",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 22
+      },
+      "revId": "8f24958834d2d069d63bf82e986181df0a82d51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
