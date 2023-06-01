@@ -210,3 +210,12 @@ go_wrap_sdk(
 go_rules_dependencies()
 
 go_register_toolchains(experiments = [])
+
+local_repository(
+    name = "rules_rust",
+    path = "external/bazelbuild-rules_rust",
+)
+
+load("//prebuilts/rust:rust_toolchain_config.bzl", "register_rust_toolchains")
+
+register_rust_toolchains()
