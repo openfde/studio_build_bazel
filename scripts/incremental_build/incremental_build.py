@@ -208,11 +208,12 @@ def main():
         build_info = _run_cuj(run_dir, build_type, cujstep, desc, run)
         logging.info(json.dumps(build_info,indent=2))
         if user_input.ci_mode:
+          logs_dir_for_ci = user_input.log_dir.parent.joinpath('logs')
           if build_info['build_result'] == 'FAILED':
-            sys.exit('Failed CI build runs detected!')
+            sys.exit('Failed CI build runs detected! Please see logs in: ',
+                     logs_dir_for_ci)
           if cuj_group != cuj_catalog.Warmup:
             stop_building = True
-            logs_dir_for_ci = user_input.log_dir.parent.joinpath('logs')
             if logs_dir_for_ci.exists():
               perf_metrics.archive_run(logs_dir_for_ci, build_info)
         perf_metrics.archive_run(run_dir, build_info)
