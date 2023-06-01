@@ -95,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdbe162c_027cd0db",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-01T18:59:25Z",
+      "side": 1,
+      "message": "\"Under\" might be unclear whether this means recursive or non-recursively. We also don\u0027t account for denylisted modules that are under the package.\n\nIMO it\u0027s probably better to stick with the old format to start the report with root modules.",
+      "range": {
+        "startLine": 330,
+        "startChar": 29,
+        "endLine": 330,
+        "endChar": 91
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "079f03a8_507f73cf",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 5
