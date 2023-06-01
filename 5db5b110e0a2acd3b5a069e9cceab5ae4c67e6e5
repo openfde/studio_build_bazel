@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4563458f_724f51c6",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "I don\u0027t think this is accurate, i.e. $OUT_DIR should not be prefixed with $ANDORID_BUILD_TOP",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4734f176_5f18f89f",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "nit: consider @dataclass",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707d2629_6b38eeeb",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "I think what should happen here is\n```\nif out_dir:\n  return out_dir\nbuild_top \u003d out.getenv(\"ANDROID_BUILD_TOP\")\nif not build_top:\n  raise Exception(\"...\nreturn os.path.join(build_top, \"out\")\n```",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709d2944_de6029f4",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "https://peps.python.org/pep-0257/\nuse triple double quotes",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d74aad4_e09c0289",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "nit: no need for `(Optional)`; bcause `metrics_file_directory` is also optional from the user\u0027s POV",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9420ade4_421df971",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "nit: why not just do a for-comprehension, i.e.\n`events \u003d [Event(e.description, ...) for e in raw_events]`",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f193b652_e6eae80a",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-01T16:01:53Z",
+      "side": 1,
+      "message": "what\u0027s the significance of the spaces?",
+      "revId": "5db5b110e0a2acd3b5a069e9cceab5ae4c67e6e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
