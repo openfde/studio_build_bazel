@@ -170,3 +170,19 @@ register_toolchains("@rules_kotlin//toolchains/kotlin_jvm:kt_jvm_toolchain")
 load("//prebuilts/clang/host/linux-x86:cc_toolchain_config.bzl", "cc_register_toolchains")
 
 cc_register_toolchains()
+
+local_repository(
+    name = "rules_rust",
+    path = "external/bazelbuild-rules_rust",
+)
+
+load(
+    "@rules_rust//rust:repositories.bzl",
+    "rules_rust_dependencies",
+)
+
+rules_rust_dependencies()
+
+register_toolchains(
+    "//prebuilts/rust:rust_toolchain_from_prebuilt",
+)
