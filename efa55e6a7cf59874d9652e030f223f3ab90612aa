@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2723c544_f91795d8",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-02T16:29:50Z",
+      "side": 1,
+      "message": "Alright, fair enough :)",
+      "parentUuid": "efc1e74f_55132761",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe9081d_6be9782d",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "We previously gave the option on where to save the file. How about defaulting to `out/analyze_build_output/`?",
       "parentUuid": "ae2e98c8_c28cdfc5",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c356fc_791d52aa",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-02T16:29:50Z",
+      "side": 1,
+      "message": "I like it.",
+      "parentUuid": "4495bc4a_13bc216d",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -219,6 +255,24 @@
       "side": 1,
       "message": "good find",
       "parentUuid": "dfd92eb4_f3a63e1c",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad489b2c_fa08dcfc",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-02T16:29:50Z",
+      "side": 1,
+      "message": "\"saved to the metrics_files_dir directory\" -\u003e \"saved to the directory specified with --metrics_files_dir\".\n\nI suppose you\u0027re going to have to rework this a but though, if this is actually `metrics_files_dir`/analyze_build_output/\n\nMaybe you should make the output directory a flag, too?",
+      "parentUuid": "bb13d5b8_a742ef34",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
