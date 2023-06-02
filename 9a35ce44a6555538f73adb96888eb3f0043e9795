@@ -209,6 +209,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2886af89_37b6ef67",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-02T20:16:23Z",
+      "side": 1,
+      "message": "Nice catch, though your current code would similarly fail if the input package dir *doesn\u0027t* have a forward slash at the end, and I think the program should work whether users do or don\u0027t pass a trailing slash.\n\nYou can test that [`os.path.commonpath`](https://docs.python.org/3/library/os.path.html#os.path.commonpath)`(graph_filter.package_dir, json[\"Blueprint\"]) \u003d\u003d graph_filter.package_dir`, for example.",
+      "parentUuid": "e008f44d_e6cd0f3a",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 154
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e2095a9_6056a41f",
