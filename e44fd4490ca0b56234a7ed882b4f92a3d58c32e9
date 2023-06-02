@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a92350d7_03563829",
+        "filename": "bin/bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T21:59:43Z",
+      "side": 1,
+      "message": "nit: is RESTRICTED_PATH not already part of $PATH?",
+      "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
