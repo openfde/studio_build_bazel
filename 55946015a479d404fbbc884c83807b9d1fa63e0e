@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b47146_68a3ba96",
+        "filename": "bin/bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T20:03:02Z",
+      "side": 1,
+      "message": "I don\u0027t like this verbiage. Remove practically?",
+      "revId": "55946015a479d404fbbc884c83807b9d1fa63e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
