@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c971a7_2df37c17",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-02T20:45:39Z",
+      "side": 1,
+      "message": "I find these long boolean expressions can be hard to read, what do you think of something like:\n\n```\nif graph_filter.package_dir:\n  if graph_filter.recursive:\n    return is_parent_dir(graph_filter.package_dir, module.dirname)\n  return module.dirname \u003d\u003d package_dir # assuming we normalize on no trailing \u0027/\u0027\nreturn module.name in graph_filter.module_names or module.kind in graph_filter.module_types\n```",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 65
+      },
+      "revId": "fa3cfd28294ddc538d69246a5a202c7b99b13072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
