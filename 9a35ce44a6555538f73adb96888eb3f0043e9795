@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9566db15_b025c8b2",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-02T20:42:15Z",
+      "side": 1,
+      "message": "I thought about this but I feel like keeping it separate would be better as the ```module_matches_filter``` func needs modules to be passed within the ```generate_report_data``` func which would make the module as optional argument ```def module_matches_filter(graph_filter, module\u003dNone)``` while using it in filtering func. Moreover, filtering func would also pass some additional arguments that won\u0027t be useful when the module_matches_filter is called from generate_report_data func. What do you think ?",
+      "parentUuid": "079f03a8_507f73cf",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 22
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3a5db1c_d279c2a4",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 5
