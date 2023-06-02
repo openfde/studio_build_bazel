@@ -142,6 +142,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18a4974_488841da",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T18:39:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9c356fc_791d52aa",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2e5e7a_506c4352",
@@ -273,6 +291,24 @@
       "side": 1,
       "message": "\"saved to the metrics_files_dir directory\" -\u003e \"saved to the directory specified with --metrics_files_dir\".\n\nI suppose you\u0027re going to have to rework this a but though, if this is actually `metrics_files_dir`/analyze_build_output/\n\nMaybe you should make the output directory a flag, too?",
       "parentUuid": "bb13d5b8_a742ef34",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acdbbe8_2a998b2e",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T18:39:46Z",
+      "side": 1,
+      "message": "done. non trivial addition, please review thoroughly.",
+      "parentUuid": "ad489b2c_fa08dcfc",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
