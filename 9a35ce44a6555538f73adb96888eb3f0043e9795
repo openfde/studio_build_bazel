@@ -185,6 +185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e008f44d_e6cd0f3a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-02T19:49:32Z",
+      "side": 1,
+      "message": "If I normalize the input package_dir to not have the forward slash at the end, line 371 will be true for the following package names with package_dir being passed as \"pkg\" for the recursive case:\npkg -\u003e Expected\npkg2 -\u003e Unexpected\npkg3/pkg4 -\u003e Unexpected",
+      "parentUuid": "8bca130d_595e22dc",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 154
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7e2095a9_6056a41f",
