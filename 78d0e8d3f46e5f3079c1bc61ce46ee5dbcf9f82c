@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7cc3f4_61b37602",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "nit: returns a `Path` and not just a filename `str` so maybe `_get_output_file`?",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f7a587_47d094eb",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "nit: `_get_default_out_dir()` might be more consistent with how we\u0027ve used OUT_DIR\nwhich however may be confusing due to `_get_default_output_dir()`,",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f9d74a_0976d95a",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "nit: prefer `with open(file, \"w\") as f:` \nhttps://peps.python.org/pep-0343/",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e64691_ee200795",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "nit: why not add a description as well? e.g. \"parses metrics protocol buffer files and display in a user-friendly format ...\"",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79abe1ff_8255eef7",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "nit: why not use the same name i.e. metrics_files_dir for LHS",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f804082f_16dfba24",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-02T20:32:36Z",
+      "side": 1,
+      "message": "so --skip-metrics has no implications for `soong_metrics` and `bazel_metrics.pb`?",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
