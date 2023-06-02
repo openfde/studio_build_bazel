@@ -46,6 +46,30 @@
       },
       "revId": "fa3cfd28294ddc538d69246a5a202c7b99b13072",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56eced9b_3ecdc710",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-02T21:10:40Z",
+      "side": 1,
+      "message": "agreed that if it fits on one line it doesn\u0027t need its own function",
+      "parentUuid": "7acd6525_2172f3c1",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 65
+      },
+      "revId": "fa3cfd28294ddc538d69246a5a202c7b99b13072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

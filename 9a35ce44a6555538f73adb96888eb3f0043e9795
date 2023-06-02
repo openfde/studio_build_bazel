@@ -213,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "034c2e01_8b64fa3c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-02T21:10:40Z",
+      "side": 1,
+      "message": "Couldn\u0027t `filtering` just create a `ModuleInfo` where `name` is `json[\"Name\"]`, `kind` is `json[\"Type\"]`, and `dirname` is `os.path.split(json[\"Blueprint\"])[0] + \"/\"`, and then you could just call `module_matches_filter` the same way you do above?",
+      "parentUuid": "9566db15_b025c8b2",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 22
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3a5db1c_d279c2a4",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 5
