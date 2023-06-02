@@ -379,6 +379,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0379cdf8_19dae092",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-02T21:57:24Z",
+      "side": 1,
+      "message": "I updated my code to handle both cases i.e. pkg or pkg/ would work the same.",
+      "parentUuid": "2886af89_37b6ef67",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 154
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7e2095a9_6056a41f",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 5
