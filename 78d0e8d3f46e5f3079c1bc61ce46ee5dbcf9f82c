@@ -101,6 +101,24 @@
       "message": "so --skip-metrics has no implications for `soong_metrics` and `bazel_metrics.pb`?",
       "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98e59e8_87e2a6c3",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-02T21:26:25Z",
+      "side": 1,
+      "message": "+1. You may want to consider refactoring this logic to use that option in a consistent fashion. (There\u0027s a bit of repetition here that we could probably simplify by refactoring to a helper function)\n\nConsider the command flow:\n\n- Read each metric file, store in memory if available (or leave as None) if the file is unavailable\n- Optionally, unless skip-metrics, write each file representation to an output file\n- Do any additional processing, such as printing out events of soong_build_metrics.",
+      "parentUuid": "f804082f_16dfba24",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
