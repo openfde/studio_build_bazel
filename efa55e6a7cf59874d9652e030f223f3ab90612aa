@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc1e74f_55132761",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "Our chat thread mentioned the flag being \"default true\". What\u0027s the harm in saving to out?\nAlmost all references I\u0027ve given to this script, outside of the infra team, are a directive on how to save the proto output. I think this has merit.",
+      "parentUuid": "377dfccf_dab6c0c4",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffe9081d_6be9782d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-01T17:58:05Z",
       "side": 1,
       "message": "spacing seems off here.",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa11d32_55847896",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe9081d_6be9782d",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4495bc4a_13bc216d",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "We previously gave the option on where to save the file. How about defaulting to `out/analyze_build_output/`?",
+      "parentUuid": "ae2e98c8_c28cdfc5",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be2e5e7a_506c4352",
         "filename": "scripts/print_analysis_metrics.py",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-01T17:58:05Z",
       "side": 1,
       "message": "This help looks inaccurate.",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "216b0506_983952d8",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2e5e7a_506c4352",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -92,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d0a164_38397718",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9253f933_9944bccc",
+      "range": {
+        "startLine": 106,
+        "startChar": 18,
+        "endLine": 106,
+        "endChar": 19
+      },
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd92eb4_f3a63e1c",
@@ -105,6 +201,24 @@
       "writtenOn": "2023-06-01T17:58:05Z",
       "side": 1,
       "message": "This is not accurate -- they are saved to the value of `--metrics_file_directory`.",
+      "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb13d5b8_a742ef34",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-02T16:20:37Z",
+      "side": 1,
+      "message": "good find",
+      "parentUuid": "dfd92eb4_f3a63e1c",
       "revId": "efa55e6a7cf59874d9652e030f223f3ab90612aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
