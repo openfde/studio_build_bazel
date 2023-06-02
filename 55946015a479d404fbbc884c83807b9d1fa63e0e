@@ -16,6 +16,24 @@
       "message": "I don\u0027t like this verbiage. Remove practically?",
       "revId": "55946015a479d404fbbc884c83807b9d1fa63e0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21e2530_16c2d5e1",
+        "filename": "bin/bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-02T20:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b47146_68a3ba96",
+      "revId": "55946015a479d404fbbc884c83807b9d1fa63e0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
