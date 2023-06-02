@@ -22,6 +22,30 @@
       },
       "revId": "fa3cfd28294ddc538d69246a5a202c7b99b13072",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acd6525_2172f3c1",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-02T20:58:12Z",
+      "side": 1,
+      "message": "Looks good. is_parent_dir would be a single line, is there a need to create a function for it ?\n\n```\n dirname \u003d (module.dirname + \"/\")\n if graph_filter.package_dir not None:\n    if graph_filter.recursive:\n        return dirname.startswith(graph_filter.package_dir)\n    return dirname \u003d\u003d graph_filter.package_dir \n return module.name in graph_filter.module_names or module.kind in graph_filter.module_types\n```",
+      "parentUuid": "d9c971a7_2df37c17",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 65
+      },
+      "revId": "fa3cfd28294ddc538d69246a5a202c7b99b13072",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
