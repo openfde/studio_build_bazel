@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98d47a3_14cbb3b4",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f7cc3f4_61b37602",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f7a587_47d094eb",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-02T20:32:36Z",
       "side": 1,
       "message": "nit: `_get_default_out_dir()` might be more consistent with how we\u0027ve used OUT_DIR\nwhich however may be confusing due to `_get_default_output_dir()`,",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f513574_e3f21d13",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f7a587_47d094eb",
       "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c857e9_6bd3eb29",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f9d74a_0976d95a",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e64691_ee200795",
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6406074_e0a1e2fd",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e64691_ee200795",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79abe1ff_8255eef7",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-06-02T20:32:36Z",
       "side": 1,
       "message": "nit: why not use the same name i.e. metrics_files_dir for LHS",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16327f76_9630a9a4",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79abe1ff_8255eef7",
       "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -116,6 +206,24 @@
       "writtenOn": "2023-06-02T21:26:25Z",
       "side": 1,
       "message": "+1. You may want to consider refactoring this logic to use that option in a consistent fashion. (There\u0027s a bit of repetition here that we could probably simplify by refactoring to a helper function)\n\nConsider the command flow:\n\n- Read each metric file, store in memory if available (or leave as None) if the file is unavailable\n- Optionally, unless skip-metrics, write each file representation to an output file\n- Do any additional processing, such as printing out events of soong_build_metrics.",
+      "parentUuid": "f804082f_16dfba24",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5281f0d9_cc9370c5",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-03T03:48:10Z",
+      "side": 1,
+      "message": "see the next line",
       "parentUuid": "f804082f_16dfba24",
       "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
