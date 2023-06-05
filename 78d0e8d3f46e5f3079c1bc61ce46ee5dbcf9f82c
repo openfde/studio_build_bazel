@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71e8a209_ca5dba62",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-05T16:03:03Z",
+      "side": 1,
+      "message": "This needs a little bit more description. You can perhaps copy added depth from our other docstrings.\n\nFor one, this doesn\u0027t mention that this uses metrics files from the most recent local build.",
+      "parentUuid": "e6406074_e0a1e2fd",
+      "revId": "78d0e8d3f46e5f3079c1bc61ce46ee5dbcf9f82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79abe1ff_8255eef7",
         "filename": "scripts/print_analysis_metrics.py",
         "patchSetId": 9
