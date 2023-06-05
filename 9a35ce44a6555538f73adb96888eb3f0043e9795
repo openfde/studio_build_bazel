@@ -471,6 +471,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b14cd8a_d600bee9",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-05T18:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33bb17a6_ff0b387c",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 55
+      },
+      "revId": "9a35ce44a6555538f73adb96888eb3f0043e9795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1667fcb_4cfc3d2b",
