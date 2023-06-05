@@ -16,6 +16,24 @@
       "message": "nit: is RESTRICTED_PATH not already part of $PATH?",
       "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b4b8d1_6d9fb32a",
+        "filename": "bin/bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-05T14:52:34Z",
+      "side": 1,
+      "message": "That\u0027s correct, it is not. Am I missing something?",
+      "parentUuid": "a92350d7_03563829",
+      "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
