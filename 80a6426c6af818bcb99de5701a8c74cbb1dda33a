@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ebb8c3_75ea88fe",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-05T19:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a14fdc_d81dc064",
+      "revId": "80a6426c6af818bcb99de5701a8c74cbb1dda33a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef97356_509ca1e6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-05T16:03:03Z",
       "side": 1,
       "message": "As general style guidance, one should really avoid the pattern:\n\n```\n  def maybeDoThing(x, ..., z, bool actuallyDontDoThing):\n     if actuallyDontDoThing:\n        return\n     ...\n```\n\nAs we\u0027d prefer the caller just do:\n\n```\n  if not actuallyDontDoThing:\n    maybeDoThing(x, ..., z)\n```\n\nHowever, this is a little more OK:\n\n```\n   def maybeDoThing(x, ..., z, context ctx):\n     if ctx.actuallyDontDoThing:\n        return\n     ...\n```\n\nBecause then there\u0027s some functional logic (owned by `maybeDoThing`) to determine whether the thing should actually be done.\n\nTo that end, consider passing `args` directly to the _save_data_if_not_skipped object?\n\nAdditionally, you could obtain `output_dir` in this function directly from `args` as well.",
+      "revId": "80a6426c6af818bcb99de5701a8c74cbb1dda33a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509291b4_b3d7a88f",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-05T19:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef97356_509ca1e6",
       "revId": "80a6426c6af818bcb99de5701a8c74cbb1dda33a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
