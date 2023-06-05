@@ -34,6 +34,24 @@
       "parentUuid": "a92350d7_03563829",
       "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e4b01a_699408b0",
+        "filename": "bin/bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-05T21:24:25Z",
+      "side": 1,
+      "message": "I mean would `BAZEL_PATH\u003d$PATH` have worked?",
+      "parentUuid": "22b4b8d1_6d9fb32a",
+      "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
