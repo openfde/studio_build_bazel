@@ -52,6 +52,24 @@
       "parentUuid": "22b4b8d1_6d9fb32a",
       "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a512cd37_11a09ce1",
+        "filename": "bin/bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-05T21:40:53Z",
+      "side": 1,
+      "message": "No, because $PATH may be empty in certain contexts. This specifically solved a previous bug blocking `m` integration with bazelisk.\n\nSpecifically, when `bin/bazel` is run from soong_build / soong_ui, there is no PATH set for that invocation. This is fine most of the time, because Bazel only needs it for determining workspace-status-marker. It seems there\u0027s some \"feature\" for Bazel where if there is zero PATH set, it obtains the PATH using some other system variables for this purpose. The details are still a bit of a mystery to me...\n\nHowever, Bazelisk behaves differently. It needs the PATH explicitly set to something it can use for workspace-status-marker. Thus, it\u0027s important we have some directory on the PATH with the classic *nix binary tools: \"dirname\" for one.\n\nThe \"principled\" solution here is to do just what this CL does.",
+      "parentUuid": "41e4b01a_699408b0",
+      "revId": "e44fd4490ca0b56234a7ed882b4f92a3d58c32e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
