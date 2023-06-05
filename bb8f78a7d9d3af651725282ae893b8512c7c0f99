@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046142699",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2613670?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "fada09e5_9813e85a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 66,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 89,
+                "endChar": 0
+              },
+              "replacement": "                alwayslink \u003d True,  # TODO(tedx): determine this somehow\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": "                owner \u003d dep.label,\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0981d242_e1d97886",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-05T16:54:11Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/impl.bzl` to format the file, or apply the suggested fix.",
+      "revId": "bb8f78a7d9d3af651725282ae893b8512c7c0f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
