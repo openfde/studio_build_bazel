@@ -134,6 +134,30 @@ def get_property_names(json_module):
   return get_properties(json_module).keys()
 
 
+def get_queryview_module_info_by_package_dir(package_dir, recursive, banchan_mode):
+  """Returns the list of transitive dependencies of input module as built by queryview."""
+  _build_with_soong("queryview", banchan_mode)
+
+  # preprocessing
+  path = "//" + package_dir + "/..." if recursive else "//" + package_dir + ":all"
+  queryview_xml = subprocess.check_output(
+      [
+          "build/bazel/bin/bazel",
+          "query",
+          "--config=ci",
+          "--config=queryview",
+          "--output=xml",
+          f"deps({path})"
+      ],
+      cwd=SRC_ROOT_DIR,
+  )
+  try:
+    return xml.etree.ElementTree.fromstring(queryview_xml)
+  except xml.etree.ElementTree.ParseError as err:
+    sys.exit(f"""Could not parse XML:
+{queryview_xml}
+ParseError: {err}""")
+
 def get_queryview_module_info_by_type(types, banchan_mode):
   """Returns the list of transitive dependencies of input module as built by queryview."""
   _build_with_soong("queryview", banchan_mode)

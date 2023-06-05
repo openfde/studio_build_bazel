@@ -398,7 +398,7 @@ def adjacency_list_from_queryview_xml(
 ) -> Dict[ModuleInfo, DepInfo]:
 
   def filtering(module):
-    return module.name in graph_filter.module_names  or module.kind in graph_filter.module_types
+    return module_matches_filter(module, graph_filter)
 
   module_adjacency_list = collections.defaultdict(set)
   name_to_info = {}
@@ -446,9 +446,12 @@ def get_module_adjacency_list(
       if len(graph_filter.module_names) > 0:
           module_graph = dependency_analysis.get_queryview_module_info(
               graph_filter.module_names, banchan_mode)
-      else:
+      elif len(graph_filter.module_types) > 0:
           module_graph = dependency_analysis.get_queryview_module_info_by_type(
               graph_filter.module_types, banchan_mode)
+      else:
+        module_graph = dependency_analysis.get_queryview_module_info_by_package_dir(
+              "bionic/libc/", True, banchan_mode)
 
       module_adjacency_list = adjacency_list_from_queryview_xml(
           module_graph, graph_filter, ignore_by_name,
