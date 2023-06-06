@@ -13,6 +13,7 @@
 # limitations under the License.
 
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/rules/abi:abi_dump.bzl", "AbiDiffInfo", "abi_dump")
 load(
     ":cc_library_common.bzl",
@@ -91,7 +92,7 @@ def cc_library_shared(
         abi_checker_diff_flags = [],
         native_coverage = True,
         tags = [],
-        fdo_profile = None,
+        afdo = False,
         tidy = None,
         tidy_checks = None,
         tidy_checks_as_errors = None,
@@ -114,6 +115,11 @@ def cc_library_shared(
 
     if min_sdk_version:
         features = features + parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
+
+    fdo_profile = None
+
+    if afdo == True:
+        fdo_profile = _get_fdo_profile(name)
 
     if fdo_profile != None:
         # FIXME(b/261609769): This is a temporary workaround to add link flags
@@ -557,3 +563,12 @@ _bssl_hash_injection = rule(
         ),
     },
 )
+
+def _get_fdo_profile(name):
+    if "AfdoProfiles" in product_vars:
+        for fdo_profile in product_vars["AfdoProfiles"]:
+            [cc, target] = fdo_profile.split(":", 1)
+            if cc == name:
+                return target
+
+    return None
