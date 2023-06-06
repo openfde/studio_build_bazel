@@ -16,6 +16,52 @@
       "message": "My changes are ready for review.",
       "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4aee5d_d9ae00b5",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-06T14:09:06Z",
+      "side": 1,
+      "message": "I still think the explicit \u0027/\u0027 manipulations are a bit clunkier than using combinations of methods from os.path, but I\u0027ll leave it up to you to decide what to do",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 598,
+        "endChar": 112
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4f6caab_b6e61607",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-06T14:09:06Z",
+      "side": 1,
+      "message": "maybe \"--package-dir can\u0027t be used in conjunction with either --module or --type\"",
+      "range": {
+        "startLine": 616,
+        "startChar": 14,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
