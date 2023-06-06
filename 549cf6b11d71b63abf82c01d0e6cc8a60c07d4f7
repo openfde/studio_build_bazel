@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbeec708_b97a2d49",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-06T14:49:55Z",
+      "side": 1,
+      "message": "I meant we can only support only one out of three i.e. modules, types or a package directory",
+      "parentUuid": "a4f6caab_b6e61607",
+      "range": {
+        "startLine": 616,
+        "startChar": 14,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4129df6_c312e120",
         "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
         "patchSetId": 8
