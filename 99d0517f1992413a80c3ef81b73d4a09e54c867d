@@ -34,6 +34,24 @@
       "parentUuid": "64809b22_7f101e1e",
       "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a025308_c2575f30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-06T18:22:30Z",
+      "side": 1,
+      "message": "Why? Having its own target is costly. Consider adding this to run_integration_tests.sh instead, so it\u0027s just an extra test added to the existing test suite. https://cs.android.com/android/platform/superproject/+/master:build/soong/tests/run_integration_tests.sh;drc\u003d09a8d459d5af56f238a38c86cd4b8237b4819bdc",
+      "parentUuid": "eea135ae_1f946fd0",
+      "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
