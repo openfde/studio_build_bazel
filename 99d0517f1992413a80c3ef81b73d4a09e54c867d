@@ -52,6 +52,24 @@
       "parentUuid": "eea135ae_1f946fd0",
       "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c840b1b_22cf394a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-06T18:53:33Z",
+      "side": 1,
+      "message": "That also works. \n\nWhile you\u0027re here - I\u0027m removing the clean between the two builds. I see no point.",
+      "parentUuid": "4a025308_c2575f30",
+      "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
