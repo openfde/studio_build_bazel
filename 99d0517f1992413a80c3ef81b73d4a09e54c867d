@@ -16,6 +16,24 @@
       "message": "How are you planning on having this script run on CI?",
       "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea135ae_1f946fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-06T18:19:41Z",
+      "side": 1,
+      "message": "I plan on adding a target to aosp_master_bazel.",
+      "parentUuid": "64809b22_7f101e1e",
+      "revId": "99d0517f1992413a80c3ef81b73d4a09e54c867d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
