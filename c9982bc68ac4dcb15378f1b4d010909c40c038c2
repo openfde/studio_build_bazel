@@ -22,6 +22,30 @@
       },
       "revId": "c9982bc68ac4dcb15378f1b4d010909c40c038c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a12988_2cd04eb0",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-06-06T17:37:10Z",
+      "side": 1,
+      "message": "It has an int type in @soong_injection, so I think so.\n\nI thought about doing an `int(manifest_version) + int(ctx.attr.variant_version)` but it seemed noisy and just felt like a pitfall of dynamic typing to me.\n\nI think I\u0027d prefer to treat it like an int and have it error if it ends up in @soong_injection as another type since that case might require extra handling here.",
+      "parentUuid": "4e486326_6b7a24c2",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 43
+      },
+      "revId": "c9982bc68ac4dcb15378f1b4d010909c40c038c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
