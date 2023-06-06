@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6295af01_1263988f",
+        "filename": "toolchains/cc/mac_clang/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-06-06T23:19:49Z",
+      "side": 1,
+      "message": "Change here as well?",
+      "range": {
+        "startLine": 109,
+        "startChar": 23,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "d59fcbe171fd84978eb44ebdcd6daa9e431fdab5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
