@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e486326_6b7a24c2",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-06-06T16:51:55Z",
+      "side": 1,
+      "message": "A question here: is it true that `default_manifest_version` is always an integer?",
+      "range": {
+        "startLine": 228,
+        "startChar": 27,
+        "endLine": 228,
+        "endChar": 43
+      },
+      "revId": "c9982bc68ac4dcb15378f1b4d010909c40c038c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
