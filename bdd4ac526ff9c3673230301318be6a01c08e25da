@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2accddc_e072f121",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T14:51:03Z",
+      "side": 1,
+      "message": "would absolute be better? \nhow is this going to be used?",
+      "revId": "bdd4ac526ff9c3673230301318be6a01c08e25da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e5b5e5_67179d21",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T14:51:03Z",
+      "side": 1,
+      "message": "do you want to close it too?",
+      "revId": "bdd4ac526ff9c3673230301318be6a01c08e25da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
