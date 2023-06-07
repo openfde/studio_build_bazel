@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f29ef2be_7b596723",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-06-07T03:36:18Z",
+      "side": 1,
+      "message": "Have you run an abtd test to make sure CI run work as expected?",
+      "revId": "d6e458bc2bcc9de8fc4da215d6e16b9d3d7fbfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
