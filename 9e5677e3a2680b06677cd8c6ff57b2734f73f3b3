@@ -116,6 +116,24 @@
       "parentUuid": "78afab4f_ec7f167b",
       "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47401d3f_9716124c",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T23:33:07Z",
+      "side": 1,
+      "message": "yes. This isn\u0027t an error message. Is your point that stdout will be ignored?",
+      "parentUuid": "65fe46c8_e6f0f209",
+      "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
