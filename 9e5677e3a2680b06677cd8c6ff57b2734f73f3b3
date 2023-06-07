@@ -134,6 +134,24 @@
       "parentUuid": "65fe46c8_e6f0f209",
       "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b268d715_41a60ad3",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-07T23:49:54Z",
+      "side": 1,
+      "message": "stderr isn\u0027t just for errors. It can also be for log statements\n\nTake bazel. The following are output to stderr:\n\n```\nINFO: Analyzed target //build/bazel/scripts:print_analysis_metrics (0 packages loaded, 0 targets configured).\nINFO: Found 1 target...\n```\n\nWe should avoid outputting log information to stderr, because that means we can\u0027t easily pipe meaningful output for analyze_build to any other function.\n\nYou can also check the POSIX definition, https://pubs.opengroup.org/onlinepubs/9699919799/functions/stderr.html, which remarks stderr as for diagnostic purposes, not just for errors.",
+      "parentUuid": "47401d3f_9716124c",
+      "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
