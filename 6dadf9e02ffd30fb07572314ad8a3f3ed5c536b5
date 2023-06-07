@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a63d7d_e2d744a6",
+        "filename": "rules/java/platform_compat_config_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-06-07T17:14:20Z",
+      "side": 1,
+      "message": "Thank you for the suggestion, Alix! Based on your comment I have modified the test condition to create a mock error, and found that bazel prints out a similar info if the test fails, as seen below:\n```\nIn test _platform_compat_config_test_impl from //build/bazel/rules/java:platform_compat_config_test.bzl:\nIncorrect number of actions. (Expected \"2\", but got \"1\")\n```\nThus, adding the expected and actual values in the message may lead to duplication of info, so I believe its more user-friendly to keep the error message as it is.",
+      "parentUuid": "1a833514_270dfb56",
+      "revId": "6dadf9e02ffd30fb07572314ad8a3f3ed5c536b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b400b19a_8aaad7ff",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-07T14:32:14Z",
       "side": 1,
       "message": "same here",
+      "revId": "6dadf9e02ffd30fb07572314ad8a3f3ed5c536b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6dd9dcc_a46e39f3",
+        "filename": "rules/java/platform_compat_config_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-06-07T17:14:20Z",
+      "side": 1,
+      "message": "Resolved above.",
+      "parentUuid": "b400b19a_8aaad7ff",
       "revId": "6dadf9e02ffd30fb07572314ad8a3f3ed5c536b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
