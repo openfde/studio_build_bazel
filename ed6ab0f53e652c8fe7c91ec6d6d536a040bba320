@@ -16,6 +16,24 @@
       "message": "print_metrics_event_times doesn\u0027t apply to this?",
       "revId": "ed6ab0f53e652c8fe7c91ec6d6d536a040bba320",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9f05e5_c55443f8",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-07T23:13:24Z",
+      "side": 1,
+      "message": "It probably could, but it does not yet. Mind if we defer this to another CL?",
+      "parentUuid": "2e027c08_81d2e812",
+      "revId": "ed6ab0f53e652c8fe7c91ec6d6d536a040bba320",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
