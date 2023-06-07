@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68d2faf_00c67eee",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-07T15:02:19Z",
+      "side": 1,
+      "message": "nope `action_count` should be monotonically increasing (barring of course the ninja compaction which I already take care of at line 136 with `recompact_ninja_log()`\nSo if this number shows up negative that would signal a problem (in fact that is how I discovered that I needed to recompact ninja log).",
+      "parentUuid": "a2accddc_e072f121",
+      "revId": "bdd4ac526ff9c3673230301318be6a01c08e25da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e5b5e5_67179d21",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-07T14:51:03Z",
       "side": 1,
       "message": "do you want to close it too?",
+      "revId": "bdd4ac526ff9c3673230301318be6a01c08e25da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3856c2_878fdcf8",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-07T15:02:19Z",
+      "side": 1,
+      "message": "no because its being passed to the subprocess to continue writing to",
+      "parentUuid": "15e5b5e5_67179d21",
       "revId": "bdd4ac526ff9c3673230301318be6a01c08e25da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
