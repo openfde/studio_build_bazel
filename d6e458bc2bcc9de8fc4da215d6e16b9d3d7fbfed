@@ -16,6 +16,24 @@
       "message": "Have you run an abtd test to make sure CI run work as expected?",
       "revId": "d6e458bc2bcc9de8fc4da215d6e16b9d3d7fbfed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f52c6f_7f182f78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-07T14:59:16Z",
+      "side": 1,
+      "message": "yes https://android-build.googleplex.com/builds/abtd/run/L28400000961114217",
+      "parentUuid": "f29ef2be_7b596723",
+      "revId": "d6e458bc2bcc9de8fc4da215d6e16b9d3d7fbfed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
