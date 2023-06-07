@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65499bc_00b46697",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T00:55:09Z",
+      "side": 1,
+      "message": "this name is misleading - `_delete_stale_metrics` ?",
+      "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0667198_91efa45b",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T00:55:09Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Common Typos: Common typo found: \" dont \" -- should it be \" don\u0027t \"?\n\n\u003e | Analyzer | Finding Category | Owner |\n\u003e | :-- | :-- | :-- |\n\u003e | \"CommonTypos\" | _common_typo_ | ayeaye-team@google.com |\n\u003e\n\u003e | Description |\n\u003e | :-- |\n\u003e | Linter for catching common typos motivated by go/todo-fail and go/lol-codesearch. Shared with google3 common typos library go/common-typos. |\n\nCommon typo found: \u0026#34; dont \u0026#34; -- should it be \u0026#34; don\u0026#39;t \u0026#34;?\nCheck whether the apostrophe needs to be escaped.\nNote: a line containing \u0026#34;common_typos_disable\u0026#34; or \u0026#34;common_typos_enable\u0026#34; will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \u0026#34;NOTYPO\u0026#34; within a line to skip typo linting that line or include \u0026#39;No-Typo-Check: \u0026lt;reason\u0026gt;\u0026#39;in the commit message.",
+      "range": {
+        "startLine": 139,
+        "startChar": 38,
+        "endLine": 139,
+        "endChar": 44
+      },
+      "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78afab4f_ec7f167b",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-07T00:55:09Z",
+      "side": 1,
+      "message": "stderr?",
+      "revId": "9e5677e3a2680b06677cd8c6ff57b2734f73f3b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
