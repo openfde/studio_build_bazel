@@ -70,10 +70,10 @@ def _copy_pbs_to(d: Path):
     shutil.copy(bp2build_pb, d.joinpath(BP2BUILD_PB))
 
 
-def archive_run(d: Path, build_info: dict[str, any]):
+def archive_run(d: Path, build_info: util.BuildInfo):
   _copy_pbs_to(d)
   with open(d.joinpath(util.BUILD_INFO_JSON), 'w') as f:
-    json.dump(build_info, f, indent=True)
+    json.dump(build_info, f, indent=True, cls=util.CustomEncoder)
 
 
 def read_pbs(d: Path) -> dict[str, str]:
@@ -215,14 +215,14 @@ def _get_column_headers(rows: list[Row], allow_cycles: bool) -> list[str]:
   return acc
 
 
-def get_build_info_and_perf(d: Path) -> dict[str, any]:
-  perf = read_pbs(d)
+def get_build_info(d: Path) -> dict[str, any]:
   build_info_json = d.joinpath(util.BUILD_INFO_JSON)
   if not build_info_json.exists():
-    return perf
+    return {}
   with open(build_info_json, 'r') as f:
+    logging.debug('reading %s', build_info_json)
     build_info = json.load(f)
-    return build_info | perf
+    return build_info
 
 
 def tabulate_metrics_csv(log_dir: Path):
@@ -231,7 +231,9 @@ def tabulate_metrics_csv(log_dir: Path):
   dirs.sort(key=lambda x: int(x[1 + len(util.RUN_DIR_PREFIX):]))
   for d in dirs:
     d = log_dir.joinpath(d)
-    row = get_build_info_and_perf(d)
+    row = get_build_info(d) | read_pbs(d)
+    row['log'] = d.name
+    row['targets'] = ' '.join(row.get('targets', []))
     rows.append(row)
 
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
