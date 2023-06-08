@@ -106,6 +106,24 @@
       "parentUuid": "14dc6221_cdae01fd",
       "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e941872f_019e2545",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-08T23:51:48Z",
+      "side": 1,
+      "message": "Your suggestion sounds reasonable to me since it no longer contains path details.\n```\ncc_library_shared_suffix_test(\n  ...\n  expected_sofile_basename \u003d \"bar.so\",\n)\n```",
+      "parentUuid": "b25ea3f1_fe07af5b",
+      "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
