@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f914208a_8ae546b9",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-08T13:43:02Z",
+      "side": 1,
+      "message": "That\u0027s a slightly different check though, which is already over at l.601. I think in json mode we can have both module and type set (based on the existing checks)",
+      "parentUuid": "fbeec708_b97a2d49",
+      "range": {
+        "startLine": 616,
+        "startChar": 14,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4129df6_c312e120",
         "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
         "patchSetId": 8
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "I did a manual test for recursive\u003dFalse and I thought that there would be too many similar tests so I didn\u0027t add a test. What do you think should I still add a test for it ?",
       "parentUuid": "f4129df6_c312e120",
+      "range": {
+        "startLine": 239,
+        "startChar": 41,
+        "endLine": 239,
+        "endChar": 77
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a5e283c_d951ce38",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-08T13:43:02Z",
+      "side": 1,
+      "message": "Discussed offline, having many similar tests is ok",
+      "parentUuid": "83b962ee_9b3ed464",
       "range": {
         "startLine": 239,
         "startChar": 41,
