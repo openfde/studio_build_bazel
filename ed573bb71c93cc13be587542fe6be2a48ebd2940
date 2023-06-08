@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9dd962_1ddfaca1",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-08T18:19:06Z",
+      "side": 1,
+      "message": "Nit: We can make the test api a little more explicit such as\n\n```\ncc_library_shared_suffix_test(\n    name \u003d test_name,\n    sofile_name \u003d name + \"/bar.so\",\n    target_under_test \u003d name,\n```\n\nso it\u0027s clear what we\u0027re testing about without looking at the test implementation. Also this adds test coverage to the change you made in this CL which is putting `.so` file to a folder named with `name` attr.",
+      "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
