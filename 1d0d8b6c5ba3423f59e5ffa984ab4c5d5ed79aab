@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b54b61_57941038",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-08T22:00:24Z",
+      "side": 1,
+      "message": "subsequent builds are uninteresting in that they are performed solely to allow build to stabilize to a null-build (as no additional changes are made)",
+      "revId": "1d0d8b6c5ba3423f59e5ffa984ab4c5d5ed79aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
