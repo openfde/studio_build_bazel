@@ -52,6 +52,24 @@
       "parentUuid": "653dd568_8b86159f",
       "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f42d351_71aeba4d",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-08T23:06:30Z",
+      "side": 1,
+      "message": "Additionally, say if the cc rule changes the sofile path in their implementation (for example, by implementing more logic based on another attribute), we will need to rewrite that new logic in the test implementation to adapt that.\n\nInstead, if we just specify the expected path to the test api and just use assertion, then we don\u0027t need to care about the implementation that depends on the new attribute. We only care about the output (aka the behavior).",
+      "parentUuid": "e4808e1b_7dce2141",
+      "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
