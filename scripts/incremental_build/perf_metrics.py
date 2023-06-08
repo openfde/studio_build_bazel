@@ -70,10 +70,10 @@ def _copy_pbs_to(d: Path):
     shutil.copy(bp2build_pb, d.joinpath(BP2BUILD_PB))
 
 
-def archive_run(d: Path, build_info: dict[str, any]):
+def archive_run(d: Path, build_info: util.BuildInfo):
   _copy_pbs_to(d)
   with open(d.joinpath(util.BUILD_INFO_JSON), 'w') as f:
-    json.dump(build_info, f, indent=True)
+    json.dump(build_info, f, indent=True, cls=util.CustomEncoder)
 
 
 def read_pbs(d: Path) -> dict[str, str]:
@@ -218,33 +218,51 @@ def _get_column_headers(rows: list[Row], allow_cycles: bool) -> list[str]:
   return acc
 
 
-def get_build_info_and_perf(d: Path) -> dict[str, any]:
-  perf = read_pbs(d)
+def get_build_info(d: Path) -> dict[str, any]:
   build_info_json = d.joinpath(util.BUILD_INFO_JSON)
   if not build_info_json.exists():
-    return perf
+    return {}
   with open(build_info_json, 'r') as f:
+    logging.debug('reading %s', build_info_json)
     build_info = json.load(f)
-    return build_info | perf
+    return build_info
+
+
+def _get_prefix_headers(prefix_rows: list[Row]) -> list[str]:
+  prefix_headers = []
+  seen: set[str] = set()
+  for prefix_row in prefix_rows:
+    for prefix_header in prefix_row.keys():
+      if prefix_header not in seen:
+        prefix_headers.append(prefix_header)
+        seen.add(prefix_header)
+  return prefix_headers
 
 
 def tabulate_metrics_csv(log_dir: Path):
-  rows: list[dict[str, any]] = []
+  prefix_rows: list[Row] = []
+  rows: list[Row] = []
   dirs = glob.glob(f'{util.RUN_DIR_PREFIX}*', root_dir=log_dir)
   dirs.sort(key=lambda x: int(x[1 + len(util.RUN_DIR_PREFIX):]))
   for d in dirs:
     d = log_dir.joinpath(d)
-    row = get_build_info_and_perf(d)
-    row['log'] = d.name
+    prefix_row = get_build_info(d)
+    prefix_row['log'] = d.name
+    prefix_row['targets'] = ' '.join(prefix_row.get('targets', []))
+    prefix_rows.append(prefix_row)
+    row = read_pbs(d)
     rows.append(row)
 
+  prefix_headers: list[str] = _get_prefix_headers(prefix_rows)
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
 
-  def row2line(r):
-    return ','.join([str(r.get(col, '')) for col in headers])
+  def getcols(r, keys):
+    return [str(r.get(col, '')) for col in keys]
 
-  lines = [','.join(headers)]
-  lines.extend(row2line(r) for r in rows)
+  lines = [','.join(prefix_headers + headers)]
+  for i in range(len(rows)):
+    cols = getcols(prefix_rows[i], prefix_headers) + getcols(rows[i], headers)
+    lines.append(','.join(cols))
 
   with open(log_dir.joinpath(util.METRICS_TABLE), mode='wt') as f:
     f.writelines(f'{line}\n' for line in lines)
