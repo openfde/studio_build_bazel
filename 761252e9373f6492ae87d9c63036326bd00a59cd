@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "1ce49627_d8fb527b",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "0967431f_8d649e1c",
         "filename": "tests/products/BUILD",
         "patchSetId": 1
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-06-08T23:14:52Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cd442e66_f438cc8d",
+        "filename": "tests/products/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
       "side": 1,
       "message": "syntax error near \u003c\u003c",
       "range": {
@@ -84,6 +136,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "86fcaacd_78997bba",
+        "filename": "tests/products/aosp_arm.variables.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "4b5fa7b8_a0b490cc",
         "filename": "tests/products/aosp_arm64.variables.bzl",
         "patchSetId": 1
@@ -93,6 +171,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-06-08T23:14:52Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a82f5ce1_cf5f06ff",
+        "filename": "tests/products/aosp_arm64.variables.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
       "side": 1,
       "message": "syntax error near \u003c\u003c",
       "range": {
@@ -136,6 +240,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "d3161eec_4f16cf19",
+        "filename": "tests/products/aosp_x86.variables.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "2fe4a01b_539ce8f9",
         "filename": "tests/products/aosp_x86_64.variables.bzl",
         "patchSetId": 1
@@ -162,6 +292,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "cd80f752_c8284eef",
+        "filename": "tests/products/aosp_x86_64.variables.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "6a439cff_995734ef",
         "filename": "tests/products/product_labels.bzl",
         "patchSetId": 1
@@ -171,6 +327,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-06-08T23:14:52Z",
+      "side": 1,
+      "message": "syntax error near \u003c\u003c",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "761252e9373f6492ae87d9c63036326bd00a59cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046468076",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2620104?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f74cee23_a6852a5e",
+        "filename": "tests/products/product_labels.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-08T23:15:02Z",
       "side": 1,
       "message": "syntax error near \u003c\u003c",
       "range": {
