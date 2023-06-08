@@ -88,6 +88,24 @@
       "parentUuid": "9f42d351_71aeba4d",
       "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25ea3f1_fe07af5b",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-08T23:43:48Z",
+      "side": 1,
+      "message": "\u003e  is that output will be named \u003cstem\u003e.so\n\nTotally. If that\u0027s the case, the test can just specify `expected_sofile_basename` like\n```\ncc_library_shared_suffix_test(\n  ...\n  expected_sofile_basename \u003d \"bar.so\",\n)\n```\nthough.\n\nAnother point I wanted to convey is that for these Bazel analysis tests, the test include both the macro using the test rule and the test rule which is different from a traditional test in language like Go.\n\nPer go/tott/571, we, as a test writer, don\u0027t care about `Calculator.add` implementation that uses/not `adderFactory`. For this test, we, as a test writer, don\u0027t care about `stem` attribute and should not have any logic that rely on it in the test because it\u0027s implementation detail.",
+      "parentUuid": "14dc6221_cdae01fd",
+      "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
