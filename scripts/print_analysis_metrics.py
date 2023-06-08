@@ -22,8 +22,10 @@ may pass in a different directory instead using the metrics_files_dir flag.
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tarfile
 
 from google.protobuf import json_format
 from metrics_proto.metrics_pb2 import SoongBuildMetrics, MetricsBase
@@ -143,52 +145,12 @@ def _handle_missing_metrics(args, filename):
     os.remove(output_filepath)
 
 
-def main():
-  # Parse args
-  parser = argparse.ArgumentParser(
-      description=(
-          "Parses metrics protocol buffer files from the user's most recent"
-          " build and prints "
-          + " metrics events in a user-friendly format. Information will be"
-          " saved by default in "
-          + " out/analyze_build_output."
-      )
-      + " It will also save those protos in a json format by default.",
-      prog="analyze_build",
-  )
-  parser.add_argument(
-      "metrics_files_dir",
-      nargs="?",
-      default=_get_default_metrics_dir(),
-      help="The directory contained metrics files to analyze."
-      + " Defaults to $OUT_DIR if set, $ANDROID_BUILD_TOP/out otherwise.",
-  )
-  parser.add_argument(
-      "--skip-metrics",
-      action="store_true",
-      help="If set, do not save the output of printproto commands.",
-  )
-  parser.add_argument(
-      "output_dir",
-      nargs="?",
-      help="The directory to save analyzed proto output to. "
-      + "If unspecified, will default to the directory specified with"
-      " --metrics_files_dir + '/analyze_build_output/'",
-  )
-  args = parser.parse_args()
-
-  # Check the metrics file
+def process_timing_mode(args):
   metrics_files_dir = args.metrics_files_dir
-  args.output_dir = args.output_dir or _get_default_out_dir(metrics_files_dir)
   if not args.skip_metrics:
     os.makedirs(args.output_dir, exist_ok=True)
     print("Writing build analysis files to "+args.output_dir, file=sys.stderr)
-
-  if not os.path.exists(metrics_files_dir):
-    raise Exception(
-        "File " + metrics_files_dir + " not found. Did you run a build?"
-    )
-
+  
   bp2build_file = os.path.join(metrics_files_dir, "bp2build_metrics.pb")
   if os.path.exists(bp2build_file):
     bp2build_metrics = Bp2BuildMetrics()
@@ -223,6 +185,81 @@ def main():
   else:
     _handle_missing_metrics(args, "bazel_metrics.pb")
 
+
+def process_build_files_mode(args):
+  tar_out = os.path.join(args.output_dir, "build_files.tar.gz")
+
+  os.chdir(args.metrics_files_dir)
+
+  if os.path.exists(tar_out):
+    os.remove(tar_out)
+  print("adding build files to", tar_out, "...", file=sys.stderr)
+
+  with tarfile.open(tar_out, "w:gz", dereference=True) as tar:
+    for root, dirs, files in os.walk("."):
+      for file in files:
+        if file.endswith(".bzl") or file.endswith("BUILD") or file.endswith("BUILD.bazel"):
+          tar.add(os.path.join(root, file), arcname=os.path.join(root, file))
+
+
+def _define_global_flags(parser, suppress_default=False):
+  parser.add_argument(
+      "--metrics_files_dir",
+      default=(argparse.SUPPRESS if suppress_default else _get_default_metrics_dir()),
+      help="The directory contained metrics files to analyze."
+      + " Defaults to $OUT_DIR if set, $ANDROID_BUILD_TOP/out otherwise.",
+  )
+  parser.add_argument(
+      "--skip-metrics",
+      action="store_true",
+      default=(argparse.SUPPRESS if suppress_default else None),
+      help="If set, do not save the output of printproto commands.",
+  )
+  parser.add_argument(
+      "--output_dir",
+      default=(argparse.SUPPRESS if suppress_default else None),
+      help="The directory to save analyzed proto output to. "
+      + "If unspecified, will default to the directory specified with"
+      " --metrics_files_dir + '/analyze_build_output/'",
+  )
+
+def main():
+  # Parse args
+  parser = argparse.ArgumentParser(
+      description=(
+          "Analyzes build artifacts from the user's most recent build. Prints and/or "
+          + "saves data in a user-friendly format. See subcommand-specific help for analysis "
+          + "options."
+      ),
+      prog="analyze_build",
+  )
+  _define_global_flags(parser)
+  subparsers = parser.add_subparsers(
+    title="subcommands", help="types of analysis to run, \"timing\" by default.", dest="mode"
+  )
+  timing_parser = subparsers.add_parser('timing',
+                                        help="print per-phase build timing information")
+  _define_global_flags(timing_parser, True)
+  build_files_parser = subparsers.add_parser('build_files',
+                                              help="create a tar containing all bazel-related build files")
+  _define_global_flags(build_files_parser, True)
+  args = parser.parse_args()
+
+  # Use `timing` as the default build mode.
+  if not args.mode:
+    args.mode = "timing"
+  # Check the metrics dir.
+  if not os.path.exists(args.metrics_files_dir):
+    raise Exception(
+        "Directory " + arg.metrics_files_dir + " not found. Did you run a build?"
+    )
+
+  args.output_dir = args.output_dir or _get_default_out_dir(args.metrics_files_dir)
+
+  if args.mode == "timing":
+    process_timing_mode(args)
+  elif args.mode == "build_files":
+    process_build_files_mode(args)
 
 if __name__ == "__main__":
   main()
