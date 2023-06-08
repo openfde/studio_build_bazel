@@ -74,10 +74,11 @@ def get_user_input() -> UserInput:
       i = int(input_str)
       if 0 <= i < len(cujgroups):
         return [i]
-      raise argparse.ArgumentError(
-          argument=None,
-          message=f'Invalid input: "{input_str}" '
-                  f'expected an index <= {len(cujgroups)} ')
+      logging.critical(
+          f'Invalid input: {input_str}. '
+          f'Expected an index between 1 and {len(cujgroups)}. '
+          'Try --help to view the list of available CUJs')
+      raise argparse.ArgumentTypeError()
     else:
       pattern = re.compile(input_str)
 
@@ -93,10 +94,10 @@ def get_user_input() -> UserInput:
                              matches(cujgroup)]
       if len(matching_cuj_groups):
         return matching_cuj_groups
-      raise argparse.ArgumentError(
-          argument=None,
-          message=f'Invalid input: "{input_str}" does not match any CUJ'
-      )
+      logging.critical(
+          f'Invalid input: "{input_str}" does not many any CUJ. '
+          'Try --help to view the list of available CUJs')
+      raise argparse.ArgumentTypeError()
 
   # importing locally here to avoid chances of cyclic import
   import incremental_build
