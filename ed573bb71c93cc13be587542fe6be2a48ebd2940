@@ -16,6 +16,24 @@
       "message": "Nit: We can make the test api a little more explicit such as\n\n```\ncc_library_shared_suffix_test(\n    name \u003d test_name,\n    sofile_name \u003d name + \"/bar.so\",\n    target_under_test \u003d name,\n```\n\nso it\u0027s clear what we\u0027re testing about without looking at the test implementation. Also this adds test coverage to the change you made in this CL which is putting `.so` file to a folder named with `name` attr.",
       "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653dd568_8b86159f",
+        "filename": "rules/cc/cc_library_shared_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-08T21:17:50Z",
+      "side": 1,
+      "message": "I thought more about this, and imo the location of the generated .so file is an internal implementation detail, and therefore should not be explicitly tested.\n\nI believe this aligns with go/tott/571 (test behavior not implementation). In this particular example,\n- Behavior: filename is `bar.so` # covered by unit test\n- Implementation: generated in `bar/bar.so` # not covered by unit test",
+      "parentUuid": "0c9dd962_1ddfaca1",
+      "revId": "ed573bb71c93cc13be587542fe6be2a48ebd2940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
