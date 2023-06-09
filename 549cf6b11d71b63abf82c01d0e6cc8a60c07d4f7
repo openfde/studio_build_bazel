@@ -205,6 +205,30 @@
       },
       "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2d17e9_079fb7af",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-09T14:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a5e283c_d951ce38",
+      "range": {
+        "startLine": 239,
+        "startChar": 41,
+        "endLine": 239,
+        "endChar": 77
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
