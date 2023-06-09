@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7c8b53_b9b31a73",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-09T20:19:16Z",
+      "side": 1,
+      "message": "I don\u0027t understand this",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203ace1b_e27b883d",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-09T20:19:16Z",
+      "side": 1,
+      "message": "remove? Isn\u0027t dev move on the way out?",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a32db0_47cb9f3e",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-09T20:19:16Z",
+      "side": 1,
+      "message": "_b_comd?",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c2bd9f_cc93cef9",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-09T20:19:16Z",
+      "side": 1,
+      "message": "is this a well-understood name? why not build_ninja_hash?",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
