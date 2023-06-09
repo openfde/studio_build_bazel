@@ -26,6 +26,13 @@ py_binary(
     deps = [":perf_metrics"],
 )
 
+py_binary(
+    name = "pretty",
+    srcs = ["pretty.py"],
+    python_version = "PY3",
+    deps = [":util"],
+)
+
 py_library(
     name = "util",
     srcs = ["util.py"],

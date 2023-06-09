@@ -253,10 +253,13 @@ def main():
         # we are doing tabulation and summary after each run
         # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
-        pretty.summarize_metrics(user_input.log_dir)
+        metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
+        summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
+        with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
+          pretty.summarize_metrics(mf, sf)
         if run == 0:
-          perf_metrics.display_tabulated_metrics(user_input.log_dir, user_input.ci_mode)
-          pretty.display_summarized_metrics(user_input.log_dir)
+          perf_metrics.display_tabulated_metrics(summary, user_input.ci_mode)
+          pretty.display_summarized_metrics(summary)
         if build_info.actions == 0:
           # build has stabilized
           break
