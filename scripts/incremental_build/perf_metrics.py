@@ -228,25 +228,41 @@ def get_build_info(d: Path) -> dict[str, any]:
     return build_info
 
 
+def _get_prefix_headers(prefix_rows: list[Row]) -> list[str]:
+  prefix_headers = []
+  seen: set[str] = set()
+  for prefix_row in prefix_rows:
+    for prefix_header in prefix_row.keys():
+      if prefix_header not in seen:
+        prefix_headers.append(prefix_header)
+        seen.add(prefix_header)
+  return prefix_headers
+
+
 def tabulate_metrics_csv(log_dir: Path):
-  rows: list[dict[str, any]] = []
+  prefix_rows: list[Row] = []
+  rows: list[Row] = []
   dirs = glob.glob(f'{util.RUN_DIR_PREFIX}*', root_dir=log_dir)
   dirs.sort(key=lambda x: int(x[1 + len(util.RUN_DIR_PREFIX):]))
   for d in dirs:
     d = log_dir.joinpath(d)
-    row = get_build_info(d)
-    row['log'] = d.name
-    row['targets'] = ' '.join(row.get('targets', []))
-    row = row | read_pbs(d)
+    prefix_row = get_build_info(d)
+    prefix_row['log'] = d.name
+    prefix_row['targets'] = ' '.join(prefix_row.get('targets', []))
+    prefix_rows.append(prefix_row)
+    row = read_pbs(d)
     rows.append(row)
 
+  prefix_headers: list[str] = _get_prefix_headers(prefix_rows)
   headers: list[str] = _get_column_headers(rows, allow_cycles=True)
 
-  def row2line(r):
-    return ','.join([str(r.get(col, '')) for col in headers])
+  def getcols(r, keys):
+    return [str(r.get(col, '')) for col in keys]
 
-  lines = [','.join(headers)]
-  lines.extend(row2line(r) for r in rows)
+  lines = [','.join(prefix_headers + headers)]
+  for i in range(len(rows)):
+    cols = getcols(prefix_rows[i], prefix_headers) + getcols(rows[i], headers)
+    lines.append(','.join(cols))
 
   with open(log_dir.joinpath(util.METRICS_TABLE), mode='wt') as f:
     f.writelines(f'{line}\n' for line in lines)
