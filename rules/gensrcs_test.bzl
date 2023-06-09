@@ -41,6 +41,16 @@ def _test_actions_impl(ctx):
     # Expect an action for each pair of input/output file
     asserts.equals(env, expected = len(SRCS), actual = len(actions))
 
+    package = target.label.package
+    data = sets.make([paths.join(package, d) for d in ctx.attr.data])
+    for action in actions:
+        inputs = sets.make([i.path for i in action.inputs.to_list()])
+        asserts.true(
+            env,
+            sets.is_subset(data, inputs),
+            "Expected %s to be a subset of all inputs %s" % (data, inputs),
+        )
+
     asserts.set_equals(
         env,
         sets.make([
@@ -62,11 +72,17 @@ def _test_actions_impl(ctx):
 
     return analysistest.end(env)
 
-actions_test = analysistest.make(_test_actions_impl)
+actions_test = analysistest.make(
+    _test_actions_impl,
+    attrs = {
+        "data": attr.string_list(),
+    },
+)
 
 def _test_actions():
     name = "gensrcs_output_paths"
     test_name = name + "_test"
+    data = ["foo/bar.txt", "baz.txt"]
 
     # Rule under test
     gensrcs(
@@ -74,12 +90,14 @@ def _test_actions():
         cmd = "cat $(SRC) > $(OUT)",
         srcs = SRCS,
         output_extension = OUTPUT_EXTENSION,
+        data = data,
         tags = ["manual"],  # make sure it's not built using `:all`
     )
 
     actions_test(
         name = test_name,
         target_under_test = name,
+        data = data,
     )
     return test_name
 

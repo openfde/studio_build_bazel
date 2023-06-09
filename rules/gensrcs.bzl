@@ -55,7 +55,7 @@ def _gensrcs_impl(ctx):
         ctx.actions.run_shell(
             tools = tools,
             outputs = [out_file],
-            inputs = in_files,
+            inputs = in_files + ctx.files.data,
             command = shell_command,
             progress_message = "Generating %s from %s" % (
                 out_file.path,
@@ -95,6 +95,12 @@ gensrcs = rule(
                   "The path of an individual `tools` target //x:y can be " +
                   "obtained using `$(location //x:y)`",
             cfg = "exec",
+        ),
+        "data": attr.label_list(
+            allow_files = True,
+            doc = "Additional files needed for build that are not tooling " +
+                  "related. Note these cannot be referenced with $(location) " +
+                  "or $(locations).",
         ),
     },
 )
