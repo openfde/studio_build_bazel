@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92aa34ba_af3839ac",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-09T18:00:57Z",
+      "side": 1,
+      "message": "actually I\u0027m thinking if a module has 0 dependencies we can consider that 100% of its dependencies are converted, I think it\u0027s more semantically accurate than the alternative. What you could do is just set `percent` to `100` and it will just do the right thing",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 17
+      },
+      "revId": "fff976b5ca0a59c7251f57f6e4c8192c8cb8db59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
