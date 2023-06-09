@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eae9e11_c1a2f4f8",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-09T21:02:50Z",
+      "side": 1,
+      "message": "https://docs.python.org/3/library/enum.html#enum.Enum._ignore_\n\nBasically class block local variables.\nHere I am using it as the common command line args on all different modes.",
+      "parentUuid": "4c7c8b53_b9b31a73",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "203ace1b_e27b883d",
         "filename": "scripts/incremental_build/util.py",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-09T20:19:16Z",
       "side": 1,
       "message": "remove? Isn\u0027t dev move on the way out?",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78f3cd6_75c23523",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-09T21:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "203ace1b_e27b883d",
       "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca57837c_6eb1bbb8",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-09T21:02:50Z",
+      "side": 1,
+      "message": "are you suggesting a different name?",
+      "parentUuid": "b3a32db0_47cb9f3e",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79c2bd9f_cc93cef9",
         "filename": "scripts/incremental_build/util.py",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-09T20:19:16Z",
       "side": 1,
       "message": "is this a well-understood name? why not build_ninja_hash?",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b33a663d_b6ed8946",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-09T21:02:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79c2bd9f_cc93cef9",
       "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
