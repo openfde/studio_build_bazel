@@ -95,8 +95,8 @@ class BuildInfo:
   product: str
   time: datetime.timedelta
   actions: int
-  cquery_out_size: int = 0
-  description: str | None = None
+  cquery_out_size: int = -1
+  description: str = '<unset>'
   warmup: bool = False
   rebuild: bool = False
   targets: tuple[str, ...] = None
