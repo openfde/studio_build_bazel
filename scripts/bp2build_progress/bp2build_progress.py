@@ -96,7 +96,9 @@ class InputModule:
     total = self.num_deps
     converted = self.num_deps - self.num_unconverted_deps
     percent = 1
-    if self.num_deps > 0:
+    if self.num_deps == 0 and converted == 0:
+      percent = 100
+    elif self.num_deps > 0:
       percent = converted / self.num_deps * 100
     return f"{self.module.name}: {percent:.1f}% ({converted}/{total}) converted"
 
