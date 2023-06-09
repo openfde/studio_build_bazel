@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3266dd_ee4f3db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-09T21:40:38Z",
+      "side": 1,
+      "message": "relying on this to quickly get csvs that I can graph\ni.e. once I have a metrics.csv I can then get\npretty metrics.csv -p bp2build soong/*.bazel\nto get\n```\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d bp2build/ \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ncuj               targets  soong_only  mixed_prod  \nno change WARMUP  nothing  00:00[N\u003d2]  00:09[N\u003d2]  \n1 clone           nothing  00:00[N\u003d2]  00:00[N\u003d2]  \n100 clone         nothing  00:00[N\u003d2]  00:09[N\u003d2]  \n500 clone         nothing  00:00[N\u003d2]  00:10[N\u003d2]  \n1000 clone        nothing  00:00[N\u003d2]  00:13[N\u003d2]  \n2000 clone        nothing  00:00[N\u003d2]  00:20[N\u003d2]  \n4000 clone        nothing  00:00[N\u003d2]  00:46[N\u003d2]  \n6000 clone        nothing  00:00[N\u003d2]  01:27[N\u003d2]  \n8000 clone        nothing  00:00[N\u003d2]  02:15[N\u003d2]  \n10000 clone       nothing  00:00[N\u003d2]  03:20[N\u003d2]  \n0 clone           nothing  00:00[N\u003d2]  00:00[N\u003d2]  \n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d soong_build/*.bazel \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\ncuj               targets  soong_only  mixed_prod  \nno change WARMUP  nothing  00:00[N\u003d2]  00:42[N\u003d2]  \n1 clone           nothing  00:00[N\u003d2]  00:00[N\u003d2]  \n100 clone         nothing  00:00[N\u003d2]  00:28[N\u003d2]  \n500 clone         nothing  00:00[N\u003d2]  00:30[N\u003d2]  \n1000 clone        nothing  00:00[N\u003d2]  00:34[N\u003d2]  \n2000 clone        nothing  00:00[N\u003d2]  00:51[N\u003d2]  \n4000 clone        nothing  00:00[N\u003d2]  01:14[N\u003d2]  \n6000 clone        nothing  00:00[N\u003d2]  01:41[N\u003d2]  \n8000 clone        nothing  00:00[N\u003d2]  02:07[N\u003d2]  \n10000 clone       nothing  00:00[N\u003d2]  02:38[N\u003d2]  \n0 clone           nothing  00:00[N\u003d2]  00:00[N\u003d2] \n```",
+      "revId": "8961edb4e10d39ee3447ce1f70cd2adccbf96481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
