@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "860f8562_28ecb681",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-09T14:17:38Z",
+      "side": 1,
+      "message": "Done. Removed the condition.",
+      "parentUuid": "f914208a_8ae546b9",
+      "range": {
+        "startLine": 616,
+        "startChar": 14,
+        "endLine": 616,
+        "endChar": 73
+      },
+      "revId": "549cf6b11d71b63abf82c01d0e6cc8a60c07d4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4129df6_c312e120",
