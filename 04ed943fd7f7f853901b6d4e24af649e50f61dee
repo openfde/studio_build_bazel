@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91773e8d_454dbb0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-10T14:22:50Z",
+      "side": 1,
+      "message": "https://android-build.googleplex.com/builds/abtd/run/L15800000961198026",
+      "revId": "04ed943fd7f7f853901b6d4e24af649e50f61dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee422d96_2d63dff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-10T14:22:50Z",
+      "side": 1,
+      "message": "https://android-build.googleplex.com/builds/abtd/run/L15800000961198026",
+      "revId": "04ed943fd7f7f853901b6d4e24af649e50f61dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
