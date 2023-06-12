@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "093d2871_30188edf",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-12T15:44:11Z",
+      "side": 1,
+      "message": "mind if I follow-up?",
+      "parentUuid": "36721b0b_2da6fe51",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a727c3e_f62d4ea0",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-06-12T14:09:25Z",
       "side": 1,
       "message": "nit: not a change from this CL but IMO the idea of `with` is to utilize auto-close even when exceptions are raised, so, `f.close()` call here is redundant.",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9a8f14_7189effe",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-12T15:44:11Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "6a727c3e_f62d4ea0",
       "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f7c1f9_e8b5962f",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-12T15:44:11Z",
+      "side": 1,
+      "message": "good question! having to pass `define_globsl_flags` to both the root and children is to allow flag reordering.\n\nThe root parser allow us to specify flags before the subcommand. So `analyze_build --skip-metrics timing` is OK.\nThe child parser allows us to specify flags *after* the subcommand, so `analyze_build timing --skip-metrics` is ok.\n\n(This is a real weird workaround, so merits a comment. I\u0027ve added one.)",
+      "parentUuid": "4bb97a0c_021d6f65",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c14b722_cd11b277",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-06-12T14:09:25Z",
       "side": 1,
       "message": "nit: the arguments for both subparsers are identical i.e. no unique .add_argument() call on either subparser); doesn\u0027t that make the use of subparsers redundant?",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a3f28d_57261653",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-12T15:44:11Z",
+      "side": 1,
+      "message": "I anticipate they will have some differing arguments moving forward.\nAlso, this helps with documentation formatting despite no command-specific flags (automatically, with use of `--help`)",
+      "parentUuid": "6c14b722_cd11b277",
       "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
