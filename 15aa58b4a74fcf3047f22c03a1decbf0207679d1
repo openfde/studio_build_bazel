@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36721b0b_2da6fe51",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-12T14:09:25Z",
+      "side": 1,
+      "message": "nit: recommend using `@dataclasses.dataclass`",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a727c3e_f62d4ea0",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-12T14:09:25Z",
+      "side": 1,
+      "message": "nit: not a change from this CL but IMO the idea of `with` is to utilize auto-close even when exceptions are raised, so, `f.close()` call here is redundant.",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb97a0c_021d6f65",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-12T14:09:25Z",
+      "side": 1,
+      "message": "nit (no action expected, just curious): I didn\u0027t know about sub_parsers so thanks! Are you having to add the same _define_global_flags() on both the root parser and both the children because of how a lack of subcommand from the command line needs to default to `--timing`? (apparently a default subparser choice got dropped from Python 2.7+ https://stackoverflow.com/questions/46963172/how-do-you-get-argparse-to-choose-a-default-subparser)",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c14b722_cd11b277",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-12T14:09:25Z",
+      "side": 1,
+      "message": "nit: the arguments for both subparsers are identical i.e. no unique .add_argument() call on either subparser); doesn\u0027t that make the use of subparsers redundant?",
+      "revId": "15aa58b4a74fcf3047f22c03a1decbf0207679d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
