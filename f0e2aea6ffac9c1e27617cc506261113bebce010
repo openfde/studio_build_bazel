@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4424b5a8_13148297",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-12T15:28:39Z",
+      "side": 1,
+      "message": "_soong_cmd is not one of the enums, the all caps ones are and are also intended to be human-friendly to read. But I think we do use `b` builds in our vernacular. The capitalization might be a bit difficult to read? However in the final outputs (namely metrics.csv or summary.csv), this will always appear under the \"build_type\" column and seeing \"B\" would be WAI. Again yeah the capitalization maybe undesirable, LMK.",
+      "parentUuid": "b52d1123_b2742fbf",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79c2bd9f_cc93cef9",
         "filename": "scripts/incremental_build/util.py",
         "patchSetId": 4
