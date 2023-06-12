@@ -16,6 +16,24 @@
       "message": "Why are we doing these various transition things here instead of in `cfi_transitions.bzl`?",
       "revId": "a6d29ef62273d54c95b19e8209e3822dedc09547",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0075cd_64be84f8",
+        "filename": "rules/cc/composed_transitions.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-12T21:33:42Z",
+      "side": 1,
+      "message": "Discussed offline. Leaving as is",
+      "parentUuid": "1a5acea0_5234f096",
+      "revId": "a6d29ef62273d54c95b19e8209e3822dedc09547",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
