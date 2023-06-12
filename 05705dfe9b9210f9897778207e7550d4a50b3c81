@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7402210_775ff511",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-12T15:38:52Z",
+      "side": 1,
+      "message": "it\u0027s a bit hard to make sense of this - the regexes aren\u0027t intuitive to someone trying to read this function. Add a docstring?",
+      "revId": "05705dfe9b9210f9897778207e7550d4a50b3c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da61e5ae_6110223a",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 30
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-12T15:38:52Z",
+      "side": 1,
+      "message": "this seems unnecessary?",
+      "revId": "05705dfe9b9210f9897778207e7550d4a50b3c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
