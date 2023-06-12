@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b52d1123_b2742fbf",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-12T15:03:41Z",
+      "side": 1,
+      "message": "sorry, yes. `_b_cmd` or `_B_CMD` would be more consistent with `_soong_cmd`. `B` doesn\u0027t suggest much to be",
+      "parentUuid": "ca57837c_6eb1bbb8",
+      "revId": "f0e2aea6ffac9c1e27617cc506261113bebce010",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79c2bd9f_cc93cef9",
         "filename": "scripts/incremental_build/util.py",
         "patchSetId": 4

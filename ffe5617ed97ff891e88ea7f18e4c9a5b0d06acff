@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdfa034_a667d56e",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-12T15:03:41Z",
+      "side": 1,
+      "message": "am I missing something or can this be combined with the `if` above?",
+      "revId": "ffe5617ed97ff891e88ea7f18e4c9a5b0d06acff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea70222f_936c53ea",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-12T15:03:41Z",
+      "side": 1,
+      "message": "I dunno enough about python sets, but could `seen.add()` be the if condition instead? in Java that\u0027s a boolean method",
+      "revId": "ffe5617ed97ff891e88ea7f18e4c9a5b0d06acff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
