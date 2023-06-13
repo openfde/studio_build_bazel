@@ -56,6 +56,24 @@
       "message": "nit: maybe you should be passing an index into `points` to this function instead, and examining whether it\u0027s the first or last element of the list? It seems that this logic has some assumptions about whether we\u0027re at the beginning or end of the list...",
       "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d55c1b_3e3f6f2d",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-13T18:18:11Z",
+      "side": 1,
+      "message": "To add on:\nI\u0027m not particularly experienced with Python but I find this function quite puzzling. Maybe renaming or adding a comment would help?",
+      "parentUuid": "8bf97bd9_57b5be9c",
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
