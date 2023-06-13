@@ -69,6 +69,24 @@
       "message": "I dunno enough about python sets, but could `seen.add()` be the if condition instead? in Java that\u0027s a boolean method",
       "revId": "ffe5617ed97ff891e88ea7f18e4c9a5b0d06acff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a722258a_64f0e313",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-13T03:20:56Z",
+      "side": 1,
+      "message": "apparently it returns None\nalthough I guess even in java maybe this is more readable.",
+      "parentUuid": "ea70222f_936c53ea",
+      "revId": "ffe5617ed97ff891e88ea7f18e4c9a5b0d06acff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
