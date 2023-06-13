@@ -16,6 +16,24 @@
       "message": "group_by?\nto be consistent with the other func names",
       "revId": "f9d2f47616ab8ad9afab762513e23b7ad5bb8472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daf7588_7645d8b6",
+        "filename": "scripts/incremental_build/util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-13T04:52:27Z",
+      "side": 1,
+      "message": "ACK.\nThis was supposed to look similar to `itertools.groupby` although itertools.groupby is actually only works similar to my implementation only if the input list is sorted so that all elements of a particular group appear contiguously. However, sorting would lose insertion order. Note I have added a unit test for that purpose as well.",
+      "parentUuid": "1ec351e6_1233b199",
+      "revId": "f9d2f47616ab8ad9afab762513e23b7ad5bb8472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
