@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613b2f73_ed74faf3",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-13T13:56:03Z",
+      "side": 1,
+      "message": "This comment seems inspecific (copied from elsewhere?)",
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cea577_ba2da502",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-13T13:56:03Z",
+      "side": 1,
+      "message": "\"- not it does not check\"  -\u003e  \"this does not check\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf97bd9_57b5be9c",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-13T13:56:03Z",
+      "side": 1,
+      "message": "nit: maybe you should be passing an index into `points` to this function instead, and examining whether it\u0027s the first or last element of the list? It seems that this logic has some assumptions about whether we\u0027re at the beginning or end of the list...",
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
