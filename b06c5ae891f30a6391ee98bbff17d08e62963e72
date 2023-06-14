@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f9d8a1_bc5303c8",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-14T15:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613b2f73_ed74faf3",
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cea577_ba2da502",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-13T13:56:03Z",
       "side": 1,
       "message": "\"- not it does not check\"  -\u003e  \"this does not check\"",
+      "range": {
+        "startLine": 38,
+        "startChar": 43,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46daf704_6728f106",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-14T15:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cea577_ba2da502",
       "range": {
         "startLine": 38,
         "startChar": 43,
@@ -72,6 +114,24 @@
       "side": 1,
       "message": "To add on:\nI\u0027m not particularly experienced with Python but I find this function quite puzzling. Maybe renaming or adding a comment would help?",
       "parentUuid": "8bf97bd9_57b5be9c",
+      "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa688397_6dce589c",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 32
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-14T15:33:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d55c1b_3e3f6f2d",
       "revId": "b06c5ae891f30a6391ee98bbff17d08e62963e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
