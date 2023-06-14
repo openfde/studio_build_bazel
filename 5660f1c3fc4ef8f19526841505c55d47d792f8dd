@@ -74,6 +74,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a69a0d78_b2716527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-14T21:36:36Z",
+      "side": 1,
+      "message": "I took the liberty to incorporate this on master already. If a non default product is specified current HEAD will indeed only log a warning. I added the product itself as a column in metrics.csv; this does not affect the summary.csv file.",
+      "revId": "5660f1c3fc4ef8f19526841505c55d47d792f8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94fec374_8622afdf",
         "filename": "scripts/incremental_build/incremental_build.py",
         "patchSetId": 1
