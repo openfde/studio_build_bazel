@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046879072",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2626199?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "44aeb125_a57b84f4",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/env_variables.bzl",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/env_variables.bzl",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/env_variables.bzl",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "798fb66d_99be9cb8",
+        "filename": "rules/env_variables.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-14T22:49:49Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/env_variables.bzl` to format the file, or apply the suggested fix.",
+      "revId": "7e806658cfb6cdd248e63369664eb8df01c80f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
