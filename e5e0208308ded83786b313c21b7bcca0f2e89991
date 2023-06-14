@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2492814a_2f63dea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-14T21:59:21Z",
+      "side": 1,
+      "message": "Generally looks okay. Hard to verify regexes with eyes, though",
+      "revId": "e5e0208308ded83786b313c21b7bcca0f2e89991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
