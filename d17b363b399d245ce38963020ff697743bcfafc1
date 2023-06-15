@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40c45e1_65da492f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-15T13:16:02Z",
+      "side": 1,
+      "message": "Looks like we can switch everything to `common --package_path` once https://github.com/bazelbuild/bazel/pull/18566 makes it into a bazel release.",
+      "revId": "d17b363b399d245ce38963020ff697743bcfafc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
