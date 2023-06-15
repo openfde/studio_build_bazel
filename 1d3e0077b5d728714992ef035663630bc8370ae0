@@ -1,0 +1,145 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046983320",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2628517?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ca853ff4_59afa7a4",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/repository.bzl",
+              "range": {
+                "startLine": 6,
+                "startChar": 0,
+                "endLine": 7,
+                "endChar": 0
+              },
+              "replacement": "load(\n    \":repository_utils.bzl\",\n    \"create_build_file\",\n    \"create_workspace_file\",\n"
+            },
+            {
+              "path": "rules/repository.bzl",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "    \"path_separator\",\n    \"relative_path\",\n    \"resolve_workspace_path\",\n"
+            },
+            {
+              "path": "rules/repository.bzl",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8bc13cc1_245413dc",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-15T22:46:34Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/repository.bzl` to format the file, or apply the suggested fix.",
+      "revId": "1d3e0077b5d728714992ef035663630bc8370ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046983320",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2628517?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "052d886b_5fa35b05",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/repository_rules.bzl",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "load(\n    \"@//build/bazel/rules:repository_utils.bzl\",\n"
+            },
+            {
+              "path": "toolchains/cc/repository_rules.bzl",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 10,
+                "endChar": 0
+              },
+              "replacement": "    \"default_workspace_file_content\",\n    \"relative_path\",\n    \"resolve_workspace_path\",\n    \"run_command\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2b3e0f3d_ba948a05",
+        "filename": "toolchains/cc/repository_rules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-15T22:46:34Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/repository_rules.bzl` to format the file, or apply the suggested fix.",
+      "revId": "1d3e0077b5d728714992ef035663630bc8370ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000046983320",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2628517?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ce680b97_94070380",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ee3b192a_8be578a5",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-15T22:46:34Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toplevel.WORKSPACE` to format the file, or apply the suggested fix.",
+      "revId": "1d3e0077b5d728714992ef035663630bc8370ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
