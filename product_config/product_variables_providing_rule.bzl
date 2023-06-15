@@ -79,7 +79,7 @@ def _product_variables_providing_rule_impl(ctx):
         ),
         ProductVariablesDepsInfo(
             DefaultAppCertificateFiles = ctx.files.default_app_certificate_filegroup,
-            OverridingCertificateFiles = ctx.files.overriding_cert_filegroups,
+            OverridingCertificateFiles = ctx.attr.overriding_cert_filegroups,
         ),
     ]
 
@@ -130,12 +130,12 @@ def product_variables_providing_rule(
             pkg = modules.get(module_name)  # use the global mapping of module names to their enclosing package.
             if pkg:
                 # not everything is converted.
-                cert_filegroups["@" + pkg + ":android_certificate_directory"] = True
+                cert_filegroups["@" + pkg + ":" + module_name + "__internal_filegroup"] = True
 
     _product_variables_providing_rule(
         name = name,
         attribute_vars = attribute_vars,
         product_vars = json.encode(product_vars),
         default_app_certificate_filegroup = default_app_certificate_filegroup,
-        overriding_cert_filegroups = cert_filegroups.keys(),
+        overriding_cert_filegroups = cert_filegroups,
     )
