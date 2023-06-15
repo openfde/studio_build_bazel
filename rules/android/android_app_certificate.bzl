@@ -25,16 +25,29 @@ AndroidAppCertificateInfo = provider(
     },
 )
 
-def _search_cert_files(cert_name, cert_files_to_search):
+def _search_cert_files(cert_name, cert_filegroups):
     pk8 = None
     pem = None
-    for file in cert_files_to_search:
-        if file.basename == cert_name + ".pk8":
-            pk8 = file
-        elif file.basename == cert_name + ".x509.pem":
-            pem = file
+    for target in cert_filegroups:
+        files = target[DefaultInfo].files.to_list()
+        if target.label.name.removesuffix("__internal_filegroup") == cert_name:
+            for f in files:
+                # the basename of the cert file may not correspond to the module name
+                if f.basename.endswith(".pk8"):
+                    pk8 = f
+                elif f.basename.endswith(".x509.pem"):
+                    # can't use f.extension because it only picks up .pem without .x509
+                    pem = f
+        elif target.label.name == "android_certificate_directory":
+            for f in files:
+                if f.basename == cert_name + ".pk8":
+                    pk8 = f
+                elif f.basename == cert_name + ".x509.pem":
+                    pem = f
+        if pk8 and pem:
+            break
     if not pk8 or not pem:
-        fail("Could not find .x509.pem and/or .pk8 file with name '%s' in the following files: %s" % (cert_name, cert_files_to_search))
+        fail("Could not find .x509.pem and/or .pk8 file for the module '%s'" % (cert_name))
     return pk8, pem
 
 def _maybe_override(ctx, cert_name):
@@ -59,9 +72,10 @@ def _maybe_override(ctx, cert_name):
     if len(matches) > 1:
         fail("unexpected multiple certificate overrides for %s in: %s" % (apex_name, matches))
 
-    # e.g. test1_com.android.tzdata:com.google.android.tzdata5.certificate
+    # return ctx.attr.certificate, True
+    # # e.g. test1_com.android.tzdata:com.google.android.tzdata5.certificate
     new_cert_name = matches[0].split(":")[1]
-    return new_cert_name.removesuffix(".certificate"), True
+    return new_cert_name, True
 
 def _android_app_certificate_rule_impl(ctx):
     cert_name = ctx.attr.certificate
@@ -111,6 +125,14 @@ def android_app_certificate(
         pk8 = certificate + ".pk8",
         certificate = certificate,
         **kwargs
+    )
+
+    native.filegroup(
+        name = name + "__internal_filegroup",
+        srcs = [
+            certificate + ".x509.pem",
+            certificate + ".pk8",
+        ],
     )
 
 default_cert_directory = "build/make/target/product/security"
