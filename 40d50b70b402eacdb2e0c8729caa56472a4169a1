@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d871fd0_5e83d3e1",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57a918b_ca79f7b0",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304fde84_6ceeef21",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e897b8eb_d6ee361e",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a567e8_a59b5f27",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "I\u0027ll leave this one to your discretion, but I would consider separating out a test for the parts of the command line that vary based on config and a test that handles the rest of the command line.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce47562_b13bf8fc",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a567e8_a59b5f27",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f019a7_dd605615",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf0e386_fbe63618",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3298d48b_cc231ce3",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "Please follow 80 character line length limit throughout.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acc4d63f_e6c998ce",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3298d48b_cc231ce3",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +193,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0e0f17_f19ed9cf",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca26804_e1d4f2c6",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c554b30_6b42d13e",
@@ -116,6 +224,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "Failure messages should be a full statement. For example: \"User defined flags did not match expected\"",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa6c2d94_4867fc0e",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c554b30_6b42d13e",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +263,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c99506a_a7bb7add",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8675c4a8_b6f16d78",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96ef655_c8b9d45f",
@@ -150,6 +294,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "I would hard code the expected inputs, rather than pulling them out of the `inputs` data structure like this. Test them one at a time on separate lines, rather than as a whole list at once.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87ab687_372f0b93",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96ef655_c8b9d45f",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -171,6 +333,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8365745e_ddefe57f",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf15b416_baa847cd",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd2e28e_9a83e9e6",
@@ -188,6 +368,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "989c0f47_a8211004",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd2e28e_9a83e9e6",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3fa139_dcf1814c",
@@ -201,6 +399,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "Should be named `_\u003crule_name\u003e_impl`. In this case, `_rscript_to_cpp_impl`.",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "028eaa36_bea75e0a",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3fa139_dcf1814c",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -235,6 +451,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "Did you mean to leave this print?",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef8cdae_fb077d5f",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0cb90a_ce0ea4a6",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
