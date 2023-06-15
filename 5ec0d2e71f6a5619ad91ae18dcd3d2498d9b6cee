@@ -16,6 +16,24 @@
       "message": "Could you test this with an envvar? E.g. `LLVM_RELEASE_VERSION\u003dnot-a-version LLVM_PREBUILTS_VERSION\u003dnot-a-version m nothing`?",
       "revId": "5ec0d2e71f6a5619ad91ae18dcd3d2498d9b6cee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bac878_afac78bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T16:58:49Z",
+      "side": 1,
+      "message": "yeah, that gives me `Error in fail: could not find libclang_rt_builtin for \u0027android_arm\u0027 at path \u0027lib/clang/not-a-version/lib/linux/libclang_rt.builtins-arm-\nandroid.a\u0027`",
+      "parentUuid": "50a76f2a_dc146a3a",
+      "revId": "5ec0d2e71f6a5619ad91ae18dcd3d2498d9b6cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
