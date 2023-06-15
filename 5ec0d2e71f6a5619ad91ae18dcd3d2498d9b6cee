@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a76f2a_dc146a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-06-15T14:26:40Z",
+      "side": 1,
+      "message": "Could you test this with an envvar? E.g. `LLVM_RELEASE_VERSION\u003dnot-a-version LLVM_PREBUILTS_VERSION\u003dnot-a-version m nothing`?",
+      "revId": "5ec0d2e71f6a5619ad91ae18dcd3d2498d9b6cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
