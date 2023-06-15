@@ -16,6 +16,23 @@
       "message": "Looks like we can switch everything to `common --package_path` once https://github.com/bazelbuild/bazel/pull/18566 makes it into a bazel release.",
       "revId": "d17b363b399d245ce38963020ff697743bcfafc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1893e5_eeb3985a",
+        "filename": "bin/bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T20:49:00Z",
+      "side": 1,
+      "message": "This makes `b shutdown` print: `ERROR: --define\u003d__unused__\u003d__unused__ :: Unrecognized option: --define\u003d__unused__\u003d__unused__`\n\nhowever, it appears to still exit with status code 0, so the smoke test doesn\u0027t fail.\n\nWas `--noannounce_rc` only overriding the command line `--announce_rc` because `b` adds `--config\u003dbp2build` after all user-provided arguments? Maybe we should move that earlier in the command line.",
+      "revId": "d17b363b399d245ce38963020ff697743bcfafc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
