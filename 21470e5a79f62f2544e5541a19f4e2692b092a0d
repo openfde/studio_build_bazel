@@ -22,6 +22,30 @@
       },
       "revId": "21470e5a79f62f2544e5541a19f4e2692b092a0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8503554_65a0eb4d",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1318142
+      },
+      "writtenOn": "2023-06-15T22:58:19Z",
+      "side": 1,
+      "message": "Done. Changed to a list of column names.",
+      "parentUuid": "0581d666_def0901b",
+      "range": {
+        "startLine": 789,
+        "startChar": 4,
+        "endLine": 789,
+        "endChar": 233
+      },
+      "revId": "21470e5a79f62f2544e5541a19f4e2692b092a0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
