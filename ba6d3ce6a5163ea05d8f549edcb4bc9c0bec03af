@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f199867_8226b658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-15T15:49:29Z",
+      "side": 1,
+      "message": "I\u0027m not super happy with this solution for arbitrarily named android_app_certificates overrides (see linked bug), but happy to hear your feedback.",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
