@@ -16,6 +16,98 @@
       "message": "I\u0027m not super happy with this solution for arbitrarily named android_app_certificates overrides (see linked bug), but happy to hear your feedback.",
       "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ddb274_1e423a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T19:53:22Z",
+      "side": 1,
+      "message": "yeah it\u0027s unfortunate that it requires looking up a module by name, and thus needs the bp2build generated list of all modules. That won\u0027t work with pure bazel. Ideally we\u0027d change them to labels, if we did that it doesn\u0027t seem too bad.",
+      "parentUuid": "3f199867_8226b658",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d88dc8d_9a583420",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T19:53:22Z",
+      "side": 1,
+      "message": "why\u0027d you remove the `.keys()`? I\u0027m surprised this works, but maybe bazel implicitly iterates over the dict keys?",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938ff614_02759d09",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T19:53:22Z",
+      "side": 1,
+      "message": "Probably want to use \"pk8 or pem\" here so that we don\u0027t get the private/public keys from different modules.",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e826667_eadd5187",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T19:53:22Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ddcf64_a7d41a44",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-15T19:53:22Z",
+      "side": 1,
+      "message": "Instead of creating another filegroup, can\u0027t we just get the pk8/pem from the `AndroidAppCertificateInfo` of the regular android_app_certificate target?",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
