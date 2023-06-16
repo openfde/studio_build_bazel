@@ -71,6 +71,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614c1a43_57fcefe8",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57a918b_ca79f7b0",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05dfa69c_93f9d144",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e897b8eb_d6ee361e",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a567e8_a59b5f27",
@@ -99,6 +135,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a567e8_a59b5f27",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207fd71d_777bb7be",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "82a567e8_a59b5f27",
@@ -141,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f3631a_4908122a",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf0e386_fbe63618",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3298d48b_cc231ce3",
@@ -169,6 +241,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3298d48b_cc231ce3",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4610f1e8_286f0d3d",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "3298d48b_cc231ce3",
@@ -211,6 +301,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12470cfd_64dae62c",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca26804_e1d4f2c6",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c554b30_6b42d13e",
@@ -239,6 +347,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c554b30_6b42d13e",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c1a1e6_7a5fd35d",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "0c554b30_6b42d13e",
@@ -281,6 +407,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf538930_2f43a4c0",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8675c4a8_b6f16d78",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96ef655_c8b9d45f",
@@ -309,6 +453,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96ef655_c8b9d45f",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfda4718_3350426c",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "f96ef655_c8b9d45f",
@@ -351,6 +513,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c853e925_2a70e3da",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf15b416_baa847cd",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd2e28e_9a83e9e6",
@@ -379,6 +559,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd2e28e_9a83e9e6",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaf2d39_0f62f964",
+        "filename": "rules/cc/rscript_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "efd2e28e_9a83e9e6",
@@ -421,6 +619,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9094761d_29e831b7",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3fa139_dcf1814c",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bfb9102_550bdd9a",
@@ -434,6 +650,24 @@
       "writtenOn": "2022-09-13T20:39:49Z",
       "side": 1,
       "message": "Looks like this should be suffixed with `rs/` based on https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/rs.go;l\u003d92",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4d8753_f1a0f494",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
+      "side": 1,
+      "message": "Talked to Liz about this. She said we don\u0027t want this rs/ subdir in bazel.",
+      "parentUuid": "8bfb9102_550bdd9a",
       "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -466,6 +700,24 @@
         "id": 1076723
       },
       "writtenOn": "2023-06-15T20:36:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0cb90a_ce0ea4a6",
+      "revId": "40d50b70b402eacdb2e0c8729caa56472a4169a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "891385ac_3453166b",
+        "filename": "rules/cc/rscript_to_cpp.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-16T14:11:28Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "3d0cb90a_ce0ea4a6",
