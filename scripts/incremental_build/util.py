@@ -87,7 +87,7 @@ class BuildType(enum.Enum):
     return self.name.lower()
 
 
-@dataclasses.dataclass(frozen=True)
+@dataclasses.dataclass
 class BuildInfo:
   build_type: BuildType
   build_result: BuildResult
@@ -96,7 +96,8 @@ class BuildInfo:
   product: str
   time: datetime.timedelta
   actions: int
-  cquery_out_size: int = -1
+  build_root_deps_count: int = None
+  cquery_out_size: int = None
   description: str = '<unset>'
   warmup: bool = False
   rebuild: bool = False
