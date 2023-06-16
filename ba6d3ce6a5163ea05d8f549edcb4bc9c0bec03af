@@ -108,6 +108,24 @@
       "message": "Instead of creating another filegroup, can\u0027t we just get the pk8/pem from the `AndroidAppCertificateInfo` of the regular android_app_certificate target?",
       "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7270c79_9c0e5d93",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-06-16T00:55:39Z",
+      "side": 1,
+      "message": "discussed offline, this is actually to break a circular dependency from an android_app_certificate -\u003e product_vars -\u003e the origional android_app_certificate",
+      "parentUuid": "b0ddcf64_a7d41a44",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
