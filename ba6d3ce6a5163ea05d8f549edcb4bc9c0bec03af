@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c2ee95_978e1141",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-16T04:56:21Z",
+      "side": 1,
+      "message": "Removed, and I\u0027m not sure if the implicit casting/iteration is intentional. Filed https://github.com/bazelbuild/bazel/issues/18702.",
+      "parentUuid": "8d88dc8d_9a583420",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "938ff614_02759d09",
@@ -76,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7880fa6f_00ed3810",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-16T04:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "938ff614_02759d09",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e826667_eadd5187",
@@ -89,6 +131,24 @@
       "writtenOn": "2023-06-15T19:53:22Z",
       "side": 1,
       "message": "remove",
+      "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f884885d_a3004790",
+        "filename": "rules/android/android_app_certificate.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-16T04:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e826667_eadd5187",
       "revId": "ba6d3ce6a5163ea05d8f549edcb4bc9c0bec03af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
