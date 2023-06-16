@@ -75,7 +75,7 @@ class InWorkspace(enum.Enum):
     return f
 
 
-def skip_when_soong_only(func: Verifier) -> Verifier:
+def skip_when_soong_only(func: Callable[[], any]) -> Callable[[], any]:
   """A decorator for Verifiers that are not applicable to soong-only builds"""
 
   def wrapper():
