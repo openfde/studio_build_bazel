@@ -16,6 +16,24 @@
       "message": "not sure what this is for",
       "revId": "04f6aec0e826f67efc4588ea3a9ee734b509e467",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e51552b_964058d3",
+        "filename": "bin/b",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-16T20:08:02Z",
+      "side": 0,
+      "message": "mistakenly removed. nice catch",
+      "parentUuid": "87b49362_7c6f8582",
+      "revId": "04f6aec0e826f67efc4588ea3a9ee734b509e467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
