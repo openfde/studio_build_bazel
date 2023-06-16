@@ -9,4 +9,4 @@ if [ ! -f ${OUT_DIR}/soong/workspace/WORKSPACE ]; then
   exit 1
 fi
 
-ANDROID_BUILD_TOP=$TOP "$TOP/build/bazel/bin/bazel" run --config=bp2build --verbose_failures //build/bazel/scripts:print_analysis_metrics -- "$@"
+ANDROID_BUILD_TOP=$TOP "$TOP/build/bazel/bin/bazel" run --verbose_failures //build/bazel/scripts:print_analysis_metrics -- "$@"

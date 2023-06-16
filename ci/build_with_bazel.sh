@@ -32,7 +32,6 @@ STARTUP_FLAGS=(
 # config instead of this list so that flags are not duplicated between scripts
 # and bazelrc, and bazelrc is the Bazel-native way of organizing flags.
 FLAGS=(
-  --config=bp2build
   --config=ci
   --keep_going
 )

@@ -15,7 +15,6 @@ BUILD_FLAGS_LIST=(
   --color=no
   --curses=no
   --show_progress_rate_limit=5
-  --config=bp2build
 )
 BUILD_FLAGS="${BUILD_FLAGS_LIST[@]}"
 

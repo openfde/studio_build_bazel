@@ -56,37 +56,32 @@ if [[ $exit_code -ne 0 ]]; then
 fi
 set -e
 
-# Then, run Bazel using the synthetic workspace as the --package_path.
 if [[ -z "$bazel_args" ]]; then
     # If there are no args, show help and exit.
     "$TOP/build/bazel/bin/bazel" help
 else
-    # Else, always run with the bp2build configuration, which sets Bazel's package path to
-    # the synthetic workspace.
-    # Add the --config=bp2build after the first argument that doesn't start with a dash. That
-    # should be the bazel
-    # command. (build, test, run, ect) If the --config was added at the end, it wouldn't work
-    # with commands like:  b run //foo -- --args-for-foo
-    config_set=0
+    # Add the --profile at the end of the command, just before any `--`
+    # If the --profile flag was added at the end, it wouldn't work with commands like:  b run //foo -- --args-for-foo
+    profile_set=0
 
     # Represent the args as an array, not a string.
-    bazel_args_with_config=()
+    bazel_args_with_profile=()
     for arg in $bazel_args; do
-        if [[ $arg == "--" && $config_set -ne 1 ]]; # if we find --, insert config argument here
+        if [[ $arg == "--" && $profile_set -ne 1 ]]; # if we find --, insert profile argument here
         then
-            bazel_args_with_config+=("--profile=$PROFILE_OUT/bazel_metrics-profile --config=bp2build -- ")
-            config_set=1
+            bazel_args_with_profile+=("--profile=$PROFILE_OUT/bazel_metrics-profile -- ")
+            profile_set=1
         else
-            bazel_args_with_config+=("$arg ")
+            bazel_args_with_profile+=("$arg ")
         fi
     done
-    if [[ $config_set -ne 1 ]]; then
-        bazel_args_with_config+=("--profile=$PROFILE_OUT/bazel_metrics-profile --config=bp2build ")
+    if [[ $profile_set -ne 1 ]]; then
+        bazel_args_with_profile+=("--profile=$PROFILE_OUT/bazel_metrics-profile ")
     fi
 
     # Call Bazel.
     set +e
-    "$TOP/build/bazel/bin/bazel" ${bazel_args_with_config[@]}
+    "$TOP/build/bazel/bin/bazel" ${bazel_args_with_profile[@]}
     bazel_exit_code=$?
     set -e
     bazel_exit_code_string="--bazel-exit-code=$bazel_exit_code"

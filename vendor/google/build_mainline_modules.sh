@@ -23,7 +23,7 @@ function main() {
     exit 1
   fi
   "build/soong/soong_ui.bash" --build-mode --all-modules --dir="$(pwd)" bp2build
-  ${BAZEL} build //build/bazel/vendor/google:mainline_modules --config=bp2build
+  ${BAZEL} build //build/bazel/vendor/google:mainline_modules
 }
 
 main

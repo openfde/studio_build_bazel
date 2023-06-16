@@ -81,7 +81,6 @@ for product in "${PRODUCTS[@]}"; do
   )
 
   FLAGS=(
-    --config=bp2build
     --config=ci
     --nobuild
     --keep_going

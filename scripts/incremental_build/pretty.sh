@@ -27,5 +27,5 @@ readonly TOP="$(realpath "$(dirname "$0")/../../../..")"
   bp2build
 
 ANDROID_BUILD_TOP=$TOP "$TOP/build/bazel/bin/bazel" \
-  run --config=bp2build --verbose_failures \
+  run --verbose_failures \
   //build/bazel/scripts/incremental_build:pretty -- "$@"

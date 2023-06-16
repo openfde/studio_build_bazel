@@ -151,7 +151,6 @@ def collect_commands_bazel(expr: str, config: str, mnemonic: str, *args):
           bazel_tool_path,
           "aquery",
           "--curses=no",
-          "--config=bp2build",
           "--output=jsonproto",
           f"--config={config}",
           *args,
