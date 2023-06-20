@@ -217,7 +217,7 @@ def cc_library_shared(
         stl_info.shared_deps,
     )
 
-    soname = name + suffix + ".so"
+    soname = "lib" + name + suffix + ".so"
     soname_flag = "-Wl,-soname," + soname
 
     native.cc_shared_library(
