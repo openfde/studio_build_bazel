@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
       "revId": "a5a026ba66de8692e0e8c36a76d9503111bd1d54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000047224824",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2631370?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "4283745d_947559b3",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "android_binary_aosp_internal \u003d make_rule(implementation \u003d _impl, additional_toolchains \u003d [\"@bazel_tools//tools/cpp:toolchain_type\"])\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2a995a9d_f7497994",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-20T21:10:23Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
+      "revId": "a5a026ba66de8692e0e8c36a76d9503111bd1d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
