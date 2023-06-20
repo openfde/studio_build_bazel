@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60746ee0_c48f3082",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-06-20T19:22:46Z",
+      "side": 1,
+      "message": "nit: maybe mention the expected filepath in the error message?",
+      "revId": "a2f52d0022757b0a5201785813be74f8d2a9a7c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
