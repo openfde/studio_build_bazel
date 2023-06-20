@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d30b91a_a61e9af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-06-20T14:44:31Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to get the cc linker to find the jni lib with `-L/path/to/lib -ljni` without this change. Thoughts?",
+      "revId": "16fe9724b18b0787b79fb6d6292a18f1edba70cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
