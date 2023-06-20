@@ -98,7 +98,7 @@ def verify_symlink_forest_has_only_symlink_leaves():
         continue
       f = Path(root).joinpath(file)
       if file != 'BUILD.bazel' and not f.is_symlink():
-        raise AssertionError(f'{f} unexpected')
+        raise AssertionError(f'{f} unexpected in symlink forest')
 
   logging.info('VERIFIED Symlink Forest has no real files except BUILD.bazel')
 

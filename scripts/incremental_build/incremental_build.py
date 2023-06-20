@@ -49,6 +49,24 @@ BAZEL_PROFILES: Final[str] = 'bazel_metrics'
 CQUERY_OUT = 'soong/soong_injection/cquery.out'
 
 
+@functools.cache
+def _prepare_env() -> Mapping[str, str]:
+  env = os.environ.copy()
+  # TODO: Switch to oriole when it works
+  default_product: Final[str] = 'cf_x86_64_phone' \
+    if util.get_top_dir().joinpath('vendor/google/build').exists() \
+    else 'aosp_cf_x86_64_phone'
+  target_product = os.environ.get('TARGET_PRODUCT') or default_product
+  variant = os.environ.get('TARGET_BUILD_VARIANT') or 'eng'
+
+  if target_product != default_product or variant != 'eng':
+    logging.warning(
+        f'USING {target_product}-{variant} INSTEAD OF {default_product}-eng')
+  env['TARGET_PRODUCT'] = target_product
+  env['TARGET_BUILD_VARIANT'] = variant
+  return env
+
+
 def _new_action_count(actions_output: TextIO = None, previous_count=0) -> int:
   """the new actions are written to `actions_output`"""
   ninja_log_file = util.get_out_dir().joinpath('.ninja_log')
@@ -69,7 +87,7 @@ def _new_action_count(actions_output: TextIO = None, previous_count=0) -> int:
 
 
 def _recompact_ninja_log(f: TextIO):
-  env, _ = _prepare_env()
+  env = _prepare_env()
   target_product = env["TARGET_PRODUCT"]
   subprocess.run([
       util.get_top_dir().joinpath(
@@ -80,26 +98,6 @@ def _recompact_ninja_log(f: TextIO):
       '-t', 'recompact'],
       check=False, cwd=util.get_top_dir(), env=env, shell=False,
       stdout=f, stderr=f)
-
-
-@functools.cache
-def _prepare_env() -> (Mapping[str, str], str):
-  env = os.environ.copy()
-  # TODO: Switch to oriole when it works
-  default_product: Final[str] = 'cf_x86_64_phone' \
-    if util.get_top_dir().joinpath('vendor/google/build').exists() \
-    else 'aosp_cf_x86_64_phone'
-  target_product = os.environ.get('TARGET_PRODUCT') or default_product
-  variant = os.environ.get('TARGET_BUILD_VARIANT') or 'eng'
-
-  if target_product != default_product or variant != 'eng':
-    logging.warning(
-        f'USING {target_product}-{variant} INSTEAD OF {default_product}-eng')
-  env['TARGET_PRODUCT'] = target_product
-  env['TARGET_BUILD_VARIANT'] = variant
-  pretty_env_str = [f'{k}={v}' for (k, v) in env.items()]
-  pretty_env_str.sort()
-  return env, '\n'.join(pretty_env_str)
 
 
 def _build_file_sha(target_product: str) -> str:
@@ -126,7 +124,7 @@ def _query_buildroot_deps() -> int:
         f'--output_base={util.get_out_dir().joinpath("bazel/output")} ' \
         'cquery "deps(@soong_injection//mixed_builds:buildroot)" ' \
         '| wc -l'
-  env, _ = _prepare_env()
+  env = _prepare_env()
   p = subprocess.run(cmd, check=False,
                      cwd=util.get_out_dir().joinpath('soong/workspace'),
                      env=env | {'BAZEL_DO_NO_DETECT_CPP_TOOLCHAIN': '1'},
@@ -139,11 +137,17 @@ def _query_buildroot_deps() -> int:
   return int(p.stdout)
 
 
+def _pretty_env(env: Mapping[str, str]) -> str:
+  env_copy = [f'{k}={v}' for (k, v) in env.items()]
+  env_copy.sort()
+  return '\n'.join(env_copy)
+
+
 def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
   logfile = run_dir.joinpath('output.txt')
   run_dir.mkdir(parents=True, exist_ok=False)
   cmd = [*build_type.value, *ui.get_user_input().targets]
-  env, env_str = _prepare_env()
+  env = _prepare_env()
   target_product = env["TARGET_PRODUCT"]
 
   with open(logfile, mode='w') as f:
@@ -152,8 +156,9 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
       _recompact_ninja_log(f)
       f.flush()
       action_count_before = _new_action_count()
-    f.write(f'Command: {cmd}\n')
-    f.write(f'Environment Variables:\n{textwrap.indent(env_str, "  ")}\n\n\n')
+    f.write(f'Command: {cmd}\n'
+            f'Environment Variables:\n'
+            f'{textwrap.indent(_pretty_env(env), "  ")}\n\n\n')
     f.flush()  # because we pass f to a subprocess, we want to flush now
     logging.info('Command: %s', cmd)
     logging.info('TIP: To view the log:\n  tail -f "%s"', logfile)
