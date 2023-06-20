@@ -117,7 +117,7 @@ PROCESSORS = processing_pipeline.append(
         _BASE_PROCESSORS,
         ManifestProcessor = _process_manifest_aosp,
     ),
-    CcSharedLibraryProcessor = _process_cc_shared_libraries,
+    #CcSharedLibraryProcessor = _process_cc_shared_libraries,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
