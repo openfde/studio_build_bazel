@@ -122,12 +122,16 @@ def _query_buildroot_deps() -> int:
         f'--output_base={util.get_out_dir().joinpath("bazel/output")} ' \
         'cquery "deps(@soong_injection//mixed_builds:buildroot)" ' \
         '| wc -l'
+<<<<<<< PATCH SET (354733 cosmetic)
+  env = _prepare_env()
+=======
   env = {
       'HOME': util.get_out_dir().joinpath('bazel/bazelhome'),
       'BUILD_DIR': util.get_out_dir().joinpath('soong'),
       'OUT_DIR': util.get_out_dir(),
       'BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN': '1'
   }
+>>>>>>> BASE      (84f314 Merge "Add bp2build mode to analyze_build")
   p = subprocess.run(cmd, check=False,
                      cwd=util.get_out_dir().joinpath('soong/workspace'),
                      env=env, shell=True, capture_output=True)
