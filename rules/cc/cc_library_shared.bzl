@@ -222,7 +222,7 @@ def cc_library_shared(
     )
 
     filename_stem = stem or name
-    soname = filename_stem + suffix + ".so"
+    soname = "lib" + filename_stem + suffix + ".so"
     soname_flag = "-Wl,-soname," + soname
 
     native.cc_shared_library(
