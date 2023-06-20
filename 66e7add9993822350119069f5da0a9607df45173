@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ce38fc_a321dbba",
+        "filename": "common.bazelrc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-20T16:04:02Z",
+      "side": 1,
+      "message": "I\u0027d have assumed we do these kinds of googler specific hacks via `repo` or some other mechanism.",
+      "revId": "66e7add9993822350119069f5da0a9607df45173",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
