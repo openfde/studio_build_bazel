@@ -22,6 +22,30 @@
       },
       "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab36df95_a481d610",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-21T09:40:42Z",
+      "side": 1,
+      "message": "Reading https://github.com/bazelbuild/rules_go/issues/3513, does this mean that it\u0027s just a no-op? What happens if you don\u0027t do this?",
+      "parentUuid": "59fe09d7_f9f67b48",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
