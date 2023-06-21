@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fe09d7_f9f67b48",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-21T00:45:03Z",
+      "side": 1,
+      "message": "If this is an acceptable temporary hack, I can create a tracking bug to fix this.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
