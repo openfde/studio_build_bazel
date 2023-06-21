@@ -30,7 +30,7 @@ def java_library(
         java_version = None,
         tags = [],
         target_compatible_with = [],
-        visibility = None,
+        visibility = None,  # @unused
         **kwargs):
     lib_name = name + "_private"
 
