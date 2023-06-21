@@ -34,7 +34,6 @@ STARTUP_FLAGS=(
 FLAGS=(
   --config=bp2build
   --config=ci
-  --keep_going
 )
 
 function build_for_device() {

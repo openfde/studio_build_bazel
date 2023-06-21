@@ -11,6 +11,9 @@ build --incompatible_enable_cc_toolchain_resolution
 build --tool_java_runtime_version=jdk17
 build --java_runtime_version=jdk17
 
+# TODO(b/288969037) This is to resolve a bazel bug, remove when fixed
+build --notrim_test_configuration
+
 # Disable errorprone to continue making progress on java and android conversion
 # while we determine how errorprone will be handled in Bazel-only builds b/227504307.
 # TODO(b/227504307): Remove --javacopt="-XepDisableAllChecks" after implementing
@@ -76,7 +79,7 @@ common:ci --announce_rc
 build:ci --verbose_failures
 # Log apexer verbosely on CI (it has a noisy but useful output)
 build:ci --//build/bazel/rules/apex:apexer_verbose
-test:ci --keep_going
+# test:ci --keep_going
 
 # Support a local user-specific bazelrc file.
 try-import %workspace%/user.bazelrc
