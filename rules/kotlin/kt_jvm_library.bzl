@@ -86,6 +86,8 @@ def kt_jvm_library(
         kotlincflags = None,
         java_version = None,
         sdk_version = None,
+        javacopts = [],
+        errorprone_always_enabled = None,
         tags = [],
         target_compatible_with = [],
         visibility = None,
@@ -109,11 +111,17 @@ def kt_jvm_library(
 
     custom_kotlincopts = make_kt_compiler_opt(name, kotlincflags)
 
+    opts = javacopts
+    if errorprone_always_enabled == None:
+        # TODO (b/227504307) temporarily disable errorprone until environment variable is handled
+        opts = opts + ["-XepDisableAllChecks"]
+
     lib_name = name + "_private"
     _kt_jvm_library(
         name = lib_name,
         deps = deps,
         custom_kotlincopts = custom_kotlincopts,
+        javacopts = opts,
         tags = tags + ["manual"],
         target_compatible_with = target_compatible_with,
         visibility = ["//visibility:private"],
