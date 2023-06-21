@@ -46,6 +46,30 @@
       },
       "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef36f45f_97236e1d",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-21T18:10:15Z",
+      "side": 1,
+      "message": "Without this, we run into the following error with aosp/2627439\n```\n$ b build //build/soong/zip/cmd:soong_zip\nERROR: /usr/local/google/home/spandandas/code/mt/aosp-master-with-phones/out/soong/workspace/build/blueprint/BUILD.bazel:89:11: GoCompilePkg build/blueprint/blueprint-deptools.a failed: (Exit 1): builder failed: error executing command (from target //build/blueprint:blueprint-deptools) bazel-out/go_sdk/aosp_cf_arm64_phone-userdebug_linux_x86_64-opt-exec-ST-49029841b5b7/bin/builder_reset/builder compilepkg -sdk ../go_sdk -installsuffix linux_amd64 -src ... (remaining 23 arguments skipped)\n                                                                                                                                                                                                                                                                                \nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging                                                                                                                                                                    \nbuild/blueprint/deptools/depfile.go:18:2: could not import fmt (object is [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs,coverageredesign                                                                                                       \n] expected [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs                                                                                                                                                                                       \n])                                                                                                                                                                                                                                                                              \nbuild/blueprint/deptools/depfile.go:19:2: could not import os (object is [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs,coverageredesign                                                                                                        \n] expected [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs                                                                                                                                                                                       \n])                                                                                                                                                                                                                                                                              \nbuild/blueprint/deptools/depfile.go:20:2: could not import strings (object is [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs,coverageredesign                                                                                                   \n] expected [go object linux amd64 go1.20.2 GOAMD64\u003dv1 X:unified,regabiwrappers,regabiargs\n])\ncompilepkg: error running subcommand ../go_sdk/pkg/tool/linux_amd64/compile: exit status 2\n\n```\n\nI think this is because rules_go explicitly adds [nocoverageredesign](https://cs.android.com/android/_/android/platform/external/bazelbuild-rules_go/+/49dcd021242b91376524f85bfec457f8e81051e4:go/private/sdk.bzl;l\u003d475-479;drc\u003df5aa81cecbaf966fb9f749d4cd653ff16c9a7003;bpv\u003d1;bpt\u003d0) to the compile action which causes issues when compiling against the stdlib checked in prebuilts/go (which does have `coverageredesign`)\n\n\nMy understanding of  https://github.com/bazelbuild/rules_go/issues/3513 is that `b coverage //go_test` does not work atm. I think that is fine since blueprint does not offer coverage either.",
+      "parentUuid": "ab36df95_a481d610",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
