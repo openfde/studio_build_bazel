@@ -26,6 +26,8 @@ load("//build/bazel/rules/kotlin:kt_jvm_library.bzl", "make_kt_compiler_opt")
 def android_library(
         name,
         sdk_version = None,
+        errorprone_always_enabled = None,
+        javacopts = [],
         java_version = None,
         tags = [],
         target_compatible_with = [],
@@ -46,8 +48,14 @@ def android_library(
     lib_name = name + "_private"
     custom_kotlincopts = make_kt_compiler_opt(name, kotlincflags)
 
+    opts = javacopts
+    if errorprone_always_enabled == None:
+        # TODO (b/227504307) temporarily disable errorprone until environment variable is handled
+        opts = opts + ["-XepDisableAllChecks"]
+
     android_library_aosp_internal_macro(
         name = lib_name,
+        javacopts = opts,
         tags = tags + ["manual"],
         target_compatible_with = target_compatible_with,
         visibility = ["//visibility:private"],
