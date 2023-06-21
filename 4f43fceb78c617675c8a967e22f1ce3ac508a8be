@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d173eece_ca6a8f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-06-21T19:06:59Z",
+      "side": 1,
+      "message": "providing this to Bazel Team for them to be able to reproduce our CUJs manually and help us in profiling/debugging issues we have encountered",
+      "revId": "4f43fceb78c617675c8a967e22f1ce3ac508a8be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
