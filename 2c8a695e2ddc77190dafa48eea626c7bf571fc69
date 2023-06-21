@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "30e42ac2_d12be507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985116
+      },
+      "writtenOn": "2023-06-21T04:43:15Z",
+      "side": 1,
+      "message": "git fetch https://android.googlesource.com/platform/build/bazel refs/changes/82/2494982/2 \u0026\u0026 git checkout -b change-2494982 FETCH_HEAD",
+      "revId": "2c8a695e2ddc77190dafa48eea626c7bf571fc69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c8bada4f_36c28c91",
         "filename": "bazel.WORKSPACE",
         "patchSetId": 2
