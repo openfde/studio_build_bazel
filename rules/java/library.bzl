@@ -30,7 +30,7 @@ def java_library(
         java_version = None,
         tags = [],
         target_compatible_with = [],
-        visibility = None,
+        visibility = None,  # @unused
         **kwargs):
     lib_name = name + "_private"
 
@@ -71,6 +71,7 @@ def _java_library_sdk_transition_impl(ctx):
         ctx.attr.exports[0][ProguardSpecProvider],
         ctx.attr.exports[0][OutputGroupInfo],
         ctx.attr.exports[0][DefaultInfo],
+        ctx.attr.exports[0][JavaGenJarsProvider],
     ]
 
 java_library_sdk_transition = rule(
