@@ -28,15 +28,17 @@ def java_library(
         javacopts = [],
         sdk_version = None,
         java_version = None,
+        errorprone_always_enabled = None,
         tags = [],
         target_compatible_with = [],
         visibility = None,
         **kwargs):
     lib_name = name + "_private"
 
-    #    Disable the error prone check of HashtableContains by default. See https://errorprone.info/bugpattern/HashtableContains
-    #    HashtableContains error is reported when compiling //external/bouncycastle:bouncycastle-bcpkix-unbundled
-    opts = ["-Xep:HashtableContains:OFF"] + javacopts
+    opts = javacopts
+    if errorprone_always_enabled == None:
+        # disable errorprone until defaults to environment variable case is handled
+        opts = ["-Xep:HashtableContains:OFF"] + opts
 
     _java_library(
         name = lib_name,
