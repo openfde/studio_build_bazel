@@ -70,6 +70,30 @@
       },
       "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3741ac9e_2b7d4838",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-22T08:47:40Z",
+      "side": 1,
+      "message": "Ack, thanks, I think it\u0027ll be useful to include a sample of this error in the comment as well, but I\u0027ll leave that up to you.",
+      "parentUuid": "ef36f45f_97236e1d",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
