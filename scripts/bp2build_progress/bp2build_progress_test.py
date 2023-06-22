@@ -22,6 +22,7 @@ import queryview_xml
 import soong_module_json
 import unittest
 import unittest.mock
+import bp2build_pb2
 
 _queryview_graph = queryview_xml.make_graph([
     queryview_xml.make_module(
@@ -83,8 +84,8 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f'])), True, set(), False, True, False
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f'])), True, set(), set(), False, True, False
     )
 
     a = bp2build_progress.ModuleInfo(
@@ -113,8 +114,8 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=(['a', 'f'])), True, set(), False, False
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(module_names=(['a', 'f'])), True, set(), set(), False, False
     )
 
     a = bp2build_progress.ModuleInfo(
@@ -144,8 +145,8 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4'])), True, set(), False, False
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4'])), True, set(), set(), False, False
     )
 
     a = bp2build_progress.ModuleInfo(
@@ -175,8 +176,8 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f']), package_dir=None), False, set(), False, True, False)
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f']), package_dir=None), False, set(), set(), False, True, False)
 
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by='')
@@ -205,8 +206,8 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4']), package_dir=None), False, set(), False, True, False)
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4']), package_dir=None), False, set(), set(), False, True, False)
 
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by='')
@@ -235,11 +236,11 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_transitive_deps_package_dir(self, _):
-    adjacency_dict1 = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(package_dir="pkg/", recursive=True), False, set(), False, True, False)
+    adjacency_dict1, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(package_dir="pkg/", recursive=True), False, set(), set(), False, True, False)
 
-    adjacency_dict2 = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(package_dir="pkg/", recursive=False), False, set(), False, True, False)
+    adjacency_dict2, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(package_dir="pkg/", recursive=False), False, set(), set(), False, True, False)
 
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by='')
@@ -277,9 +278,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f']), package_dir=None),
-                                                                 False, set(),
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(set(['a', 'f']), package_dir=None),
+                                                                 False, set(), set(),
                                                                  False, False)
 
     a = bp2build_progress.ModuleInfo(
@@ -310,9 +311,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph_created_by_no_loop)
   def test_get_module_adjacency_list_soong_module_created_by(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f']), package_dir=None),
-                                                                 False, set(),
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(set(['a', 'f']), package_dir=None),
+                                                                 False, set(), set(),
                                                                  True, False)
 
     a = bp2build_progress.ModuleInfo(
@@ -330,9 +331,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph_created_by_loop)
   def test_get_module_adjacency_list_soong_module_created_by_loop(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
-        bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f']), package_dir=None),
-                                                                 False, set(),
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
+        bp2build_progress.GraphFilterInfo(set(['a', 'f']), package_dir=None),
+                                                                 False, set(), set(),
                                                                  True, False)
 
     a = bp2build_progress.ModuleInfo(
@@ -477,6 +478,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
     )
 
     self.assertEqual(report_data.input_modules, expected_report_data.input_modules)
+
   def test_generate_report_data_show_converted(self):
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by=None)
@@ -523,6 +525,168 @@ class Bp2BuildProgressTest(unittest.TestCase):
     )
 
     self.assertEqual(report_data, expected_report_data)
+
+  def test_generate_proto(self):
+    a = bp2build_progress.ModuleInfo(
+        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None)
+    b = bp2build_progress.ModuleInfo(
+        name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None,
+        props=frozenset({"Name", "Srcs", "BaseName"}))
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type2', dirname='other', num_deps=1, created_by=None,
+        props=frozenset({"Name", "Defaults"}))
+    d = bp2build_progress.ModuleInfo(
+        name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None, converted=True)
+    e = bp2build_progress.ModuleInfo(
+        name='e', kind='type3', dirname='other', num_deps=0, created_by=None)
+    f = bp2build_progress.ModuleInfo(
+        name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None,
+        props=frozenset({"Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis"}))
+    g = bp2build_progress.ModuleInfo(
+        name='g', kind='type4', dirname='pkg2', num_deps=2, created_by=None, converted=True)
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules[b].update({a, f})
+    all_unconverted_modules[c].update({a})
+    all_unconverted_modules[e].update({a, c})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({b, c})
+    blocked_modules[b].update(set())
+    blocked_modules[c].update({e})
+    blocked_modules[f].update({b})
+    blocked_modules[e].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({b, c, e})
+    blocked_modules_transitive[b].update(set())
+    blocked_modules_transitive[c].update({e})
+    blocked_modules_transitive[f].update({b})
+    blocked_modules_transitive[e].update(set())
+
+    props_by_converted_module_type = collections.defaultdict(set)
+    props_by_converted_module_type["type2"].update(frozenset(("Name", "Srcs", "Resource_dirs", "Defaults")))
+    props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
+
+    report_data = bp2build_progress.ReportData(
+      input_modules={
+          bp2build_progress.InputModule(a, 4, 3),
+          bp2build_progress.InputModule(f, 3, 1)
+      },
+      total_deps={b, c, d, e, g},
+      unconverted_deps={b, c, e},
+      all_unconverted_modules=all_unconverted_modules,
+      blocked_modules=blocked_modules,
+      blocked_modules_transitive=blocked_modules_transitive,
+      dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
+      kind_of_unconverted_modules={'type1: 1', 'type2: 2', 'type3: 1', 'type4: 1'},
+      converted={'d', 'g'},
+      show_converted=False,
+      package_dir=None
+    )
+
+    expected_message = bp2build_pb2.Bp2buildConversionProgress(
+      root_modules=[m.module.name for m in report_data.input_modules],
+      num_deps=len(report_data.total_deps),
+    )
+    for module, unconverted_deps in report_data.blocked_modules_transitive.items():
+      unconverted_reason_from_heuristics = bp2build_progress.unconverted_module_reason_heuristics(module,
+                                                                                                  unconverted_deps,
+                                                                                                  props_by_converted_module_type)
+      expected_message.unconverted.add(
+          name=module.name,
+          directory=module.dirname,
+          type=module.kind,
+          unconverted_deps={d.name for d in unconverted_deps},
+          num_deps=module.num_deps,
+          unconverted_reason_from_heuristics=unconverted_reason_from_heuristics
+      )
+
+    message = bp2build_progress.generate_proto(report_data, False, props_by_converted_module_type)
+    self.assertEqual(message, expected_message)
+
+  def test_generate_proto_show_converted(self):
+    a = bp2build_progress.ModuleInfo(
+        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None)
+    b = bp2build_progress.ModuleInfo(
+        name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None,
+        props=frozenset({"Name", "Srcs", "BaseName"}))
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type2', dirname='other', num_deps=1, created_by=None,
+        props=frozenset({"Name", "Defaults"}))
+    d = bp2build_progress.ModuleInfo(
+        name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None, converted=True)
+    e = bp2build_progress.ModuleInfo(
+        name='e', kind='type3', dirname='other', num_deps=0, created_by=None)
+    f = bp2build_progress.ModuleInfo(
+        name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None,
+        props=frozenset({"Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis"}))
+    g = bp2build_progress.ModuleInfo(
+        name='g', kind='type4', dirname='pkg2', num_deps=2, created_by=None, converted=True)
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules[b].update({a, f})
+    all_unconverted_modules[c].update({a})
+    all_unconverted_modules[e].update({a, c})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({b, c})
+    blocked_modules[b].update({d})
+    blocked_modules[c].update({e})
+    blocked_modules[d].update(set())
+    blocked_modules[e].update(set())
+    blocked_modules[f].update({g, b})
+    blocked_modules[g].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({b, c, d, e})
+    blocked_modules_transitive[b].update({d})
+    blocked_modules_transitive[c].update({e})
+    blocked_modules_transitive[d].update(set())
+    blocked_modules_transitive[e].update(set())
+    blocked_modules_transitive[f].update({g, b, d})
+    blocked_modules_transitive[g].update(set())
+
+    props_by_converted_module_type = collections.defaultdict(set)
+    props_by_converted_module_type["type2"].update(frozenset(("Name", "Srcs", "Resource_dirs", "Defaults")))
+    props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
+
+    report_data = bp2build_progress.ReportData(
+      input_modules={
+          bp2build_progress.InputModule(a, 4, 3),
+          bp2build_progress.InputModule(f, 3, 1)
+      },
+      total_deps={b, c, d, e, g},
+      unconverted_deps={b, c, e},
+      all_unconverted_modules=all_unconverted_modules,
+      blocked_modules=blocked_modules,
+      blocked_modules_transitive=blocked_modules_transitive,
+      dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
+      kind_of_unconverted_modules={'type1: 1', 'type2: 2', 'type3: 1', 'type4: 1'},
+      converted={'d', 'g'},
+      show_converted=True,
+      package_dir=None
+    )
+
+    expected_message = bp2build_pb2.Bp2buildConversionProgress(
+      root_modules=[m.module.name for m in report_data.input_modules],
+      num_deps=len(report_data.total_deps),
+    )
+    for module, unconverted_deps in report_data.blocked_modules_transitive.items():
+      unconverted_reason_from_heuristics = bp2build_progress.unconverted_module_reason_heuristics(module,
+                                                                                                  unconverted_deps,
+                                                                                                  props_by_converted_module_type)
+      expected_message.unconverted.add(
+          name=module.name,
+          directory=module.dirname,
+          type=module.kind,
+          unconverted_deps={d.name for d in unconverted_deps},
+          num_deps=module.num_deps,
+          unconverted_reason_from_heuristics=unconverted_reason_from_heuristics
+      )
+
+    message = bp2build_progress.generate_proto(report_data, False, props_by_converted_module_type)
+    self.assertEqual(message, expected_message)
 
   def test_generate_dot_file(self):
     self.maxDiff = None
@@ -599,7 +763,6 @@ digraph mygraph {{
 }}
 """
     self.assertEqual(dot_graph, expected_dot_graph)
-
 
 if __name__ == '__main__':
   unittest.main()
