@@ -82,7 +82,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f'])), True, set(), False, True, False
     )
 
@@ -112,7 +112,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(module_names=(['a', 'f'])), True, set(), False, False
     )
 
@@ -143,7 +143,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_queryview_graph)
   def test_get_module_adjacency_list_queryview_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4'])), True, set(), False, False
     )
 
@@ -174,7 +174,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(module_names=set(['a', 'f'])), False, set(), False, True, False)
 
     a = bp2build_progress.ModuleInfo(
@@ -204,7 +204,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_transitive_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(module_types=set(['type1', 'type4'])), False, set(), False, True, False)
 
     a = bp2build_progress.ModuleInfo(
@@ -234,7 +234,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph)
   def test_get_module_adjacency_list_soong_module_direct_deps(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(set(['a', 'f'])),
                                                                  False, set(),
                                                                  False, False)
@@ -267,7 +267,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph_created_by_no_loop)
   def test_get_module_adjacency_list_soong_module_created_by(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(set(['a', 'f'])),
                                                                  False, set(),
                                                                  True, False)
@@ -287,7 +287,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
       autospec=True,
       return_value=_soong_module_graph_created_by_loop)
   def test_get_module_adjacency_list_soong_module_created_by_loop(self, _):
-    adjacency_dict = bp2build_progress.get_module_adjacency_list(
+    adjacency_dict, _ = bp2build_progress.get_module_adjacency_list(
         bp2build_progress.GraphFilterInfo(set(['a', 'f'])),
                                                                  False, set(),
                                                                  True, False)
