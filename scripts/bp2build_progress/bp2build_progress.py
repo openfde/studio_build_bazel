@@ -23,7 +23,7 @@ import os.path
 import subprocess
 import sys
 import xml
-from typing import Dict, List, Set, Optional
+from typing import Dict, List, Set, Optional, FrozenSet, DefaultDict, Tuple
 
 import bp2build_pb2
 import dependency_analysis
@@ -41,6 +41,8 @@ class ModuleInfo:
   kind: str
   dirname: str
   created_by: Optional[str]
+  reason_from_heuristics: FrozenSet[str] = frozenset()
+  props: FrozenSet[str] = frozenset()
   num_deps: int = 0
   converted: bool = False
 
@@ -166,10 +168,39 @@ def module_matches_filter(module, graph_filter):
       return dirname == graph_filter.package_dir
   return module.name in graph_filter.module_names or module.kind in graph_filter.module_types
 
+
+def unconverted_module_reason_heuristics(module, deps, props_by_converted_module_type):
+  """ Heuristics for determining the reason for unconverted module"""
+  reason = []
+
+  if module.converted:
+    return frozenset(reason)
+
+  if module.kind in props_by_converted_module_type:
+    props_diff = module.props.difference(props_by_converted_module_type[module.kind])
+    if len(props_diff) != 0:
+      reason.append("Module is not convertible due to the missing converters for the props: [%s]" % ", ".join(sorted(props_diff)))
+  else:
+    reason.append("Module type is missing converter")
+
+  # the deps can be both converted and unconverted or only unconverted based on the --show-converted flag
+  has_unconverted_deps = False
+  for dep in deps:
+    if not dep.converted:
+      has_unconverted_deps = True
+      break
+
+  if has_unconverted_deps:
+    reason.append("Module is not convertible due to unconverted dependencies")
+
+  return frozenset(reason)
+
 # Generate a report for each module in the transitive closure, and the blockers for each module
 def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
                          converted: Set[str],
                          graph_filter: GraphFilterInfo,
+                         props_by_converted_module_type: DefaultDict[str, Set[str]],
+                         use_queryview: bool,
                          show_converted: bool = False) -> ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
@@ -189,12 +220,23 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
 
   transitive_deps_by_dep_info = {}
 
+  # gets the unconverted module reason by running heuristics
+  def get_unconverted_module_reason(is_module_unconverted_or_skipped, module, unconverted_transitive_deps):
+    if is_module_unconverted_or_skipped:
+      if show_converted:
+        full_deps = set(dep for dep in dep_info.all_deps())
+        return unconverted_module_reason_heuristics(module, full_deps, props_by_converted_module_type)
+      else:
+        return unconverted_module_reason_heuristics(module, unconverted_transitive_deps, props_by_converted_module_type)
+    return frozenset()
+
   for module, dep_info in sorted(modules.items()):
     deps = dep_info.direct_deps
     unconverted_deps = set(
         dep for dep in deps if not dep.is_converted_or_skipped(converted))
 
     unconverted_transitive_deps = get_transitive_unconverted_deps(transitive_deps_by_dep_info, module, modules, converted)
+    is_module_unconverted_or_skipped = not module.is_converted_or_skipped(converted) or (show_converted and not module.is_converted_or_skipped(set()))
 
     # replace deps count with transitive deps rather than direct deps count
     module = ModuleInfo(
@@ -202,15 +244,16 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
         module.kind,
         module.dirname,
         module.created_by,
+        get_unconverted_module_reason(is_module_unconverted_or_skipped, module, unconverted_transitive_deps) if not use_queryview else frozenset(),
+        module.props,
         len(dep_info.all_deps()),
-        module.is_converted(converted),
+        module.is_converted(converted)
     )
 
     for dep in unconverted_transitive_deps:
       all_unconverted_modules[dep].add(module)
 
-    if not module.is_converted_or_skipped(converted) or (
-        show_converted and not module.is_converted_or_skipped(set())):
+    if is_module_unconverted_or_skipped:
       if show_converted:
         full_deps = set(dep for dep in deps)
         blocked_modules[module].update(full_deps)
@@ -247,8 +290,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
       package_dir=graph_filter.package_dir
   )
 
-
-def generate_proto(report_data, file_name):
+def generate_proto(report_data):
   message = bp2build_pb2.Bp2buildConversionProgress(
       root_modules=[m.module.name for m in report_data.input_modules],
       num_deps=len(report_data.total_deps),
@@ -260,11 +302,10 @@ def generate_proto(report_data, file_name):
         type=module.kind,
         unconverted_deps={d.name for d in unconverted_deps},
         num_deps=module.num_deps,
+        # when the module is converted or queryview is being used, an empty list will be assigned
+        unconverted_reason_from_heuristics=[reason for reason in module.reason_from_heuristics]
     )
-
-  with open(file_name, "wb") as f:
-    f.write(message.SerializeToString())
-
+  return message
 
 def generate_report(report_data):
   report_lines = []
@@ -337,14 +378,14 @@ def generate_report(report_data):
 
   return "\n".join(report_lines)
 
-
 def adjacency_list_from_json(
     module_graph: ...,
     ignore_by_name: List[str],
     ignore_java_auto_deps: bool,
+    converted: Set[str],
     graph_filter: GraphFilterInfo,
     collect_transitive_dependencies: bool = True,
-) -> Dict[ModuleInfo, Set[ModuleInfo]]:
+) -> Tuple[Dict[ModuleInfo, Set[ModuleInfo]], DefaultDict[str, Set[str]]]:
   def filtering(json):
     module = ModuleInfo(
       name=json["Name"],
@@ -354,8 +395,19 @@ def adjacency_list_from_json(
     )
     return module_matches_filter(module, graph_filter)
 
+  props_by_converted_module_type = collections.defaultdict(set)
   module_adjacency_list = {}
   name_to_info = {}
+
+  # This function adds properties for each converted module type to props_by_converted_module_type dict
+  # This approach helps to save additional traversal through the module graph
+  def collect_props_by_converted_module_type(json):
+    if json["Name"] in converted:
+      props = set(prop for prop in dependency_analysis.get_property_names(json))
+      if json["Type"] not in props_by_converted_module_type:
+        props_by_converted_module_type[json["Type"]] = props
+      else:
+        props_by_converted_module_type[json["Type"]].update(props)
 
   def collect_dependencies(module, deps_names):
     module_info = None
@@ -366,6 +418,7 @@ def adjacency_list_from_json(
             name=name,
             created_by=module["CreatedBy"],
             kind=module["Type"],
+            props=frozenset(prop for prop in dependency_analysis.get_property_names(module)),
             dirname=os.path.dirname(module["Blueprint"]),
             num_deps=len(deps_names),
         ))
@@ -386,9 +439,9 @@ def adjacency_list_from_json(
         module_adjacency_list[module_info].transitive_deps.update(transitive_dep_info.all_deps())
 
   dependency_analysis.visit_json_module_graph_post_order(
-      module_graph, ignore_by_name, ignore_java_auto_deps, filtering, collect_dependencies)
+    module_graph, ignore_by_name, ignore_java_auto_deps, filtering, collect_dependencies, collect_props_by_converted_module_type)
 
-  return module_adjacency_list
+  return module_adjacency_list, props_by_converted_module_type
 
 
 def adjacency_list_from_queryview_xml(
@@ -437,11 +490,17 @@ def get_module_adjacency_list(
     graph_filter: GraphFilterInfo,
     use_queryview: bool,
     ignore_by_name: List[str],
+    converted: Set[str],
     ignore_java_auto_deps: bool = False,
     collect_transitive_dependencies: bool = True,
-    banchan_mode: bool = False) -> Dict[ModuleInfo, DepInfo]:
+    banchan_mode: bool = False) -> Tuple[Dict[ModuleInfo, DepInfo], DefaultDict[str, Set[str]]]:
   # The main module graph containing _all_ modules in the Soong build,
   # and the list of converted modules.
+
+  # Map of converted modules types to the set of properties.
+  # This is only used in heuristics implementation.
+  props_by_converted_module_type = collections.defaultdict(set)
+
   try:
     if use_queryview:
       if len(graph_filter.module_names) > 0:
@@ -456,10 +515,11 @@ def get_module_adjacency_list(
           collect_transitive_dependencies)
     else:
       module_graph = dependency_analysis.get_json_module_info(banchan_mode)
-      module_adjacency_list = adjacency_list_from_json(
+      module_adjacency_list, props_by_converted_module_type = adjacency_list_from_json(
           module_graph,
           ignore_by_name,
           ignore_java_auto_deps,
+          converted,
           graph_filter,
           collect_transitive_dependencies,
       )
@@ -470,7 +530,8 @@ Stdout:
 Stderr:
 {err.stderr.decode('utf-8') if err.stderr else ''}""")
 
-  return module_adjacency_list
+
+  return module_adjacency_list, props_by_converted_module_type
 
 
 def add_created_by_to_converted(
@@ -606,10 +667,11 @@ def main():
 
   converted = dependency_analysis.get_bp2build_converted_modules()
 
-  module_adjacency_list = get_module_adjacency_list(
+  module_adjacency_list, props_by_converted_module_type = get_module_adjacency_list(
       graph_filter,
       use_queryview,
       ignore_by_name,
+      converted,
       ignore_java_auto_deps,
       collect_transitive_dependencies=mode != "graph",
       banchan_mode=banchan_mode)
@@ -626,11 +688,13 @@ def main():
     output_file.write(dot_file)
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
-                                       graph_filter, args.show_converted)
+                                       graph_filter, props_by_converted_module_type, args.use_queryview, args.show_converted)
     report = generate_report(report_data)
     output_file.write(report)
     if args.proto_file:
-      generate_proto(report_data, args.proto_file)
+      bp2build_conversion_progress_message = generate_proto(report_data)
+      with open(args.proto_file, "wb") as f:
+        f.write(bp2build_conversion_progress_message.SerializeToString())
   else:
     raise RuntimeError("unknown mode: %s" % mode)
 

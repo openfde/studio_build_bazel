@@ -121,12 +121,14 @@ def get_properties(json_module):
   if "SetProperties" not in json_module["Module"]["Android"]:
     return set_properties
 
-  for prop in json_module['Module']['Android']['SetProperties']:
-    if prop["Values"]:
-      value = prop["Values"]
-    else:
-      value = prop["Value"]
-    set_properties[prop["Name"]] = value
+  if json_module['Module']['Android']['SetProperties']:
+    for prop in json_module['Module']['Android']['SetProperties']:
+      if prop["Values"]:
+        value = prop["Values"]
+      else:
+        value = prop["Value"]
+      set_properties[prop["Name"]] = value
+
   return set_properties
 
 
@@ -215,7 +217,7 @@ def _ignore_json_module(json_module, ignore_by_name):
 
 
 def visit_json_module_graph_post_order(
-    module_graph, ignore_by_name, ignore_java_auto_deps, filter_predicate, visit
+    module_graph, ignore_by_name, ignore_java_auto_deps, filter_predicate, visit, collect_props_by_converted_module_type
 ):
   # The set of ignored modules. These modules (and their dependencies) are not shown
   # in the graph or report.
@@ -235,6 +237,7 @@ def visit_json_module_graph_post_order(
       continue
     name_to_keys[name].add(key)
     module_graph_map[key] = module
+    collect_props_by_converted_module_type(module)
     if filter_predicate(module):
       root_module_keys.append(key)
 

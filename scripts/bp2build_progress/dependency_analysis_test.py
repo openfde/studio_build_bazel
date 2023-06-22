@@ -19,6 +19,7 @@ import dependency_analysis
 import queryview_xml
 import soong_module_json
 import unittest
+import collections
 
 
 class DependencyAnalysisTest(unittest.TestCase):
@@ -32,14 +33,26 @@ class DependencyAnalysisTest(unittest.TestCase):
         soong_module_json.make_module('a', 'module', [
             soong_module_json.make_dep('b'),
             soong_module_json.make_dep('c'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Defaults'),
+            soong_module_json.make_property('Sdk_version'),
+            soong_module_json.make_property('Visibility'),
+            soong_module_json.make_property('Certificate'),
+          ],
+        ),
         soong_module_json.make_module('b', 'module', [
             soong_module_json.make_dep('d'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Name'),
+          ],
+        ),
         soong_module_json.make_module('c', 'module', [
             soong_module_json.make_dep('e'),
         ]),
-        soong_module_json.make_module('d', 'module', []),
+        soong_module_json.make_module('d', 'module', [], json_props=[
+            soong_module_json.make_property('Manifest'),
+          ],
+        ),
         soong_module_json.make_module('e', 'module', []),
     ]
 
@@ -51,10 +64,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a', 'c', 'd'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['d', 'b', 'e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Defaults', 'Sdk_version', 'Visibility', 'Certificate', 'Manifest'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_skips_ignored_by_name_and_transitive(
@@ -66,10 +94,17 @@ class DependencyAnalysisTest(unittest.TestCase):
         ]),
         soong_module_json.make_module('b', 'module', [
             soong_module_json.make_dep('d'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Name'),
+            soong_module_json.make_property('Srcs'),
+          ],
+        ),
         soong_module_json.make_module('c', 'module', [
             soong_module_json.make_dep('e'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property("Static_libs"),
+          ],
+        ),
         soong_module_json.make_module('d', 'module', []),
         soong_module_json.make_module('e', 'module', []),
     ]
@@ -82,10 +117,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a', 'c', 'd'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set('b'), False, only_a, visit)
+        graph, set('b'), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {"Static_libs"}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_skips_defaults_and_transitive(
@@ -94,10 +144,18 @@ class DependencyAnalysisTest(unittest.TestCase):
         soong_module_json.make_module('a', 'module', [
             soong_module_json.make_dep('b'),
             soong_module_json.make_dep('c'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Static_Libs'),
+            soong_module_json.make_property('Srcs'),
+          ],
+        ),
         soong_module_json.make_module('b', 'module_defaults', [
             soong_module_json.make_dep('d'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Name'),
+            soong_module_json.make_property('Srcs'),
+          ],
+        ),
         soong_module_json.make_module('c', 'module', [
             soong_module_json.make_dep('e'),
         ]),
@@ -113,10 +171,24 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
-    dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+    converted_modules = {'a', 'b', 'c'}
+    props_by_converted_module_type = collections.defaultdict(set)
 
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
+    dependency_analysis.visit_json_module_graph_post_order(
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
     expected_visited = ['e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Srcs', 'Static_Libs'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_skips_windows_and_transitive(
@@ -126,7 +198,10 @@ class DependencyAnalysisTest(unittest.TestCase):
         soong_module_json.make_module('a', 'module', [
             soong_module_json.make_dep('b', variations=[windows_variation]),
             soong_module_json.make_dep('c'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Srcs')
+          ],
+        ),
         soong_module_json.make_module(
             'b',
             'module',
@@ -150,10 +225,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a', 'b'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Srcs'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_skips_prebuilt_tag_deps(self):
@@ -162,14 +252,20 @@ class DependencyAnalysisTest(unittest.TestCase):
             soong_module_json.make_dep(
                 'b', 'android.prebuiltDependencyTag {BaseDependencyTag:{}}'),
             soong_module_json.make_dep('c'),
-        ]),
+        ], json_props=[
+            soong_module_json.make_property('Name')
+          ],
+        ),
         soong_module_json.make_module('b', 'module', [
             soong_module_json.make_dep('d'),
         ]),
         soong_module_json.make_module('c', 'module', [
             soong_module_json.make_dep('e'),
         ]),
-        soong_module_json.make_module('d', 'module', []),
+        soong_module_json.make_module('d', 'module', [], json_props=[
+          soong_module_json.make_property('Srcs')
+          ],
+        ),
         soong_module_json.make_module('e', 'module', []),
     ]
 
@@ -181,17 +277,32 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a', 'd'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Name', 'Srcs'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_no_infinite_loop_for_self_dep(
       self):
     graph = [
         soong_module_json.make_module('a', 'module',
-                                      [soong_module_json.make_dep('a')]),
+                                      [soong_module_json.make_dep('a')], json_props=[soong_module_json.make_property('Name')]),
     ]
 
     def only_a(json):
@@ -202,10 +313,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Name'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_visits_all_variants(self):
@@ -217,6 +343,10 @@ class DependencyAnalysisTest(unittest.TestCase):
                 soong_module_json.make_dep('b'),
             ],
             variations=[soong_module_json.make_variation('m', '1')],
+            json_props=[
+              soong_module_json.make_property("Name"),
+              soong_module_json.make_property("Srcs"),
+            ]
         ),
         soong_module_json.make_module(
             'a',
@@ -244,10 +374,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['d', 'b', 'a', 'e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Name', 'Srcs'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_skips_filegroup_with_src_same_as_name(self):
@@ -285,10 +430,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['filegroup'] = {'Srcs'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_json_module_graph_post_order_include_created_by(self):
@@ -296,13 +456,30 @@ class DependencyAnalysisTest(unittest.TestCase):
         soong_module_json.make_module('a', 'module', [
             soong_module_json.make_dep('b'),
             soong_module_json.make_dep('c'),
-        ]),
+        ], json_props=[
+          soong_module_json.make_property('Name'),
+          soong_module_json.make_property('Srcs'),
+          soong_module_json.make_property('Resource_dirs'),
+          ],
+        ),
         soong_module_json.make_module('b', 'module', created_by='d'),
         soong_module_json.make_module('c', 'module', [
             soong_module_json.make_dep('e'),
-        ]),
-        soong_module_json.make_module('d', 'module', []),
-        soong_module_json.make_module('e', 'module', []),
+        ], json_props=[
+            soong_module_json.make_property('Defaults'),
+            soong_module_json.make_property('Sdk_version'),
+            soong_module_json.make_property('Visibility'),
+            soong_module_json.make_property('Certificate'),
+          ],
+        ),
+        soong_module_json.make_module('d', 'module', [], json_props=[
+          soong_module_json.make_property('Name'),
+          ],
+        ),
+        soong_module_json.make_module('e', 'module', [], json_props=[
+          soong_module_json.make_property('Manifest'),
+          ],
+        ),
     ]
 
     def only_a(json):
@@ -313,10 +490,25 @@ class DependencyAnalysisTest(unittest.TestCase):
     def visit(module, _):
       visited_modules.append(module['Name'])
 
+    converted_modules = {'a', 'c', 'd'}
+    props_by_converted_module_type = collections.defaultdict(set)
+
+    def collect_props_by_converted_module_type(module):
+     if module['Name'] in converted_modules:
+      props = set(prop for prop in dependency_analysis.get_property_names(module))
+      if module['Type'] not in props_by_converted_module_type:
+        props_by_converted_module_type[module['Type']] = props
+      else:
+        props_by_converted_module_type[module['Type']].update(props)
+
     dependency_analysis.visit_json_module_graph_post_order(
-        graph, set(), False, only_a, visit)
+        graph, set(), False, only_a, visit, collect_props_by_converted_module_type)
 
     expected_visited = ['d', 'b', 'e', 'c', 'a']
+    expected_props_by_converted_module_type = collections.defaultdict(set)
+    expected_props_by_converted_module_type['module'] = {'Name', 'Srcs', 'Resource_dirs', 'Defaults', 'Sdk_version', 'Visibility', 'Certificate'}
+
+    self.assertDictEqual(props_by_converted_module_type, expected_props_by_converted_module_type)
     self.assertListEqual(visited_modules, expected_visited)
 
   def test_visit_queryview_xml_module_graph_post_order_visits_all(self):
