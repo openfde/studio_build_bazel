@@ -121,12 +121,14 @@ def get_properties(json_module):
   if "SetProperties" not in json_module["Module"]["Android"]:
     return set_properties
 
-  for prop in json_module['Module']['Android']['SetProperties']:
-    if prop["Values"]:
-      value = prop["Values"]
-    else:
-      value = prop["Value"]
-    set_properties[prop["Name"]] = value
+  if json_module['Module']['Android']['SetProperties']:
+    for prop in json_module['Module']['Android']['SetProperties']:
+      if prop["Values"]:
+        value = prop["Values"]
+      else:
+        value = prop["Value"]
+      set_properties[prop["Name"]] = value
+
   return set_properties
 
 

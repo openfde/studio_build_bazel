@@ -23,7 +23,7 @@ import os.path
 import subprocess
 import sys
 import xml
-from typing import Dict, List, Set, Optional
+from typing import Dict, List, Set, Optional, FrozenSet
 
 import bp2build_pb2
 import dependency_analysis
@@ -39,6 +39,7 @@ class ModuleInfo:
   kind: str
   dirname: str
   created_by: Optional[str]
+  props: Optional[FrozenSet[str]]
   num_deps: int = 0
   converted: bool = False
 
@@ -192,6 +193,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
         module.kind,
         module.dirname,
         module.created_by,
+        module.props,
         len(dep_info.all_deps()),
         module.is_converted(converted),
     )
@@ -254,6 +256,34 @@ def generate_proto(report_data, file_name):
   with open(file_name, "wb") as f:
     f.write(message.SerializeToString())
 
+def collect_converted_unconverted_module_info(converted, banchan_mode):
+
+  converted_modules_types_props = collections.defaultdict(set)
+  unconverted_module_with_info = []
+
+  module_graph = dependency_analysis.get_json_module_info(banchan_mode)
+
+  module_adjacency_list = adjacency_list_from_json(
+      module_graph,
+      [],
+      False,
+      GraphFilterInfo(set(), set()),
+      False,
+      True
+  )
+
+  for module, dep_info in sorted(module_adjacency_list.items()):
+    if module.is_converted_or_skipped(converted):
+      if module.kind not in converted_modules_types_props:
+        converted_modules_types_props[module.kind] = set()
+      else:
+        converted_modules_types_props[module.kind].update(module.props)
+    else:
+      deps = dep_info.direct_deps
+      unconverted_module_with_info.append({"name": module.name,
+      "type": module.kind, "props": module.props, "deps": deps})
+
+  return converted_modules_types_props, unconverted_module_with_info
 
 def generate_report(report_data):
   report_lines = []
@@ -333,6 +363,7 @@ def adjacency_list_from_json(
     ignore_java_auto_deps: bool,
     graph_filter: GraphFilterInfo,
     collect_transitive_dependencies: bool = True,
+    for_heuristics: bool = False
 ) -> Dict[ModuleInfo, Set[ModuleInfo]]:
   def filtering(json):
     return json["Name"] in graph_filter.module_names or json["Type"] in graph_filter.module_types
@@ -349,6 +380,7 @@ def adjacency_list_from_json(
             name=name,
             created_by=module["CreatedBy"],
             kind=module["Type"],
+            props= frozenset(prop for prop in dependency_analysis.get_property_names(module)) if for_heuristics else None,
             dirname=os.path.dirname(module["Blueprint"]),
             num_deps=len(deps_names),
         ))
@@ -368,7 +400,12 @@ def adjacency_list_from_json(
         transitive_dep_info =  module_adjacency_list.get(dep_module_info, DepInfo())
         module_adjacency_list[module_info].transitive_deps.update(transitive_dep_info.all_deps())
 
-  dependency_analysis.visit_json_module_graph_post_order(
+  if for_heuristics:
+    filter_nothing = lambda x : True
+    dependency_analysis.visit_json_module_graph_post_order(
+      module_graph, ignore_by_name, ignore_java_auto_deps, filter_nothing, collect_dependencies)
+  else:
+    dependency_analysis.visit_json_module_graph_post_order(
       module_graph, ignore_by_name, ignore_java_auto_deps, filtering, collect_dependencies)
 
   return module_adjacency_list
@@ -397,6 +434,8 @@ def adjacency_list_from_queryview_xml(
             dirname=module.dirname,
             # required so that it cannot be forgotten when updating num_deps
             created_by=None,
+            # limited nesting of props is
+            props=None,
             num_deps=len(deps_names),
         ))
     module_info = name_to_info[module.name]
@@ -585,6 +624,7 @@ def main():
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
                                        graph_filter, args.show_converted)
+    collect_converted_unconverted_module_info(converted, banchan_mode)
     report = generate_report(report_data)
     output_file.write(report)
     if args.proto_file:
