@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b65df_2c3d60fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-06-22T03:41:23Z",
+      "side": 1,
+      "message": "nit:\n1. could add set -e to catch the error\n2. adbd run would be great in case ci breaks.",
+      "revId": "72b814c372f5f42e79a8e301f18ae8aaa43ab1c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
