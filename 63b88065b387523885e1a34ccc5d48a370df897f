@@ -94,6 +94,30 @@
       },
       "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "089b3797_09303656",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-22T19:38:50Z",
+      "side": 1,
+      "message": "Thanks Jin, I have added an error snippet here. The long term fix will be tracked in b/288456805",
+      "parentUuid": "3741ac9e_2b7d4838",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 39
+      },
+      "revId": "63b88065b387523885e1a34ccc5d48a370df897f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
