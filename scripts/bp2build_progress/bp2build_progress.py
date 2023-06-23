@@ -326,7 +326,10 @@ def generate_report(report_data):
 
   return "\n".join(report_lines)
 
+def caller():
+    list, graph = adjacency_list_from_json(module_graph)
 
+# given graph_filter, return part of module_graph
 def adjacency_list_from_json(
     module_graph: ...,
     ignore_by_name: List[str],
@@ -340,19 +343,52 @@ def adjacency_list_from_json(
   module_adjacency_list = {}
   name_to_info = {}
 
+  # parse the whole graph to gather properties to:
+  # create props_by_coverted_module_types (universal)
+  # create props_by_unconverted_modules (universal)
+
+  # What you have
+  # 1. Get module_graph (old)
+  # 2. Create filtered graph from module_graph + user_filter (old)
+  # 3. Create prop dicts from module_graph from (1) (new)
+  # 4. Create new filtered graph with props (ModuleInfo(props = )) (2) and (3) (new)
+
+  # What I propose
+  # 1. Get module_graph (old)
+  # 2. Create prop dicts from module_graph from (1) (new)
+  # 3. Create filtered graph with props (ModuleInfo(props = )) (new)
+
+  universal_props_by_module = create_props_by_module(module_graph) # (2) # all modules
+
+  def heuristic(name, deps_names):
+    # have access to all modules props
+
   def collect_dependencies(module, deps_names):
     module_info = None
     name = module["Name"]
-    name_to_info.setdefault(
-        name,
-        ModuleInfo(
-            name=name,
-            created_by=module["CreatedBy"],
-            kind=module["Type"],
-            dirname=os.path.dirname(module["Blueprint"]),
-            num_deps=len(deps_names),
-        ))
-
+    if not converted(module):
+        name_to_info.setdefault(
+            name,
+            ModuleInfo(
+                name=name,
+                created_by=module["CreatedBy"],
+                kind=module["Type"],
+                dirname=os.path.dirname(module["Blueprint"]),
+                num_deps=len(deps_names),
+                props = props_by_module(name),
+                reason = heuristic(name,deps_names)
+            ))
+    else:
+        name_to_info.setdefault(
+            name,
+            ModuleInfo(
+                name=name,
+                created_by=module["CreatedBy"],
+                kind=module["Type"],
+                dirname=os.path.dirname(module["Blueprint"]),
+                num_deps=len(deps_names),
+            ))
+ 
     module_info = name_to_info[name]
 
     # ensure module_info added to adjacency list even with no deps
@@ -371,7 +407,7 @@ def adjacency_list_from_json(
   dependency_analysis.visit_json_module_graph_post_order(
       module_graph, ignore_by_name, ignore_java_auto_deps, filtering, collect_dependencies)
 
-  return module_adjacency_list
+  return filtered_module_adjacency_list, remaiing_module_adjenccy_list
 
 
 def adjacency_list_from_queryview_xml(
@@ -438,7 +474,9 @@ def get_module_adjacency_list(
           module_graph, graph_filter, ignore_by_name,
           collect_transitive_dependencies)
     else:
-      module_graph = dependency_analysis.get_json_module_info(banchan_mode)
+      # whole graph
+      module_graph = dependency_analysis.get_json_module_info(banchan_mode) 
+      # graph filtered by graph_filter (smaller than whole graph)
       module_adjacency_list = adjacency_list_from_json(
           module_graph,
           ignore_by_name,
