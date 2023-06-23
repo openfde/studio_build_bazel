@@ -13,6 +13,8 @@ import shutil
 import socket
 import subprocess
 import sys
+import tempfile
+import urllib.request
 import time
 from typing import List, Tuple
 import xml.etree.ElementTree as ET
@@ -310,7 +312,30 @@ async def test_one_product_quick(product: Product, dirs: Directories) -> Product
   return ProductResult(product, baseline_success, product_success, product_has_diffs)
 
 
+def build_bazel():
+  with tempfile.TemporaryDirectory() as d:
+    os.chdir(d)
+    subprocess.run(['git', 'clone', 'https://github.com/bazelbuild/bazel.git'], check=True)
+    urllib.request.urlretrieve('https://github.com/bazelbuild/bazelisk/releases/download/v1.17.0/bazelisk-linux-amd64', 'bazelisk')
+    subprocess.run(['chmod', '+x', 'bazelisk'], check=True)
+    os.chdir('bazel')
+    subprocess.run(['git', 'checkout', 'eed10b2f23829438bd247297d01481cbf9bb1034'], check=True)
+    subprocess.run(['git', 'revert', 'a77245215e61187dba763dd619cc60c62fb346bb', '--no-edit'], check=True)
+    tries = 0
+    while tries < 10:
+      if subprocess.run(['../bazelisk', 'build', '//src:bazel_nojdk']).returncode == 0:
+        break
+      tries += 1
+    if tries == 10:
+      sys.exit('Failed to build bazel after 10 tries')
+
+    shutil.copy2('bazel-bin/src/bazel_nojdk',
+                 os.path.join(os.environ['DIST_DIR'], 'bazel_nojdk'))
+
+
 async def main():
+  build_bazel()
+  return
   parser = argparse.ArgumentParser(
       description='Generates a dashboard of the starlark product configuration conversion.')
   parser.add_argument('products', nargs='*',
