@@ -12,12 +12,9 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 import datetime
-import os
 import unittest
 from pathlib import Path
 
-from util import any_match
-from util import get_top_dir
 from util import groupby
 from util import hhmmss
 from util import next_path
@@ -51,54 +48,6 @@ class UtilTest(unittest.TestCase):
         generator = next_path(Path(pattern))
         n = next(generator)
         self.assertEqual(n, Path(expected))
-
-  def test_any_match(self):
-    with self.subTest('root.bp'):
-      path, matches = any_match('root.bp')
-      self.assertEqual(matches, ['root.bp'])
-      self.assertEqual(path, get_top_dir().joinpath('build/soong'))
-
-    with self.subTest('non-package'):
-      path, matches = any_match('!Android.bp', '!BUILD',
-                                'scripts/incremental_build/incremental_build.py')
-      self.assertEqual(matches,
-                       ['scripts/incremental_build/incremental_build.py'])
-      self.assertEqual(path, get_top_dir().joinpath('build/bazel'))
-
-    with self.subTest('BUILD and README.md'):
-      path, matches = any_match('BUILD', 'README.md')
-      self.assertEqual(matches, ['BUILD', 'README.md'])
-      self.assertTrue(path.joinpath('BUILD').exists())
-      self.assertTrue(path.joinpath('README.md').exists())
-
-    with self.subTest('BUILD without README.md'):
-      path, matches = any_match('BUILD', '!README.md')
-      self.assertEqual(matches, ['BUILD'])
-      self.assertTrue(path.joinpath('BUILD').exists())
-      self.assertFalse(path.joinpath('README.md').exists())
-
-    with self.subTest('dir without *.bazel'):
-      path, matches = any_match('!*.bazel', '*')
-      self.assertGreater(len(matches), 0)
-      children = os.listdir(path)
-      self.assertGreater(len(children), 0)
-      for child in children:
-        self.assertFalse(child.endswith('.bazel'))
-
-    with self.subTest('no BUILD or README.md'):
-      path, matches = any_match('*/BUILD', '*/README.md')
-      self.assertGreater(len(matches), 0)
-      for m in matches:
-        self.assertTrue(path.joinpath(m).exists())
-
-    with self.subTest('no BUILD or cpp file in tree"'):
-      path, matches = any_match('!**/BUILD', '**/*.cpp')
-      self.assertEqual(len(matches), 1)
-      self.assertTrue(path.joinpath(matches[0]).exists())
-      self.assertTrue(matches[0].endswith('.cpp'))
-      for _, dirs, files in os.walk(path):
-        self.assertFalse('BUILD' in dirs)
-        self.assertFalse('BUILD' in files)
 
   def test_hhmmss(self):
     decimal_precision_examples = [
