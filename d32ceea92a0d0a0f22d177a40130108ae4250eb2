@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000047517322",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2636134?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3ec77cdd_43858fc6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 162,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "    build_file_template \u003d \"build\\\\bazel\\\\toolchains\\\\cc\\\\windows_clang\\\\sdk.BUILD.tpl\",\n"
+            },
+            {
+              "path": "toplevel.WORKSPACE",
+              "range": {
+                "startLine": 163,
+                "startChar": 0,
+                "endLine": 164,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "84f69071_ef29dd88",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-06-24T01:54:56Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toplevel.WORKSPACE` to format the file, or apply the suggested fix.",
+      "revId": "d32ceea92a0d0a0f22d177a40130108ae4250eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
