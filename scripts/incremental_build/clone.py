@@ -15,9 +15,9 @@ import argparse
 import dataclasses
 import functools
 import logging
+import os
 import re
 import shutil
-import uuid
 from pathlib import Path
 from typing import Final
 
@@ -128,34 +128,42 @@ def clone_and_bazel_enable(androidbp: Path, module: str, count: int):
   _clone(androidbp, module, count)
 
 
-def get_cuj_group(androidbp: Path, module: str) -> CujGroup:
-  marker = uuid.uuid4()
-  androidbp_bak: Final[Path] = util.get_out_dir().joinpath(
-      f'android.bp.{marker}')
-  allowlist_bak: Final[Path] = util.get_out_dir().joinpath(
-      f'allowlists.go.{marker}')
+def get_cuj_group(*modules: tuple[Path, str]) -> CujGroup:
+  bak = util.get_out_dir().joinpath('bak')
+  bps: set[Path] = set(bp for (bp, _) in modules)
 
   def helper(count: int):
-    if not androidbp_bak.exists():
-      assert not allowlist_bak.exists()
+    if not bak.exists():
       # if first cuj_step then back up files to restore later
-      shutil.copy(androidbp, androidbp_bak)
-      shutil.copy(src(_ALLOWLISTS), allowlist_bak)
+      for bp in bps:
+        bpbak = bak.joinpath(bp.relative_to(util.get_top_dir()))
+        os.makedirs(os.path.dirname(bpbak))
+        shutil.copy(bp, bpbak)
+      shutil.copy(src(_ALLOWLISTS), bak.joinpath('allowlists.go'))
     else:
-      shutil.copy(androidbp_bak, androidbp)
-      shutil.copy(allowlist_bak, src(_ALLOWLISTS))
-    clone_and_bazel_enable(androidbp, module, count)
+      shutil.copy(bak.joinpath('allowlists.go'), src(_ALLOWLISTS))
+      for bp in bps:
+        shutil.copy(bak.joinpath(bp.relative_to(util.get_top_dir())), bp)
+    for (bp, mod) in modules:
+      clone_and_bazel_enable(bp, mod, count)
 
   def revert():
-    shutil.move(androidbp_bak, androidbp)
-    shutil.move(allowlist_bak, src(_ALLOWLISTS))
+    shutil.move(bak.joinpath('allowlists.go'), src(_ALLOWLISTS))
+    # touch to update mtime; ctime is ignored by ninja
+    src(_ALLOWLISTS).touch(exist_ok=True)
+    for bp in bps:
+      shutil.move(bak.joinpath(bp.relative_to(util.get_top_dir())), bp)
+      # touch to update mtime; ctime is ignored by ninja
+      bp.touch(exist_ok=True)
+    shutil.rmtree(bak)
 
   counts: Final[list[int]] = [1, 500, 1000, 5000, 10_000, 15_000]
   steps = [CujStep(verb=str(count),
                    apply_change=functools.partial(helper, count))
            for count in counts]
   steps.append(CujStep(verb='0', apply_change=revert))
-  return CujGroup(f'clone-{module}', steps)
+  mods = '-'.join([m for (_, m) in modules])
+  return CujGroup(f'clone-{mods}', steps)
 
 
 def main():
