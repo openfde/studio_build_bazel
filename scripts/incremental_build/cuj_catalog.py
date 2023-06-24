@@ -364,11 +364,52 @@ def get_cujgroups() -> list[CujGroup]:
   return [
       CujGroup('', [CujStep('clean', clean)]),
       CujGroup('', Warmup.steps),
-      clone.get_cuj_group(
-          src('packages/modules/adb/Android.bp'), 'adbd'),
-      clone.get_cuj_group(
-          src('packages/modules/NeuralNetworks/runtime/Android.bp'),
-          'libneuralnetworks'),
+      clone.get_cuj_group({
+          src('art/runtime/Android.bp'): (
+              "libart_mterp.arm64ng",
+              "libart_mterp.armng",
+              "libart_mterp.riscv64",
+              "libart_mterp.x86_64ng",
+              "libart_mterp.x86ng",
+              "statslog_art.cpp",
+              "statslog_art.h"),
+          src('bionic/libc/Android.bp'): (
+              "generate_app_zygote_blocklist",
+              "libc.arm64.map",
+              "libc.arm.map",
+              "libc.riscv64.map",
+              "libc.x86_64.map",
+              "libc.x86.map",
+              "libstdc++.arm64.map",
+              "libstdc++.arm.map",
+              "libstdc++.riscv64.map",
+              "libstdc++.x86_64.map",
+              "libstdc++.x86.map",
+              "syscalls-arm",
+              "syscalls-arm64",
+              "syscalls-riscv64",
+              "syscalls-x86",
+              "syscalls-x86_64",
+              'generated_android_ids'),
+          src('bionic/libdl/Android.bp'): (
+              "libdl.arm64.map",
+              "libdl.arm.map",
+              "libdl.riscv64.map",
+              "libdl.x86_64.map",
+              "libdl.x86.map")
+      }, 'genrules'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): ('adbd',)
+      }),
+      clone.get_cuj_group({
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            ('libneuralnetworks',)
+      }),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): ('adbd',),
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            ('libneuralnetworks',)
+      }),
 
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
