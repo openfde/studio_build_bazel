@@ -58,11 +58,11 @@ def modify_revert(file: Path, text: Optional[str] = None) -> CujGroup:
     raise RuntimeError(f'{file} does not exist')
 
   def add_line():
-    with open(file, mode="a") as f:
+    with open(file, mode='a') as f:
       f.write(text)
 
   def revert():
-    with open(file, mode="rb+") as f:
+    with open(file, mode='rb+') as f:
       # assume UTF-8
       f.seek(-len(text), io.SEEK_END)
       f.truncate()
@@ -95,7 +95,7 @@ def create_delete(file: Path, ws: InWorkspace,
           'TIP: `repo status` and revert changes!!!')
     file.parent.mkdir(parents=True, exist_ok=True)
     file.touch(exist_ok=False)
-    with open(file, mode="w") as f:
+    with open(file, mode='w') as f:
       f.write(text)
 
   def delete():
@@ -190,7 +190,7 @@ def _sequence(*vs: Verifier) -> Verifier:
 def content_verfiers(
     ws_build_file: Path, content: str) -> (Verifier, Verifier):
   def search() -> bool:
-    with open(ws_build_file, "r") as f:
+    with open(ws_build_file, 'r') as f:
       for line in f:
         if line == content:
           return True
@@ -361,14 +361,39 @@ def get_cujgroups() -> list[CujGroup]:
     if util.get_out_dir().exists():
       shutil.rmtree(util.get_out_dir())
 
+  cc_ = clone.type_in(
+      'cc_binary',
+      'cc_binary_host',
+      'cc_library',
+      'cc_library_static',
+      'cc_library_host_static',
+      'cc_test',
+      'cc_test_host', )
   return [
       CujGroup('', [CujStep('clean', clean)]),
       CujGroup('', Warmup.steps),
-      clone.get_cuj_group(
-          src('packages/modules/adb/Android.bp'), 'adbd'),
-      clone.get_cuj_group(
-          src('packages/modules/NeuralNetworks/runtime/Android.bp'),
-          'libneuralnetworks'),
+      clone.get_cuj_group({
+          src('art/runtime/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libc/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libdl/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libm/Android.bp'): clone.type_in('genrule'),
+      }, 'clone genrules'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): clone.name_in('adbd')
+      }, 'clone adbd'),
+      clone.get_cuj_group({
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            clone.name_in('libneuralnetworks')
+      }, 'clone libNN'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): clone.name_in('adbd'),
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            clone.name_in('libneuralnetworks')
+      }, 'clone adbd and libNN'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): cc_,
+          src('packages/modules/NueralNetworks/runtime/Android.bp'): cc_,
+      }, 'clone cc_'),
 
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
