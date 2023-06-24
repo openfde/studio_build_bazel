@@ -20,7 +20,6 @@ import os
 import re
 import sys
 import textwrap
-from datetime import date
 from pathlib import Path
 from typing import Optional
 
@@ -211,7 +210,7 @@ def get_user_input() -> UserInput:
 
     if not options.ignore_repo_diff and util.has_uncommitted_changes():
         error_message = (
-            "THERE ARE UNCOMMITTED CHANGES (TIP: repo status)."
+            "THERE ARE UNCOMMITTED CHANGES (TIP: repo status). "
             "Use --ignore-repo-diff to skip this check."
         )
         if not util.is_interactive_shell():

@@ -107,6 +107,7 @@ class BuildInfo:
     build_ninja_size: int
     build_result: BuildResult
     build_type: BuildType
+    cquery_out_size: int
     description: str
     product: str
     targets: tuple[str, ...]
