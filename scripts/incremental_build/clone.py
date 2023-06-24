@@ -15,11 +15,16 @@ import argparse
 import dataclasses
 import functools
 import logging
+import os
 import re
 import shutil
-import uuid
 from pathlib import Path
+from string import Template
+from typing import Callable
 from typing import Final
+from typing import NewType
+from typing import Optional
+from typing import TextIO
 
 import util
 from cuj import CujGroup
@@ -31,6 +36,10 @@ _ALLOWLISTS = 'build/soong/android/allowlists/allowlists.go'
 
 @dataclasses.dataclass
 class GoList:
+  """
+  For the lines representing some GO source file, the window `[begin, end)`
+  would be the source code that defines a Go `[]string`
+  """
   lines: list[str]
   begin: int = -1
   end: int = -1
@@ -72,90 +81,223 @@ def _allowlist(module: str, count: int):
     file.writelines(golist.lines)
 
 
-def _clone(androidbp: Path, module: str, count: int):
+ModuleType = NewType('ModuleType', str)
+ModuleName = NewType('ModuleName', str)
+
+Filter = Callable[[ModuleType, ModuleName], bool]
+
+
+def locate(src_lines: TextIO, f: Filter) -> dict[
+  ModuleType, list[tuple[ModuleName, str]]]:
+  """
+  For `src_lines` from an Android.bp file, find the `module` and return
+  a "template" text that allows the name to be modified.
+  """
+  # assume that the Android.bp file is properly formatted,
+  # specifically, for any module definition:
+  # 1. its first line matches `start_pattern` and
+  # 2. its last line matches a closing curly brace, i.e. '}'
+  # e.g. `cc_library {`
+  start_pattern = re.compile(r'^(?P<module_type>\w+)\s*\{\s*$')
+  # assume `name` only occurs as top-level property of a module
+  name_pattern = re.compile(r'\bname:\s*"(?P<module>[^"]+)"')
+
+  found = False
+  module_type: Optional[ModuleType] = None
+  module_name: Optional[ModuleName] = None
+
+  buffer = ''
+  result = dict[ModuleType, list[tuple[ModuleName, str]]]()
+
+  def in_module_def() -> bool:
+    return buffer != ''
+
+  for line in src_lines:
+    # escape `$`, the templating metacharacter
+    line = line.replace('$', '$$')
+    if not in_module_def():
+      m = start_pattern.match(line)
+      if m:
+        buffer = line.replace('$', '$$')
+        module_type = ModuleType(m.group('module_type'))
+      continue
+
+    if line.rstrip() == '}':
+      assert in_module_def()
+      # end of module definition
+      if found:
+        buffer += line
+        result[module_type] = result.get(module_type) or []
+        result[module_type].append((module_name, buffer))
+        found = False
+      # reset
+      buffer = ''
+      module_name = None
+      module_type = None
+      continue
+    elif not found:
+      m = name_pattern.search(line)
+      if m:
+        module_name = ModuleName(m.group('module'))
+        found = f(module_type, module_name)
+        if found:
+          line = f'{line[: m.end("module")]}-$n{line[m.end("module"):]}'
+
+    buffer += line
+  return result
+
+
+def negate(fltr: Filter) -> Filter:
+  def f(t: ModuleType, n: ModuleName) -> bool:
+    return not fltr(t, n)
+
+  return f
+
+
+def conjunction(f1: Filter, f2: Filter) -> Filter:
+  def f(t: ModuleType, n: ModuleName) -> bool:
+    return f1(t, n) and f2(t, n)
+
+  return f
+
+
+def type_in(*module_types: str) -> Filter:
+  def f(t: ModuleType, _: ModuleName) -> bool:
+    return t in module_types
+
+  return f
+
+
+def name_in(*module_names: str) -> Filter:
+  def f(_: ModuleType, n: ModuleName) -> bool:
+    return n in module_names
+
+  return f
+
+
+def cloner(src_lines: TextIO, f: Filter) -> dict[ModuleName, Template]:
   """
   In the given Android.bp file, find the `module` and make `count` copies
   which are identical except for their names that are '{module}-{i}'
   for i=1 to `count`
+  Some operations here could be better handled with `bpmodify`.
   """
-  name_pattern = re.compile(
-      r'^(?P<prefix>\s*name:\s*"){mod}(?P<suffix>",?)$'.format(mod=module))
-  # we'll assume that the Android.bp file is properly formatted,
-  # specifically, for any module definition:
-  # 1. its first line matches `start_pattern` and
-  # 2. its last line matches a closing curly brace, i.e. '}'
-  start_pattern = re.compile(
-      r'^(?P<module_type>\w+)\s*\{\s*$')  # e.g. `cc_library {`
-  nameline: int = -1
-  with open(androidbp, 'r+') as f:
-    buffer: list[str] = []
-    for line in f:
-      if start_pattern.match(line):
-        buffer = [line]
-      elif line.rstrip() == '}':
-        if nameline != -1:
-          buffer.append('}')
-          break
-        else:
-          buffer.clear()
-      else:
-        if nameline == -1:
-          found = name_pattern.match(line) is not None
-          if not found:
-            buffer.clear()
-          else:
-            nameline = len(buffer)
-        if len(buffer):
-          # buffer would be empty if a module definition has not started
-          # or the module definition didn't name-match
-          buffer.append(line)
+  # assume `out` only occurs as top-level property of a module
+  # assume `out` is always a singleton array
+  out_pattern = re.compile(r'[\n\r]\s+out:\s*\[[\n\r]*\s*"[^"]+(?=")',
+                           re.MULTILINE)
 
-    if nameline == -1:
-      raise RuntimeError(f'Couldn\'t find {module} in {androidbp}')
+  matches = locate(src_lines, f)
+  result = {}
+  for module_type, ts in matches.items():
+    for name, t in ts:
+      if module_type == 'genrule':
+        m = out_pattern.search(t)
+        t = f'{t[: m.end()]}-$n{t[m.end():]}'
+      result[name] = Template(t)
 
-    f.seek(0, 2)  # go to the end of the file
-    for i in range(1, count + 1):
-      for j, line in enumerate(buffer):
-        if j == nameline:
-          line = re.sub(name_pattern, f'\\g<prefix>{module}-{i}\\g<suffix>',
-                        line)
-        f.write(line)
-      f.write('\n')
+  return result
 
 
-def clone_and_bazel_enable(androidbp: Path, module: str, count: int):
-  _allowlist(module, count)
-  _clone(androidbp, module, count)
+def clone_and_bazel_enable(bp: Path, fltr: Filter, count: int) -> int:
+  """
+  In the given `bp` file select modules according to `fltr` then make `count`
+  clones of each module.
+  :param bp: the Android.bp file
+  :param fltr: the selection criteria for modules
+  :param count: the number of clones to make
+  :return: the number of source modules selected
+  """
+  with open(bp, 'r+') as f:
+    ts = cloner(f, fltr)
+    if len(ts) == 0:
+      logging.error(f'Couldn\'t find any matches in {bp}')
+    f.seek(0, 2)  # go to end of file
+    for name, t in ts.items():
+      _allowlist(name, count)
+      for i in range(count):
+        f.write(t.substitute(n=i + 1))
+    return len(ts)
 
 
-def get_cuj_group(androidbp: Path, module: str) -> CujGroup:
-  marker = uuid.uuid4()
-  androidbp_bak: Final[Path] = util.get_out_dir().joinpath(
-      f'android.bp.{marker}')
-  allowlist_bak: Final[Path] = util.get_out_dir().joinpath(
-      f'allowlists.go.{marker}')
+def get_cuj_group(
+    bps: dict[Path, Filter],
+    group_name: str
+) -> CujGroup:
+  bak = util.get_out_dir().joinpath('clone-cuj-backup')
+  backedup = False
+  original_bp_sizes: dict[Path, int]
+
+  def bz_counterpart(bp: Path) -> Path:
+    return util.get_out_dir().joinpath('soong').joinpath('bp2build') \
+      .joinpath(bp.relative_to(util.get_top_dir())).with_name('BUILD.bazel')
 
   def helper(count: int):
-    if not androidbp_bak.exists():
-      assert not allowlist_bak.exists()
+    nonlocal backedup
+    nonlocal original_bp_sizes
+    if not backedup:
+      if bak.exists():
+        raise RuntimeError(f'{bak} already exists, did you kill a previous '
+                           f'cuj run? Delete {bak} and revert changes to '
+                           f'allowlists.go and Android.bp files')
+      backedup = True
       # if first cuj_step then back up files to restore later
-      shutil.copy(androidbp, androidbp_bak)
-      shutil.copy(src(_ALLOWLISTS), allowlist_bak)
+      for bp in bps.keys():
+        bpbak = bak.joinpath(bp.relative_to(util.get_top_dir()))
+        os.makedirs(os.path.dirname(bpbak))
+        shutil.copy(bp, bpbak)
+      original_bp_sizes = {bp: os.stat(bp).st_size for bp in bps.keys()}
+      shutil.copy(src(_ALLOWLISTS), bak.joinpath('allowlists.go'))
     else:
-      shutil.copy(androidbp_bak, androidbp)
-      shutil.copy(allowlist_bak, src(_ALLOWLISTS))
-    clone_and_bazel_enable(androidbp, module, count)
+      shutil.copy(bak.joinpath('allowlists.go'), src(_ALLOWLISTS))
+      for bp in bps.keys():
+        shutil.copy(bak.joinpath(bp.relative_to(util.get_top_dir())), bp)
+
+    output = ['Module cloning by Android.bp']
+    for bp, f in bps.items():
+      module_count = clone_and_bazel_enable(bp, f, count)
+      output += [
+          f'{module_count:3,} X {count:4,} = {module_count * count:5,} clones '
+          f'{bp.relative_to(util.get_top_dir())}']
+    logging.info('\n'.join(output))
 
   def revert():
-    shutil.move(androidbp_bak, androidbp)
-    shutil.move(allowlist_bak, src(_ALLOWLISTS))
+    shutil.move(bak.joinpath('allowlists.go'), src(_ALLOWLISTS))
+    # touch to update mtime; ctime is ignored by ninja
+    src(_ALLOWLISTS).touch(exist_ok=True)
+    for bp in bps.keys():
+      shutil.move(bak.joinpath(bp.relative_to(util.get_top_dir())), bp)
+      # touch to update mtime; ctime is ignored by ninja
+      bp.touch(exist_ok=True)
+    shutil.rmtree(bak)
+    nonlocal backedup
+    backedup = False
 
-  counts: Final[list[int]] = [1, 500, 1000, 5000, 10_000, 15_000]
-  steps = [CujStep(verb=str(count),
-                   apply_change=functools.partial(helper, count))
-           for count in counts]
-  steps.append(CujStep(verb='0', apply_change=revert))
-  return CujGroup(f'clone-{module}', steps)
+  def display_sizes():
+    output = ['Affected Android.bp size changes']
+    for bp, f in bps.items():
+      new_bp = os.stat(bp).st_size
+      old_bp = original_bp_sizes[bp]
+      bp_delta = new_bp - old_bp
+      bz = bz_counterpart(bp)
+      output += [
+          f'{old_bp:10,} + {bp_delta:8,} => {new_bp:10,} bytes '
+          f'{bp.relative_to(util.get_top_dir())}',
+          f'{os.stat(bz).st_size:10,} bytes '
+          f'$OUTDIR/{bz.relative_to(util.get_out_dir())}']
+    logging.info('\n'.join(output))
+
+  counts: Final[list[int]] = [1, 500, 1000, 1500, 2000]
+  steps = [CujStep(
+      verb=str(count),
+      apply_change=functools.partial(helper, count),
+      verify=display_sizes)
+      for count in counts]
+  steps.append(CujStep(
+      verb='revert',
+      apply_change=revert,
+      verify=display_sizes))
+  return CujGroup(group_name, steps)
 
 
 def main():
