@@ -203,7 +203,7 @@ def _run_cuj(
         try:
             cujstep.verify()
         except Exception as e:
-            logging.error(e)
+            logging.exception(e)
             build_info.build_result = BuildResult.TEST_FAILURE
     build_info.cquery_out_size = get_cquery_size()
     if get_cquery_ts() > cquery_ts:

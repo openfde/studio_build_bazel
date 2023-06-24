@@ -13,17 +13,16 @@
 # limitations under the License.
 
 import functools
-import io
 import logging
 import shutil
-import tempfile
 import textwrap
 import uuid
 from pathlib import Path
 from typing import Final
-from typing import Optional
 
 import clone
+import finder
+import cuj
 import finder
 import ui
 import util
@@ -32,7 +31,6 @@ from cuj import CujStep
 from cuj import InWorkspace
 from cuj import Verifier
 from cuj import de_src
-from cuj import skip_for
 from cuj import src
 from util import BuildType
 
@@ -45,122 +43,9 @@ would like the metrics to be collated in the metrics.csv file, use
 Warmup: Final[CujGroup] = CujGroup("WARMUP", [CujStep("no change", lambda: None)])
 
 
-def modify_revert(file: Path, text: Optional[str] = None) -> CujGroup:
-    """
-    :param file: the file to be modified and reverted
-    :param text: the text to be appended to the file to modify it
-    :return: A pair of CujSteps, where the first modifies the file and the
-    second reverts the modification
-    """
-    if text is None:
-        text = f"//BOGUS {uuid.uuid4()}\n"
-    if not file.exists():
-        raise RuntimeError(f"{file} does not exist")
-
-    def add_line():
-        with open(file, mode="a") as f:
-            f.write(text)
-
-    def revert():
-        with open(file, mode="rb+") as f:
-            # assume UTF-8
-            f.seek(-len(text), io.SEEK_END)
-            f.truncate()
-
-    return CujGroup(
-        de_src(file), [CujStep("modify", add_line), CujStep("revert", revert)]
-    )
-
-
-def create_delete(file: Path, ws: InWorkspace, text: Optional[str] = None) -> CujGroup:
-    """
-    :param file: the file to be created and deleted
-    :param ws: the expectation for the counterpart file in symlink
-    forest (aka the synthetic bazel workspace) when its created
-    :param text: the content of the file
-    :return: A pair of CujSteps, where the fist creates the file and the
-    second deletes it
-    """
-    if text is None:
-        text = f"//Test File: safe to delete {uuid.uuid4()}\n"
-    missing_dirs = [f for f in file.parents if not f.exists()]
-    shallowest_missing_dir = missing_dirs[-1] if len(missing_dirs) else None
-
-    def create():
-        if file.exists():
-            raise RuntimeError(
-                f"File {file} already exists. Interrupted an earlier run?\n"
-                "TIP: `repo status` and revert changes!!!"
-            )
-        file.parent.mkdir(parents=True, exist_ok=True)
-        file.touch(exist_ok=False)
-        with open(file, mode="w") as f:
-            f.write(text)
-
-    def delete():
-        if shallowest_missing_dir:
-            shutil.rmtree(shallowest_missing_dir)
-        else:
-            file.unlink(missing_ok=False)
-
-    return CujGroup(
-        de_src(file),
-        [
-            CujStep("create", create, ws.verifier(file)),
-            CujStep("delete", delete, InWorkspace.OMISSION.verifier(file)),
-        ],
-    )
-
-
-def create_delete_bp(bp_file: Path) -> CujGroup:
-    """
-    This is basically the same as "create_delete" but with canned content for
-    an Android.bp file.
-    """
-    return create_delete(
-        bp_file,
-        InWorkspace.SYMLINK,
-        'filegroup { name: "test-bogus-filegroup", srcs: ["**/*.md"] }',
-    )
-
-
-def delete_restore(original: Path, ws: InWorkspace) -> CujGroup:
-    """
-    :param original: The file to be deleted then restored
-    :param ws: When restored, expectation for the file's counterpart in the
-    symlink forest (aka synthetic bazel workspace)
-    :return: A pair of CujSteps, where the first deletes a file and the second
-    restores it
-    """
-    tempdir = Path(tempfile.gettempdir())
-    if tempdir.is_relative_to(util.get_top_dir()):
-        raise SystemExit(f"Temp dir {tempdir} is under source tree")
-    if tempdir.is_relative_to(util.get_out_dir()):
-        raise SystemExit(
-            f"Temp dir {tempdir} is under " f"OUT dir {util.get_out_dir()}"
-        )
-    copied = tempdir.joinpath(f"{original.name}-{uuid.uuid4()}.bak")
-
-    def move_to_tempdir_to_mimic_deletion():
-        logging.warning("MOVING %s TO %s", de_src(original), copied)
-        original.rename(copied)
-
-    return CujGroup(
-        de_src(original),
-        [
-            CujStep(
-                "delete",
-                move_to_tempdir_to_mimic_deletion,
-                InWorkspace.OMISSION.verifier(original),
-            ),
-            CujStep("restore", lambda: copied.rename(original), ws.verifier(original)),
-        ],
-    )
-
-
 def replace_link_with_dir(p: Path):
     """Create a file, replace it with a non-empty directory, delete it"""
-    cd = create_delete(p, InWorkspace.SYMLINK)
+    cd = cuj.create_delete(p, InWorkspace.SYMLINK)
     create_file: CujStep
     delete_file: CujStep
     create_file, delete_file, *tail = cd.steps
@@ -170,7 +55,7 @@ def replace_link_with_dir(p: Path):
     # will be a directory in the workspace
     create_dir: CujStep
     delete_dir: CujStep
-    create_dir, delete_dir, *tail = create_delete_bp(p.joinpath("Android.bp")).steps
+    create_dir, delete_dir, *tail = cuj.create_delete_bp(p.joinpath("Android.bp")).steps
     assert len(tail) == 0
 
     def replace_it():
@@ -189,15 +74,7 @@ def replace_link_with_dir(p: Path):
     )
 
 
-def _sequence(*vs: Verifier) -> Verifier:
-    def f():
-        for v in vs:
-            v()
-
-    return f
-
-
-def content_verfiers(ws_build_file: Path, content: str) -> (Verifier, Verifier):
+def content_verfiers(ws_build_file: Path, content: str) -> tuple[Verifier, Verifier]:
     def search() -> bool:
         with open(ws_build_file, "r") as f:
             for line in f:
@@ -205,7 +82,7 @@ def content_verfiers(ws_build_file: Path, content: str) -> (Verifier, Verifier):
                     return True
         return False
 
-    @skip_for(BuildType.SOONG_ONLY)
+    @cuj.skip_for(BuildType.SOONG_ONLY)
     def contains():
         if not search():
             raise AssertionError(
@@ -213,7 +90,7 @@ def content_verfiers(ws_build_file: Path, content: str) -> (Verifier, Verifier):
             )
         logging.info(f"VERIFIED {de_src(ws_build_file)} contains {content}")
 
-    @skip_for(BuildType.SOONG_ONLY)
+    @cuj.skip_for(BuildType.SOONG_ONLY)
     def does_not_contain():
         if search():
             raise AssertionError(
@@ -226,7 +103,7 @@ def content_verfiers(ws_build_file: Path, content: str) -> (Verifier, Verifier):
 
 def modify_revert_kept_build_file(build_file: Path) -> CujGroup:
     content = f"//BOGUS {uuid.uuid4()}\n"
-    step1, step2, *tail = modify_revert(build_file, content).steps
+    step1, step2, *tail = cuj.modify_revert(build_file, content).steps
     assert len(tail) == 0
     ws_build_file = InWorkspace.ws_counterpart(build_file).with_name("BUILD.bazel")
     merge_prover, merge_disprover = content_verfiers(ws_build_file, content)
@@ -234,10 +111,12 @@ def modify_revert_kept_build_file(build_file: Path) -> CujGroup:
         de_src(build_file),
         [
             CujStep(
-                step1.verb, step1.apply_change, _sequence(step1.verify, merge_prover)
+                step1.verb, step1.apply_change, cuj.sequence(step1.verify, merge_prover)
             ),
             CujStep(
-                step2.verb, step2.apply_change, _sequence(step2.verify, merge_disprover)
+                step2.verb,
+                step2.apply_change,
+                cuj.sequence(step2.verify, merge_disprover),
             ),
         ],
     )
@@ -257,16 +136,18 @@ def create_delete_kept_build_file(build_file: Path) -> CujGroup:
 
     step1: CujStep
     step2: CujStep
-    step1, step2, *tail = create_delete(build_file, ws, content).steps
+    step1, step2, *tail = cuj.create_delete(build_file, ws, content).steps
     assert len(tail) == 0
     return CujGroup(
         de_src(build_file),
         [
             CujStep(
-                step1.verb, step1.apply_change, _sequence(step1.verify, merge_prover)
+                step1.verb, step1.apply_change, cuj.sequence(step1.verify, merge_prover)
             ),
             CujStep(
-                step2.verb, step2.apply_change, _sequence(step2.verify, merge_disprover)
+                step2.verb,
+                step2.apply_change,
+                cuj.sequence(step2.verify, merge_disprover),
             ),
         ],
     )
@@ -277,17 +158,23 @@ def create_delete_unkept_build_file(build_file) -> CujGroup:
     ws_build_file = InWorkspace.ws_counterpart(build_file).with_name("BUILD.bazel")
     step1: CujStep
     step2: CujStep
-    step1, step2, *tail = create_delete(build_file, InWorkspace.SYMLINK, content).steps
+    step1, step2, *tail = cuj.create_delete(
+        build_file, InWorkspace.SYMLINK, content
+    ).steps
     assert len(tail) == 0
     _, merge_disprover = content_verfiers(ws_build_file, content)
     return CujGroup(
         de_src(build_file),
         [
             CujStep(
-                step1.verb, step1.apply_change, _sequence(step1.verify, merge_disprover)
+                step1.verb,
+                step1.apply_change,
+                cuj.sequence(step1.verify, merge_disprover),
             ),
             CujStep(
-                step2.verb, step2.apply_change, _sequence(step2.verify, merge_disprover)
+                step2.verb,
+                step2.apply_change,
+                cuj.sequence(step2.verify, merge_disprover),
             ),
         ],
     )
@@ -312,7 +199,7 @@ def _kept_build_cujs() -> list[CujGroup]:
 
     return [
         *[create_delete_kept_build_file(build_file) for build_file in examples],
-        create_delete(pkg.joinpath("BUILD/kept-dir"), InWorkspace.SYMLINK),
+        cuj.create_delete(pkg.joinpath("BUILD/kept-dir"), InWorkspace.SYMLINK),
         modify_revert_kept_build_file(finder.any_file_under(kept, "BUILD")),
     ]
 
@@ -330,13 +217,13 @@ def _unkept_build_cujs() -> list[CujGroup]:
             ]
         ],
         *[
-            create_delete(build_file, InWorkspace.OMISSION)
+            cuj.create_delete(build_file, InWorkspace.OMISSION)
             for build_file in [
                 unkept.joinpath("bogus-unkept/BUILD"),
                 unkept.joinpath("bogus-unkept/BUILD.bazel"),
             ]
         ],
-        create_delete(pkg.joinpath("BUILD/unkept-dir"), InWorkspace.SYMLINK),
+        cuj.create_delete(pkg.joinpath("BUILD/unkept-dir"), InWorkspace.SYMLINK),
     ]
 
 
@@ -363,25 +250,25 @@ def get_cujgroups() -> list[CujGroup]:
     )
 
     android_bp_cujs = [
-        modify_revert(src("Android.bp")),
+        cuj.modify_revert(src("Android.bp")),
         *[
-            create_delete_bp(d.joinpath("Android.bp"))
+            cuj.create_delete_bp(d.joinpath("Android.bp"))
             for d in [ancestor, pkg_free, leaf_pkg_free]
         ],
     ]
     mixed_build_launch_cujs = [
-        modify_revert(src("bionic/libc/tzcode/asctime.c")),
-        modify_revert(src("bionic/libc/stdio/stdio.cpp")),
-        modify_revert(src("packages/modules/adb/daemon/main.cpp")),
-        modify_revert(src("frameworks/base/core/java/android/view/View.java")),
+        cuj.modify_revert(src("bionic/libc/tzcode/asctime.c")),
+        cuj.modify_revert(src("bionic/libc/stdio/stdio.cpp")),
+        cuj.modify_revert(src("packages/modules/adb/daemon/main.cpp")),
+        cuj.modify_revert(src("frameworks/base/core/java/android/view/View.java")),
     ]
     unreferenced_file_cujs = [
         *[
-            create_delete(d.joinpath("unreferenced.txt"), InWorkspace.SYMLINK)
+            cuj.create_delete(d.joinpath("unreferenced.txt"), InWorkspace.SYMLINK)
             for d in [ancestor, pkg]
         ],
         *[
-            create_delete(d.joinpath("unreferenced.txt"), InWorkspace.UNDER_SYMLINK)
+            cuj.create_delete(d.joinpath("unreferenced.txt"), InWorkspace.UNDER_SYMLINK)
             for d in [pkg_free, leaf_pkg_free]
         ],
     ]
@@ -394,18 +281,57 @@ def get_cujgroups() -> list[CujGroup]:
         if util.get_out_dir().exists():
             shutil.rmtree(util.get_out_dir())
 
+    cc_ = clone.conjunction(
+        clone.type_in(
+            "cc_binary",
+            "cc_binary_host",
+            "cc_library",
+            "cc_library_static",
+            "cc_library_host_static",
+            "cc_library_shared",
+            "cc_test",
+            "cc_test_host",
+        ),
+        clone.negate(clone.name_in("libfastdeploy_host")),
+    )
+    genrule = clone.type_in("genrule")
+    libNN = clone.conjunction(
+        clone.name_in("libneuralnetworks"), clone.type_in("cc_library_shared")
+    )
     return [
         CujGroup("", [CujStep("clean", clean)]),
         CujGroup("", Warmup.steps),
-        clone.get_cuj_group(src("packages/modules/adb/Android.bp"), "adbd"),
         clone.get_cuj_group(
-            src("packages/modules/NeuralNetworks/runtime/Android.bp"),
-            "libneuralnetworks",
+            {src("art"): genrule, src("bionic"): genrule, src("libcore"): genrule},
+            "X genrules",
         ),
-        create_delete(src("bionic/libc/tzcode/globbed.c"), InWorkspace.UNDER_SYMLINK),
+        clone.get_cuj_group(
+            {src("packages/modules/adb/Android.bp"): clone.name_in("adbd")}, "X adbd"
+        ),
+        clone.get_cuj_group(
+            {src("packages/modules/NeuralNetworks/runtime/Android.bp"): libNN},
+            "X libNN",
+        ),
+        clone.get_cuj_group(
+            {
+                src("packages/modules/adb/Android.bp"): clone.name_in("adbd"),
+                src("packages/modules/NeuralNetworks/runtime/Android.bp"): libNN,
+            },
+            "X adbd&libNN",
+        ),
+        clone.get_cuj_group(
+            {
+                src("packages/modules"): cc_,
+                src("frameworks/av/media/module/codecs"): cc_,
+            },
+            "X cc_",
+        ),
+        cuj.create_delete(
+            src("bionic/libc/tzcode/globbed.c"), InWorkspace.UNDER_SYMLINK
+        ),
         # TODO (usta): find targets that should be affected
         *[
-            delete_restore(f, InWorkspace.SYMLINK)
+            cuj.delete_restore(f, InWorkspace.SYMLINK)
             for f in [
                 finder.any_file("version_script.txt"),
                 finder.any_file("AndroidManifest.xml"),
