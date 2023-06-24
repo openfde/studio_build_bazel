@@ -25,7 +25,7 @@ if [[ ! -f ${OUT_DIR}/soong/workspace/WORKSPACE ]]; then
     --all-modules \
     --dir="$(pwd)" \
     --skip-soong-tests \
-    bp2build
+    bp2build > /dev/null
 fi
 
 # to debug use `--run_under /usr/lib/python3.10/pdb.py`
