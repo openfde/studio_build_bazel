@@ -20,7 +20,6 @@ import os
 import re
 import sys
 import textwrap
-from datetime import date
 from pathlib import Path
 from typing import Optional
 
