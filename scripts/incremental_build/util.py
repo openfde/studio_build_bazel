@@ -16,7 +16,6 @@ import dataclasses
 import datetime
 import enum
 import functools
-import glob
 import json
 import logging
 import os
@@ -28,6 +27,7 @@ from pathlib import Path
 from typing import Callable
 from typing import Final
 from typing import Generator
+from typing import TypeVar
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
 # metrics.csv is written to but not read by this tool.
@@ -63,7 +63,7 @@ class BuildResult(enum.Enum):
 class BuildType(enum.Enum):
   # see https://docs.python.org/3/library/enum.html#enum.Enum._ignore_
   _ignore_ = '_soong_cmd'
-  # _sooong_cmd_ will not be listed as an enum constant because of `_ignore_`
+  # _soong_cmd_ will not be listed as an enum constant because of `_ignore_`
   _soong_cmd = ['build/soong/soong_ui.bash',
                 '--make-mode',
                 '--skip-soong-tests']
@@ -124,8 +124,8 @@ def get_csv_columns_cmd(d: Path) -> str:
   :param d: the log directory
   :return: a quick shell command to view columns in metrics.csv
   """
-  csv_file = d.joinpath(METRICS_TABLE)
-  return f'head -n 1 "{csv_file.absolute()}" | sed "s/,/\\n/g" | less -N'
+  csv_file = d.joinpath(METRICS_TABLE).resolve()
+  return f'head -n 1 "{csv_file}" | sed "s/,/\\n/g" | less -N'
 
 
 def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
@@ -172,12 +172,12 @@ def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
 
 
 @functools.cache
-def get_top_dir(d: Path = Path('.').absolute()) -> Path:
+def get_top_dir(d: Path = Path('.').resolve()) -> Path:
   """Get the path to the root of the Android source tree"""
   top_dir = os.environ.get('ANDROID_BUILD_TOP')
   if top_dir:
     logging.info('ANDROID BUILD TOP = %s', d)
-    return Path(top_dir)
+    return Path(top_dir).resolve()
   logging.debug('Checking if Android source tree root is %s', d)
   if d.parent == d:
     sys.exit('Unable to find ROOT source directory, specifically,'
@@ -192,7 +192,7 @@ def get_top_dir(d: Path = Path('.').absolute()) -> Path:
 @functools.cache
 def get_out_dir() -> Path:
   out_dir = os.environ.get('OUT_DIR')
-  return Path(out_dir) if out_dir else get_top_dir().joinpath('out')
+  return Path(out_dir).resolve() if out_dir else get_top_dir().joinpath('out')
 
 
 @functools.cache
@@ -219,6 +219,7 @@ def _next_path_helper(basename: str) -> str:
 
 def next_path(path: Path) -> Generator[Path, None, None]:
   """
+  Generator for indexed paths
   :returns a new Path with an increasing number suffix to the name
   e.g. _to_file('a.txt') = a-5.txt (if a-4.txt already exists)
   """
@@ -242,82 +243,6 @@ def has_uncommitted_changes() -> bool:
       logging.error(diff.stderr)
       return True
   return False
-
-
-def is_git_repo(p: Path) -> bool:
-  """checks if p is in a directory that's under git version control"""
-  git = subprocess.run(args=f'git remote'.split(), cwd=p,
-                       stdout=subprocess.DEVNULL,
-                       stderr=subprocess.DEVNULL)
-  return git.returncode == 0
-
-
-def any_file(pattern: str) -> Path:
-  return any_file_under(get_top_dir(), pattern)
-
-
-def any_file_under(root: Path, pattern: str) -> Path:
-  if pattern.startswith('!'):
-    raise RuntimeError(f'provide a filename instead of {pattern}')
-  d, files = any_match_under(get_top_dir() if root is None else root, pattern)
-  files = [d.joinpath(f) for f in files]
-  try:
-    file = next(f for f in files if f.is_file())
-    return file
-  except StopIteration:
-    raise RuntimeError(f'no file matched {pattern}')
-
-
-def any_dir_under(root: Path, *patterns: str) -> Path:
-  d, _ = any_match_under(root, *patterns)
-  return d
-
-
-def any_match(*patterns: str) -> (Path, list[str]):
-  return any_match_under(get_top_dir(), *patterns)
-
-
-@functools.cache
-def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
-  """
-  :param patterns glob pattern to match or unmatch if starting with "!"
-  :param root the first directory to start searching from
-  :returns the dir and sub-paths matching the pattern
-  """
-  bfs: list[Path] = [root]
-  while len(bfs) > 0:
-    first = bfs.pop(0)
-    if is_git_repo(first):
-      matches: list[str] = []
-      for pattern in patterns:
-        negate = pattern.startswith('!')
-        if negate:
-          pattern = pattern.removeprefix('!')
-        try:
-          found_match = next(
-              glob.iglob(pattern, root_dir=first, recursive=True))
-        except StopIteration:
-          found_match = None
-        if negate and found_match is not None:
-          break
-        if not negate:
-          if found_match is None:
-            break
-          else:
-            matches.append(found_match)
-      else:
-        return Path(first), matches
-
-    def should_visit(c: os.DirEntry) -> bool:
-      return c.is_dir() and not (c.is_symlink() or
-                                 '.' in c.name or
-                                 'test' in c.name or
-                                 Path(c.path) == get_out_dir())
-
-    children = [Path(c.path) for c in os.scandir(first) if should_visit(c)]
-    children.sort()
-    bfs.extend(children)
-  raise RuntimeError(f'No suitable directory for {patterns}')
 
 
 def hhmmss(t: datetime.timedelta, decimal_precision: bool = False) -> str:
@@ -352,9 +277,11 @@ def period_to_seconds(s: str) -> float:
       return acc
 
 
-def groupby(xs: list[dict], key: Callable[[dict], str]) -> dict[
-  str, list[dict]]:
-  grouped = {}
+R = TypeVar('R')
+
+
+def groupby(xs: list[R], key: Callable[[R], str]) -> dict[str, list[R]]:
+  grouped: dict[str, list[R]] = {}
   for x in xs:
     grouped.setdefault(key(x), []).append(x)
   return grouped
