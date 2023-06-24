@@ -24,6 +24,7 @@ from typing import Final
 from typing import Optional
 
 import clone
+import finder
 import ui
 import util
 from cuj import CujGroup
@@ -58,11 +59,11 @@ def modify_revert(file: Path, text: Optional[str] = None) -> CujGroup:
     raise RuntimeError(f'{file} does not exist')
 
   def add_line():
-    with open(file, mode="a") as f:
+    with open(file, mode='a') as f:
       f.write(text)
 
   def revert():
-    with open(file, mode="rb+") as f:
+    with open(file, mode='rb+') as f:
       # assume UTF-8
       f.seek(-len(text), io.SEEK_END)
       f.truncate()
@@ -95,7 +96,7 @@ def create_delete(file: Path, ws: InWorkspace,
           'TIP: `repo status` and revert changes!!!')
     file.parent.mkdir(parents=True, exist_ok=True)
     file.touch(exist_ok=False)
-    with open(file, mode="w") as f:
+    with open(file, mode='w') as f:
       f.write(text)
 
   def delete():
@@ -190,7 +191,7 @@ def _sequence(*vs: Verifier) -> Verifier:
 def content_verfiers(
     ws_build_file: Path, content: str) -> (Verifier, Verifier):
   def search() -> bool:
-    with open(ws_build_file, "r") as f:
+    with open(ws_build_file, 'r') as f:
       for line in f:
         if line == content:
           return True
@@ -291,20 +292,20 @@ PKG_FREE = ['!**/Android.bp', '!**/BUILD', '!**/BUILD.bazel']
 def _kept_build_cujs() -> list[CujGroup]:
   # Bp2BuildKeepExistingBuildFile(build/bazel) is True(recursive)
   kept = src('build/bazel')
-  pkg = util.any_dir_under(kept, *PKG)
+  pkg = finder.any_dir_under(kept, *PKG)
   examples = [pkg.joinpath('BUILD'),
               pkg.joinpath('BUILD.bazel')]
 
   return [
       *[create_delete_kept_build_file(build_file) for build_file in examples],
       create_delete(pkg.joinpath('BUILD/kept-dir'), InWorkspace.SYMLINK),
-      modify_revert_kept_build_file(util.any_file_under(kept, 'BUILD'))]
+      modify_revert_kept_build_file(finder.any_file_under(kept, 'BUILD'))]
 
 
 def _unkept_build_cujs() -> list[CujGroup]:
   # Bp2BuildKeepExistingBuildFile(bionic) is False(recursive)
   unkept = src('bionic')
-  pkg = util.any_dir_under(unkept, *PKG)
+  pkg = finder.any_dir_under(unkept, *PKG)
   return [
       *[create_delete_unkept_build_file(build_file) for build_file in [
           pkg.joinpath('BUILD'),
@@ -323,11 +324,11 @@ def get_cujgroups() -> list[CujGroup]:
   # we are choosing "package" directories that have Android.bp but
   # not BUILD nor BUILD.bazel because
   # we can't tell if ShouldKeepExistingBuildFile would be True or not
-  pkg, p_why = util.any_match(NON_LEAF, *PKG)
-  pkg_free, f_why = util.any_match(NON_LEAF, *PKG_FREE)
-  leaf_pkg_free, _ = util.any_match(LEAF, *PKG_FREE)
-  ancestor, a_why = util.any_match('!Android.bp', '!BUILD', '!BUILD.bazel',
-                                   '**/Android.bp')
+  pkg, p_why = finder.any_match(NON_LEAF, *PKG)
+  pkg_free, f_why = finder.any_match(NON_LEAF, *PKG_FREE)
+  leaf_pkg_free, _ = finder.any_match(LEAF, *PKG_FREE)
+  ancestor, a_why = finder.any_match('!Android.bp', '!BUILD', '!BUILD.bazel',
+                                     '**/Android.bp')
   logging.info(textwrap.dedent(f'''Choosing:
             package: {de_src(pkg)} has {p_why}
    package ancestor: {de_src(ancestor)} has {a_why} but no direct Android.bp
@@ -361,22 +362,49 @@ def get_cujgroups() -> list[CujGroup]:
     if util.get_out_dir().exists():
       shutil.rmtree(util.get_out_dir())
 
+  cc_ = clone.conjunction(
+      clone.type_in(
+          'cc_binary',
+          'cc_binary_host',
+          'cc_library',
+          'cc_library_static',
+          'cc_library_host_static',
+          'cc_test',
+          'cc_test_host', ),
+      clone.negate(clone.name_in('libfastdeploy_host')))
   return [
       CujGroup('', [CujStep('clean', clean)]),
       CujGroup('', Warmup.steps),
-      clone.get_cuj_group(
-          src('packages/modules/adb/Android.bp'), 'adbd'),
-      clone.get_cuj_group(
-          src('packages/modules/NeuralNetworks/runtime/Android.bp'),
-          'libneuralnetworks'),
+      clone.get_cuj_group({
+          src('art/runtime/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libc/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libdl/Android.bp'): clone.type_in('genrule'),
+          src('bionic/libm/Android.bp'): clone.type_in('genrule'),
+      }, 'clone genrules'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): clone.name_in('adbd')
+      }, 'clone adbd'),
+      clone.get_cuj_group({
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            clone.name_in('libneuralnetworks')
+      }, 'clone libNN'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): clone.name_in('adbd'),
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'):
+            clone.name_in('libneuralnetworks')
+      }, 'clone adbd and libNN'),
+      clone.get_cuj_group({
+          src('packages/modules/adb/Android.bp'): cc_,
+          src('packages/modules/NeuralNetworks/runtime/Android.bp'): cc_,
+      }, 'clone cc_'),
 
       create_delete(src('bionic/libc/tzcode/globbed.c'),
                     InWorkspace.UNDER_SYMLINK),
 
       # TODO (usta): find targets that should be affected
       *[delete_restore(f, InWorkspace.SYMLINK) for f in [
-          util.any_file('version_script.txt'),
-          util.any_file('AndroidManifest.xml')]],
+          finder.any_file('version_script.txt'),
+          finder.any_file('AndroidManifest.xml')]],
 
       *unreferenced_file_cujs,
       *mixed_build_launch_cujs,
