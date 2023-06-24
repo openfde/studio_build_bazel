@@ -75,10 +75,10 @@ class InWorkspace(enum.Enum):
     return f
 
 
-def skip_for(build_type: util.BuildType):
+def skip_for(*build_types: util.BuildType):
   def decorator(func: Callable[[], any]) -> Callable[[], any]:
     def wrapper():
-      if util.CURRENT_BUILD_TYPE != build_type:
+      if util.CURRENT_BUILD_TYPE not in build_types:
         return func()
 
     return wrapper

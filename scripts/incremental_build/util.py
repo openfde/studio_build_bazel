@@ -16,7 +16,6 @@ import dataclasses
 import datetime
 import enum
 import functools
-import glob
 import json
 import logging
 import os
@@ -63,7 +62,7 @@ class BuildResult(enum.Enum):
 class BuildType(enum.Enum):
   # see https://docs.python.org/3/library/enum.html#enum.Enum._ignore_
   _ignore_ = '_soong_cmd'
-  # _sooong_cmd_ will not be listed as an enum constant because of `_ignore_`
+  # _soong_cmd_ will not be listed as an enum constant because of `_ignore_`
   _soong_cmd = ['build/soong/soong_ui.bash',
                 '--make-mode',
                 '--skip-soong-tests']
@@ -219,6 +218,7 @@ def _next_path_helper(basename: str) -> str:
 
 def next_path(path: Path) -> Generator[Path, None, None]:
   """
+  Generator for indexed paths
   :returns a new Path with an increasing number suffix to the name
   e.g. _to_file('a.txt') = a-5.txt (if a-4.txt already exists)
   """
@@ -242,82 +242,6 @@ def has_uncommitted_changes() -> bool:
       logging.error(diff.stderr)
       return True
   return False
-
-
-def is_git_repo(p: Path) -> bool:
-  """checks if p is in a directory that's under git version control"""
-  git = subprocess.run(args=f'git remote'.split(), cwd=p,
-                       stdout=subprocess.DEVNULL,
-                       stderr=subprocess.DEVNULL)
-  return git.returncode == 0
-
-
-def any_file(pattern: str) -> Path:
-  return any_file_under(get_top_dir(), pattern)
-
-
-def any_file_under(root: Path, pattern: str) -> Path:
-  if pattern.startswith('!'):
-    raise RuntimeError(f'provide a filename instead of {pattern}')
-  d, files = any_match_under(get_top_dir() if root is None else root, pattern)
-  files = [d.joinpath(f) for f in files]
-  try:
-    file = next(f for f in files if f.is_file())
-    return file
-  except StopIteration:
-    raise RuntimeError(f'no file matched {pattern}')
-
-
-def any_dir_under(root: Path, *patterns: str) -> Path:
-  d, _ = any_match_under(root, *patterns)
-  return d
-
-
-def any_match(*patterns: str) -> (Path, list[str]):
-  return any_match_under(get_top_dir(), *patterns)
-
-
-@functools.cache
-def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
-  """
-  :param patterns glob pattern to match or unmatch if starting with "!"
-  :param root the first directory to start searching from
-  :returns the dir and sub-paths matching the pattern
-  """
-  bfs: list[Path] = [root]
-  while len(bfs) > 0:
-    first = bfs.pop(0)
-    if is_git_repo(first):
-      matches: list[str] = []
-      for pattern in patterns:
-        negate = pattern.startswith('!')
-        if negate:
-          pattern = pattern.removeprefix('!')
-        try:
-          found_match = next(
-              glob.iglob(pattern, root_dir=first, recursive=True))
-        except StopIteration:
-          found_match = None
-        if negate and found_match is not None:
-          break
-        if not negate:
-          if found_match is None:
-            break
-          else:
-            matches.append(found_match)
-      else:
-        return Path(first), matches
-
-    def should_visit(c: os.DirEntry) -> bool:
-      return c.is_dir() and not (c.is_symlink() or
-                                 '.' in c.name or
-                                 'test' in c.name or
-                                 Path(c.path) == get_out_dir())
-
-    children = [Path(c.path) for c in os.scandir(first) if should_visit(c)]
-    children.sort()
-    bfs.extend(children)
-  raise RuntimeError(f'No suitable directory for {patterns}')
 
 
 def hhmmss(t: datetime.timedelta, decimal_precision: bool = False) -> str:
