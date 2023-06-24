@@ -44,7 +44,7 @@ def _write_table(lines: list[list[str]]) -> str:
     def join_cells(line: list[str]) -> str:
         return ",".join(str(cell) for cell in line)
 
-    return "\n".join(join_cells(line) for line in lines)
+    return "\n".join(join_cells(line) for line in lines) + "\n"
 
 
 class Aggregation(enum.Enum):
@@ -148,7 +148,7 @@ def _display_summarized_metrics(summary_csv: Path):
     output = subprocess.check_output(cmd, shell=True, text=True)
     logging.info(
         textwrap.dedent(
-            f"""
+            f"""\
             %s
             %s
             """
