@@ -22,7 +22,7 @@ import subprocess
 import textwrap
 from pathlib import Path
 
-from typing.io import TextIO
+from typing import TextIO
 
 import util
 
