@@ -20,7 +20,6 @@ import os
 import re
 import sys
 import textwrap
-from datetime import date
 from pathlib import Path
 from typing import Optional
 
@@ -158,7 +157,7 @@ def get_user_input() -> UserInput:
   logging.info(f'%d CUJs chosen:\n%s', len(chosen_cujgroups), pretty_str)
 
   if not options.ignore_repo_diff and util.has_uncommitted_changes():
-    error_message = 'THERE ARE UNCOMMITTED CHANGES (TIP: repo status).' \
+    error_message = 'THERE ARE UNCOMMITTED CHANGES (TIP: repo status). ' \
                     'Use --ignore-repo-diff to skip this check.'
     if not util.is_interactive_shell():
       logging.critical(error_message)
