@@ -11,9 +11,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+import textwrap
 import unittest
+from io import StringIO
 
 from clone import GoList
+from clone import cloner
 
 
 class CloneTest(unittest.TestCase):
@@ -55,3 +58,44 @@ class CloneTest(unittest.TestCase):
     self.assertEqual(2, golist.end - golist.begin)
     self.assertTrue(golist.has_module("a"))
     self.assertTrue(golist.has_module("b"))
+
+  def test_clones(self):
+    bp = textwrap.dedent('''
+      //licence text
+      alias=blah
+      cc_library {
+        out: ["dont"],
+        name: "a",
+        other: 45
+      }
+      genrule {
+        name: "b",
+        out: [
+          "oph"
+        ]
+        other:  {
+          blah: "nested"
+        }
+      }
+    ''')
+    self.assertTrue(cloner(StringIO(bp), "b-nest") is None)
+    self.assertEqual(cloner(StringIO(bp), "a").substitute(n="test"),
+                     textwrap.dedent('''
+      cc_library {
+        out: ["dont"],
+        name: "a-test",
+        other: 45
+      }
+    ''')[1:])
+    self.assertEqual(cloner(StringIO(bp), "b").substitute(n="test"),
+                     textwrap.dedent('''
+      genrule {
+        name: "b-test",
+        out: [
+          "oph-test"
+        ]
+        other:  {
+          blah: "nested"
+        }
+      }
+    ''')[1:])
