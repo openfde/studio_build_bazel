@@ -34,6 +34,24 @@
       "parentUuid": "3caa8bd1_9b2dbd07",
       "revId": "3f39cd6900d033d7c88eaf3c11d9b6e7467dc40b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df99a653_22f7e926",
+        "filename": "scripts/incremental_build/clone.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-26T16:23:30Z",
+      "side": 1,
+      "message": "alright. Fair enough. Won\u0027t block you.",
+      "parentUuid": "1abdd5da_801eabe1",
+      "revId": "3f39cd6900d033d7c88eaf3c11d9b6e7467dc40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
