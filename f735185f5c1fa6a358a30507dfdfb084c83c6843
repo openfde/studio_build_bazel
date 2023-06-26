@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be3c663_e48aaa47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-06-26T03:42:38Z",
+      "side": 1,
+      "message": "Hi Matthias, it looks like this breakage was caused since external/bazelbuild-rules_go is not included in kernel\u0027s build tools manifest. I have created https://android-review.git.corp.google.com/c/kernel/manifest/+/2635522 to add this project. This should prevent a reoccurence of this error when I reland this change.",
+      "revId": "f735185f5c1fa6a358a30507dfdfb084c83c6843",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
