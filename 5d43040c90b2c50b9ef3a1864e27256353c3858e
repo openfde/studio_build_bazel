@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c5993c_96b0d430",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-06-26T22:40:35Z",
+      "side": 1,
+      "message": "nit: I would just use the full text \".template\" for the filename",
+      "range": {
+        "startLine": 162,
+        "startChar": 82,
+        "endLine": 162,
+        "endChar": 85
+      },
+      "revId": "5d43040c90b2c50b9ef3a1864e27256353c3858e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
