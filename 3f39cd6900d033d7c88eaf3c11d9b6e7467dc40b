@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caa8bd1_9b2dbd07",
+        "filename": "scripts/incremental_build/clone.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-26T14:08:16Z",
+      "side": 1,
+      "message": "analyze_build will fail if the workspace file isn\u0027t present, leaving it up to the caller to ensure bp2build was run appropriately. Any reason these scripts should be different? It would be good if we were consistent 😊",
+      "revId": "3f39cd6900d033d7c88eaf3c11d9b6e7467dc40b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
