@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecec22e0_59ce23aa",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-26T15:46:53Z",
+      "side": 1,
+      "message": "Let\u0027s make this an [enum](https://docs.python.org/3/library/enum.html#module-enum)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c6951e_5283ac67",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-26T15:46:53Z",
+      "side": 1,
+      "message": "You can use a defaultdict here I think",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41aa5784_4bed05ba",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-26T15:46:53Z",
+      "side": 1,
+      "message": "It occurs to me after thinking about this a little more that using the comments from the `javap` output feels brittle (changes in how output is formatted by javap could easily break this). What do you think of using a little java tool to do this instead? I wrote a short proof of concept java_binary that outputs the checks to stdout in aosp/2636159, we would just read from the output of that tool instead of the javap output and keep the rest of this script",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 53
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
