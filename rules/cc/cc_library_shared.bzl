@@ -14,6 +14,7 @@
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+load("@soong_injection//product_config:product_variables.bzl", "product_vars")
 load("//build/bazel/rules/abi:abi_dump.bzl", "AbiDiffInfo", "abi_dump")
 load(
     ":cc_library_common.bzl",
@@ -93,7 +94,7 @@ def cc_library_shared(
         abi_checker_diff_flags = [],
         native_coverage = True,
         tags = [],
-        fdo_profile = None,
+        afdo = False,
         tidy = None,
         tidy_checks = None,
         tidy_checks_as_errors = None,
@@ -117,23 +118,22 @@ def cc_library_shared(
     if min_sdk_version:
         features = features + parse_sdk_version(min_sdk_version) + ["-sdk_version_default"]
 
-    if fdo_profile != None:
-        # FIXME(b/261609769): This is a temporary workaround to add link flags
-        # that requires the path to fdo profile.
-        # This workaround is error-prone because it assumes all the fdo_profile
-        # targets are created in a specific way (e.g. fdo_profile target named foo
-        # uses an afdo profile file named foo.afdo in the same folder).
-        fdo_profile_path = fdo_profile + ".afdo"
-        linkopts = linkopts + [
-            "-funique-internal-linkage-names",
-            "-fprofile-sample-accurate",
-            "-fprofile-sample-use=$(location {})".format(fdo_profile_path),
-            "-Wl,-mllvm,-no-warn-sample-unused=true",
-        ]
-        if additional_linker_inputs != None:
-            additional_linker_inputs = additional_linker_inputs + [fdo_profile_path]
-        else:
-            additional_linker_inputs = [fdo_profile_path]
+    fdo_profile = None
+
+    if afdo:
+        fdo_profile = _get_fdo_profile(name)
+        if fdo_profile:
+            fdo_profile_file = fdo_profile + "_file"
+            linkopts = linkopts + [
+                "-funique-internal-linkage-names",
+                "-fprofile-sample-accurate",
+                "-fprofile-sample-use=$(location {})".format(fdo_profile_file),
+                "-Wl,-mllvm,-no-warn-sample-unused=true",
+            ]
+            if additional_linker_inputs != None:
+                additional_linker_inputs = additional_linker_inputs + [fdo_profile_file]
+            else:
+                additional_linker_inputs = [fdo_profile_file]
 
     stl_info = stl_info_from_attr(stl, True)
     linkopts = linkopts + stl_info.linkopts
@@ -570,3 +570,16 @@ _bssl_hash_injection = rule(
         ),
     },
 )
+
+# TODO(b/290038063): After cc macros are migrated to rule, this function behavior is
+# testable  by creating a test android_platform target with AfdoProfiles.
+# Then, we should add some tests to verify correct fdo_profile target is chosen
+# for shared cc library with afdo enabled.
+def _get_fdo_profile(name):
+    if "AfdoProfiles" in product_vars:
+        for fdo_profile in product_vars["AfdoProfiles"]:
+            [cc, target] = fdo_profile.split(":", 1)
+            if cc == name:
+                return target
+
+    return None

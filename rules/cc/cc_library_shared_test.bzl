@@ -405,6 +405,9 @@ cc_library_shared_propagating_fdo_profile_test = analysistest.make(
     # target as the result of the transition, checking the dependencies directly
     # using names will give you the info before the transition takes effect.
     extra_target_under_test_aspects = [_compile_action_argv_aspect],
+    config_settings = {
+        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_afdo",
+    },
 )
 
 # _has_fdo_profile checks whether afdo-specific flag is present in actions.argv
@@ -414,167 +417,6 @@ def _has_fdo_profile(argv, fdo_profile_path_basename):
             return True
 
     return False
-
-def _cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps():
-    name = "_cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps"
-    fdo_profile_name = name + "_fdo_profile"
-    dep_name = name + "_dep"
-    transitive_dep_name = name + "_transitive_dep"
-    unexported_dep_name = name + "_exported_dep"
-    transitive_unexported_dep_name = name + "_transitive_unexported_dep"
-    test_name = name + "_test"
-
-    native.fdo_profile(
-        name = fdo_profile_name,
-        profile = fdo_profile_name + ".afdo",
-    )
-
-    cc_library_static(
-        name = transitive_dep_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-    cc_library_static(
-        name = transitive_unexported_dep_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-    cc_library_static(
-        name = dep_name,
-        whole_archive_deps = [transitive_dep_name],
-        implementation_whole_archive_deps = [transitive_unexported_dep_name],
-        srcs = ["foo.cpp", "bar.cpp"],
-        tags = ["manual"],
-    )
-    cc_library_static(
-        name = unexported_dep_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-
-    cc_library_shared(
-        name = name,
-        whole_archive_deps = [dep_name],
-        implementation_whole_archive_deps = [unexported_dep_name],
-        fdo_profile = ":" + fdo_profile_name,
-        tags = ["manual"],
-    )
-
-    cc_library_shared_propagating_fdo_profile_test(
-        name = test_name,
-        target_under_test = name,
-        deps_labels_to_check_fdo_profile = [
-            dep_name + "_cpp",
-            transitive_dep_name + "_cpp",
-            unexported_dep_name + "_cpp",
-            transitive_unexported_dep_name + "_cpp",
-        ],
-        fdo_profile_path_basename = fdo_profile_name + ".afdo",
-    )
-
-    return test_name
-
-def _cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps():
-    name = "_cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps"
-    fdo_profile_name = name + "_fdo_profile"
-    dep_name = name + "_dep"
-    transitive_shared_dep_name = name + "_transitive_shared_dep"
-    unexported_transitive_shared_dep_name = name + "_unexported_transitive_shared_dep"
-    test_name = name + "_test"
-
-    cc_library_shared(
-        name = transitive_shared_dep_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-    cc_library_shared(
-        name = unexported_transitive_shared_dep_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-    cc_library_static(
-        name = dep_name,
-        srcs = ["foo.cpp"],
-        dynamic_deps = [transitive_shared_dep_name],
-        implementation_dynamic_deps = [unexported_transitive_shared_dep_name],
-        tags = ["manual"],
-    )
-    native.fdo_profile(
-        name = fdo_profile_name,
-        profile = fdo_profile_name + ".afdo",
-    )
-    cc_library_shared(
-        name = name,
-        whole_archive_deps = [dep_name],
-        fdo_profile = fdo_profile_name,
-        stl = "",
-        tags = ["manual"],
-    )
-
-    cc_library_shared_propagating_fdo_profile_test(
-        name = test_name,
-        target_under_test = name,
-        deps_labels_to_check_fdo_profile = [
-            dep_name + "_cpp",
-        ],
-        # make sure dynamic deps don't build with afdo profiles from rdeps
-        deps_labels_to_check_no_fdo_profile = [
-            transitive_shared_dep_name + "__internal_root_cpp",
-            unexported_transitive_shared_dep_name + "__internal_root_cpp",
-        ],
-        fdo_profile_path_basename = fdo_profile_name + ".afdo",
-    )
-
-    return test_name
-
-def _fdo_profile_transition_correctly_set_and_unset_fdo_profile():
-    name = "_fdo_profile_transition_set_and_unset_fdo_profile_correctly"
-    fdo_profile_name = name + "_fdo_profile"
-    dep_with_fdo_profile = name + "_dep_with_fdo_profile"
-    transitive_dep_without_fdo_profile = name + "_transitive_dep_without_fdo_profile"
-    test_name = name + "_test"
-
-    native.fdo_profile(
-        name = fdo_profile_name,
-        profile = fdo_profile_name + ".afdo",
-    )
-
-    cc_library_shared(
-        name = name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-        dynamic_deps = [dep_with_fdo_profile],
-    )
-
-    cc_library_shared(
-        name = dep_with_fdo_profile,
-        fdo_profile = fdo_profile_name,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-        dynamic_deps = [transitive_dep_without_fdo_profile],
-    )
-
-    cc_library_shared(
-        name = transitive_dep_without_fdo_profile,
-        srcs = ["foo.cpp"],
-        tags = ["manual"],
-    )
-
-    cc_library_shared_propagating_fdo_profile_test(
-        name = test_name,
-        target_under_test = name,
-        deps_labels_to_check_fdo_profile = [
-            dep_with_fdo_profile + "__internal_root_cpp",
-        ],
-        # make sure dynamic deps don't build with afdo profiles from rdeps
-        deps_labels_to_check_no_fdo_profile = [
-            name + "__internal_root_cpp",
-            transitive_dep_without_fdo_profile + "__internal_root_cpp",
-        ],
-        fdo_profile_path_basename = fdo_profile_name + ".afdo",
-    )
-
-    return test_name
 
 def _cc_library_link_flags_test_impl(ctx):
     env = analysistest.begin(ctx)
@@ -594,26 +436,6 @@ cc_library_link_flags_test = analysistest.make(
         "expected_link_flags": attr.string_list(),
     },
 )
-
-def _cc_library_with_fdo_profile_link_flags():
-    name = "_cc_library_with_fdo_profile_link_flags"
-    test_name = name + "_test"
-    cc_library_shared(
-        name = name,
-        fdo_profile = name + "_fdo_profile",
-        tags = ["manual"],
-    )
-    cc_library_link_flags_test(
-        name = test_name,
-        target_under_test = name + "_unstripped",
-        expected_link_flags = [
-            "-funique-internal-linkage-names",
-            "-fprofile-sample-accurate",
-            "-fprofile-sample-use=build/bazel/rules/cc/_cc_library_with_fdo_profile_link_flags_fdo_profile.afdo",
-            "-Wl,-mllvm,-no-warn-sample-unused=true",
-        ],
-    )
-    return test_name
 
 def _cc_library_disable_fdo_optimization_if_coverage_is_enabled_impl(ctx):
     env = analysistest.begin(ctx)
@@ -639,7 +461,7 @@ def _cc_library_disable_fdo_optimization_if_coverage_is_enabled_test():
     test_name = name + "_test"
     cc_library_shared(
         name = name,
-        fdo_profile = name + "_fdo_profile",
+        afdo = True,
         srcs = ["foo.cpp"],
         # Coverage will add an extra lib to all the shared libs, we try to avoid
         # that by clearing the system_dynamic_deps and stl.
@@ -954,10 +776,6 @@ def cc_library_shared_test_suite(name):
             _cc_library_shared_does_not_propagate_implementation_deps(),
             _cc_library_shared_does_not_propagate_implementation_whole_archive_deps(),
             _cc_library_shared_does_not_propagate_implementation_dynamic_deps(),
-            _cc_libary_shared_propagate_fdo_profile_to_whole_archive_deps(),
-            _cc_library_shared_does_not_propagate_fdo_profile_to_dynamic_deps(),
-            _fdo_profile_transition_correctly_set_and_unset_fdo_profile(),
-            _cc_library_with_fdo_profile_link_flags(),
             _cc_library_disable_fdo_optimization_if_coverage_is_enabled_test(),
             _cc_library_set_defines_for_stubs(),
             _cc_library_minimal_runtime_linked_from_dep(),
