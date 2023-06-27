@@ -22,6 +22,30 @@
       },
       "revId": "830585e646336fbd89bd7937ca6e0ea671d8a793",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16339734_54c7efd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-06-27T13:26:03Z",
+      "side": 1,
+      "message": "Should have done it on this CL but I asked Spandan in chat to file a bug to track reverting this and to either find or file one to fix the rules upstream",
+      "parentUuid": "4b8ebc54_59d782f1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 16
+      },
+      "revId": "830585e646336fbd89bd7937ca6e0ea671d8a793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
