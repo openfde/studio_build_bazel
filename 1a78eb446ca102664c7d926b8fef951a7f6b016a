@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07d957a7_ead8e9eb",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-06-27T15:24:03Z",
+      "side": 1,
+      "message": "Isn\u0027t the principled fix to have USE_RBE not retrigger ninja file regeneration? (Or am I missing something?)",
+      "revId": "1a78eb446ca102664c7d926b8fef951a7f6b016a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
