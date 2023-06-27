@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ea0c9d_8ec73ed6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-27T00:54:04Z",
+      "side": 1,
+      "message": "Let\u0027s move `Test: ...` to the footer separate from the commit header.\n\nAlso, please include in steps how we would test the changes.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c0fabf_7d3bfb0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-27T00:54:04Z",
+      "side": 1,
+      "message": "On top of the comments, please add tests to ensure correctness of the implementation.",
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f9775c_7532745b",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-27T00:54:04Z",
+      "side": 1,
+      "message": "Per our discussion, we could add `reason`s to ModuleInfo so that we don\u0027t need to pass `converted_modules_types_props` around through many functions.\n\nLet me know if anything isn\u0027t clear.",
+      "range": {
+        "startLine": 245,
+        "startChar": 43,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01db919_1045ce63",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-27T00:54:04Z",
+      "side": 1,
+      "message": "`props_by_converted_module_type` is probably better naming.",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 341,
+        "endChar": 33
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00844d93_7057407d",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-06-27T00:54:04Z",
+      "side": 1,
+      "message": "If we leave the default_factory attribute to `None`, would that make it easier to check whether a module type has a converter?",
+      "range": {
+        "startLine": 446,
+        "startChar": 58,
+        "endLine": 446,
+        "endChar": 61
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
