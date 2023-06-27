@@ -86,3 +86,16 @@ android_product(
     name = "aosp_x86_64_for_testing",
     soong_variables = _soong_variables_x86_64,
 )
+
+android_product(
+    name = "aosp_arm64_for_testing_afdo",
+    soong_variables = dicts.add(
+        _soong_variables_arm64,
+        {
+            "AfdoProfiles": [
+                "foo://build/bazel/tests/fdo_profiles:foo_afdo",
+                "bar://build/bazel/tests/fdo_profiles:bar_afdo",
+            ],
+        },
+    ),
+)
