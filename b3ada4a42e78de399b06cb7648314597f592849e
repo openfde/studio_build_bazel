@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecad5828_213e6737",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-27T02:00:39Z",
+      "side": 1,
+      "message": "I thought about that and the reason behind not doing it is that if I call the `heuristics` function in `collect_dependencies` function, the heuristics won\u0027t have access to all the converted modules (as it gets added on every `filtering` function call). Also, the `add_created_by_to_converted` function adds some more converted modules based on the \"CreatedBy\" field which gets added after `get_module_adjacency_list` function is called. Making `converted_modules_types_props` as a global variable can make code a bit cleaner.\n\nLet me know what you think.",
+      "parentUuid": "44f9775c_7532745b",
+      "range": {
+        "startLine": 245,
+        "startChar": 43,
+        "endLine": 245,
+        "endChar": 72
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c01db919_1045ce63",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 2
