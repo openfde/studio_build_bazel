@@ -144,3 +144,5 @@ build --noincompatible_python_disallow_native_rules
 try-import %workspace%/vendor/google/tools/soong_config/googler.bazelrc
 
 build --incompatible_visibility_private_attributes_at_definition
+
+build --incompatible_enforce_config_setting_visibility=false
