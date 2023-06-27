@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2e2af8d_d1c16df3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-27T13:24:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30ea0c9d_8ec73ed6",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "27c0fabf_7d3bfb0e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -111,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c893c8cc_52faf836",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-27T13:24:07Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "c01db919_1045ce63",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 341,
+        "endChar": 33
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00844d93_7057407d",
@@ -124,6 +172,30 @@
       "writtenOn": "2023-06-27T00:54:04Z",
       "side": 1,
       "message": "If we leave the default_factory attribute to `None`, would that make it easier to check whether a module type has a converter?",
+      "range": {
+        "startLine": 446,
+        "startChar": 58,
+        "endLine": 446,
+        "endChar": 61
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7c5e5a_9d95f0a0",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-06-27T13:24:07Z",
+      "side": 1,
+      "message": "We could just do `key in converted_modules_types_props`, right ?",
+      "parentUuid": "00844d93_7057407d",
       "range": {
         "startLine": 446,
         "startChar": 58,
