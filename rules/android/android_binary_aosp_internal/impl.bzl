@@ -24,6 +24,93 @@ load("@rules_android//rules:resources.bzl", _resources = "resources")
 load("@rules_android//rules:utils.bzl", "get_android_toolchain")
 load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
 load("//build/bazel/rules/common:api.bzl", "api")
+load("@rules_android//rules:native_deps.bzl", "DEFAULT_NATIVE_DEP_SUBPROCESSORS", _process_native_deps_base = "process")
+load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+
+def _process_cc_infos_aosp(_ctx, deps):
+    """Override the default native_deps.bzl CcInfo provider collector.
+
+    AOSP's cc_library_shared rule emits CcInfo with incomplete compilation
+    information, so if a dep contains both CcInfo and CcLibraryInfo, do not
+    forward the CcInfo provider.
+
+    Args:
+        _ctx: Unused, required for interface compatibility with the native_deps.bzl subprocessor framework.
+        deps: List of deps to check providers for.
+    Returns:
+        List of valid CcInfo providers, if any.
+    """
+    return [dep[CcInfo] for dep in deps if CcInfo in dep and CcSharedLibraryInfo not in dep]
+
+def _process_cc_shared_library_infos_helper(ctx, dep):
+    """For a given dep, convert a CcSharedLibraryInfo provider to a CcInfo by repurposing the linker_input.
+
+    Args:
+        ctx: Bazel context, required for toolchain selection.
+        dep: Single dep target to analyze.
+    Returns:
+        CcInfo converted from the CcSharedLibraryInfo.
+    """
+    if CcSharedLibraryInfo not in dep:
+        fail("Expected CcSharedLibraryInfo in dep: " + ctx.label.name)
+    cc_toolchain = find_cpp_toolchain(ctx)
+    feature_configuration = cc_common.configure_features(
+        ctx = ctx,
+        cc_toolchain = cc_toolchain,
+        requested_features = ctx.features,
+        unsupported_features = ctx.disabled_features,
+    )
+    linker_inputs = [dep[CcSharedLibraryInfo].linker_input]
+    for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
+        # TODO(b/288296782): This is prone to failure if the packing order changes.
+        linker_inputs.append(dyndep[1])
+
+    # Inspired by cc_import():
+    # https://cs.opensource.google/bazel/bazel/+/master:src/main/starlark/builtins_bzl/common/cc/cc_import.bzl;l=97
+    linking_context = cc_common.create_linking_context(
+        linker_inputs = depset(linker_inputs),
+    )
+    (compilation_context, _) = cc_common.compile(
+        actions = ctx.actions,
+        feature_configuration = feature_configuration,
+        cc_toolchain = cc_toolchain,
+        public_hdrs = [],
+        name = ctx.label.name[1:],
+    )
+    cc_info = CcInfo(compilation_context = compilation_context, linking_context = linking_context)
+    return cc_info
+
+def _process_cc_shared_library_infos_aosp(ctx, deps):
+    """Entrypoint for CcSharedLibraryInfo provider collection and conversion to CcInfo.
+
+    Args:
+        ctx: Bazel context, required for cc toolchain collection in the helper function.
+        deps: List of targets to analyze.
+    Returns:
+        List of CcInfo providers generated from the list of deps contains CcSharedLibraryInfo.
+    """
+    return [_process_cc_shared_library_infos_helper(ctx, dep) for dep in deps if CcSharedLibraryInfo in dep]
+
+NATIVE_DEP_PROCESSORS = processing_pipeline.append(
+    processing_pipeline.replace(
+        DEFAULT_NATIVE_DEP_SUBPROCESSORS,
+        NativeDepsProcessCcInfos = _process_cc_infos_aosp,
+    ),
+    NativeDepsProcessCcSharedLibraryInfos = _process_cc_shared_library_infos_aosp,
+)
+
+def _process_native_deps_aosp(ctx, **_unused_ctxs):
+    providers = [
+        _process_native_deps_base(
+            ctx,
+            filename = "nativedeps",
+            subprocessors = NATIVE_DEP_PROCESSORS,
+        ),
+    ]
+    return ProviderInfo(
+        name = "native_libs_ctx",
+        value = struct(providers = providers),
+    )
 
 def _process_manifest_aosp(ctx, **unused_ctxs):
     manifest_ctx = _resources.set_default_min_sdk(
@@ -42,6 +129,7 @@ def _process_manifest_aosp(ctx, **unused_ctxs):
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
     ManifestProcessor = _process_manifest_aosp,
+    NativeLibsProcessor = _process_native_deps_aosp,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
