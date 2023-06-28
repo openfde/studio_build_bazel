@@ -23,8 +23,8 @@ import os.path
 import subprocess
 import sys
 import xml
-from typing import Dict, List, Set, Optional, FrozenSet, DefaultDict, Tuple
-
+from typing import Dict, List, Set, Optional, FrozenSet, DefaultDict, Tuple, Any
+from bp2build_metrics_proto.bp2build_metrics_pb2 import UnconvertedReasonType
 import bp2build_pb2
 import dependency_analysis
 
@@ -42,6 +42,7 @@ class ModuleInfo:
   dirname: str
   created_by: Optional[str]
   reason_from_heuristics: FrozenSet[str] = frozenset()
+  reason_from_metric: str = ""
   props: FrozenSet[str] = frozenset()
   num_deps: int = 0
   converted: bool = False
@@ -201,6 +202,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
                          graph_filter: GraphFilterInfo,
                          props_by_converted_module_type: DefaultDict[str, Set[str]],
                          use_queryview: bool,
+                         bp2build_metrics: Any,
                          show_converted: bool = False) -> ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
@@ -238,6 +240,11 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
     unconverted_transitive_deps = get_transitive_unconverted_deps(transitive_deps_by_dep_info, module, modules, converted)
     is_module_unconverted_or_skipped = not module.is_converted_or_skipped(converted) or (show_converted and not module.is_converted_or_skipped(set()))
 
+    # ModuleInfo.reason_from_metric will be an empty string if the module is converted or --use-queryview flag is passed
+    unconverted_reason_from_metrics = ''
+    if module.name in bp2build_metrics.unconvertedModules and not use_queryview:
+      unconverted_reason_from_metrics = UnconvertedReasonType.Name(bp2build_metrics.unconvertedModules[module.name].type)
+
     # replace deps count with transitive deps rather than direct deps count
     module = ModuleInfo(
         module.name,
@@ -245,6 +252,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
         module.dirname,
         module.created_by,
         get_unconverted_module_reason(is_module_unconverted_or_skipped, module, unconverted_transitive_deps) if not use_queryview else frozenset(),
+        unconverted_reason_from_metrics,
         module.props,
         len(dep_info.all_deps()),
         module.is_converted(converted)
@@ -296,7 +304,7 @@ def generate_proto(report_data):
       num_deps=len(report_data.total_deps),
   )
   for module, unconverted_deps in report_data.blocked_modules_transitive.items():
-    message.unconverted.add(
+      message.unconverted.add(
         name=module.name,
         directory=module.dirname,
         type=module.kind,
@@ -666,6 +674,7 @@ def main():
     sys.exit(f"Cannot support --type with mode {args.mode}")
 
   converted = dependency_analysis.get_bp2build_converted_modules()
+  bp2build_metrics = dependency_analysis.get_bp2build_metrics()
 
   module_adjacency_list, props_by_converted_module_type = get_module_adjacency_list(
       graph_filter,
@@ -688,7 +697,7 @@ def main():
     output_file.write(dot_file)
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
-                                       graph_filter, props_by_converted_module_type, args.use_queryview, args.show_converted)
+                                       graph_filter, props_by_converted_module_type, args.use_queryview, bp2build_metrics, args.show_converted)
     report = generate_report(report_data)
     output_file.write(report)
     if args.proto_file:
