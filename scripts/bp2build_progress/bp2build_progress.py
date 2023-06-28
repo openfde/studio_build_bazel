@@ -27,6 +27,7 @@ from typing import Dict, List, Set, Optional
 
 import bp2build_pb2
 import dependency_analysis
+from bp2build_metrics_proto.bp2build_metrics_pb2 import UnconvertedReasonType
 
 @dataclasses.dataclass(frozen=True, order=True)
 class GraphFilterInfo:
@@ -248,22 +249,35 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
   )
 
 
-def generate_proto(report_data, file_name):
+def generate_proto(report_data, use_queryview, bp2build_metrics):
   message = bp2build_pb2.Bp2buildConversionProgress(
       root_modules=[m.module.name for m in report_data.input_modules],
       num_deps=len(report_data.total_deps),
   )
   for module, unconverted_deps in report_data.blocked_modules_transitive.items():
-    message.unconverted.add(
+    if use_queryview:
+      message.unconverted.add(
         name=module.name,
         directory=module.dirname,
         type=module.kind,
         unconverted_deps={d.name for d in unconverted_deps},
         num_deps=module.num_deps,
-    )
+      )
+    else:
+      unconverted_reason_from_metrics = UnconvertedReasonType.Name(0)
+      if module.name in bp2build_metrics.unconvertedModules:
+        unconverted_reason_from_metrics = UnconvertedReasonType.Name(
+          bp2build_metrics.unconvertedModules[module.name].type)
+      message.unconverted.add(
+          name=module.name,
+          directory=module.dirname,
+          type=module.kind,
+          unconverted_deps={d.name for d in unconverted_deps},
+          num_deps=module.num_deps,
+          unconverted_reason_from_metrics=unconverted_reason_from_metrics
+      )
 
-  with open(file_name, "wb") as f:
-    f.write(message.SerializeToString())
+  return message
 
 
 def generate_report(report_data):
@@ -605,6 +619,7 @@ def main():
     sys.exit(f"Cannot support --type with mode {args.mode}")
 
   converted = dependency_analysis.get_bp2build_converted_modules()
+  bp2build_metrics = dependency_analysis.get_bp2build_metrics()
 
   module_adjacency_list = get_module_adjacency_list(
       graph_filter,
@@ -630,7 +645,9 @@ def main():
     report = generate_report(report_data)
     output_file.write(report)
     if args.proto_file:
-      generate_proto(report_data, args.proto_file)
+      bp2build_conversion_progress_message = generate_proto(report_data, use_queryview, bp2build_metrics)
+      with open(args.proto_file, "wb") as f:
+        f.write(bp2build_conversion_progress_message.SerializeToString())
   else:
     raise RuntimeError("unknown mode: %s" % mode)
 
