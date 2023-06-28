@@ -24,7 +24,7 @@ import subprocess
 import sys
 import xml
 from typing import Dict, List, Set, Optional, FrozenSet, DefaultDict, Tuple
-
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics, UnconvertedReasonType
 import bp2build_pb2
 import dependency_analysis
 
@@ -42,6 +42,7 @@ class ModuleInfo:
   dirname: str
   created_by: Optional[str]
   reasons_from_heuristics: FrozenSet[str] = frozenset()
+  reason_from_metric: str = ""
   props: FrozenSet[str] = frozenset()
   num_deps: int = 0
   converted: bool = False
@@ -191,6 +192,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
                          graph_filter: GraphFilterInfo,
                          props_by_converted_module_type: DefaultDict[str, Set[str]],
                          use_queryview: bool,
+                         bp2build_metrics: Bp2BuildMetrics,
                          show_converted: bool = False) -> ReportData:
   # Map of [number of unconverted deps] to list of entries,
   # with each entry being the string: "<module>: <comma separated list of unconverted modules>"
@@ -217,7 +219,13 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
 
     unconverted_transitive_deps = get_transitive_unconverted_deps(transitive_deps_by_dep_info, module, modules, converted)
 
-    unconverted_module_reasons = (
+    # ModuleInfo.reason_from_metric will be an empty string if the module is converted or --use-queryview flag is passed
+    unconverted_module_reason_from_metrics = ''
+    if module.name in bp2build_metrics.unconvertedModules and not use_queryview:
+      # TODO(b/291642059): Concatenate the value of UnconvertedReason.detail field with unconverted_module_reason_from_metrics.
+      unconverted_module_reason_from_metrics = UnconvertedReasonType.Name(bp2build_metrics.unconvertedModules[module.name].type)
+
+    unconverted_module_reasons_from_heuristics = (
       unconverted_reasons_from_heuristics(module, unconverted_transitive_deps,props_by_converted_module_type)
       if not (module.is_skipped() or module.is_converted(converted) or use_queryview)
       else frozenset()
@@ -229,7 +237,8 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
         module.kind,
         module.dirname,
         module.created_by,
-        unconverted_module_reasons,
+        unconverted_module_reasons_from_heuristics,
+        unconverted_module_reason_from_metrics,
         module.props,
         len(dep_info.all_deps()),
         module.is_converted(converted)
@@ -619,6 +628,11 @@ def main():
       action="store_true",
       help="Show bp2build-converted modules in addition to the unconverted dependencies to see full dependencies post-migration. By default converted dependencies are not shown",
   )
+  parser.add_argument(
+      "--dist-dir",
+      default="out",
+      help="Path to get bp2build_metrics, if omitted, gets bp2build_metrics from the out directory. Don't use it when running b command independently",
+  )
   args = parser.parse_args()
 
   if args.proto_file and args.mode == "graph":
@@ -633,6 +647,7 @@ def main():
   types = set(args.type) if args.type is not None else set()
   recursive = args.recursive
   package_dir = os.path.normpath(args.package_dir) + '/' if args.package_dir else args.package_dir
+  dist_dir = args.dist_dir
   graph_filter = GraphFilterInfo(modules,types, package_dir, recursive)
 
 
@@ -656,6 +671,7 @@ def main():
     sys.exit(f"Cannot support --type with mode {args.mode}")
 
   converted = dependency_analysis.get_bp2build_converted_modules()
+  bp2build_metrics = dependency_analysis.get_bp2build_metrics(dist_dir)
 
   module_adjacency_list, props_by_converted_module_type = get_module_adjacency_list_and_props_by_converted_module_type(
       graph_filter,
@@ -678,7 +694,7 @@ def main():
     output_file.write(dot_file)
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
-                                       graph_filter, props_by_converted_module_type, args.use_queryview, args.show_converted)
+                                       graph_filter, props_by_converted_module_type, args.use_queryview, bp2build_metrics, args.show_converted)
     report = generate_report(report_data)
     output_file.write(report)
     if args.proto_file:
