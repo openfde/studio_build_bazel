@@ -4,6 +4,7 @@ package(default_visibility = ["//visibility:public"])
 
 partition(
     name = "system_image",
+    extra_staging_dir = "//build/bazel/bazel_sandwich:system_staging_dir",
     image_properties = """
 system_fs_type=ext4
 system_reserved_size=67108864
@@ -17,6 +18,7 @@ ext4_share_dup_blocks=true
 use_dynamic_partition_size=true
 skip_fsck=true
 """,
+    tags = ["manual"],
     type = "system",
     deps = [
         "//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal",
