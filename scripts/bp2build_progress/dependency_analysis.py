@@ -24,7 +24,7 @@ import os.path
 import subprocess
 import sys
 import xml.etree.ElementTree
-
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics
 
 @dataclasses.dataclass(frozen=True, order=True)
 class _ModuleKey:
@@ -411,6 +411,15 @@ def get_bp2build_converted_modules() -> Set[str]:
     # Each line is a module name.
     ret = set(line.strip() for line in f if not line.strip().startswith("#"))
   return ret
+
+def get_bp2build_metrics():
+  """ Returns the bp2build metrics"""
+  bp2build_file = os.path.join(SRC_ROOT_DIR,"out/bp2build_metrics.pb")
+  bp2build_metrics = Bp2BuildMetrics()
+  with open(bp2build_file, "rb") as f:
+    bp2build_metrics.ParseFromString(f.read())
+    f.close()
+  return bp2build_metrics
 
 
 def get_json_module_type_info(module_type):

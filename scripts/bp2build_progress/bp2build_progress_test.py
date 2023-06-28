@@ -23,6 +23,7 @@ import soong_module_json
 import unittest
 import unittest.mock
 import bp2build_pb2
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics
 
 _queryview_graph = queryview_xml.make_graph([
     queryview_xml.make_module(
@@ -409,24 +410,29 @@ class Bp2BuildProgressTest(unittest.TestCase):
   def test_generate_report_data(self):
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None,
-        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies', 'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies', 'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
     b = bp2build_progress.ModuleInfo(
         name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None,
         props=frozenset({"Name", "Srcs", "BaseName"}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [BaseName]'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [BaseName]'}),
+        reason_from_metric='PROPERTY_UNSUPPORTED')
     c = bp2build_progress.ModuleInfo(
         name='c', kind='type2', dirname='other', num_deps=1, created_by=None,
         props=frozenset({"Name", "Defaults"}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}),
+        reason_from_metric='UNCONVERTED_DEP')
     d = bp2build_progress.ModuleInfo(
         name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None)
     e = bp2build_progress.ModuleInfo(
         name='e', kind='type3', dirname='other', num_deps=0, created_by=None,
-        reason_from_heuristics=frozenset({'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
     f = bp2build_progress.ModuleInfo(
         name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None,
         props=frozenset({"Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis"}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}),
+        reason_from_metric='UNCONVERTED_DEP')
     g = bp2build_progress.ModuleInfo(
         name='g', kind='type4', dirname='pkg2', num_deps=2, created_by=None)
 
@@ -443,8 +449,15 @@ class Bp2BuildProgressTest(unittest.TestCase):
     props_by_converted_module_type["type2"].update(frozenset(("Name", "Srcs", "Resource_dirs", "Defaults")))
     props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
 
+    bp2build_metrics = Bp2BuildMetrics()
+    bp2build_metrics.unconvertedModules["a"].type = 3
+    bp2build_metrics.unconvertedModules["b"].type = 4
+    bp2build_metrics.unconvertedModules["c"].type = 5
+    bp2build_metrics.unconvertedModules["f"].type = 5
+    bp2build_metrics.unconvertedModules["e"].type = 3
+
     report_data = bp2build_progress.generate_report_data(
-        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False)
+        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False, bp2build_metrics=bp2build_metrics)
 
     all_unconverted_modules = collections.defaultdict(set)
     all_unconverted_modules[b].update({a, f})
@@ -487,22 +500,27 @@ class Bp2BuildProgressTest(unittest.TestCase):
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None,
         props=frozenset({'Flags', 'Stability'}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [Flags, Stability]','Module is not convertible due to unconverted dependencies'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [Flags, Stability]','Module is not convertible due to unconverted dependencies'}),
+        reason_from_metric='PROPERTY_UNSUPPORTED')
     b = bp2build_progress.ModuleInfo(
         name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None,
-        reason_from_heuristics=frozenset({'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
     c = bp2build_progress.ModuleInfo(
         name='c', kind='type2', dirname='other', num_deps=1, created_by=None,
-        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies', 'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies', 'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
     d = bp2build_progress.ModuleInfo(
         name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None)
     e = bp2build_progress.ModuleInfo(
         name='e', kind='type3', dirname='other', num_deps=0, created_by=None,
-        reason_from_heuristics=frozenset({'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
     f = bp2build_progress.ModuleInfo(
         name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None,
         props=frozenset({"Name", "Visibility"}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to unconverted dependencies'}),
+        reason_from_metric='UNCONVERTED_DEP')
     g = bp2build_progress.ModuleInfo(
         name='g', kind='type4', dirname='pkg2', num_deps=0, created_by=None, converted=True)
 
@@ -519,8 +537,15 @@ class Bp2BuildProgressTest(unittest.TestCase):
     props_by_converted_module_type["type1"].update(frozenset(("Name", "Srcs", "Resource_dirs", "Defaults")))
     props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
 
+    bp2build_metrics = Bp2BuildMetrics()
+    bp2build_metrics.unconvertedModules["a"].type = 4
+    bp2build_metrics.unconvertedModules["b"].type = 3
+    bp2build_metrics.unconvertedModules["c"].type = 3
+    bp2build_metrics.unconvertedModules["f"].type = 5
+    bp2build_metrics.unconvertedModules["e"].type = 3
+
     report_data = bp2build_progress.generate_report_data(
-        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_types={'type1', 'type4'}, package_dir=None), props_by_converted_module_type, use_queryview=False)
+        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_types={'type1', 'type4'}, package_dir=None), props_by_converted_module_type, use_queryview=False, bp2build_metrics=bp2build_metrics)
 
     all_unconverted_modules = collections.defaultdict(set)
     all_unconverted_modules['b'].update({a, f})
@@ -565,12 +590,14 @@ class Bp2BuildProgressTest(unittest.TestCase):
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by=None,
           props=frozenset({'Flags', 'Stability', 'Resource_dirs'}),
-        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [Flags, Stability]', 'Module is not convertible due to unconverted dependencies'}))
+        reason_from_heuristics=frozenset({'Module is not convertible due to the missing converters for the props: [Flags, Stability]', 'Module is not convertible due to unconverted dependencies'}),
+        reason_from_metric='PROPERTY_UNSUPPORTED')
     b = bp2build_progress.ModuleInfo(
-        name='b', kind='type2', dirname='pkg2', num_deps=0, created_by=None, converted=True)
+        name='b', kind='type2', dirname='pkg2', num_deps=0, created_by=None, converted=True, reason_from_metric='')
     c = bp2build_progress.ModuleInfo(
         name='c', kind='type3', dirname='other', num_deps=0, created_by=None,
-        reason_from_heuristics=frozenset({'Module type is missing converter'}))
+        reason_from_heuristics=frozenset({'Module type is missing converter'}),
+        reason_from_metric='TYPE_UNSUPPORTED')
 
     module_graph = collections.defaultdict(set)
     module_graph[a] = bp2build_progress.DepInfo(direct_deps=set([b, c]))
@@ -580,8 +607,12 @@ class Bp2BuildProgressTest(unittest.TestCase):
     props_by_converted_module_type = collections.defaultdict(set)
     props_by_converted_module_type["type1"].update(frozenset(("Name", "Srcs", "Resource_dirs", "Defaults")))
 
+    bp2build_metrics = Bp2BuildMetrics()
+    bp2build_metrics.unconvertedModules["a"].type = 4
+    bp2build_metrics.unconvertedModules["c"].type = 3
+
     report_data = bp2build_progress.generate_report_data(
-        module_graph, {'b'}, bp2build_progress.GraphFilterInfo(module_names={'a'}, package_dir=None), props_by_converted_module_type, use_queryview=False, show_converted=True)
+        module_graph, {'b'}, bp2build_progress.GraphFilterInfo(module_names={'a'}, package_dir=None), props_by_converted_module_type, use_queryview=False, show_converted=True, bp2build_metrics=bp2build_metrics)
 
     all_unconverted_modules = collections.defaultdict(set)
     all_unconverted_modules[c].update({a})
@@ -666,7 +697,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
     props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
 
     report_data = bp2build_progress.generate_report_data(
-        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False)
+        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False, bp2build_metrics=Bp2BuildMetrics())
 
     expected_message = bp2build_pb2.Bp2buildConversionProgress(
       root_modules=[m.module.name for m in report_data.input_modules],
@@ -741,7 +772,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
     props_by_converted_module_type["type4"].update(frozenset(("Name", "Sdk_version", "Visibility", "Backend.Java.Platform_apis")))
 
     report_data = bp2build_progress.generate_report_data(
-        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False, show_converted=True)
+        module_graph, {'d', 'g'}, bp2build_progress.GraphFilterInfo(module_names={'a', 'f'}, package_dir=None), props_by_converted_module_type, use_queryview=False, show_converted=True, bp2build_metrics=Bp2BuildMetrics())
 
     expected_message = bp2build_pb2.Bp2buildConversionProgress(
       root_modules=[m.module.name for m in report_data.input_modules],
