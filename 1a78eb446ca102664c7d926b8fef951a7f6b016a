@@ -16,6 +16,24 @@
       "message": "Isn\u0027t the principled fix to have USE_RBE not retrigger ninja file regeneration? (Or am I missing something?)",
       "revId": "1a78eb446ca102664c7d926b8fef951a7f6b016a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53ad454_4a62f84e",
+        "filename": "bin/b",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-28T07:26:39Z",
+      "side": 1,
+      "message": "USE_RBE alone doesn\u0027t trigger ninja regeneration, but the toggling of USE_RBE values in the `m -\u003e b -\u003e m` order of invocation, since b explicitly set USE_RBE\u003dfalse, which is true by default.\n\nI updated the b script to not pass USE_RBE\u003dfalse, and have config.UseRBE() return false whenever Soong runs as bp2build and other non-soong_build modes.",
+      "parentUuid": "07d957a7_ead8e9eb",
+      "revId": "1a78eb446ca102664c7d926b8fef951a7f6b016a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
