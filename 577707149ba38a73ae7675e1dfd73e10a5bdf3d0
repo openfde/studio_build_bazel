@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66fc521_4380241e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-06-28T12:55:58Z",
+      "side": 1,
+      "message": "soong_integration-clean failure appears to be b/289141798. Not sure about the others - seem unrelated.",
+      "revId": "577707149ba38a73ae7675e1dfd73e10a5bdf3d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
