@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f3a999_caf20d1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-06-28T19:01:27Z",
+      "side": 1,
+      "message": "Currently does not handle stub library filtering. has_cc_stubs() takes in a Target as a parameter, but the list of dynamic deps in CcSharedLibraryInfo is composed of linker_input objects, which presents a challenge.",
+      "revId": "420721d163a1774f00512aba8d85c80640b19ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
