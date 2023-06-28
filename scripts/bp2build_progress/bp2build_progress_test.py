@@ -22,6 +22,8 @@ import queryview_xml
 import soong_module_json
 import unittest
 import unittest.mock
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics, UnconvertedReasonType
+import bp2build_pb2
 
 _queryview_graph = queryview_xml.make_graph([
     queryview_xml.make_module(
@@ -477,6 +479,97 @@ class Bp2BuildProgressTest(unittest.TestCase):
     )
 
     self.assertEqual(report_data.input_modules, expected_report_data.input_modules)
+
+  def test_generate_proto(self):
+
+    a = bp2build_progress.ModuleInfo(
+    name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None)
+    b = bp2build_progress.ModuleInfo(
+        name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None)
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type2', dirname='other', num_deps=1, created_by=None)
+    d = bp2build_progress.ModuleInfo(
+        name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None)
+    e = bp2build_progress.ModuleInfo(
+        name='e', kind='type3', dirname='other', num_deps=0, created_by=None)
+    f = bp2build_progress.ModuleInfo(
+        name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None)
+    g = bp2build_progress.ModuleInfo(
+        name='g', kind='type4', dirname='pkg2', num_deps=2, created_by=None)
+
+    module_graph = {}
+    module_graph[a] = bp2build_progress.DepInfo(direct_deps=set([b, c]), transitive_deps=set([d, e]))
+    module_graph[b] = bp2build_progress.DepInfo(direct_deps=set([d]))
+    module_graph[c] = bp2build_progress.DepInfo(direct_deps=set([e]))
+    module_graph[d] = bp2build_progress.DepInfo()
+    module_graph[e] = bp2build_progress.DepInfo()
+    module_graph[f] = bp2build_progress.DepInfo(direct_deps=set([b, g]), transitive_deps=set([d]))
+    module_graph[g] = bp2build_progress.DepInfo()
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules[b].update({a, f})
+    all_unconverted_modules[c].update({a})
+    all_unconverted_modules[e].update({a, c})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({b, c})
+    blocked_modules[b].update(set())
+    blocked_modules[c].update({e})
+    blocked_modules[f].update({b})
+    blocked_modules[e].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({b, c, e})
+    blocked_modules_transitive[b].update(set())
+    blocked_modules_transitive[c].update({e})
+    blocked_modules_transitive[f].update({b})
+    blocked_modules_transitive[e].update(set())
+
+    report_data = bp2build_progress.ReportData(
+      input_modules={
+          bp2build_progress.InputModule(a, 4, 3),
+          bp2build_progress.InputModule(f, 3, 1)
+      },
+      total_deps={b, c, d, e, g},
+      unconverted_deps={b, c, e},
+      all_unconverted_modules=all_unconverted_modules,
+      blocked_modules=blocked_modules,
+      blocked_modules_transitive=blocked_modules_transitive,
+      dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
+      kind_of_unconverted_modules={'type1: 1', 'type2: 2', 'type3: 1', 'type4: 1'},
+      converted={'d', 'g'},
+      show_converted=False,
+    )
+
+    bp2build_metrics = Bp2BuildMetrics()
+    bp2build_metrics.unconvertedModules["a"].type = 0
+    bp2build_metrics.unconvertedModules["b"].type = 3
+    bp2build_metrics.unconvertedModules["c"].type = 3
+    bp2build_metrics.unconvertedModules["f"].type = 3
+    bp2build_metrics.unconvertedModules["e"].type = 0
+
+    expected_message = bp2build_pb2.Bp2buildConversionProgress(
+      root_modules=[m.module.name for m in report_data.input_modules],
+      num_deps=len(report_data.total_deps),
+    )
+    for module, unconverted_deps in report_data.blocked_modules_transitive.items():
+      unconverted_reason_from_metrics = "NO_REASON"
+      if module.name in bp2build_metrics.unconvertedModules:
+        t = bp2build_metrics.unconvertedModules[module.name].type
+        unconverted_reason_from_metrics = UnconvertedReasonType.keys()[t]
+      expected_message.unconverted.add(
+          name=module.name,
+          directory=module.dirname,
+          type=module.kind,
+          unconverted_deps={d.name for d in unconverted_deps},
+          num_deps=module.num_deps,
+          unconverted_reason_from_metrics=unconverted_reason_from_metrics
+      )
+
+    message = bp2build_progress.generate_proto(report_data, '/tmp/test.pb', False, bp2build_metrics)
+
+    self.assertEqual(message, expected_message)
+
   def test_generate_report_data_show_converted(self):
     a = bp2build_progress.ModuleInfo(
         name='a', kind='type1', dirname='pkg', num_deps=2, created_by=None)
