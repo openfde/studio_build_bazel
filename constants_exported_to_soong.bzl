@@ -17,3 +17,6 @@ load("//build/bazel/rules/env_variables.bzl", _CAPTURED_ENV_VARS = "CAPTURED_ENV
 
 api_levels_released_versions = _api_levels_released_versions
 captured_env_vars = _CAPTURED_ENV_VARS
+bazel_sandwich_targets = [
+    ["//build/bazel/examples/partitions:system_image", "android"],
+]

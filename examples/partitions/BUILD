@@ -21,4 +21,6 @@ skip_fsck=true
     deps = [
         "//build/bazel/examples/apex/minimal:build.bazel.examples.apex.minimal",
     ],
+    zip_dep = "//build/bazel/bazel_sandwich:system.zip",
+    tags = ["manual"],
 )
