@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import argparse
+import zipfile
 
 def build_staging_dir(options_path, staging_dir_path, command_argv):
     '''Create a staging dir with provided file mapping and apply the command in the dir.
@@ -48,7 +49,7 @@ def build_staging_dir(options_path, staging_dir_path, command_argv):
     if not isinstance(options, dict):
         sys.exit(options_path + ": expected a JSON dict[str, ?]")
     for k in options.keys():
-        if k not in ["file_mapping"]:
+        if k not in ["file_mapping", "zip"]:
             sys.exit("Unknown option: " + str(k))
     if not isinstance(options.get("file_mapping", {}), dict):
         sys.exit(options_path + ": file_mapping: expected a JSON dict[str, str]")
@@ -63,6 +64,10 @@ def build_staging_dir(options_path, staging_dir_path, command_argv):
         if path_in_staging_dir.startswith('../'):
             sys.exit("Path attempts to break out of staging dir: " + path_in_staging_dir)
         file_mapping[path_in_staging_dir] = path_in_bazel
+
+    if options.get("zip"):
+        with zipfile.ZipFile(options["zip"], 'r') as zf:
+            zf.extractall(staging_dir_path)
 
     for path_in_staging_dir, path_in_bazel in file_mapping.items():
         path_in_staging_dir = os.path.join(staging_dir_path, path_in_staging_dir)
@@ -101,6 +106,9 @@ def build_staging_dir(options_path, staging_dir_path, command_argv):
             # For sandbox run these are the 2nd level symlinks and we need to resolve
             while os.path.islink(path_in_bazel) and 'execroot/__main__' in path_in_bazel:
                 path_in_bazel = os.readlink(path_in_bazel)
+
+        if os.path.exists(path_in_staging_dir):
+            sys.exit(f"error: {path_in_staging_dir} already exists from the zip file extraction")
 
         os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
         # shutil.copy copies the file data and the file's permission mode

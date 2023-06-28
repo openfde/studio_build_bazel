@@ -62,12 +62,18 @@ def _partition_impl(ctx):
         if not v.startswith("/system"):
             fail("Files outside of /system are not currently supported: %s", v)
 
-    staging_dir_builder_options_file = ctx.actions.declare_file(ctx.attr.name + "/staging_dir_builder_options.json")
-
-    ctx.actions.write(staging_dir_builder_options_file, json.encode({
+    staging_dir_builder_options = {
         # It seems build_image will prepend /system to the paths when building_system_image=true
         "file_mapping": {k.removeprefix("/system"): v.path for k, v in files.items()},
-    }))
+    }
+
+    extra_inputs = []
+    if ctx.attr.zip_dep:
+        staging_dir_builder_options["zip"] = ctx.files.zip_dep[0].path
+        extra_inputs.append(ctx.files.zip_dep[0])
+
+    staging_dir_builder_options_file = ctx.actions.declare_file(ctx.attr.name + "/staging_dir_builder_options.json")
+    ctx.actions.write(staging_dir_builder_options_file, json.encode(staging_dir_builder_options))
 
     staging_dir = ctx.actions.declare_directory(ctx.attr.name + "_staging_dir")
 
@@ -86,7 +92,7 @@ def _partition_impl(ctx):
         inputs = [
             image_info,
             staging_dir_builder_options_file,
-        ] + files.values(),
+        ] + files.values() + extra_inputs,
         tools = extra_tools + [
             build_image_files,
             python_interpreter,
@@ -125,6 +131,10 @@ _partition = rule(
         ),
         "image_properties": attr.string(
             doc = "The image property dictionary in key=value format. TODO: consider replacing this with explicit bazel properties for each property in this file.",
+        ),
+        "zip_dep": attr.label(
+            allow_single_file = True,
+            doc = "A zip file that will be extracted into the staging directory. This is intended to be used to import a make-built staging directory when building the partition with bazel.",
         ),
         "deps": attr.label_list(
             providers = [[InstallableInfo]],
