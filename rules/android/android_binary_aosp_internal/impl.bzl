@@ -21,9 +21,82 @@ load(
     "processing_pipeline",
 )
 load("@rules_android//rules:resources.bzl", _resources = "resources")
-load("@rules_android//rules:utils.bzl", "get_android_toolchain")
+load("@rules_android//rules:utils.bzl", "get_android_toolchain", "utils")
 load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
+load("//build/bazel/rules/apex:cc.bzl", "has_cc_stubs")
 load("//build/bazel/rules/common:api.bzl", "api")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
+
+CollectedCcStubsInfo = provider(
+    "Tracks cc stub libraries to exclude from APK packaging.",
+    fields = {
+        "stubs": "A depset of Cc stub library files",
+    },
+)
+
+_ATTR_ASPECTS = ["deps", "dynamic_deps", "implementation_dynamic_deps", "system_dynamic_deps", "src", "shared_debuginfo", "shared"]
+
+def _collect_cc_stubs_aspect_impl(_target, ctx):
+    stubs = []
+    extra_infos = []
+    for attr in _ATTR_ASPECTS:
+        if hasattr(ctx.rule.attr, attr):
+            gotten_attr = getattr(ctx.rule.attr, attr)
+            attr_as_list = gotten_attr
+            if type(getattr(ctx.rule.attr, attr)) == "Target":
+                attr_as_list = [gotten_attr]
+            for dep in attr_as_list:
+                if has_cc_stubs(dep):
+                    stubs.append(dep[CcSharedLibraryInfo].linker_input)
+            extra_infos.extend(utils.collect_providers(CollectedCcStubsInfo, attr_as_list))
+
+    for info in extra_infos:
+        stubs.extend(info.stubs.to_list())
+    return [CollectedCcStubsInfo(stubs = depset(stubs))]
+
+collect_cc_stubs_aspect = aspect(
+    implementation = _collect_cc_stubs_aspect_impl,
+    attr_aspects = ["*"],
+)
+
+def _get_lib_name_from_ctx(ctx):
+    return platforms.get_target_arch(ctx.attr._platform_utils)
+
+def _process_native_deps_aosp(ctx, **_unused_ctxs):
+    # determine where in the APK to put the .so files
+    lib_dir_name = _get_lib_name_from_ctx(ctx)
+
+    # determine list of stub cc libraries
+    stubs_to_ignore = []
+    for dep in ctx.attr.deps:
+        if CollectedCcStubsInfo in dep:
+            stubs_to_ignore = dep[CollectedCcStubsInfo].stubs.to_list()
+
+    # get all CcSharedLibraryInfo linker_inputs
+    shared_libs = []
+    for dep in ctx.attr.deps:
+        if CcSharedLibraryInfo in dep:
+            shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
+
+            for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
+                if dyndep[1] not in stubs_to_ignore:
+                    shared_libs.append(dyndep[1])
+
+    shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
+
+    libs = dict()
+    libs[lib_dir_name] = depset(shared_lib_files)
+
+    return struct(
+        name = "native_libs_ctx",
+        value = struct(providers = [
+            AndroidBinaryNativeLibsInfo(
+                libs,
+                None,
+                None,
+            ),
+        ]),
+    )
 
 def _process_manifest_aosp(ctx, **unused_ctxs):
     manifest_ctx = _resources.set_default_min_sdk(
@@ -42,6 +115,7 @@ def _process_manifest_aosp(ctx, **unused_ctxs):
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
     ManifestProcessor = _process_manifest_aosp,
+    NativeLibsProcessor = _process_native_deps_aosp,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
