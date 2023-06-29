@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28b2174_cce7562c",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-06-29T19:41:51Z",
+      "side": 1,
+      "message": "is the \"]\" intended?",
+      "range": {
+        "startLine": 130,
+        "startChar": 68,
+        "endLine": 130,
+        "endChar": 69
+      },
+      "revId": "88dd22f7e61f240ec31ddca0f1780dd76befae83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
