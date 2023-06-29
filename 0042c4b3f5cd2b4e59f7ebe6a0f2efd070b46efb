@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2c845c_042fc230",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-29T17:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecec22e0_59ce23aa",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c6951e_5283ac67",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab946ec7_c14cc820",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-29T17:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45c6951e_5283ac67",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41aa5784_4bed05ba",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-26T15:46:53Z",
       "side": 1,
       "message": "It occurs to me after thinking about this a little more that using the comments from the `javap` output feels brittle (changes in how output is formatted by javap could easily break this). What do you think of using a little java tool to do this instead? I wrote a short proof of concept java_binary that outputs the checks to stdout in aosp/2636159, we would just read from the output of that tool instead of the javap output and keep the rest of this script",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 53
+      },
+      "revId": "0042c4b3f5cd2b4e59f7ebe6a0f2efd070b46efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6cbbcd5_140d4949",
+        "filename": "rules/java/errorprone/getErrorProneDefaultDiffs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-06-29T17:16:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41aa5784_4bed05ba",
       "range": {
         "startLine": 91,
         "startChar": 0,
