@@ -65,6 +65,10 @@ class ModuleInfo:
         self.kind.endswith("__topDownMutatorModule"))
 
 @dataclasses.dataclass(frozen=True, order=True)
+class Test:
+  name: str
+
+@dataclasses.dataclass(frozen=True, order=True)
 class DepInfo:
   direct_deps: Set[ModuleInfo] = dataclasses.field(default_factory=set)
   transitive_deps: Set[ModuleInfo] = dataclasses.field(default_factory=set)
