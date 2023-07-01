@@ -124,8 +124,8 @@ def get_csv_columns_cmd(d: Path) -> str:
   :param d: the log directory
   :return: a quick shell command to view columns in metrics.csv
   """
-  csv_file = d.joinpath(METRICS_TABLE)
-  return f'head -n 1 "{csv_file.absolute()}" | sed "s/,/\\n/g" | less -N'
+  csv_file = d.joinpath(METRICS_TABLE).resolve()
+  return f'head -n 1 "{csv_file}" | sed "s/,/\\n/g" | less -N'
 
 
 def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
@@ -172,12 +172,12 @@ def get_cmd_to_display_tabulated_metrics(d: Path, ci_mode: bool) -> str:
 
 
 @functools.cache
-def get_top_dir(d: Path = Path('.').absolute()) -> Path:
+def get_top_dir(d: Path = Path('.').resolve()) -> Path:
   """Get the path to the root of the Android source tree"""
   top_dir = os.environ.get('ANDROID_BUILD_TOP')
   if top_dir:
     logging.info('ANDROID BUILD TOP = %s', d)
-    return Path(top_dir)
+    return Path(top_dir).resolve()
   logging.debug('Checking if Android source tree root is %s', d)
   if d.parent == d:
     sys.exit('Unable to find ROOT source directory, specifically,'
@@ -192,7 +192,7 @@ def get_top_dir(d: Path = Path('.').absolute()) -> Path:
 @functools.cache
 def get_out_dir() -> Path:
   out_dir = os.environ.get('OUT_DIR')
-  return Path(out_dir) if out_dir else get_top_dir().joinpath('out')
+  return Path(out_dir).resolve() if out_dir else get_top_dir().joinpath('out')
 
 
 @functools.cache
