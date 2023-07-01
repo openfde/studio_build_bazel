@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""
+TODO(usta): DO NOT SUBMIT without one-line documentation for bp2build_overview.
+TODO(usta): DO NOT SUBMIT without a detailed description of bp2build_overview.
+"""
+import argparse
+import math
+import os
+import subprocess
+import sys
+from collections.abc import Iterable
+from collections.abc import Mapping
+from pathlib import Path
+from string import Template
+from typing import Final
+
+from incremental_build.util import get_out_dir
+from incremental_build.util import get_top_dir
+
+N: Final[int] = 5
+
+
+def histogram(nums: Iterable[int | float], bin_count: int) -> tuple[
+  list[int], list[float]]:
+  """
+  assigns `nums` into the`bin_count` bins
+  :param nums: the input data for the histogram
+  :param bin_count: the number of bins to use
+  :return: frequency for each bin and the (bin_count+1) boundary values,
+  i.e. the equispaced ticks
+  """
+  frequencies = [0] * bin_count
+  min_num: int = math.floor(min(nums))
+  max_num: int = math.ceil(max(nums))
+  if max_num == min_num:
+    max_num = min_num + 1
+  width: float = (max_num - min_num) / bin_count
+
+  for n in nums:
+    bucket = math.floor((n - min_num) // width)
+    if bucket == bin_count:
+      bucket -= 1
+    frequencies[bucket] += 1
+  ticks = [min_num + i * width for i in range(bin_count + 1)]
+
+  return frequencies, ticks
+
+
+_SECTION_1 = '''
+set datafile separator ','
+# set terminal dumb
+set terminal svg dynamic
+set output '$output'
+set style fill solid 0.4 
+set boxwidth 0.6 relative
+
+set lmargin 8
+#set grid ytics
+
+set xrange[$xrange]
+'''
+
+_SECTION_2 = f'''
+set xtics nomirror
+set xlabel "$xlabel in $dir"
+set ylabel "frequency"
+'''
+
+_MULTIPLOT_TEMPLATE = Template(f'''
+{_SECTION_1}
+set multiplot layout 2,1
+
+set yrange[$yrange1]
+unset xtics
+set border 14
+plot filename using 1:2 with boxes notitle
+
+set yrange[$yrange2]
+set border 11
+{_SECTION_2}
+replot
+''')
+
+_PLOT_TEMPLATE = Template(f'''
+{_SECTION_1}
+set yrange[$yrange]
+{_SECTION_2}
+plot filename using 1:2 with boxes notitle
+''')
+
+
+def plot(xlabel: str, where: Path, freqs: list[int], ticks: list[float]):
+  maxf = max(freqs)
+  minf = min(freqs)
+  tail_maxf = max(freqs[1:])
+  xrange = (ticks[0], ticks[-1])
+
+  def s(pair: tuple[float, float]) -> str:
+    return f'{pair[0]}:{pair[1]}'
+
+  d = get_out_dir().joinpath('perf')
+  os.makedirs(d, exist_ok=True)
+
+  gnuplot_file = d.joinpath(f'{xlabel}.gnuplot')
+  csv_file = d.joinpath(f'{xlabel}.csv')
+  output_file = d.joinpath(f'{xlabel}.svg')
+  params = {
+      'xrange': s(xrange),
+      'xlabel': xlabel,
+      'output': output_file,
+      'dir': where.relative_to(get_top_dir())
+  }
+  yrange = (max(0, minf - 1), maxf + 1)
+  with open(gnuplot_file, mode="w+t") as gp, open(csv_file, mode="w+t") as csv:
+    if maxf > 10 * tail_maxf:
+      yrange2 = (yrange[0], tail_maxf + 1)
+      spread = yrange2[1] - yrange2[0]
+      yrange1 = (maxf - spread // 2, maxf + (spread + 1) // 2)
+      gnuplot_script = _MULTIPLOT_TEMPLATE.substitute(
+          yrange1=s(yrange1),
+          yrange2=s(yrange2),
+          **params)
+    else:
+      gnuplot_script = _PLOT_TEMPLATE.substitute(
+          yrange=s(yrange),
+          **params)
+    gp.write(gnuplot_script)
+    gp.flush()
+    csv_text = to_csv(freqs, ticks)
+    csv.write(csv_text)
+    csv.flush()
+    # add -p if u set terminal dumb
+    subprocess.run(f'gnuplot -e "filename=\'{csv.name}\'" {gp.name}',
+                   shell=True, check=True)
+    print(f'See {output_file}')
+
+
+def to_csv(freqs: list[int], ticks: list[float]) -> str:
+  output = 'x,frequency\n'
+  for i, freq in enumerate(freqs):
+    midpoint = (ticks[i] + ticks[i + 1]) / 2
+    output += f'{midpoint:.1f},{freq}\n'
+  return output
+
+
+def parse_sizes(output: str) -> Mapping[Path, int]:
+  m = {Path(file): int(size) for size, file in
+       (line.split(':', 1) for line in output.splitlines())}
+  return m
+
+
+def extremities(xlabel: str, a: Mapping[str, int | float]):
+  print(xlabel)
+  aslist = list(a.items())
+  for f, s in aslist[:N]:
+    print(f'{s:10,} {f}')
+  print(' ' * 11, '...')
+  for f, s in aslist[-N:]:
+    print(f'{s:10,} {f}')
+
+
+def main(where: Path, bin_count: int):
+  top = get_top_dir().resolve()
+  out = get_out_dir().resolve()
+  ws = out.joinpath('soong', 'workspace')
+  in_ws = ws.joinpath(where.relative_to(top))
+  if not in_ws.exists():
+    sys.exit(f'{in_ws} does not exist.\nHave you run bp2build yet?')
+  cmd = f'find {in_ws} -name BUILD.bazel ' \
+        f'| xargs stat -L -c "%s:%n" | sort -n -r'
+  print(f'Running {cmd}')
+  bz2size = parse_sizes(
+      subprocess.check_output(cmd, shell=True, text=True))
+
+  ignore_out = f'-not -path "{out}"' if out.is_relative_to(top) else ''
+  cmd = f'find {where} -type f -name Android.bp {ignore_out} ' \
+        f'| xargs stat -L -c "%s:%n" | sort -n -r'
+  print(f'Running {cmd}')
+  bp2size = parse_sizes(
+      subprocess.check_output(cmd, shell=True, text=True))
+
+  def x(build: Path) -> float:
+    bp = top.joinpath(build.relative_to(ws)).with_name('Android.bp')
+    bp_size = bp2size.get(bp)
+    return math.inf if bp_size is None else float(bz2size[build]) / bp_size
+
+  bz2size_ratio: dict[str, float] = {b: x(b) for b in bz2size.keys()}
+  bz2size_ratio = {f: x for f, x in sorted(bz2size_ratio.items(),
+                                           key=lambda pair: pair[1],
+                                           reverse=True)
+                   if x is not math.inf}
+
+  for xlabel, dataset in {'Android.bp': bp2size,
+                          'BUILD.bazel': bz2size,
+                          'BUILDvBp': bz2size_ratio}.items():
+    extremities(xlabel, dataset)
+    plot(xlabel, where, *histogram(dataset.values(), bin_count))
+
+
+if __name__ == "__main__":
+  p = argparse.ArgumentParser()
+
+
+  def valid_path(s: str) -> Path:
+    as_is = Path(s).resolve()
+    if as_is.is_relative_to(get_top_dir()):
+      return as_is
+    else:
+      sys.exit(f'Directory "{as_is}" is not under "{get_top_dir()}".\n'
+               f'Maybe you need to specify ANDROID_BUILD_TOP env var')
+
+
+  p.add_argument('-n', '--bins', type=int, default=20)
+  p.add_argument('dir', type=valid_path, default=get_top_dir(), nargs='?')
+  options = p.parse_args()
+  main(options.dir, options.bins)
