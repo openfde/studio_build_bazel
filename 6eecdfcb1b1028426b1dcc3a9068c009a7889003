@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c371e33f_801c2444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2011777
+      },
+      "writtenOn": "2023-07-02T14:46:38Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:build/bazel/bazel.WORKSPACE",
+      "revId": "6eecdfcb1b1028426b1dcc3a9068c009a7889003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
