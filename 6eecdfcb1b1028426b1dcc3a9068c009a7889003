@@ -33,6 +33,24 @@
       "message": "fixes",
       "revId": "6eecdfcb1b1028426b1dcc3a9068c009a7889003",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6c6410_db76e2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1726181
+      },
+      "writtenOn": "2023-07-03T01:30:21Z",
+      "side": 1,
+      "message": "Could you elaborate?",
+      "parentUuid": "82c8fea9_43bc1a8e",
+      "revId": "6eecdfcb1b1028426b1dcc3a9068c009a7889003",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
