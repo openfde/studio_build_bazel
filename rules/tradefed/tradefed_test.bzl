@@ -18,7 +18,7 @@ load(
     "//build/bazel/rules/test_common:paths.bzl",
     "get_output_and_package_dir_based_path",
 )
-load(":tradefed.bzl", "tradefed_device_test", "tradefed_host_driven_test")
+load(":tradefed.bzl", "tradefed_device_driven_test", "tradefed_host_driven_device_test")
 
 tradefed_dependencies = [
     "atest_tradefed.sh",
@@ -62,9 +62,8 @@ def tradefed_cc_outputs():
         srcs = ["foo.c"],
         tags = ["manual"],
     )
-    tradefed_device_test(
+    tradefed_device_driven_test(
         name = name,
-        test_identifier = target,
         tags = ["manual"],
         test = target,
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
@@ -76,9 +75,9 @@ def tradefed_cc_outputs():
         name = name + "_test",
         target_under_test = name,
         expected_outputs = [
-            "tradefed_test_" + name + ".sh",
+            name + ".sh",
             "result-reporters.xml",
-            target + ".config",
+            name + ".config",
         ] + tradefed_dependencies,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
@@ -92,9 +91,8 @@ def tradefed_cc_host_outputs():
         name = target,
         tags = ["manual"],
     )
-    tradefed_host_driven_test(
+    tradefed_host_driven_device_test(
         name = name,
-        test_identifier = target,
         tags = ["manual"],
         test = target,
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
@@ -106,9 +104,9 @@ def tradefed_cc_host_outputs():
         name = name + "_test",
         target_under_test = name,
         expected_outputs = [
-            "tradefed_test_" + name + ".sh",
+            name + ".sh",
             "result-reporters.xml",
-            target + ".config",
+            name + ".config",
         ] + tradefed_dependencies,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
@@ -122,9 +120,8 @@ def tradefed_cc_host_outputs_generate_test_config():
         name = target,
         tags = ["manual"],
     )
-    tradefed_host_driven_test(
+    tradefed_host_driven_device_test(
         name = name,
-        test_identifier = target,
         tags = ["manual"],
         test = target,
         template_test_config = "//build/make/core:native_host_test_config_template.xml",
@@ -140,9 +137,9 @@ def tradefed_cc_host_outputs_generate_test_config():
         name = name + "_test",
         target_under_test = name,
         expected_outputs = [
-            "tradefed_test_" + name + ".sh",
+            name + ".sh",
             "result-reporters.xml",
-            target + ".config",
+            name + ".config",
         ] + tradefed_dependencies,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
