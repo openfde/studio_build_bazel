@@ -4,6 +4,7 @@ set -e
 TEST_PATH="${TEST_SRCDIR}"
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 PATH_ADDITIONS="{PATH_ADDITIONS}"
+read -a ADDITIONAL_TRADEFED_OPTIONS <<< "{additional_tradefed_options}"
 
 export PATH="$SCRIPT_DIR:${PATH}"
 # Prepend the REMOTE_JAVA_HOME environment variable to the path to ensure
@@ -28,9 +29,11 @@ atest_tradefed.sh template/atest_local_min \
     "${ADDITIONAL_TRADEFED_OPTIONS[@]}" \
     --bazel-exit-code-result-reporter:file=${exit_code_file} \
     --bazel-xml-result-reporter:file=${XML_OUTPUT_FILE} \
-    --proto-output-file="${TEST_UNDECLARED_OUTPUTS_DIR}/proto-results" \
     --log-file-path="${TEST_UNDECLARED_OUTPUTS_DIR}" \
     "$@"
+# TODO(b/288869073): --proto-output-file doesn't appear to be an option when ran
+# with roboleaf-mode.
+# --proto-output-file="${TEST_UNDECLARED_OUTPUTS_DIR}/proto-results" \
 
 # Use the TF exit code if it terminates abnormally.
 tf_exit=$?
