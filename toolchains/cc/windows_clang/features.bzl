@@ -119,6 +119,25 @@ copy_dynamic_libraries_to_binary_feature = feature(
     enabled = True,
 )
 
+dbg_feature = feature(
+    name = "dbg",
+    flag_sets = [
+        flag_set(
+            actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            flag_groups = [
+                flag_group(flags = ["/Od"]),
+            ],
+        ),
+        flag_set(
+            actions = LINK_ACTIONS,
+            flag_groups = [
+                flag_group(flags = ["/INCREMENTAL:NO"]),
+            ],
+        ),
+    ],
+    implies = ["generate_pdb_file"],
+)
+
 def_file_feature = feature(
     name = "def_file",
     enabled = True,
@@ -451,6 +470,35 @@ libraries_to_link_feature = feature(
 )
 
 no_windows_export_all_symbols_feature = feature(name = "no_windows_export_all_symbols")
+
+opt_feature = feature(
+    name = "opt",
+    flag_sets = [
+        flag_set(
+            actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            flag_groups = [
+                flag_group(flags = [
+                    "/O2",
+                    # Allow removal of unused sections and code folding at link
+                    # time.
+                    "/Gy",
+                    "/Gw",
+                ]),
+            ],
+        ),
+        flag_set(
+            actions = LINK_ACTIONS,
+            flag_groups = [
+                flag_group(flags = [
+                    # Control flow guards
+                    "/GUARD:CF",
+                    "/OPT:REF",
+                    "/OPT:ICF",
+                ]),
+            ],
+        ),
+    ],
+)
 
 output_execpath_feature = feature(
     name = "output_execpath_flags",
