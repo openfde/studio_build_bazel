@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048180862",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62fe1c83_2ed14ab9",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-05T21:14:24Z",
+      "side": 1,
+      "message": "syntax error near :",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "d930ac915fdc57a52571bb62283e703178d41c90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
