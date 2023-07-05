@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "063a884f_1fc392e6",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-07-05T16:38:28Z",
+      "side": 1,
+      "message": "Add this here:\n\nsource $(cd $(dirname $BASH_SOURCE) \u0026\u003e /dev/null \u0026\u0026 pwd)/../../make/shell_utils.sh\nrequire_top",
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a23c1785_f16ccf74",
         "filename": "bin/printflags",
         "patchSetId": 1
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf9a99e7_39ae18dd",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-07-05T16:38:28Z",
+      "side": 1,
+      "message": "I think it\u0027s okay if we consider this script as \"part of the build system.\"\n\nBy the way, don\u0027t hard code \"out\", use $(getoutdir) from shell_utils.sh to know where the out directory is.",
+      "parentUuid": "a23c1785_f16ccf74",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec4c39a0_adc1317a",
         "filename": "bin/printflags",
         "patchSetId": 1
@@ -37,6 +78,30 @@
       "writtenOn": "2023-07-05T14:56:50Z",
       "side": 1,
       "message": "Should I call soong instead? It would make for a better user experience.\n\nBecause the required environment variables are not exported, calling `m` here won\u0027t work. What\u0027s the correct soong_ui.bash invocation to use instead?",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af05415_baf09113",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-07-05T16:38:28Z",
+      "side": 1,
+      "message": "If you want to make this script run it, I\u0027d suggest always building, so it\u0027s always up to date.  The command for that is build/soong/soong_ui.bash --make-mode $(flags_file).  I\u0027d use the actual file name so that if we do ever move the intermediates file it\u0027ll fail rather than building the phony target and using the real one.\n\nIf you want to tell people to run it, m all_aconfig_declarations is probably good enough, because it\u0027s shorter.",
+      "parentUuid": "ec4c39a0_adc1317a",
       "range": {
         "startLine": 20,
         "startChar": 3,
