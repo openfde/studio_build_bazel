@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "788a9fdc_952852c2",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-07-05T20:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063a884f_1fc392e6",
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a23c1785_f16ccf74",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I think it\u0027s okay if we consider this script as \"part of the build system.\"\n\nBy the way, don\u0027t hard code \"out\", use $(getoutdir) from shell_utils.sh to know where the out directory is.",
       "parentUuid": "a23c1785_f16ccf74",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9304580_510392c8",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-07-05T20:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9a99e7_39ae18dd",
       "range": {
         "startLine": 18,
         "startChar": 42,
