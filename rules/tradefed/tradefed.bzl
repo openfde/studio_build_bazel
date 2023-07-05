@@ -291,7 +291,7 @@ PushFilePreparer or SuiteApkInstaller.
 
 def tradefed_test_suite(
         name,
-        test_name,
+        test_dep,
         test_config,
         template_configs,
         template_install_base,
