@@ -51,6 +51,32 @@
       },
       "revId": "aa94fee6b1d2dadfcbe0d53d66cf8208b32e380c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048176250",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3874715e_f02c2597",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-05T21:20:33Z",
+      "side": 1,
+      "message": "syntax error near :",
+      "range": {
+        "startLine": 86,
+        "startChar": 41,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "aa94fee6b1d2dadfcbe0d53d66cf8208b32e380c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
