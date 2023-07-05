@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224e8444_f4d0571c",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": "nit:filename",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9b2e51_1b256a18",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": ", mapping check name to severity?",
+      "range": {
+        "startLine": 38,
+        "startChar": 75,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c8867a9_b50de514",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": "You can directly return this without creating the checks variable (and omit it in the docstring)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bd02f9_ad5f0843",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": "`and bazel_defaults[check]!\u003dSeverity.DISABLED_CHECKS` ?",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b02165_bea09ff8",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": "soong_severity",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0426c80_ae8ab169",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-05T19:43:58Z",
+      "side": 1,
+      "message": "Here and below wdyt of using this format:\n`\"    # Errorprone {severity}\\n\".format(severity\u003dseverity.name)`",
+      "range": {
+        "startLine": 128,
+        "startChar": 14,
+        "endLine": 128,
+        "endChar": 59
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
