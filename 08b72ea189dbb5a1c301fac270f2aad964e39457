@@ -152,6 +152,30 @@
       },
       "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70bcb304_8d176508",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-07-05T20:23:39Z",
+      "side": 1,
+      "message": "Difficult choice. I went with printing instructions rather than unconditionally calling soong because I imagine people will run `printflags` a couple of times in quick succession while getting their `| grep \u003cpattern\u003e` right, or trying different `--format\u003d...` options. Waiting for soong to spin up every time would be annoying.\n\nIf bazel is ~instant we can revisit this when bazel support has been added?",
+      "parentUuid": "8af05415_baf09113",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
