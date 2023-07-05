@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23c1785_f16ccf74",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-07-05T14:56:50Z",
+      "side": 1,
+      "message": "Script still relies on the secret .intermediates file. Can we teach soong to place a copy of the file in $ANDROID_PRODUCT_OUT, next to module-info.json?",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 18,
+        "endChar": 56
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4c39a0_adc1317a",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-07-05T14:56:50Z",
+      "side": 1,
+      "message": "Should I call soong instead? It would make for a better user experience.\n\nBecause the required environment variables are not exported, calling `m` here won\u0027t work. What\u0027s the correct soong_ui.bash invocation to use instead?",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "08b72ea189dbb5a1c301fac270f2aad964e39457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
