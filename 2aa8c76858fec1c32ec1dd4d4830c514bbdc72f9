@@ -16,6 +16,24 @@
       "message": "Can you pull out the stub cc rules into a separate change? I\u0027m hoping to have those imported before we need to update bazel.\n\nAdding Romain for java context and cc-ing Chris as next person taking over the release process",
       "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b739bf9_d4cd9b59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-06T18:39:51Z",
+      "side": 1,
+      "message": "Could we submit the stub cc rules for now? They should be trivial to remove when adding the real cc rules, and you\u0027ll have to update the WORKSPACE file when doing that anyways. I\u0027d rather not add another blocker to the bazel update.",
+      "parentUuid": "cb0127fe_9ed6e9f3",
+      "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
