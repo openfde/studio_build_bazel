@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbcabed_9a76df10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "to clarify, does this include when a test is configured to run on both device/not? the code reads like both, but would be good to clarify in the commit message as well",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74676d6d_e864a03d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "It\u0027s worth us considering this strategy in comparison to how we expect folks to run non-test targets.",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adcdd2c_a26f1b92",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "This seems brittle, especially considering things like linux bionic, linux musl -- can you file a TODO to better improve distinguishing device/not?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ca601f_32d647e9",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "We should also consider how we want to handle cases that set `multilib: \"both\"` -- particularly as that is the [default](https://cs.android.com/android/platform/superproject/+/refs/heads/master:build/soong/cc/test.go;l\u003d489;drc\u003d7bb4243a97d53af6cbd4de21bcc61556a758898b) for cc_test.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57df2b9_00962498",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "why do we need to symlink rather than return the original?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c1d291_ed757fab",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "why is this in basename rather than \u003d\u003d ? what about cases where the user sets `stem` to something other than the label?",
+      "range": {
+        "startLine": 152,
+        "startChar": 39,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1607176_afc05839",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "Are we actually using CcInfo anywhere?",
+      "range": {
+        "startLine": 239,
+        "startChar": 12,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d2a34e_4aa6cbbd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "This _may_ present some complexity that we\u0027ll need to consider as e.g. tradefed depends on some android_test modules",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 53
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ce027c_9ebb4b0e",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "is this a restriction we\u0027re imposing or was preexisting?",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 102
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01d78ae_d62edcf6",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T21:13:14Z",
+      "side": 1,
+      "message": "Is this regression acceptable @hzalek@google.com ? can we make this optional so that it only impacts roboleaf-mode and not other modes?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 70
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
