@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6315ed_e721c255",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-06T17:56:53Z",
+      "side": 1,
+      "message": "Let\u0027s move the file writing step out of this function so the unit test doesn\u0027t need to do any disk I/O",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 76
+      },
+      "revId": "383e1f1775fbd9c72981c653098e4853728502f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0183e5ec_a0444dca",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-06T17:56:53Z",
+      "side": 1,
+      "message": "UnconvertedReasonType.Name(t)",
+      "range": {
+        "startLine": 270,
+        "startChar": 42,
+        "endLine": 270,
+        "endChar": 73
+      },
+      "revId": "383e1f1775fbd9c72981c653098e4853728502f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6cac3de_dd752864",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-06T17:56:53Z",
+      "side": 1,
+      "message": "This looks unused",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 49
+      },
+      "revId": "383e1f1775fbd9c72981c653098e4853728502f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
