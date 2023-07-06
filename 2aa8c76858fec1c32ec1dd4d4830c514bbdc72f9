@@ -34,6 +34,24 @@
       "parentUuid": "cb0127fe_9ed6e9f3",
       "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51f7afc_f883ea7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-06T18:44:53Z",
+      "side": 1,
+      "message": "Pulling the stubbing of rules_cc to a separate CL is good practices anyway ala https://google.github.io/eng-practices/review/developer/small-cls.html.\n\nGiven we have \u003e1 week, we can either proceed with the stubbing CL or not dependent on whether the rules_cc is imported in time.",
+      "parentUuid": "6b739bf9_d4cd9b59",
+      "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
