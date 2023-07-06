@@ -52,6 +52,24 @@
       "parentUuid": "6b739bf9_d4cd9b59",
       "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4556c558_032b2193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-06T18:50:49Z",
+      "side": 1,
+      "message": "Ok, I pulled it out. I\u0027ll keep it in the topic with the bazel update.",
+      "parentUuid": "d51f7afc_f883ea7d",
+      "revId": "2aa8c76858fec1c32ec1dd4d4830c514bbdc72f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
