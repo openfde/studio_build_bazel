@@ -16,6 +16,24 @@
       "message": "License headers",
       "revId": "d7154381917a22506bf28cbf545c95d7c7f3ebfe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851f0a0f_f4a40736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-07-07T18:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36657889_1be44a30",
+      "revId": "d7154381917a22506bf28cbf545c95d7c7f3ebfe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
