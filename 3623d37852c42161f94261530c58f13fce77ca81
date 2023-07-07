@@ -45,6 +45,30 @@
       },
       "revId": "3623d37852c42161f94261530c58f13fce77ca81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e6ffd1_8efbb7f8",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-07T14:16:52Z",
+      "side": 1,
+      "message": "How about this ?\n```\n  output_file \u003d args.out_file\n  proto_file \u003d args.proto_file\n  if mode \u003d\u003d \"graph\":\n    dot_file \u003d generate_dot_file(module_adjacency_list, converted,\n                                 args.show_converted)\n    output_file.write(dot_file)\n  elif mode \u003d\u003d \"report\":\n    report_data \u003d generate_report_data(module_adjacency_list, converted,\n                                       graph_filter, args.show_converted)\n    report \u003d generate_report(report_data)\n    output_file.write(report)\n    if proto_file:\n      bp2build_conversion_progress_message \u003d generate_proto(report_data, use_queryview, bp2build_metrics)\n      with open(proto_file, \"wb\") as f:\n        f.write(bp2build_conversion_progress_message.SerializeToString())\n```",
+      "parentUuid": "4099ef77_454e6a61",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 39
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
