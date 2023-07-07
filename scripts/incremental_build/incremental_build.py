@@ -232,8 +232,6 @@ def main():
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
     nonlocal stop_building
-    metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
-    summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
@@ -271,15 +269,10 @@ def main():
           logging.critical(f'Build did not stabilize in {run} attempts')
 
         perf_metrics.archive_run(run_dir, build_info)
-        # we are doing tabulation and summary after each run
-        # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
-        with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
-          pretty.summarize_metrics(mf, sf)
-        if run == 0:
-          perf_metrics.display_tabulated_metrics(user_input.log_dir,
-                                                 user_input.ci_mode)
-          pretty.display_summarized_metrics(user_input.log_dir)
+        if cuj_group != cuj_catalog.Warmup and run == 0:
+          display('^time$')  # display intermediate results
+
         if build_info.actions == 0:
           # build has stabilized
           break
@@ -293,6 +286,7 @@ def main():
       run_cuj_group(cuj_catalog.Warmup)
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
+    display(r'^(?:time|bp2build|soong_build/\*\.bazel)$')
 
 
 class InfoAndBelow(logging.Filter):
