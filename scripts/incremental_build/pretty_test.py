@@ -17,6 +17,7 @@ import unittest
 from typing import TextIO
 
 from pretty import summarize
+from plot_metrics import Aggregation
 
 
 class PrettyTest(unittest.TestCase):
@@ -24,30 +25,30 @@ class PrettyTest(unittest.TestCase):
   def test_summarize(self):
     def metrics() -> TextIO:
       return io.StringIO(textwrap.dedent(
-          'build_result,build_type,description,targets,a,ab,ac\n'
-          'SUCCESS,B1,WARMUP,nothing,1,10,1:00\n'
-          'SUCCESS,B1,do it,something,10,200\n'
-          'SUCCESS,B1,rebuild-1,something,4,,1:04\n'
-          'SUCCESS,B1,rebuild-2,something,6,55,1:07\n'
-          'TEST_FAILURE,B2,do it,something,601\n'
-          'TEST_FAILURE,B2,do it,nothing,3600\n'
-          'TEST_FAILURE,B2,undo it,something,240\n'
-          'FAILED,B3,,,70000,70000,7:00:00'))
+        'build_result,build_type,description,targets,a,ab,ac\n'
+        'SUCCESS,B1,WARMUP,nothing,1,10,1:00\n'
+        'SUCCESS,B1,do it,something,10,200\n'
+        'SUCCESS,B1,rebuild-1,something,4,,1:04\n'
+        'SUCCESS,B1,rebuild-2,something,6,55,1:07\n'
+        'TEST_FAILURE,B2,do it,something,601\n'
+        'TEST_FAILURE,B2,do it,nothing,3600\n'
+        'TEST_FAILURE,B2,undo it,something,240\n'
+        'FAILED,B3,,,70000,70000,7:00:00'))
 
     with self.subTest('a$'):
-      result = summarize(metrics(), 'a$')
+      result = summarize(metrics(), 'a$', Aggregation.MAX)
       self.assertEqual(len(result), 1)
       self.assertEqual(result['a'],
                        'cuj,targets,B1,B2\n'
                        'WARMUP,nothing,1,\n'
                        'do it,something,10,601\n'
                        'do it,nothing,,3600\n'
-                       'rebuild,something,5[N=2],\n'
+                       'rebuild,something,6[N=2],\n'
                        'undo it,something,,240'
                        )
 
     with self.subTest('a.$'):
-      result = summarize(metrics(), 'a.$')
+      result = summarize(metrics(), 'a.$', Aggregation.MEDIAN)
       self.assertEqual(len(result), 2)
       self.assertEqual(result['ab'],
                        'cuj,targets,B1,B2\n'
@@ -67,7 +68,7 @@ class PrettyTest(unittest.TestCase):
                        )
 
       with self.subTest('multiple patterns'):
-        result = summarize(metrics(), 'ab', 'ac')
+        result = summarize(metrics(), 'a(b|c)', Aggregation.AVG)
         self.assertEqual(len(result), 2)
 
 
