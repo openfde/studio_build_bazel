@@ -70,6 +70,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5364eb2_ed5d8951",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-07-07T15:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8867a9_b50de514",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09bd02f9_ad5f0843",
@@ -93,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e5c45b_1b018029",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-07-07T15:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09bd02f9_ad5f0843",
+      "range": {
+        "startLine": 73,
+        "startChar": 15,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b02165_bea09ff8",
@@ -106,6 +154,30 @@
       "writtenOn": "2023-07-05T19:43:58Z",
       "side": 1,
       "message": "soong_severity",
+      "range": {
+        "startLine": 74,
+        "startChar": 18,
+        "endLine": 74,
+        "endChar": 27
+      },
+      "revId": "ac8e1b314a2212b41b942e65fe66c3caad3045cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e70abf8b_4939d5b6",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-07-07T15:51:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b02165_bea09ff8",
       "range": {
         "startLine": 74,
         "startChar": 18,
