@@ -16,11 +16,14 @@ import csv
 import datetime
 import itertools
 import logging
+import os
 import re
 import statistics
 import subprocess
+import tempfile
 import textwrap
 from pathlib import Path
+from string import Template
 
 from typing.io import TextIO
 
@@ -55,6 +58,9 @@ def _acceptable(row: Row) -> bool:
   return not failure
 
 
+_temporal_props: set[str] = set()
+
+
 def _median_value(prop: str, rows: list[Row]) -> str:
   if not rows:
     return ''
@@ -70,24 +76,22 @@ def _median_value(prop: str, rows: list[Row]) -> str:
   else:
     vals = [util.period_to_seconds(x) for x in vals]
     cell = util.hhmmss(datetime.timedelta(seconds=statistics.median(vals)))
+    _temporal_props.add(prop)
 
   if len(vals) > 1:
     cell = f'{cell}[N={len(vals)}]'
   return cell
 
 
-def summarize_metrics(metrics: TextIO, summary: TextIO):
+def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   """
   Args:
     metrics: csv detailed input, each row corresponding to a build
-    summary: csv summarized output
+    regexes: properties to be summarized
   """
-  summary.write(summarize(metrics, '^time$').get('time'))
-
-
-def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   assert len(regexes) > 0
   reader = csv.DictReader(metrics)
+  _temporal_props.clear()
 
   # get all matching properties
   def expand(regex: str):
@@ -122,7 +126,7 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   # remove duplicates while preserving insertion order
   properties = dict.fromkeys(list(properties)).keys()
   if len(properties) == 0:
-    raise Exception('no matching properties found')
+    logging.error('no matching properties found')
   return {prop: tabulate(prop) for prop in properties}
 
 
@@ -139,6 +143,75 @@ def display_summarized_metrics(log_dir: Path):
     --OR--
     pretty.sh {log_dir.joinpath(util.METRICS_TABLE)}
   '''), output, cmd)
+
+
+_GNUSCRIPT = Template(r'''# generated script
+set datafile separator ','
+
+set terminal svg dynamic
+set termoption noenhanced
+set output '$output'
+
+set xtics rotate
+set ydata $ydata
+set timefmt "%M:%S"  # assume no data point exceeds 59:59
+
+$$data << EOD
+$data
+EOD
+
+plot \
+  $$data using (column(0)):3:xticlabels(1) ti col with linespoints, \
+  ${has_2}$$data using (column(0)):4 ti col with linespoints, \
+  ${has_3}$$data using (column(0)):5 ti col with linespoints, \
+  ${has_4}$$data using (column(0)):6 ti col with linespoints, \
+  ${has_5}$$data using (column(0)):7 ti col with linespoints, \
+  # add more lines if the number of build types increases
+unset output
+set terminal dumb 200 40
+replot
+''')
+
+
+def plot_script(csv_data: str, output: Path, is_temporal: bool) -> str:
+  header_row = csv_data[0: csv_data.find('\n')]
+  build_type_count = sum(
+      1 for h in header_row.split(',') if h not in ('cuj', 'targets'))
+  if build_type_count > 5:
+    raise RuntimeError(
+        f'change template to support {build_type_count} build types')
+  has = {f'has_{i}': '' if i <= build_type_count else '#' for i in range(2, 6)}
+
+  script = _GNUSCRIPT.substitute(
+      data=csv_data,
+      output=output,
+      ydata='time' if is_temporal else '#num',
+      **has)
+  return script
+
+
+def plot(csv_data: str, output: Path, is_temporal: bool):
+  lines = []
+  for line in csv_data.splitlines():
+    if 'rebuild' in line or 'WARMUP' in line:
+      continue
+    lines.append(line)
+
+  if len(lines) <= 1:
+    return
+  os.makedirs(output.parent, exist_ok=True)
+  script = plot_script('\n'.join(lines), output, is_temporal)
+
+  with tempfile.NamedTemporaryFile("w+t") as gnuplot:
+    gnuplot.write(script)
+    gnuplot.flush()
+    p = subprocess.run(f'gnuplot -p {gnuplot.name}',
+                       shell=True, check=False)
+    logging.debug('GnuPlot script:\n%s', script)
+    if p.returncode:
+      logging.error('Failed to plot:\n%s', script)
+    else:
+      logging.info('See %s', output)
 
 
 def main():
@@ -169,6 +242,8 @@ def main():
       if options.csv:
         logging.info(s)
       else:
+        plot(s, input_file.parent.joinpath('plots').joinpath(f'{prop}.svg'),
+             prop in _temporal_props)
         p = subprocess.run(
             f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
             shell=True, text=True, check=True, capture_output=True)

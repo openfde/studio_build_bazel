@@ -14,9 +14,11 @@
 import io
 import textwrap
 import unittest
+from pathlib import Path
 from typing import TextIO
 
 from pretty import summarize
+from pretty import plot_script
 
 
 class PrettyTest(unittest.TestCase):
@@ -69,6 +71,36 @@ class PrettyTest(unittest.TestCase):
       with self.subTest('multiple patterns'):
         result = summarize(metrics(), 'ab', 'ac')
         self.assertEqual(len(result), 2)
+
+  def test_plot_script(self):
+    csv_data = textwrap.dedent('''
+      cuj,targets,SOONG_ONLY,MIXED_PROD
+      c1,libc adbd,5:01,7:23
+    ''')[1:]
+    script = plot_script(csv_data, Path('blah'), is_temporal=True)
+    self.assertEqual(script, textwrap.dedent(r'''
+      # generated script
+      set datafile separator ','
+      #set terminal dumb
+      set terminal svg dynamic
+      set output 'blah'
+      set termoption noenhanced
+      set xtics rotate
+      set ydata time
+      set timefmt "%M:%S"  # assume no data point exceeds 59:59
+      $data << EOD
+      cuj,targets,SOONG_ONLY,MIXED_PROD
+      c1,libc adbd,5:01,7:23
+      
+      EOD
+      plot \
+        $data using (column(0)):3:xticlabels(1) ti col with linespoints, \
+        $data using (column(0)):4 ti col with linespoints, \
+        #$data using (column(0)):5 ti col with linespoints, \
+        #$data using (column(0)):6 ti col with linespoints, \
+        #$data using (column(0)):7 ti col with linespoints, \
+        # add more lines if the number of build types increases
+     ''')[1:])
 
 
 if __name__ == '__main__':
