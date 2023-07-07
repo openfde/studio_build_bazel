@@ -50,12 +50,12 @@ def any_dir_under(root: Path, *patterns: str) -> Path:
   return d
 
 
-def any_match(*patterns: str) -> (Path, list[str]):
+def any_match(*patterns: str) -> tuple[Path, list[str]]:
   return any_match_under(get_top_dir(), *patterns)
 
 
 @functools.cache
-def any_match_under(root: Path, *patterns: str) -> (Path, list[str]):
+def any_match_under(root: Path, *patterns: str) -> tuple[Path, list[str]]:
   """
   Finds sub-paths satisfying the patterns
   :param patterns glob pattern to match or unmatch if starting with "!"
