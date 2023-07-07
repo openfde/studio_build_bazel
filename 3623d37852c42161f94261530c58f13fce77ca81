@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2b1c97e_ab9b09c4",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-07T14:23:13Z",
+      "side": 1,
+      "message": "See https://protobuf.dev/programming-guides/proto3/#default\n\nThe default value of an enum is the first defined enum value which is `UNSUPPORTED`. Since the metrics come from Soong, we should not add more value in bp2build_progress and always use Soong as the source of truth.",
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "659ac2d0_379d1e15",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 6
