@@ -198,6 +198,22 @@ def _run_cuj(run_dir: Path, build_type: ui.BuildType,
   return build_info
 
 
+def _display(prop: str):
+  user_input = ui.get_user_input()
+  metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
+  summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
+  perf_metrics.display_tabulated_metrics(user_input.log_dir,
+                                         user_input.ci_mode)
+  with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
+    summary_data = pretty.summarize(mf, prop)
+    for k, v in summary_data.items():
+      output = user_input.log_dir.joinpath('plots').joinpath(f'{k}.svg')
+      pretty.plot(v, output)
+    if 'time' in summary_data:
+      sf.write(summary_data.get('time'))
+      pretty.display_summarized_metrics(user_input.log_dir)
+
+
 def main():
   """
   Run provided target(s) under various CUJs and collect metrics.
@@ -232,8 +248,6 @@ def main():
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
     nonlocal stop_building
-    metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
-    summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
@@ -271,15 +285,10 @@ def main():
           logging.critical(f'Build did not stabilize in {run} attempts')
 
         perf_metrics.archive_run(run_dir, build_info)
-        # we are doing tabulation and summary after each run
-        # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
-        with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
-          pretty.summarize_metrics(mf, sf)
-        if run == 0:
-          perf_metrics.display_tabulated_metrics(user_input.log_dir,
-                                                 user_input.ci_mode)
-          pretty.display_summarized_metrics(user_input.log_dir)
+        if cuj_group != cuj_catalog.Warmup and run == 0:
+          _display('^time$')  # display intermediate results
+
         if build_info.actions == 0:
           # build has stabilized
           break
@@ -293,6 +302,7 @@ def main():
       run_cuj_group(cuj_catalog.Warmup)
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
+    _display(r'^(?:time|bp2build|soong_build/\*\.bazel)$')
 
 
 class InfoAndBelow(logging.Filter):
