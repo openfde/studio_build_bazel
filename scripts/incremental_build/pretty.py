@@ -14,26 +14,24 @@
 import argparse
 import csv
 import datetime
-import itertools
 import logging
 import re
-import statistics
 import subprocess
 import textwrap
 from pathlib import Path
 
 from typing.io import TextIO
 
+import plot_metrics
 import util
-
-Row = dict[str, str]
+from plot_metrics import Aggregation
+from plot_metrics import Row
 
 
 # note we are modify the row in-place and not making a copy
 def _normalize_rebuild(row: Row) -> Row:
   row['description'] = re.sub(r'^(rebuild)-[\d+](.*)$', '\\1\\2',
                               row.get('description'))
-  return row
 
 
 def _build_types(rows: list[Row]) -> list[str]:
@@ -47,15 +45,11 @@ def _write_table(lines: list[list[str]]) -> str:
   return '\n'.join(join_cells(line) for line in lines)
 
 
-def _acceptable(row: Row) -> bool:
-  failure = row.get("build_result") == "FAILED"
-  if failure:
-    logging.error(
-        f"Skipping {row.get('description')}/{row.get('build_type')}")
-  return not failure
-
-
-def _median_value(prop: str, rows: list[Row]) -> str:
+def _aggregate(prop: str, rows: list[Row], agg: Aggregation) -> str:
+  """
+  compute median
+  :return formatted median values
+  """
   if not rows:
     return ''
   vals = [x.get(prop) for x in rows]
@@ -63,39 +57,47 @@ def _median_value(prop: str, rows: list[Row]) -> str:
   if len(vals) == 0:
     return ''
 
-  isnum = sum(1 for x in vals if x.isnumeric()) == len(vals)
+  isnum = any(x.isnumeric() for x in vals)
   if isnum:
     vals = [int(x) for x in vals]
-    cell = f'{(statistics.median(vals)):.0f}'
+    cell = f'{(agg.fn(vals)):.0f}'
   else:
     vals = [util.period_to_seconds(x) for x in vals]
-    cell = util.hhmmss(datetime.timedelta(seconds=statistics.median(vals)))
+    cell = util.hhmmss(datetime.timedelta(seconds=agg.fn(vals)))
 
   if len(vals) > 1:
     cell = f'{cell}[N={len(vals)}]'
   return cell
 
 
-def summarize_metrics(metrics: TextIO, summary: TextIO):
+def acceptable(row: Row) -> bool:
+  failure = row.get("build_result") == "FAILED"
+  if failure:
+    logging.error(
+      f"Skipping {row.get('description')}/{row.get('build_type')}")
+  return not failure
+
+
+def summarize(metrics: TextIO, regex: str, agg: Aggregation) -> dict[
+  str, str]:
   """
   Args:
     metrics: csv detailed input, each row corresponding to a build
-    summary: csv summarized output
+    regex: regex matching properties to be summarized
+    agg: aggregation to use
   """
-  summary.write(summarize(metrics, '^time$').get('time'))
-
-
-def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
-  assert len(regexes) > 0
-  reader = csv.DictReader(metrics)
+  reader: csv.DictReader = csv.DictReader(metrics)
 
   # get all matching properties
-  def expand(regex: str):
-    p = re.compile(regex)
-    return (f for f in reader.fieldnames if p.search(f))
+  p = re.compile(regex)
+  properties = [f for f in reader.fieldnames if p.search(f)]
+  if len(properties) == 0:
+    logging.error('no matching properties found')
+    return {}
 
-  all_rows: list[Row] = [_normalize_rebuild(row) for row in reader if
-                         _acceptable(row)]
+  all_rows: list[Row] = [row for row in reader if acceptable(row)]
+  for row in all_rows:
+    _normalize_rebuild(row)
   build_types: list[str] = _build_types(all_rows)
   by_cuj: dict[str, list[Row]] = util.groupby(all_rows,
                                               lambda l: l.get("description"))
@@ -103,9 +105,9 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   def extract_lines_for_cuj(prop, cuj, cuj_rows) -> list[list[str]]:
     by_targets = util.groupby(cuj_rows, lambda l: l.get("targets"))
     lines = []
-    for (targets, target_rows) in by_targets.items():
+    for targets, target_rows in by_targets.items():
       by_build_type = util.groupby(target_rows, lambda l: l.get("build_type"))
-      vals = [_median_value(prop, by_build_type.get(build_type)) for
+      vals = [_aggregate(prop, by_build_type.get(build_type), agg) for
               build_type in build_types]
       lines.append([cuj, targets, *vals])
     return lines
@@ -117,64 +119,66 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
       lines.extend(extract_lines_for_cuj(prop, cuj, cuj_rows))
     return _write_table(lines)
 
-  # flatten all expansions
-  properties = itertools.chain.from_iterable(expand(r) for r in regexes)
-  # remove duplicates while preserving insertion order
-  properties = dict.fromkeys(list(properties)).keys()
-  if len(properties) == 0:
-    raise Exception('no matching properties found')
   return {prop: tabulate(prop) for prop in properties}
 
 
-def display_summarized_metrics(log_dir: Path):
-  f = log_dir.joinpath(util.SUMMARY_TABLE)
-  cmd = f'grep -v "WARMUP\\|rebuild\\|revert\\|delete" {f}' \
+def display_summarized_metrics(summary_csv: Path):
+  cmd = f'grep -v "WARMUP\\|rebuild\\|revert\\|delete" {summary_csv}' \
         f' | column -t -s,'
   output = subprocess.check_output(cmd, shell=True, text=True)
   logging.info(textwrap.dedent(f'''
   %s
-  TIPS:
-    To view condensed summary:
-    %s
-    --OR--
-    pretty.sh {log_dir.joinpath(util.METRICS_TABLE)}
-  '''), output, cmd)
+  %s
+  '''), cmd, output)
+
+
+def persist(summary_data: dict[str, str], output_dir: Path, plot_format: str) -> dict[str, Path]:
+  """returns the paths to csv files written"""
+  csv_files = dict[str, Path]()
+  for k, v in summary_data.items():
+    csv_file = output_dir.joinpath(f'{k}.csv')
+    csv_files[k] = csv_file
+    csv_file.parent.mkdir(parents=True, exist_ok=True)
+    plot_file = output_dir.joinpath(f'{k}.{plot_format}')
+    with open(csv_file, mode='wt') as f:
+      f.write(v)
+    display_summarized_metrics(csv_file)
+    plot_metrics.plot(v, plot_file) 
+
 
 
 def main():
   p = argparse.ArgumentParser()
   p.add_argument(
-      '-p', '--properties',
-      default=['^time$'],
-      nargs='*',
-      help='properties to extract, should be time period based')
+    '-p', '--properties',
+    default='^time$',
+    nargs='?',
+    help='regex to select properties')
   p.add_argument(
-      'metrics',
-      nargs='?',
-      default=util.get_default_log_dir().joinpath(util.METRICS_TABLE),
-      help='metrics.csv file to parse')
+    'metrics',
+    nargs='?',
+    default=util.get_default_log_dir().joinpath(util.METRICS_TABLE),
+    help='metrics.csv file to parse')
   p.add_argument(
-      '--csv',
-      action='store_true'
+    '--format', nargs='?', default='svg',
+    help='output format, e.g. png, svg, etc, defaults to %(default)s'
   )
+  p.add_argument(
+    '--statistic', nargs='?',
+    type=lambda arg: Aggregation[arg],
+    default=Aggregation.MEDIAN,
+    help=f'Defaults to {Aggregation.MEDIAN.name}. '
+         f'Choose from {[a.name for a in Aggregation]}')
   options = p.parse_args()
-  input_file = Path(options.metrics)
-  if input_file.exists() and input_file.is_dir():
-    input_file = input_file.joinpath(util.METRICS_TABLE)
-  if not input_file.exists():
-    raise RuntimeError(f'{input_file} does not exit')
-  with open(input_file, mode='rt') as mf:
-    for prop, s in summarize(mf, *options.properties).items():
-      logging.info('Displaying %s', prop)
-      if options.csv:
-        logging.info(s)
-      else:
-        p = subprocess.run(
-            f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
-            shell=True, text=True, check=True, capture_output=True)
-        logging.info('\n%s', p.stdout)
-        if p.returncode:
-          logging.error(p.stderr)
+  metrics_csv = Path(options.metrics)
+  aggregation: Aggregation = options.statistic
+  if metrics_csv.exists() and metrics_csv.is_dir():
+    metrics_csv = metrics_csv.joinpath(util.METRICS_TABLE)
+  if not metrics_csv.exists():
+    raise RuntimeError(f'{metrics_csv} does not exit')
+  with open(metrics_csv, mode='rt') as mf:
+    summary_data = summarize(mf, options.properties, aggregation)
+    persist(summary_data, metrics_csv.parent.joinpath('perf'), 'svg')
 
 
 if __name__ == '__main__':

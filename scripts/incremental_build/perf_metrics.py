@@ -276,9 +276,7 @@ def display_tabulated_metrics(log_dir: Path, ci_mode: bool):
   output = subprocess.check_output(cmd_str, shell=True, text=True)
   logging.info(textwrap.dedent(f'''
   %s
-  TIPS:
-  1 To view key metrics in metrics.csv:
+  %s
+  TIP to view column headers:
     %s
-  2 To view column headers:
-    %s
-    '''), output, cmd_str, util.get_csv_columns_cmd(log_dir))
+    '''), cmd_str, output, util.get_csv_columns_cmd(log_dir))
