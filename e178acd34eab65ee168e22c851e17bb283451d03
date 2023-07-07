@@ -19,6 +19,26 @@
       "message": "buildifier encountered internal errors",
       "revId": "e178acd34eab65ee168e22c851e17bb283451d03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048346189",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2630989?revision\u003d14",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c110779d_c62763bf",
+        "filename": "rules/java/errorprone/errorprone_flags.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-07T18:04:50Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "e178acd34eab65ee168e22c851e17bb283451d03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
