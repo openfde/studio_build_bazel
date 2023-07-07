@@ -116,6 +116,30 @@
       },
       "revId": "383e1f1775fbd9c72981c653098e4853728502f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1063ae_ffe75562",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-07T13:57:17Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "f6cac3de_dd752864",
+      "range": {
+        "startLine": 500,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 49
+      },
+      "revId": "383e1f1775fbd9c72981c653098e4853728502f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
