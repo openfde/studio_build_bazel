@@ -14,19 +14,18 @@
 import argparse
 import csv
 import datetime
-import itertools
 import logging
 import re
-import statistics
 import subprocess
 import textwrap
 from pathlib import Path
 
 from typing.io import TextIO
 
+import plot_metrics
 import util
-
-Row = dict[str, str]
+from plot_metrics import Aggregation
+from plot_metrics import Row
 
 
 # note we are modify the row in-place and not making a copy
@@ -47,15 +46,11 @@ def _write_table(lines: list[list[str]]) -> str:
   return '\n'.join(join_cells(line) for line in lines)
 
 
-def _acceptable(row: Row) -> bool:
-  failure = row.get("build_result") == "FAILED"
-  if failure:
-    logging.error(
-        f"Skipping {row.get('description')}/{row.get('build_type')}")
-  return not failure
-
-
-def _median_value(prop: str, rows: list[Row]) -> str:
+def _aggregate(prop: str, rows: list[Row], agg: Aggregation) -> str:
+  """
+  compute median
+  :return formatted median values
+  """
   if not rows:
     return ''
   vals = [x.get(prop) for x in rows]
@@ -66,36 +61,35 @@ def _median_value(prop: str, rows: list[Row]) -> str:
   isnum = sum(1 for x in vals if x.isnumeric()) == len(vals)
   if isnum:
     vals = [int(x) for x in vals]
-    cell = f'{(statistics.median(vals)):.0f}'
+    cell = f'{(agg.fn(vals)):.0f}'
   else:
     vals = [util.period_to_seconds(x) for x in vals]
-    cell = util.hhmmss(datetime.timedelta(seconds=statistics.median(vals)))
+    cell = util.hhmmss(datetime.timedelta(seconds=agg.fn(vals)))
 
   if len(vals) > 1:
     cell = f'{cell}[N={len(vals)}]'
   return cell
 
 
-def summarize_metrics(metrics: TextIO, summary: TextIO):
+def summarize(metrics: TextIO, regex: str, agg: Aggregation) -> dict[
+  str, str]:
   """
   Args:
     metrics: csv detailed input, each row corresponding to a build
-    summary: csv summarized output
+    regex: regex matching properties to be summarized
+    agg: aggregation to use
   """
-  summary.write(summarize(metrics, '^time$').get('time'))
-
-
-def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
-  assert len(regexes) > 0
-  reader = csv.DictReader(metrics)
+  reader: csv.DictReader = csv.DictReader(metrics)
 
   # get all matching properties
-  def expand(regex: str):
-    p = re.compile(regex)
-    return (f for f in reader.fieldnames if p.search(f))
+  p = re.compile(regex)
+  properties = [f for f in reader.fieldnames if p.search(f)]
+  if len(properties) == 0:
+    logging.error('no matching properties found')
+    return {}
 
   all_rows: list[Row] = [_normalize_rebuild(row) for row in reader if
-                         _acceptable(row)]
+                         plot_metrics.acceptable(row)]
   build_types: list[str] = _build_types(all_rows)
   by_cuj: dict[str, list[Row]] = util.groupby(all_rows,
                                               lambda l: l.get("description"))
@@ -103,9 +97,9 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   def extract_lines_for_cuj(prop, cuj, cuj_rows) -> list[list[str]]:
     by_targets = util.groupby(cuj_rows, lambda l: l.get("targets"))
     lines = []
-    for (targets, target_rows) in by_targets.items():
+    for targets, target_rows in by_targets.items():
       by_build_type = util.groupby(target_rows, lambda l: l.get("build_type"))
-      vals = [_median_value(prop, by_build_type.get(build_type)) for
+      vals = [_aggregate(prop, by_build_type.get(build_type), agg) for
               build_type in build_types]
       lines.append([cuj, targets, *vals])
     return lines
@@ -117,12 +111,6 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
       lines.extend(extract_lines_for_cuj(prop, cuj, cuj_rows))
     return _write_table(lines)
 
-  # flatten all expansions
-  properties = itertools.chain.from_iterable(expand(r) for r in regexes)
-  # remove duplicates while preserving insertion order
-  properties = dict.fromkeys(list(properties)).keys()
-  if len(properties) == 0:
-    raise Exception('no matching properties found')
   return {prop: tabulate(prop) for prop in properties}
 
 
@@ -144,34 +132,48 @@ def display_summarized_metrics(log_dir: Path):
 def main():
   p = argparse.ArgumentParser()
   p.add_argument(
-      '-p', '--properties',
-      default=['^time$'],
-      nargs='*',
-      help='properties to extract, should be time period based')
+    '-p', '--properties',
+    default='^time$',
+    nargs='?',
+    help='regex to select properties')
   p.add_argument(
-      'metrics',
-      nargs='?',
-      default=util.get_default_log_dir().joinpath(util.METRICS_TABLE),
-      help='metrics.csv file to parse')
+    'metrics',
+    nargs='?',
+    default=util.get_default_log_dir().joinpath(util.METRICS_TABLE),
+    help='metrics.csv file to parse')
   p.add_argument(
-      '--csv',
-      action='store_true'
+    '--csv',
+    action='store_true')
+  p.add_argument(
+    '--format', nargs='?', default='svg',
+    help='output format, e.g. png, svg, etc, defaults to %(default)s'
   )
+  p.add_argument(
+    '--statistic', nargs='?',
+    type=lambda arg: Aggregation[arg],
+    default=Aggregation.MEDIAN,
+    help=f'Defaults to {Aggregation.MEDIAN.name}. '
+         f'Choose from {[a.name for a in Aggregation]}')
   options = p.parse_args()
   input_file = Path(options.metrics)
+  aggregation: Aggregation = options.statistic
   if input_file.exists() and input_file.is_dir():
     input_file = input_file.joinpath(util.METRICS_TABLE)
   if not input_file.exists():
     raise RuntimeError(f'{input_file} does not exit')
   with open(input_file, mode='rt') as mf:
-    for prop, s in summarize(mf, *options.properties).items():
-      logging.info('Displaying %s', prop)
+    for prop, s in summarize(mf, options.properties, aggregation).items():
+      logging.info('Displaying %s(%s)', aggregation.name, prop)
       if options.csv:
         logging.info(s)
       else:
+        plot_metrics.plot(
+          summary_csv_data=s,
+          output=input_file.parent.joinpath('plots').joinpath(
+            f'{prop}-{aggregation.name}.{options.format}'))
         p = subprocess.run(
-            f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
-            shell=True, text=True, check=True, capture_output=True)
+          f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
+          shell=True, text=True, check=True, capture_output=True)
         logging.info('\n%s', p.stdout)
         if p.returncode:
           logging.error(p.stderr)
