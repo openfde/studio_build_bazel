@@ -1,0 +1,128 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048293745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651106?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "0ebfcb62_93c57d5c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "bazel_sandwich/bazel_sandwich_imported_file.bzl",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "        \"files\": \"TODO\",\n"
+            },
+            {
+              "path": "bazel_sandwich/bazel_sandwich_imported_file.bzl",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "    if file.startswith(\"/\") or file.startswith(\"../\"):\n"
+            },
+            {
+              "path": "bazel_sandwich/bazel_sandwich_imported_file.bzl",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "        target_path \u003d \"{OUT_DIR}/\" + file,\n"
+            },
+            {
+              "path": "bazel_sandwich/bazel_sandwich_imported_file.bzl",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "        DefaultInfo(files \u003d depset([out])),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5489c3ea_43fce58b",
+        "filename": "bazel_sandwich/bazel_sandwich_imported_file.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-07T00:58:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier bazel_sandwich/bazel_sandwich_imported_file.bzl` to format the file, or apply the suggested fix.",
+      "revId": "aab936b780b5cc6882b913fdd1bd17cf97cdc84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048293745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651106?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f3ef71d2_33a54df3",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/partitions/BUILD",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "    tags \u003d [\"manual\"],\n"
+            },
+            {
+              "path": "examples/partitions/BUILD",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "    zip_dep \u003d \"//build/bazel/bazel_sandwich:system.zip\",\n"
+            },
+            {
+              "path": "examples/partitions/BUILD",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f8c9c1d2_72e86e92",
+        "filename": "examples/partitions/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-07T00:58:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/partitions/BUILD` to format the file, or apply the suggested fix.",
+      "revId": "aab936b780b5cc6882b913fdd1bd17cf97cdc84e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
