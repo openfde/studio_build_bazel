@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d56c6907_7753b4d8",
+        "filename": "tool.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-07-07T18:19:58Z",
+      "side": 1,
+      "message": "It doesn\u0027t. Debug symbols can be generated regardless of optimizations. That\u0027s also why I make it a separate feature and enable it in all compilation modes (which emulator currently does).\n\nWithout this default, the feature is enabled in dbg mode only.",
+      "parentUuid": "04f2501a_1a3885f5",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "cae7545ba44a1ea07210db1dfec2b0be812a880d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fbb4996c_e2e8d0f9",
         "filename": "toolchains/cc/linux_clang/features.bzl",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-07T16:11:52Z",
       "side": 1,
       "message": "does using bazel --compilation_mode\u003dopt enable this feature?",
+      "range": {
+        "startLine": 667,
+        "startChar": 11,
+        "endLine": 667,
+        "endChar": 16
+      },
+      "revId": "cae7545ba44a1ea07210db1dfec2b0be812a880d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced3a955_452ca7cd",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-07-07T18:19:58Z",
+      "side": 1,
+      "message": "Yeah `-c opt` turns it on. Likewise, `-c dbg` turns on the \"dbg\" feature.\n\nThere is also the default `-c fastbuild` mode which can turn on a \"fastbuild\" feature if defined.",
+      "parentUuid": "fbb4996c_e2e8d0f9",
       "range": {
         "startLine": 667,
         "startChar": 11,
