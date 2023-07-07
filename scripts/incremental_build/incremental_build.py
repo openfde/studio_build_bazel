@@ -249,7 +249,7 @@ def _display(prop_regex: str):
     perf_metrics.display_tabulated_metrics(user_input.log_dir, user_input.ci_mode)
     with open(metrics, mode="rt") as f:
         summary_data = pretty.summarize(f, prop_regex, Aggregation.MEDIAN)
-    pretty.persist(summary_data, user_input.log_dir.joinpath("perf"))
+    pretty.persist(summary_data, user_input.log_dir.joinpath("perf"), "svg")
 
 
 def main():
