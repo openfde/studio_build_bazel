@@ -16,11 +16,15 @@ import csv
 import datetime
 import itertools
 import logging
+import os
 import re
 import statistics
 import subprocess
+import tempfile
 import textwrap
+from io import StringIO
 from pathlib import Path
+from string import Template
 
 from typing.io import TextIO
 
@@ -56,6 +60,10 @@ def _acceptable(row: Row) -> bool:
 
 
 def _median_value(prop: str, rows: list[Row]) -> str:
+  """
+  compute median
+  :return formatted median values
+  """
   if not rows:
     return ''
   vals = [x.get(prop) for x in rows]
@@ -76,16 +84,12 @@ def _median_value(prop: str, rows: list[Row]) -> str:
   return cell
 
 
-def summarize_metrics(metrics: TextIO, summary: TextIO):
+def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   """
   Args:
     metrics: csv detailed input, each row corresponding to a build
-    summary: csv summarized output
+    regexes: properties to be summarized
   """
-  summary.write(summarize(metrics, '^time$').get('time'))
-
-
-def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   assert len(regexes) > 0
   reader = csv.DictReader(metrics)
 
@@ -122,7 +126,7 @@ def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   # remove duplicates while preserving insertion order
   properties = dict.fromkeys(list(properties)).keys()
   if len(properties) == 0:
-    raise Exception('no matching properties found')
+    logging.error('no matching properties found')
   return {prop: tabulate(prop) for prop in properties}
 
 
@@ -139,6 +143,93 @@ def display_summarized_metrics(log_dir: Path):
     --OR--
     pretty.sh {log_dir.joinpath(util.METRICS_TABLE)}
   '''), output, cmd)
+
+
+_GNUSCRIPT = Template(r'''# generated script
+set datafile separator ','
+
+set terminal svg dynamic
+set termoption noenhanced
+set output '$output'
+
+set xtics rotate
+set ydata $ydata
+set timefmt "%M:%S"  # assume no data point exceeds 59:59
+
+$$data << EOD
+$data
+EOD
+
+plot \
+  $$data using (column(0)):3:xticlabels(1) ti col with linespoints, \
+  ${has_2}$$data using (column(0)):4 ti col with linespoints, \
+  ${has_3}$$data using (column(0)):5 ti col with linespoints, \
+  ${has_4}$$data using (column(0)):6 ti col with linespoints, \
+  ${has_5}$$data using (column(0)):7 ti col with linespoints, \
+  # add more lines if the number of build types increases
+
+unset output
+set terminal dumb 120 25
+replot
+''')
+
+
+def plot_script(csv_data: str, output: Path, ydata: str) -> str:
+  header_row = csv_data[0: csv_data.find('\n')]
+  build_type_count = sum(
+      1 for h in header_row.split(',') if h not in ('cuj', 'targets'))
+  if build_type_count > 5:
+    raise RuntimeError(
+        f'change template to support {build_type_count} build types')
+  has = {f'has_{i}': '' if i <= build_type_count else '#' for i in range(2, 6)}
+
+  script = _GNUSCRIPT.substitute(
+      data=csv_data,
+      output=output,
+      ydata=ydata,
+      **has)
+  return script
+
+
+def _decide_numeric_or_time(summary_row: Row) -> bool | None:
+  for k, v in summary_row.items():
+    if k not in ('cuj', 'targets'):
+      if ':' in v:
+        # presence of ':'  signifies a time field
+        return False
+      elif v.isnumeric():
+        return True
+  return None  # could not make a decision
+
+
+def plot(summary_csv_data: str, output: Path):
+  reader = csv.DictReader(StringIO(summary_csv_data))
+  lines: list[str] = [','.join(reader.fieldnames)]
+  isnum = None
+
+  for summary_row in reader:
+    if isnum is None:
+      isnum = _decide_numeric_or_time(summary_row)
+    cuj = summary_row.get('cuj')
+    if 'rebuild' in cuj or 'WARMUP' in cuj:
+      continue
+    lines.append(','.join(summary_row.values()))
+
+  if len(lines) <= 1:
+    return
+  os.makedirs(output.parent, exist_ok=True)
+  script = plot_script('\n'.join(lines), output, '#' if isnum else 'time')
+
+  with tempfile.NamedTemporaryFile("w+t") as gnuplot:
+    gnuplot.write(script)
+    gnuplot.flush()
+    p = subprocess.run(f'gnuplot -p {gnuplot.name}',
+                       shell=True, check=False)
+    logging.debug('GnuPlot script:\n%s', script)
+    if p.returncode:
+      logging.error('Failed to plot:\n%s', script)
+    else:
+      logging.info('See %s', output)
 
 
 def main():
@@ -169,6 +260,7 @@ def main():
       if options.csv:
         logging.info(s)
       else:
+        plot(s, input_file.parent.joinpath('plots').joinpath(f'{prop}.svg'))
         p = subprocess.run(
             f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
             shell=True, text=True, check=True, capture_output=True)
