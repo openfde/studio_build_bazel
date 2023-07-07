@@ -40,6 +40,7 @@ import pretty
 import ui
 import util
 from cuj import skip_for
+from plot_metrics import Aggregation
 from util import BuildInfo
 from util import BuildResult
 from util import BuildType
@@ -100,7 +101,7 @@ def _recompact_ninja_log(f: TextIO):
       f'combined-{target_product}.ninja'),
     '-t', 'recompact'],
     check=False, cwd=util.get_top_dir(), env=env, shell=False,
-    stdout=f, stderr=f)
+    stdout=f, stderr=f, text=True)
 
 
 def _build_file_sha(target_product: str) -> str:
@@ -127,6 +128,25 @@ def _pretty_env(env: Mapping[str, str]) -> str:
   return '\n'.join(env_copy)
 
 
+def _total_size(filetype: str) -> int:
+  match filetype:
+    case 'Android.bp':
+      top = util.get_top_dir().resolve()
+      out = util.get_out_dir().resolve()
+      ignore_out = f'-not -path "{out}" ' if out.is_relative_to(top) else ''
+      cmd = f'find {top} -name Android.bp {ignore_out}' \
+            f' | xargs stat -L -c "%s"'
+    case 'BUILD.bazel':
+      ws = util.get_out_dir().joinpath('soong', 'workspace')
+      cmd = f'find {ws} -name BUILD.bazel' \
+            f' | xargs stat -L -c "%s"'
+    case _:
+      raise RuntimeError(f'Android.bp or BUILD.bazel expected: {filetype}')
+  logging.debug(f'Running {cmd}')
+  output = subprocess.check_output(cmd, shell=True, text=True)
+  return sum(int(line) for line in output.splitlines())
+
+
 def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
   logfile = run_dir.joinpath('output.txt')
   run_dir.mkdir(parents=True, exist_ok=False)
@@ -134,7 +154,20 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
   env = _prepare_env()
   target_product = env["TARGET_PRODUCT"]
 
-  with open(logfile, mode='w') as f:
+  cquery_out = util.get_out_dir().joinpath('soong/soong_injection/cquery.out')
+
+  def get_cquery_ts() -> float:
+    try:
+      return os.stat(cquery_out).st_mtime
+    except FileNotFoundError:
+      return -1
+
+  @skip_for(BuildType.SOONG_ONLY, BuildType.B, BuildType.B_ANDROID)
+  def get_cquery_size() -> int:
+    return os.stat(cquery_out).st_size
+
+  cquery_ts = get_cquery_ts()
+  with open(logfile, mode='wt') as f:
     action_count_before = _new_action_count()
     if action_count_before > 0:
       _recompact_ninja_log(f)
@@ -153,49 +186,49 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
     with open(run_dir.joinpath('new_ninja_actions.txt'), 'w') as af:
       action_count_delta = _new_action_count(af, action_count_before)
 
-  return BuildInfo(
-    actions=action_count_delta,
-    build_type=build_type,
-    build_result=BuildResult.FAILED if p.returncode else BuildResult.SUCCESS,
-    build_ninja_hash=_build_file_sha(target_product),
-    build_ninja_size=_build_file_size(target_product),
-    product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
-    time=datetime.timedelta(microseconds=elapsed_ns / 1000)
-  )
-
-
-def _run_cuj(run_dir: Path, build_type: ui.BuildType,
-    cujstep: cuj_catalog.CujStep) -> BuildInfo:
-  cquery_out = util.get_out_dir().joinpath('soong/soong_injection/cquery.out')
-
-  def get_cquery_ts() -> float:
-    try:
-      return os.stat(cquery_out).st_mtime
-    except FileNotFoundError:
-      return -1
-
-  @skip_for(BuildType.SOONG_ONLY)
-  def get_cquery_size() -> int:
-    return os.path.getsize(cquery_out)
-
-  cquery_ts = get_cquery_ts()
-  build_info: Final[BuildInfo] = _build(build_type, run_dir)
-  # if build was successful, run test
-  build_info.targets = ui.get_user_input().targets
-  if build_info.build_result == BuildResult.SUCCESS:
-    try:
-      cujstep.verify()
-    except Exception as e:
-      logging.exception(e)
-      build_info.build_result = BuildResult.TEST_FAILURE
-  build_info.cquery_out_size = get_cquery_size()
   if get_cquery_ts() > cquery_ts:
     shutil.copy(cquery_out, run_dir.joinpath('cquery.out'))
     bazel_profiles = util.get_out_dir().joinpath(BAZEL_PROFILES)
     if bazel_profiles.exists():
       shutil.copytree(bazel_profiles, run_dir.joinpath(BAZEL_PROFILES))
 
+  return BuildInfo(
+    actions=action_count_delta,
+    bp_size_total=_total_size('Android.bp'),
+    bz_size_total=_total_size('BUILD.bazel'),
+    build_type=build_type,
+    build_result=BuildResult.FAILED if p.returncode else BuildResult.SUCCESS,
+    build_ninja_hash=_build_file_sha(target_product),
+    build_ninja_size=_build_file_size(target_product),
+    cquery_out_size=get_cquery_size(),
+    product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
+    targets = ui.get_user_input().targets,
+    time=datetime.timedelta(microseconds=elapsed_ns / 1000)
+  )
+
+
+def _run_cuj(run_dir: Path, build_type: ui.BuildType,
+    cujstep: cuj_catalog.CujStep) -> BuildInfo:
+  build_info: Final[BuildInfo] = _build(build_type, run_dir)
+  # if build was successful, run test
+  if build_info.build_result == BuildResult.SUCCESS:
+    try:
+      cujstep.verify()
+    except Exception as e:
+      logging.exception(e)
+      build_info.build_result = BuildResult.TEST_FAILURE
+
   return build_info
+
+
+def _display(prop: str):
+  user_input = ui.get_user_input()
+  metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
+  perf_metrics.display_tabulated_metrics(user_input.log_dir,
+                                         user_input.ci_mode)
+  with open(metrics, mode='rt') as f:
+    summary_data = pretty.summarize(f, prop, Aggregation.MEDIAN)
+  pretty.persist(summary_data, user_input.log_dir.joinpath('perf'), 'svg')
 
 
 def main():
@@ -232,8 +265,6 @@ def main():
 
   def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
     nonlocal stop_building
-    metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
-    summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
     for cujstep in cuj_group.steps:
       desc = cujstep.verb
       desc = f'{desc} {cuj_group.description}'.strip()
@@ -271,15 +302,10 @@ def main():
           logging.critical(f'Build did not stabilize in {run} attempts')
 
         perf_metrics.archive_run(run_dir, build_info)
-        # we are doing tabulation and summary after each run
-        # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
-        with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
-          pretty.summarize_metrics(mf, sf)
-        if run == 0:
-          perf_metrics.display_tabulated_metrics(user_input.log_dir,
-                                                 user_input.ci_mode)
-          pretty.display_summarized_metrics(user_input.log_dir)
+        if cuj_group != cuj_catalog.Warmup and run == 0:
+          _display('^time$')  # display intermediate results
+
         if build_info.actions == 0:
           # build has stabilized
           break
@@ -293,6 +319,7 @@ def main():
       run_cuj_group(cuj_catalog.Warmup)
     for i in user_input.chosen_cujgroups:
       run_cuj_group(cuj_catalog.get_cujgroups()[i])
+    _display(r'^(?:time|bp2build|soong_build/\*\.bazel)$')
 
 
 class InfoAndBelow(logging.Filter):

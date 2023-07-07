@@ -94,6 +94,8 @@ CURRENT_BUILD_TYPE: BuildType
 
 @dataclasses.dataclass
 class BuildInfo:
+  bp_size_total: int
+  bz_size_total: int
   build_type: BuildType
   build_result: BuildResult
   build_ninja_hash: str  # hash
@@ -109,14 +111,16 @@ class BuildInfo:
 
 
 class CustomEncoder(json.JSONEncoder):
-  def default(self, obj):
-    if isinstance(obj, BuildInfo):
-      return dataclasses.asdict(obj)
-    if isinstance(obj, datetime.timedelta):
-      return hhmmss(obj, decimal_precision=True)
-    if isinstance(obj, enum.Enum):
-      return obj.name
-    return json.JSONEncoder.default(self, obj)
+    def default(self, obj):
+        if isinstance(obj, BuildInfo):
+            return {k: v for k, v in dataclasses.asdict(obj).items() if v is not None}
+        if isinstance(obj, datetime.timedelta):
+            return hhmmss(obj, decimal_precision=True)
+        if isinstance(obj, enum.Enum):
+            return obj.name
+        if obj is None:
+            return 'shit'
+        return json.JSONEncoder.default(self, obj)
 
 
 def get_csv_columns_cmd(d: Path) -> str:
