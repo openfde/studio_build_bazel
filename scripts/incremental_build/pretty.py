@@ -24,6 +24,7 @@ from pathlib import Path
 
 from typing import Iterable, NewType, TextIO, TypeVar
 
+import plot_metrics
 import util
 
 Row = NewType("Row", dict[str, str])
@@ -163,7 +164,10 @@ def _display_summarized_metrics(summary_csv: Path, filter: bool):
 
 
 def persist_and_display(
-    summary_data: dict[str, str], output_dir: Path, filter: bool = True
+    summary_data: dict[str, str],
+    output_dir: Path,
+    plot_format: str = "svg",
+    filter: bool = True,
 ):
     """
     writes `summary_data` value as a csv files under `output_dir`
@@ -174,9 +178,11 @@ def persist_and_display(
         csv_file = output_dir.joinpath(f"{k}.csv")
         csv_files[k] = csv_file
         csv_file.parent.mkdir(parents=True, exist_ok=True)
+        plot_file = output_dir.joinpath(f"{k}.{plot_format}")
         with open(csv_file, mode="wt") as f:
             f.write(v)
         _display_summarized_metrics(csv_file, filter)
+        plot_metrics.plot(v, plot_file, filter)
 
 
 def main():
@@ -218,7 +224,10 @@ def main():
     with open(metrics_csv, mode="rt") as mf:
         summary_data = summarize(mf, options.properties, aggregation)
         persist_and_display(
-            summary_data, metrics_csv.parent.joinpath("perf"), options.filter
+            summary_data,
+            metrics_csv.parent.joinpath("perf"),
+            options.format,
+            options.filter,
         )
 
 
