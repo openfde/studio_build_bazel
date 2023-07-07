@@ -40,6 +40,7 @@ import pretty
 import ui
 import util
 from cuj import skip_for
+from plot_metrics import Aggregation
 from util import BuildInfo
 from util import BuildResult
 from util import BuildType
@@ -109,6 +110,7 @@ def _recompact_ninja_log(f: TextIO):
         shell=False,
         stdout=f,
         stderr=f,
+        text=True
     )
 
 
@@ -211,13 +213,17 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
             shutil.copytree(bazel_profiles, run_dir.joinpath(BAZEL_PROFILES))
 
     return BuildInfo(
-        actions=action_count_delta,
-        build_type=build_type,
-        build_result=BuildResult.FAILED if p.returncode else BuildResult.SUCCESS,
-        build_ninja_hash=_build_file_sha(target_product),
-        build_ninja_size=_build_file_size(target_product),
-        product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
-        time=datetime.timedelta(microseconds=elapsed_ns / 1000),
+      actions=action_count_delta,
+      bp_size_total=_total_size('Android.bp'),
+      bz_size_total=_total_size('BUILD.bazel'),
+      build_type=build_type,
+      build_result=BuildResult.FAILED if p.returncode else BuildResult.SUCCESS,
+      build_ninja_hash=_build_file_sha(target_product),
+      build_ninja_size=_build_file_size(target_product),
+      cquery_out_size=get_cquery_size(),
+      product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
+      targets = ui.get_user_input().targets,
+      time=datetime.timedelta(microseconds=elapsed_ns / 1000)
     )
 
 
@@ -282,8 +288,6 @@ def main():
 
     def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
         nonlocal stop_building
-        metrics = user_input.log_dir.joinpath(util.METRICS_TABLE)
-        summary = user_input.log_dir.joinpath(util.SUMMARY_TABLE)
         for cujstep in cuj_group.steps:
             desc = cujstep.verb
             desc = f"{desc} {cuj_group.description}".strip()

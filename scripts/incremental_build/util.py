@@ -34,7 +34,6 @@ INDICATOR_FILE: Final[str] = "build/soong/soong_ui.bash"
 # It's supposed to be viewed as a spreadsheet that compiles data from multiple
 # builds to be analyzed by other external tools.
 METRICS_TABLE: Final[str] = "metrics.csv"
-SUMMARY_TABLE: Final[str] = "summary.csv"
 RUN_DIR_PREFIX: Final[str] = "run"
 BUILD_INFO_JSON: Final[str] = "build_info.json"
 
@@ -105,16 +104,18 @@ CURRENT_BUILD_TYPE: BuildType
 class BuildInfo:
     build_type: BuildType
     build_result: BuildResult
-    build_ninja_hash: str  # hash
-    build_ninja_size: int
     product: str
+    targets: tuple[str, ...]
     time: datetime.timedelta
     actions: int
+    build_ninja_hash: str  # hash
+    build_ninja_size: int
+    bp_size_total: int
+    bz_size_total: int = (None,)
     cquery_out_size: int = None
     description: str = "<unset>"
     warmup: bool = False
     rebuild: bool = False
-    targets: tuple[str, ...] = None
 
 
 class CustomEncoder(json.JSONEncoder):
@@ -255,6 +256,7 @@ def has_uncommitted_changes() -> bool:
         diff = subprocess.run(
             args=f"repo forall -c git {cmd} --quiet --exit-code".split(),
             cwd=get_top_dir(),
+            shell=True,
             text=True,
             capture_output=True,
         )
