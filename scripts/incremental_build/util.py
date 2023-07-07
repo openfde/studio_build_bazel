@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Callable
 from typing import Final
 from typing import Generator
+from typing import TypeVar
 
 INDICATOR_FILE: Final[str] = 'build/soong/soong_ui.bash'
 # metrics.csv is written to but not read by this tool.
@@ -276,9 +277,11 @@ def period_to_seconds(s: str) -> float:
       return acc
 
 
-def groupby(xs: list[dict], key: Callable[[dict], str]) -> dict[
-  str, list[dict]]:
-  grouped = {}
+R = TypeVar('R')
+
+
+def groupby(xs: list[R], key: Callable[[R], str]) -> dict[str, list[R]]:
+  grouped: dict[str, list[R]] = {}
   for x in xs:
     grouped.setdefault(key(x), []).append(x)
   return grouped
