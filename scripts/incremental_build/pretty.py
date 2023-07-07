@@ -16,11 +16,14 @@ import csv
 import datetime
 import itertools
 import logging
+import os
 import re
 import statistics
 import subprocess
+import tempfile
 import textwrap
 from pathlib import Path
+from string import Template
 
 from typing.io import TextIO
 
@@ -76,16 +79,12 @@ def _median_value(prop: str, rows: list[Row]) -> str:
   return cell
 
 
-def summarize_metrics(metrics: TextIO, summary: TextIO):
+def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   """
   Args:
     metrics: csv detailed input, each row corresponding to a build
-    summary: csv summarized output
+    regexes: properties to be summarized
   """
-  summary.write(summarize(metrics, '^time$').get('time'))
-
-
-def summarize(metrics: TextIO, *regexes: str) -> dict[str, str]:
   assert len(regexes) > 0
   reader = csv.DictReader(metrics)
 
@@ -141,6 +140,52 @@ def display_summarized_metrics(log_dir: Path):
   '''), output, cmd)
 
 
+_GNUSCRIPT = Template('''
+set datafile separator ','
+#set terminal dumb
+set terminal svg dynamic
+set output '$output'
+set termoption noenhanced
+set xtics rotate
+set ydata time
+set timefmt "%M:%S"  # assume no data point exceeds 59:59
+$$data << EOD
+$data
+EOD
+plot \
+  $$data using (column(0)):'SOONG_ONLY':xticlabels(1) ti col with linespoints, \
+  $$data using (column(0)):'MIXED_PROD' ti col with linespoints, \
+  $$data using (column(0)):'MIXED_STAGING' ti col with linespoints 
+''')
+
+
+def plot(data: str, output: Path):
+  os.makedirs(output.parent, exist_ok=True)
+  lines = []
+  for line in data.splitlines():
+    if 'rebuild' in line or 'WARMUP' in line:
+      continue
+    lines.append(line)
+
+  if len(lines) <= 1:
+    return
+
+  data = '\n'.join(lines)
+  with tempfile.NamedTemporaryFile("w+t") as gnuplot:
+    script = _GNUSCRIPT.substitute(
+        data=data,
+        output=output)
+    gnuplot.write(script)
+    gnuplot.flush()
+    p = subprocess.run(f'gnuplot -p {gnuplot.name}',
+                       shell=True, check=False)
+    logging.debug('GnuPlot script:\n%s', script)
+    if p.returncode:
+      logging.error('Failed to plot:\n%s', script)
+    else:
+      logging.info('See %s', output)
+
+
 def main():
   p = argparse.ArgumentParser()
   p.add_argument(
@@ -169,6 +214,7 @@ def main():
       if options.csv:
         logging.info(s)
       else:
+        plot(s, input_file.with_name(f'{prop.replace("/", "__")}.svg'))
         p = subprocess.run(
             f'echo "{s}"  | grep -v "rebuild" | column -t -s,',
             shell=True, text=True, check=True, capture_output=True)

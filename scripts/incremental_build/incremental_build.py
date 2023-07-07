@@ -262,7 +262,9 @@ def main():
         # so that we can look at intermediate results
         perf_metrics.tabulate_metrics_csv(user_input.log_dir)
         with open(metrics, mode='rt') as mf, open(summary, mode='wt') as sf:
-          pretty.summarize_metrics(mf, sf)
+          summary_data = pretty.summarize(mf, '^time$').get('time')
+          sf.write(summary_data)
+          pretty.plot(summary_data, user_input.log_dir.joinpath('time.svg'))
         if run == 0:
           perf_metrics.display_tabulated_metrics(user_input.log_dir,
                                                  user_input.ci_mode)
