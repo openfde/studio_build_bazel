@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/java/errorprone/BUILD.bazel` to format the file, or apply the suggested fix.",
       "revId": "9b05837b5fe40bd025a4d84ef946c1aa2c52deac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048346193",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2652139?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "e464ac59_5d3aa051",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/errorprone/BUILD.bazel",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a0018421_bd6f5627",
+        "filename": "rules/java/errorprone/BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-07T18:04:54Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/errorprone/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "9b05837b5fe40bd025a4d84ef946c1aa2c52deac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
