@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f2501a_1a3885f5",
+        "filename": "tool.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-07-07T16:11:52Z",
+      "side": 1,
+      "message": "if you add --features\u003d\u0027opt\u0027 does that conflict with this default?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "cae7545ba44a1ea07210db1dfec2b0be812a880d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb4996c_e2e8d0f9",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2023-07-07T16:11:52Z",
+      "side": 1,
+      "message": "does using bazel --compilation_mode\u003dopt enable this feature?",
+      "range": {
+        "startLine": 667,
+        "startChar": 11,
+        "endLine": 667,
+        "endChar": 16
+      },
+      "revId": "cae7545ba44a1ea07210db1dfec2b0be812a880d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
