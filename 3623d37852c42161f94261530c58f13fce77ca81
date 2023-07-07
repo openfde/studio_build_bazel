@@ -69,6 +69,30 @@
       },
       "revId": "3623d37852c42161f94261530c58f13fce77ca81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e870fe_2e87f39f",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-07T14:23:07Z",
+      "side": 1,
+      "message": "I would say `proto_file` is an unnecessary local variable, it adds a line but doesn\u0027t really clarify what\u0027s happening, and in your suggestion it would be defined kind of far from where it\u0027s used, which isn\u0027t great practice either.",
+      "parentUuid": "e4e6ffd1_8efbb7f8",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 39
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
