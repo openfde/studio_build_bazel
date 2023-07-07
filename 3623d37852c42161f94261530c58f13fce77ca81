@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659ac2d0_379d1e15",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-07T14:07:23Z",
+      "side": 1,
+      "message": "```suggestion\n        unconverted_reason_from_metrics \u003d UnconvertedReasonType.Name(\n            bp2build_metrics.unconvertedModules[module.name].type)\n```",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 71
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4099ef77_454e6a61",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-07T14:07:23Z",
+      "side": 1,
+      "message": "```suggestion\n      with open(args.proto_file, \"wb\") as f:\n```",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 39
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
