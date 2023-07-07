@@ -16,6 +16,23 @@
       "message": "Will the test be added in a followup CL, or is this CL WIP?",
       "revId": "d7f616ad3705a59e0ff4c6e1ef31b78707b50a88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a90d1a_0086ee19",
+        "filename": "rules/cc/fdo_profile.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-07-07T13:31:46Z",
+      "side": 1,
+      "message": "Please include bugs with the TODO, following the guidelines at go/todo-style. Here and below.",
+      "revId": "d7f616ad3705a59e0ff4c6e1ef31b78707b50a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
