@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410f4d9b_995b7b92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T14:29:37Z",
+      "side": 1,
+      "message": "Maybe \"Support errorprone for modules that manually enable/disable it\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "9ef5a3152b3c7e5d8097d40ed2d115b3524aa59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0a0f0c_0496f805",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T14:29:37Z",
+      "side": 1,
+      "message": "See my comment in aosp/2631710, could we set this in bp2build since this is just temporary until we properly handle RUN_ERROR_PRONE?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "9ef5a3152b3c7e5d8097d40ed2d115b3524aa59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcb342e_72fc4738",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T14:29:37Z",
+      "side": 1,
+      "message": "I think we should set this on the device default_java_toolchain in prebuilts/sdk/toolchains.bzl as well",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 82
+      },
+      "revId": "9ef5a3152b3c7e5d8097d40ed2d115b3524aa59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83b51cd_ecfadf34",
+        "filename": "rules/java/errorprone/errorprone.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T14:29:37Z",
+      "side": 1,
+      "message": "Add a comment to explain why this is needed",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "9ef5a3152b3c7e5d8097d40ed2d115b3524aa59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a25db98_dc756e8b",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T14:29:37Z",
+      "side": 1,
+      "message": "How about \"errorprone_force_enable\"? And add a comment to explain that this should be set to True to override the RUN_ERROR_PRONE, and that \"force disable\" is just done by setting `-XepDisableAllChecks` in the module javacopts",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 33
+      },
+      "revId": "9ef5a3152b3c7e5d8097d40ed2d115b3524aa59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
