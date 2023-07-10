@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ce2623_b9e73a3c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-10T15:39:09Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if I should keep or remove this comment. Wdyt?",
+      "revId": "bb47dd02dc84ddde1c5f6740ab03e76390e99f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceef3b9f_cd35645a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-10T15:39:09Z",
+      "side": 1,
+      "message": "@jobredeaux@google.com I am not using Allowlist V2 metrics here as it was easier to get this info this way. Wdyt ?",
+      "revId": "bb47dd02dc84ddde1c5f6740ab03e76390e99f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5795714_58b4a7f5",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-10T15:39:09Z",
+      "side": 1,
+      "message": "I found that unconverted_deps doesn\u0027t always contain unconverted deps and it can contain converted deps if the `--show-converted` flag is passed. I added a new unit test in the `bp2build_progress_test.py` on #608 that shows this behavior. I think this is a bug.",
+      "revId": "bb47dd02dc84ddde1c5f6740ab03e76390e99f26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
