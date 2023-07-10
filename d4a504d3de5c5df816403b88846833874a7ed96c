@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb57aae_599f9074",
+        "filename": "rules/java/errorprone/generateErrorProneCompatibilityFlags.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-10T18:19:26Z",
+      "side": 1,
+      "message": "also `{flag}` here for consistency",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "d4a504d3de5c5df816403b88846833874a7ed96c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
