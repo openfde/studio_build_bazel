@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7333eb_7af45f48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Updated, ptal.",
+      "parentUuid": "1fbcabed_9a76df10",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74676d6d_e864a03d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-06T21:13:14Z",
       "side": 1,
       "message": "It\u0027s worth us considering this strategy in comparison to how we expect folks to run non-test targets.",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840930f3_a71d9077",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "I\u0027ve removed the incoming transition, and rely on `target_compatible_with \u003d os:linux`, so it\u0027s consistent with non-test run targets.",
+      "parentUuid": "74676d6d_e864a03d",
       "range": {
         "startLine": 27,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5e3d5a_0244786c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9adcdd2c_a26f1b92",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 46
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ca601f_32d647e9",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-06T21:13:14Z",
       "side": 1,
       "message": "We should also consider how we want to handle cases that set `multilib: \"both\"` -- particularly as that is the [default](https://cs.android.com/android/platform/superproject/+/refs/heads/master:build/soong/cc/test.go;l\u003d489;drc\u003d7bb4243a97d53af6cbd4de21bcc61556a758898b) for cc_test.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 43
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b19e06b_97d8c587",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Filed a bug.",
+      "parentUuid": "84ca601f_32d647e9",
       "range": {
         "startLine": 33,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "603ccff7_9593fb14",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Added a comment. ctx.file.test_config may be from another package, but tradefed requires that the .config file to be right next to the test executable.",
+      "parentUuid": "b57df2b9_00962498",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3c1d291_ed757fab",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-06T21:13:14Z",
       "side": 1,
       "message": "why is this in basename rather than \u003d\u003d ? what about cases where the user sets `stem` to something other than the label?",
+      "range": {
+        "startLine": 152,
+        "startChar": 39,
+        "endLine": 152,
+        "endChar": 41
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd81efb_da86860a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Updated, this is no longer comparing basenames, but just checking the files_to_run.executable for the test executable. That is now resilient to custom `stem`s.",
+      "parentUuid": "e3c1d291_ed757fab",
       "range": {
         "startLine": 152,
         "startChar": 39,
@@ -164,6 +308,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a2e36211_50f1ee52",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "No longer used anywhere. Removed.",
+      "parentUuid": "d1607176_afc05839",
+      "range": {
+        "startLine": 239,
+        "startChar": 12,
+        "endLine": 239,
+        "endChar": 35
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "69d2a34e_4aa6cbbd",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 12
@@ -175,6 +343,30 @@
       "writtenOn": "2023-07-06T21:13:14Z",
       "side": 1,
       "message": "This _may_ present some complexity that we\u0027ll need to consider as e.g. tradefed depends on some android_test modules",
+      "range": {
+        "startLine": 327,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 53
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7cbcc6_c9916a00",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "The tradefed test target would have package-private access to the android_test modules under test. If you have a counterexample of an existing android_test that depends on another package-external android_test, that would be great.",
+      "parentUuid": "69d2a34e_4aa6cbbd",
       "range": {
         "startLine": 327,
         "startChar": 1,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b066f1_d5e47903",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "Pre-existing. AFAICT there is no test that\u0027s both host-driven and device-driven at the same time. Also see this table: https://android-review.git.corp.google.com/c/platform/tools/asuite/+/2648210/comment/e693f71b_0bb2926b/",
+      "parentUuid": "87ce027c_9ebb4b0e",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 102
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01d78ae_d62edcf6",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-07-06T21:13:14Z",
       "side": 1,
       "message": "Is this regression acceptable @hzalek@google.com ? can we make this optional so that it only impacts roboleaf-mode and not other modes?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 70
+      },
+      "revId": "b00fe27565dc75e0887873a54df6f4b913debede",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb54677_4db4df77",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-11T06:40:04Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this is used for in the first place. I\u0027ll remove it for now. We can add it back later for the CI / ATP build.",
+      "parentUuid": "c01d78ae_d62edcf6",
       "range": {
         "startLine": 34,
         "startChar": 0,
