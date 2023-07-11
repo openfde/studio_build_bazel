@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "686817a7_af20bfa2",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-11T17:14:42Z",
+      "side": 1,
+      "message": "Doing this here because `reason_from_heuristics` is a `frozenset`.",
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a80fb81_436c2c81",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-11T17:14:42Z",
+      "side": 1,
+      "message": "FYI: I found that there is no need to add the created_by modules to props_by_converted_module_type dict as collect_props_by_converted_module_type function adds all the converted module types and it\u0027s properties while traversing through module graph.",
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
