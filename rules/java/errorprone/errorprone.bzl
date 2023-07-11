@@ -15,6 +15,15 @@
 load("@soong_injection//java_toolchain:constants.bzl", "constants")
 load(":errorprone_flags.bzl", "errorprone_soong_bazel_diffs")
 
+def handle_errorprone_disabling(errorprone_always_enabled):
+    if errorprone_always_enabled == None:
+        return select({
+            "//build/bazel/rules/java/errorprone:errorprone_globally_disabled": ["–XepDisableAllChecks"],
+            "default": [],
+        })
+
+    return []
+
 def _process_exported_list(lst):
     # empty lists get exported from Soong to Bazel as an empty string ""
     # this is a work around to prevent type errors

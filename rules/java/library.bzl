@@ -19,6 +19,7 @@ load(
     _java_library = "java_library",
 )
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
+load("//build/bazel/rules/java/errorprone:errorprone.bzl", "handle_errorprone_disabling")
 
 # TODO(b/277801336): document these attributes.
 def java_library(
@@ -43,10 +44,7 @@ def java_library(
         """
     lib_name = name + "_private"
 
-    opts = javacopts
-    if errorprone_force_enable == None:
-        # TODO (b/227504307) temporarily disable errorprone until environment variable is handled
-        opts = opts + ["-XepDisableAllChecks"]
+    opts = javacopts + handle_errorprone_disabling(errorprone_force_enable)
 
     _java_library(
         name = lib_name,
