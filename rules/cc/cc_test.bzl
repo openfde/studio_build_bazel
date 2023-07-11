@@ -55,7 +55,7 @@ def cc_test(
         template_configs = [],
         template_install_base = None,
         visibility = ["//visibility:public"],
-        target_compatible_with = None,
+        target_compatible_with = [],
         **kwargs):
     # NOTE: Keep this in sync with cc/test.go#linkerDeps
     if gtest:
