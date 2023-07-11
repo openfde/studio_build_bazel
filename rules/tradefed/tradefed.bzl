@@ -331,7 +331,7 @@ def tradefed_test_suite(
             # Path to install the test executable on device.
             ("template_install_base", template_install_base),
             # There shouldn't be package-external dependencies on the internal tests.
-            ("visibility", ["//visibility:private"]),
+            ("visibility", ["//build/bazel/ci/dist:__subpackages__"]),
             # The internal tests shouldn't run with ... or :all target patterns
             ("tags", ["manual"]),
             # Tradefed harness always builds for host.
