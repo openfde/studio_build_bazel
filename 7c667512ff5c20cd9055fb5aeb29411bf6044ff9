@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efca507a_31b583bc",
+        "filename": "ci/b_build_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-12T21:55:40Z",
+      "side": 1,
+      "message": "I\u0027d recommend we think twice about `-x`, as that severely bloats the output logs.",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d081eb4_8f9c6d76",
+        "filename": "ci/b_build_test.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-12T21:55:40Z",
+      "side": 1,
+      "message": "2023",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95841974_87d22953",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-12T21:55:40Z",
+      "side": 1,
+      "message": "nit: droidmonitor has little meaning in AOSP. We should avoid using this term",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302bcf58_3e15efed",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-12T21:55:40Z",
+      "side": 1,
+      "message": "A couple concerns:\n\n1. Do we want to include every target which exists in the prod mixed build allowlist? We probably intend for all of these targets to be stably buildable with `b`.\n\n2. Do we want to include some specific targets instead of just wildcards here, especially for targets relevant to (1)? Based on upcoming bp2build work, bp2build may \"silently\" disable such targets if suddenly their transitive dependencies become unconvertable. That means that, while today `//packages/...` includes `com.android.adbd`, that testing that `//packages/modules/adb/apex:com.android.adbd` is more robust, because it will immediately trigger a build failure if somehow com.android.adbd stops being converted.",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
