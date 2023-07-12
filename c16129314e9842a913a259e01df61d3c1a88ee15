@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50396cae_59caffdd",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-12T03:28:09Z",
+      "side": 1,
+      "message": "note the change in indentation. This happens after all changes of the cuj steps have been applied (even if there were Faiures), such that the net effect is no-change in your source tree.",
+      "revId": "c16129314e9842a913a259e01df61d3c1a88ee15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
