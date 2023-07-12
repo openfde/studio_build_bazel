@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35889c80_b12a5e06",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "```suggestion\n  reasons_from_heuristics: FrozenSet[str] \u003d frozenset()\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dccd549_ae13bc7a",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 9
@@ -49,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aec47198_846e0656",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "Can you add types to the function signature?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 87
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ae54445_721796d6",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 9
@@ -88,6 +134,29 @@
         "startChar": 30,
         "endLine": 180,
         "endChar": 40
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef263be5_a5f2fbca",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "if we\u0027re keeping this function implmentation,\n\n```suggestion\n  # if --show-converted is set, deps can have both converted and unconverted deps\n  # if --show-converted is unset, deps only has unconverted deps\n```\n\nBut Romain\u0027s suggestion for refactoring so that we only call this function with unconverted deps make more sense to me.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 105
       },
       "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -284,6 +353,46 @@
       "writtenOn": "2023-07-11T17:14:42Z",
       "side": 1,
       "message": "FYI: I found that there is no need to add the created_by modules to props_by_converted_module_type dict as collect_props_by_converted_module_type function adds all the converted module types and it\u0027s properties while traversing through module graph.",
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1768be_50113cdb",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "```suggestion\n  def test_generate_proto_from_soong_module(self):\n```",
+      "range": {
+        "startLine": 617,
+        "startChar": 26,
+        "endLine": 617,
+        "endChar": 39
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f518e10d_503267bd",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "f ------\u003e g\n    \\\na -\u003e b -\u003e d\n  -\u003e c -\u003e e",
       "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

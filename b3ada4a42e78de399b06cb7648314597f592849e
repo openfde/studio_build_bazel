@@ -161,6 +161,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f95b1b68_ac246ac2",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "Nit: Add a clearer comment",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 41
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00844d93_7057407d",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 2
@@ -201,6 +224,53 @@
         "startChar": 58,
         "endLine": 446,
         "endChar": 61
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c8f816_f75c2882",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "0d7c5e5a_9d95f0a0",
+      "range": {
+        "startLine": 446,
+        "startChar": 58,
+        "endLine": 446,
+        "endChar": 61
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ccb81b_c2871aa0",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:00Z",
+      "side": 1,
+      "message": "Nit: converted_modules",
+      "range": {
+        "startLine": 465,
+        "startChar": 10,
+        "endLine": 465,
+        "endChar": 19
       },
       "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
