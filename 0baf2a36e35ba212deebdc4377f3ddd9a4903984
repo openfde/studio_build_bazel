@@ -26,6 +26,26 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651657?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "ddf343f0_ed7e8ce5",
+        "filename": "ci/dist/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-12T13:36:43Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0baf2a36e35ba212deebdc4377f3ddd9a4903984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048633210",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651657?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "e57487f1_2fea677a",
         "filename": "ci/dist/test_suite_zip.bzl",
         "patchSetId": 3
@@ -46,6 +66,26 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651657?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "d9103b18_acf8d75e",
+        "filename": "ci/dist/test_suite_zip.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-12T13:36:43Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0baf2a36e35ba212deebdc4377f3ddd9a4903984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048633210",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651657?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "5c889a08_e8c6a130",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
@@ -55,6 +95,26 @@
         "id": 1757831
       },
       "writtenOn": "2023-07-12T13:21:40Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0baf2a36e35ba212deebdc4377f3ddd9a4903984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048633210",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2651657?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2de472d9_daaef49f",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-12T13:36:43Z",
       "side": 1,
       "message": "buildifier encountered internal errors",
       "revId": "0baf2a36e35ba212deebdc4377f3ddd9a4903984",
