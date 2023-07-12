@@ -397,6 +397,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de645589_0cb30e6b",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-12T19:53:19Z",
+      "side": 1,
+      "message": "Oops. I forgot to remove it.",
+      "parentUuid": "f518e10d_503267bd",
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5d8714_ae18ade9",
