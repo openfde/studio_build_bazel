@@ -225,6 +225,52 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5d1dda_381be5b4",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:20:13Z",
+      "side": 1,
+      "message": "let\u0027s rename this something like `get_module_adjacency_list_and_converted_props`",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 29
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a11a583_ee7f1d13",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:20:13Z",
+      "side": 1,
+      "message": "I think I was the one to suggest inserting the props computation deep within the tree visit, but now I\u0027m thinking it might be just as well if we kept it separated:\nwe don\u0027t need a tree traversal to get the properties of interest, we just need to iterate on the module_graph, so we can just have a standalone function\n```\ndef collect_props(module_graph, ignore_by_name, converted):\n  for module in module_graph:\n    if module[\"Name\"] in converted or module[\"Name\"] in ignore_by_name:\n      continue\n    collect_props_by_converted_module_type(module)\n  return ...\n```\nand call this function here next to the adjacency_list_from_json and not have to insert more complexity into it. There are a couple of consequences: one is that we iterate one extra time on the module_graph, the other is that we have to remember to check the \"ignore_by_name\" list in both places, but overall I think it improves readability",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 7
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a80fb81_436c2c81",
