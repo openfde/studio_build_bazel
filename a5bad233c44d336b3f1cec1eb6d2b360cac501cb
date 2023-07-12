@@ -1,6 +1,167 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dccd549_ae13bc7a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "with my below comments this should probably be `unconverted_transitive_deps`",
+      "range": {
+        "startLine": 172,
+        "startChar": 49,
+        "endLine": 172,
+        "endChar": 53
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b8daed_11b076f2",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "unconverted_reasons_from_heuristics?",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 40
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae54445_721796d6",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this function should be called on a converted module, I think it would almost be better to throw some kind of error here if this happened",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f25504_64ffc11f",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "(optional) I think you can use the `-` binary operator here",
+      "range": {
+        "startLine": 180,
+        "startChar": 30,
+        "endLine": 180,
+        "endChar": 40
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a104361c_504b2244",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "`if any(not dep.converted for dep in deps):`\n\nor, with my below comments, probably just `if len(unconverted_transitive_deps) \u003e 0:`",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c60e06c_8db409eb",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "ultimately for this check, aren\u0027t we only concerned with unconverted deps? If `show_converted` is true, we\u0027re just adding *converted* deps to the list we\u0027re passing to `unconverted_module_reason_heuristics`, but then we\u0027re only checking for unconverted deps, so I feel like we can skip this condition and only ever call unconverted_module_reason_heuristics directly with unconverted_transitive_deps. \n\nIn fact I feel like we can get rid of this function altogether, see my other comments below",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 11
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b621b4f2_bb2a4d64",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "let\u0027s refactor this boolean expression to make it more readable:\n1. create a separate module.is_skipped() function and a module.is_converted(converted) function\n2. the boolean expression becomes `not module.is_skipped() and (not module.is_converted() or show_converted).\n\nI also think, for the heuristic specifically, we shouldn\u0027t have to worry about `show_converted`: we should only make sure that module.is_skipped() is false, and module.is_converted(converted) is false. We never need to provide a \"reason for not being converted\" for a module that is already converted, even if `show_converted` is true.",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 150
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "686817a7_af20bfa2",
@@ -18,6 +179,52 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7302b65c_047f5796",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "So, combined with my above comments, here\u0027s what I propose:\n\n- above this module definition:\n```\nunconverted_module_reasons \u003d (\n    unconverted_reasons_from_heuristics(\n        module,\n        unconverted_transitive_deps,\n        props_by_converted_module_type)\n    if not (module.is_skipped() or\n            module.is_converted(converted) or\n            use_queryview)\n    else frozenset()\n)\n```\n- then in the module redefinition just use `unconverted_module_reasons`\n- get rid of `get_unconverted_module_reason` altogether.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 147
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e760c434_9ac6227e",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "list(module.reason_from_heuristics) ?",
+      "range": {
+        "startLine": 306,
+        "startChar": 43,
+        "endLine": 306,
+        "endChar": 50
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a80fb81_436c2c81",
@@ -31,6 +238,29 @@
       "writtenOn": "2023-07-11T17:14:42Z",
       "side": 1,
       "message": "FYI: I found that there is no need to add the created_by modules to props_by_converted_module_type dict as collect_props_by_converted_module_type function adds all the converted module types and it\u0027s properties while traversing through module graph.",
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5d8714_ae18ade9",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-12T14:05:47Z",
+      "side": 1,
+      "message": "let\u0027s keep the flattened structure from above and do\n```\nif json_module[\u0027Module\u0027][\u0027Android\u0027][\u0027SetProperties\u0027] is None:\n  return set_properties\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
       "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
