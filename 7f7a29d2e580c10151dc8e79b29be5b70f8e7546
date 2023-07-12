@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac98c72a_871b256c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-12T12:09:58Z",
+      "side": 1,
+      "message": "Could you elaborate what this used for and put that in the commit message or a bug? The less code to maintain, the better, so let\u0027s try to justify new code well.",
+      "revId": "7f7a29d2e580c10151dc8e79b29be5b70f8e7546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
