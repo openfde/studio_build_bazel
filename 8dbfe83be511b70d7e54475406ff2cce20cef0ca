@@ -93,6 +93,93 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2657995?revision\u003d1",
       "fixSuggestions": [
         {
+          "fixId": "c609bdf8_a660d5af",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    },\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 49,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "        content \u003d \"\\n\".join([str(stub) for stub in stubs]),\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 75,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/impl.bzl",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5c05d399_7d6c2af3",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T21:13:37Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/impl.bzl` to format the file, or apply the suggested fix.",
+      "revId": "8dbfe83be511b70d7e54475406ff2cce20cef0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048779108",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2657995?revision\u003d1",
+      "fixSuggestions": [
+        {
           "fixId": "1d179641_b5b2108b",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -159,6 +246,83 @@
         "id": 1757831
       },
       "writtenOn": "2023-07-13T21:03:33Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
+      "revId": "8dbfe83be511b70d7e54475406ff2cce20cef0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048779108",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2657995?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "4508340a_ab267498",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "load(\"@rules_android//rules/android_binary_internal:attrs.bzl\", _BASE_ATTRS \u003d \"ATTRS\", _DEPS_ALLOW_RULES \u003d \"DEPS_ALLOW_RULES\", _DEPS_ASPECTS \u003d \"DEPS_ASPECTS\", _DEPS_PROVIDERS \u003d \"DEPS_PROVIDERS\", _make_deps \u003d \"make_deps\")\nload(\":impl.bzl\", \"collect_cc_stubs\", \"collect_cc_stubs_aspect\", _impl \u003d \"impl\")\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    aspects \u003d []\n    aspects.extend(_DEPS_ASPECTS)\n    aspects.extend(additional_aspects)\n    return aspects\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "        deps \u003d _make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS),\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "    dict(_aosp_cc_stub_libs \u003d attr.label_list()),\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 48,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4464433b_024bb7d0",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T21:13:37Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
       "revId": "8dbfe83be511b70d7e54475406ff2cce20cef0ca",
