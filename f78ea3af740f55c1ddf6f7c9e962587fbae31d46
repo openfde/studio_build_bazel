@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8fb0fad_a44411c8",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-13T18:01:01Z",
+      "side": 1,
+      "message": "I think because this class is marked frozen all its data types must be immutable, so we wouldn\u0027t be able to use a list here. We could use a tuple but it would have to be a tuple of variable length since there\u0027s not always the same number of reasons. I don\u0027t know if I like this alternative much, wdyt?",
+      "parentUuid": "e4f41ab9_f56e1d09",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b2ee5b2_2c41be38",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 10
@@ -164,6 +188,30 @@
       "writtenOn": "2023-07-13T15:03:45Z",
       "side": 1,
       "message": "`ModuleInfo` already has a default value so we shouldn\u0027t need this.",
+      "range": {
+        "startLine": 225,
+        "startChar": 11,
+        "endLine": 225,
+        "endChar": 22
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576d1662_4a9dee39",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-13T18:01:01Z",
+      "side": 1,
+      "message": "Because ModuleInfo is immutable, isn\u0027t the only alternative to do something like\n```\nif module.is_skipped() or module.is_converted(converted) or use_queryview:\n    module \u003d ModuleInfo(\n        name\u003dmodule.name,\n        kind\u003dmodule.kind,\n        dirname\u003dmodule.dirname,\n        created_by\u003dmodule.created_by,\n        props\u003dmodule.props,\n        num_deps\u003dlen(dep_info.all_deps()),\n        converted\u003dmodule.is_converted(converted)))\nelse:\n    module \u003d ModuleInfo(\n        name\u003dmodule.name,\n        kind\u003dmodule.kind,\n        dirname\u003dmodule.dirname,\n        created_by\u003dmodule.created_by,\n        reasons_from_heuristics\u003dunconverted_reasons_from_heuristics(module,\n          unconverted_transitive_deps,\n          props_by_converted_module_type),\n        props\u003dmodule.props,\n        num_deps\u003dlen(dep_info.all_deps()),\n        converted\u003dmodule.is_converted(converted)\n    )\n``` ? \n\nI think I find the current state more readable even if we\u0027re explicitly initializing the empty frozenset",
+      "parentUuid": "c5ea45ff_6eefe93f",
       "range": {
         "startLine": 225,
         "startChar": 11,
