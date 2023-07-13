@@ -139,6 +139,24 @@
       "parentUuid": "302bcf58_3e15efed",
       "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acfb2dd_f4730a90",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-13T13:19:03Z",
+      "side": 1,
+      "message": "I am suggesting that we check in everything that\u0027s currently in the prod allowlist:\nhttps://cs.android.com/android/platform/superproject/+/master:build/soong/android/allowlists/allowlists.go;l\u003d1581-1601;drc\u003d661b2ee7195affcb481bced0e88c4b87b2fd9478\n\nMeaning that this list should contain:\n`//system/timezone/apex:com.android.tzdata`\n`//system/timezone/testing/data/test1/apex:test1_com.android.tzdata`\n\n\nAnd my second suggestion means \"you shouldn\u0027t shortcut the above by specifying something like `//system/...`.",
+      "parentUuid": "00797365_01e0d4a7",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
