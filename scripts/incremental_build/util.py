@@ -94,6 +94,8 @@ CURRENT_BUILD_TYPE: BuildType
 
 @dataclasses.dataclass
 class BuildInfo:
+  bp_size_total: int
+  bz_size_total: int
   build_type: BuildType
   build_result: BuildResult
   build_ninja_hash: str  # hash
