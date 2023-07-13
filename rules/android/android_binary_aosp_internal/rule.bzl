@@ -15,9 +15,28 @@ limitations under the License.
 """
 
 load("@rules_android//rules/android_binary_internal:rule.bzl", "make_rule", "sanitize_attrs")
-load(":impl.bzl", _impl = "impl")
+load("@rules_android//rules:attrs.bzl", _attrs = "attrs")
+load("@rules_android//rules/android_binary_internal:attrs.bzl", _BASE_ATTRS = "ATTRS", _DEPS_ALLOW_RULES = "DEPS_ALLOW_RULES", _DEPS_PROVIDERS = "DEPS_PROVIDERS", _DEPS_ASPECTS = "DEPS_ASPECTS", _make_deps = "make_deps")
+load(":impl.bzl", _impl = "impl", "collect_cc_stubs_aspect", "collect_cc_stubs")
+load("//build/bazel/rules/apex:cc.bzl", "has_cc_stubs")
 
-android_binary_aosp_internal = make_rule(implementation = _impl, additional_toolchains = ["@bazel_tools//tools/cpp:toolchain_type"])
+def _make_aspects(additional_aspects = []):
+  aspects = []
+  aspects.extend(_DEPS_ASPECTS)
+  aspects.extend(additional_aspects)
+  return aspects
+
+DEPS_ASPECTS = _make_aspects(additional_aspects = [collect_cc_stubs_aspect])
+
+_ATTRS = _attrs.add(
+    _attrs.replace(
+        _BASE_ATTRS,
+        deps = _make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS)
+    ),
+    dict(_aosp_cc_stub_libs = attr.label_list())
+)
+
+android_binary_aosp_internal = make_rule(attrs = _ATTRS, implementation = _impl, additional_toolchains = ["@bazel_tools//tools/cpp:toolchain_type"])
 
 def android_binary_aosp_internal_macro(**attrs):
     """android_binary_internal rule.
@@ -25,4 +44,6 @@ def android_binary_aosp_internal_macro(**attrs):
     Args:
       **attrs: Rule attributes
     """
-    android_binary_aosp_internal(**sanitize_attrs(attrs))
+    collect_cc_stubs(name = attrs["name"] + "_collect_cc_stubs", deps = attrs["deps"])
+    #attrs["_aosp_cc_stub_libs"] = [":" + attrs["name"] + "_collect_cc_stubs"]
+    android_binary_aosp_internal(**sanitize_attrs(attrs, allowed_attrs = _ATTRS))

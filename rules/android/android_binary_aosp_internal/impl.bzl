@@ -23,10 +23,55 @@ load(
 load("@rules_android//rules:resources.bzl", _resources = "resources")
 load("@rules_android//rules:utils.bzl", "get_android_toolchain")
 load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
-load("//build/bazel/rules/common:api.bzl", "api")
 load("@rules_android//rules:native_deps.bzl", "DEFAULT_NATIVE_DEP_SUBPROCESSORS", _process_native_deps_base = "process")
 load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 
+load("//build/bazel/rules/apex:cc.bzl", "has_cc_stubs")
+load("//build/bazel/rules/common:api.bzl", "api")
+
+CollectedCcStubsInfo = provider(
+    "Tracks cc stub libraries to exclude from APK packaging.",
+    fields = {
+        "stubs": "A depset of Cc stub library files",
+    }
+)
+
+_ATTR_ASPECTS = ["deps", "dynamic_deps", "implementation_dynamic_deps", "system_dynamic_deps"]
+
+def _collect_cc_stubs_aspect_impl(_target, ctx):
+    stubs = []
+    for attr in _ATTR_ASPECTS:
+        if hasattr(ctx.rule.attr, attr):
+            for dep in getattr(ctx.rule.attr, attr):
+                if has_cc_stubs(dep):
+                    stubs.append(dep[CcSharedLibraryInfo].linker_input)
+    
+    return [CollectedCcStubsInfo(stubs = depset(stubs))]
+
+collect_cc_stubs_aspect = aspect(
+    implementation = _collect_cc_stubs_aspect_impl,
+    attr_aspects = ["*"],
+)
+
+def _collect_cc_stubs_rule_impl(ctx):
+    out_file = ctx.actions.declare_file(ctx.label.name + "_cc_stubs.txt")
+    stubs = []
+    for dep in ctx.attr.deps:
+        stubs.extend(dep[CollectedCcStubsInfo].stubs.to_list())
+
+    ctx.actions.write(
+        output = out_file,
+        content = "\n".join([str(stub) for stub in stubs])        
+    )
+
+    return [CollectedCcStubsInfo(stubs = depset(transitive = stubs)), DefaultInfo(files = depset([out_file]))]
+
+collect_cc_stubs = rule(
+    implementation = _collect_cc_stubs_rule_impl,
+    attrs = {
+        "deps": attr.label_list(aspects = [collect_cc_stubs_aspect]),
+    },
+)
 def _process_cc_infos_aosp(_ctx, deps):
     """Override the default native_deps.bzl CcInfo provider collector.
 
@@ -99,6 +144,17 @@ NATIVE_DEP_PROCESSORS = processing_pipeline.append(
     NativeDepsProcessCcSharedLibraryInfos = _process_cc_shared_library_infos_aosp,
 )
 
+def _process_cc_stub_libs_aosp(ctx, **_unused_ctxs):
+    if not hasattr(ctx.attr, "_aosp_cc_stub_libs"):
+        fail("Expected _aosp_cc_stub_libs attr to exist")
+    
+    providers = _collect_cc_stubs_rule_impl(ctx)
+    print(providers)
+    return ProviderInfo(
+        name = "AospCcStubsInfo",
+        value = struct(providers = providers),
+    )
+
 def _process_native_deps_aosp(ctx, **_unused_ctxs):
     providers = [
         _process_native_deps_base(
@@ -126,10 +182,13 @@ def _process_manifest_aosp(ctx, **unused_ctxs):
     )
 
 # (b/274150785)  validation processor does not allow min_sdk that are a string
-PROCESSORS = processing_pipeline.replace(
-    _BASE_PROCESSORS,
-    ManifestProcessor = _process_manifest_aosp,
-    NativeLibsProcessor = _process_native_deps_aosp,
+PROCESSORS = processing_pipeline.prepend(
+    processing_pipeline.replace(
+        _BASE_PROCESSORS,
+        ManifestProcessor = _process_manifest_aosp,
+        NativeLibsProcessor = _process_native_deps_aosp,
+    ),
+    #AospCcStubProcessor = _process_cc_stub_libs_aosp,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
