@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4f41ab9_f56e1d09",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "Can we just use a list instead of set for this? IIUC, we don\u0027t ever need O(1) lookup time for `reasons_from_heuristics`.",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2ee5b2_2c41be38",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "Same comment for using frozenset in props, it seems like we don\u0027t need O(1) lookup time for `props` as well.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce848c0_223c2583",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "```suggestion\n  def is_converted_or_skipped(self, converted: Set[str]):\n    return self.is_converted(converted) or self.is_skipped()\n```",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 28
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "282b8d8d_d6951664",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 10
@@ -14,6 +83,93 @@
       "writtenOn": "2023-07-13T13:30:37Z",
       "side": 1,
       "message": "@vinhdaitran@google.com Following up on your previous comment, should I add a function signature to this function ? (I was trying to follow the consistency of the already existing function definitions and that\u0027s why I omitted the function signature ) \n\nSame question for `get_props_by_converted_module_type` function below.",
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e9527b2_19e7790a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "In https://android-review.git.corp.google.com/c/platform/build/bazel/+/2635129/comment/aec47198_846e0656/, I was suggesting that we add types to the existing signature function, not add any new function signature.\n\nThe function `generate_report_data` right below has types on its signature that we can use as an example.",
+      "parentUuid": "282b8d8d_d6951664",
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9597147e_1925b28c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "```suggestion\n  reasons \u003d []\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 2,
+        "endLine": 177,
+        "endChar": 8
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bbe57d_f6041e2c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "```suggestion\n    raise RuntimeError(\"Heuristics should not be run on converted module %s\" % name)\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 71
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ea45ff_6eefe93f",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T15:03:45Z",
+      "side": 1,
+      "message": "`ModuleInfo` already has a default value so we shouldn\u0027t need this.",
+      "range": {
+        "startLine": 225,
+        "startChar": 11,
+        "endLine": 225,
+        "endChar": 22
+      },
       "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
