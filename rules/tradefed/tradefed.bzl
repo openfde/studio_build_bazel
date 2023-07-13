@@ -149,7 +149,10 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     # expanding tradefed_test_impl to accept more rule types, this could be
     # turned into a provider, whether set by the rule or an aspect visiting the
     # rule.
-    test_executable = test_target.files_to_run.executable
+    java_test_jar = test_target[DefaultInfo].files.to_list()[0]
+
+    # test_executable = test_target.files_to_run.executable
+    test_executable = java_test_jar
     test_basename = test_executable.basename
 
     # Get or generate test config.
@@ -190,6 +193,7 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     # Generate script to run tradefed.
     script = ctx.actions.declare_file("%s.sh" % ctx.label.name)
+    test_basename = test_basename.rstrip(".jar")  # rm .jar since it's "{MODULE}.jar" in template
     ctx.actions.expand_template(
         template = ctx.file._tradefed_test_sh_template,
         output = script,
