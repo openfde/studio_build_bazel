@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8572858_0d873d85",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "It\u0027s removed in the latest Patchset as it was not needed.",
+      "parentUuid": "f95b1b68_ac246ac2",
+      "range": {
+        "startLine": 415,
+        "startChar": 0,
+        "endLine": 415,
+        "endChar": 41
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00844d93_7057407d",
@@ -253,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3adc1fd_6a2dbdcf",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c8f816_f75c2882",
+      "range": {
+        "startLine": 446,
+        "startChar": 58,
+        "endLine": 446,
+        "endChar": 61
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44ccb81b_c2871aa0",
@@ -266,6 +314,30 @@
       "writtenOn": "2023-07-12T19:53:00Z",
       "side": 1,
       "message": "Nit: converted_modules",
+      "range": {
+        "startLine": 465,
+        "startChar": 10,
+        "endLine": 465,
+        "endChar": 19
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef20019_b0787ccc",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "I am no longer passing this but it\u0027s named `converted` because it contains only the names of converted modules. I think it\u0027s better to use the same name.",
+      "parentUuid": "44ccb81b_c2871aa0",
       "range": {
         "startLine": 465,
         "startChar": 10,

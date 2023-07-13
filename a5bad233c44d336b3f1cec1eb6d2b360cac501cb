@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2192c137_dfbfddbf",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Thanks! I updated the proto as well.",
+      "parentUuid": "35889c80_b12a5e06",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dccd549_ae13bc7a",
@@ -93,6 +117,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5953aabb_1235bd5e",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Removed this function as it was not needed.",
+      "parentUuid": "aec47198_846e0656",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 87
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d9c1b3_74e70dd7",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b8daed_11b076f2",
+      "range": {
+        "startLine": 172,
+        "startChar": 4,
+        "endLine": 172,
+        "endChar": 40
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d34c99_7fc3090a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dccd549_ae13bc7a",
+      "range": {
+        "startLine": 172,
+        "startChar": 49,
+        "endLine": 172,
+        "endChar": 53
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ae54445_721796d6",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-12T14:05:47Z",
       "side": 1,
       "message": "I don\u0027t think this function should be called on a converted module, I think it would almost be better to throw some kind of error here if this happened",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2567f7bb_abf71359",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae54445_721796d6",
       "range": {
         "startLine": 176,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b04e08f_4be73642",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "I thought of using it first then I realized that `difference` was more readable.",
+      "parentUuid": "f7f25504_64ffc11f",
+      "range": {
+        "startLine": 180,
+        "startChar": 30,
+        "endLine": 180,
+        "endChar": 40
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef263be5_a5f2fbca",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-07-12T19:53:00Z",
       "side": 1,
       "message": "if we\u0027re keeping this function implmentation,\n\n```suggestion\n  # if --show-converted is set, deps can have both converted and unconverted deps\n  # if --show-converted is unset, deps only has unconverted deps\n```\n\nBut Romain\u0027s suggestion for refactoring so that we only call this function with unconverted deps make more sense to me.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 105
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1992e5cd_8dcdea68",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "I agree with Romain\u0027s suggestion and I am currently passing unconverted transitive deps, so there is no longer a need for comments.",
+      "parentUuid": "ef263be5_a5f2fbca",
       "range": {
         "startLine": 186,
         "startChar": 4,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da324f6_dac25504",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a104361c_504b2244",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 26
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c60e06c_8db409eb",
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368e1002_05b89cfe",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c60e06c_8db409eb",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 11
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b621b4f2_bb2a4d64",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-07-12T14:05:47Z",
       "side": 1,
       "message": "let\u0027s refactor this boolean expression to make it more readable:\n1. create a separate module.is_skipped() function and a module.is_converted(converted) function\n2. the boolean expression becomes `not module.is_skipped() and (not module.is_converted() or show_converted).\n\nI also think, for the heuristic specifically, we shouldn\u0027t have to worry about `show_converted`: we should only make sure that module.is_skipped() is false, and module.is_converted(converted) is false. We never need to provide a \"reason for not being converted\" for a module that is already converted, even if `show_converted` is true.",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 150
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e204e6_63041096",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b621b4f2_bb2a4d64",
       "range": {
         "startLine": 239,
         "startChar": 38,
@@ -271,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21795580_58d2840a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7302b65c_047f5796",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 147
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e760c434_9ac6227e",
@@ -284,6 +548,30 @@
       "writtenOn": "2023-07-12T14:05:47Z",
       "side": 1,
       "message": "list(module.reason_from_heuristics) ?",
+      "range": {
+        "startLine": 306,
+        "startChar": 43,
+        "endLine": 306,
+        "endChar": 50
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec2cf3e_f4bda2f4",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e760c434_9ac6227e",
       "range": {
         "startLine": 306,
         "startChar": 43,
@@ -317,6 +605,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55032afb_a054301e",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5d1dda_381be5b4",
+      "range": {
+        "startLine": 489,
+        "startChar": 4,
+        "endLine": 489,
+        "endChar": 29
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a11a583_ee7f1d13",
@@ -330,6 +642,30 @@
       "writtenOn": "2023-07-12T14:20:13Z",
       "side": 1,
       "message": "I think I was the one to suggest inserting the props computation deep within the tree visit, but now I\u0027m thinking it might be just as well if we kept it separated:\nwe don\u0027t need a tree traversal to get the properties of interest, we just need to iterate on the module_graph, so we can just have a standalone function\n```\ndef collect_props(module_graph, ignore_by_name, converted):\n  for module in module_graph:\n    if module[\"Name\"] in converted or module[\"Name\"] in ignore_by_name:\n      continue\n    collect_props_by_converted_module_type(module)\n  return ...\n```\nand call this function here next to the adjacency_list_from_json and not have to insert more complexity into it. There are a couple of consequences: one is that we iterate one extra time on the module_graph, the other is that we have to remember to check the \"ignore_by_name\" list in both places, but overall I think it improves readability",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 7
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042020a1_b142de12",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a11a583_ee7f1d13",
       "range": {
         "startLine": 518,
         "startChar": 0,
@@ -370,6 +706,30 @@
       "writtenOn": "2023-07-12T19:53:00Z",
       "side": 1,
       "message": "```suggestion\n  def test_generate_proto_from_soong_module(self):\n```",
+      "range": {
+        "startLine": 617,
+        "startChar": 26,
+        "endLine": 617,
+        "endChar": 39
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26dde664_0cbe65d9",
+        "filename": "scripts/bp2build_progress/bp2build_progress_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1768be_50113cdb",
       "range": {
         "startLine": 617,
         "startChar": 26,
@@ -428,6 +788,30 @@
       "writtenOn": "2023-07-12T14:05:47Z",
       "side": 1,
       "message": "let\u0027s keep the flattened structure from above and do\n```\nif json_module[\u0027Module\u0027][\u0027Android\u0027][\u0027SetProperties\u0027] is None:\n  return set_properties\n```",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 55
+      },
+      "revId": "a5bad233c44d336b3f1cec1eb6d2b360cac501cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a7b4c3f_4cb9d737",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-13T03:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5d8714_ae18ade9",
       "range": {
         "startLine": 124,
         "startChar": 0,
