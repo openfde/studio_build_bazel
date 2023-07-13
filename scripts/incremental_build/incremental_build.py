@@ -129,6 +129,25 @@ def _pretty_env(env: Mapping[str, str]) -> str:
   return '\n'.join(env_copy)
 
 
+def total_size(filetype: str) -> int:
+  match filetype:
+    case 'Android.bp':
+      top = util.get_top_dir().resolve()
+      out = util.get_out_dir().resolve()
+      ignore_out = f'-not -path "{out}" ' if out.is_relative_to(top) else ''
+      cmd = f'find {top} -name Android.bp {ignore_out}' \
+            f' | xargs stat -L -c "%s"'
+    case 'BUILD.bazel':
+      ws = util.get_out_dir().joinpath('soong', 'workspace')
+      cmd = f'find {ws} -name BUILD.bazel' \
+            f' | xargs stat -L -c "%s"'
+    case _:
+      raise RuntimeError(f'Android.bp or BUILD.bazel expected: {filetype}')
+  logging.debug(f'Running {cmd}')
+  output = subprocess.check_output(cmd, shell=True, text=True)
+  return sum(int(line) for line in output.splitlines())
+
+
 def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
   logfile = run_dir.joinpath('output.txt')
   run_dir.mkdir(parents=True, exist_ok=False)
@@ -136,6 +155,19 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
   env = _prepare_env()
   target_product = env["TARGET_PRODUCT"]
 
+  cquery_out = util.get_out_dir().joinpath('soong/soong_injection/cquery.out')
+
+  def get_cquery_ts() -> float:
+    try:
+      return os.stat(cquery_out).st_mtime
+    except FileNotFoundError:
+      return -1
+
+  @skip_for(BuildType.SOONG_ONLY)
+  def get_cquery_size() -> int:
+    return os.path.getsize(cquery_out)
+
+  cquery_ts = get_cquery_ts()
   with open(logfile, mode='w') as f:
     action_count_before = _new_action_count()
     if action_count_before > 0:
@@ -155,12 +187,21 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
     with open(run_dir.joinpath('new_ninja_actions.txt'), 'w') as af:
       action_count_delta = _new_action_count(af, action_count_before)
 
+  if get_cquery_ts() > cquery_ts:
+    shutil.copy(cquery_out, run_dir.joinpath('cquery.out'))
+    bazel_profiles = util.get_out_dir().joinpath(BAZEL_PROFILES)
+    if bazel_profiles.exists():
+      shutil.copytree(bazel_profiles, run_dir.joinpath(BAZEL_PROFILES))
+
   return BuildInfo(
     actions=action_count_delta,
+    bp_size_total=total_size('Android.bp'),
+    bz_size_total=total_size('BUILD.bazel'),
     build_type=build_type,
     build_result=BuildResult.FAILED if p.returncode else BuildResult.SUCCESS,
     build_ninja_hash=_build_file_sha(target_product),
     build_ninja_size=_build_file_size(target_product),
+    cquery_out_size=get_cquery_size(),
     product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
     time=datetime.timedelta(microseconds=elapsed_ns / 1000)
   )
@@ -168,19 +209,6 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
 
 def _run_cuj(run_dir: Path, build_type: ui.BuildType,
     cujstep: cuj_catalog.CujStep) -> BuildInfo:
-  cquery_out = util.get_out_dir().joinpath('soong/soong_injection/cquery.out')
-
-  def get_cquery_ts() -> float:
-    try:
-      return os.stat(cquery_out).st_mtime
-    except FileNotFoundError:
-      return -1
-
-  @skip_for(BuildType.SOONG_ONLY)
-  def get_cquery_size() -> int:
-    return os.path.getsize(cquery_out)
-
-  cquery_ts = get_cquery_ts()
   build_info: Final[BuildInfo] = _build(build_type, run_dir)
   # if build was successful, run test
   build_info.targets = ui.get_user_input().targets
@@ -190,12 +218,6 @@ def _run_cuj(run_dir: Path, build_type: ui.BuildType,
     except Exception as e:
       logging.error(e)
       build_info.build_result = BuildResult.TEST_FAILURE
-  build_info.cquery_out_size = get_cquery_size()
-  if get_cquery_ts() > cquery_ts:
-    shutil.copy(cquery_out, run_dir.joinpath('cquery.out'))
-    bazel_profiles = util.get_out_dir().joinpath(BAZEL_PROFILES)
-    if bazel_profiles.exists():
-      shutil.copytree(bazel_profiles, run_dir.joinpath(BAZEL_PROFILES))
 
   return build_info
 
@@ -209,7 +231,7 @@ def _display(prop: str):
   with open(metrics, mode='rt') as f:
     summary_data = pretty.summarize(f, prop, Aggregation.MEDIAN)
   for k, v in summary_data.items():
-    output = user_input.log_dir.joinpath('plots').joinpath(f'{k}.svg')
+    output = user_input.log_dir.joinpath('plots').joinpath(f'{k}.png')
     plot(v, output)
   if 'time' in summary_data:
     with open(summary, mode='wt') as f:
