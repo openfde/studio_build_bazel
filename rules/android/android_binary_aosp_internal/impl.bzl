@@ -21,11 +21,46 @@ load(
     "processing_pipeline",
 )
 load("@rules_android//rules:resources.bzl", _resources = "resources")
-load("@rules_android//rules:utils.bzl", "get_android_toolchain")
+load("@rules_android//rules:dex_desugar_aspect.bzl", "get_aspect_deps")
+load("@rules_android//rules:utils.bzl", "utils", "get_android_toolchain")
 load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
+load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+
+load("//build/bazel/rules/apex:cc.bzl", "has_cc_stubs")
 load("//build/bazel/rules/common:api.bzl", "api")
 load("@rules_android//rules:native_deps.bzl", "DEFAULT_NATIVE_DEP_SUBPROCESSORS", _process_native_deps_base = "process")
-load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
+
+CollectedCcStubsInfo = provider(
+    "Tracks cc stub libraries to exclude from APK packaging.",
+    fields = {
+        "stubs": "A depset of Cc stub library files",
+    }
+)
+
+_ATTR_ASPECTS = ["deps", "dynamic_deps", "implementation_dynamic_deps", "system_dynamic_deps", "src", "shared_debuginfo", "shared"]
+
+def _collect_cc_stubs_aspect_impl(_target, ctx):
+    stubs = []
+    extra_infos = []
+    for attr in _ATTR_ASPECTS:
+        if hasattr(ctx.rule.attr, attr):
+            gotten_attr = getattr(ctx.rule.attr, attr)
+            attr_as_list = gotten_attr
+            if type(getattr(ctx.rule.attr, attr)) == "Target":
+                attr_as_list = [gotten_attr]
+            for dep in attr_as_list:
+                if has_cc_stubs(dep):
+                    stubs.append(dep[CcSharedLibraryInfo].linker_input)
+            extra_infos.extend(utils.collect_providers(CollectedCcStubsInfo, attr_as_list))
+
+    for info in extra_infos:
+        stubs.extend(info.stubs.to_list())
+    return [CollectedCcStubsInfo(stubs = depset(stubs))]
+
+collect_cc_stubs_aspect = aspect(
+    implementation = _collect_cc_stubs_aspect_impl,
+    attr_aspects = ["*"],
+)
 
 def _process_cc_infos_aosp(_ctx, deps):
     """Override the default native_deps.bzl CcInfo provider collector.
@@ -53,6 +88,10 @@ def _process_cc_shared_library_infos_helper(ctx, dep):
     """
     if CcSharedLibraryInfo not in dep:
         fail("Expected CcSharedLibraryInfo in dep: " + ctx.label.name)
+    
+    stubs_to_ignore = []
+    if CollectedCcStubsInfo in dep:
+        stubs_to_ignore = dep[CollectedCcStubsInfo].stubs.to_list()
     cc_toolchain = find_cpp_toolchain(ctx)
     feature_configuration = cc_common.configure_features(
         ctx = ctx,
@@ -62,8 +101,8 @@ def _process_cc_shared_library_infos_helper(ctx, dep):
     )
     linker_inputs = [dep[CcSharedLibraryInfo].linker_input]
     for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
-        # TODO(b/288296782): This is prone to failure if the packing order changes.
-        linker_inputs.append(dyndep[1])
+        if dyndep[1] not in stubs_to_ignore:
+            linker_inputs.append(dyndep[1])
 
     # Inspired by cc_import():
     # https://cs.opensource.google/bazel/bazel/+/master:src/main/starlark/builtins_bzl/common/cc/cc_import.bzl;l=97
