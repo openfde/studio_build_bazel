@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192558c8_97a37132",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T19:55:30Z",
+      "side": 1,
+      "message": "Just chatted with Ayush offline. Turned out this needs to be `frozenset` for a different reason. We\u0027re using `ModuleInfo` as key for `dict` and having `List` (mutable type) makes key unhashable.",
+      "parentUuid": "1d44d1f1_26abaa6b",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b2ee5b2_2c41be38",
@@ -109,6 +133,30 @@
       "writtenOn": "2023-07-13T15:03:45Z",
       "side": 1,
       "message": "Same comment for using frozenset in props, it seems like we don\u0027t need O(1) lookup time for `props` as well.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8e24b6_cba2d5b8",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T19:55:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b2ee5b2_2c41be38",
       "range": {
         "startLine": 45,
         "startChar": 2,

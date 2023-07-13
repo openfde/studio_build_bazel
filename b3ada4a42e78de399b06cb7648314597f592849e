@@ -370,6 +370,30 @@
       },
       "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e338d21c_dce6e5ef",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T19:55:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bef20019_b0787ccc",
+      "range": {
+        "startLine": 465,
+        "startChar": 10,
+        "endLine": 465,
+        "endChar": 19
+      },
+      "revId": "b3ada4a42e78de399b06cb7648314597f592849e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
