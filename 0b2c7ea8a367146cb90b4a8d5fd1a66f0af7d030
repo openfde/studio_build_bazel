@@ -66,6 +66,26 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
       "fixSuggestions": [],
       "key": {
+        "uuid": "71b82c4c_911f2e7d",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "51093624_e0e148bf",
         "filename": "rules/android/android_library.bzl",
         "patchSetId": 12
@@ -115,6 +135,26 @@
         "id": 1757831
       },
       "writtenOn": "2023-07-13T01:14:20Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2fc83b26_c6c5fd35",
+        "filename": "rules/android/android_library.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
       "side": 1,
       "message": "buildifier encountered internal errors",
       "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
@@ -186,6 +226,26 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
       "fixSuggestions": [],
       "key": {
+        "uuid": "f203e9ed_e71812be",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "eb5f3eb5_0546fa87",
         "filename": "rules/java/errorprone/errorprone.bzl",
         "patchSetId": 12
@@ -235,6 +295,26 @@
         "id": 1757831
       },
       "writtenOn": "2023-07-13T01:14:20Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5751fa50_039dbeee",
+        "filename": "rules/java/errorprone/errorprone.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
       "side": 1,
       "message": "buildifier encountered internal errors",
       "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
@@ -306,6 +386,26 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
       "fixSuggestions": [],
       "key": {
+        "uuid": "ace2f5a8_e8211b5a",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "e13a214f_44c9e244",
         "filename": "rules/kotlin/kt_jvm_library.bzl",
         "patchSetId": 12
@@ -355,6 +455,26 @@
         "id": 1757831
       },
       "writtenOn": "2023-07-13T01:14:20Z",
+      "side": 1,
+      "message": "buildifier encountered internal errors",
+      "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000048669474",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639031?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dfb8309b_e732ec80",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-13T01:14:31Z",
       "side": 1,
       "message": "buildifier encountered internal errors",
       "revId": "0b2c7ea8a367146cb90b4a8d5fd1a66f0af7d030",
