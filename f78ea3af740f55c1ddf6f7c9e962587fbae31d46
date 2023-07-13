@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3359b8b4_6efb346c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-13T19:30:55Z",
+      "side": 1,
+      "message": "IIUC, `@dataclasses.dataclass(frozen\u003dTrue, order\u003dTrue)` only enforces that we don\u0027t change the address to the fields of the created object but doesn\u0027t enforces whether individual fields need to be immutable or not.\n\n```\n@dataclasses.dataclass(frozen\u003dTrue, order\u003dTrue)\nclass ModuleInfo:\n  reasons_from_heuristics: List[str]\n  props: List[str]\n```\nshould be allowed.\n\nThe pro of doing this is that we don\u0027t have to convert it to frozenset after getting the list as we\u0027re currently doing in this CL.\n\nThough if we want to make sure the fields are immutable, I\u0027m ok with using `frozenset` here but it\u0027s not because of `@dataclasses.dataclass(frozen\u003dTrue, order\u003dTrue)`",
+      "parentUuid": "f8fb0fad_a44411c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b2ee5b2_2c41be38",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 10
