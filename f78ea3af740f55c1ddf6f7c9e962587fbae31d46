@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d44d1f1_26abaa6b",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-13T19:36:52Z",
+      "side": 1,
+      "message": "I see, thanks for the clarification, that makes sense. Then I think I\u0027m leaning towards using a list as it sends a clearer message to someone reading the type (in addition to what you said above).",
+      "parentUuid": "3359b8b4_6efb346c",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "f78ea3af740f55c1ddf6f7c9e962587fbae31d46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b2ee5b2_2c41be38",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 10
