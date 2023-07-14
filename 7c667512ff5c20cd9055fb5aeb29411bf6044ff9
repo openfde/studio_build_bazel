@@ -157,6 +157,24 @@
       "parentUuid": "00797365_01e0d4a7",
       "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fec7c7_7509201d",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-07-14T17:15:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9acfb2dd_f4730a90",
+      "revId": "7c667512ff5c20cd9055fb5aeb29411bf6044ff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
