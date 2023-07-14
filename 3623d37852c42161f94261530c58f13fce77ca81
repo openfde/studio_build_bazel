@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57355719_e4c50409",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-14T14:45:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2b1c97e_ab9b09c4",
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "659ac2d0_379d1e15",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-07T14:07:23Z",
       "side": 1,
       "message": "```suggestion\n        unconverted_reason_from_metrics \u003d UnconvertedReasonType.Name(\n            bp2build_metrics.unconvertedModules[module.name].type)\n```",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 71
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2ddd6e_8a21a8d1",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-14T14:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659ac2d0_379d1e15",
       "range": {
         "startLine": 269,
         "startChar": 0,
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "I would say `proto_file` is an unnecessary local variable, it adds a line but doesn\u0027t really clarify what\u0027s happening, and in your suggestion it would be defined kind of far from where it\u0027s used, which isn\u0027t great practice either.",
       "parentUuid": "e4e6ffd1_8efbb7f8",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 650,
+        "endChar": 39
+      },
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337b0b98_2e9a09f2",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-14T14:45:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e870fe_2e87f39f",
       "range": {
         "startLine": 649,
         "startChar": 0,
