@@ -18,6 +18,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab8b66f_f93b2c76",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-14T17:42:36Z",
+      "side": 1,
+      "message": "Could we change the type to UnconvertedReasonType or would that affect hashability?",
+      "parentUuid": "983293fd_4d0c7a17",
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b5ffc1_7d621cf8",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-14T17:42:36Z",
+      "side": 1,
+      "message": "Now that I see these side by side maybe we should substitute unconverted_module_reasons -\u003e unconverted_module_reasons_from_heuristics for more clarity",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 47
+      },
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a0aaf724_1c738dee",
