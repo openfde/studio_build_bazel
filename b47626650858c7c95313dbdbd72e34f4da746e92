@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d75771c3_1ea9bd30",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-15T00:39:52Z",
+      "side": 1,
+      "message": "Discussed this with Romain. We agreed on keeping the `reason_from_metric` as a string so that we can add the `UnconvertedReason.detail` field value later when that information is available.\n\n@vinhdaitran@google.com Do you agree with keeping the default value as an empty string ?",
+      "parentUuid": "0ab8b66f_f93b2c76",
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22b5ffc1_7d621cf8",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 11
