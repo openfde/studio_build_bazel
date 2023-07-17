@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9be0009_157b0c4a",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-17T20:53:59Z",
+      "side": 1,
+      "message": "I have filed a bug for it.",
+      "parentUuid": "f6de84ae_0712255d",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 128
+      },
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b5ffc1_7d621cf8",
@@ -156,6 +180,30 @@
       "writtenOn": "2023-07-14T17:42:36Z",
       "side": 1,
       "message": "Now that I see these side by side maybe we should substitute unconverted_module_reasons -\u003e unconverted_module_reasons_from_heuristics for more clarity",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 47
+      },
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff59a39_9c110ffe",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-17T20:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b5ffc1_7d621cf8",
       "range": {
         "startLine": 239,
         "startChar": 0,
