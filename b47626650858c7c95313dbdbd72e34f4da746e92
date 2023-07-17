@@ -54,6 +54,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdf6e0e_d997e4df",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-17T19:28:12Z",
+      "side": 1,
+      "message": "Yeah the string can be defaulted to an empty string. I was referring to the enum. As long as we don\u0027t define more default value on top of the generated python code from proto, the it LGTM.",
+      "parentUuid": "d75771c3_1ea9bd30",
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e41da_5d473ee6",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-17T19:28:12Z",
+      "side": 1,
+      "message": "should we also include `detail` in this string as well?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 128
+      },
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b5ffc1_7d621cf8",

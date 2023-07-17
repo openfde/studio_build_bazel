@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39a417e_d17e9a52",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-17T19:28:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "57355719_e4c50409",
+      "revId": "3623d37852c42161f94261530c58f13fce77ca81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "659ac2d0_379d1e15",
