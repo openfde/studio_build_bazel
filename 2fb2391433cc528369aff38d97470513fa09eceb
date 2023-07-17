@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be87c6e1_bda9de92",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-17T05:57:12Z",
+      "side": 1,
+      "message": "This is for rules_python. Please file a new one.",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "2fb2391433cc528369aff38d97470513fa09eceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
