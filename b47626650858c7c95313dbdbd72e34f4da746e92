@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6de84ae_0712255d",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-17T19:40:45Z",
+      "side": 1,
+      "message": "Even though `detail` is empty in all the modules, it can be set to any non-empty string anytime. But I\u0027m ok with us putting this aside for now. Let\u0027s file a bug for us to add it later.",
+      "parentUuid": "f90b07eb_df152647",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 128
+      },
+      "revId": "b47626650858c7c95313dbdbd72e34f4da746e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22b5ffc1_7d621cf8",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 11
