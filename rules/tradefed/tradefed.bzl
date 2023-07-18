@@ -15,6 +15,9 @@
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 
+CC = "cc"
+JAVA = "java"
+
 # A transition to force the target device platforms configuration. This is
 # used in the tradefed -> cc_test edge (for example).
 #
@@ -138,6 +141,14 @@ def _create_result_reporter_config(ctx):
     ctx.actions.write(result_reporters_config_file, "\n".join(config_lines))
     return result_reporters_config_file
 
+def _get_test_language(test):
+    language = ""
+    if CcInfo in test:
+        language = CC
+    elif JavaInfo in test:
+        language = JAVA
+    return language
+
 # Generate and run tradefed bash script entry point and associated runfiles.
 def _tradefed_test_impl(ctx, tradefed_options = []):
     tf_test_dir = ctx.label.name + "/testcases"
@@ -145,12 +156,16 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     # host driven device test transitions ctx.attr.test to device config,
     # which turns the test attr into a label list.
     test_target = ctx.attr.test[0] if type(ctx.attr.test) == "list" else ctx.attr.test
+    test_language = _get_test_language(test_target)
 
     # For Java, a library may make more sense here than the executable. When
     # expanding tradefed_test_impl to accept more rule types, this could be
     # turned into a provider, whether set by the rule or an aspect visiting the
     # rule.
-    test_executable = test_target.files_to_run.executable
+    if test_language == JAVA:
+        test_executable = test_target.files.to_list()[0]
+    else:
+        test_executable = test_target.files_to_run.executable
     test_basename = test_executable.basename
 
     # Get or generate test config.
@@ -191,6 +206,9 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     # Generate script to run tradefed.
     script = ctx.actions.declare_file("%s.sh" % ctx.label.name)
+    if test_language == JAVA:
+        # rm ".jar" extension since it's "{MODULE}.jar" in Java template
+        test_basename = test_basename.rstrip(".jar")
     ctx.actions.expand_template(
         template = ctx.file._tradefed_test_sh_template,
         output = script,
