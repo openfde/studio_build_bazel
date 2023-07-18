@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dac139c_835fcba8",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "why not make `ret` a list so you can have multiple validation failures?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 122,
+        "endChar": 12
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74afb77f_0b1a9f14",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "Mind commenting why 1000? Seems like a reasonably low limit, but some justification would be good.",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 23
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75daf1c1_eeef353f",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 333,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 18
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5c1063_bcacecab",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "\"or\"",
+      "range": {
+        "startLine": 335,
+        "startChar": 15,
+        "endLine": 335,
+        "endChar": 17
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1b1a8b_17d794b1",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "Its",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 8
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f83b35_e7492739",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-18T09:23:02Z",
+      "side": 1,
+      "message": "extra word?",
+      "range": {
+        "startLine": 350,
+        "startChar": 47,
+        "endLine": 350,
+        "endChar": 51
+      },
+      "revId": "5717390f80ba6c0d95c27a03515cbd452fcd95d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
