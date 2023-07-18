@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da7b207_6b345282",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-18T19:40:28Z",
+      "side": 1,
+      "message": "type```suggestion\n    reasons.append(\"type missing converter\")\n```",
+      "range": {
+        "startLine": 183,
+        "startChar": 20,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "5eea6cbfb5046054c8b3d7244e887ed880d4844d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c1a4f3_7f6a1e13",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-18T19:40:28Z",
+      "side": 1,
+      "message": "```suggestion\n    reasons.append(\"has unconverted dependencies\")\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "5eea6cbfb5046054c8b3d7244e887ed880d4844d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
