@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaf22b2_091f050c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-18T20:28:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da7b207_6b345282",
+      "range": {
+        "startLine": 183,
+        "startChar": 20,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "5eea6cbfb5046054c8b3d7244e887ed880d4844d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c1a4f3_7f6a1e13",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-18T19:40:28Z",
       "side": 1,
       "message": "```suggestion\n    reasons.append(\"has unconverted dependencies\")\n```",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 31
+      },
+      "revId": "5eea6cbfb5046054c8b3d7244e887ed880d4844d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38ad717_2b9d4c7b",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-18T20:28:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4c1a4f3_7f6a1e13",
       "range": {
         "startLine": 185,
         "startChar": 20,
