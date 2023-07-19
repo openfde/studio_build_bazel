@@ -27,6 +27,7 @@ load("@bazel_tools//tools/cpp:toolchain_utils.bzl", "find_cpp_toolchain")
 load("//build/bazel/rules/apex:cc.bzl", "has_cc_stubs")
 load("//build/bazel/rules/common:api.bzl", "api")
 load("@rules_android//rules:native_deps.bzl", "DEFAULT_NATIVE_DEP_SUBPROCESSORS", _process_native_deps_base = "process")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 
 CollectedCcStubsInfo = provider(
     "Tracks cc stub libraries to exclude from APK packaging.",
@@ -136,6 +137,45 @@ NATIVE_DEP_PROCESSORS = processing_pipeline.append(
     NativeDepsProcessCcSharedLibraryInfos = _process_cc_shared_library_infos_aosp,
 )
 
+def _get_lib_name_from_ctx(ctx):
+    return platforms.get_target_arch(ctx.attr._platform_utils)
+
+def _process_native_deps_aosp_simple(ctx, **_unused_ctxs):
+    # determine where in the APK to put the .so files
+    lib_dir_name = _get_lib_name_from_ctx(ctx)
+
+    # determine list of stub cc libraries
+    stubs_to_ignore = []
+    for dep in ctx.attr.deps:
+        if CollectedCcStubsInfo in dep:
+            stubs_to_ignore = dep[CollectedCcStubsInfo].stubs.to_list()
+
+    # get all CcSharedLibraryInfo linker_inputs
+    shared_libs = []
+    for dep in ctx.attr.deps:
+        if CcSharedLibraryInfo in dep:
+            shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
+
+            for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
+                if dyndep[1] not in stubs_to_ignore:
+                    shared_libs.append(dyndep[1])
+
+    shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
+
+    libs = dict()
+    libs[lib_dir_name] = depset(shared_lib_files)
+
+    return struct(
+        name = "native_libs_ctx",
+        value = struct(providers = [
+            AndroidBinaryNativeLibsInfo(
+                libs,
+                None,
+                None,
+            ),
+        ]),
+    )
+
 def _process_native_deps_aosp(ctx, **_unused_ctxs):
     providers = [
         _process_native_deps_base(
@@ -166,7 +206,7 @@ def _process_manifest_aosp(ctx, **unused_ctxs):
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
     ManifestProcessor = _process_manifest_aosp,
-    NativeLibsProcessor = _process_native_deps_aosp,
+    NativeLibsProcessor = _process_native_deps_aosp_simple,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
