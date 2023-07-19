@@ -26,7 +26,7 @@ _libcpp_stl_names = {
 
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/stl.go;l=157;drc=55d98d2ba142d6c35894b1092397e2b5a70bc2e8
 _common_static_deps = select({
-    constants.ArchVariantToConstraints["android"]: ["//external/libcxxabi:libc++demangle"],
+    constants.ArchVariantToConstraints["android"]: ["//prebuilts/clang/host/linux-x86:libc++demangle"],
     "//conditions:default": [],
 })
 
@@ -84,10 +84,10 @@ def _stl_deps(stl_name, is_shared, is_binary = False):
 
 def _static_stl_deps():
     # TODO(b/201079053): Handle useSdk, windows, preferably with selects.
-    return ["//external/libcxx:libc++_static"] + _common_static_deps
+    return ["//prebuilts/clang/host/linux-x86:libc++_static"] + _common_static_deps
 
 def _shared_stl_deps():
-    return (_common_static_deps, ["//external/libcxx:libc++"])
+    return (_common_static_deps, ["//prebuilts/clang/host/linux-x86:libc++"])
 
 def _stl_flags(stl_name, is_shared):
     """returns flags that control STL inclusion
