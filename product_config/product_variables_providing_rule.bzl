@@ -28,6 +28,7 @@ ProductVariablesInfo = provider(
         "DeviceMaxPageSizeSupported": "String indicating the max-page-size supported by the device.",
         "DeviceProduct": "Device product",
         "DeviceName": "Device name",
+        "DeviceAbi": "Device ABI",
         "Platform_version_name": "Platform version name",
         "BuildId": "Build ID",
         "ProductManufacturer": "Product manufacturer",
@@ -70,6 +71,7 @@ def _product_variables_providing_rule_impl(ctx):
             DeviceMaxPageSizeSupported = vars.get("DeviceMaxPageSizeSupported", ""),
             DeviceProduct = vars.get("DeviceProduct", ""),
             DeviceName = vars.get("DeviceName", ""),
+            DeviceAbi = vars.get("DeviceAbi", [])
             Platform_version_name = vars.get("Platform_version_name", ""),
             BuildId = vars.get("BuildId", ""),
             ProductManufacturer = vars.get("ProductManufacturer", ""),
