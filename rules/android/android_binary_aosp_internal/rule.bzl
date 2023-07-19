@@ -32,6 +32,11 @@ _ATTRS = _attrs.add(
         _BASE_ATTRS,
         deps = _make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS),
     ),
+    dict(
+        _platform_utils = attr.label(
+            default = Label("//build/bazel/platforms:platform_utils"),
+        ),
+    ),
 )
 
 android_binary_aosp_internal = make_rule(attrs = _ATTRS, implementation = _impl, additional_toolchains = ["@bazel_tools//tools/cpp:toolchain_type"])
