@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb011beb_ba71b051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-19T05:57:35Z",
+      "side": 1,
+      "message": "//platform_testing/tests/example/jarhosttest:HelloWorldHostTest__tf_deviceless_test PASSED in 5.8s\n\nNice!",
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c6272d_b6506f27",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-19T05:57:35Z",
+      "side": 1,
+      "message": "I can\u0027t remember if cc_test actually has CcInfo, did you verify this?",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
