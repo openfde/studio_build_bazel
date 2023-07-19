@@ -39,7 +39,7 @@ _ATTRS = _attrs.add(
     ),
 )
 
-android_binary_aosp_internal = make_rule(attrs = _ATTRS, implementation = _impl, additional_toolchains = ["@bazel_tools//tools/cpp:toolchain_type"])
+android_binary_aosp_internal = make_rule(attrs = _ATTRS, implementation = _impl)
 
 def android_binary_aosp_internal_macro(**attrs):
     """android_binary_internal rule.
