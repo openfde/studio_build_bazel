@@ -16,6 +16,24 @@
       "message": "Error looks legitimate: \n\n```\nFATAL: bazel crashed due to an internal error. Printing stack trace:\nnet.starlark.java.eval.Starlark$UncheckedEvalException: InvalidStarlarkValueException thrown during Starlark evaluation\n\tat \u003cstarlark\u003e.build_options(\u003cbuiltin\u003e:0)\n\tat \u003cstarlark\u003e.get_arch(/mnt/disks/build-disk/src/googleplex-android/aosp-main-future/out/soong/soong_injection/buildroot.cquery:254)\n\tat \u003cstarlark\u003e.format(/mnt/disks/build-disk/src/googleplex-android/aosp-main-future/out/soong/soong_injection/buildroot.cquery:296)\nCaused by: net.starlark.java.eval.Starlark$InvalidStarlarkValueException: invalid Starlark value: class com.google.common.collect.RegularImmutableList\n\tat net.starlark.java.eval.Starlark.checkValid(Starlark.java:131)\n\tat net.starlark.java.eval.Dict.lambda$copyOf$2(Dict.java:472)\n\tat com.google.common.collect.RegularImmutableMap.forEach(RegularImmutableMap.java:292)\n\tat net.starlark.java.eval.Dict.copyOf(Dict.java:472)\n\tat net.starlark.java.eval.Starlark.fromJava(Starlark.java:212)\n\tat net.starlark.java.eval.MethodDescriptor.call(MethodDescriptor.java:216)\n\tat net.starlark.java.eval.BuiltinFunction.fastcall(BuiltinFunction.java:78)\n\tat net.starlark.java.eval.Starlark.fastcall(Starlark.java:695)\n\tat net.starlark.java.eval.Eval.evalCall(Eval.java:682)\n\tat net.starlark.java.eval.Eval.eval(Eval.java:497)\n\tat net.starlark.java.eval.Eval.execAssignment(Eval.java:109)\n\tat net.starlark.java.eval.Eval.exec(Eval.java:268)\n\tat net.starlark.java.eval.Eval.execStatements(Eval.java:82)\n\tat net.starlark.java.eval.Eval.execFunctionBody(Eval.java:66)\n\tat net.starlark.java.eval.StarlarkFunction.fastcall(StarlarkFunction.java:175)\n\tat net.starlark.java.eval.Starlark.fastcall(Starlark.java:695)\n\tat net.starlark.java.eval.Eval.evalCall(Eval.java:682)\n\tat net.starlark.java.eval.Eval.eval(Eval.java:497)\n\tat net.starlark.java.eval.Eval.evalBinaryOperator(Eval.java:540)\n\tat net.starlark.java.eval.Eval.eval(Eval.java:487)\n\tat net.starlark.java.eval.Eval.execAssignment(Eval.java:109)\n\tat net.starlark.java.eval.Eval.exec(Eval.java:268)\n\tat net.starlark.java.eval.Eval.execStatements(Eval.java:82)\n\tat net.starlark.java.eval.Eval.execFunctionBody(Eval.java:66)\n\tat net.starlark.java.eval.StarlarkFunction.fastcall(StarlarkFunction.java:175)\n\tat net.starlark.java.eval.Starlark.fastcall(Starlark.java:695)\n\tat com.google.devtools.build.lib.query2.cquery.StarlarkOutputFormatterCallback.processOutput(StarlarkOutputFormatterCallback.java:235)\n\tat com.google.devtools.build.lib.query2.engine.OutputFormatterCallback.process(OutputFormatterCallback.java:54)\n\tat com.google.devtools.build.lib.buildtool.PostAnalysisQueryProcessor.doPostAnalysisQuery(PostAnalysisQueryProcessor.java:197)\n\tat com.google.devtools.build.lib.buildtool.PostAnalysisQueryProcessor.process(PostAnalysisQueryProcessor.java:87)\n\tat com.google.devtools.build.lib.buildtool.BuildTool.buildTargets(BuildTool.java:211)\n\tat com.google.devtools.build.lib.buildtool.BuildTool.processRequest(BuildTool.java:506)\n\tat com.google.devtools.build.lib.buildtool.BuildTool.processRequest(BuildTool.java:474)\n\tat com.google.devtools.build.lib.runtime.commands.CqueryCommand.exec(CqueryCommand.java:185)\n\tat com.google.devtools.build.lib.runtime.BlazeCommandDispatcher.execExclusively(BlazeCommandDispatcher.java:650)\n\tat com.google.devtools.build.lib.runtime.BlazeCommandDispatcher.exec(BlazeCommandDispatcher.java:245)\n\tat com.google.devtools.build.lib.server.GrpcServerImpl.executeCommand(GrpcServerImpl.java:550)\n\tat com.google.devtools.build.lib.server.GrpcServerImpl.lambda$run$1(GrpcServerImpl.java:614)\n\tat io.grpc.Context$1.run(Context.java:566)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat java.base/java.lang.Thread.run(Thread.java:829)\n```",
       "revId": "6525aaf12f91a06b193058c69f675fbae8805672",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b31537_451c31be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-19T19:50:56Z",
+      "side": 1,
+      "message": "Sorry I had only tested b builds and not mixed builds. Fixed by using a string setting instead of a string list setting, the bazel fix for the crash is being worked on: https://github.com/bazelbuild/bazel/pull/18988",
+      "parentUuid": "d36be8ce_15580751",
+      "revId": "6525aaf12f91a06b193058c69f675fbae8805672",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
