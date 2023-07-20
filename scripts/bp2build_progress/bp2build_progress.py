@@ -217,7 +217,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
 
     unconverted_transitive_deps = get_transitive_unconverted_deps(transitive_deps_by_dep_info, module, modules, converted)
 
-    unconverted_module_reasons = (
+    unconverted_module_reasons_from_heuristics = (
       unconverted_reasons_from_heuristics(module, unconverted_transitive_deps,props_by_converted_module_type)
       if not (module.is_skipped() or module.is_converted(converted) or use_queryview)
       else frozenset()
@@ -229,7 +229,7 @@ def generate_report_data(modules: Dict[ModuleInfo, DepInfo],
         module.kind,
         module.dirname,
         module.created_by,
-        unconverted_module_reasons,
+        unconverted_module_reasons_from_heuristics,
         module.props,
         len(dep_info.all_deps()),
         module.is_converted(converted)
@@ -292,7 +292,7 @@ def generate_proto(report_data):
   )
   return message
 
-def generate_report(report_data):
+def generate_report(report_data, use_queryview, hide_unconverted_modules_reasons):
   report_lines = []
   if len(report_data.input_types) > 0:
     input_module_str = ", ".join(
@@ -331,8 +331,13 @@ def generate_report(report_data):
       current_count = count
     unconverted_deps = report_data.blocked_modules.get(module, set())
     unconverted_deps = set(d.short_string(report_data.converted) for d in unconverted_deps)
-    report_lines.append("{module} direct deps: {deps}".format(
+    if module.converted or use_queryview or hide_unconverted_modules_reasons:
+      report_lines.append("{module} direct deps: {deps}".format(
         module=module, deps=", ".join(sorted(unconverted_deps))))
+    else:
+      report_lines.append("{module}\n unconverted reasons from heuristics: {reasons_from_heuristics}" \
+        "\n direct deps: {deps}".format(module=module, deps=", ".join(sorted(unconverted_deps)),
+        reasons_from_heuristics=", ".join(module.reasons_from_heuristics)))
 
   report_lines.append("\n")
   report_lines.append("# Unconverted deps of {}:\n".format(input_module_str))
@@ -619,6 +624,11 @@ def main():
       action="store_true",
       help="Show bp2build-converted modules in addition to the unconverted dependencies to see full dependencies post-migration. By default converted dependencies are not shown",
   )
+  parser.add_argument(
+      "--hide-unconverted-modules-reasons",
+      action="store_true",
+      help="Hide unconverted modules reasons of heuristics and bp2build_metrics.pb. By default unconverted modules reasons are shown",
+  )
   args = parser.parse_args()
 
   if args.proto_file and args.mode == "graph":
@@ -654,6 +664,11 @@ def main():
     sys.exit(f"Can only support one module with mode {args.mode}")
   if len(types) and args.mode == "graph":
     sys.exit(f"Cannot support --type with mode {args.mode}")
+  if args.hide_unconverted_modules_reasons:
+    if args.use_queryview:
+      sys.exit("Cannot support --hide-unconverted-modules-reasons with use-queryview")
+    if args.mode == "graph":
+      sys.exit(f"Cannot support --hide-unconverted-modules-reasons with mode {args.mode}")
 
   converted = dependency_analysis.get_bp2build_converted_modules()
 
@@ -679,7 +694,7 @@ def main():
   elif mode == "report":
     report_data = generate_report_data(module_adjacency_list, converted,
                                        graph_filter, props_by_converted_module_type, args.use_queryview, args.show_converted)
-    report = generate_report(report_data)
+    report = generate_report(report_data, args.use_queryview, args.hide_unconverted_modules_reasons)
     output_file.write(report)
     if args.proto_file:
       bp2build_conversion_progress_message = generate_proto(report_data)
