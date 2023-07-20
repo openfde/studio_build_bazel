@@ -87,6 +87,24 @@
       "parentUuid": "39c573f7_6ab61edd",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8667cb68_026cb35a",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-20T22:33:42Z",
+      "side": 1,
+      "message": "AOSP (with phones) CUJ differences:\n\n 1. Settings vs View makes no apparent difference. (expected)\n 2. Framework CUJ (as run here) takes ~4:20, while framework-minus-apex takes ~2:30. (unexpected)\n \nDigging into it more, framework-minus-apex also lists hiddenapi and dexprepot_config targets that are not present in framework.\n \n```\n% ninja -t query device_framework-minus-apex_all_targets\ndevice_framework-minus-apex_all_targets:\n  input: phony\n    out/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework-minus-apex_intermediates/javalib.jar\n    out/target/product/vsoc_x86_64/system/framework/framework.jar\n    out/soong/.intermediates/frameworks/base/framework-minus-apex/android_common/turbine-jarjar/framework.jar\n    out/soong/.intermediates/frameworks/base/framework-minus-apex/android_common/dexpreopt/dexpreopt.config\n    out/soong/.intermediates/frameworks/base/framework-minus-apex/android_common/hiddenapi/framework.jar\n  outputs:\n    framework-minus-apex\n    framework-minus-apex-target\n\n% ninja -t query out/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework-minus-apex_intermediates/javalib.jar\nout/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework-minus-apex_intermediates/javalib.jar:\n  input: rule72629\n    out/soong/.intermediates/frameworks/base/framework-minus-apex/android_common/hiddenapi/framework.jar\n    out/target/common/obj/JAVA_LIBRARIES/framework-minus-apex_intermediates/classes.jar\n    out/target/common/obj/JAVA_LIBRARIES/framework-minus-apex_intermediates/javalib.jar\n    out/target/product/vsoc_x86_64/dexpreopt_config/framework-minus-apex_dexpreopt.config\n  outputs:\n    out/target/product/vsoc_x86_64/apex/art_boot_images/javalib/x86_64/boot.art\n    out/target/product/vsoc_x86_64/system/framework/x86_64/boot.art\n    out/target/product/vsoc_x86_64/system/framework/x86_64/boot-framework-adservices.art\n    out/target/product/vsoc_x86_64/apex/art_boot_images/javalib/x86/boot.art\n    out/target/product/vsoc_x86_64/system/framework/x86/boot.art\n    out/target/product/vsoc_x86_64/system/framework/x86/boot-framework-adservices.art\n    device_framework-minus-apex_all_targets\n    out/target/product/vsoc_x86_64/system/framework/framework.jar\n    java-dex\n```\nvs\n```\n% ninja -t query device_framework_all_targets\ndevice_framework_all_targets:\n  input: phony\n    out/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework_intermediates/javalib.jar\n    out/soong/.intermediates/frameworks/base/framework/android_common/turbine-combined/framework.jar\n  outputs:\n    framework\n    framework-target\n\n% ninja -t query out/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework_intermediates/javalib.jar\nout/target/product/vsoc_x86_64/obj/JAVA_LIBRARIES/framework_intermediates/javalib.jar:\n  input: rule221299\n    out/soong/.intermediates/frameworks/base/framework/android_common/combined/framework.jar\n    out/target/common/obj/JAVA_LIBRARIES/framework_intermediates/classes.jar\n  outputs:\n    device_framework_all_targets\n```\n\nLet\u0027s take that as a separate discussion.  Running both CUJs in parallel for the time being seems the most sensible.",
+      "parentUuid": "ea185996_54ae6628",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
