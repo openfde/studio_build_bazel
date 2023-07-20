@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17ac727_65a3a17e",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-20T15:22:37Z",
+      "side": 1,
+      "message": "By default it is `false` as we want to show the unconverted reasons by default when the flag is not passed.",
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
