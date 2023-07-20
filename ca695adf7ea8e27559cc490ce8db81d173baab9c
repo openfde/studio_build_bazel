@@ -69,6 +69,24 @@
       "parentUuid": "d6c51882_c72909a1",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea185996_54ae6628",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-20T18:54:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure how big the discontinuity would be, though.  @joeo: Are we OK with using full framework build instead of framework-minus-apex?",
+      "parentUuid": "39c573f7_6ab61edd",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
