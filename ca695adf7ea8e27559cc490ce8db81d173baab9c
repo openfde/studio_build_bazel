@@ -33,6 +33,24 @@
       "message": "Just wondering: Do we anticipate this will have difference performance implications than View.java currently? \n\nIs the aim to change these for our automated benchmarking, too? IIUC this only changes the local CUJ suite.",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c51882_c72909a1",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-07-20T18:42:10Z",
+      "side": 1,
+      "message": "They\u0027re both in the same jar, so I\u0027m pretty sure we won\u0027t see a discontinuity in the metric. 🤞",
+      "parentUuid": "75cfc280_a00fd375",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
