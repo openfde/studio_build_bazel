@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e1e939_762355b8",
+        "filename": "product_config/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-20T16:34:28Z",
+      "side": 1,
+      "message": "until we get another bazel update with this commit, we need to use a string flag instead of a string list flag unforunately: https://github.com/bazelbuild/bazel/commit/81cf998fc43e4ac8f9f3fed4269757f280f3439e",
+      "revId": "718fafd29a8d1b9df9855331e2f97a1170af4363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
