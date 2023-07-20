@@ -1,4 +1,4 @@
-load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag", "string_list_flag")
 load(":android_product.bzl", "all_android_product_labels")
 
 package(default_visibility = ["//visibility:public"])
@@ -46,4 +46,9 @@ alias(
 string_flag(
     name = "apex_global_min_sdk_version_override",
     build_setting_default = "",
+)
+
+string_list_flag(
+    name = "device_abi",
+    build_setting_default = [],
 )
