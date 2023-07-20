@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e946451_b036bdde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-20T22:55:27Z",
+      "side": 1,
+      "message": "Done. Here is a working example: https://fusion2.corp.google.com/invocations/d31670de-afb7-41fa-9606-a785763d4a08/targets/%2F%2Fplatform_testing%2Ftests%2Fexample%2Fjarhosttest:HelloWorldHostTest__tf_deviceless_test/log\n\n```\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Results \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Consumed Time \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    x86_64 HelloWorldHostTest.jar: 541 ms\nTotal aggregated tests run time: 541 ms\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Modules Preparation Times \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n    x86_64 HelloWorldHostTest.jar \u003d\u003e prep \u003d 0 ms || clean \u003d 0 ms\nTotal preparation time: 0 ms  ||  Total tear down time: 0 ms\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d Summary \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nTotal Run time: 668 ms\n1/1 modules completed\nTotal Tests       : 2\nPASSED            : 2\nFAILED            : 0\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d End of Results \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n```",
+      "parentUuid": "d8f9a556_339e9260",
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d65a03f8_783e3540",
@@ -100,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa8e6f5_0c9cbb5b",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-20T22:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f7a9f8_d23567a3",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05cd7834_638ead10",
@@ -113,6 +155,30 @@
       "writtenOn": "2023-07-20T20:43:59Z",
       "side": 1,
       "message": "I think the test suite is what we\u0027ll want to call `b test` on, should we forward the input `name` to the test suite and call this library/binary target `name + \"__private\"` or something like this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243a2c01_0d241580",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-20T22:55:27Z",
+      "side": 1,
+      "message": "There\u0027s some naming enforcement in `tradefed_test_suite`: https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/bazel/rules/tradefed/tradefed.bzl;l\u003d316-321?ss\u003dh%2Fandroid%2Fplatform%2Fsuperproject%2Fmain%2F%2B%2Fmain\n\nIf we call `b test //platform_testing/tests/example/jarhosttest:HelloWorldHostTest_suite` the test_dep has to be named as `HelloWorldHostTest`, which is the name of the binary target. (e.g. cc: https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/bazel/rules/cc/cc_test.bzl;l\u003d70,89)",
+      "parentUuid": "05cd7834_638ead10",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -146,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9594a032_252608c7",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-20T22:55:27Z",
+      "side": 1,
+      "message": "I took Liz\u0027s suggestion and added an extra attribute that the caller uses to specify the test language.",
+      "parentUuid": "34c6272d_b6506f27",
+      "range": {
+        "startLine": 146,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2df6a9f0_57af87cf",
@@ -159,6 +249,30 @@
       "writtenOn": "2023-07-20T15:11:35Z",
       "side": 1,
       "message": "this seems brittle -- would a provider or an extra attribute that the caller specifies may scale to additional languages better.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 44
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd73c0b_fd3dc2dd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-20T22:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df6a9f0_57af87cf",
       "range": {
         "startLine": 165,
         "startChar": 1,
