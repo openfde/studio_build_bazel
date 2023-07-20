@@ -16,6 +16,23 @@
       "message": "I believe that there are likely changes to both the dashboard and the jobs creating the data that need to arrive with the CUJ change.",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cfc280_a00fd375",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-07-20T18:40:18Z",
+      "side": 1,
+      "message": "Just wondering: Do we anticipate this will have difference performance implications than View.java currently? \n\nIs the aim to change these for our automated benchmarking, too? IIUC this only changes the local CUJ suite.",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
