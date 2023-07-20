@@ -718,6 +718,271 @@ class Bp2BuildProgressTest(unittest.TestCase):
 
   def test_generate_report_data(self):
     a = bp2build_progress.ModuleInfo(
+        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None
+    )
+    b = bp2build_progress.ModuleInfo(
+        name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None
+    )
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type2', dirname='other', num_deps=1, created_by=None
+    )
+    d = bp2build_progress.ModuleInfo(
+        name='d',
+        kind='type2',
+        dirname='pkg',
+        num_deps=0,
+        created_by=None,
+        converted=True,
+    )
+    e = bp2build_progress.ModuleInfo(
+        name='e', kind='type3', dirname='other', num_deps=0, created_by=None
+    )
+    f = bp2build_progress.ModuleInfo(
+        name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None
+    )
+    g = bp2build_progress.ModuleInfo(
+        name='g',
+        kind='type4',
+        dirname='pkg2',
+        num_deps=2,
+        created_by=None,
+        converted=True,
+    )
+
+    module_graph = {}
+    module_graph[a] = bp2build_progress.DepInfo(
+        direct_deps=set([b, c]), transitive_deps=set([d, e])
+    )
+    module_graph[b] = bp2build_progress.DepInfo(direct_deps=set([d]))
+    module_graph[c] = bp2build_progress.DepInfo(direct_deps=set([e]))
+    module_graph[d] = bp2build_progress.DepInfo()
+    module_graph[e] = bp2build_progress.DepInfo()
+    module_graph[f] = bp2build_progress.DepInfo(
+        direct_deps=set([b, g]), transitive_deps=set([d])
+    )
+    module_graph[g] = bp2build_progress.DepInfo()
+
+    report_data = bp2build_progress.generate_report_data(
+        module_graph,
+        {'d', 'g'},
+        bp2build_progress.GraphFilterInfo(
+            module_names={'a', 'f'}, package_dir=None
+        ),
+        props_by_converted_module_type=collections.defaultdict(set),
+        use_queryview=False,
+        hide_unconverted_modules_reasons=True,
+        bp2build_metrics=Bp2BuildMetrics(),
+    )
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules[b].update({a, f})
+    all_unconverted_modules[c].update({a})
+    all_unconverted_modules[e].update({a, c})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({b, c})
+    blocked_modules[b].update(set())
+    blocked_modules[c].update({e})
+    blocked_modules[f].update({b})
+    blocked_modules[e].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({b, c, e})
+    blocked_modules_transitive[b].update(set())
+    blocked_modules_transitive[c].update({e})
+    blocked_modules_transitive[f].update({b})
+    blocked_modules_transitive[e].update(set())
+
+    expected_report_data = bp2build_progress.ReportData(
+        input_modules={
+            bp2build_progress.InputModule(a, 4, 3),
+            bp2build_progress.InputModule(f, 3, 1),
+        },
+        total_deps={b, c, d, e, g},
+        unconverted_deps={b, c, e},
+        all_unconverted_modules=all_unconverted_modules,
+        blocked_modules=blocked_modules,
+        blocked_modules_transitive=blocked_modules_transitive,
+        dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
+        kind_of_unconverted_modules={
+            'type1: 1',
+            'type2: 2',
+            'type3: 1',
+            'type4: 1',
+        },
+        converted={'d', 'g'},
+        show_converted=False,
+        hide_unconverted_modules_reasons=True,
+        package_dir=None,
+    )
+    self.assertEqual(report_data, expected_report_data)
+
+  def test_generate_report_data_by_type(self):
+    a = bp2build_progress.ModuleInfo(
+        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None
+    )
+    b = bp2build_progress.ModuleInfo(
+        name='b', kind='type2', dirname='pkg', num_deps=1, created_by=None
+    )
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type2', dirname='other', num_deps=1, created_by=None
+    )
+    d = bp2build_progress.ModuleInfo(
+        name='d',
+        kind='type2',
+        dirname='pkg',
+        num_deps=0,
+        created_by=None,
+        converted=True,
+    )
+    e = bp2build_progress.ModuleInfo(
+        name='e', kind='type3', dirname='other', num_deps=0, created_by=None
+    )
+    f = bp2build_progress.ModuleInfo(
+        name='f', kind='type4', dirname='pkg2', num_deps=3, created_by=None
+    )
+    g = bp2build_progress.ModuleInfo(
+        name='g',
+        kind='type4',
+        dirname='pkg2',
+        num_deps=0,
+        created_by=None,
+        converted=True,
+    )
+
+    module_graph = {}
+    module_graph[a] = bp2build_progress.DepInfo(
+        direct_deps=set([b, c]), transitive_deps=set([d, e])
+    )
+    module_graph[b] = bp2build_progress.DepInfo(direct_deps=set([d]))
+    module_graph[c] = bp2build_progress.DepInfo(direct_deps=set([e]))
+    module_graph[d] = bp2build_progress.DepInfo()
+    module_graph[e] = bp2build_progress.DepInfo()
+    module_graph[f] = bp2build_progress.DepInfo(
+        direct_deps=set([b, g]), transitive_deps=set([d])
+    )
+    module_graph[g] = bp2build_progress.DepInfo()
+
+    report_data = bp2build_progress.generate_report_data(
+        module_graph,
+        {'d', 'g'},
+        bp2build_progress.GraphFilterInfo(
+            module_types={'type1', 'type4'}, package_dir=None
+        ),
+        props_by_converted_module_type=collections.defaultdict(set),
+        use_queryview=False,
+        hide_unconverted_modules_reasons=True,
+        bp2build_metrics=Bp2BuildMetrics(),
+    )
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules['b'].update({a, f})
+    all_unconverted_modules['c'].update({a})
+    all_unconverted_modules['e'].update({a})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({'b', 'c'})
+    blocked_modules[b].update(set())
+    blocked_modules[c].update(set('e'))
+    blocked_modules[f].update(set({'b'}))
+    blocked_modules[e].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({'b', 'c', 'e'})
+    blocked_modules_transitive[b].update(set())
+    blocked_modules_transitive[c].update(set('e'))
+    blocked_modules_transitive[f].update(set({'b'}))
+    blocked_modules_transitive[e].update(set())
+
+    expected_report_data = bp2build_progress.ReportData(
+        input_modules={
+            bp2build_progress.InputModule(a, 4, 3),
+            bp2build_progress.InputModule(f, 3, 1),
+            bp2build_progress.InputModule(g, 0, 0),
+        },
+        total_deps={b, c, d, e, g},
+        unconverted_deps={'b', 'c', 'e'},
+        all_unconverted_modules=all_unconverted_modules,
+        blocked_modules=blocked_modules,
+        blocked_modules_transitive=blocked_modules_transitive,
+        dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
+        kind_of_unconverted_modules={'type1', 'type2', 'type4'},
+        converted={'d', 'g'},
+        show_converted=False,
+        hide_unconverted_modules_reasons=True,
+        package_dir=None,
+    )
+
+    self.assertEqual(
+        report_data.input_modules, expected_report_data.input_modules
+    )
+
+  def test_generate_report_data_show_converted(self):
+    a = bp2build_progress.ModuleInfo(
+        name='a', kind='type1', dirname='pkg', num_deps=2, created_by=None
+    )
+    b = bp2build_progress.ModuleInfo(
+        name='b',
+        kind='type2',
+        dirname='pkg2',
+        num_deps=0,
+        created_by=None,
+        converted=True,
+    )
+    c = bp2build_progress.ModuleInfo(
+        name='c', kind='type3', dirname='other', num_deps=0, created_by=None
+    )
+
+    module_graph = collections.defaultdict(set)
+    module_graph[a] = bp2build_progress.DepInfo(direct_deps=set([b, c]))
+    module_graph[b] = bp2build_progress.DepInfo()
+    module_graph[c] = bp2build_progress.DepInfo()
+
+    report_data = bp2build_progress.generate_report_data(
+        module_graph,
+        {'b'},
+        bp2build_progress.GraphFilterInfo(module_names={'a'}, package_dir=None),
+        props_by_converted_module_type=collections.defaultdict(set),
+        use_queryview=False,
+        show_converted=True,
+        hide_unconverted_modules_reasons=True,
+        bp2build_metrics=Bp2BuildMetrics(),
+    )
+
+    all_unconverted_modules = collections.defaultdict(set)
+    all_unconverted_modules[c].update({a})
+
+    blocked_modules = collections.defaultdict(set)
+    blocked_modules[a].update({b, c})
+    blocked_modules[b].update(set())
+    blocked_modules[c].update(set())
+
+    blocked_modules_transitive = collections.defaultdict(set)
+    blocked_modules_transitive[a].update({b, c})
+    blocked_modules_transitive[b].update(set())
+    blocked_modules_transitive[c].update(set())
+
+    expected_report_data = bp2build_progress.ReportData(
+        input_modules={
+            bp2build_progress.InputModule(a, 2, 1),
+        },
+        total_deps={b, c},
+        unconverted_deps={c},
+        all_unconverted_modules=all_unconverted_modules,
+        blocked_modules=blocked_modules,
+        blocked_modules_transitive=blocked_modules_transitive,
+        dirs_with_unconverted_modules={'pkg', 'other'},
+        kind_of_unconverted_modules={'type1: 1', 'type3: 1'},
+        converted={'b'},
+        show_converted=True,
+        hide_unconverted_modules_reasons=True,
+        package_dir=None,
+    )
+
+    self.assertEqual(report_data, expected_report_data)
+
+  def test_generate_report_data_show_unconverted_modules_reasons(self):
+    a = bp2build_progress.ModuleInfo(
         name='a',
         kind='type1',
         dirname='pkg',
@@ -751,7 +1016,12 @@ class Bp2BuildProgressTest(unittest.TestCase):
         reason_from_metric='UNCONVERTED_DEP',
     )
     d = bp2build_progress.ModuleInfo(
-        name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None
+        name='d',
+        kind='type2',
+        dirname='pkg',
+        num_deps=0,
+        created_by=None,
+        converted=True,
     )
     e = bp2build_progress.ModuleInfo(
         name='e',
@@ -775,7 +1045,12 @@ class Bp2BuildProgressTest(unittest.TestCase):
         reason_from_metric='UNCONVERTED_DEP',
     )
     g = bp2build_progress.ModuleInfo(
-        name='g', kind='type4', dirname='pkg2', num_deps=2, created_by=None
+        name='g',
+        kind='type4',
+        dirname='pkg2',
+        num_deps=2,
+        created_by=None,
+        converted=True,
     )
 
     module_graph = {}
@@ -857,247 +1132,21 @@ class Bp2BuildProgressTest(unittest.TestCase):
         },
         converted={'d', 'g'},
         show_converted=False,
+        hide_unconverted_modules_reasons=False,
         package_dir=None,
     )
     self.assertEqual(report_data, expected_report_data)
 
-  def test_generate_report_data_by_type(self):
+  def test_generate_proto_from_soong_module(self):
     a = bp2build_progress.ModuleInfo(
         name='a',
         kind='type1',
         dirname='pkg',
         num_deps=4,
         created_by=None,
-        props=frozenset({'Flags', 'Stability'}),
-        reasons_from_heuristics=frozenset({
-            'unconverted properties: [Flags, Stability]',
-            'unconverted dependencies',
-        }),
-        reason_from_metric='PROPERTY_UNSUPPORTED',
-    )
-    b = bp2build_progress.ModuleInfo(
-        name='b',
-        kind='type2',
-        dirname='pkg',
-        num_deps=1,
-        created_by=None,
-        reasons_from_heuristics=frozenset({'type missing converter'}),
-        reason_from_metric='TYPE_UNSUPPORTED',
-    )
-    c = bp2build_progress.ModuleInfo(
-        name='c',
-        kind='type2',
-        dirname='other',
-        num_deps=1,
-        created_by=None,
         reasons_from_heuristics=frozenset(
             {'unconverted dependencies', 'type missing converter'}
         ),
-        reason_from_metric='TYPE_UNSUPPORTED',
-    )
-    d = bp2build_progress.ModuleInfo(
-        name='d', kind='type2', dirname='pkg', num_deps=0, created_by=None
-    )
-    e = bp2build_progress.ModuleInfo(
-        name='e',
-        kind='type3',
-        dirname='other',
-        num_deps=0,
-        created_by=None,
-        reasons_from_heuristics=frozenset({'type missing converter'}),
-        reason_from_metric='TYPE_UNSUPPORTED',
-    )
-    f = bp2build_progress.ModuleInfo(
-        name='f',
-        kind='type4',
-        dirname='pkg2',
-        num_deps=3,
-        created_by=None,
-        props=frozenset({'Name', 'Visibility'}),
-        reasons_from_heuristics=frozenset({'unconverted dependencies'}),
-        reason_from_metric='UNCONVERTED_DEP',
-    )
-    g = bp2build_progress.ModuleInfo(
-        name='g',
-        kind='type4',
-        dirname='pkg2',
-        num_deps=0,
-        created_by=None,
-        converted=True,
-    )
-
-    module_graph = {}
-    module_graph[a] = bp2build_progress.DepInfo(
-        direct_deps=set([b, c]), transitive_deps=set([d, e])
-    )
-    module_graph[b] = bp2build_progress.DepInfo(direct_deps=set([d]))
-    module_graph[c] = bp2build_progress.DepInfo(direct_deps=set([e]))
-    module_graph[d] = bp2build_progress.DepInfo()
-    module_graph[e] = bp2build_progress.DepInfo()
-    module_graph[f] = bp2build_progress.DepInfo(
-        direct_deps=set([b, g]), transitive_deps=set([d])
-    )
-    module_graph[g] = bp2build_progress.DepInfo()
-
-    props_by_converted_module_type = collections.defaultdict(set)
-    props_by_converted_module_type['type1'].update(
-        frozenset(('Name', 'Srcs', 'Resource_dirs', 'Defaults'))
-    )
-    props_by_converted_module_type['type4'].update(
-        frozenset(
-            ('Name', 'Sdk_version', 'Visibility', 'Backend.Java.Platform_apis')
-        )
-    )
-
-    bp2build_metrics = Bp2BuildMetrics()
-    bp2build_metrics.unconvertedModules['a'].type = 4
-    bp2build_metrics.unconvertedModules['b'].type = 3
-    bp2build_metrics.unconvertedModules['c'].type = 3
-    bp2build_metrics.unconvertedModules['f'].type = 5
-    bp2build_metrics.unconvertedModules['e'].type = 3
-
-    report_data = bp2build_progress.generate_report_data(
-        module_graph,
-        {'d', 'g'},
-        bp2build_progress.GraphFilterInfo(
-            module_types={'type1', 'type4'}, package_dir=None
-        ),
-        props_by_converted_module_type,
-        use_queryview=False,
-        bp2build_metrics=bp2build_metrics,
-    )
-
-    all_unconverted_modules = collections.defaultdict(set)
-    all_unconverted_modules['b'].update({a, f})
-    all_unconverted_modules['c'].update({a})
-    all_unconverted_modules['e'].update({a})
-
-    blocked_modules = collections.defaultdict(set)
-    blocked_modules[a].update({'b', 'c'})
-    blocked_modules[b].update(set())
-    blocked_modules[c].update(set('e'))
-    blocked_modules[f].update(set({'b'}))
-    blocked_modules[e].update(set())
-
-    blocked_modules_transitive = collections.defaultdict(set)
-    blocked_modules_transitive[a].update({'b', 'c', 'e'})
-    blocked_modules_transitive[b].update(set())
-    blocked_modules_transitive[c].update(set('e'))
-    blocked_modules_transitive[f].update(set({'b'}))
-    blocked_modules_transitive[e].update(set())
-
-    expected_report_data = bp2build_progress.ReportData(
-        input_modules={
-            bp2build_progress.InputModule(a, 4, 3),
-            bp2build_progress.InputModule(f, 3, 1),
-            bp2build_progress.InputModule(g, 0, 0),
-        },
-        total_deps={b, c, d, e, g},
-        unconverted_deps={'b', 'c', 'e'},
-        all_unconverted_modules=all_unconverted_modules,
-        blocked_modules=blocked_modules,
-        blocked_modules_transitive=blocked_modules_transitive,
-        dirs_with_unconverted_modules={'pkg', 'other', 'pkg2'},
-        kind_of_unconverted_modules={'type1', 'type2', 'type4'},
-        converted={'d', 'g'},
-        show_converted=False,
-        package_dir=None,
-    )
-
-    self.assertEqual(
-        report_data.input_modules, expected_report_data.input_modules
-    )
-
-  def test_generate_report_data_show_converted(self):
-    a = bp2build_progress.ModuleInfo(
-        name='a',
-        kind='type1',
-        dirname='pkg',
-        num_deps=2,
-        created_by=None,
-        props=frozenset({'Flags', 'Stability', 'Resource_dirs'}),
-        reasons_from_heuristics=frozenset({
-            'unconverted properties: [Flags, Stability]',
-            'unconverted dependencies',
-        }),
-        reason_from_metric='PROPERTY_UNSUPPORTED',
-    )
-    b = bp2build_progress.ModuleInfo(
-        name='b',
-        kind='type2',
-        dirname='pkg2',
-        num_deps=0,
-        created_by=None,
-        converted=True,
-    )
-    c = bp2build_progress.ModuleInfo(
-        name='c',
-        kind='type3',
-        dirname='other',
-        num_deps=0,
-        created_by=None,
-        reasons_from_heuristics=frozenset({'type missing converter'}),
-        reason_from_metric='TYPE_UNSUPPORTED',
-    )
-
-    module_graph = collections.defaultdict(set)
-    module_graph[a] = bp2build_progress.DepInfo(direct_deps=set([b, c]))
-    module_graph[b] = bp2build_progress.DepInfo()
-    module_graph[c] = bp2build_progress.DepInfo()
-
-    props_by_converted_module_type = collections.defaultdict(set)
-    props_by_converted_module_type['type1'].update(
-        frozenset(('Name', 'Srcs', 'Resource_dirs', 'Defaults'))
-    )
-
-    bp2build_metrics = Bp2BuildMetrics()
-    bp2build_metrics.unconvertedModules['a'].type = 4
-    bp2build_metrics.unconvertedModules['c'].type = 3
-
-    report_data = bp2build_progress.generate_report_data(
-        module_graph,
-        {'b'},
-        bp2build_progress.GraphFilterInfo(module_names={'a'}, package_dir=None),
-        props_by_converted_module_type,
-        use_queryview=False,
-        show_converted=True,
-        bp2build_metrics=bp2build_metrics,
-    )
-
-    all_unconverted_modules = collections.defaultdict(set)
-    all_unconverted_modules[c].update({a})
-
-    blocked_modules = collections.defaultdict(set)
-    blocked_modules[a].update({b, c})
-    blocked_modules[b].update(set())
-    blocked_modules[c].update(set())
-
-    blocked_modules_transitive = collections.defaultdict(set)
-    blocked_modules_transitive[a].update({b, c})
-    blocked_modules_transitive[b].update(set())
-    blocked_modules_transitive[c].update(set())
-
-    expected_report_data = bp2build_progress.ReportData(
-        input_modules={
-            bp2build_progress.InputModule(a, 2, 1),
-        },
-        total_deps={b, c},
-        unconverted_deps={c},
-        all_unconverted_modules=all_unconverted_modules,
-        blocked_modules=blocked_modules,
-        blocked_modules_transitive=blocked_modules_transitive,
-        dirs_with_unconverted_modules={'pkg', 'other'},
-        kind_of_unconverted_modules={'type1: 1', 'type3: 1'},
-        converted={'b'},
-        show_converted=True,
-        package_dir=None,
-    )
-
-    self.assertEqual(report_data, expected_report_data)
-
-  def test_generate_proto_from_soong_module(self):
-    a = bp2build_progress.ModuleInfo(
-        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None
     )
     b = bp2build_progress.ModuleInfo(
         name='b',
@@ -1106,6 +1155,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
         num_deps=1,
         created_by=None,
         props=frozenset({'Name', 'Srcs', 'BaseName'}),
+        reasons_from_heuristics=frozenset(
+            {'unconverted properties: [BaseName]'}
+        ),
     )
     c = bp2build_progress.ModuleInfo(
         name='c',
@@ -1114,6 +1166,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
         num_deps=1,
         created_by=None,
         props=frozenset({'Name', 'Defaults'}),
+        reasons_from_heuristics=frozenset({'unconverted dependencies'}),
     )
     d = bp2build_progress.ModuleInfo(
         name='d',
@@ -1124,7 +1177,12 @@ class Bp2BuildProgressTest(unittest.TestCase):
         converted=True,
     )
     e = bp2build_progress.ModuleInfo(
-        name='e', kind='type3', dirname='other', num_deps=0, created_by=None
+        name='e',
+        kind='type3',
+        dirname='other',
+        num_deps=0,
+        created_by=None,
+        reasons_from_heuristics=frozenset({'type missing converter'}),
     )
     f = bp2build_progress.ModuleInfo(
         name='f',
@@ -1134,6 +1192,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
         created_by=None,
         props=frozenset(
             {'Name', 'Sdk_version', 'Visibility', 'Backend.Java.Platform_apis'}
+        ),
+        reasons_from_heuristics=frozenset(
+            {'unconverted dependencies', 'unconverted properties: [Visibility]'}
         ),
     )
     g = bp2build_progress.ModuleInfo(
@@ -1170,9 +1231,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
         frozenset(('Name', 'Srcs', 'Resource_dirs', 'Defaults'))
     )
     props_by_converted_module_type['type4'].update(
-        frozenset(
-            ('Name', 'Sdk_version', 'Visibility', 'Backend.Java.Platform_apis')
-        )
+        frozenset(('Name', 'Sdk_version', 'Backend.Java.Platform_apis'))
     )
 
     report_data = bp2build_progress.generate_report_data(
@@ -1210,7 +1269,14 @@ class Bp2BuildProgressTest(unittest.TestCase):
 
   def test_generate_proto_from_soong_module_show_converted(self):
     a = bp2build_progress.ModuleInfo(
-        name='a', kind='type1', dirname='pkg', num_deps=4, created_by=None
+        name='a',
+        kind='type1',
+        dirname='pkg',
+        num_deps=4,
+        created_by=None,
+        reasons_from_heuristics=frozenset(
+            {'unconverted dependencies', 'type missing converter'}
+        ),
     )
     b = bp2build_progress.ModuleInfo(
         name='b',
@@ -1219,6 +1285,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
         num_deps=1,
         created_by=None,
         props=frozenset({'Name', 'Srcs', 'BaseName'}),
+        reasons_from_heuristics=frozenset(
+            {'unconverted properties: [BaseName]'}
+        ),
     )
     c = bp2build_progress.ModuleInfo(
         name='c',
@@ -1227,6 +1296,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
         num_deps=1,
         created_by=None,
         props=frozenset({'Name', 'Defaults'}),
+        reasons_from_heuristics=frozenset({'unconverted dependencies'}),
     )
     d = bp2build_progress.ModuleInfo(
         name='d',
@@ -1237,7 +1307,12 @@ class Bp2BuildProgressTest(unittest.TestCase):
         converted=True,
     )
     e = bp2build_progress.ModuleInfo(
-        name='e', kind='type3', dirname='other', num_deps=0, created_by=None
+        name='e',
+        kind='type3',
+        dirname='other',
+        num_deps=0,
+        created_by=None,
+        reasons_from_heuristics=frozenset({'type missing converter'}),
     )
     f = bp2build_progress.ModuleInfo(
         name='f',
@@ -1247,6 +1322,9 @@ class Bp2BuildProgressTest(unittest.TestCase):
         created_by=None,
         props=frozenset(
             {'Name', 'Sdk_version', 'Visibility', 'Backend.Java.Platform_apis'}
+        ),
+        reasons_from_heuristics=frozenset(
+            {'unconverted dependencies', 'unconverted properties: [Visibility]'}
         ),
     )
     g = bp2build_progress.ModuleInfo(
@@ -1285,9 +1363,7 @@ class Bp2BuildProgressTest(unittest.TestCase):
         frozenset(('Name', 'Srcs', 'Resource_dirs', 'Defaults'))
     )
     props_by_converted_module_type['type4'].update(
-        frozenset(
-            ('Name', 'Sdk_version', 'Visibility', 'Backend.Java.Platform_apis')
-        )
+        frozenset(('Name', 'Sdk_version', 'Backend.Java.Platform_apis'))
     )
 
     report_data = bp2build_progress.generate_report_data(
