@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f052c98a_6e986103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-20T18:39:43Z",
+      "side": 1,
+      "message": "I believe that there are likely changes to both the dashboard and the jobs creating the data that need to arrive with the CUJ change.",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
