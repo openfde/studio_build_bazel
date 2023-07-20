@@ -51,6 +51,24 @@
       "parentUuid": "75cfc280_a00fd375",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c573f7_6ab61edd",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-20T18:44:44Z",
+      "side": 1,
+      "message": "This change also switches the `m` target to framework-minus-apex (from framework), to fully match the CUJ.  Would that not cause a small discontinuity?",
+      "parentUuid": "d6c51882_c72909a1",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
