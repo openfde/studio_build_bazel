@@ -78,6 +78,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96f7a9f8_d23567a3",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-20T20:43:59Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d65a03f8_783e3540",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cd7834_638ead10",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-20T20:43:59Z",
+      "side": 1,
+      "message": "I think the test suite is what we\u0027ll want to call `b test` on, should we forward the input `name` to the test suite and call this library/binary target `name + \"__private\"` or something like this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34c6272d_b6506f27",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
