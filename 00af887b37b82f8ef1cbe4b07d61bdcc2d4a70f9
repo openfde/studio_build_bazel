@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d65a03f8_783e3540",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-20T15:11:35Z",
+      "side": 1,
+      "message": "I _think_ we need to be using `java_binary` with `create_executable \u003d False` to ensure that transitive dependencies are currently addressed by using `runtime_deps` but if users are able to explicitly specify srcs/deps transitive dependencies may be absent.\n\nI\u0027d recommend experimenting with `java_binary` + `create_executable \u003d False`",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34c6272d_b6506f27",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
@@ -71,6 +94,29 @@
         "startChar": 4,
         "endLine": 147,
         "endChar": 21
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df6a9f0_57af87cf",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-20T15:11:35Z",
+      "side": 1,
+      "message": "this seems brittle -- would a provider or an extra attribute that the caller specifies may scale to additional languages better.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 44
       },
       "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
