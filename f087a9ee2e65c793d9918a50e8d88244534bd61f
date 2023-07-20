@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ca5e22_881a4c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-07-20T19:01:43Z",
+      "side": 1,
+      "message": "I think we should change it to framework-minus-apex, so the question is whether the discontinuity is okay. Maybe the right thing to do is treat this a new metric in the dashboard. To do that, maybe run them both for a while and we can cut over to the new one. I\u0027d rather not just have an empty graph.",
+      "tag": "mailMessageId\u003d\u003cCAOye\u003d2GobOmYHmdQ+tQdjptY95jR5WHxTYfjR9myGPt-BfyBWQ@mail.gmail.com\u003e",
+      "revId": "f087a9ee2e65c793d9918a50e8d88244534bd61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
