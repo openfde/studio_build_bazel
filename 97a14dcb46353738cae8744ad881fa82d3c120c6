@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff188b68_c4e89d69",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-21T20:48:01Z",
+      "side": 1,
+      "message": "Thanks Romain, I see Jin is also making a change about naming in tradefed_test_suite. I will make the change after his change to avoid confusion. b/292248629",
+      "parentUuid": "0c6e29c7_1e3d19a7",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f2e39dc_d7a65983",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9814d6f_d6fea7a4",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-21T20:48:01Z",
+      "side": 1,
+      "message": "Done. Thanks Jin!",
+      "parentUuid": "8f2e39dc_d7a65983",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d747b78d_dfb533ef",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-21T15:59:28Z",
       "side": 1,
       "message": "If you use the deploy_jar target from above then the actual \"deploy.jar\" file will be under files_to_run.executable so you wouldn\u0027t need the differentiation here",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 56
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eedafe7_228c2bfd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-07-21T20:48:01Z",
+      "side": 1,
+      "message": "Noted. Will be addressed after Jin\u0027s change.",
+      "parentUuid": "d747b78d_dfb533ef",
       "range": {
         "startLine": 165,
         "startChar": 0,
