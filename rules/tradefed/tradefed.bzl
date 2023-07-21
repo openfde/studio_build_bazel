@@ -21,7 +21,7 @@ load("@bazel_skylib//lib:paths.bzl", "paths")
 # TODO(b/290716628): Handle multilib. For example, cc_test sets `multilib:
 # "both"` by default, so this may drop the secondary arch of the test, depending
 # on the TARGET_PRODUCT.
-def _tradefed_always_device_transition_impl(settings, attr):
+def _tradefed_always_device_transition_impl(settings):
     old_platform = str(settings["//command_line_option:platforms"][0])
 
     # TODO(b/290716626): This is brittle handling for distinguishing between
@@ -182,6 +182,17 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         ctx.actions.symlink(
             output = out,
             target_file = f,
+        )
+        test_runfiles.append(out)
+
+    for runfile in test_target.default_runfiles.files.to_list():
+        if runfile == test_executable:
+            continue
+        path_without_package = runfile.short_path.removeprefix(ctx.label.package + "/")
+        out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, path_without_package))
+        ctx.actions.symlink(
+            output = out,
+            target_file = runfile,
         )
         test_runfiles.append(out)
 
