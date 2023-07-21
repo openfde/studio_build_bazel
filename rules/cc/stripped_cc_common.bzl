@@ -226,6 +226,19 @@ def _stripped_binary_impl(ctx):
         for d in ctx.attr.androidmk_deps
     ]
 
+    runfiles = []
+    for runfile in ctx.attr.src[0][DefaultInfo].default_runfiles.files.to_list():
+        if runfile.basename.endswith("_versioned") or runfile.basename.endswith("_unstripped") or runfile.basename.endswith(".so"):
+            continue
+        path_without_package = runfile.short_path.removeprefix(ctx.label.package + "/")
+        out = ctx.actions.declare_file(path_without_package)
+
+        ctx.actions.symlink(
+            output = out,
+            target_file = runfile,
+        )
+        runfiles.append(out)
+
     # Generate binary in a directory unique to this target to prevent possible collisions due to common `stem`
     # Generate in `bin` to prevent incrementality issues for mixed builds where <package>/<name> could be a file and not a dir
     subdir = paths.join("bin", ctx.attr.name)
@@ -235,6 +248,7 @@ def _stripped_binary_impl(ctx):
         DefaultInfo(
             files = depset([out_file]),
             executable = out_file,
+            runfiles = ctx.runfiles(files = runfiles),
         ),
     ] + common_providers
 
