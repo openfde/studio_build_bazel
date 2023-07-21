@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c37f5d7_ffd5cb3a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-07-21T18:23:33Z",
+      "side": 1,
+      "message": "Can we use Aspect to handle these different logics for different languages?",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "74222608dffa4cf3e3bf34dc8bb69ec169e47bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
