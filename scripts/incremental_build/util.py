@@ -110,6 +110,7 @@ class BuildInfo:
     build_result: BuildResult
     build_type: BuildType
     bz_size_total: int
+    bz_tree_size: int
     cquery_out_size: int
     description: str
     product: str
