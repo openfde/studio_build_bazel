@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c93fb7_ee9b028d",
+        "filename": "scripts/incremental_build/BUILD.bazel",
+        "patchSetId": 21
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-21T20:33:03Z",
+      "side": 1,
+      "message": "refactored file-finding stuffs out of util",
+      "revId": "6795ac95a0ca14e61594a6aa417c46be6d3da405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39681319_e103bd2d",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-21T20:33:03Z",
+      "side": 1,
+      "message": "Moved GoList to a separate file",
+      "revId": "6795ac95a0ca14e61594a6aa417c46be6d3da405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

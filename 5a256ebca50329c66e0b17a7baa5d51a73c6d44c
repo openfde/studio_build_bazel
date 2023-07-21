@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c556cb0_7cd4b81a",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 28
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-21T20:33:03Z",
+      "side": 0,
+      "message": "moved to _build() alongside other similar \"metrics\", e.g.",
+      "revId": "5a256ebca50329c66e0b17a7baa5d51a73c6d44c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
