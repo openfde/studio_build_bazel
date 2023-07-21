@@ -185,6 +185,17 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         )
         test_runfiles.append(out)
 
+    for runfile in test_target.default_runfiles.files.to_list():
+        if runfile == test_executable:
+            continue
+        path_without_package = runfile.short_path.removeprefix(ctx.label.package + "/")
+        out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, path_without_package))
+        ctx.actions.symlink(
+            output = out,
+            target_file = runfile,
+        )
+        test_runfiles.append(out)
+
     # Gather runfiles.
     runfiles = ctx.runfiles(files = test_runfiles + [test_config, report_config])
     runfiles = runfiles.merge(test_target.default_runfiles)
