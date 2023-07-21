@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c6e29c7_1e3d19a7",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-21T15:59:28Z",
+      "side": 1,
+      "message": "I think what you want in order to get the full transitive dependencies is the `name + \"_deploy.jar\" target here",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 23
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2e39dc_d7a65983",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 5
@@ -19,6 +42,29 @@
         "startChar": 21,
         "endLine": 77,
         "endChar": 32
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d747b78d_dfb533ef",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-21T15:59:28Z",
+      "side": 1,
+      "message": "If you use the deploy_jar target from above then the actual \"deploy.jar\" file will be under files_to_run.executable so you wouldn\u0027t need the differentiation here",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 56
       },
       "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
