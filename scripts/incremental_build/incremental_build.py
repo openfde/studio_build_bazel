@@ -129,6 +129,29 @@ def _build_file_size(target_product: str) -> int:
     return os.path.getsize(build_file) if build_file.exists() else 0
 
 
+@skip_for(BuildType.SOONG_ONLY, BuildType.MIXED_PROD)
+def _query_buildroot_deps() -> int:
+    env = _prepare_env()
+    cmd = (
+        "build/bazel/bin/bazel "
+        'cquery "deps(@soong_injection//mixed_builds:buildroot)" '
+        f"--host_platform=@soong_injection//product_config_platforms:mixed_builds_product-{env['TARGET_BUILD_VARIANT']}_linux_x86_64"
+        "| wc -l"
+    )
+    p = subprocess.run(
+        cmd,
+        check=False,
+        cwd=util.get_top_dir(),
+        env=env,
+        shell=True,
+        capture_output=True,
+    )
+    if p.returncode:
+        logging.error("couldn't determine build graph size: %s", p.stderr)
+        return -1
+    return int(p.stdout)
+
+
 def _pretty_env(env: Mapping[str, str]) -> str:
     env_copy = [f"{k}={v}" for (k, v) in env.items()]
     env_copy.sort()
@@ -219,6 +242,7 @@ def _build(build_type: BuildType, run_dir: Path) -> BuildInfo:
         build_ninja_hash=_build_file_sha(target_product),
         build_ninja_size=_build_file_size(target_product),
         bz_size_total=_total_size("BUILD.bazel"),
+        bz_tree_size=_query_buildroot_deps(),
         cquery_out_size=get_cquery_size(),
         description="<placeholder>",
         product=f'{target_product}-{env["TARGET_BUILD_VARIANT"]}',
