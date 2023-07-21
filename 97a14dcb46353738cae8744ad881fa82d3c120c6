@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2e39dc_d7a65983",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-21T00:21:48Z",
+      "side": 1,
+      "message": "nit: add `values \u003d [LANGUAGE_CC, LANGUAGE_JAVA]` to restrict them.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "97a14dcb46353738cae8744ad881fa82d3c120c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

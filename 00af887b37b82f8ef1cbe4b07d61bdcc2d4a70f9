@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b3541c0_91232a5a",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-21T00:21:48Z",
+      "side": 1,
+      "message": "+1 good suggestion but IMO out of scope of this CL (needs atest-side change), filed b/292159775 to handle this separately.",
+      "parentUuid": "243a2c01_0d241580",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "00af887b37b82f8ef1cbe4b07d61bdcc2d4a70f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34c6272d_b6506f27",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
