@@ -29,11 +29,18 @@ _PLATFORM_SDK_FINAL = platform_versions.platform_sdk_final
 _PLATFORM_SDK_VERSION = platform_versions.platform_sdk_version
 _PLATFORM_SDK_CODENAME = platform_versions.platform_sdk_codename
 _PLATFORM_VERSION_ACTIVE_CODENAMES = platform_versions.platform_version_active_codenames
+_PLATFORM_VERSION_ALL_PREVIEW_CODENAMES = platform_versions.platform_version_all_preview_codenames
 
-# Dict of unfinalized codenames to a placeholder preview API int.
-_preview_codenames_to_ints = {
+# Dict of active unfinalized codenames to a placeholder preview API int.
+_active_preview_codenames_to_ints = {
     codename: _PREVIEW_API_LEVEL_BASE + i
     for i, codename in enumerate(_PLATFORM_VERSION_ACTIVE_CODENAMES)
+}
+
+# Dict of all unfinalized codenames to a placeholder preview API int.
+_all_preview_codenames_to_ints = {
+    codename: _PREVIEW_API_LEVEL_BASE + i
+    for i, codename in enumerate(_PLATFORM_VERSION_ALL_PREVIEW_CODENAMES)
 }
 
 # Returns true if a string or int version is in preview (not finalized).
@@ -47,7 +54,7 @@ def _is_preview(version):
         return True
 
     # api can be either the codename or the int level (9000+)
-    return version in _preview_codenames_to_ints or version in _preview_codenames_to_ints.values()
+    return version in _active_preview_codenames_to_ints or version in _active_preview_codenames_to_ints.values()
 
 # Return 10000 for unfinalized versions, otherwise return unchanged.
 def _final_or_future(version):
@@ -60,7 +67,7 @@ _final_codename = {
     "current": _final_or_future(_PLATFORM_SDK_VERSION),
 } if _PLATFORM_SDK_FINAL and _PLATFORM_SDK_VERSION else {}
 
-_api_levels_with_previews = dicts.add(api_levels_released_versions, _preview_codenames_to_ints)
+_api_levels_with_previews = dicts.add(api_levels_released_versions, _active_preview_codenames_to_ints)
 _api_levels_with_final_codenames = dicts.add(api_levels_released_versions, _final_codename)  # @unused
 
 # parse_api_level_from_version is a Starlark implementation of ApiLevelFromUser
@@ -82,7 +89,7 @@ def _parse_api_level_from_version(version):
         return _FUTURE_API_LEVEL_INT
 
     if _is_preview(version):
-        return _preview_codenames_to_ints.get(version) or int(version)
+        return _all_preview_codenames_to_ints.get(version) or int(version)
 
     # Not preview nor current.
     #

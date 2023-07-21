@@ -9,6 +9,7 @@ variables = json.decode('''{
     "Platform_sdk_extension_version": 3,
     "Platform_base_sdk_extension_version": 3,
     "Platform_version_active_codenames": ["UpsideDownCake"],
+    "Platform_version_all_preview_codenames": ["UpsideDownCake"],
     "Platform_security_patch": "2023-03-05",
     "Platform_preview_sdk_version": "1",
     "Platform_base_os": "",
