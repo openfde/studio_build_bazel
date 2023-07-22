@@ -105,6 +105,24 @@
       "parentUuid": "ea185996_54ae6628",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6726732e_532ce3d5",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-22T01:31:33Z",
+      "side": 1,
+      "message": "@cparsons we should probably add this as a benchmark ci job as well.",
+      "parentUuid": "8667cb68_026cb35a",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
