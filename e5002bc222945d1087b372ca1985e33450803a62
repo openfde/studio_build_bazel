@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004e2ebd_2a085c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-23T01:32:55Z",
+      "side": 1,
+      "message": "need to ensure this doesn\u0027t invalidate bazel analysis cache. Currently it does.\nalso see: https://github.com/bazelbuild/bazel/pull/16805",
+      "revId": "e5002bc222945d1087b372ca1985e33450803a62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
