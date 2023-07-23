@@ -18,6 +18,7 @@ import datetime
 import glob
 import json
 import logging
+import os
 import re
 import shutil
 import subprocess
@@ -56,6 +57,7 @@ class PerfInfoOrEvent:
 
 BP2BUILD_PB = "bp2build_metrics.pb"
 BUILD_TRACE_GZ = "build.trace.gz"
+CRITICAL_PATH = "soong.log"
 SOONG_BUILD_PB = "soong_build_metrics.pb"
 SOONG_PB = "soong_metrics"
 
@@ -63,11 +65,29 @@ SOONG_PB = "soong_metrics"
 def archive_run(d: Path, build_info: util.BuildInfo):
     with open(d.joinpath(util.BUILD_INFO_JSON), "w") as f:
         json.dump(build_info, f, indent=True, cls=util.CustomEncoder)
-    metrics_to_copy = [BP2BUILD_PB, BUILD_TRACE_GZ, SOONG_BUILD_PB, SOONG_PB]
+    metrics_to_copy = [
+        BP2BUILD_PB,
+        BUILD_TRACE_GZ,
+        CRITICAL_PATH,
+        SOONG_BUILD_PB,
+        SOONG_PB,
+    ]
     for metric_name in metrics_to_copy:
         metric = util.get_out_dir().joinpath(metric_name)
         if metric.exists():
             shutil.copy(metric, d.joinpath(metric_name))
+    cpu_profile = os.environ.get("SOONG_PROFILE_CPU")
+    if cpu_profile is not None:
+        profiles = (
+            util.get_out_dir()
+            .joinpath("bazel")
+            .joinpath("output")
+            .joinpath("execroot")
+            .joinpath("__main__")
+        )
+        for f in os.listdir(str(profiles)):
+            if f.startswith(f"{cpu_profile}."):
+                shutil.copy(profiles.joinpath(f), d.joinpath(f))
 
 
 def read_pbs(d: Path) -> tuple[dict[str, any], list[PerfInfoOrEvent]]:
