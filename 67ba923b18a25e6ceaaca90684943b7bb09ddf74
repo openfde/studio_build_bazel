@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa3fc8d_d0059117",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T16:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f454c91_88cc4a03",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "67ba923b18a25e6ceaaca90684943b7bb09ddf74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95cb1f32_7ad19d5c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22fd2bc4_80a8a182",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T16:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95cb1f32_7ad19d5c",
+      "range": {
+        "startLine": 98,
+        "startChar": 22,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "67ba923b18a25e6ceaaca90684943b7bb09ddf74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eda2ee2c_2e10a08b",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-24T14:51:21Z",
       "side": 1,
       "message": "this naming is a bit generic given it is specific to deps aspects, can you make the naming more specific to deps or add a a param to also pass in _DEPS_ASPECTS?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "67ba923b18a25e6ceaaca90684943b7bb09ddf74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a436887_906a3733",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T16:20:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eda2ee2c_2e10a08b",
       "range": {
         "startLine": 22,
         "startChar": 4,
