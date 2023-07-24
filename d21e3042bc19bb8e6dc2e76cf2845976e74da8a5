@@ -16,6 +16,23 @@
       "message": "PTAL: I\u0027d like to submit this change so that we get data for the new (to us) CUJ populating.",
       "revId": "d21e3042bc19bb8e6dc2e76cf2845976e74da8a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced8b449_15179a81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-24T18:21:36Z",
+      "side": 1,
+      "message": "busytown job updated to run the new CUJ, I\u0027ll submit that after this has automerged.",
+      "revId": "d21e3042bc19bb8e6dc2e76cf2845976e74da8a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

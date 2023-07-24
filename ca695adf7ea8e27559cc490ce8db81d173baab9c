@@ -123,6 +123,24 @@
       "parentUuid": "8667cb68_026cb35a",
       "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375098ed_9df6752c",
+        "filename": "scripts/incremental_build/canonical_perf.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-07-24T18:21:36Z",
+      "side": 1,
+      "message": "I will take the AI to add this to the benchmark ci job.",
+      "parentUuid": "6726732e_532ce3d5",
+      "revId": "ca695adf7ea8e27559cc490ce8db81d173baab9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
