@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf30d46_d108e31a",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-24T14:13:19Z",
+      "side": 1,
+      "message": "`_ATTR_ASPECTS`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2a9f59_04bef914",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-24T14:13:19Z",
+      "side": 1,
+      "message": "Maybe just \"Bypasses any C++ toolchains or compiling or linking, as AOSP\u0027s JNI dependencies are all built via the cc_library_shared() macro, which already handles compilation and linking.\" ?",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2904a2fb_2f71944f",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-24T14:13:19Z",
+      "side": 1,
+      "message": "I\u0027m not super familiar with the providers here, what\u0027s special about index 1?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
