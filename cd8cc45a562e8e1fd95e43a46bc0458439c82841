@@ -116,6 +116,123 @@
       "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/test.bzl` to format the file, or apply the suggested fix.",
       "revId": "cd8cc45a562e8e1fd95e43a46bc0458439c82841",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000049481405",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2674295?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1323ff72_b850da2a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "        AndroidBinaryNativeLibsInfo in target,\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 56,
+                "endChar": 0
+              },
+              "replacement": "                basename in found_file_info,\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "        False not in found_file_info.values(),\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/test.bzl",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "        expected_so_files \u003d [fake_deps_info.fake_cc_library_shared + \".so\", \"libc++.so\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f21c5382_b64344d7",
+        "filename": "rules/android/android_binary_aosp_internal/test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-24T21:15:52Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "cd8cc45a562e8e1fd95e43a46bc0458439c82841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
