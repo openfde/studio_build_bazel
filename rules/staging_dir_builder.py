@@ -96,21 +96,42 @@ def build_staging_dir(options_path, staging_dir_path, command_argv):
         # execroot/__main__/bazel-out/android_target-fastbuild/bin/system/timezone/apex/
         # apex_manifest.pb
         if os.path.islink(path_in_bazel):
+            print("link before resolving symlink " + path_in_bazel)
             path_in_bazel = os.readlink(path_in_bazel)
 
             # For sandbox run these are the 2nd level symlinks and we need to resolve
             while os.path.islink(path_in_bazel) and 'execroot/__main__' in path_in_bazel:
                 path_in_bazel = os.readlink(path_in_bazel)
 
+        print("link after resolving symlink " + path_in_bazel)
         os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
         # shutil.copy copies the file data and the file's permission mode
         # file's permission mode is helpful for tools, such as build/soong/scripts/gen_ndk_usedby_apex.sh,
         # that rely on the permission mode of the artifacts
+        print("STAGING DIR BUILDER COPY " + path_in_bazel + " " + path_in_staging_dir)
+        print(os.getcwd())
+        # SYMLINK IS BASED OFF OF out/soong/workspace, not the current dir with out/bazel/output/execroot/__main__
+        if _is_relative(path_in_bazel):
+           path_in_bazel = _relativize(path_in_bazel)
         shutil.copy(path_in_bazel, path_in_staging_dir, follow_symlinks=False)
 
     result = subprocess.run(command_argv)
 
     sys.exit(result.returncode)
+    
+def _is_relative(path):
+   '''Returns whether a given path is a relative symlink'''
+   #print("is relative " + path + " and " + str(os.path.islink(path) + " is link " + path.startswith("../")))
+   return path.startswith("../")
+
+def _relativize(path):
+   '''Relativizes the symlink to a workable solution.
+
+   The symlink forest is created relative to out/soong/workspace.
+   This program runs in a deeper directory and needs to trim off two directories' worth
+   '''  
+   print("relativizing " + path + " to " + path[6:])
+   return path[6:]
 
 def main():
     '''Build a staging directory, and then call a custom command.
