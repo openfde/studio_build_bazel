@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4061a1_71574a92",
+        "filename": "product_config/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-07-24T19:08:31Z",
+      "side": 1,
+      "message": "The style has been updated. Now it\u0027s like this:\n\n```\nTODO: b/\u003cbug number\u003e - \u003ccomment\u003e\n```",
+      "revId": "24127223d96e13b9981891efd54949e292e6c011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
