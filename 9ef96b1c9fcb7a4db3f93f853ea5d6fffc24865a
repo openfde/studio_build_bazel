@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f3ca0a_625b9b65",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T14:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf30d46_d108e31a",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d2a9f59_04bef914",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e825e0d_71e9334a",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T14:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d2a9f59_04bef914",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2904a2fb_2f71944f",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-24T14:13:19Z",
       "side": 1,
       "message": "I\u0027m not super familiar with the providers here, what\u0027s special about index 1?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cff45ca_e0fd78fb",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T14:31:50Z",
+      "side": 1,
+      "message": "This is part of the whole \"refactoring CcSharedLibraryInfo.dynamic_deps from tuple to struct\" ordeal: b/288296782\n\nNext time AOSP updates its Bazel installation, we can refactor all the index [1] references to `dyndep.linker_input`.",
+      "parentUuid": "2904a2fb_2f71944f",
       "range": {
         "startLine": 100,
         "startChar": 0,
