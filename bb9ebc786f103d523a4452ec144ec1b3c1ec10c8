@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15353ab6_e78a3ee1",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-24T16:11:56Z",
+      "side": 1,
+      "message": "Let\u0027s add some tests for this part and `hide_unconverted_modules_reasons` flag.",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 75
+      },
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f17ac727_65a3a17e",
@@ -14,6 +37,52 @@
       "writtenOn": "2023-07-20T15:22:37Z",
       "side": 1,
       "message": "By default it is `false` as we want to show the unconverted reasons by default when the flag is not passed.",
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f1f039_812c9d9c",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-24T16:11:56Z",
+      "side": 1,
+      "message": "```suggestion\n      sys.exit(\"Cannot support --hide-unconverted-modules-reasons with use_queryview\")\n```",
+      "range": {
+        "startLine": 669,
+        "startChar": 71,
+        "endLine": 669,
+        "endChar": 84
+      },
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30fa9b7_d5e6dfb1",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-07-24T16:11:56Z",
+      "side": 1,
+      "message": "```suggestion\n      sys.exit(f\"Cannot support --hide-unconverted-modules-reasons with mode graph\")\n```",
+      "range": {
+        "startLine": 671,
+        "startChar": 76,
+        "endLine": 671,
+        "endChar": 89
+      },
       "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
