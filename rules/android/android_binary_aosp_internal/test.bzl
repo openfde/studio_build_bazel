@@ -13,10 +13,8 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
-
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
-
 load(":rule.bzl", "android_binary_aosp_internal")
 
 def _android_binary_aosp_internal_providers_test_impl(ctx):
@@ -35,9 +33,9 @@ def _android_binary_aosp_internal_providers_test_impl(ctx):
 
     asserts.true(
         env,
-        AndroidBinaryNativeLibsInfo in target
+        AndroidBinaryNativeLibsInfo in target,
     )
-    
+
     # dict that is populated from the expected_so_files attr, and checked for consistency
     # against AndroidBinaryNativeLibsInfo.native_libs
     found_file_info = dict()
@@ -45,23 +43,22 @@ def _android_binary_aosp_internal_providers_test_impl(ctx):
         found_file_info[expected_file] = False
 
     for lib_depset in target[AndroidBinaryNativeLibsInfo].native_libs.values():
-        libs = lib_depset.to_list()
-        for lib in libs:
+        for lib in lib_depset.to_list():
             basename = lib.basename
 
             # The file from the provider must exist in found_file_info
             asserts.true(
                 env,
-                basename in found_file_info
+                basename in found_file_info,
             )
 
             # Mark the file as found in found_file_info
             found_file_info[basename] = True
-    
+
     # Check that all files in found_file_info have been found in the returned provider.
     asserts.true(
         env,
-        False not in found_file_info.values()
+        False not in found_file_info.values(),
     )
 
     return analysistest.end(env)
@@ -73,13 +70,22 @@ android_binary_aosp_internal_providers_test = analysistest.make(
     ),
 )
 
-def _make_fake_file(name, extension = ".cc", contents = ""):
+def _make_fake_file(name, extension = ".cc"):
+    """Writes an empty file to the given filename.
+
+    Args:
+        name: The name of the label, and also the file
+        extension: The extension with which to name the file.
+
+    Returns:
+        A struct containing label name and filename information.
+    """
     fake_filename = name + extension
     native.genrule(
         name = name,
         srcs = [],
         outs = [fake_filename],
-        cmd = "echo " + contents + " > $@",
+        cmd = "echo > $@",
     )
 
     return struct(
@@ -96,15 +102,21 @@ def _make_deps_for_test(name):
     Returns:
         A struct containing mock file information.
     """
+
     # Generate empty src files
     fake_cc_static_dep = _make_fake_file(name + "_fake_cc_dep_DO_NOT_USE", extension = ".cc")
     fake_cc_static_dep_hdr = _make_fake_file(name + "_fake_cc_dep_hdr_DO_NOT_USE", extension = ".h")
-    fake_cc_src = _make_fake_file(name + "_fake_src_DO_NOT_USE", extension = ".cc")
+    fake_cc_src = _make_fake_file(name + "_fake_cc_src_DO_NOT_USE", extension = ".cc")
+    fake_cc_src_stub = _make_fake_file(name + "_fake_cc_src_stub_DO_NOT_USE", extension = ".cc")
+    fake_cc_src_depends_on_stub = _make_fake_file(name + "_fake_cc_src_depends_on_stub_DO_NOT_USE", extension = ".cc")
+    fake_stubs_symbol_file = _make_fake_file(name + "_fake_stub_symbol_file_DO_NOT_USE", extension = ".txt")
     fake_java_src = _make_fake_file(name + "_fake_java_src_DO_NOT_USE", extension = ".java")
-    fake_manifest = _make_fake_file("AndroidManifest", ".xml")
+    fake_manifest = _make_fake_file(name + "_AndroidManifest", ".xml")
 
     # Labels for the mock libraries
     fake_cc_library_shared = name + "_fake_cc_library_shared"
+    fake_cc_library_shared_stub = name + "_fake_cc_library_shared_stub"
+    fake_cc_library_shared_depends_on_stub = name + "_fake_cc_library_shared_depends_on_stub"
     fake_cc_library_static = name + "_fake_cc_library_static"
 
     cc_library_static(
@@ -118,10 +130,22 @@ def _make_deps_for_test(name):
         srcs = [fake_cc_src.filename],
         deps = [":" + fake_cc_library_static],
     )
+    cc_library_shared(
+        name = fake_cc_library_shared_stub,
+        srcs = [fake_cc_src_stub.filename],
+        deps = [":" + fake_cc_library_static],
+        stubs_symbol_file = fake_stubs_symbol_file.filename,
+    )
+    cc_library_shared(
+        name = fake_cc_library_shared_depends_on_stub,
+        srcs = [fake_cc_src_depends_on_stub.filename],
+        deps = [":" + fake_cc_library_shared_stub],
+    )
 
     return struct(
         name = name,
         fake_cc_library_shared = fake_cc_library_shared,
+        fake_cc_library_shared_depends_on_stub = fake_cc_library_shared_depends_on_stub,
         fake_manifest = fake_manifest,
         fake_java_src = fake_java_src,
     )
@@ -141,7 +165,26 @@ def _test_contains_expected_native_providers(name):
     android_binary_aosp_internal_providers_test(
         name = name,
         target_under_test = ":" + dummy_app_name,
-        expected_so_files = [fake_deps_info.fake_cc_library_shared + ".so", "libc++.so"]
+        expected_so_files = [fake_deps_info.fake_cc_library_shared + ".so", "libc++.so"],
+    )
+    return name
+
+def _test_handling_cc_stub_libraries(name):
+    dummy_app_name = name + "_dummy_app_DO_NOT_USE"
+    fake_deps_info = _make_deps_for_test(name = dummy_app_name + "_deps")
+    android_binary_aosp_internal(
+        name = dummy_app_name,
+        manifest = ":" + fake_deps_info.fake_manifest.name,
+        deps = [
+            ":" + fake_deps_info.fake_cc_library_shared_depends_on_stub,
+        ],
+        srcs = [":" + fake_deps_info.fake_java_src.name],
+    )
+
+    android_binary_aosp_internal_providers_test(
+        name = name,
+        target_under_test = ":" + dummy_app_name,
+        expected_so_files = [fake_deps_info.fake_cc_library_shared_depends_on_stub + ".so", "libc++.so"],
     )
     return name
 
@@ -150,5 +193,6 @@ def android_binary_aosp_internal_test_suite(name):
         name = name,
         tests = [
             _test_contains_expected_native_providers(name + "_test_contains_expected_native_providers"),
+            _test_handling_cc_stub_libraries(name + "_test_handling_cc_stub_libraries"),
         ],
     )
