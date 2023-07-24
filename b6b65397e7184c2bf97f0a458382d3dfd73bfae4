@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d980e6d_5d0cba72",
+        "filename": "product_config/BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-07-24T17:49:51Z",
+      "side": 1,
+      "message": "Please file and mention a bug to resolve this following the guidelines on go/todo-style. Also it appears the mentioned github issue was fixed.",
+      "revId": "b6b65397e7184c2bf97f0a458382d3dfd73bfae4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
