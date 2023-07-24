@@ -164,6 +164,30 @@
       },
       "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9a155c_e6137fb3",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-07-24T14:37:27Z",
+      "side": 1,
+      "message": "Ahhhh ok can you leave a comment to explain what\u0027s happening for now?",
+      "parentUuid": "0cff45ca_e0fd78fb",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
