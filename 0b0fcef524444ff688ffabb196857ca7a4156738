@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1becb0bf_7a0448cd",
+        "filename": "product_config/product_variables_providing_rule.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-24T22:30:19Z",
+      "side": 1,
+      "message": "This cl shouldn\u0027t be necessary anymore",
+      "revId": "0b0fcef524444ff688ffabb196857ca7a4156738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
