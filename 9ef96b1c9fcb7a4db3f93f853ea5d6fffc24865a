@@ -140,6 +140,30 @@
       },
       "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb1ad0c_361f7c28",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T14:32:23Z",
+      "side": 1,
+      "message": "I added a comment explaining the [1] usage.",
+      "parentUuid": "0cff45ca_e0fd78fb",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 49
+      },
+      "revId": "9ef96b1c9fcb7a4db3f93f853ea5d6fffc24865a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
