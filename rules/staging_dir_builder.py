@@ -102,15 +102,34 @@ def build_staging_dir(options_path, staging_dir_path, command_argv):
             while os.path.islink(path_in_bazel) and 'execroot/__main__' in path_in_bazel:
                 path_in_bazel = os.readlink(path_in_bazel)
 
+
         os.makedirs(os.path.dirname(path_in_staging_dir), exist_ok=True)
         # shutil.copy copies the file data and the file's permission mode
         # file's permission mode is helpful for tools, such as build/soong/scripts/gen_ndk_usedby_apex.sh,
         # that rely on the permission mode of the artifacts
+
+        # SYMLINK IS BASED OFF OF out/soong/workspace, not the current dir with out/bazel/output/execroot/__main__
+        if _is_relative(path_in_bazel) and not os.path.exists(path_in_bazel):
+           path_in_bazel = _relativize(path_in_bazel)
         shutil.copy(path_in_bazel, path_in_staging_dir, follow_symlinks=False)
 
     result = subprocess.run(command_argv)
 
-    sys.exit(result.returncode)
+
+
+def _is_relative(path):
+   '''Returns whether a given path is a relative symlink'''
+   return path.startswith("../")
+
+def _relativize(path):
+   '''Relativizes the symlink to a workable solution.
+
+   Hacky solution to make everything the same relative directory. This is pretty gross.
+   '''  
+   while path.startswith("../"):
+      path = path[3:]
+   path = "../../../../../" + path
+   return path
 
 def main():
     '''Build a staging directory, and then call a custom command.
