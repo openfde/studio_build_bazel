@@ -12,10 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Analysis tests for android_binary_aosp_internal."""
+
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load("//build/bazel/rules/android/android_binary_aosp_internal:rule.bzl", "android_binary_aosp_internal")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
-load(":rule.bzl", "android_binary_aosp_internal")
+load(":utils.bzl", "make_deps_for_test")
 
 def _android_binary_aosp_internal_providers_test_impl(ctx):
     """Basic analysis test that checks android_binary_aosp_internal returns AndroidBinaryNativeLibsInfo.
@@ -70,89 +73,9 @@ android_binary_aosp_internal_providers_test = analysistest.make(
     ),
 )
 
-def _make_fake_file(name, extension = ".cc"):
-    """Writes an empty file to the given filename.
-
-    Args:
-        name: The name of the label, and also the file
-        extension: The extension with which to name the file.
-
-    Returns:
-        A struct containing label name and filename information.
-    """
-    fake_filename = name + extension
-    native.genrule(
-        name = name,
-        srcs = [],
-        outs = [fake_filename],
-        cmd = "echo > $@",
-    )
-
-    return struct(
-        name = name,
-        filename = fake_filename,
-    )
-
-def _make_deps_for_test(name):
-    """Generates a series of fake empty mock files for tests.
-
-    Args:
-        name: The name of the test label.
-
-    Returns:
-        A struct containing mock file information.
-    """
-
-    # Generate empty src files
-    fake_cc_static_dep = _make_fake_file(name + "_fake_cc_dep_DO_NOT_USE", extension = ".cc")
-    fake_cc_static_dep_hdr = _make_fake_file(name + "_fake_cc_dep_hdr_DO_NOT_USE", extension = ".h")
-    fake_cc_src = _make_fake_file(name + "_fake_cc_src_DO_NOT_USE", extension = ".cc")
-    fake_cc_src_stub = _make_fake_file(name + "_fake_cc_src_stub_DO_NOT_USE", extension = ".cc")
-    fake_cc_src_depends_on_stub = _make_fake_file(name + "_fake_cc_src_depends_on_stub_DO_NOT_USE", extension = ".cc")
-    fake_stubs_symbol_file = _make_fake_file(name + "_fake_stub_symbol_file_DO_NOT_USE", extension = ".txt")
-    fake_java_src = _make_fake_file(name + "_fake_java_src_DO_NOT_USE", extension = ".java")
-    fake_manifest = _make_fake_file(name + "_AndroidManifest", ".xml")
-
-    # Labels for the mock libraries
-    fake_cc_library_shared = name + "_fake_cc_library_shared"
-    fake_cc_library_shared_stub = name + "_fake_cc_library_shared_stub"
-    fake_cc_library_shared_depends_on_stub = name + "_fake_cc_library_shared_depends_on_stub"
-    fake_cc_library_static = name + "_fake_cc_library_static"
-
-    cc_library_static(
-        name = fake_cc_library_static,
-        srcs = [fake_cc_static_dep.filename],
-        hdrs = [fake_cc_static_dep_hdr.filename],
-        deps = ["//libnativehelper:jni_headers"],
-    )
-    cc_library_shared(
-        name = fake_cc_library_shared,
-        srcs = [fake_cc_src.filename],
-        deps = [":" + fake_cc_library_static],
-    )
-    cc_library_shared(
-        name = fake_cc_library_shared_stub,
-        srcs = [fake_cc_src_stub.filename],
-        deps = [":" + fake_cc_library_static],
-        stubs_symbol_file = fake_stubs_symbol_file.filename,
-    )
-    cc_library_shared(
-        name = fake_cc_library_shared_depends_on_stub,
-        srcs = [fake_cc_src_depends_on_stub.filename],
-        deps = [":" + fake_cc_library_shared_stub],
-    )
-
-    return struct(
-        name = name,
-        fake_cc_library_shared = fake_cc_library_shared,
-        fake_cc_library_shared_depends_on_stub = fake_cc_library_shared_depends_on_stub,
-        fake_manifest = fake_manifest,
-        fake_java_src = fake_java_src,
-    )
-
 def _test_contains_expected_native_providers(name):
     dummy_app_name = name + "_dummy_app_DO_NOT_USE"
-    fake_deps_info = _make_deps_for_test(name = dummy_app_name + "_deps")
+    fake_deps_info = make_deps_for_test(name = dummy_app_name + "_deps")
     android_binary_aosp_internal(
         name = dummy_app_name,
         manifest = ":" + fake_deps_info.fake_manifest.name,
@@ -171,7 +94,7 @@ def _test_contains_expected_native_providers(name):
 
 def _test_handling_cc_stub_libraries(name):
     dummy_app_name = name + "_dummy_app_DO_NOT_USE"
-    fake_deps_info = _make_deps_for_test(name = dummy_app_name + "_deps")
+    fake_deps_info = make_deps_for_test(name = dummy_app_name + "_deps")
     android_binary_aosp_internal(
         name = dummy_app_name,
         manifest = ":" + fake_deps_info.fake_manifest.name,
