@@ -16,6 +16,24 @@
       "message": "The style has been updated. Now it\u0027s like this:\n\n```\nTODO: b/\u003cbug number\u003e - \u003ccomment\u003e\n```",
       "revId": "24127223d96e13b9981891efd54949e292e6c011",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438995d2_5c7860f4",
+        "filename": "product_config/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-24T19:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4061a1_71574a92",
+      "revId": "24127223d96e13b9981891efd54949e292e6c011",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
