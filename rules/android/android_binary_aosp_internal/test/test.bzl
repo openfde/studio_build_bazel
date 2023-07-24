@@ -1,0 +1,89 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Analysis tests for android_binary_aosp_internal."""
+
+load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load("//build/bazel/rules/android/android_binary_aosp_internal:rule.bzl", "android_binary_aosp_internal")
+load(":utils.bzl", "make_deps_for_test")
+
+def _android_binary_aosp_internal_providers_test_impl(ctx):
+    """Basic analysis test that checks android_binary_aosp_internal returns AndroidBinaryNativeLibsInfo.
+
+    Also checks that the provider contains a list of expected .so files.
+
+    Args:
+        ctx: The analysis test context
+
+    Returns:
+        The analysis test result
+    """
+    env = analysistest.begin(ctx)
+    target = analysistest.target_under_test(env)
+
+    asserts.true(
+        env,
+        AndroidBinaryNativeLibsInfo in target,
+    )
+
+    returned_filename_list = []
+    for lib_depset in target[AndroidBinaryNativeLibsInfo].native_libs.values():
+        returned_filename_list.extend([lib.basename for lib in lib_depset.to_list()])
+    returned_filename_list = sorted(returned_filename_list)
+    expected_filename_list = sorted(ctx.attr.expected_so_files)
+
+    # Check that the expected list of filenames is exactly the same as the provider's list of filenames.
+    asserts.true(
+        env,
+        expected_filename_list == returned_filename_list,
+    )
+
+    return analysistest.end(env)
+
+android_binary_aosp_internal_providers_test = analysistest.make(
+    _android_binary_aosp_internal_providers_test_impl,
+    attrs = dict(
+        expected_so_files = attr.string_list(),
+    ),
+)
+
+def _test_contains_expected_native_providers(name):
+    dummy_app_name = name + "_dummy_app_DO_NOT_USE"
+    fake_deps_info = make_deps_for_test(name = dummy_app_name + "_deps")
+    android_binary_aosp_internal(
+        name = dummy_app_name,
+        manifest = ":" + fake_deps_info.fake_manifest.name,
+        deps = [
+            ":" + fake_deps_info.fake_cc_library_shared_depends_on_stub,
+        ],
+        srcs = [":" + fake_deps_info.fake_java_src.name],
+    )
+
+    android_binary_aosp_internal_providers_test(
+        name = name,
+        target_under_test = ":" + dummy_app_name,
+        # Important: There is a transitive dep on another cc_shared_library, but it is
+        # a stub library, so it should _not_ be in the native libs provider.
+        # The provider should only contain libc++.so and the non-stub .so file.
+        expected_so_files = [fake_deps_info.fake_cc_library_shared_depends_on_stub + ".so", "libc++.so"],
+    )
+    return name
+
+def android_binary_aosp_internal_test_suite(name):
+    native.test_suite(
+        name = name,
+        tests = [
+            _test_contains_expected_native_providers(name + "_test_contains_expected_native_providers"),
+        ],
+    )
