@@ -16,6 +16,24 @@
       "message": "is this still necessary or can it be abandoned?",
       "revId": "e3d70bd21c3fae4bc105cb5624cd07d882645db9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2efdc128_13f058ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-24T18:16:13Z",
+      "side": 1,
+      "message": "This can be abandoned.",
+      "parentUuid": "312a0e1f_bd6b242f",
+      "revId": "e3d70bd21c3fae4bc105cb5624cd07d882645db9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
