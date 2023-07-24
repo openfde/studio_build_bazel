@@ -22,6 +22,30 @@
       },
       "revId": "74222608dffa4cf3e3bf34dc8bb69ec169e47bcb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8056e27_c2e24a83",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-24T06:55:40Z",
+      "side": 1,
+      "message": "Yes, although an aspect is useful if you need to traverse deeper into the dep graph and add actions/providers. Currently this rule only needs to inspect the direct dep, so there\u0027s no need for an aspect yet.",
+      "parentUuid": "8c37f5d7_ffd5cb3a",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "74222608dffa4cf3e3bf34dc8bb69ec169e47bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
