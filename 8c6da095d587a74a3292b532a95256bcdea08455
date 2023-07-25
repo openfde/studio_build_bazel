@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79274c26_748ba32e",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-25T14:33:50Z",
+      "side": 1,
+      "message": "Ack; the boilerplate for this test was pretty ugly so I moved it to a helper function to make the code a little neater. I\u0027ll see if I can strike a balance between verbosity and cleanliness here.",
+      "parentUuid": "2746d534_03e58c02",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 72
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1a271f_78ad68e8",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5022d356_1887abc8",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-25T14:33:50Z",
+      "side": 1,
+      "message": "fake_cc_library_static is still used by the fake stub below. The fake_cc_library_shared is vestigial code from an earlier iteration that I forgot to delete while squashing.",
+      "parentUuid": "df1a271f_78ad68e8",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "967e735a_d7801128",
         "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-25T14:06:10Z",
       "side": 1,
       "message": "This is _not_ a stub library, this is a shared library that also has a stub library: [`cc_stub_library_shared`](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_stub_library.bzl) is a stub library. Only in the cases where the dependency is on a stub library should it be omitted.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e78877d_d902f116",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-25T14:33:50Z",
+      "side": 1,
+      "message": "Ah, thanks! Somehow adding the stubs_symbol_file still added the CcStubLibrariesInfo provider, which I think is what has_stubs() checks for,",
+      "parentUuid": "967e735a_d7801128",
       "range": {
         "startLine": 81,
         "startChar": 0,
