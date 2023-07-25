@@ -22,6 +22,30 @@
       },
       "revId": "9e0e5034d1c5f55c75fc05af7185aa4573733e38",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86aaf8f0_06538ffa",
+        "filename": "product_config/BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-07-25T17:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf7012c_14fbe394",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "9e0e5034d1c5f55c75fc05af7185aa4573733e38",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
