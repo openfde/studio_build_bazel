@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aad0b461_de945559",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T21:45:55Z",
+      "side": 1,
+      "message": "If we\u0027re going to have helpers, it would improve clarity if it were instead something like:\n\n```\nmake_jni_cc_shared_library(nameshared_lib_name)\nmake_cc_stubs_library(name\u003dstubs_lib_name)\nmake_jni_cc_shared_library(name\u003djni_lib_name, deps\u003d[shared_lib_name, stubs_lib_name])\n```\n\nit would hide a lot of the boilerplate but keep the relevant details present.",
+      "parentUuid": "79274c26_748ba32e",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 72
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df1a271f_78ad68e8",
         "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
         "patchSetId": 5
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "fake_cc_library_static is still used by the fake stub below. The fake_cc_library_shared is vestigial code from an earlier iteration that I forgot to delete while squashing.",
       "parentUuid": "df1a271f_78ad68e8",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "510e01f3_95ba0767",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T21:45:55Z",
+      "side": 1,
+      "message": "What is the goal of having the static library? to show that it doesn\u0027t get installed? If we\u0027re creating targets they should be relevant and clear how/why they\u0027re relevant.",
+      "parentUuid": "5022d356_1887abc8",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -197,6 +245,30 @@
       "side": 1,
       "message": "Could you also clarify this: `Only in the cases where the dependency is on a stub library should it be omitted.`\n\nLet\u0027s assume a cc_library_shared \"A\" depends on a cc_stub_library_shared \"B\". A.so should be in the APK, but B.so should not, correct?",
       "parentUuid": "490476c1_34f1efdc",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72aef5f3_e5b42ac7",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T21:45:55Z",
+      "side": 1,
+      "message": "In most BUILD files, you\u0027d see `cc_stub_suite` rather than `cc_stub_library_shared`, but `cc_stub_library_shared` is all that is necessary for testing purposes.\n\nLet\u0027s say we have:\n\n```\ncc_library_shared(\n   name \u003d \"foo\",\n   ...\n   stubs_symbol_file \u003d \"foo.map.txt\",\n)\n\ncc_stub_library_shared(\n   name \u003d \"bar_stubs\",\n   ...\n)\n\ncc_library_shared(\n   name \u003d \"baz\",\n   dynamic_deps \u003d [\"foo\", \"bar_stubs\"],\n   ...\n)\n\n\nandroid_binary_aosp_internal(\n    name \u003d \"app\",\n    deps \u003d [\"baz\"],\n)\n```\n\nThen the libraries we should have embedded in this case are: baz, foo, libc++, not `bar_stubs`",
+      "parentUuid": "59c2842d_6f6569cd",
       "range": {
         "startLine": 81,
         "startChar": 0,
