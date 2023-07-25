@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2746d534_03e58c02",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T14:06:10Z",
+      "side": 1,
+      "message": "Putting all the data creation elsewhere hides a lot of relevant information for this test.\n\nAs [this ToTT](https://testing.googleblog.com/2018/02/testing-on-toilet-cleanly-create-test.html) notes:\n\n\u003e tests should never rely on default values that are specified by a helper method",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 72
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1a271f_78ad68e8",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T14:06:10Z",
+      "side": 1,
+      "message": "these appear unused?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967e735a_d7801128",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-25T14:06:10Z",
+      "side": 1,
+      "message": "This is _not_ a stub library, this is a shared library that also has a stub library: [`cc_stub_library_shared`](https://cs.android.com/android/platform/superproject/+/master:build/bazel/rules/cc/cc_stub_library.bzl) is a stub library. Only in the cases where the dependency is on a stub library should it be omitted.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
