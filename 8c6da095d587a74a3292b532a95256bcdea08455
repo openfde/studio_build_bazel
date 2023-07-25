@@ -157,6 +157,30 @@
       },
       "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490476c1_34f1efdc",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-25T20:56:49Z",
+      "side": 1,
+      "message": "Is there an usage example of cc_stub_library_shared somewhere? I tried looking in my bp2build directory but found no matches. My commands:\n\n$ find ../../out/soong/bp2build -name \"BUILD.bazel\" -exec grep cc_stub_library_shared {} /dev/null \\;\n$ find ../../out/soong/bp2build -name \"*.bzl\" -exec grep cc_stub_library_shared {} /dev/null \\;\n\nWhat I did find for liblog, which IIRC is one of the canonical stub libraries, was this:\n```\ncc_library_shared(\n    name \u003d \"liblog\",\n    ...\n    stubs_symbol_file \u003d \"liblog.map.txt\",\n)\n```",
+      "parentUuid": "3e78877d_d902f116",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
