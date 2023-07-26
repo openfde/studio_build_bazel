@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb97b70c_513d10a5",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-26T16:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15353ab6_e78a3ee1",
+      "range": {
+        "startLine": 334,
+        "startChar": 1,
+        "endLine": 340,
+        "endChar": 75
+      },
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f17ac727_65a3a17e",
         "filename": "scripts/bp2build_progress/bp2build_progress.py",
         "patchSetId": 1
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e454f01_9995479b",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-26T16:23:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "04f1f039_812c9d9c",
+      "range": {
+        "startLine": 669,
+        "startChar": 71,
+        "endLine": 669,
+        "endChar": 84
+      },
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f30fa9b7_d5e6dfb1",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-24T16:11:56Z",
       "side": 1,
       "message": "```suggestion\n      sys.exit(f\"Cannot support --hide-unconverted-modules-reasons with mode graph\")\n```",
+      "range": {
+        "startLine": 671,
+        "startChar": 76,
+        "endLine": 671,
+        "endChar": 89
+      },
+      "revId": "bb9ebc786f103d523a4452ec144ec1b3c1ec10c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29eebee4_7b9523a4",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-26T16:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f30fa9b7_d5e6dfb1",
       "range": {
         "startLine": 671,
         "startChar": 76,
