@@ -619,6 +619,11 @@ def main():
       action="store_true",
       help="Show bp2build-converted modules in addition to the unconverted dependencies to see full dependencies post-migration. By default converted dependencies are not shown",
   )
+  parser.add_argument(
+      "--bp2build-metrics-location",
+      default=os.path.join(dependency_analysis.SRC_ROOT_DIR, "out"),
+      help="Path to get bp2build_metrics, if omitted, gets bp2build_metrics from the SRC_ROOT_DIR/out directory. Don't use it when running b command independently",
+  )
   args = parser.parse_args()
 
   if args.proto_file and args.mode == "graph":
