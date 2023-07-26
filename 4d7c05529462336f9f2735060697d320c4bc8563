@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f869f1a8_35ca12d1",
+        "filename": "scripts/incremental_build/pretty.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-07-26T15:40:31Z",
+      "side": 0,
+      "message": "instead of multiple regexes just take one",
+      "revId": "4d7c05529462336f9f2735060697d320c4bc8563",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
