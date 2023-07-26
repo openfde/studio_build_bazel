@@ -22,6 +22,30 @@
       },
       "revId": "0424c2b4c1784bfa6cdc975c2c0806e21adf1062",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d30cef1_2fd47146",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-07-26T04:49:21Z",
+      "side": 1,
+      "message": "I will clean up the `out` stuff in following CLs since the adb and Jar files are mixed together and I need to split them first.",
+      "parentUuid": "7773cf97_f25c1be6",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "0424c2b4c1784bfa6cdc975c2c0806e21adf1062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
