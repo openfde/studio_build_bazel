@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f535e38_b9e4a518",
+        "filename": "scripts/bp2build_progress/bp2build_progress.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-26T02:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ca8c14_d9c2a2d1",
+      "range": {
+        "startLine": 632,
+        "startChar": 1,
+        "endLine": 633,
+        "endChar": 20
+      },
+      "revId": "d9508a8c4a2e045604af298e65e54a888cd189da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f890f7b0_4331c7bb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-25T20:22:29Z",
       "side": 1,
       "message": "with the flag becoming the actual directory where the metrics are there will be no need for this branching",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 78
+      },
+      "revId": "d9508a8c4a2e045604af298e65e54a888cd189da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550b655a_2fd5b251",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 2008560
+      },
+      "writtenOn": "2023-07-26T02:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f890f7b0_4331c7bb",
       "range": {
         "startLine": 417,
         "startChar": 0,
