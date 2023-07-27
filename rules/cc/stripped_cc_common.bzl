@@ -22,6 +22,7 @@ load(
     "drop_lto_and_sanitizer_transition",
     "lto_and_sanitizer_deps_transition",
 )
+load(":versioned_cc_common.bzl", "stamp_build_number")
 
 CcUnstrippedInfo = provider(
     "Provides unstripped binary/shared library",
@@ -59,7 +60,7 @@ def _get_strip_args(attrs):
     return strip_args
 
 # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/builder.go;l=131-146;drc=master
-def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = "", subdir = ""):
+def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = "", subdir = "", src_file = None):
     check_valid_ldlibs(ctx, ctx.attr.linkopts)
 
     filename_stem = stem or ctx.attr.name
@@ -71,11 +72,22 @@ def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = "", subd
         ),
     )
     if not _needs_strip(ctx):
-        ctx.actions.symlink(
-            output = out_file,
-            target_file = ctx.files.src[0],
-        )
+        if stem:
+            ctx.actions.symlink(
+                output = out_file,
+                target_file = src_file,
+            )
+        else:
+            ctx.actions.run_shell(
+                inputs = depset(direct = [src_file]),
+                outputs = [out_file],
+                command = "mv -f %s %s" % (src_file.path, out_file.path),
+                mnemonic = "CopyFile",
+                use_default_shell_env = True,
+            )
+
         return out_file
+
     d_file = ctx.actions.declare_file(
         paths.join(
             subdir,
@@ -89,7 +101,7 @@ def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = "", subd
             "XZ": ctx.executable._xz.path,
             "CLANG_BIN": ctx.executable._ar.dirname,
         },
-        inputs = ctx.files.src,
+        inputs = [src_file],
         tools = [
             ctx.executable._ar,
             ctx.executable._create_minidebuginfo,
@@ -103,7 +115,7 @@ def stripped_impl(ctx, prefix = "", stem = "", suffix = "", extension = "", subd
         executable = ctx.executable._strip_script,
         arguments = _get_strip_args(ctx.attr) + [
             "-i",
-            ctx.files.src[0].path,
+            src_file.path,
             "-o",
             out_file.path,
             "-d",
@@ -184,7 +196,7 @@ common_strip_attrs = dict(
 )
 
 def _stripped_shared_library_impl(ctx):
-    out_file = stripped_impl(ctx, prefix = "lib", extension = ".so", subdir = ctx.attr.name)
+    out_file = stripped_impl(ctx, prefix = "lib", extension = ".so", subdir = ctx.attr.name, src_file = ctx.files.src[0])
 
     return [
         DefaultInfo(files = depset([out_file])),
@@ -226,10 +238,14 @@ def _stripped_binary_impl(ctx):
         for d in ctx.attr.androidmk_deps
     ]
 
+    versioned_file = stamp_build_number(ctx, out_name = ctx.attr.name + "_versioned")
+
     # Generate binary in a directory unique to this target to prevent possible collisions due to common `stem`
     # Generate in `bin` to prevent incrementality issues for mixed builds where <package>/<name> could be a file and not a dir
-    subdir = paths.join("bin", ctx.attr.name)
-    out_file = stripped_impl(ctx, stem = ctx.attr.stem, suffix = ctx.attr.suffix, subdir = subdir)
+    subdir = ""
+    if ctx.attr.stem:
+        subdir = paths.join("bin", ctx.attr.name)
+    out_file = stripped_impl(ctx, stem = ctx.attr.stem, suffix = ctx.attr.suffix, subdir = subdir, src_file = versioned_file)
 
     return [
         DefaultInfo(
@@ -238,7 +254,7 @@ def _stripped_binary_impl(ctx):
         ),
     ] + common_providers
 
-_rule_attrs = dict(
+_binary_rule_attrs = dict(
     common_strip_attrs,
     src = attr.label(
         mandatory = True,
@@ -266,15 +282,29 @@ _rule_attrs = dict(
         mandatory = True,
         doc = "Just the path to the target package. Used by transitions.",
     ),
+    stamp_build_number = attr.bool(
+        default = False,
+        doc = "Whether to stamp the build number",
+    ),
     _allowlist_function_transition = attr.label(
         default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+    ),
+    _build_number_stamper = attr.label(
+        cfg = "exec",
+        doc = "The build number stamp tool.",
+        executable = True,
+        default = "//build/soong/symbol_inject/cmd:symbol_inject",
+        allow_single_file = True,
+    ),
+    _android_constraint = attr.label(
+        default = Label("//build/bazel/platforms/os:android"),
     ),
 )
 
 stripped_binary = rule(
     implementation = _stripped_binary_impl,
     cfg = drop_lto_and_sanitizer_transition,
-    attrs = _rule_attrs,
+    attrs = _binary_rule_attrs,
     executable = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
 )
@@ -282,7 +312,7 @@ stripped_binary = rule(
 stripped_test = rule(
     implementation = _stripped_binary_impl,
     cfg = drop_lto_and_sanitizer_transition,
-    attrs = _rule_attrs,
+    attrs = _binary_rule_attrs,
     test = True,
     toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
 )
