@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c168244_6ab2c878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T04:26:04Z",
+      "side": 1,
+      "message": "Failure looks legit:\n\n```\nERROR: error loading package \u0027@bazel_tools//tools/jdk\u0027: Every .bzl file must have a corresponding package, but \u0027@rules_python//python:defs.bzl\u0027 does not have one. Please create a BUILD file in the same or any parent directory. Note that this BUILD file does not need to do anything except exist.\n```\n\nThis BUILD file exists: `external/bazelbuild-rules_python/python/BUILD.bazel` but it isn\u0027t seen by bazel. \n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/bazelbuild-rules_python/python/BUILD.bazel",
+      "revId": "4d44e7b346737de13e3a1bab622a00cc00fb4acf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
