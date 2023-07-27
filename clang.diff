@@ -1,0 +1,131 @@
+diff --git a/cc_toolchain_features.bzl b/cc_toolchain_features.bzl
+index c46f8e08..bf4c317d 100644
+--- a/cc_toolchain_features.bzl
++++ b/cc_toolchain_features.bzl
+@@ -1555,34 +1555,34 @@ def _get_thinlto_features():
+         feature(
+             name = "android_thin_lto",
+             enabled = False,
+-            flag_sets = [
+-                flag_set(
+-                    actions = _actions.compile + _actions.link + _actions.assemble,
+-                    flag_groups = [
+-                        flag_group(
+-                            flags = [
+-                                "-flto=thin",
+-                                "-fsplit-lto-unit",
+-                            ],
+-                        ),
+-                    ],
+-                ),
+-            ],
++#           flag_sets = [
++#               flag_set(
++#                   actions = _actions.compile + _actions.link + _actions.assemble,
++#                   flag_groups = [
++#                       flag_group(
++#                           flags = [
++#                               "-flto=thin",
++#                               "-fsplit-lto-unit",
++#                           ],
++#                       ),
++#                   ],
++#               ),
++#           ],
+         ),
+         feature(
+             name = "android_thin_lto_whole_program_vtables",
+             enabled = False,
+             requires = [feature_set(features = ["android_thin_lto"])],
+-            flag_sets = [
+-                flag_set(
+-                    actions = _actions.link,
+-                    flag_groups = [
+-                        flag_group(
+-                            flags = ["-fwhole-program-vtables"],
+-                        ),
+-                    ],
+-                ),
+-            ],
++#           flag_sets = [
++#               flag_set(
++#                   actions = _actions.link,
++#                   flag_groups = [
++#                       flag_group(
++#                           flags = ["-fwhole-program-vtables"],
++#                       ),
++#                   ],
++#               ),
++#           ],
+         ),
+         # See Soong code:
+         # https://cs.android.com/android/platform/superproject/+/master:build/soong/cc/lto.go;l=133;drc=2c435a00ff73dc485855824ee49d2dec1a01e592
+@@ -1590,40 +1590,40 @@ def _get_thinlto_features():
+             name = "android_thin_lto_limit_cross_tu_inline",
+             enabled = True,
+             requires = [feature_set(features = ["android_thin_lto"])],
+-            flag_sets = [
+-                flag_set(
+-                    actions = _actions.link,
+-                    flag_groups = [
+-                        flag_group(
+-                            flags = ["-Wl,-plugin-opt,-import-instr-limit=5"],
+-                        ),
+-                    ],
+-                    with_features = [
+-                        with_feature_set(
+-                            not_features = [
+-                                # TODO(b/267220812): Update for PGO
+-                                "autofdo",
+-                            ],
+-                        ),
+-                    ],
+-                ),
+-            ],
++#           flag_sets = [
++#               flag_set(
++#                   actions = _actions.link,
++#                   flag_groups = [
++#                       flag_group(
++#                           flags = ["-Wl,-plugin-opt,-import-instr-limit=5"],
++#                       ),
++#                   ],
++#                   with_features = [
++#                       with_feature_set(
++#                           not_features = [
++#                               # TODO(b/267220812): Update for PGO
++#                               "autofdo",
++#                           ],
++#                       ),
++#                   ],
++#               ),
++#           ],
+         ),
+         # Used for CFI
+         # TODO(b/283951987): Remove after full LTO support is removed in Soong
+         feature(
+             name = "android_full_lto",
+             enabled = False,
+-            flag_sets = [
+-                flag_set(
+-                    actions = _actions.compile + _actions.link + _actions.assemble,
+-                    flag_groups = [
+-                        flag_group(
+-                            flags = ["-flto"],
+-                        ),
+-                    ],
+-                ),
+-            ],
++#           flag_sets = [
++#               flag_set(
++#                   actions = _actions.compile + _actions.link + _actions.assemble,
++#                   flag_groups = [
++#                       flag_group(
++#                           flags = ["-flto"],
++#                       ),
++#                   ],
++#               ),
++#           ],
+         ),
+     ]
+     return features
