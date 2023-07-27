@@ -23,7 +23,6 @@ load(
 load(":cc_library_static.bzl", "cc_library_static")
 load(":stl.bzl", "stl_info_from_attr")
 load(":stripped_cc_common.bzl", "stripped_binary", "stripped_test")
-load(":versioned_cc_common.bzl", "versioned_binary")
 
 def cc_binary(
         name,
@@ -190,23 +189,11 @@ def cc_binary(
         **kwargs
     )
 
-    versioned_name = name + "_versioned"
-    versioned_binary(
-        name = versioned_name,
-        src = unstripped_name,
-        stamp_build_number = use_version_lib,
-        tags = ["manual"],
-        testonly = generate_cc_test,
-        # Potentially have internal cc_test dependency so keep
-        # --trim_test_configuration optimization working. See b/288969037 for more info
-        transitive_configs = ["//command_line_option/fragment:test"] if generate_cc_test else [],
-    )
-
     stripped_cc_rule(
         name = name,
         stem = stem,
         suffix = suffix,
-        src = versioned_name,
+        src = unstripped_name,
         runtime_deps = runtime_deps,
         target_compatible_with = target_compatible_with,
         tags = tags,
@@ -216,5 +203,9 @@ def cc_binary(
         androidmk_deps = [root_name],
         linkopts = linkopts,
         package_name = native.package_name(),
+        stamp_build_number = use_version_lib,
+        # Potentially have internal cc_test dependency so keep
+        # --trim_test_configuration optimization working. See b/288969037 for more info
+        transitive_configs = ["//command_line_option/fragment:test"] if generate_cc_test else [],
         **strip
     )
