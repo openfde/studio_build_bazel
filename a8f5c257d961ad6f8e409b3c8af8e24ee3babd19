@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe7e7062_8939e888",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T05:42:47Z",
+      "side": 1,
+      "message": "While you\u0027re here, can you add a TODO to switch this to source-built adb?\n\nb/285949958 is the bug",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 6
+      },
+      "revId": "a8f5c257d961ad6f8e409b3c8af8e24ee3babd19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
