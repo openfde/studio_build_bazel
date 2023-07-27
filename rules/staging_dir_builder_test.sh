@@ -21,15 +21,15 @@ apexer_tool_path="${RUNFILES_DIR}/__main__/system/apex/apexer/apexer"
 conv_apex_manifest_tool_path="${RUNFILES_DIR}/__main__/system/apex/apexer/conv_apex_manifest"
 deapexer_tool_path="${RUNFILES_DIR}/__main__/system/apex/tools/deapexer"
 avb_tool_path="${RUNFILES_DIR}/__main__/external/avb"
-e2fsdroid_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/contrib/android/bin/e2fsdroid"
-mke2fs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/misc/bin/mke2fs"
-resize2fs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/resize/bin/resize2fs"
-sefcontext_compile_path="${RUNFILES_DIR}/__main__/external/selinux/libselinux/bin/sefcontext_compile"
-debugfs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/debugfs/bin/debugfs"
+e2fsdroid_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/contrib/android"
+mke2fs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/misc"
+resize2fs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/resize"
+sefcontext_compile_path="${RUNFILES_DIR}/__main__/external/selinux/libselinux"
+debugfs_path="${RUNFILES_DIR}/__main__/external/e2fsprogs/debugfs"
 soong_zip_path="${RUNFILES_DIR}/__main__/prebuilts/build-tools/linux-x86/bin"
-aapt2_path="${RUNFILES_DIR}/__main__/frameworks/base/tools/aapt2/bin/aapt2"
+aapt2_path="${RUNFILES_DIR}/__main__/frameworks/base/tools/aapt2"
 android_jar="${RUNFILES_DIR}/__main__/prebuilts/sdk/current/public/android.jar"
-fsckerofs_path="$(readlink -f ${RUNFILES_DIR}/__main__/external/erofs-utils/bin/fsck.erofs/fsck.erofs)"
+fsckerofs_path="$(readlink -f ${RUNFILES_DIR}/__main__/external/erofs-utils/fsck.erofs)"
 
 input_dir=$(mktemp -d)
 output_dir=$(mktemp -d)
@@ -167,7 +167,6 @@ trap 'rm -rf -- "${staging_dir}"' EXIT
 # potentially fragile, we skip diffing the apex_manifest.pb, and just check that
 # it exists.
 test -f "${output_dir}/apex_manifest.pb" || echo "expected apex_manifest.pb to exist"
-
 # check the contents with diff for the rest of the files
 diff ${input_dir}/file1 ${output_dir}/dir1/file1
 diff ${input_dir}/file2 ${output_dir}/dir2/dir3/file2
