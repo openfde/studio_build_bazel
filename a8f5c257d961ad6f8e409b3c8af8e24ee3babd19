@@ -70,6 +70,30 @@
       },
       "revId": "a8f5c257d961ad6f8e409b3c8af8e24ee3babd19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6affd4_fe1df926",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-07-27T05:51:53Z",
+      "side": 1,
+      "message": "Tradefed also requires adb for deviceless tests as well currently. We can use prebuilt adb for deviceless tests and source-built adb for device tests in the future.",
+      "parentUuid": "2087343d_63b14a92",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 6
+      },
+      "revId": "a8f5c257d961ad6f8e409b3c8af8e24ee3babd19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
