@@ -64,31 +64,6 @@ common_attrs = {
     ),
 }
 
-def _versioned_binary_impl(ctx):
-    common_providers = [
-        ctx.attr.src[CcInfo],
-        ctx.attr.src[InstrumentedFilesInfo],
-        ctx.attr.src[DebugPackageInfo],
-        ctx.attr.src[OutputGroupInfo],
-    ]
-
-    out_file = stamp_build_number(ctx)
-
-    return [
-        DefaultInfo(
-            files = depset([out_file]),
-            executable = out_file,
-        ),
-    ] + common_providers
-
-versioned_binary = rule(
-    implementation = _versioned_binary_impl,
-    attrs = dict(
-        common_attrs,
-        src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
-    ),
-)
-
 def _versioned_shared_library_impl(ctx):
     out_file = stamp_build_number(ctx, "lib", ".so")
 
