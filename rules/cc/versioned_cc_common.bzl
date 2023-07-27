@@ -14,21 +14,17 @@
 
 """A macro to handle build number stamping."""
 
-def stamp_build_number(ctx, prefix = "", extension = ""):
+def stamp_build_number(ctx, prefix = "", extension = "", out_name = ""):
     if len(ctx.files.src) != 1:
         fail("Expected only one input file for build number stamping")
 
-    out_file = ctx.actions.declare_file(prefix + ctx.attr.name + extension)
     android_constraint = ctx.attr._android_constraint[platform_common.ConstraintValueInfo]
 
     # TODO(b/228461735): We need to dist the output for device target.
     if ctx.target_platform_has_constraint(android_constraint) or not ctx.attr.stamp_build_number:
-        ctx.actions.symlink(
-            output = out_file,
-            target_file = ctx.files.src[0],
-        )
-        return out_file
+        return ctx.files.src[0]
 
+    out_file = ctx.actions.declare_file(prefix + out_name + extension)
     ctx.actions.run_shell(
         inputs = ctx.files.src + [ctx.version_file],
         outputs = [out_file],
@@ -64,33 +60,8 @@ common_attrs = {
     ),
 }
 
-def _versioned_binary_impl(ctx):
-    common_providers = [
-        ctx.attr.src[CcInfo],
-        ctx.attr.src[InstrumentedFilesInfo],
-        ctx.attr.src[DebugPackageInfo],
-        ctx.attr.src[OutputGroupInfo],
-    ]
-
-    out_file = stamp_build_number(ctx)
-
-    return [
-        DefaultInfo(
-            files = depset([out_file]),
-            executable = out_file,
-        ),
-    ] + common_providers
-
-versioned_binary = rule(
-    implementation = _versioned_binary_impl,
-    attrs = dict(
-        common_attrs,
-        src = attr.label(mandatory = True, allow_single_file = True, providers = [CcInfo]),
-    ),
-)
-
 def _versioned_shared_library_impl(ctx):
-    out_file = stamp_build_number(ctx, "lib", ".so")
+    out_file = stamp_build_number(ctx, "lib", ".so", ctx.attr.name)
 
     return [
         DefaultInfo(files = depset([out_file])),
