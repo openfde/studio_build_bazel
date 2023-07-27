@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3cd44c_ed77041b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T14:56:13Z",
+      "side": 1,
+      "message": "This is not publicly accessible, please expand this description with relevant details. Same for the other CLs in this topic.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "332f7773d11c8b58cf34f63ae17377daffb4b3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39061ca_833a0b8a",
+        "filename": "examples/partitions/BUILD",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T14:56:13Z",
+      "side": 1,
+      "message": "Is this build covered by anything in presubmits?",
+      "range": {
+        "startLine": 6,
+        "startChar": 12,
+        "endLine": 6,
+        "endChar": 24
+      },
+      "revId": "332f7773d11c8b58cf34f63ae17377daffb4b3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a858377_565b471e",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T14:56:13Z",
+      "side": 1,
+      "message": "maybe: base_staging_dir?",
+      "range": {
+        "startLine": 72,
+        "startChar": 37,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "332f7773d11c8b58cf34f63ae17377daffb4b3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14654b0_9f61ed01",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T14:56:13Z",
+      "side": 1,
+      "message": "I think `ctx.file.extra_staging_dir.path` also works.\n\nhttps://bazel.build/rules/lib/builtins/ctx#file",
+      "range": {
+        "startLine": 72,
+        "startChar": 59,
+        "endLine": 72,
+        "endChar": 89
+      },
+      "revId": "332f7773d11c8b58cf34f63ae17377daffb4b3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482ae42a_59689bd1",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-07-27T14:56:13Z",
+      "side": 1,
+      "message": "Will this always be a symlink? If so, can we call out that it\u0027s a symlink here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 19,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "332f7773d11c8b58cf34f63ae17377daffb4b3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
