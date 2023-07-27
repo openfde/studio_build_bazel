@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b14360c_9ed877f3",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-07-27T17:00:24Z",
+      "side": 1,
+      "message": "I thought that the cc_library_shared targets had to depend on a cc_library_static, since that\u0027s how the dep graph in the example app is laid out. I\u0027ll try simplifying here.",
+      "parentUuid": "510e01f3_95ba0767",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "967e735a_d7801128",
         "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
         "patchSetId": 5
