@@ -232,6 +232,7 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     test_runfiles = []
 
     out = ctx.actions.declare_file(test_basename, sibling = test_config)
+    print("AAAAAAAAAA: ", out.path)
 
     # Symlink the test executable to the test cases directory
     ctx.actions.symlink(output = out, target_file = test_executable)
