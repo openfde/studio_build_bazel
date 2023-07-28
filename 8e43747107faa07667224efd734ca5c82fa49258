@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000049809508",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2675981?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "e571f847_4bf50917",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/aar_import_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "        \"@rules_android//toolchains/android:toolchain_type\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3b9b0428_082b7338",
+        "filename": "rules/android/aar_import_aosp_internal/rule.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-07-28T02:28:39Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/aar_import_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
+      "revId": "8e43747107faa07667224efd734ca5c82fa49258",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
