@@ -391,6 +391,30 @@
       },
       "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef963d44_e7f866ae",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-31T21:56:15Z",
+      "side": 1,
+      "message": "For our purposes, having stubs or not is not relevant, only whether it is a stubs library -- e.g. `CcStubInfo` should be the relevant information, not `has_cc_stubs(foo)`",
+      "parentUuid": "f4d34a1c_89db957e",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
