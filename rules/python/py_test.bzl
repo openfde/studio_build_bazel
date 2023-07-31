@@ -16,10 +16,10 @@ load("@rules_python//python:defs.bzl", "py_binary")
 load("//build/bazel/rules/tradefed:tradefed.bzl", "TEST_DEP_SUFFIX", "tradefed_test_suite")
 
 def py_test(
+        main,
         name = "",
         deps = [],
         srcs = [],
-        main = None,
         tags = [],
         test_config = None,
         template_configs = [],
