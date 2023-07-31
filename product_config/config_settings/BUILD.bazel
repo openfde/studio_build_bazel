@@ -1,0 +1,115 @@
+load("@bazel_skylib//lib:selects.bzl", "selects")
+load("@soong_injection//product_config:product_variable_constants.bzl", "product_var_constant_info")
+load(":settings.bzl", "soong_config_variables")
+
+package(default_visibility = ["//visibility:public"])
+
+# Unlike product config variables below, these are dynamically generated from
+# Soong, since the list of config variables are dynamically defined in
+# Android.bp files and not hardcoded into Soong.
+soong_config_variables()
+
+# Generate one constraint_value for each product_variable
+# The constraint_value for <var> can be within a select() to specify an
+# attribute value for the same conditions product_variable.<var>, for most
+# cases, that is when the value of <var> is true. For example,
+#
+# product_variables: {
+#     debuggable: {
+#         cflags: ["debug_flag1", "debug_flag2"],
+#     },
+# }
+#
+# translates into:
+#
+# cflags = select({
+#   "//build/bazel/product_variables:debuggable": ["debug_flag1", "debug_flag2"],
+#   "//conditions:default": [],
+# }),
+[
+    config_setting(
+        name = product_variable,
+        flag_values = {
+            "//build/bazel/product_config:" + product_variable: "True",
+        },
+    )
+    for product_variable, info in product_var_constant_info.items()
+    if info.selectable and info.variableType in [
+        "bool",
+        "noneable_bool",
+    ]
+]
+
+[
+    (
+        config_setting(
+            name = product_variable + "_inverse",
+            flag_values = {
+                "//build/bazel/product_config:" + product_variable: "",
+            },
+        ),
+        alias(
+            name = product_variable,
+            actual = select({
+                product_variable + "_inverse": "//build/bazel/utils:always_off_config_setting",
+                "//conditions:default": "//build/bazel/utils:always_on_config_setting",
+            }),
+        ),
+    )
+    for product_variable, info in product_var_constant_info.items()
+    if info.selectable and info.variableType in [
+        "noneable_string",
+        "noneable_int",
+    ]
+]
+
+_arch_variant_to_constraints = {
+    "arm": "//build/bazel/platforms/arch:arm",
+    "arm64": "//build/bazel/platforms/arch:arm64",
+    "x86": "//build/bazel/platforms/arch:x86",
+    "x86_64": "//build/bazel/platforms/arch:x86_64",
+    "riscv64": "//build/bazel/platforms/arch:riscv64",
+    "android": "//build/bazel/platforms/os:android",
+    "darwin": "//build/bazel/platforms/os:darwin",
+    "linux": "//build/bazel/platforms/os:linux",
+    "linux_bionic": "//build/bazel/platforms/os:linux_bionic",
+    "linux_glibc": "//build/bazel/platforms/os:linux_glibc",
+    "linux_musl": "//build/bazel/platforms/os:linux_musl",
+    "windows": "//build/bazel/platforms/os:windows",
+}
+
+# Caution: do not use these arch-variant product variables directly.
+# If you have a complex combination of product variable and architecture/os/etc,
+# prefer instead to craft an appropriate configuration in your BUILD file.
+# See: https://docs.bazel.build/versions/master/configurable-attributes.html
+# Within bp2build, :safestack-android should be used when an attribute value is
+# conditional on both safestack:true and the os is android.
+#
+# e.g.
+# target: {
+#     android: {
+#         product_variables: {
+#             safestack: {
+#                 cflags: ["-Dsafestack-android"],
+#             },
+#         },
+#     },
+# },
+#
+# would translate to:
+#
+# cflags = select({
+#     "//build/bazel/product_variables:safestack-android": ["-Dsafestack-android"],
+#     "//conditions:default": [],
+# }),
+[
+    [selects.config_setting_group(
+        name = product_variable + "-" + arch,
+        match_all = [
+            ":" + product_variable,
+            archConstraint,
+        ],
+    ) for arch, archConstraint in _arch_variant_to_constraints.items()]
+    for product_variable, info in product_var_constant_info.items()
+    if info.selectable and info.archVariant
+]
