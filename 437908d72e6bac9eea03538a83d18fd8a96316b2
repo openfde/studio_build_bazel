@@ -22,6 +22,30 @@
       },
       "revId": "437908d72e6bac9eea03538a83d18fd8a96316b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98befaaa_3bf269ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-07-31T15:20:54Z",
+      "side": 1,
+      "message": "the first line is short to comply with cl description guidelines that the first line is ~60 chars. the full word would go over the limit and be omitted in many systems.",
+      "parentUuid": "a872fe31_bf7ede69",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "437908d72e6bac9eea03538a83d18fd8a96316b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
