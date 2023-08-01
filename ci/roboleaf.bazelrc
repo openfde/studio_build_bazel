@@ -1,0 +1,10 @@
+# Config for running roboleaf test in CI using AnTS Watcher
+test:roboleaf_ci --google_default_credentials=true
+test:roboleaf_ci --noremote_upload_local_results --remote_cache=grpcs://remotebuildexecution.googleapis.com
+test:roboleaf_ci --remote_instance_name=projects/android-build-farm/instances/default_instance
+test:roboleaf_ci --bes_backend=buildeventservice-pa.googleapis.com
+test:roboleaf_ci --project_id=android-build-farm
+test:roboleaf_ci --bes_keywords=android-test-storage
+test:roboleaf_ci --build_metadata=ab_target=unit_tests_x86_64-trunk_staging
+test:roboleaf_ci --build_metadata=ab_branch=git_main
+test:roboleaf_ci --bes_results_url=http://ab/tests/bazel/
