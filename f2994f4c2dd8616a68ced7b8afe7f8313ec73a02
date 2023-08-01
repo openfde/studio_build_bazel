@@ -34,6 +34,24 @@
       "parentUuid": "f858706d_c930ff82",
       "revId": "f2994f4c2dd8616a68ced7b8afe7f8313ec73a02",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60f73f4_6ec54459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-08-01T23:03:24Z",
+      "side": 1,
+      "message": "As discussed offline, I switched back to original implementation.",
+      "parentUuid": "654f8ecb_1934a8cd",
+      "revId": "f2994f4c2dd8616a68ced7b8afe7f8313ec73a02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
