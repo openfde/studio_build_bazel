@@ -415,6 +415,30 @@
       },
       "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "824628cf_a526227b",
+        "filename": "rules/android/android_binary_aosp_internal/test/utils.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-08-01T19:58:54Z",
+      "side": 1,
+      "message": "This makes sense. Fixed in parent commit.",
+      "parentUuid": "ef963d44_e7f866ae",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "8c6da095d587a74a3292b532a95256bcdea08455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f27252_0a7cd99a",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-08-01T19:58:54Z",
+      "side": 1,
+      "message": "Cool, I didn\u0027t know about the manual tag behavior. Getting rid of all the fake files makes the code a _lot_ smaller and clearer.",
+      "parentUuid": "62d4c1e6_b9dd63d8",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "17fdd9b6c471cb1bc254565fd3b5435642ef0b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7010a0e_d835748d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7290d0b7_1993457f",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-08-01T19:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7010a0e_d835748d",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "17fdd9b6c471cb1bc254565fd3b5435642ef0b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9d18555_44ddc320",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-31T21:56:15Z",
       "side": 1,
       "message": "this is less clear than specifying the necessary parameters for `_make_fake_cc_stub_library_shared`\n\nfor the ones that we\u0027re not actually varying/relevant, let\u0027s put the hardcoded defaults directly until it becomes necessary.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 33
+      },
+      "revId": "17fdd9b6c471cb1bc254565fd3b5435642ef0b5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31a34ac1_ebf33924",
+        "filename": "rules/android/android_binary_aosp_internal/test/test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 2004575
+      },
+      "writtenOn": "2023-08-01T19:58:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9d18555_44ddc320",
       "range": {
         "startLine": 117,
         "startChar": 0,
