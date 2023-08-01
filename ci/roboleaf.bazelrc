@@ -1,0 +1,4 @@
+# Config for running roboleaf tests using AnTS Watcher
+test:roboleaf_ants --google_default_credentials=true
+test:roboleaf_ants --noremote_upload_local_results --remote_cache=grpcs://remotebuildexecution.googleapis.com
+test:roboleaf_ants --bes_backend=buildeventservice-pa.googleapis.com

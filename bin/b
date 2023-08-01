@@ -28,6 +28,12 @@ mkdir -p $PROFILE_OUT
 # Look for the --run-soong-tests flag and skip passing --skip-soong-tests to Soong if present
 bazel_args=""
 skip_tests="--skip-soong-tests"
+
+# Add the roboleaf bazelrc file if it is defined
+if [ -n "${ROBOLEAF_BAZELRC}" ] ; then
+  bazel_args+="--bazelrc=${ROBOLEAF_BAZELRC} "
+fi
+
 for i in $@; do
     if [[ $i != "--run-soong-tests" ]]; then
         bazel_args+="$i "
