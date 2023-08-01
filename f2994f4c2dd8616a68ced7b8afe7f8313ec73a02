@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f858706d_c930ff82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-01T00:37:18Z",
+      "side": 1,
+      "message": "Can we fix this in the Soong py_test bp2build converter instead? And enforce that `main` is a required argument into the py_test macro.",
+      "revId": "f2994f4c2dd8616a68ced7b8afe7f8313ec73a02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
