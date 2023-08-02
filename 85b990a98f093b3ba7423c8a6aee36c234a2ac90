@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ad07a8_203f6af1",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-02T22:40:26Z",
+      "side": 1,
+      "message": "This function will [`fail`](https://github.com/bazelbuild/bazel-skylib/blob/main/docs/paths_doc.md#pathsrelativize) if the path is not relative to `ctx.bin_dir.path`.\n\nIs that guaranteed here?",
+      "range": {
+        "startLine": 48,
+        "startChar": 61,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "85b990a98f093b3ba7423c8a6aee36c234a2ac90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
