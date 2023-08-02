@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d95032_a585b675",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-02T04:50:57Z",
+      "side": 1,
+      "message": "nit: call this file atest_integration_test.sh?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b456777e_b4f34a4e",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-02T04:50:57Z",
+      "side": 1,
+      "message": "A script to test the end-to-end flow of atest --roboleaf-mode on the Android CI",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 80
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22832c5_0fe6e70e",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-02T04:50:57Z",
+      "side": 1,
+      "message": "should we pin this to a specific TARGET_PRODUCT and TARGET_BUILD_VARIANT default?",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430f565b_d1a688e5",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-02T04:50:57Z",
+      "side": 1,
+      "message": "IIUC this flag is no-op in roboleaf-mode now. You probably want --bazel-arg\u003d--config\u003ddeviceless_tests, defined here: https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/common.bazelrc;l\u003d150;drc\u003dcf644eb6e6e6b3ae10151d2dedde708e0c36cfc5",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ff6fe7_b7753ac2",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-02T04:50:57Z",
+      "side": 1,
+      "message": "Should we store these into a config in common.bazelrc as linked above?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
