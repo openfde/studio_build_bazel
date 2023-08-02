@@ -46,6 +46,30 @@
       },
       "revId": "85b990a98f093b3ba7423c8a6aee36c234a2ac90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6216e75e_4201b247",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-02T22:47:56Z",
+      "side": 1,
+      "message": "We are also checking that `is_source` is false. This restricts it to generated protos, which I think is always under `bin_dir`",
+      "parentUuid": "da7ac883_53a8a18b",
+      "range": {
+        "startLine": 48,
+        "startChar": 61,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "85b990a98f093b3ba7423c8a6aee36c234a2ac90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
