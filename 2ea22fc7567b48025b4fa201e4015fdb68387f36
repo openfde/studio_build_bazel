@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29facf36_68a0fdcf",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-02T21:14:51Z",
+      "side": 1,
+      "message": "is there no built-in escape option?",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062f5096_44b82cdc",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-02T21:14:51Z",
+      "side": 1,
+      "message": "nit: buffer is fairly nondescriptive here. \"module_body\"?",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca64b6d_a152214d",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-02T21:14:51Z",
+      "side": 1,
+      "message": "ibid",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b399a6d_fa988829",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-02T21:14:51Z",
+      "side": 1,
+      "message": "why leave these?",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
