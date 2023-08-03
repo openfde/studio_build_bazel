@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082c9336_63e6bd0c",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T16:23:50Z",
+      "side": 1,
+      "message": "these are no longer constraints, right?",
+      "range": {
+        "startLine": 189,
+        "startChar": 12,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "639e5218_d4bfdb04",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T16:23:50Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191f792d_3749af5f",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T16:23:50Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c500349_905a5e3d",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T16:23:50Z",
+      "side": 1,
+      "message": "Can you document why the _inverse config_setting is necessary here?",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 100
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb947d11_362117f6",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T16:23:50Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 102,
+        "startChar": 21,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
