@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a36ac43c_b4e1c546",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-03T17:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "082c9336_63e6bd0c",
+      "range": {
+        "startLine": 189,
+        "startChar": 12,
+        "endLine": 189,
+        "endChar": 26
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "639e5218_d4bfdb04",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-03T16:23:50Z",
       "side": 1,
       "message": "update?",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a460da_86bf14ff",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-03T17:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639e5218_d4bfdb04",
       "range": {
         "startLine": 27,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce97de4a_15d357f0",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-03T17:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191f792d_3749af5f",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c500349_905a5e3d",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa6c525_6fdc50f1",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-03T17:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c500349_905a5e3d",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 100
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb947d11_362117f6",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-03T16:23:50Z",
       "side": 1,
       "message": "update?",
+      "range": {
+        "startLine": 102,
+        "startChar": 21,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "d5867fb10d88a17ea3f3521cbc4aa7fcd5a31adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb5c700_2dc0d64d",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-03T17:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb947d11_362117f6",
       "range": {
         "startLine": 102,
         "startChar": 21,
