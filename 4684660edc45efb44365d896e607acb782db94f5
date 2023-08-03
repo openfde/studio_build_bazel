@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b138d7_ec6aa917",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-03T17:59:15Z",
+      "side": 1,
+      "message": "Do we normalize the properties before doing the graph walk?\n\ne.g. `required` nested under target\n```\ncc_library {\n  name: \"foo\",\n  target: {\n     linux: {\n        required: [\"bar\"],\n     },\n  },\n}\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "4684660edc45efb44365d896e607acb782db94f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
