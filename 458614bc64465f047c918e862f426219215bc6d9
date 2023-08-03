@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "299782d8_bcb489f2",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-08-03T19:01:20Z",
+      "side": 1,
+      "message": "Why not exporting them into LD_LIBRARY_PATH instead of copying each file?",
+      "range": {
+        "startLine": 259,
+        "startChar": 12,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "478df6b5_13dfe602",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 9
