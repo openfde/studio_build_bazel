@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90d9afd7_182ea80d",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-03T05:49:22Z",
+      "side": 1,
+      "message": "Yes, but wouldn\u0027t it be useful to set a reasonable default so one can run this script without running lunch?",
+      "parentUuid": "4436fe7b_339f9be4",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "430f565b_d1a688e5",
         "filename": "ci/deviceless_roboleaf_ci.sh",
         "patchSetId": 1
