@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fd0fd01_da9dd039",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-08-03T22:21:41Z",
+      "side": 1,
+      "message": "Who hardcoded the rpath to find shared libs under lib/lib64?",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "299782d8_bcb489f2",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 9
