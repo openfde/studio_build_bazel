@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb6ea1b5_9ef873b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-08-03T13:22:16Z",
+      "side": 1,
+      "message": "nit: the bug syntax in gerrit is:\n\nBug: #",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "313e8b06f85c07bcc78cd159388116fb27d38dca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf75b469_46777928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-08-03T13:22:16Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "313e8b06f85c07bcc78cd159388116fb27d38dca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
