@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f875c8_47a64d22",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-03T00:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d95032_a585b675",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b456777e_b4f34a4e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-02T04:50:57Z",
       "side": 1,
       "message": "A script to test the end-to-end flow of atest --roboleaf-mode on the Android CI",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 80
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413b3c17_0d877e10",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-03T00:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b456777e_b4f34a4e",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -113,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4436fe7b_339f9be4",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-03T00:26:59Z",
+      "side": 1,
+      "message": "Well the idea is that gets defined at the build target level, which is typically how they\u0027re configured.",
+      "parentUuid": "f22832c5_0fe6e70e",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "430f565b_d1a688e5",
         "filename": "ci/deviceless_roboleaf_ci.sh",
         "patchSetId": 1
@@ -124,6 +196,30 @@
       "writtenOn": "2023-08-02T04:50:57Z",
       "side": 1,
       "message": "IIUC this flag is no-op in roboleaf-mode now. You probably want --bazel-arg\u003d--config\u003ddeviceless_tests, defined here: https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/common.bazelrc;l\u003d150;drc\u003dcf644eb6e6e6b3ae10151d2dedde708e0c36cfc5",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e7da54_d98e7970",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-03T00:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430f565b_d1a688e5",
       "range": {
         "startLine": 65,
         "startChar": 0,
@@ -147,6 +243,30 @@
       "writtenOn": "2023-08-02T04:50:57Z",
       "side": 1,
       "message": "Should we store these into a config in common.bazelrc as linked above?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 56
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aeba142_799b7bb3",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-03T00:26:59Z",
+      "side": 1,
+      "message": "Added to an external rc file in a different CL.",
+      "parentUuid": "07ff6fe7_b7753ac2",
       "range": {
         "startLine": 67,
         "startChar": 0,
