@@ -16,6 +16,24 @@
       "message": "is the presubmit failure going to be fixed by your other cl?",
       "revId": "90166962be62e524d3bfad3ef860aebfeee04653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5727128f_f8834b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-03T18:01:33Z",
+      "side": 1,
+      "message": "Yes, sorry for the noise. I have created a Gerritt topic to combine these two CLs.",
+      "parentUuid": "74f96b73_1015c165",
+      "revId": "90166962be62e524d3bfad3ef860aebfeee04653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
