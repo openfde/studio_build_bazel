@@ -109,6 +109,13 @@ BANCHAN_ENV = {
     "TARGET_BUILD_APPS": "all",
 }
 
+_REQUIRED_PROPERTIES = [
+    "Required",
+    "Host_required",
+    "Target_required",
+]
+
+
 
 def _build_with_soong(target, target_product):
   env = BANCHAN_ENV if target_product.banchan_mode else LUNCH_ENV
@@ -270,14 +277,23 @@ def visit_json_module_graph_post_order(
     module = module_graph_map[module_key]
     created_by = module["CreatedBy"]
 
+    extra_deps = []
     if created_by:
-      for key in name_to_keys[created_by]:
+      extra_deps.append(created_by)
+
+    set_properties = get_properties(module)
+    for prop in _REQUIRED_PROPERTIES:
+      modules = set_properties.get(prop, [])
+      extra_deps.extend(modules)
+
+    for m in extra_deps:
+      for key in name_to_keys.get(m, []):
         if key in ignored:
           continue
         # treat created by as a dep so it appears as a blocker, otherwise the
         # module will be disconnected from the traversal graph despite having a
         # direct relationship to a module and must addressed in the migration
-        deps.add(created_by)
+        deps.add(m)
         json_module_graph_post_traversal(key)
 
     # collect all variants and dependencies from those variants
@@ -290,6 +306,7 @@ def visit_json_module_graph_post_order(
       all_variants[k] = m
       all_deps.extend(m["Deps"])
 
+
     deps_visited = set()
     for dep in all_deps:
       dep_name = dep["Name"]
@@ -300,6 +317,8 @@ def visit_json_module_graph_post_order(
         continue
       deps_visited.add(dep_key)
 
+      if type(module) == type(''):
+        print(('can we ignore?', type(module), module))
       if ignore_json_dep(dep, module["Name"], ignored, ignore_java_auto_deps):
         continue
 
