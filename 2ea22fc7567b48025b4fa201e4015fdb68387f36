@@ -187,6 +187,24 @@
       "parentUuid": "c4999234_a0414522",
       "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642ee666_d6aeffad",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T15:54:41Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "55a6f8b0_023bb7d1",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
