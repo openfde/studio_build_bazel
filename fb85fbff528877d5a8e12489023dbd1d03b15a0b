@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d5f3c0_43bd4ebb",
+        "filename": "rules/apex/apex_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1388,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-04T01:29:45Z",
+      "side": 0,
+      "message": "I think this was a bug before, CertificateOverrides should reference modules, and not fall back to the default certificate dir.",
+      "revId": "fb85fbff528877d5a8e12489023dbd1d03b15a0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
