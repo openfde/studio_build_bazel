@@ -97,7 +97,7 @@ def _objcopy_noaddrsig(ctx, noaddrsig_output, linking_output, cc_toolchain):
     return output_file
 
 def _cc_object_impl(ctx):
-    cc_toolchain = ctx.toolchains["//prebuilts/clang/host/linux-x86:nocrt_toolchain"].cc
+    cc_toolchain = ctx.toolchains["//build/bazel/toolchains/clang/host/linux-x86:nocrt_toolchain"].cc
 
     extra_features = []
 
@@ -257,7 +257,7 @@ _cc_object = rule(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
         ),
     },
-    toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
+    toolchains = ["//build/bazel/toolchains/clang/host/linux-x86:nocrt_toolchain"],
     fragments = ["cpp"],
 )
 

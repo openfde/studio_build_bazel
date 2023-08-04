@@ -31,5 +31,5 @@ cc_prebuilt_object = rule(
         ),
         _platform_utils = attr.label(default = Label("//build/bazel/platforms:platform_utils")),
     ),
-    toolchains = ["//prebuilts/clang/host/linux-x86:nocrt_toolchain"],
+    toolchains = ["//build/bazel/toolchains/clang/host/linux-x86:nocrt_toolchain"],
 )

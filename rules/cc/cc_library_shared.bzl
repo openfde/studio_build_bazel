@@ -495,7 +495,7 @@ _cc_library_shared_proxy = rule(
             cfg = "exec",
             executable = True,
             allow_single_file = True,
-            default = "//prebuilts/clang/host/linux-x86:llvm-readelf",
+            default = "//build/bazel/toolchains/clang/host/linux-x86:llvm-readelf",
         ),
         "linkopts": attr.string_list(default = []),  # Used for validation
         "_android_constraint": attr.label(

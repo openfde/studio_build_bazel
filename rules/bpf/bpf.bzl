@@ -142,7 +142,7 @@ bpf = rule(
         "_strip": attr.label(
             cfg = "exec",
             executable = True,
-            default = "//prebuilts/clang/host/linux-x86:llvm-strip",
+            default = "//build/bazel/toolchains/clang/host/linux-x86:llvm-strip",
             allow_files = True,
         ),
     },

@@ -249,7 +249,7 @@ _cc_stub_library_shared = rule(
             cfg = "exec",
             executable = True,
             allow_single_file = True,
-            default = "//prebuilts/clang/host/linux-x86:llvm-readelf",
+            default = "//build/bazel/toolchains/clang/host/linux-x86:llvm-readelf",
         ),
     },
     provides = [

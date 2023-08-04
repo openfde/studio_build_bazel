@@ -5,8 +5,8 @@ sh_test(
     name = "verify_bionic_outputs",
     srcs = ["verify_bionic_outputs.sh"],
     args = [
-        "$(location //prebuilts/clang/host/linux-x86:llvm-nm)",
-        "$(location //prebuilts/clang/host/linux-x86:llvm-readelf)",
+        "$(location //build/bazel/toolchains/clang/host/linux-x86:llvm-nm)",
+        "$(location //build/bazel/toolchains/clang/host/linux-x86:llvm-readelf)",
     ],
     data = [
         "//bionic/libc",
@@ -15,8 +15,8 @@ sh_test(
         "//bionic/libdl:libdl_android_bp2build_cc_library_static",
         "//bionic/linker:ld-android",
         "//bionic/linker:ld-android_bp2build_cc_library_static",
-        "//prebuilts/clang/host/linux-x86:llvm-nm",
-        "//prebuilts/clang/host/linux-x86:llvm-readelf",
+        "//build/bazel/toolchains/clang/host/linux-x86:llvm-nm",
+        "//build/bazel/toolchains/clang/host/linux-x86:llvm-readelf",
     ],
     deps = ["@bazel_tools//tools/bash/runfiles"],
 )

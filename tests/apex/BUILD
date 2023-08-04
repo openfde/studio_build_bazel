@@ -80,7 +80,7 @@ genrule(
     cmd = " ".join([
         "$(location :apks_binary_arches)",
         "--deapexer-path $(location //system/apex/tools:deapexer)",
-        "--readelf-path $(location //prebuilts/clang/host/linux-x86:llvm-readelf)",
+        "--readelf-path $(location //build/bazel/toolchains/clang/host/linux-x86:llvm-readelf)",
         "--debugfs-path $(location //external/e2fsprogs/debugfs)",
         "--fsckerofs-path $(location //external/erofs-utils:fsck.erofs)",
         "$<",
@@ -91,7 +91,7 @@ genrule(
         ":apks_binary_arches",
         "//external/e2fsprogs/debugfs",
         "//external/erofs-utils:fsck.erofs",
-        "//prebuilts/clang/host/linux-x86:llvm-readelf",
+        "//build/bazel/toolchains/clang/host/linux-x86:llvm-readelf",
         "//system/apex/tools:deapexer",
     ],
 )

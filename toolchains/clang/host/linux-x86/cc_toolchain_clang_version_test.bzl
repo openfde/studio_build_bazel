@@ -199,12 +199,12 @@ def _test_clang_version_filegroups(
 
     clang_version_filegroup_test(
         name = libclang_rt_builtins_test_name,
-        target_under_test = "//prebuilts/clang/host/linux-x86:libclang_rt_builtins_%s_%s" % (os, arch),
+        target_under_test = "//build/bazel/toolchains/clang/host/linux-x86:libclang_rt_builtins_%s_%s" % (os, arch),
         expected_files = [expected_libclang_rt_builtins_path],
     )
     clang_version_filegroup_test(
         name = libclang_rt_ubsan_minimal_test_name,
-        target_under_test = "//prebuilts/clang/host/linux-x86:libclang_rt_ubsan_minimal_%s_%s" % (os, arch),
+        target_under_test = "//build/bazel/toolchains/clang/host/linux-x86:libclang_rt_ubsan_minimal_%s_%s" % (os, arch),
         expected_files = [expected_libclang_rt_ubsan_minimal_path],
     )
 

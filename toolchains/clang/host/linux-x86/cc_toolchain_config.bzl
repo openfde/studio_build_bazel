@@ -691,6 +691,6 @@ def cc_register_toolchains():
     ]
 
     native.register_toolchains(*[
-        "//prebuilts/clang/host/linux-x86:" + tc
+        "//build/bazel/toolchains/clang/host/linux-x86:" + tc
         for tc in host_toolchains + target_toolchains
     ])
