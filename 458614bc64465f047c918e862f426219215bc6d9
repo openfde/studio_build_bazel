@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f2be2a_427dcb55",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-04T08:35:30Z",
+      "side": 1,
+      "message": "Can we add a comment here to explain how/where we set rpath, which is why we\u0027re collecting the dynlibs for loading here?\n\nLinking to the Soong rpath implementation is also useful: https://cs.android.com/android/platform/superproject/main/+/main:build/soong/cc/linker.go;l\u003d584-621;drc\u003d391a25d7fa3d4dd316b8263b0fd190aa5f33e4e8\n\nIt would be useful to check how device cc_tests run on 32 bit devices. I suspect that the test libraries are cross-compiled into `lib`.",
+      "parentUuid": "741a59ed_9522edcc",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "299782d8_bcb489f2",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 9
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "we want to avoid symlinks as much as possible so that we can package everything and run the test hermetically, those libs are all multi-layer symlinks.",
       "parentUuid": "42835bf2_f58d6a0c",
+      "range": {
+        "startLine": 259,
+        "startChar": 12,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4fb452_eddcb7e0",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-04T08:35:30Z",
+      "side": 1,
+      "message": "IMO using `cp` to neatly arrange the file layout for rpath lookup is slightly better than LD_LIBRARY_PATH, because this approach can be reused for other data and runtime deps in the future. \n\nWe also need to copy the executable with the correct basename anyway, so why not copy the libs together?",
+      "parentUuid": "4c0f433b_2b231a06",
       "range": {
         "startLine": 259,
         "startChar": 12,
