@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "024d929f_d8b85545",
+        "filename": "scripts/incremental_build/plot_metrics.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T18:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4e77de_f34f1d38",
+      "revId": "d9be2fcb88f3e80157a20f0858a5b02615731a1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1478ea88_24179add",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-04T15:50:16Z",
       "side": 1,
       "message": "why not exit here?",
+      "revId": "d9be2fcb88f3e80157a20f0858a5b02615731a1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5aa16e_8927279c",
+        "filename": "scripts/incremental_build/plot_metrics.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T18:58:01Z",
+      "side": 1,
+      "message": "added comment to clarify",
+      "parentUuid": "1478ea88_24179add",
       "revId": "d9be2fcb88f3e80157a20f0858a5b02615731a1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
