@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f05d7b3_c9abeec5",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-04T15:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35001de5_8a33023a",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062f5096_44b82cdc",
@@ -149,6 +167,24 @@
       "side": 1,
       "message": "cloning of test modules frequently gave errors so without looking further into what the issues were I am simply making them ineligible for cloning",
       "parentUuid": "1b399a6d_fa988829",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a6f8b0_023bb7d1",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-04T15:22:20Z",
+      "side": 1,
+      "message": "I mean, why leave in the commented lines? Please remove",
+      "parentUuid": "c4999234_a0414522",
       "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
