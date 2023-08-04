@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35001de5_8a33023a",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T14:34:18Z",
+      "side": 1,
+      "message": "`$` happens to be the default delimiter used by `string.Template` to introduce a placeholder. We can override the delimiter character (see `delimiter` attribute) but any such character will need to be escaped anyways, lest we assume that it never occurs in Android.bp text. We can even use a regex-base approach instead (see `pattern` attribute), but I don\u0027t think that makes it any more readable.",
+      "parentUuid": "29facf36_68a0fdcf",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "062f5096_44b82cdc",
         "filename": "scripts/incremental_build/clone.py",
         "patchSetId": 39
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-02T21:14:51Z",
       "side": 1,
       "message": "nit: buffer is fairly nondescriptive here. \"module_body\"?",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162445a5_d32553cd",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T14:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "062f5096_44b82cdc",
       "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b63e986_138c4762",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T14:34:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca64b6d_a152214d",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 23
+      },
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b399a6d_fa988829",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-08-02T21:14:51Z",
       "side": 1,
       "message": "why leave these?",
+      "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4999234_a0414522",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 39
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-04T14:34:18Z",
+      "side": 1,
+      "message": "cloning of test modules frequently gave errors so without looking further into what the issues were I am simply making them ineligible for cloning",
+      "parentUuid": "1b399a6d_fa988829",
       "revId": "2ea22fc7567b48025b4fa201e4015fdb68387f36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
