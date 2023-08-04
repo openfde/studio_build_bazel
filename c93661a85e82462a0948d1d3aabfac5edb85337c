@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ef1157_84a1362b",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-04T22:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17af8d3e_52d4c710",
+      "range": {
+        "startLine": 176,
+        "startChar": 68,
+        "endLine": 176,
+        "endChar": 84
+      },
+      "revId": "c93661a85e82462a0948d1d3aabfac5edb85337c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ce510e_323def1d",
