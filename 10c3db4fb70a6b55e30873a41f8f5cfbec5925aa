@@ -1,0 +1,111 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000050384863",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2696169?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "95743f5d_a321e76e",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 130,
+                "startChar": 0,
+                "endLine": 131,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 301,
+                "startChar": 0,
+                "endLine": 302,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 337,
+                "startChar": 0,
+                "endLine": 338,
+                "endChar": 0
+              },
+              "replacement": "    rtti_feature \u003d feature(\n"
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 467,
+                "startChar": 0,
+                "endLine": 467,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "cc_toolchain_config.bzl",
+              "range": {
+                "startLine": 504,
+                "startChar": 0,
+                "endLine": 510,
+                "endChar": 0
+              },
+              "replacement": "               _rpath_features() + _rtti_features() + \\\n               [\n                   linker_target_flag_feature,\n                   linker_flag_feature,\n                   toolchain_include_directories_feature,\n               ]\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "daa825dd_893e454c",
+        "filename": "cc_toolchain_config.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-05T00:58:24Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier cc_toolchain_config.bzl` to format the file, or apply the suggested fix.",
+      "revId": "10c3db4fb70a6b55e30873a41f8f5cfbec5925aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
