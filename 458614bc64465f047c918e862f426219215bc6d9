@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fff76b5_279e71c1",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-08-07T23:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1abb0f64_f01642ed",
+      "range": {
+        "startLine": 141,
+        "startChar": 20,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd0fd01_da9dd039",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Can we add a comment here to explain how/where we set rpath, which is why we\u0027re collecting the dynlibs for loading here?\n\nLinking to the Soong rpath implementation is also useful: https://cs.android.com/android/platform/superproject/main/+/main:build/soong/cc/linker.go;l\u003d584-621;drc\u003d391a25d7fa3d4dd316b8263b0fd190aa5f33e4e8\n\nIt would be useful to check how device cc_tests run on 32 bit devices. I suspect that the test libraries are cross-compiled into `lib`.",
       "parentUuid": "741a59ed_9522edcc",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 29
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbbd0b6_e4b08e47",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-08-07T23:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f2be2a_427dcb55",
       "range": {
         "startLine": 254,
         "startChar": 26,
@@ -214,6 +262,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79e8c75_7f993ca4",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-08-07T23:41:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bd4fb452_eddcb7e0",
+      "range": {
+        "startLine": 259,
+        "startChar": 12,
+        "endLine": 259,
+        "endChar": 41
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "478df6b5_13dfe602",
@@ -227,6 +299,30 @@
       "writtenOn": "2023-08-03T09:02:24Z",
       "side": 1,
       "message": "This seems like it will accidentally omit valid runfiles that just happened to be named with this suffix.",
+      "range": {
+        "startLine": 277,
+        "startChar": 8,
+        "endLine": 278,
+        "endChar": 20
+      },
+      "revId": "458614bc64465f047c918e862f426219215bc6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc8f4e7_80fcbd48",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-08-07T23:41:27Z",
+      "side": 1,
+      "message": "changed to only filter the executables",
+      "parentUuid": "478df6b5_13dfe602",
       "range": {
         "startLine": 277,
         "startChar": 8,
