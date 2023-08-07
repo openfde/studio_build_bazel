@@ -227,6 +227,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bce7967f_a478dbde",
+        "filename": "ci/deviceless_roboleaf_ci.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-07T15:40:41Z",
+      "side": 1,
+      "message": "There\u0027s also this approach: https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/ci/determinism_test.sh;l\u003d36-44",
+      "parentUuid": "90d9afd7_182ea80d",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "0ec9fe664bc717492e2206c8aa35f6819902b55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "430f565b_d1a688e5",
         "filename": "ci/deviceless_roboleaf_ci.sh",
         "patchSetId": 1
