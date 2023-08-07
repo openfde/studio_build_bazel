@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56664b64_2ff7f53c",
+        "filename": "ci/atest_integration_test.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-07T23:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ef43d7_e239e37a",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "8032448c49417e396c57480ecac2cfffaa941a9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d04a79_7547737d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-03T21:17:35Z",
       "side": 1,
       "message": "How does this work locally? Do developers have to explicitly pass this option? Why isn\u0027t this lower in the stack?\n\nWhy not follow the pattern of `Bazel mode` and check for an environment variable to determine which RC file to include?\n\nThen here you can just set the environment variable to share the same code path as Atest. Something like this:\n\n```\nATEST_BAZELRC\u003d\"${PWD}/vendor/google/tools/atest/atest.bazelrc\"\n${OUT_DIR}/host/linux-x86/bin/atest-dev \\\n  --roboleaf-mode\u003ddev \\\n  ...\n```\n\nAlternatively, you could have this as part of `b` but I\u0027m not sure if they have a mechanism to select the proper RC file based on internal vs external development.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "8032448c49417e396c57480ecac2cfffaa941a9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0adec5b_9827e77b",
+        "filename": "ci/atest_integration_test.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-07T23:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d04a79_7547737d",
       "range": {
         "startLine": 56,
         "startChar": 2,
