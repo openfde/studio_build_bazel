@@ -24,6 +24,7 @@ _string_variables = [
     "default_app_certificate",
     "device_max_page_size_supported",
     "device_name",
+    "device_page_size_agnostic",
     "device_product",
     "override_rs_driver",
     "platform_sdk_extension_version",
