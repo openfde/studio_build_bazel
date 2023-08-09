@@ -62,6 +62,13 @@ CRITICAL_PATH = "soong.log"
 SOONG_BUILD_PB = "soong_build_metrics.pb"
 SOONG_PB = "soong_metrics"
 
+def _to_human(pprof: Path, output_type: str):
+    output = pprof.with_suffix("." + output_type).name
+    subprocess.run(
+        f"go tool pprof -{output_type} -output {output} {pprof.name}",
+        shell=True,
+        cwd=pprof.parent
+    )
 
 def _archive_pprof(envvar: str, d:Path):
     if envvar not in os.environ:
@@ -76,6 +83,7 @@ def _archive_pprof(envvar: str, d:Path):
     for profile in os.listdir(str(pprof_prefix.parent)):
         if profile.startswith(f"{pprof_prefix.name}."):
             shutil.move(pprof_prefix.with_name(profile), d)
+            _to_human(d.joinpath(profile), 'pdf')
 
 
 def archive_run(d: Path, build_info: util.BuildInfo):
