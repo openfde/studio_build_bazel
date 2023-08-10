@@ -171,7 +171,6 @@ def _test_proto_code_gen():
 
 def _proto_strip_import_prefix_test_impl(ctx):
     env = analysistest.begin(ctx)
-    target_under_test = analysistest.target_under_test(env)
     actions = analysistest.target_actions(env)
     package_root = ctx.label.package
 
@@ -185,16 +184,6 @@ def _proto_strip_import_prefix_test_impl(ctx):
     stripped_file_input_full_path = paths.join(
         stripped_file_input_path,
         stripped_file_name,
-    )
-    unstripped_file_output_path = paths.join(
-        package_root,
-        target_under_test.label.name,
-        package_root,
-    )
-    stripped_file_output_path = paths.join(
-        unstripped_file_output_path,
-        VIRTUAL_IMPORT,
-        ctx.attr.stripped_proto_name,
     )
 
     asserts.true(
@@ -225,18 +214,14 @@ def _proto_strip_import_prefix_test_impl(ctx):
         env,
         expected = sets.make(
             [
-                paths.join(
-                    unstripped_file_output_path,
-                    paths.replace_extension(ctx.attr.unstripped_file_name, ext),
-                )
-                for ext in GEN_SUFFIX
-            ] +
-            [
-                paths.join(
-                    stripped_file_output_path,
-                    paths.replace_extension(stripped_file_name, ext),
-                )
-                for ext in GEN_SUFFIX
+                # unstripped, the default behavior
+                # bazel package is added to the path
+                "build/bazel/rules/cc/proto_strip_import_prefix_test_cc_proto_proto_gen/build/bazel/rules/cc/unstripped/unstripped.pb.cc",
+                "build/bazel/rules/cc/proto_strip_import_prefix_test_cc_proto_proto_gen/build/bazel/rules/cc/unstripped/unstripped.pb.h",
+                # stripped - src/stripped/stripped.proto --> stripped/stripped.pb.cc
+                # since strip_import_prefix is not nil, the bazel package is not added to the path
+                "build/bazel/rules/cc/proto_strip_import_prefix_test_cc_proto_proto_gen/stripped/stripped.pb.cc",
+                "build/bazel/rules/cc/proto_strip_import_prefix_test_cc_proto_proto_gen/stripped/stripped.pb.h",
             ],
         ),
         actual = sets.make([
