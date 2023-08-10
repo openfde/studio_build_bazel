@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9071508c_95f37c9e",
+        "filename": "ci/atest_integration_test.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-10T05:26:58Z",
+      "side": 1,
+      "message": "The directory is now called roboleaf_ci.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "5b0ce67b306e18a2ab8baebf73d7b9f77feb1466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
