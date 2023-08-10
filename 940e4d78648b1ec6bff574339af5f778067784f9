@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ffc2a8_68e6430b",
+        "filename": "scripts/incremental_build/perf_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-10T20:46:46Z",
+      "side": 1,
+      "message": "IMO this needs a verb in the name. \"save to human readable format\"?",
+      "revId": "940e4d78648b1ec6bff574339af5f778067784f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
