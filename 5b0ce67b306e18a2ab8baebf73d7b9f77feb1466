@@ -22,6 +22,30 @@
       },
       "revId": "5b0ce67b306e18a2ab8baebf73d7b9f77feb1466",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46fb5f4b_c8d8c371",
+        "filename": "ci/atest_integration_test.sh",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-10T16:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9071508c_95f37c9e",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "5b0ce67b306e18a2ab8baebf73d7b9f77feb1466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
