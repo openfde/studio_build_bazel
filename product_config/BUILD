@@ -9,13 +9,15 @@ package(default_visibility = ["//visibility:public"])
 product_variables_for_attributes(name = "product_variables_for_attributes")
 
 _string_list_variables = [
+    # keep-sorted start
     "build_version_tags",
     "cfi_exclude_paths",
     "cfi_include_paths",
     "device_abi",
+    "unbundled_build_apps",
     "manifest_package_name_overrides",
     "tidy_checks",
-    "unbundled_build_apps",
+    # keep-sorted end
 ]
 
 _string_variables = [
