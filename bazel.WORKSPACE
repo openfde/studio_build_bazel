@@ -227,4 +227,5 @@ new_local_repository(
 
 register_toolchains(
     "build/bazel/toolchains/rust:toolchain_x86_64_unknown-linux-gnu",
+    "build/bazel/toolchains/rust:final_rust_toolchain",
 )
