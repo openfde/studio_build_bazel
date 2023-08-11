@@ -1,0 +1,63 @@
+load("@env//:env.bzl", "env")
+load("@rules_rust//rust:defs.bzl", "rust_stdlib_filegroup")
+load("@rules_rust//rust:toolchain.bzl", "rust_toolchain")
+load("@soong_injection//rust_toolchain:constants.bzl", "constants")
+load(":defs.bzl", "toolchain_sysroot", "with_base_transition")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_version = env.get(
+    "RUST_PREBUILTS_VERSION",
+    constants.RUST_DEFAULT_VERSION,
+)
+
+package_path = "//prebuilts/rust/linux-x86/" + rust_version
+
+rust_toolchain(
+    name = "_base_rust_toolchain_impl",
+    binary_ext = "",
+    clippy_driver = package_path + ":bin/clippy-driver",
+    default_edition = "2018",
+    dylib_ext = ".so",
+    exec_triple = "x86_64-unknown-linux-gnu",
+    rust_doc = package_path + ":bin/rustdoc",
+    rust_std = package_path + ":prebuilt_stdlibs",
+    rustc = package_path + ":bin/rustc",
+    rustfmt = package_path + ":bin/rustfmt",
+    staticlib_ext = ".a",
+    stdlib_linkflags = [],
+    target_triple = "aarch64-linux-android",
+)
+
+toolchain(
+    name = "_base_rust_toolchain",
+    exec_compatible_with = ["//build/bazel/platforms/os:linux"],
+    # this is the only difference from rust_toolchain_for_host
+    target_compatible_with = ["//build/bazel/platforms/os:android"],
+    toolchain = ":_base_rust_toolchain_impl",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+)
+
+# Setting --extra_toolchains=:base_rust_toolchain to start building stdlibs from source
+with_base_transition(
+    name = "stdlibs",
+    srcs = [package_path + ":stdlib_sources"],
+    visibility = ["//visibility:public"],
+)
+
+rust_stdlib_filegroup(
+    name = "rust_stdlib_for_final",
+    srcs = [":sysroot_with_stdlibs"],
+    visibility = ["//visibility:public"],
+)
+
+# TODO: See whether this is actually needed given that
+# rust_toolchain already generates a sysroot with stdlibs and tools internally
+# https://github.com/bazelbuild/rules_rust/blob/ca750fa83d75a2408be93519e9c4d1a2b8b2a087/rust/toolchain.bzl#L495
+toolchain_sysroot(
+    name = "sysroot_with_stdlibs",
+    srcs = [":stdlibs"],
+    dirname = "sysroot_with_stdlibs",
+    target_triple = "aarch64-linux-android",
+    visibility = ["//visibility:public"],
+)
