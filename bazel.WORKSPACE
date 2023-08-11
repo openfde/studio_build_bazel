@@ -215,6 +215,25 @@ go_rules_dependencies()
 go_register_toolchains(experiments = [])
 
 local_repository(
+    name = "platforms",
+    path = "external/platforms",
+)
+
+local_repository(
     name = "rules_rust",
     path = "external/bazelbuild-rules_rust",
+)
+
+local_repository(
+    name = "rules_rust_tinyjson",
+    path = "external/rust/crates/tinyjson",
+)
+
+load("@rules_rust//rust:repositories.bzl", "rules_rust_dependencies")
+
+rules_rust_dependencies()
+
+register_toolchains(
+    "build/bazel/toolchains/rust:toolchain_for_x86_64_unknown-linux-gnu",
+    "build/bazel/toolchains/rust:final_rust_toolchain",
 )
