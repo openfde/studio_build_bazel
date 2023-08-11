@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb39ad43_be70c19e",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-11T18:02:27Z",
+      "side": 1,
+      "message": "I did some testing locally and I think we do need `ctx.label.name`. I think it is because we use `\u003cbin_dir\u003e/\u003cpackage\u003e/\u003clabel\u003e` as the directory for `--cpp_out`. This directory contains all the generated .cpp/.h files and therefore should be used in includes.\n\n`proto_source_root` was the actual redundancy in the new format, so I have removed it in the latest patchset.",
+      "parentUuid": "e531489e_286c9f44",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 61
+      },
+      "revId": "b6a856f4171a4e2eb659f67cf41daed4cf4c6dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e82c6260_a2664605",
