@@ -1,0 +1,92 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+load("@env//:env.bzl", "env")
+load("@rules_rust//rust:toolchain.bzl", "rust_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_version = env.get("RUST_PREBUILTS_VERSION", "1.71.0")
+
+package_path = "//prebuilts/rust/linux-x86/" + rust_version
+
+rust_toolchain(
+    name = "toolchain_x86_64_unknown-linux-gnu_impl",
+    binary_ext = "",
+    default_edition = "2018",
+    dylib_ext = ".so",
+    exec_triple = "x86_64-unknown-linux-gnu",
+    rust_doc = package_path + ":bin/rustdoc",
+    rust_std = package_path + ":prebuilt_stdlibs",
+    rustc = package_path + ":bin/rustc",
+    staticlib_ext = ".a",
+    stdlib_linkflags = [],
+    target_triple = "x86_64-unknown-linux-gnu",
+)
+
+toolchain(
+    name = "toolchain_x86_64_unknown-linux-gnu",
+    exec_compatible_with = ["//build/bazel/platforms/os:linux"],
+    target_compatible_with = ["//build/bazel/platforms/os:linux"],
+    toolchain = ":toolchain_x86_64_unknown-linux-gnu_impl",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+)
+
+rust_toolchain(
+    name = "final_rust_toolchain_impl",
+    binary_ext = "",
+    clippy_driver = package_path + ":bin/clippy-driver",
+    default_edition = "2018",
+    dylib_ext = ".so",
+    exec_triple = "x86_64-unknown-linux-gnu",
+    # We use the prebuilt compiler (aka rustc) for all toolchains.
+    # The system sysroot for the prebuilt compiler is prebuilts/rust/linux-x86/<rust_version>
+    # At runtime, rust rules set `-L <path-to-sysroot_with_stdlibs>/lib/rustlib/<target-triple>/lib`
+    # which is the directory of standard library built from source.
+    #
+    # As the result, rustc fails with this error:
+    #
+    # error[E0464]: multiple candidates for `rlib` dependency `std` found
+    #   |
+    #   = note: candidate #1: bazel-built <OUR_DIR>/bin/prebuilts/rust/linux-x86/1.69.0/lib/rustlib/src/rust/libstd-1674459207.rlib
+    #   = note: candidate #2: prebuilt /prebuilts/rust/linux-x86/1.69.0/lib/rustlib/aarch64-linux-android/lib/libstd-33356ea78c96f310.so
+    #
+    # <path-to-sysroot_with_stdlibs>/lib/rustlib/<target-triple>/lib/ is symlinked to
+    # the directory of candidate #1 above is discoverable by rustc via the `-L` flag
+    #
+    # Candidate #2 is discoverable by rustc by the system sysroot
+    #
+    # To fix the issue, we set --sysroot to /dev/null so that only stdlibs specified by `-L` flag is chosen
+    # which is essentially candidate #1
+    #
+    # --sysroot: https://doc.rust-lang.org/rustc/command-line-arguments.html#--sysroot-override-the-system-root
+    extra_rustc_flags = [
+        "--sysroot=/dev/null",
+    ],
+    rust_doc = package_path + ":bin/rustdoc",
+    rust_std = "//build/bazel/toolchains/rust/bootstrap:rust_stdlib_for_final",
+    rustc = package_path + ":bin/rustc",
+    rustc_lib = "//build/bazel/toolchains/rust/bootstrap:sysroot_with_stdlibs",
+    rustfmt = package_path + ":bin/rustfmt",
+    staticlib_ext = ".a",
+    stdlib_linkflags = [],
+    target_triple = "aarch64-linux-android",
+)
+
+toolchain(
+    name = "final_rust_toolchain",
+    exec_compatible_with = ["//build/bazel/platforms/os:linux"],
+    target_compatible_with = ["//build/bazel/platforms/os:android"],
+    toolchain = ":final_rust_toolchain_impl",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+)
