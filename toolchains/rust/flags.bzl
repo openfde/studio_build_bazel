@@ -32,4 +32,5 @@ _linux_host_rustc_flags = ["-Clink-args={}".format(" ".join(constants.LINUX_HOST
 flags = struct(
     global_rustc_flags = _global_rustc_flags,
     linux_host_rustc_flags = _linux_host_rustc_flags,
+    device_arm64_rustc_flags = constants.DEVICE_ARM64_RUSTC_FLAGS,
 )
