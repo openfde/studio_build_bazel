@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf57298d_04cf6b82",
+        "filename": "rules/apex/apex.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-11T07:02:31Z",
+      "side": 1,
+      "message": "`apex_owner_label` isn\u0027t quite right, because this describes the label of the generating module of this lib file.\n\nMaybe `generating_rule_owner`, and add a comment that the regular `.owner` doesn\u0027t work for non-rule file targets like prebuilts.",
+      "range": {
+        "startLine": 112,
+        "startChar": 29,
+        "endLine": 112,
+        "endChar": 45
+      },
+      "revId": "bd15cfd660ac97f55bae4a45221dfd12a1885310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
