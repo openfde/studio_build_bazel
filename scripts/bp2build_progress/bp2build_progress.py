@@ -510,6 +510,8 @@ def adjacency_list_from_json(
   def collect_dependencies(module, deps_names):
     module_info = None
     name = module["Name"]
+    props = dependency_analysis.get_properties(module)
+    converted = props.get('Bazel_module.Bp2build_available', False) or props.get('Bazel_module.Label', '') != ''
     name_to_info.setdefault(
         name,
         ModuleInfo(
@@ -521,6 +523,7 @@ def adjacency_list_from_json(
             ),
             dirname=os.path.dirname(module["Blueprint"]),
             num_deps=len(deps_names),
+            converted = converted,
         ),
     )
 
@@ -696,7 +699,7 @@ def add_created_by_to_converted(
     if module_name not in modules_by_name:
       return False
     module = modules_by_name[module_name]
-    if module.created_by and _update_converted(module.created_by):
+    if module.converted:
       converted_modules.add(module_name)
       return True
     return False
