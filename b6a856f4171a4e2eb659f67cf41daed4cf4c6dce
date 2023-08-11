@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b8ae6b_c03a22d5",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-08-11T12:41:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be in this CL, but curious: Does always adding proto_source_root rather than `ctx.label.name` result in the same functionality?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 61
+      },
+      "revId": "b6a856f4171a4e2eb659f67cf41daed4cf4c6dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82c6260_a2664605",
+        "filename": "rules/cc/cc_proto_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-08-11T12:41:47Z",
+      "side": 1,
+      "message": "Optional: my only nit about the filename change is it is so far from all of these name that it\u0027s hard to follow the cause/effect, if they were instead attrs that got passed to the test, it would be easier to understand them.",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "b6a856f4171a4e2eb659f67cf41daed4cf4c6dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc7889bc_3f22f6e2",
+        "filename": "rules/proto_file_utils.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-08-11T12:41:47Z",
+      "side": 1,
+      "message": "I seem to recall Cole ran into some issues with the short_path usage here when working on python protos -- may be able to re-evaluate using the common utility now.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 8
+      },
+      "revId": "b6a856f4171a4e2eb659f67cf41daed4cf4c6dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
