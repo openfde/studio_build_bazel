@@ -1,0 +1,12 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library")
+
+rust_binary(
+    name = "hello_world",
+    srcs = ["hello_world.rs"],
+)
+
+rust_library(
+    name = "libhello_world",
+    srcs = ["hello_world.rs"],
+    crate_name = "hello_world",
+)
