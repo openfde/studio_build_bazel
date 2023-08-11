@@ -46,7 +46,8 @@ local_repository(
 local_repository(
     name = "rules_cc",
     # TODO(b/200202912): Re-route this when rules_cc is pulled into AOSP.
-    path = "build/bazel/rules/cc/stub_rules_cc",
+    path = "external/bazelbuild-rules_cc",
+    # path = "build/bazel/rules/cc/stub_rules_cc",
 )
 
 register_toolchains(
@@ -218,4 +219,13 @@ go_register_toolchains(experiments = [])
 local_repository(
     name = "rules_rust",
     path = "external/bazelbuild-rules_rust",
+)
+
+load("@rules_rust//rust:repositories.bzl", "rules_rust_dependencies")
+
+rules_rust_dependencies()
+
+register_toolchains(
+    "build/bazel/toolchains/rust:toolchain_for_x86_64_unknown-linux-gnu",
+    "build/bazel/toolchains/rust:final_rust_toolchain",
 )
