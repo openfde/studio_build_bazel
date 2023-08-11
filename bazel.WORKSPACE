@@ -218,3 +218,12 @@ local_repository(
     name = "rules_rust",
     path = "external/bazelbuild-rules_rust",
 )
+
+load("@rules_rust//rust:repositories.bzl", "rules_rust_dependencies")
+
+rules_rust_dependencies()
+
+register_toolchains(
+    "build/bazel/toolchains/rust:toolchain_for_x86_64_unknown-linux-gnu",
+    "build/bazel/toolchains/rust:final_rust_toolchain",
+)
