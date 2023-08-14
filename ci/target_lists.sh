@@ -60,8 +60,6 @@ HOST_ONLY_TEST_TARGETS=(
   //tools/metalava:metalava
   # TODO(b/268186228): adb_test fails only on CI
   -//packages/modules/adb:adb_test
-  # TODO(b/290909930): "jemalloc5_stresstests did not report any run"
-  -//external/jemalloc_new:jemalloc5_stresstests__tf_deviceless_test
   # TODO(b/290909364): "logplot_tests did not report any run"
   -//system/media/audio_utils/tests:logplot_tests__tf_deviceless_test
   # TODO (b/282953338): these tests depend on adb which is unconverted
