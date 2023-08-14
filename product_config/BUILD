@@ -42,7 +42,7 @@ _bool_variables = [
     "build_from_text_stub",
     "compressed_apex",
     "debuggable",
-    "device_page_size_agnostic",
+    "devicepagesizeagnostic",
     "enforce_vintf_manifest",
     "eng",
     "malloc_not_svelte",
