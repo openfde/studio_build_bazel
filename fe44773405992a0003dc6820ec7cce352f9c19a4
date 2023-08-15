@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7159f139_5e55a400",
+        "filename": "rules/cc/cc_constants.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-08-15T20:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181ce282_a9f621a0",
+      "revId": "fe44773405992a0003dc6820ec7cce352f9c19a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "009d0ba7_1da59b73",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "568e5008_65a96750",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-08-15T20:18:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "009d0ba7_1da59b73",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 51
+      },
+      "revId": "fe44773405992a0003dc6820ec7cce352f9c19a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0630a18d_f49fd4ab",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-15T19:44:47Z",
       "side": 1,
       "message": "Can `\"android_cfi\"` and `\"-android_cfi\"` coexist in `cli_features`? Based on `cc/bp2build` and `cfi_transitions.bzl`, I\u0027m not sure when this can be the case?",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "fe44773405992a0003dc6820ec7cce352f9c19a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dac4039_a89577b7",
+        "filename": "rules/cc/sanitizer_enablement_transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-08-15T20:18:43Z",
+      "side": 1,
+      "message": "`features` in this case is a combination of the features specified in the BUILD file and the features added by the transition. It may not be possible for `cli_features` to have both, but consider the case where `android_cfi` is specified in the BUILD file but needs to be overridden by the transition. This is a case that currently occurs in Soong.",
+      "parentUuid": "0630a18d_f49fd4ab",
       "range": {
         "startLine": 22,
         "startChar": 8,
