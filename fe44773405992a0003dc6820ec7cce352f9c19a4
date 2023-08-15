@@ -128,6 +128,30 @@
       },
       "revId": "fe44773405992a0003dc6820ec7cce352f9c19a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2facb1c7_26a31701",
+        "filename": "rules/cc/sanitizer_enablement_transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-15T20:42:02Z",
+      "side": 1,
+      "message": "Acknowledged. Thanks for the explanation.",
+      "parentUuid": "0dac4039_a89577b7",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "fe44773405992a0003dc6820ec7cce352f9c19a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
