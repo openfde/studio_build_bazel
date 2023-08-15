@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b579e1af_4453ba6b",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-15T22:16:34Z",
+      "side": 1,
+      "message": "I do see it in many places if i search it in AOSP code base, @dwillemsen do you know if it is or where I could find out if it is?",
+      "parentUuid": "0e4c45f0_7f5d56c7",
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2dcf18d_9881a865",
         "filename": "ci/roboleaf.bazelrc",
         "patchSetId": 22
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee644ec7_f42a5422",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-15T22:16:34Z",
+      "side": 1,
+      "message": "So would I need to use the environment variables defined by `RBE_instance` and pass them in to the script from the build target? Where are these defined?",
+      "parentUuid": "f2dcf18d_9881a865",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 94
+      },
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2baeb19_aee002ce",
         "filename": "ci/roboleaf.bazelrc",
         "patchSetId": 22
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-15T19:45:05Z",
       "side": 1,
       "message": "These shouldn\u0027t be hardcoded",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defc3e0a_2492793b",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-15T22:16:34Z",
+      "side": 1,
+      "message": "makes sense, i\u0027ll include them in the build config and pass them into the script then.",
+      "parentUuid": "c2baeb19_aee002ce",
       "range": {
         "startLine": 8,
         "startChar": 0,
