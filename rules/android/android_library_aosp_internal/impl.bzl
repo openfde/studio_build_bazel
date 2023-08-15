@@ -31,6 +31,10 @@ load("@rules_kotlin//kotlin:common.bzl", _kt_common = "common")
 load("@rules_kotlin//kotlin:compiler_opt.bzl", "merge_kotlincopts")
 load("@rules_kotlin//kotlin:jvm_compile.bzl", "kt_jvm_compile")
 load("@rules_kotlin//toolchains/kotlin_jvm:kt_jvm_toolchains.bzl", _kt_jvm_toolchains = "kt_jvm_toolchains")
+load(
+    "//build/bazel/rules/android/android_binary_aosp_internal:impl.bzl",
+    "process_manifest_aosp",
+)
 
 def _validations_processor(ctx, **_unused_sub_ctxs):
     utils.check_for_failures(ctx.label, ctx.attr.deps, ctx.attr.exports)
@@ -115,6 +119,7 @@ def _process_coverage(ctx, **_unused_ctx):
 PROCESSORS = processing_pipeline.prepend(
     processing_pipeline.replace(
         _BASE_PROCESSORS,
+        ManifestProcessor = process_manifest_aosp,
         JvmProcessor = _process_jvm,
         CoverageProcessor = _process_coverage,
     ),

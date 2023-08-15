@@ -125,7 +125,7 @@ def _process_native_deps_aosp(ctx, **_unused_ctxs):
         ]),
     )
 
-def _process_manifest_aosp(ctx, **_unused_ctxs):
+def process_manifest_aosp(ctx, **unused_ctxs):
     manifest_ctx = _resources.set_default_min_sdk(
         ctx,
         manifest = ctx.file.manifest,
@@ -141,7 +141,7 @@ def _process_manifest_aosp(ctx, **_unused_ctxs):
 # (b/274150785)  validation processor does not allow min_sdk that are a string
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
-    ManifestProcessor = _process_manifest_aosp,
+    ManifestProcessor = process_manifest_aosp,
     NativeLibsProcessor = _process_native_deps_aosp,
 )
 
