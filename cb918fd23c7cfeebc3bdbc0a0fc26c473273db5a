@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e532710_dc316a07",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-08-16T06:36:57Z",
+      "side": 1,
+      "message": "Is this used for remote cache?",
+      "revId": "cb918fd23c7cfeebc3bdbc0a0fc26c473273db5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
