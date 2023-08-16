@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e07976f_76c6cb1d",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2023-08-16T14:09:30Z",
+      "side": 1,
+      "message": "This is only necessarily correct if you\u0027re a Googler, or on Google CI. So far it\u0027s been configured via an environment variable from the CI command line, or automatically for googlers (via vendor/google/tools/soong_config/...)",
+      "parentUuid": "b579e1af_4453ba6b",
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2dcf18d_9881a865",
         "filename": "ci/roboleaf.bazelrc",
         "patchSetId": 22
