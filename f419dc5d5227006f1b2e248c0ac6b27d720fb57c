@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49bc414c_55a95b8a",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-16T10:35:20Z",
+      "side": 1,
+      "message": "(sent the RBE config link to Luca offline) \n\nWe could read the RBE_instance and related env vars in //build/bazel/bin/bazel and generate appropriate bazelrc lines for --config\u003droboleaf_ci. See https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/bin/bazel;l\u003d93-96;drc\u003d7ed756c6129a38304f14302c16c1767abe0ed447",
+      "parentUuid": "ee644ec7_f42a5422",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 94
+      },
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2baeb19_aee002ce",
         "filename": "ci/roboleaf.bazelrc",
         "patchSetId": 22
