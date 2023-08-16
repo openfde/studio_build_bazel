@@ -12,8 +12,16 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@env//:env.bzl", "env")
 load("@soong_injection//java_toolchain:constants.bzl", "constants")
+load("//build/bazel/flags:common.bzl", "is_env_true")
 load(":errorprone_flags.bzl", "errorprone_soong_bazel_diffs")
+
+def handle_errorprone_disabling(javacopts):
+    if is_env_true(env.get("RUN_ERROR_PRONE")):
+        return javacopts
+
+    return javacopts + ["-XepDisableAllChecks"]
 
 def _process_exported_list(lst):
     # empty lists get exported from Soong to Bazel as an empty string ""

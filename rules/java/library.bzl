@@ -19,6 +19,7 @@ load(
     _java_library = "java_library",
 )
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
+load("//build/bazel/rules/java/errorprone:errorprone.bzl", "handle_errorprone_disabling")
 
 _sharded_java_library = experimental_java_library_export_do_not_use.sharded_java_library(
     default_shard_size = 0,
@@ -32,7 +33,7 @@ def java_library(
         javacopts = [],
         sdk_version = None,
         java_version = None,
-        errorprone_force_enable = None,
+        errorprone_force_enable = False,
         tags = [],
         target_compatible_with = [],
         visibility = None,
@@ -49,9 +50,8 @@ def java_library(
     lib_name = name + "_private"
 
     opts = javacopts
-    if errorprone_force_enable == None:
-        # TODO (b/227504307) temporarily disable errorprone until environment variable is handled
-        opts = opts + ["-XepDisableAllChecks"]
+    if errorprone_force_enable == False:
+        opts = handle_errorprone_disabling(javacopts)
 
     args = {
         "name": lib_name,

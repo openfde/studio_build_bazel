@@ -12,6 +12,25 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@bazel_skylib//rules:common_settings.bzl", "bool_setting")
+load("@env//:env.bzl", "env")
+load("//build/bazel/flags:common.bzl", "is_env_true")
+
+package(default_visibility = ["//visibility:public"])
+
+config_setting(
+    name = "errorprone_globally_disabled",
+    flag_values = {
+        ":errorprone_globally_disabled_setting": "true",
+    },
+)
+
+bool_setting(
+    name = "errorprone_globally_disabled_setting",
+    build_setting_default = not is_env_true(env.get("RUN_ERROR_PRONE")),
+    visibility = ["//visibility:public"],
+)
+
 java_binary(
     name = "PrintSoongClasses",
     srcs = ["PrintClasses.java"],
