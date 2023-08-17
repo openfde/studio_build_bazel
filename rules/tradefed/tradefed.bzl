@@ -468,14 +468,17 @@ def tradefed_test_suite(
         ],
     )
 
+    tests = []
+
     # Tradefed deviceless test. Device NOT necessary. Tradefed will be invoked with --null-device.
-    tradefed_deviceless_test_name = name + "__tf_deviceless_test"
-    tests = [tradefed_deviceless_test_name]
-    tradefed_deviceless_test(
-        name = tradefed_deviceless_test_name,
-        template_test_config = None if test_config else deviceless_test_config,
-        **common_tradefed_attrs
-    )
+    if deviceless_test_config:
+        tradefed_deviceless_test_name = name + "__tf_deviceless_test"
+        tests.append(tradefed_deviceless_test_name)
+        tradefed_deviceless_test(
+            name = tradefed_deviceless_test_name,
+            template_test_config = None if test_config else deviceless_test_config,
+            **common_tradefed_attrs
+        )
 
     # | type             | deviceless / unit     | device-driven | host-driven device |
     # |------------------+-----------------------+---------------+--------------------|
