@@ -127,17 +127,7 @@ class CujGroup:
     """
 
     description: str
-    steps: list[CujStep]
-
-    def __str__(self) -> str:
-        if len(self.steps) < 2:
-            return f"{self.steps[0].verb} {self.description}".strip()
-        return " ".join(
-            [
-                f'({chr(ord("a") + i)}) {step.verb} {self.description}'.strip()
-                for i, step in enumerate(self.steps)
-            ]
-        )
+    get_steps: Callable[[], list[CujStep]]
 
 
 def sequence(*vs: Callable[[], None]) -> Callable[[], None]:
