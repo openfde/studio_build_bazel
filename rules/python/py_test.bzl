@@ -13,7 +13,7 @@
 # limitations under the License.
 
 load("@rules_python//python:defs.bzl", "py_binary")
-load("//build/bazel/rules/tradefed:tradefed.bzl", "TEST_DEP_SUFFIX", "tradefed_test_suite")
+load("//build/bazel/rules/tradefed:tradefed.bzl", "LANGUAGE_PYTHON", "TEST_DEP_SUFFIX", "tradefed_test_suite")
 
 def py_test(
         name = "",
@@ -45,6 +45,7 @@ def py_test(
         test_dep = test_dep_name,
         test_config = test_config,
         template_configs = template_configs,
+        test_language = LANGUAGE_PYTHON,
         template_install_base = template_install_base,
         deviceless_test_config = "//build/make/core:python_binary_host_test_config_template.xml",
         tags = tags,

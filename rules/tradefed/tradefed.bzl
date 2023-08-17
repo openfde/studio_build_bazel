@@ -42,6 +42,7 @@ TEST_DEP_SUFFIX = "__tf_internal"
 
 LANGUAGE_CC = "cc"
 LANGUAGE_JAVA = "java"
+LANGUAGE_PYTHON = "python"
 
 # A transition to force the target device platforms configuration. This is
 # used in the tradefed -> cc_test edge (for example).
@@ -119,7 +120,7 @@ _TRADEFED_TEST_ATTRIBUTES = {
     ),
     "test_language": attr.string(
         default = "",
-        values = ["", LANGUAGE_CC, LANGUAGE_JAVA],
+        values = ["", LANGUAGE_CC, LANGUAGE_JAVA, LANGUAGE_PYTHON],
         doc = "the programming language the test uses",
     ),
 }
@@ -220,7 +221,6 @@ def _get_test_target(ctx):
 # Generate and run tradefed bash script entry point and associated runfiles.
 def _tradefed_test_impl(ctx, tradefed_options = []):
     tf_test_dir = ctx.label.name + "/testcases"
-
     test_target = _get_test_target(ctx)
     test_language = ctx.attr.test_language
 
@@ -273,6 +273,14 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     path_additions = [_abspath(ctx.file._adb.dirname)]
 
+    # Only use the label_name/testcases dir for non python tests, for python test
+    # bazel generates a wrapper around the main python source file and it runs
+    # the main python code from the default package directory. For example,
+    # bazel_bin/build/soong/scripts/hiddenapi instead of the copy in
+    # bin/build/soong/scripts/hiddenapi/analyze_bcpf_test__tf_deviceless_test/testcases
+    if test_language == LANGUAGE_PYTHON:
+        tf_test_dir = ""
+
     for runfile in test_target.default_runfiles.files.to_list():
         if runfile == test_executable:
             continue
@@ -280,7 +288,11 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         if suffix in ["_versioned", "_unstripped"]:
             continue
         path_without_package = runfile.short_path.removeprefix(ctx.label.package + "/")
-        out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, path_without_package))
+
+        if runfile.owner.package != ctx.label.package:
+            path_without_package = runfile.basename
+
+        out = ctx.actions.declare_file(paths.join(tf_test_dir, path_without_package))
         _copy_file(ctx, runfile, out)
         test_runfiles.append(out)
 
