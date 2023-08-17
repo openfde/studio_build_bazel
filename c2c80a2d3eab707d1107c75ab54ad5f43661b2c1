@@ -22,6 +22,30 @@
       },
       "revId": "c2c80a2d3eab707d1107c75ab54ad5f43661b2c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eef060_c21dd44f",
+        "filename": "rules/cc/cc_proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-17T16:45:17Z",
+      "side": 1,
+      "message": "Thanks Romain for catching this. We dont need this attribute on this rule, and I have removed it from the latest patchset.",
+      "parentUuid": "5252f726_e9f5a3a0",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 4
+      },
+      "revId": "c2c80a2d3eab707d1107c75ab54ad5f43661b2c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
