@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e604dc_40ca0b26",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-08-17T19:24:11Z",
+      "side": 1,
+      "message": "Thanks for suggestions. Updated.",
+      "parentUuid": "c2dd076b_a3d6acd0",
+      "revId": "8f7064835441ae04f092b4c7a30bc993549e1b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55ee817_2c39b0b6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-17T16:41:10Z",
       "side": 1,
       "message": "nit: for consistency u might as well use `fr\"...\"` strings everywhere",
+      "revId": "8f7064835441ae04f092b4c7a30bc993549e1b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6224c7d6_a679d593",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-08-17T19:24:11Z",
+      "side": 1,
+      "message": "Good point. Updated.",
+      "parentUuid": "d55ee817_2c39b0b6",
       "revId": "8f7064835441ae04f092b4c7a30bc993549e1b1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
