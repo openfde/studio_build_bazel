@@ -234,6 +234,7 @@ def _make_clones(bp2templates: dict[Path, dict[ModuleName, Template]], n: int):
         go_allowlists = GoAllowlistManipulator(f.readlines())
         mixed_build_enabled_list = go_allowlists.locate("ProdMixedBuildsEnabledList")
         alwaysconvert = go_allowlists.locate("Bp2buildModuleAlwaysConvertList")
+        donotconvert = go_allowlists.locate("Bp2buildModuleDoNotConvertList")
 
     def _allow():
         if name not in mixed_build_enabled_list:
@@ -241,7 +242,7 @@ def _make_clones(bp2templates: dict[Path, dict[ModuleName, Template]], n: int):
         mixed_build_enabled_list.prepend(clones)
 
         # use the following to denylist instead of allowlisting
-        # go_allowlists.locate("Bp2buildModuleDoNotConvertList").prepend(clones)
+        # donotconvert.prepend(clones)
         if name in alwaysconvert:
             alwaysconvert.prepend(clones)
 
