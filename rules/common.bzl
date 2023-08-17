@@ -51,3 +51,27 @@ def strip_bp2build_label_suffix(name):
     for suffix in _BP2BUILD_LABEL_SUFFIXES:
         name = name.removesuffix(suffix)
     return name
+
+DEVICELESS_TEST_CONFIG = "deviceless_test_config"
+DEVICE_DRIVEN_TEST_CONFIG = "device_driven_test_config"
+HOST_DRIVEN_DEVICE_TEST_CONFIG = "host_driven_device_test_config"
+
+def get_default_test_configs(
+        runs_on,
+        deviceless_on_host,
+        default_test_configs):
+    if not runs_on:
+        fail("'runs_on' attribute must be specified")
+    if [p for p in runs_on if p not in ["device", "host"]]:
+        fail("Invalid value in 'runs_on' attribute: has to be 'device' and/or 'host'.")
+    if not deviceless_on_host and "device" in runs_on and "host" in runs_on:
+        fail("A test that can run on both host and device must be a deviceless test when running on host.")
+
+    if "host" not in runs_on or deviceless_on_host:
+        default_test_configs[HOST_DRIVEN_DEVICE_TEST_CONFIG] = None
+    if "host" not in runs_on or not deviceless_on_host:
+        default_test_configs[DEVICELESS_TEST_CONFIG] = None
+    if "device" not in runs_on:
+        default_test_configs[DEVICE_DRIVEN_TEST_CONFIG] = None
+
+    return default_test_configs

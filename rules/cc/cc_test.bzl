@@ -14,6 +14,7 @@
 
 """cc_test macro for building native tests with Bazel."""
 
+load("//build/bazel/rules:common.bzl", "DEVICELESS_TEST_CONFIG", "DEVICE_DRIVEN_TEST_CONFIG", "HOST_DRIVEN_DEVICE_TEST_CONFIG", "get_default_test_configs")
 load("//build/bazel/rules/tradefed:tradefed.bzl", "LANGUAGE_CC", "TEST_DEP_SUFFIX", "tradefed_test_suite")
 load(":cc_binary.bzl", "cc_binary")
 
@@ -48,6 +49,8 @@ def cc_test(
         template_test_config = None,
         template_configs = [],
         template_install_base = None,
+        runs_on = [],
+        deviceless_on_host = False,
         visibility = None,
         target_compatible_with = None,
         **kwargs):
@@ -55,6 +58,16 @@ def cc_test(
     if gtest:
         # TODO(b/244433197): handle ctx.useSdk() && ctx.Device() case to link against the ndk variants of the gtest libs.
         copts = copts + _gtest_copts
+
+    test_configs = get_default_test_configs(
+        runs_on,
+        deviceless_on_host,
+        {
+            DEVICELESS_TEST_CONFIG: "//build/make/core:native_host_test_config_template.xml",
+            DEVICE_DRIVEN_TEST_CONFIG: "//build/make/core:native_test_config_template.xml",
+            HOST_DRIVEN_DEVICE_TEST_CONFIG: "//build/make/core:native_host_test_config_template.xml",
+        },
+    )
 
     # A cc_test is essentially the same as a cc_binary. Let's reuse the
     # implementation for now and factor the common bits out as necessary.
@@ -83,8 +96,9 @@ def cc_test(
         test_config = test_config,
         template_configs = template_configs,
         template_install_base = template_install_base,
-        deviceless_test_config = "//build/make/core:native_host_test_config_template.xml",
-        device_driven_test_config = "//build/make/core:native_test_config_template.xml",
+        deviceless_test_config = test_configs[DEVICELESS_TEST_CONFIG],
+        device_driven_test_config = test_configs[DEVICE_DRIVEN_TEST_CONFIG],
+        host_driven_device_test_config = test_configs[HOST_DRIVEN_DEVICE_TEST_CONFIG],
         tags = tags,
         visibility = visibility,
         test_language = LANGUAGE_CC,
