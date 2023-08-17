@@ -381,6 +381,8 @@ class ColoredLoggingFormatter(logging.Formatter):
 
 
 def configure_logger():
+    logging.root.setLevel(logging.INFO)
+
     eh = logging.StreamHandler(stream=sys.stderr)
     eh.setLevel(logging.WARNING)
     eh.setFormatter(ColoredLoggingFormatter())
