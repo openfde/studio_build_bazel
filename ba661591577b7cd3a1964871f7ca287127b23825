@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f958c32_d873233d",
+        "filename": "common.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-17T22:38:40Z",
+      "side": 1,
+      "message": "I\u0027m checking in @platforms repo in separate CLs to revert this back.",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
