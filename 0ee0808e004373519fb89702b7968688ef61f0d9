@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33272aa2_f1fc87ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-17T04:53:26Z",
+      "side": 1,
+      "message": "lgtm modulo my comment about `runs_on` values in the Soong CL.",
+      "revId": "0ee0808e004373519fb89702b7968688ef61f0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f840fd_883fdfae",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-17T04:53:26Z",
+      "side": 1,
+      "message": "You could forward `runs_on` into the `tradefed_test_suite` macro and do the check there instead, so you don\u0027t need to duplicate this for the other test types.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "0ee0808e004373519fb89702b7968688ef61f0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
