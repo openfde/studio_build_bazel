@@ -96,7 +96,12 @@ def get_user_input() -> UserInput:
         "Or substring matches for the CUJ description."
         f"Note the ordering will be respected:\n{cuj_list}",
     )
-    p.add_argument("--no-warmup", default=False, action="store_true")
+    p.add_argument(
+        "--no-warmup",
+        default=False,
+        action="store_true",
+        help="skip warmup builds; this can skew your results for the first CUJ you run.",
+    )
     p.add_argument(
         "-t",
         "--tag",
