@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2dd076b_a3d6acd0",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-17T17:00:16Z",
+      "side": 1,
+      "message": "I\u0027d rather not always read the file.\nI.e. have\n```\noriginal_text: str\ndef modify():\n  nonlocal original_text\n  original_text \u003d file.read_text()\n  ...\n```",
+      "revId": "8f7064835441ae04f092b4c7a30bc993549e1b1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d55ee817_2c39b0b6",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 4
