@@ -292,7 +292,7 @@ def main():
 
     def run_cuj_group(cuj_group: cuj_catalog.CujGroup):
         nonlocal stop_building
-        for cujstep in cuj_group.steps:
+        for cujstep in cuj_group.get_steps():
             desc = cujstep.verb
             desc = f"{desc} {cuj_group.description}".strip()
             logging.info(
