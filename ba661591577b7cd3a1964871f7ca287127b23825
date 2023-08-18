@@ -16,6 +16,24 @@
       "message": "I\u0027m checking in @platforms repo in separate CLs to revert this back.",
       "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42619cc_6631932b",
+        "filename": "common.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-18T03:50:37Z",
+      "side": 1,
+      "message": "I believe this might break mixed builds since soong_ui disables downloads during analysis and execution.",
+      "parentUuid": "6f958c32_d873233d",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
