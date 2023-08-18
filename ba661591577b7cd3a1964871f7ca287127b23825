@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27c6280a_07f34b91",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-18T17:32:10Z",
+      "side": 1,
+      "message": "should this be removed?",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f958c32_d873233d",
         "filename": "common.bazelrc",
         "patchSetId": 3
@@ -32,6 +49,92 @@
       "side": 1,
       "message": "I believe this might break mixed builds since soong_ui disables downloads during analysis and execution.",
       "parentUuid": "6f958c32_d873233d",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b8e0ed_48573a31",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-18T17:32:10Z",
+      "side": 1,
+      "message": "can we name this `rust_toolchain_x86_64_unknown-linux-gnu`? the word `for` doesn\u0027t give any extra information here",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a5d06f_cf22fe9d",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-18T17:32:10Z",
+      "side": 1,
+      "message": "fwiw, I believe Soong does the opposite here and sets [`--sysroot\u003d/dev/null`](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/rust/builder.go;l\u003d284;drc\u003df29ca58e88c5846bbe8955e5192135e5ab4f14a1). No idea if either is better than the other, just mentioning",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 73
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3906224_a4636cb5",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-18T17:32:10Z",
+      "side": 1,
+      "message": "can we name this just `rust_toolchain` instead of `final`? If we add more toolchains later the `final` adjective might not mean what it used to. Since the other toolchain is in the bootstrap package, I think it will be clear that the toolchain in this package is the right one to use",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64b341f_271eb9be",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-18T17:32:10Z",
+      "side": 1,
+      "message": "(not a strong opinion): since this is in the bootstrap directory, maybe calling it `bootstrap_rust_toolchain` would make sense? I think that `bootstrap` gives a little more information than `base` in this context",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 31
+      },
       "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
