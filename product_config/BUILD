@@ -17,13 +17,14 @@ label_flag(
 
 _string_list_variables = [
     # keep-sorted start
+    "aapt_config",
     "build_version_tags",
     "cfi_exclude_paths",
     "cfi_include_paths",
     "device_abi",
     "manifest_package_name_overrides",
-    "memtag_heap_exclude_paths",
     "memtag_heap_async_include_paths",
+    "memtag_heap_exclude_paths",
     "memtag_heap_sync_include_paths",
     "tidy_checks",
     "unbundled_build_apps",
@@ -32,6 +33,11 @@ _string_list_variables = [
 
 _string_variables = [
     # keep-sorted start
+    # TODO: b/ - commas can't be escaped in a string-list passed in a platform mapping,
+    # so commas are switched for ":" in soong injection, and must be back-substituted
+    # into commas wherever the AAPTCharacteristics product config variable is used.
+    "aapt_characteristics",
+    "aapt_preferred_config",
     "apex_global_min_sdk_version_override",
     "build_id",
     "default_app_certificate",
