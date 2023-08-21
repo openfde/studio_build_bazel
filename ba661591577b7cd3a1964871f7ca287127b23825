@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16449b30_54189417",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c6280a_07f34b91",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f958c32_d873233d",
@@ -53,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1363c24_309449f5",
+        "filename": "common.bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "Acknowledged. I reverted it.",
+      "parentUuid": "c42619cc_6631932b",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95b8e0ed_48573a31",
@@ -70,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d181c966_74327b85",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b8e0ed_48573a31",
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a5d06f_cf22fe9d",
@@ -83,6 +137,30 @@
       "writtenOn": "2023-08-18T17:32:10Z",
       "side": 1,
       "message": "fwiw, I believe Soong does the opposite here and sets [`--sysroot\u003d/dev/null`](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/rust/builder.go;l\u003d284;drc\u003df29ca58e88c5846bbe8955e5192135e5ab4f14a1). No idea if either is better than the other, just mentioning",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 73
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee39e42_6e425426",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "That\u0027s correct.\n\nEven though Bazel and Soong overrides `--sysroot` with different values, the goals are similar.\n\nBy default,\n\n```\n$ prebuilts/rust/linux-x86/1.71.0/bin/rustc --print sysroot\n\nprebuilts/rust/linux-x86/1.71.0\n```\n\nWithout overriding `--sysroot`, `rustc` will search `{sysroot}/lib/rustlib/\u003ctarget\u003e` for prebuilt stdlibs. Soong does this so that `--extern` and `-L` references to stdlibs are used.\n\nThis overrides `--sysroot` with output directory of standard libraries so that `rustc` uses built-from-source stdlibs instead of prebuilt stdlibs.\n\nI\u0027ve just looked at the Bazel action and see that it already has `-L bazel-out/aosp_arm-eng-opt/bin/build/bazel/toolchains/rust/final_rust_toolchain_impl/bazel-out/aosp_arm-eng-opt/bin/build/bazel/toolchains/rust/bootstrap/sysroot_with_stdlibs/lib/rustlib/aarch64-linux-android/lib` so setting `--sysroot\u003d/dev/null` SGTM.",
+      "parentUuid": "14a5d06f_cf22fe9d",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -118,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf714af5_7c6351ae",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "Yeah `final` is not a good name and there will be more than one `rust_toolchain` for android. In a follow up CL, I will enumerate through all the possible android targets to make a `rust_toolchain` for each.\n\nLeaving this thread open until I address it.",
+      "parentUuid": "d3906224_a4636cb5",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d64b341f_271eb9be",
         "filename": "toolchains/rust/bootstrap/BUILD.bazel",
         "patchSetId": 3
@@ -129,6 +231,30 @@
       "writtenOn": "2023-08-18T17:32:10Z",
       "side": 1,
       "message": "(not a strong opinion): since this is in the bootstrap directory, maybe calling it `bootstrap_rust_toolchain` would make sense? I think that `bootstrap` gives a little more information than `base` in this context",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3baa4a_ec07908a",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-21T14:53:38Z",
+      "side": 1,
+      "message": "I\u0027m afraid `bootstrap` might be misleading because this is more like the last step of the [pbootstrapping process](https://rustc-dev-guide.rust-lang.org/building/bootstrapping.html) which has 3 stages.\n\nThis toolchain is internal and not registered from the WORKSPACE. I added a `_` prefix `base_rust_toolchain` name to make it conventionally unused externally.\n\nWe can always revisit this later.",
+      "parentUuid": "d64b341f_271eb9be",
       "range": {
         "startLine": 29,
         "startChar": 12,
