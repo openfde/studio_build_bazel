@@ -106,6 +106,10 @@ _TRADEFED_TEST_ATTRIBUTES = {
         allow_single_file = True,
         doc = "Test/Tradefed config.",
     ),
+    "dynamic_config": attr.label(
+        allow_single_file = True,
+        doc = "Dynamic test config.",
+    ),
     "template_test_config": attr.label(
         allow_single_file = True,
         doc = "Template to generate test config.",
@@ -156,6 +160,12 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
 
     basename = _normalize_test_name(test_executable.basename)
 
+    # If dynamic_config is specified copy it with a new name.
+    dynamic_config = None
+    if ctx.file.dynamic_config:
+        dynamic_config = ctx.actions.declare_file(paths.join(tf_test_dir, basename + ".dynamic"))
+        _copy_file(ctx, ctx.file.dynamic_config, dynamic_config)
+
     # If existing tradefed config is specified, copy to it and return early.
     #
     # The config needs to be a sibling file to the test executable, and both
@@ -166,10 +176,10 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
     # bazel-bin/packages/modules/adb/adb_test__tf_deviceless_test/testcases/
     # ├── adb_test
     # └── adb_test.config
-    out = ctx.actions.declare_file(paths.join(tf_test_dir, basename + ".config"))
+    test_config = ctx.actions.declare_file(paths.join(tf_test_dir, basename + ".config"))
     if ctx.file.test_config:
-        _copy_file(ctx, ctx.file.test_config, out)
-        return out
+        _copy_file(ctx, ctx.file.test_config, test_config)
+        return test_config, dynamic_config
 
     # No test config specified, generate config from template. Join extra
     # configs together and add xml spacing indent.
@@ -178,14 +188,14 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
         basename = basename.removesuffix(".jar")
     ctx.actions.expand_template(
         template = ctx.file.template_test_config,
-        output = out,
+        output = test_config,
         substitutions = {
             "{MODULE}": basename,
             "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
             "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
         },
     )
-    return out
+    return test_config, dynamic_config
 
 # Generate tradefed result reporter config.
 def _create_result_reporter_config(ctx):
@@ -231,8 +241,13 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     test_executable = test_target.files_to_run.executable
     test_basename = _normalize_test_name(test_executable.basename)
 
+    test_config_files = []
+
     # Get or generate test config.
-    test_config = _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_language)
+    test_config, dynamic_config = _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_language)
+    test_config_files.append(test_config)
+    if dynamic_config != None:
+        test_config_files.append(dynamic_config)
 
     # Generate result reporter config file.
     report_config = _create_result_reporter_config(ctx)
@@ -286,8 +301,7 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     # Gather runfiles.
     runfiles = ctx.runfiles(
-        files = test_runfiles + [
-            test_config,
+        files = test_runfiles + test_config_files + [
             report_config,
             ctx.file._atest_tradefed_launcher,
             ctx.file._atest_helper,
@@ -416,6 +430,7 @@ def tradefed_test_suite(
         template_install_base,
         tags,
         visibility,
+        dynamic_config = None,
         test_language = "",
         deviceless_test_config = None,
         device_driven_test_config = None,
@@ -431,6 +446,7 @@ def tradefed_test_suite(
       name: name of the test suite. This is the canonical name of the test, e.g. "hello_world_test".
       test_dep: label of the language-specific test dependency.
       test_config: label of a custom Tradefed XML config. if specified, skip auto generation with default configs.
+      dynamic_config: label of a custom dynamic test config, by default it is the DynamicConfig.xml file.
       template_configs: additional lines to be added to the test config.
       template_install_base: the default install location on device for files.
       tags: additional tags for the top level test_suite target. This can be used for filtering tests.
@@ -453,6 +469,7 @@ def tradefed_test_suite(
             ("test", test_dep),
             # User-specified test config should take precedence over auto-generated ones.
             ("test_config", test_config),
+            ("dynamic_config", dynamic_config),
             # Extra lines to go into the test config.
             ("template_configs", template_configs),
             # Path to install the test executable on device.
