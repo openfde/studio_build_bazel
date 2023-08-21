@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe13b944_ec50f9d1",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-21T19:44:17Z",
+      "side": 1,
+      "message": "Why keep the commented code? (I think I asked this on a previous CL but I don\u0027t recall the answer)",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629c2176_22c889e0",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-21T19:44:17Z",
+      "side": 1,
+      "message": "how redundant is this with the other method defined above?\n\nMaybe refactor or rename to avoid confusion?",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c46bba8_563cf5ac",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-21T19:44:17Z",
+      "side": 1,
+      "message": "TODO what?",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
