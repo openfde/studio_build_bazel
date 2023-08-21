@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b3a5a1_e675a84f",
+        "filename": "scripts/incremental_build/clone.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-21T21:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe13b944_ec50f9d1",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "629c2176_22c889e0",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b4e4239_ee2d7db4",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-21T21:36:50Z",
+      "side": 1,
+      "message": "which other method?\n\nThe main change in this CL was to make step evaluations lazy via the use of a Callable and I am naming all such Callables `get_steps()`.\nLMK if this is still confusing and I will try to see if I can do something different.",
+      "parentUuid": "629c2176_22c889e0",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c46bba8_563cf5ac",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2023-08-21T19:44:17Z",
       "side": 1,
       "message": "TODO what?",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d87c72e_249e8523",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-21T21:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c46bba8_563cf5ac",
       "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
