@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c7f96d_b5a6c3d8",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-08-22T01:11:00Z",
+      "side": 1,
+      "message": "Actually, why is this necessary? The default strategy is already `sandboxed`, and we shouldn\u0027t be running --spawn_strategy\u003dlocal.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 49
+      },
+      "revId": "68fb8e1cb2901cb8ceb93c9b358c166ebb6f7d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
