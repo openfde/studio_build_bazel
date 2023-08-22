@@ -22,6 +22,30 @@
       },
       "revId": "68fb8e1cb2901cb8ceb93c9b358c166ebb6f7d5c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a222c3c1_ce39bcbe",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-22T02:11:21Z",
+      "side": 1,
+      "message": "I think having this explicit here prevents issues if users run their builds with a spawn_strategy different than the default one (like the bug reported in b/296535977#comment1). We likely do not want to support those alternative spawn strategies, but I think it might still be good to prevent rules_go\u0027s bootsrap step from failing and becoming a red herring.",
+      "parentUuid": "f6c7f96d_b5a6c3d8",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 49
+      },
+      "revId": "68fb8e1cb2901cb8ceb93c9b358c166ebb6f7d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
