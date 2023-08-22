@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a0dc1a8_9b28278e",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2023-08-22T07:17:55Z",
+      "side": 1,
+      "message": "Does \"GOROOT in our checked in go binary mean \"the default GOROOT compiled into it\"?\n\nIt would be nice if this worked without the sandbox because that way, it\u0027s conceptually much simpler and if all it takes is setting `GOROOT` to some value in the action, I think that\u0027s a good deal?",
+      "range": {
+        "startLine": 161,
+        "startChar": 28,
+        "endLine": 161,
+        "endChar": 67
+      },
+      "revId": "68fb8e1cb2901cb8ceb93c9b358c166ebb6f7d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6c7f96d_b5a6c3d8",
         "filename": "common.bazelrc",
         "patchSetId": 2
