@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ed75f5a_2b1a55db",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-22T17:38:11Z",
+      "side": 1,
+      "message": "similarly named methods make sense to me in an inheritance setting. This just seems a little confusing to me. I can defer to someone with more python experience, though",
+      "parentUuid": "1b4e4239_ee2d7db4",
+      "revId": "2ab3082159db52a41cf3218426019dd9da93479b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c46bba8_563cf5ac",
         "filename": "scripts/incremental_build/cuj_catalog.py",
         "patchSetId": 4
