@@ -16,6 +16,24 @@
       "message": "instead of this, change the b commands to use `build/bazel/bin/b` explicitly.",
       "revId": "8ed295c15917ca4e0b565bd3c6794a33645b5d60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fa8697_4c1ec445",
+        "filename": "rules/java/errorprone/errorProneCompatibilityFlags.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-22T18:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff277cc9_27babc9d",
+      "revId": "8ed295c15917ca4e0b565bd3c6794a33645b5d60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
