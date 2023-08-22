@@ -218,6 +218,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46c4d76c_c067e50b",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-08-22T14:49:44Z",
+      "side": 1,
+      "message": "I refactored the non-host toolchain into another CL aosp/2721473 and will address this comment there.",
+      "parentUuid": "bf714af5_7c6351ae",
+      "range": {
+        "startLine": 88,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "ba661591577b7cd3a1964871f7ca287127b23825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d64b341f_271eb9be",
