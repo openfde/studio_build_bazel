@@ -31,12 +31,15 @@ BAZELFILE=$(mktemp)
 
 cd "${BASEDIR}" || { echo "Error: directory not found ${BASEDIR}"; exit 1; }
 
+# Import b command
+source ${BASEDIR}/build/envsetup.sh
+
 b build //build/bazel/rules/java/errorprone:PrintSoongClasses --noshow_loading_progress --noshow_progress
 "${BASEDIR}/bazel-bin/build/bazel/rules/java/errorprone/PrintSoongClasses" > $SOONGFILE
 
 b build //build/bazel/rules/java/errorprone:PrintBazelClasses --noshow_loading_progress --noshow_progress
 "${BASEDIR}/bazel-bin/build/bazel/rules/java/errorprone/PrintBazelClasses" > $BAZELFILE
 
-python "${BASEDIR}/build/bazel/rules/java/errorprone/generateErrorProneCompatibilityFlags.py" --soong_file=$SOONGFILE --bazel_file=$BAZELFILE
+python3 "${BASEDIR}/build/bazel/rules/java/errorprone/generateErrorProneCompatibilityFlags.py" --soong_file=$SOONGFILE --bazel_file=$BAZELFILE
 
 
