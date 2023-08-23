@@ -57,18 +57,18 @@ def _get_java_source_extensions(module):
 
 
 def module_type_info_from_json(
-    module_graph, module_type, ignored_dep_names, ignore_java_auto_deps
+    module_graph, module_names, module_type, ignored_dep_names, ignore_java_auto_deps
 ):
   """Builds a map of module name to _ModuleTypeInfo for each module of module_type.
 
   Dependency edges pointing to modules in ignored_dep_names are not followed.
   """
 
-  modules_of_type = set()
+  modules_of_interest = set()
 
-  def filter_by_type(json):
-    if json["Type"] == module_type:
-      modules_of_type.add(json["Name"])
+  def filter_by_name_or_type(json):
+    if json["Type"] == module_type or json["Name"] in module_names:
+      modules_of_interest.add(json["Name"])
       return True
     return False
 
@@ -108,15 +108,10 @@ def module_type_info_from_json(
     type_infos[module_name] = info
 
   dependency_analysis.visit_json_module_graph_post_order(
-      module_graph,
-      ignored_dep_names,
-      ignore_java_auto_deps,
-      filter_by_type,
-      update_infos,
-  )
+      module_graph, ignored_dep_names, ignore_java_auto_deps, filter_by_name_or_type, update_infos)
 
   return {
-      name: info for name, info in type_infos.items() if name in modules_of_type
+      name: info for name, info in type_infos.items() if name in modules_of_interest
   }
 
 
@@ -124,34 +119,34 @@ def _write_output(file_handle, type_infos):
   writer = csv.writer(file_handle)
   writer.writerow([
       "module name",
-      "properties",
-      "java source extensions",
+      "property",
   ])
+  type_to_properties = collections.defaultdict(set)
   for module, module_type_info in type_infos.items():
-    writer.writerow([
-        module,
-        (
-            '["%s"]'
-            % '"\n"'.join(
-                [
-                    "%s: %s" % (mtype, ",".join(properties))
-                    for mtype, properties in module_type_info.type_to_properties.items()
-                ]
-            )
-            if len(module_type_info.type_to_properties)
-            else "[]"
-        ),
-        (
-            '["%s"]' % '", "'.join(module_type_info.java_source_extensions)
-            if len(module_type_info.java_source_extensions)
-            else "[]"
-        ),
-    ])
+      for mtype, properties in  module_type_info.type_to_properties.items():
+          type_to_properties[mtype] = properties.union(type_to_properties[mtype])
+  for mtype, properties in type_to_properties.items():
+    for pproperty in properties:
+        writer.writerow([
+        mtype,
+        pproperty,
+        ])
 
 
 def main():
   parser = argparse.ArgumentParser()
-  parser.add_argument("--module-type", "-m", help="name of Soong module type.")
+  parser.add_argument(
+      "--module",
+      "-m",
+      action="append",
+      help="name(s) of Soong module(s)."
+  )
+  parser.add_argument(
+      "--type",
+      "-t",
+      action="append",
+      help="type(s) of Soong module(s)."
+  )
   parser.add_argument(
       "--ignore-by-name",
       default="",
@@ -168,12 +163,14 @@ def main():
   )
   args = parser.parse_args()
 
-  module_type = args.module_type
+  modules = set(args.module) if args.module is not None else set()
+  module_type = args.type if args.type is not None else "not_a_type"
   ignore_by_name = args.ignore_by_name
 
-  module_graph = dependency_analysis.get_json_module_type_info(module_type)
+  module_graph = dependency_analysis.get_json_module_info()
   type_infos = module_type_info_from_json(
       module_graph,
+      modules,
       module_type,
       ignore_by_name.split(","),
       args.ignore_java_auto_deps,
