@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5f7125_ea8f9da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-08-23T01:18:45Z",
+      "side": 1,
+      "message": "I think they are different - the structs in the .proto files of `deps` will be compiled into the resultant java/cc/py library, unlike `transitive_deps`\n\ne.g.\n```\npy_proto_library (\n  name \u003d \"foo_python_proto\",\n  deps \u003d [\"foo_proto\"],\n  transitive_deps \u003d [\"bar.proto\"],\n)\nproto_library (\n  name \u003d \"foo_proto\",\n  srcs: [\"foo.proto\"],\n)\nproto_library (\n  name \u003d \"bar_proto\",\n  srcs: [\"bar.proto\"],\n)\n```\n\nIf the proto files look like\n```\n# foo.proto\nimport \"bar.proto\"\n\nmessage FooMessage {\n  # contains a field of type BarMessage\n}\n\n# bar.proto\nmessage BarMessage {}\n```\n\n`foo_python_proto` will contain a single .py file for `foo`",
+      "parentUuid": "68578455_92defb0f",
+      "revId": "a17fe7447a0a18031d3e73cdd2009bf037effa2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652eea68_f237be8f",
