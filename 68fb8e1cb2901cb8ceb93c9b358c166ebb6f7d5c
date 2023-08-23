@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b4cb22c_e6f522a0",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1066075
+      },
+      "writtenOn": "2023-08-23T07:16:40Z",
+      "side": 1,
+      "message": "And you\u0027re right! I didn\u0027t realize that the Go toolchain in Android is customized like that.\n\nI think setting `GOROOT` is a good idea in any case; at least it would remove one reason for having a custom Go toolchain (although I don\u0027t know to what extent it\u0027s customized; if the answer is \"very\", this is not a big deal, but if the answer is \"only this variable\", it would be a win)\n\nSetting `GOROOT` in anywhere outside Bazel doesn\u0027t quite work, because environment variables don\u0027t get into Bazel actions except for a few exceptions like `$PATH` \n\nThis can be changed with the `--action_env` command line flag, but I hope that rules_go provides a knob to do so. It would be plausible...",
+      "parentUuid": "6bcc2d4a_151e482a",
+      "range": {
+        "startLine": 161,
+        "startChar": 28,
+        "endLine": 161,
+        "endChar": 67
+      },
+      "revId": "68fb8e1cb2901cb8ceb93c9b358c166ebb6f7d5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6c7f96d_b5a6c3d8",
         "filename": "common.bazelrc",
         "patchSetId": 2
