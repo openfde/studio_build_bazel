@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68578455_92defb0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-23T01:08:02Z",
+      "side": 1,
+      "message": "Apologies for not being clear -- I meant for BUILD files, as based on the rules for `py_proto_library`, it seems like `deps` and `transitive_deps` are pretty much handled equally.",
+      "parentUuid": "87fa0b74_362acdf3",
+      "revId": "a17fe7447a0a18031d3e73cdd2009bf037effa2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "652eea68_f237be8f",
         "filename": "examples/python/protobuf/imports/test_dep.proto",
         "patchSetId": 1
