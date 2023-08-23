@@ -34,6 +34,24 @@
       "parentUuid": "d6e8f1e3_a0f7b8e5",
       "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16847889_8eaed2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-08-23T20:20:36Z",
+      "side": 1,
+      "message": "Maybe I\u0027m misreading it, but isn\u0027t AnTS google-only. Specifically, the config in roboleaf.bazelrc.\n\nMy question is why is this here and not in vendor/google somewhere?",
+      "parentUuid": "25a4aee4_0f98d89c",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
