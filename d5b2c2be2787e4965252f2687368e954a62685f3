@@ -70,6 +70,24 @@
       "parentUuid": "16847889_8eaed2d4",
       "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37c1383_766e09f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-08-23T20:27:49Z",
+      "side": 1,
+      "message": "Then we need an alternative. We shouldn\u0027t put google-specific configuration in AOSP.",
+      "tag": "mailMessageId\u003d\u003cCAOye\u003d2GXHXiv8fQj0WEWskbip06wMiEHREpSOxS+N4UO4HwnjQ@mail.gmail.com\u003e",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
