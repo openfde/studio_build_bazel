@@ -52,6 +52,24 @@
       "parentUuid": "25a4aee4_0f98d89c",
       "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854853dc_b70e30db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-23T20:24:47Z",
+      "side": 1,
+      "message": "It\u0027s not in `vendor/` because `vendor/` isn\u0027t accessible in pure AOSP which is what is in CI",
+      "parentUuid": "16847889_8eaed2d4",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
