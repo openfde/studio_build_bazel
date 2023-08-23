@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86f4102_81fc006c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-23T00:39:18Z",
+      "side": 1,
+      "message": "IIUC, does this mean that all proto libraries should explicitly write out all transitive deps? Is there a way that this is verified?",
+      "revId": "a17fe7447a0a18031d3e73cdd2009bf037effa2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652eea68_f237be8f",
+        "filename": "examples/python/protobuf/imports/test_dep.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-23T00:39:18Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "a17fe7447a0a18031d3e73cdd2009bf037effa2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
