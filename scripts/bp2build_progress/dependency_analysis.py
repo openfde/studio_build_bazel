@@ -126,6 +126,7 @@ def _build_with_soong(target, target_product):
           "build/soong/soong_ui.bash",
           "--make-mode",
           "--skip-soong-tests",
+          "--build-from-text-stub",
           target,
       ],
       cwd=SRC_ROOT_DIR,
@@ -317,7 +318,12 @@ def visit_json_module_graph_post_order(
         continue
       deps_visited.add(dep_key)
 
+      if ignore_java_auto_deps and visit_json_node_but_ignore_deps(module, [module_graph_map[m] for m in name_to_keys[created_by]] if created_by else None):
+          # print(f"Not looking at deps of {module['Name']} because visit_json_node_but_ignore_deps")
+          break
+
       if ignore_json_dep(dep, module["Name"], ignored, ignore_java_auto_deps):
+        # print(f"Skipping dep {dep['Name']} of {module['Name']} because ignore_json_dep")
         continue
 
       deps.add(dep_name)
@@ -328,6 +334,13 @@ def visit_json_module_graph_post_order(
 
   for module_key in root_module_keys:
     json_module_graph_post_traversal(module_key)
+
+def visit_json_node_but_ignore_deps(module, created_by):
+    return (module["Type"].startswith("cc_") or
+           module["Type"].startswith("python_") or
+           module["Type"]=="java_sdk_library" or
+           module["Type"]=="droidstubs" or
+           created_by and any([m["Type"]=="java_sdk_library" or m["Type"]=="droidstubs" for m in created_by]))
 
 
 QueryviewModule = collections.namedtuple(

@@ -856,8 +856,6 @@ def main():
       sys.exit("Can only support either modules, types or package directory")
   if len(modules) > 0 and len(types) > 0 and args.use_queryview:
     sys.exit("Can only support either of modules or types with --use-queryview")
-  if len(modules) > 1 and args.mode == "graph":
-    sys.exit(f"Can only support one module with mode graph")
   if len(types) and args.mode == "graph":
     sys.exit(f"Cannot support --type with mode graph")
   if args.hide_unconverted_modules_reasons:
