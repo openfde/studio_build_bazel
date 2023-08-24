@@ -25,6 +25,7 @@ def sh_test(
         template_install_base = None,
         template_configs = [],
         visibility = None,
+        test_suites = [],
         **kwargs):
     "Bazel macro to correspond with the sh_test Soong module."
 
