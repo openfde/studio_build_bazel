@@ -100,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e3f2e3_f44e98dc",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 23
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-24T23:24:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "72dc4ce2_67ffeeab",
+      "revId": "cb918fd23c7cfeebc3bdbc0a0fc26c473273db5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1310c764_83df606c",

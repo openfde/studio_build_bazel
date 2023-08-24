@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed89527_b5ac077b",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-24T23:24:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e07976f_76c6cb1d",
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2dcf18d_9881a865",
@@ -139,6 +157,30 @@
       "side": 1,
       "message": "moved to using `RBE_instance`",
       "parentUuid": "49bc414c_55a95b8a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 94
+      },
+      "revId": "f419dc5d5227006f1b2e248c0ac6b27d720fb57c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b092afe_7cb1324a",
+        "filename": "ci/roboleaf.bazelrc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-24T23:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7895c8_bf20d2f1",
       "range": {
         "startLine": 4,
         "startChar": 0,

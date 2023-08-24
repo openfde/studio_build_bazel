@@ -124,6 +124,42 @@
       "parentUuid": "46582c3a_fa914045",
       "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447b535c_d405fcca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-24T23:24:51Z",
+      "side": 1,
+      "message": "I have removed all reference to AnTS and all the bazelrc config. For now we\u0027ll move forward setting the necessary values via the build target command line, we can figure out how to make this accessible to local users in the future as that\u0027s not as high a priority.",
+      "parentUuid": "01264cad_3d35a8c3",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfbfe13_74403d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1900272
+      },
+      "writtenOn": "2023-08-24T23:24:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "854853dc_b70e30db",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
