@@ -83,6 +83,83 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2043063?revision\u003d4",
       "fixSuggestions": [
         {
+          "fixId": "f7d3f1bb_641e8d38",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 49,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "            jar \u003d output_jar,\n            target_label \u003d None,\n            java_toolchain \u003d ctx.toolchains[\"@bazel_tools//tools/jdk:toolchain_type\"].java,\n"
+            },
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "            ),\n"
+            },
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 68,
+                "endChar": 0
+              },
+              "replacement": "        #        DefaultInfo(\n        #            files \u003d depset(direct \u003d [], transitive \u003d files),\n        #        ),\n        java_common.merge(java_infos),\n"
+            },
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 82,
+                "endChar": 0
+              },
+              "replacement": "            providers \u003d [JavaInfo],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "99861457_f9af9a94",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-24T21:15:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
+      "revId": "1e6a9b179a6ac0ed71cae1d47051d2984dc884c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051967195",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2043063?revision\u003d4",
+      "fixSuggestions": [
+        {
           "fixId": "5fada0f5_656388ea",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -109,6 +186,43 @@
         "id": 1757831
       },
       "writtenOn": "2023-08-24T21:15:36Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/library.bzl` to format the file, or apply the suggested fix.",
+      "revId": "1e6a9b179a6ac0ed71cae1d47051d2984dc884c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000051967195",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2043063?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "350ecdc9_5f98c215",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/library.bzl",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "        name \u003d \"\",\n        javacopts \u003d [],\n        jarjar_rules \u003d None,\n        **kwargs):\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c6b7f682_6413ace4",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-24T21:15:42Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/java/library.bzl` to format the file, or apply the suggested fix.",
       "revId": "1e6a9b179a6ac0ed71cae1d47051d2984dc884c7",
