@@ -16,6 +16,24 @@
       "message": "update",
       "revId": "95328cc422ac337a49eb1b588f121387c2abcd69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05da65cb_b63d7178",
+        "filename": "rules/partitions/diff/partition_diff.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-24T00:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "005aeb2e_bd221550",
+      "revId": "95328cc422ac337a49eb1b588f121387c2abcd69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
