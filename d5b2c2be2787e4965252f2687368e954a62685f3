@@ -106,6 +106,24 @@
       "parentUuid": "d37c1383_766e09f4",
       "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01264cad_3d35a8c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2023-08-24T21:11:22Z",
+      "side": 1,
+      "message": "Google specific stuff shouldn\u0027t go in AOSP. It should all be in vendor/google somewhere.  The other ones should also be moved (wherever they are), but let\u0027s not add more.\n\nAnTS is something that nobody else in the world has access to, so we shouldn\u0027t be putting any of its configuration here.",
+      "parentUuid": "46582c3a_fa914045",
+      "revId": "d5b2c2be2787e4965252f2687368e954a62685f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
