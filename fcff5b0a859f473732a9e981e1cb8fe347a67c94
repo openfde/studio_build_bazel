@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e7d601_311de722",
+        "filename": "scripts/incremental_build/cuj_catalog.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-24T19:35:53Z",
+      "side": 1,
+      "message": "@juu by using a function here, multiple invocations of the same CUJ will utilize a different random number.",
+      "revId": "fcff5b0a859f473732a9e981e1cb8fe347a67c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
