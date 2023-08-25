@@ -74,9 +74,12 @@ function build_for_device() {
     # the Bazel analysis cache.
     #
     # 1. Build every target in $BUILD_TARGETS
+    # TODO: Remove denylisted external/rust/crates/protobuf package
+    # after https://github.com/bazelbuild/rules_rust/pull/2133 is merged
     build/bazel/bin/bazel ${device_startup_flags[@]} \
       build ${FLAGS[@]} --config=android -- \
       ${build_targets[@]}
+      --deleted_packages=//external/rust/crates/protobuf
 
     # 2. Test every target that is compatible with an android target platform (e.g. analysis_tests, sh_tests, diff_tests).
     build/bazel/bin/bazel ${device_startup_flags[@]} \
