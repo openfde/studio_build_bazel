@@ -46,6 +46,7 @@ FILTER_GENERATOR_SUFFIX = "__filter_generator"
 
 LANGUAGE_CC = "cc"
 LANGUAGE_JAVA = "java"
+LANGUAGE_ANDROID = "android"
 
 # A transition to force the target device platforms configuration. This is
 # used in the tradefed -> cc_test edge (for example).
@@ -84,8 +85,31 @@ _TRADEFED_TEST_ATTRIBUTES = {
     # TODO(b/285949958): Use source-built adb for device tests.
     "_adb": attr.label(
         default = "//prebuilts/runtime:prebuilt-runtime-adb",
+        executable = True,
         allow_single_file = True,
         cfg = "exec",
+    ),
+    "_aapt": attr.label(
+        default = "//frameworks/base/tools/aapt:aapt",
+        executable = True,
+        cfg = "exec",
+        doc = "aapt (v1). Used by Tradefed.",
+    ),
+    "_aapt2": attr.label(
+        default = "//frameworks/base/tools/aapt2:aapt2",
+        executable = True,
+        cfg = "exec",
+        doc = "aapt (v2). Used by Tradefed.",
+    ),
+    "_auto_gen_test_config": attr.label(
+        default = "//build/make/tools:auto_gen_test_config",
+        executable = True,
+        cfg = "exec",
+        doc = "Python script for automatically generating the Tradefed test config for android tests.",
+    ),
+    "_empty_test_config": attr.label(
+        default = "//build/make/core:empty_test_config.xml",
+        allow_single_file = True,
     ),
     "_tradefed_dependencies": attr.label_list(
         default = [
@@ -126,7 +150,7 @@ _TRADEFED_TEST_ATTRIBUTES = {
     ),
     "test_language": attr.string(
         default = "",
-        values = ["", LANGUAGE_CC, LANGUAGE_JAVA],
+        values = ["", LANGUAGE_CC, LANGUAGE_JAVA, LANGUAGE_ANDROID],
         doc = "the programming language the test uses",
     ),
     "suffix": attr.string(
@@ -175,6 +199,12 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
         dynamic_config = ctx.actions.declare_file(paths.join(tf_test_dir, basename.removesuffix(ctx.attr.suffix) + ".dynamic"))
         _copy_file(ctx, ctx.file.dynamic_config, dynamic_config)
 
+    if test_language == LANGUAGE_ANDROID:
+        basename = basename.removesuffix(".apk")
+    elif test_language == LANGUAGE_JAVA:
+        # rm ".jar" extension since it's "{MODULE}.jar" in Java config template
+        basename = basename.removesuffix(".jar")
+
     # If existing tradefed config is specified, copy to it and return early.
     #
     # The config needs to be a sibling file to the test executable, and both
@@ -192,18 +222,46 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
 
     # No test config specified, generate config from template. Join extra
     # configs together and add xml spacing indent.
-    if test_language == LANGUAGE_JAVA:
-        # rm ".jar" extension since it's "{MODULE}.jar" in Java config template
-        basename = basename.removesuffix(".jar")
-    ctx.actions.expand_template(
-        template = ctx.file.template_test_config,
-        output = test_config,
-        substitutions = {
-            "{MODULE}": basename,
-            "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
-            "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
-        },
-    )
+    if test_language == LANGUAGE_ANDROID:
+        xmltree = ctx.actions.declare_file(basename + ".xmltree", sibling = test_config)
+        extra_configs = ""
+        if ctx.attr.template_configs:
+            extra_configs = "--extra-configs %s" % ("\\n    ".join(ctx.attr.template_configs))
+        ctx.actions.run_shell(
+            inputs = [test_executable, ctx.executable._aapt2],
+            outputs = [xmltree],
+            command = "%s dump xmltree %s --file AndroidManifest.xml %s > %s" % (
+                ctx.executable._aapt2.path,
+                test_executable.path,
+                extra_configs,
+                xmltree.path,
+            ),
+            mnemonic = "DumpManifestXmlTree",
+        )
+
+        args = ctx.actions.args()
+        args.add_all([test_config, xmltree, ctx.file._empty_test_config, ctx.file.template_test_config])
+        ctx.actions.run(
+            executable = ctx.executable._auto_gen_test_config,
+            arguments = [args],
+            inputs = [
+                xmltree,
+                ctx.file._empty_test_config,
+                ctx.file.template_test_config,
+            ],
+            outputs = [test_config],
+        )
+    else:
+        # non-android tests
+        ctx.actions.expand_template(
+            template = ctx.file.template_test_config,
+            output = test_config,
+            substitutions = {
+                "{MODULE}": basename,
+                "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
+                "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
+            },
+        )
     return test_config, dynamic_config
 
 # Generate tradefed result reporter config.
@@ -241,12 +299,16 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     tf_test_dir = paths.join(ctx.label.name, "testcases")
     test_target = _get_test_target(ctx)
     test_language = ctx.attr.test_language
+    if test_language == LANGUAGE_ANDROID:
+        test_executable = test_target[ApkInfo].signed_apk
+    else:
+        # cc, java, py
+        test_executable = test_target.files_to_run.executable
 
     # For Java, a library may make more sense here than the executable. When
     # expanding tradefed_test_impl to accept more rule types, this could be
     # turned into a provider, whether set by the rule or an aspect visiting the
     # rule.
-    test_executable = test_target.files_to_run.executable
     test_basename = _normalize_test_name(test_executable.basename)
 
     test_config_files = []
@@ -297,9 +359,16 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     # Add harness dependencies into runfiles.
     test_runfiles.extend(ctx.files._tradefed_dependencies)
-    test_runfiles.append(ctx.file._adb)
+    test_runfiles.append(ctx.executable._adb)
+    test_runfiles.append(ctx.executable._aapt)
+    test_runfiles.append(ctx.executable._aapt2)
 
-    path_additions = [_abspath(ctx.file._adb.dirname)]
+    # Make the test harness tooling available in the $PATH of the test action
+    path_additions = [
+        _abspath(paths.dirname(ctx.executable._adb.short_path)),
+        _abspath(paths.dirname(ctx.executable._aapt.short_path)),
+        _abspath(paths.dirname(ctx.executable._aapt2.short_path)),
+    ]
 
     for runfile in test_target.default_runfiles.files.to_list():
         if runfile == test_executable:
