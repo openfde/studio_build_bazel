@@ -42,6 +42,7 @@ TEST_DEP_SUFFIX = "__tf_internal"
 
 LANGUAGE_CC = "cc"
 LANGUAGE_JAVA = "java"
+LANGUAGE_ANDROID = "android"
 
 # A transition to force the target device platforms configuration. This is
 # used in the tradefed -> cc_test edge (for example).
@@ -83,6 +84,11 @@ _TRADEFED_TEST_ATTRIBUTES = {
         allow_single_file = True,
         cfg = "exec",
     ),
+    "_aapt2": attr.label(
+        default = "//frameworks/base/tools/aapt2:aapt2",
+        executable = True,
+        cfg = "exec",
+    ),
     "_tradefed_dependencies": attr.label_list(
         default = [
             "//tools/tradefederation/prebuilts/filegroups/tradefed:tradefed-prebuilt",
@@ -118,7 +124,7 @@ _TRADEFED_TEST_ATTRIBUTES = {
     ),
     "test_language": attr.string(
         default = "",
-        values = ["", LANGUAGE_CC, LANGUAGE_JAVA],
+        values = ["", LANGUAGE_CC, LANGUAGE_JAVA, LANGUAGE_ANDROID],
         doc = "the programming language the test uses",
     ),
     "suffix": attr.string(
@@ -187,11 +193,17 @@ def _get_or_generate_test_config(ctx, tf_test_dir, test_executable, test_languag
     if test_language == LANGUAGE_JAVA:
         # rm ".jar" extension since it's "{MODULE}.jar" in Java config template
         basename = basename.removesuffix(".jar")
+    elif test_language == LANGUAGE_ANDROID:
+        basename = basename.removesuffix(".apk")
     ctx.actions.expand_template(
         template = ctx.file.template_test_config,
         output = test_config,
         substitutions = {
             "{MODULE}": basename,
+            "{PACKAGE}": "android.gesture.cts",  # TODO don't hardcode this
+            "{RUNNER}": "androidx.test.runner.AndroidJUnitRunner",
+            # build/make/tools/auto_gen_test_config.py
+            "{TEST_TYPE}": "AndroidJUnitTest",  # TODO InstrumentationTest or AndroidJUnitTest
             "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
             "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
         },
@@ -233,12 +245,16 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     tf_test_dir = paths.join(ctx.label.name, "testcases")
     test_target = _get_test_target(ctx)
     test_language = ctx.attr.test_language
+    if test_language == LANGUAGE_ANDROID:
+        test_executable = test_target[ApkInfo].signed_apk
+    else:
+        # cc, java, py
+        test_executable = test_target.files_to_run.executable
 
     # For Java, a library may make more sense here than the executable. When
     # expanding tradefed_test_impl to accept more rule types, this could be
     # turned into a provider, whether set by the rule or an aspect visiting the
     # rule.
-    test_executable = test_target.files_to_run.executable
     test_basename = _normalize_test_name(test_executable.basename)
 
     test_config_files = []
@@ -285,8 +301,12 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     # Add harness dependencies into runfiles.
     test_runfiles.extend(ctx.files._tradefed_dependencies)
     test_runfiles.append(ctx.file._adb)
+    test_runfiles.append(ctx.executable._aapt2)
 
-    path_additions = [_abspath(ctx.file._adb.dirname)]
+    path_additions = [
+        _abspath(ctx.file._adb.dirname),
+        _abspath(ctx.executable._aapt2.dirname),
+    ]
 
     for runfile in test_target.default_runfiles.files.to_list():
         if runfile == test_executable:
