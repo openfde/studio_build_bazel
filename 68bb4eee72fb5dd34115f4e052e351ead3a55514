@@ -16,6 +16,24 @@
       "message": "Is the long term fix of this is to resolve it in the soong level?",
       "revId": "68bb4eee72fb5dd34115f4e052e351ead3a55514",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6479fa4e_a987e3ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-25T01:32:45Z",
+      "side": 1,
+      "message": "I actually made soong already have this behavior a while ago: https://cs.android.com/android/platform/superproject/main/+/main:build/soong/python/scripts/main_non_embedded.py;l\u003d3;drc\u003deb3a900c5c0917343400c34dd932af771ba725d1\n\nThis is the long-term fix for bazel. You\u0027re supposed to add these imports if you want to use the module without an `import path.from.top.of.tree.mymodule`. It\u0027s only working today due to a bug.",
+      "parentUuid": "982b6e15_afceae63",
+      "revId": "68bb4eee72fb5dd34115f4e052e351ead3a55514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
