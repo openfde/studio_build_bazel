@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c320099_c35cc2c3",
+        "filename": "scripts/incremental_build/incremental_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-25T04:57:00Z",
+      "side": 1,
+      "message": "this check was previously always true because Warmup had been converted to a Class instead of an object",
+      "revId": "a0848537dcf7bd07f8377cb407fbce106792fa30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
