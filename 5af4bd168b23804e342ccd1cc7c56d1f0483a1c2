@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81f2486_54aa4580",
+        "filename": "rules/cc/cc_binary.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-08-28T21:40:38Z",
+      "side": 1,
+      "message": "(optional) very small nit: It might be nice to move this to be the first thing we add to the `features` list because I feel like I could miss this since it appears with the libcrt features",
+      "revId": "5af4bd168b23804e342ccd1cc7c56d1f0483a1c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
