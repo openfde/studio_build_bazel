@@ -70,6 +70,7 @@ def tradefed_cc_outputs():
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
+        data_bins = [":data_bin"],
     )
 
     # check for expected output files (.config file  and .sh script)
@@ -79,6 +80,7 @@ def tradefed_cc_outputs():
         expected_outputs = [
             name + ".sh",
             "result-reporters.xml",
+            "data_bin",
             paths.join(name, "testcases", target + ".config"),
             paths.join(name, "testcases", target + ".dynamic"),
         ],
@@ -106,6 +108,7 @@ def tradefed_cc_host_outputs():
         test = target,
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",
+        data_bins = [":data_bin"],
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
 
@@ -118,6 +121,7 @@ def tradefed_cc_host_outputs():
             "result-reporters.xml",
             paths.join(name, "testcases", target + ".config"),
             paths.join(name, "testcases", target + ".dynamic"),
+            "data_bin",
         ],
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
@@ -147,6 +151,7 @@ def tradefed_cc_host_outputs_generate_test_config():
             "<option name=\"config-descriptor:metadata\" key=\"parameter\" value=\"secondary_user\" />",
         ],
         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",
+        data_bins = [":data_bin"],
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
 
@@ -159,6 +164,7 @@ def tradefed_cc_host_outputs_generate_test_config():
             "result-reporters.xml",
             paths.join(name, "testcases", target + ".config"),
             paths.join(name, "testcases", target + ".dynamic"),
+            "data_bin",
         ],
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
@@ -249,6 +255,7 @@ def tradefed_cc_copy_runfiles():
         test = name + "__tf_internal",
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",
+        data_bins = [":data_bin"],
     )
 
     tradefed_cc_copy_runfiles_test(
@@ -263,6 +270,7 @@ def tradefed_cc_copy_runfiles():
             "lib64/tradefed_cc_copy_runfiles_shared_lib_2.so",
             "lib64/tradefed_cc_copy_runfiles_shared_lib_3.so",
             "lib64/tradefed_cc_copy_runfiles_shared_lib_4.so",
+            "data_bin",
         ],
     )
 
@@ -294,6 +302,7 @@ def tradefed_cc_copy_runfiles_with_suffix():
         test = name + "__tf_internal",
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",
+        data_bins = [":data_bin"],
         suffix = suffix,
     )
 
@@ -306,6 +315,7 @@ def tradefed_cc_copy_runfiles_with_suffix():
             "tradefed_cc_copy_runfiles_with_suffix64",
             "data/a.text",
             "lib64/tradefed_cc_copy_runfiles_with_suffix_shared_lib_1.so",
+            "data_bin",
         ],
     )
 
@@ -361,6 +371,7 @@ def tradefed_cc_test_suffix_has_suffixless_compat_symlink():
         tags = ["manual"],
         test = name + "__tf_internal",
         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",
+        data_bins = [":data_bin"],
         suffix = suffix,
     )
 
@@ -369,6 +380,7 @@ def tradefed_cc_test_suffix_has_suffixless_compat_symlink():
         target_under_test = name,
         expected_files = [
             "tradefed_cc_test_suffix_has_suffixless_compat_symlink",
+            "data_bin",
         ],
     )
 
