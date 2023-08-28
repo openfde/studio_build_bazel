@@ -50,6 +50,9 @@ BUILD_TARGETS=(
   # TODO(b/297550356): Remove denylisted external/rust/crates/protobuf package
   # after https://github.com/bazelbuild/rules_rust/pull/2133 is merged
   -//external/rust/crates/protobuf:all
+
+  # TODO - b/297902703: Depepnds on rules_pkg
+  -//external/protobuf/java/...
 )
 
 TEST_TARGETS=(
