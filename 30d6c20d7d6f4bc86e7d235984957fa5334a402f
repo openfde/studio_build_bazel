@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed79de15_e9730219",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-08-28T17:49:26Z",
+      "side": 1,
+      "message": "nit:\nWould be safe to run some additional abtd tests to make sure no ci targets break. Thanks!",
+      "revId": "30d6c20d7d6f4bc86e7d235984957fa5334a402f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
