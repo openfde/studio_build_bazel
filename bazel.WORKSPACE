@@ -234,3 +234,10 @@ register_toolchains(
     "build/bazel/toolchains/rust:toolchain_x86_64_unknown-linux-gnu",
     "build/bazel/toolchains/rust:proto-toolchain",
 )
+
+# TODO - b/297902703 Imoprt bazelbuild-rules_pkg. This is a transitive dependency of targets in external/protobuf/java
+# Use a shim for rules_pkg
+local_repository(
+    name = "rules_pkg",
+    path = "build/bazel/rules/pkg",
+)
