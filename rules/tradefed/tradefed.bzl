@@ -48,6 +48,7 @@ FILTER_GENERATOR_SUFFIX = "__filter_generator"
 LANGUAGE_CC = "cc"
 LANGUAGE_JAVA = "java"
 LANGUAGE_ANDROID = "android"
+LANGUAGE_SHELL = "shell"
 
 # A transition to force the target device platforms configuration. This is
 # used in the tradefed -> cc_test edge (for example).
@@ -123,6 +124,12 @@ _TRADEFED_TEST_ATTRIBUTES = {
         doc = "Files needed on the classpath to run tradefed",
         cfg = "exec",
     ),
+    "data_bins": attr.label_list(
+        default = [
+        ],
+        doc = "Databins files needed on the classpath to run tradefed",
+        cfg = "exec",
+    ),
     "_platform_utils": attr.label(
         default = Label("//build/bazel/platforms:platform_utils"),
     ),
@@ -151,7 +158,7 @@ _TRADEFED_TEST_ATTRIBUTES = {
     ),
     "test_language": attr.string(
         default = "",
-        values = ["", LANGUAGE_CC, LANGUAGE_JAVA, LANGUAGE_ANDROID],
+        values = ["", LANGUAGE_CC, LANGUAGE_JAVA, LANGUAGE_ANDROID, LANGUAGE_SHELL],
         doc = "the programming language the test uses",
     ),
     "suffix": attr.string(
@@ -215,6 +222,18 @@ def _get_or_generate_test_config(ctx, module_name, tf_test_dir, test_entry_point
 
     # No test config specified, generate config from template.
 
+    if test_language == LANGUAGE_SHELL:
+        ctx.actions.expand_template(
+            template = ctx.file.template_test_config,
+            output = test_config,
+            substitutions = {
+                "{MODULE}": module_name,
+                "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
+                "{OUTPUT_FILENAME}": module_name + ".sh",
+            },
+        )
+        return test_config, dynamic_config
+
     if test_language == LANGUAGE_ANDROID:
         # android tests require a tool to parse the final AndroidManifest.xml
         # for label, package and runner class.
@@ -257,7 +276,7 @@ def _get_or_generate_test_config(ctx, module_name, tf_test_dir, test_entry_point
 
         return test_config, dynamic_config
 
-    # Non-android tests.
+    # Non-android/shell tests.
     ctx.actions.expand_template(
         template = ctx.file.template_test_config,
         output = test_config,
@@ -311,13 +330,14 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     if test_language == LANGUAGE_ANDROID:
         test_entry_point = test_target[ApkInfo].signed_apk
     else:
-        # cc, java, py
+        # cc, java, py, sh
         test_entry_point = test_target.files_to_run.executable
 
     # For Java, a library may make more sense here than the executable. When
     # expanding tradefed_test_impl to accept more rule types, this could be
     # turned into a provider, whether set by the rule or an aspect visiting the
     # rule.
+    test_executable = test_target.files_to_run.executable
     test_basename_with_ext = _normalize_test_name(test_entry_point.basename)
     module_name = paths.replace_extension(test_basename_with_ext, "")  # clean module name
 
@@ -416,6 +436,15 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, path_without_package))
         _copy_file(ctx, runfile, out)
         test_runfiles.append(out)
+
+    #copy the data_bins to the working directory
+    for data_bin_file in ctx.files.data_bins:
+        data_bin_suffix = data_bin_file.basename.removeprefix(test_executable.basename)
+        data_bin_out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, data_bin_suffix))
+        if data_bin_out in test_runfiles:
+            continue
+        _copy_file(ctx, data_bin_file, data_bin_out)
+        test_runfiles.append(data_bin_out)
 
     # Gather runfiles.
     runfiles = ctx.runfiles(
@@ -564,7 +593,8 @@ def tradefed_test_suite(
         device_driven_test_config = None,
         host_driven_device_test_config = None,
         test_filter_generator = None,
-        runs_on = []):
+        runs_on = [],
+        data_bins = []):
     """The tradefed_test_suite macro groups all three test types under a single test_suite.o
 
     This enables users or tools to simply run 'b test //path/to:foo_test_suite' and bazel
@@ -635,6 +665,8 @@ def tradefed_test_suite(
             ("visibility", ["//visibility:private"]),
             # Tradefed harness always builds for host.
             ("target_compatible_with", ["//build/bazel/platforms/os:linux"]),
+            # List of binary modules that should be installed alongside the test
+            ("data_bins", data_bins),
         ],
     )
 
