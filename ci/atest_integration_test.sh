@@ -75,4 +75,5 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   merge_annotation_zips_test \
   adbd_test \
   HelloWorldTests \
-  CtsGestureTestCases
+  CtsGestureTestCases\
+  gen_sdk_test
