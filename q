@@ -1,0 +1,111 @@
+[1mdiff --git a/rules/tradefed/tradefed_test.bzl b/rules/tradefed/tradefed_test.bzl[m
+[1mindex 6725f710..2ad93ded 100644[m
+[1m--- a/rules/tradefed/tradefed_test.bzl[m
+[1m+++ b/rules/tradefed/tradefed_test.bzl[m
+[36m@@ -70,7 +70,7 @@[m [mdef tradefed_cc_outputs():[m
+         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",[m
+         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",[m
+         target_compatible_with = ["//build/bazel/platforms/os:linux"],[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["data_bins"],[m
+     )[m
+ [m
+     # check for expected output files (.config file  and .sh script)[m
+[36m@@ -80,7 +80,7 @@[m [mdef tradefed_cc_outputs():[m
+         expected_outputs = [[m
+             name + ".sh",[m
+             "result-reporters.xml",[m
+[31m-            "data_bin",[m
+[32m+[m[32m            "data_bins",[m
+             paths.join(name, "testcases", target + ".config"),[m
+             paths.join(name, "testcases", target + ".dynamic"),[m
+         ],[m
+[36m@@ -108,7 +108,7 @@[m [mdef tradefed_cc_host_outputs():[m
+         test = target,[m
+         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",[m
+         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["data_bins"],[m
+         target_compatible_with = ["//build/bazel/platforms/os:linux"],[m
+     )[m
+ [m
+[36m@@ -121,7 +121,7 @@[m [mdef tradefed_cc_host_outputs():[m
+             "result-reporters.xml",[m
+             paths.join(name, "testcases", target + ".config"),[m
+             paths.join(name, "testcases", target + ".dynamic"),[m
+[31m-            "data_bin",[m
+[32m+[m[32m            "data_bins",[m
+         ],[m
+         target_compatible_with = ["//build/bazel/platforms/os:linux"],[m
+     )[m
+[36m@@ -151,7 +151,7 @@[m [mdef tradefed_cc_host_outputs_generate_test_config():[m
+             "<option name=\"config-descriptor:metadata\" key=\"parameter\" value=\"secondary_user\" />",[m
+         ],[m
+         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["data_bins"],[m
+         target_compatible_with = ["//build/bazel/platforms/os:linux"],[m
+     )[m
+ [m
+[36m@@ -164,7 +164,7 @@[m [mdef tradefed_cc_host_outputs_generate_test_config():[m
+             "result-reporters.xml",[m
+             paths.join(name, "testcases", target + ".config"),[m
+             paths.join(name, "testcases", target + ".dynamic"),[m
+[31m-            "data_bin",[m
+[32m+[m[32m            "data_bins",[m
+         ],[m
+         target_compatible_with = ["//build/bazel/platforms/os:linux"],[m
+     )[m
+[36m@@ -255,7 +255,7 @@[m [mdef tradefed_cc_copy_runfiles():[m
+         test = name + "__tf_internal",[m
+         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",[m
+         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["data_bins"],[m
+     )[m
+ [m
+     tradefed_cc_copy_runfiles_test([m
+[36m@@ -270,7 +270,7 @@[m [mdef tradefed_cc_copy_runfiles():[m
+             "lib64/tradefed_cc_copy_runfiles_shared_lib_2.so",[m
+             "lib64/tradefed_cc_copy_runfiles_shared_lib_3.so",[m
+             "lib64/tradefed_cc_copy_runfiles_shared_lib_4.so",[m
+[31m-            "data_bin",[m
+[32m+[m[32m            "data_bins",[m
+         ],[m
+     )[m
+ [m
+[36m@@ -302,7 +302,7 @@[m [mdef tradefed_cc_copy_runfiles_with_suffix():[m
+         test = name + "__tf_internal",[m
+         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",[m
+         dynamic_config = "//build/bazel/rules/tradefed/test:dynamic_config.xml",[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["data_bins"],[m
+         suffix = suffix,[m
+     )[m
+ [m
+[36m@@ -315,7 +315,7 @@[m [mdef tradefed_cc_copy_runfiles_with_suffix():[m
+             "tradefed_cc_copy_runfiles_with_suffix64",[m
+             "data/a.text",[m
+             "lib64/tradefed_cc_copy_runfiles_with_suffix_shared_lib_1.so",[m
+[31m-            "data_bin",[m
+[32m+[m[32m            "data_bins",[m
+         ],[m
+     )[m
+ [m
+[36m@@ -371,7 +371,7 @@[m [mdef tradefed_cc_test_suffix_has_suffixless_compat_symlink():[m
+         tags = ["manual"],[m
+         test = name + "__tf_internal",[m
+         test_config = "//build/bazel/rules/tradefed/test:example_config.xml",[m
+[31m-        data_bins = [":data_bin"],[m
+[32m+[m[32m        data_bins = ["gen_sdk_test"],[m
+         suffix = suffix,[m
+     )[m
+ [m
+[36m@@ -380,7 +380,6 @@[m [mdef tradefed_cc_test_suffix_has_suffixless_compat_symlink():[m
+         target_under_test = name,[m
+         expected_files = [[m
+             "tradefed_cc_test_suffix_has_suffixless_compat_symlink",[m
+[31m-            "data_bin",[m
+         ],[m
+     )[m
+ [m
