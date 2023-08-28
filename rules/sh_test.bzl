@@ -20,11 +20,14 @@ def sh_test(
         data = [],
         tags = [],
         test_config = None,
-        test_config_template = None,
-        auto_gen_config = True,
+        template_test_config = None,
+        auto_generate_test_config = True,
         template_install_base = None,
         template_configs = [],
         visibility = None,
+        runs_on = [],
+        suffix = "",
+        test_language = None,
         **kwargs):
     "Bazel macro to correspond with the sh_test Soong module."
 
@@ -40,12 +43,17 @@ def sh_test(
     tradefed_test_suite(
         name = name,
         test_dep = test_dep_name,
-        # TODO(b/296964806): Handle auto_gen_config in tradefed Bazel rules.
+        # TODO(b/296964806): Handle auto_generate_test_config in tradefed Bazel rules.
         test_config = test_config,
         template_configs = template_configs,
-        template_test_config = test_config_template,
+        template_test_config = template_test_config,
         template_install_base = template_install_base,
+        deviceless_test_config = "//build/make/core:native_host_test_config_template.xml",
         device_driven_test_config = "//build/make/core:native_test_config_template.xml",
+        host_driven_device_test_config = "//build/make/core:native_host_test_config_template.xml",
+        runs_on = runs_on,
         tags = tags,
+        suffix = suffix,
+        test_language = test_language,
         visibility = visibility,
     )
