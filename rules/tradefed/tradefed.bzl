@@ -98,6 +98,12 @@ _TRADEFED_TEST_ATTRIBUTES = {
         doc = "Files needed on the classpath to run tradefed",
         cfg = "exec",
     ),
+    "data_bins": attr.label_list(
+        default = [
+        ],
+        doc = "Databins files needed on the classpath to run tradefed",
+        cfg = "exec",
+    ),
     "_platform_utils": attr.label(
         default = Label("//build/bazel/platforms:platform_utils"),
     ),
@@ -312,6 +318,17 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         _copy_file(ctx, runfile, out)
         test_runfiles.append(out)
 
+    #copy the data_bins to the working directory
+    for data_bin_file in ctx.files.data_bins:
+        data_bin_suffix = data_bin_file.basename.removeprefix(test_executable.basename)
+        data_bin_out = ctx.actions.declare_file("%s/%s" % (tf_test_dir, data_bin_suffix))
+        if data_bin_out in test_runfiles:
+            print("find same data_bin in runfiles !!!!!!!!!!111")
+            print(data_bin_file)
+            continue
+        _copy_file(ctx, data_bin_file, data_bin_out)
+        test_runfiles.append(data_bin_out)
+
     # Gather runfiles.
     runfiles = ctx.runfiles(
         files = test_runfiles + test_config_files + [
@@ -452,7 +469,8 @@ def tradefed_test_suite(
         device_driven_test_config = None,
         host_driven_device_test_config = None,
         test_filter_generator = None,
-        runs_on = []):
+        runs_on = [],
+        data_bins = []):
     """The tradefed_test_suite macro groups all three test types under a single test_suite.o
 
     This enables users or tools to simply run 'b test //path/to:foo_test_suite' and bazel
@@ -523,6 +541,8 @@ def tradefed_test_suite(
             ("visibility", ["//visibility:private"]),
             # Tradefed harness always builds for host.
             ("target_compatible_with", ["//build/bazel/platforms/os:linux"]),
+            # List of binary modules that should be installed alongside the test
+            ("data_bins", data_bins),
         ],
     )
 
