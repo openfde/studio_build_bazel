@@ -22,6 +22,30 @@
       },
       "revId": "ab38f13c450d27c4395b339ecd250e3fcaff1afd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4304d95b_35d36955",
+        "filename": "scripts/bp2build_progress/dependency_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-08-28T17:01:37Z",
+      "side": 1,
+      "message": "Oops my bad, just realized that the latter is already added. Can we add `legacy.core.platform.api.stubs` to the list?",
+      "parentUuid": "ab93d2ca_b550522b",
+      "range": {
+        "startLine": 558,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 12
+      },
+      "revId": "ab38f13c450d27c4395b339ecd250e3fcaff1afd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
