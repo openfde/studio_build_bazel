@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65345ff7_445b0661",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-29T04:03:31Z",
+      "side": 1,
+      "message": "How does this get added to the list of tests in the first place when it\u0027s not in TEST_TARGETS or HOST_ONLY_TEST_TARGETS?",
+      "revId": "910e2b9acffd9aa7ca115d79b226d615eae3006b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
