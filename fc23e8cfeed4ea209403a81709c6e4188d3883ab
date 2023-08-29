@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734655a6_52ee11ac",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-29T21:26:30Z",
+      "side": 1,
+      "message": "maybe: `path\u003dre.sub(r\u0027^(\\.\\./)*\u0027, \u0027\u0027, path)`",
+      "revId": "fc23e8cfeed4ea209403a81709c6e4188d3883ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7acce01_9a5e3523",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-08-29T21:26:30Z",
+      "side": 1,
+      "message": "add a comment on why this specific prefix string.\nalso does this work when an OUT_DIR is specified?\nand if such an OUT_DIR is not immediately under $ANDROID_BUID_TOP?",
+      "revId": "fc23e8cfeed4ea209403a81709c6e4188d3883ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
