@@ -47,7 +47,7 @@ def _cc_aidl_code_gen_impl(ctx):
         ),
     ]
 
-def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
+def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang, gen_srcs = True):
     """
     Declare stub files that AIDL compiles to for cc
 
@@ -66,15 +66,16 @@ def _declare_stub_files(ctx, aidl_file, direct_include_dir, lang):
     # aidl file path relative to direct include dir
     short_path = paths.relativize(aidl_file.path, direct_include_dir)
 
-    ret[_SOURCES] = [
-        ctx.actions.declare_file(
-            paths.join(
-                ctx.label.name,
-                paths.dirname(short_path),
-                short_basename + ".cpp",
+    if gen_srcs:
+        ret[_SOURCES] = [
+            ctx.actions.declare_file(
+                paths.join(
+                    ctx.label.name,
+                    paths.dirname(short_path),
+                    short_basename + ".cpp",
+                ),
             ),
-        ),
-    ]
+        ]
 
     headers = [short_basename + ".h"]
 
@@ -153,6 +154,11 @@ def _compile_aidl_srcs(ctx, aidl_info, lang):
         ret[_SOURCES].extend(files[_SOURCES])
         ret[_HEADERS].extend(files[_HEADERS])
 
+    for aidl_file in aidl_info.hdrs.to_list():
+        files = _declare_stub_files(ctx, aidl_file, direct_include_dir, lang, gen_srcs = False)
+        outputs.extend(files[_HEADERS])
+        ret[_HEADERS].extend(files[_HEADERS])
+
     args = ctx.actions.args()
 
     # Add flags from lang-agnostic aidl_library target
@@ -174,7 +180,10 @@ def _compile_aidl_srcs(ctx, aidl_info, lang):
         "--header_out={}".format(out_dir),
     ])
     args.add_all(["-I {}".format(i) for i in aidl_info.transitive_include_dirs.to_list()])
-    args.add_all(["{}".format(aidl_file.path) for aidl_file in aidl_info.srcs.to_list()])
+    args.add_all(["{}".format(aidl_file.path) for aidl_file in (
+        aidl_info.srcs.to_list() +
+        aidl_info.hdrs.to_list()
+    )])
 
     ctx.actions.run(
         inputs = aidl_info.transitive_srcs,
