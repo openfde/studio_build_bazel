@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f7be00_f5e33782",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-08-30T19:30:34Z",
+      "side": 1,
+      "message": "Since we\u0027re using `shutil.copy` with `follow_symlinks\u003dFalse`, `path_in_bazel` does not appear in the staging directory, so it\u0027s value doesn\u0027t really matter. That means that this change must be causing us to copy a different file to the staging directory, right?\n\nCould you give some examples of files that were copied before this change / after this change? I\u0027m trying to understand what this change is doing, but struggling.",
+      "revId": "8acb4b09b4d17b166aed4fad39e5621ec11229ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
