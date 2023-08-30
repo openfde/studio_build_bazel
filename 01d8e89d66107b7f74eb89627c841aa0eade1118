@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/cc/cc_aidl_code_gen.bzl` to format the file, or apply the suggested fix.",
       "revId": "01d8e89d66107b7f74eb89627c841aa0eade1118",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052454780",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2734302?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "24d1a94d_883e1721",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_aidl_code_gen.bzl",
+              "range": {
+                "startLine": 184,
+                "startChar": 0,
+                "endLine": 186,
+                "endChar": 0
+              },
+              "replacement": "        aidl_info.srcs.to_list() +\n        aidl_info.hdrs.to_list()\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ae8047fa_9154abb6",
+        "filename": "rules/cc/cc_aidl_code_gen.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-30T23:41:01Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_aidl_code_gen.bzl` to format the file, or apply the suggested fix.",
+      "revId": "01d8e89d66107b7f74eb89627c841aa0eade1118",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
