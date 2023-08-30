@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b00bca_21a5dd19",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-30T05:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "734655a6_52ee11ac",
+      "revId": "fc23e8cfeed4ea209403a81709c6e4188d3883ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7acce01_9a5e3523",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-29T21:26:30Z",
       "side": 1,
       "message": "add a comment on why this specific prefix string.\nalso does this work when an OUT_DIR is specified?\nand if such an OUT_DIR is not immediately under $ANDROID_BUID_TOP?",
+      "revId": "fc23e8cfeed4ea209403a81709c6e4188d3883ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b61e46_7eea578a",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-30T05:47:30Z",
+      "side": 1,
+      "message": "refactored",
+      "parentUuid": "b7acce01_9a5e3523",
       "revId": "fc23e8cfeed4ea209403a81709c6e4188d3883ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
