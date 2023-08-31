@@ -20,6 +20,7 @@ load("@soong_injection//java_toolchain:constants.bzl", "constants")
 load("//build/bazel/rules/java/errorprone:errorprone.bzl", "errorprone_global_flags")
 load(":bootclasspath_test.bzl", "bootclasspath_test_suite")
 load(":host_for_device_test.bzl", "host_for_device_test_suite")
+load(":jarjar_test.bzl", "jarjar_test_suite")
 load(":java_system_modules_test.bzl", "java_system_modules_test_suite")
 load(":java_xsd_config_library_test.bzl", "java_xsd_config_library_test_suite")
 load(":library_test.bzl", "java_library_test_suite")
@@ -42,17 +43,19 @@ java_system_modules_test_suite(name = "java_system_modules_tests")
 
 java_library_test_suite(name = "java_library_tests")
 
+jarjar_test_suite(name = "jarjar_tests")
+
 bootclasspath_test_suite(name = "bootclasspath_tests")
-
-versions_test_suite(name = "versions_tests")
-
-sdk_transition_test_suite(name = "sdk_transition_tests")
 
 host_for_device_test_suite(name = "host_for_device_test_suite")
 
 java_xsd_config_library_test_suite(name = "java_xsd_config_library_tests")
 
 platform_compat_config_test_suite(name = "platform_compat_config_tests")
+
+sdk_transition_test_suite(name = "sdk_transition_tests")
+
+versions_test_suite(name = "versions_tests")
 
 string_setting(
     name = "version",
