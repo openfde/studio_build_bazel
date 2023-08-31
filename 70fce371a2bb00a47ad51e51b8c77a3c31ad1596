@@ -16,6 +16,24 @@
       "message": "This will make it so that we can\u0027t ever install symlinks into apexes / partitions, because they would be resolved beforehand. I made this mistake before too: https://android-review.git.corp.google.com/c/platform/build/bazel/+/2093148/4/rules/apex/bazel_apexer_wrapper.py#59",
       "revId": "70fce371a2bb00a47ad51e51b8c77a3c31ad1596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5a41f0_f8a0d62f",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-08-31T20:54:39Z",
+      "side": 1,
+      "message": "I restored the old way of finding top and relativizing there. PTAL",
+      "parentUuid": "c0f9a890_789b13bb",
+      "revId": "70fce371a2bb00a47ad51e51b8c77a3c31ad1596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
