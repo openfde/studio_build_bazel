@@ -49,3 +49,22 @@ kt_jvm_library(
     srcs = ["example_lib/SomeKotlin.kt"],
     sdk_version = "current",
 )
+
+java_library(
+    name = "jarjar_java_lib",
+    srcs = ["example/HelloJarjar.java"],
+    jarjar_rules = "jarjar_rules.txt",
+    sdk_version = "current",
+    deps = [":hello_java_lib"],
+)
+
+java_binary(
+    name = "uses_jarjar_output",
+    srcs = ["example/UsesJarjarOutput.java"],
+    main_class = "com.bazel.example.UsesJarjarOutput",
+    target_compatible_with = select({
+        "//build/bazel/platforms/os:android": ["@platforms//:incompatible"],
+        "//conditions:default": [],
+    }),
+    deps = [":jarjar_java_lib"],
+)
