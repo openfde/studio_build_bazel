@@ -97,7 +97,7 @@ def kt_jvm_library(
         name = name,
         sdk_version = sdk_version,
         java_version = java_version,
-        exports = lib_name,
+        exports = [lib_name],
         tags = tags,
         target_compatible_with = target_compatible_with,
         visibility = visibility,

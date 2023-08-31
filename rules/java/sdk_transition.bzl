@@ -57,8 +57,12 @@ sdk_transition = transition(
 sdk_transition_attrs = {
     # This attribute must have a specific name to let the DexArchiveAspect propagate
     # through it.
-    "exports": attr.label(
+    "exports": attr.label_list(
+        providers = [JavaInfo],
         cfg = sdk_transition,
+    ),
+    "jarjar_rules": attr.label(
+        allow_single_file = True,
     ),
     "java_version": attr.string(),
     "sdk_version": attr.string(),
