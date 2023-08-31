@@ -75,7 +75,17 @@ sdk_transition_attrs = {
     # This attribute must have a specific name to let the DexArchiveAspect propagate
     # through it.
     "exports": attr.label(
+        providers = [JavaInfo],
         cfg = sdk_transition,
+    ),
+    "jarjar_rules": attr.label(
+        allow_single_file = True,
+    ),
+    "jarjar_tool": attr.label(
+        # this can't be a private attribute because jarjar can't depend on itself
+        allow_files = True,
+        executable = True,
+        cfg = "exec",
     ),
     "java_version": attr.string(),
     "sdk_version": attr.string(),
