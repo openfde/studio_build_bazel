@@ -1,0 +1,71 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052577529",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736440?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f6f7b8fd_ae82fb9a",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\":hello_java_lib\"],\n"
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\":jarjar_java_lib\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "08b2863e_1136b2c2",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-08-31T23:57:23Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/java/com/bazel/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "ad00e4e04bae383c61b17e0e2c2355184fa30b19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
