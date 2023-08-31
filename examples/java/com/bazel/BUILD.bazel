@@ -37,6 +37,7 @@ java_library(
     name = "hello_java_lib",
     srcs = ["example_lib/HelloLib.java"],
     sdk_version = "current",
+    visibility = ["//build/bazel/examples/java:__subpackages__"],
 )
 
 java_import(

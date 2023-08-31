@@ -20,6 +20,7 @@ load(
     "android_library_aosp_internal_macro",
 )
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
+load("//build/bazel/rules/java:jarjar.bzl", "run_jarjar")
 load("//build/bazel/rules/kotlin:kt_jvm_library.bzl", "make_kt_compiler_opt")
 
 # TODO(b/277801336): document these attributes.
@@ -27,6 +28,7 @@ def android_library(
         name,
         sdk_version = None,
         errorprone_force_enable = None,
+        jarjar_rules = None,
         javacopts = [],
         java_version = None,
         tags = [],
@@ -71,6 +73,8 @@ def android_library(
         aar = name + ".aar",
         name = name,
         sdk_version = sdk_version,
+        jarjar_rules = jarjar_rules,
+        jarjar_tool = "//external/jarjar:jarjar-binary" if jarjar_rules else None,
         java_version = java_version,
         exports = lib_name,
         tags = tags,
@@ -89,6 +93,19 @@ def _android_library_sdk_transition_impl(ctx):
         target_file = ctx.attr.exports[0][AndroidIdeInfo].aar,
     )
 
+    java_info = ctx.attr.exports[0][JavaInfo]
+    default_info = ctx.attr.exports[0][DefaultInfo]
+
+    if ctx.attr.jarjar_rules:
+        jarjar_info = run_jarjar(
+            ctx,
+            ctx.attr.exports[0][JavaInfo],
+            ctx.file.jarjar_rules,
+            ctx.executable.jarjar_tool,
+        )
+        java_info = jarjar_info.java_info
+        default_info = jarjar_info.default_info
+
     providers = []
     if AndroidLibraryAarInfo in ctx.attr.exports[0]:
         providers.append(ctx.attr.exports[0][AndroidLibraryAarInfo])
@@ -96,12 +113,13 @@ def _android_library_sdk_transition_impl(ctx):
         android = ctx.attr.exports[0].android,
         java = ctx.attr.exports[0].java,
         providers = providers + [
+            default_info,
+            java_info,
             ctx.attr.exports[0][StarlarkAndroidResourcesInfo],
             ctx.attr.exports[0][AndroidLibraryResourceClassJarProvider],
             ctx.attr.exports[0][AndroidIdlInfo],
             ctx.attr.exports[0][BaselineProfileProvider],
             ctx.attr.exports[0][DataBindingV2Info],
-            ctx.attr.exports[0][JavaInfo],
             ctx.attr.exports[0][ProguardSpecProvider],
             ctx.attr.exports[0][AndroidProguardInfo],
             ctx.attr.exports[0][AndroidNativeLibsInfo],
@@ -110,7 +128,6 @@ def _android_library_sdk_transition_impl(ctx):
             ctx.attr.exports[0][InstrumentedFilesInfo],
             ctx.attr.exports[0][Actions],
             ctx.attr.exports[0][OutputGroupInfo],
-            ctx.attr.exports[0][DefaultInfo],
         ],
     )
 

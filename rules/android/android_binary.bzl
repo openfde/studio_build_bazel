@@ -18,6 +18,7 @@ load(
     "//build/bazel/rules/android/android_binary_aosp_internal:rule.bzl",
     "android_binary_aosp_internal_macro",
 )
+load("//build/bazel/rules/java:jarjar.bzl", "run_jarjar")
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
 load("android_app_certificate.bzl", "android_app_certificate_with_default_cert")
 load("android_app_keystore.bzl", "android_app_keystore")
@@ -55,6 +56,7 @@ def android_binary(
         certificate_name = None,
         sdk_version = None,
         errorprone_force_enable = None,
+        jarjar_rules = None,
         javacopts = [],
         java_version = None,
         tags = [],
@@ -124,6 +126,8 @@ def android_binary(
     android_binary_sdk_transition(
         name = name,
         sdk_version = sdk_version,
+        jarjar_rules = jarjar_rules,
+        jarjar_tool = "//external/jarjar:jarjar-binary" if jarjar_rules else None,
         java_version = java_version,
         exports = bin_name,
         tags = tags,
@@ -137,19 +141,32 @@ def android_binary(
 # test ensures that the wrapper's providers and the wrapped rule's do
 # match.
 def _android_binary_sdk_transition_impl(ctx):
+    java_info = ctx.attr.exports[0][JavaInfo]
+    default_info = ctx.attr.exports[0][DefaultInfo]
+
+    if ctx.attr.jarjar_rules:
+        jarjar_info = run_jarjar(
+            ctx,
+            ctx.attr.exports[0][JavaInfo],
+            ctx.file.jarjar_rules,
+            ctx.executable.jarjar_tool,
+        )
+        java_info = jarjar_info.java_info
+        default_info = jarjar_info.default_info
+
     return struct(
         android = ctx.attr.exports[0].android,
         providers = [
+            default_info,
+            java_info,
             ctx.attr.exports[0][AndroidIdlInfo],
             ctx.attr.exports[0][InstrumentedFilesInfo],
             ctx.attr.exports[0][DataBindingV2Info],
-            ctx.attr.exports[0][JavaInfo],
             ctx.attr.exports[0][AndroidIdeInfo],
             ctx.attr.exports[0][ApkInfo],
             ctx.attr.exports[0][AndroidPreDexJarInfo],
             ctx.attr.exports[0][AndroidFeatureFlagSet],
             ctx.attr.exports[0][OutputGroupInfo],
-            ctx.attr.exports[0][DefaultInfo],
         ],
     )
 
