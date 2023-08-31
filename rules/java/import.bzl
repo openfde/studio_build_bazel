@@ -41,7 +41,7 @@ def java_import(
         name = name,
         sdk_version = "none",
         java_version = None,
-        exports = lib_name,
+        exports = [lib_name],
         tags = tags,
         target_compatible_with = target_compatible_with,
         visibility = visibility,
