@@ -58,7 +58,7 @@ def _target_test_impl(env, target):
     target_subject.default_outputs().contains_at_least([output_jar_source_path])
     target_subject.runfiles().contains_at_least([
         "__main__/" + output_jar_source_path,
-        "__main__/system/tools/sysprop/libsysprop-library-stub-platform_private.jar",
+        "__main__/system/tools/sysprop/libsysprop-library-stub-platform.jar",
     ])
     target_subject.has_provider(JavaInfo)
 
@@ -69,7 +69,7 @@ def _java_sysprop_library_java_action_test(name):
     analysis_test(name, target = target_name, impl = _java_action_test_impl)
 
 def _java_action_test_impl(env, target):
-    stubs_prefix = "system/tools/sysprop/libsysprop-library-stub-platform_private-hjar"
+    stubs_prefix = "system/tools/sysprop/libsysprop-library-stub-platform-hjar"
 
     env.expect.that_target(target).action_named("Javac").inputs().contains_at_least([
         "build/bazel/rules/java/foo.sysprop.srcjar",
