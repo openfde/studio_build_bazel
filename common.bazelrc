@@ -80,6 +80,7 @@ build --android_sdk=//prebuilts/sdk:android_sdk
 build --incompatible_enable_android_toolchain_resolution
 common --experimental_enable_android_migration_apis
 common --incompatible_java_common_parameters
+common --experimental_java_library_export
 build --android_databinding_use_v3_4_args
 build --experimental_android_databinding_v2
 build --define=android_incremental_dexing_tool=d8_dexbuilder
