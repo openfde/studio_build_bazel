@@ -20,24 +20,66 @@ RuntimeCompileTimeJarMappingInfo = provider("Compile_jarInfo", fields = {
 
 _ATTRS = ["deps", "exports", "runtime_deps"]
 
-def get_jar_pairs_from_java_info(java_info):
-    #target_java_info = target[JavaInfo]
-    #transitive_runtime_jars = target_java_info.transitive_runtime_jars.to_list()
-    #transitive_runtime_jar_paths = {j.short_path: j for j in transitive_runtime_jars}
-    #transitive_compile_jar_paths = {j.short_path: j for j in target_java_info.transitive_compile_time_jars.to_list()}
-    #transitive_runtime_jar_path_to_compile_jar = {
-    #    full_jar_path: j
-    #    for j in transitive_compile_jar_paths.values()
-    #    for full_jar_path in [_compile_jar_path_to_full_jar_path(j.short_path)]
-    #    if full_jar_path in transitive_runtime_jar_paths
-    #}
+def build_jar_mappings(runtime_compile_time_jar_pairs):
+    """build_jar_mappings turns an associative array of pairs of JARs into two dicts keyed on either the first or second element of the pair
 
-    return [
-        (
-            java_info.runtime_output_jars[0] if len(java_info.runtime_output_jars) else None,
-            java_info.compile_jars.to_list()[0],
-        ),
-    ]
+    Args:
+        runtime_compile_time_jar_pairs (list[(File, File)]): a list of pairs of corresponding runtime and compile time jars
+    Returns:
+        (dict[str, File], dict[str, File]): two dicts, one keyed on runtime jar paths, the other keyed on compile jar paths
+    """
+    transitive_runtime_to_compile_time_jar_mapping = {}
+    transitive_compile_time_to_runtime_jar_mapping = {}
+    for (runtime_jar, compile_time_jar) in runtime_compile_time_jar_pairs:
+        if runtime_jar:
+            existing_jar = transitive_runtime_to_compile_time_jar_mapping.get(runtime_jar.short_path, None)
+            if compile_time_jar and existing_jar and existing_jar != compile_time_jar:
+                fail(
+                    ("runtime jar (%s) is being added twice in transitive_runtime_to_compile_time_jar_mapping: " +
+                     "current value (%s), new value (%s)") % (
+                        runtime_jar,
+                        existing_jar,
+                        compile_time_jar,
+                    ),
+                )
+            elif not existing_jar and compile_time_jar:
+                transitive_runtime_to_compile_time_jar_mapping[runtime_jar.short_path] = compile_time_jar
+        if compile_time_jar:
+            existing_jar = transitive_compile_time_to_runtime_jar_mapping.get(compile_time_jar.short_path, None)
+            if runtime_jar and existing_jar and existing_jar != runtime_jar:
+                fail(
+                    ("compile jar (%s) is being added twice in transitive_compile_time_to_runtime_jar_mapping: " +
+                     "current value (%s), new value (%s)") % (
+                        compile_time_jar,
+                        existing_jar,
+                        runtime_jar,
+                    ),
+                )
+            elif not existing_jar and runtime_jar:
+                transitive_compile_time_to_runtime_jar_mapping[compile_time_jar.short_path] = runtime_jar
+
+    return transitive_runtime_to_compile_time_jar_mapping, transitive_compile_time_to_runtime_jar_mapping
+
+def get_jar_pairs_from_java_info(ctx, java_info):
+    """get_jar_pairs_from_java_info extracts corresponding runtime and compile time JARs
+
+    Returns:
+        list[(File, File)]: a list of pairs of (runtime JAR, compile time JAR)
+    """
+    runtime_jars = java_info.runtime_output_jars
+    compile_jars = java_info.compile_jars.to_list()
+
+    jar_pairs = []
+    for i in range(max(len(runtime_jars), len(compile_jars))):
+        runtime_jar = None
+        compile_jar = None
+        if len(runtime_jars) > i:
+            runtime_jar = runtime_jars[i]
+        if len(compile_jars) > i:
+            compile_jar = compile_jars[i]
+        jar_pairs.append((runtime_jar, compile_jar))
+
+    return jar_pairs
 
 def _runtime_compile_time_jar_mapping_aspect_impl(target, ctx):
     deps = []
@@ -45,7 +87,7 @@ def _runtime_compile_time_jar_mapping_aspect_impl(target, ctx):
         if type(getattr(ctx.rule.attr, attr, None)) == "list":
             deps.extend(getattr(ctx.rule.attr, attr))
 
-    direct_jar_mapping = get_jar_pairs_from_java_info(target[JavaInfo])
+    direct_jar_mapping = get_jar_pairs_from_java_info(ctx, target[JavaInfo])
 
     transitive_runtime_compile_time_jar_mappings = []
     for attr, attr_targets in get_dep_targets(
