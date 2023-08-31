@@ -21,6 +21,7 @@ load("//build/bazel/rules/java/errorprone:errorprone.bzl", "errorprone_global_fl
 load(":bootclasspath.bzl", "bootclasspath")
 load(":bootclasspath_test.bzl", "bootclasspath_test_suite")
 load(":host_for_device_test.bzl", "host_for_device_test_suite")
+load(":jarjar_test.bzl", "jarjar_test_suite")
 load(":java_aconfig_library_test.bzl", "java_aconfig_library_rt_test_suite", "java_aconfig_library_test_suite")
 load(":java_resources_test.bzl", "java_resources_test_suite")
 load(":java_sysprop_library_test.bzl", "java_sysprop_library_test_suite")
@@ -48,11 +49,9 @@ java_library_test_suite(name = "java_library_tests")
 
 bootclasspath_test_suite(name = "bootclasspath_tests")
 
+jarjar_test_suite(name = "jarjar_tests")
+
 java_resources_test_suite(name = "java_resources_test_suite")
-
-versions_test_suite(name = "versions_tests")
-
-sdk_transition_test_suite(name = "sdk_transition_tests")
 
 host_for_device_test_suite(name = "host_for_device_test_suite")
 
@@ -65,6 +64,10 @@ java_aconfig_library_test_suite(name = "java_aconfig_library_test")
 java_aconfig_library_rt_test_suite(name = "java_aconfig_library_rt_test")
 
 java_sysprop_library_test_suite(name = "java_sysprop_library_tests")
+
+sdk_transition_test_suite(name = "sdk_transition_tests")
+
+versions_test_suite(name = "versions_tests")
 
 string_setting(
     name = "version",
