@@ -18,8 +18,9 @@ load(
     "@rules_java//java:defs.bzl",
     _java_library = "java_library",
 )
-load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
+load(":sdk_transition.bzl", "sdk_transition_attrs")
 load(":import.bzl", "java_import")
+load(":jarjar.bzl", "run_jarjar")
 
 # TODO(b/277801336): document these attributes.
 def java_library(
@@ -28,6 +29,7 @@ def java_library(
         deps = [],
         javacopts = [],
         sdk_version = None,
+        jarjar_rules = None,
         java_version = None,
         errorprone_force_enable = None,
         tags = [],
@@ -69,12 +71,11 @@ def java_library(
 
     java_library_sdk_transition(
         name = name,
-        sdk_version = sdk_version,
-        java_version = java_version,
         exports = lib_name,
-        tags = tags,
-        target_compatible_with = target_compatible_with,
-        visibility = ["//visibility:public"],
+        jarjar_rules = jarjar_rules,
+        jarjar_tool = "//external/jarjar:jarjar-binary" if jarjar_rules else None,
+        java_version = java_version,
+        sdk_version = sdk_version,
     )
 
 # The list of providers to forward was determined using cquery on one
@@ -83,12 +84,20 @@ def java_library(
 # test ensures that the wrapper's providers and the wrapped rule's do
 # match.
 def _java_library_sdk_transition_impl(ctx):
+    java_info = ctx.attr.exports[0][JavaInfo]
+    default_info = ctx.attr.exports[0][DefaultInfo]
+
+    if ctx.attr.jarjar_rules:
+        jarjar_info = run_jarjar(ctx, ctx.attr.exports[0][JavaInfo])
+        java_info = jarjar_info.java_info
+        default_info = jarjar_info.default_info
+
     return [
-        ctx.attr.exports[0][JavaInfo],
+        java_info,
+        default_info,
         ctx.attr.exports[0][InstrumentedFilesInfo],
         ctx.attr.exports[0][ProguardSpecProvider],
         ctx.attr.exports[0][OutputGroupInfo],
-        ctx.attr.exports[0][DefaultInfo],
     ]
 
 java_library_sdk_transition = rule(
