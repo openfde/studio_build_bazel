@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab1156e_5bb9c616",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-01T17:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16104bdb_4ccb4648",
+      "revId": "e1938059a5042633a2909603a2ae53b8a3fed242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0463fd2_951f4c82",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-01T15:49:07Z",
       "side": 1,
       "message": "I am having a slight difficulty understanding how it would be okay for\n`_relativize(\"../x\")` and `_relative(\"../../x\")` both to yield same result.",
+      "revId": "e1938059a5042633a2909603a2ae53b8a3fed242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bb690f_b099e43f",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-01T17:51:18Z",
+      "side": 1,
+      "message": "It\u0027s about relativizing both `../../x` and `../../b` to `../x` and `../b`.",
+      "parentUuid": "b0463fd2_951f4c82",
       "revId": "e1938059a5042633a2909603a2ae53b8a3fed242",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
