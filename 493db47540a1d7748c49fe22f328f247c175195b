@@ -200,6 +200,73 @@
       "message": "File is not formatted. Run `buildifier examples/java/com/bazel/BUILD.bazel` to format the file, or apply the suggested fix.",
       "revId": "493db47540a1d7748c49fe22f328f247c175195b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052579364",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "b3c2f478_4e43363d",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 56,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\":hello_java_lib\"],\n"
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 66,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 70,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\":jarjar_java_lib\"],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8ffee835_2a7b1573",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-01T08:43:41Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/java/com/bazel/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "493db47540a1d7748c49fe22f328f247c175195b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
