@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0079030a_58e0a466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-01T19:28:19Z",
+      "side": 1,
+      "message": "Can a test be added to `/build/soong/tests/`",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
