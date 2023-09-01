@@ -69,6 +69,23 @@
       "parentUuid": "39f7be00_f5e33782",
       "revId": "8acb4b09b4d17b166aed4fad39e5621ec11229ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f5b298_053bdc56",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-01T15:49:07Z",
+      "side": 1,
+      "message": "nit: isn\u0027t maxsize\u003dNone the default anyways? And I think it\u0027s more common to use `@cache` if you\u0027re happy with default args.",
+      "revId": "8acb4b09b4d17b166aed4fad39e5621ec11229ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
