@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f7d75a_adb5e253",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-01T23:47:04Z",
+      "side": 1,
+      "message": "This CL description doesn\u0027t explain what the actual problem is, which makes it less easy/straightforward to review.\n\ni.e. without this CL, what breaks?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0079030a_58e0a466",
@@ -14,6 +37,47 @@
       "writtenOn": "2023-09-01T19:28:19Z",
       "side": 1,
       "message": "Can a test be added to `/build/soong/tests/`",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c65845e9_5750c80d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-01T23:47:04Z",
+      "side": 1,
+      "message": "+1 \n\nManually testing the movable build top issue is not sufficient.",
+      "parentUuid": "0079030a_58e0a466",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18da42b_10b69c29",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-01T23:47:04Z",
+      "side": 1,
+      "message": "This could use more context. What\u0027s the issue, and why does it need fixing?",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 56
+      },
       "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
