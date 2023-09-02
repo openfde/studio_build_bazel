@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7db36f5a_191198cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-02T01:25:50Z",
+      "side": 1,
+      "message": "regarding staging_dir_builder or the entire workflow?\n\nthe process of `m, move top, removing bazel output dir, and then m` is far too long to have as a regular workflow. Staging_dir_builder already has a test.\n\nHow about `ls`ing a symlinked file and verifying its value as `../../../something`?",
+      "parentUuid": "c65845e9_5750c80d",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c18da42b_10b69c29",
         "filename": "rules/staging_dir_builder.py",
         "patchSetId": 16
