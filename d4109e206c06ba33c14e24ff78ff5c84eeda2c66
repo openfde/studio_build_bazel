@@ -63,6 +63,63 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d9",
       "fixSuggestions": [
         {
+          "fixId": "62c166d4_96aba4b0",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "    deps \u003d [\n        \"neverlink_java_lib\",\n        \":hello_java_lib\",\n    ],\n"
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 63,
+                "startChar": 0,
+                "endLine": 63,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"example/HelloWorld.java\"],\n"
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3bb61232_046e1b72",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-06T23:12:24Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/java/com/bazel/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "d4109e206c06ba33c14e24ff78ff5c84eeda2c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052983864",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d9",
+      "fixSuggestions": [
+        {
           "fixId": "944fa5f6_19cd3ec1",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -99,6 +156,53 @@
         "id": 1757831
       },
       "writtenOn": "2023-09-06T23:12:18Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
+      "revId": "d4109e206c06ba33c14e24ff78ff5c84eeda2c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052983864",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "a14759ac_7b3e583c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 85,
+                "endChar": 0
+              },
+              "replacement": "            #or hjar in transitive_runtime_jars_map:\n            #TODO should hjars be linkjars or neverlink?\n            # no they shouldn\u0027t be because if they were link they\u0027d be the transitive runtime jars already\n"
+            },
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 114,
+                "startChar": 0,
+                "endLine": 115,
+                "endChar": 0
+              },
+              "replacement": "        j\n        for d in neverlink_compile_deps\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9aa64f40_20d8c63f",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-06T23:12:24Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
       "revId": "d4109e206c06ba33c14e24ff78ff5c84eeda2c66",
@@ -196,6 +300,103 @@
         "id": 1757831
       },
       "writtenOn": "2023-09-06T23:12:18Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "d4109e206c06ba33c14e24ff78ff5c84eeda2c66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000052983864",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "57b8d544_79e64c00",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 64,
+                "startChar": 0,
+                "endLine": 71,
+                "endChar": 0
+              },
+              "replacement": "def _test_jarjar(\n        *,\n        dep_neverlink \u003d False,\n        dep_exports_transitive_dep \u003d False,\n        transitive_dep_neverlink \u003d False,\n        expected_runtime_jars \u003d [],\n        expected_compile_time_jars \u003d []):\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 74,
+                "endChar": 0
+              },
+              "replacement": "        name +\u003d \"-dep_neverlink\"\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "        name +\u003d \"-dep_exports_transitive_dep\"\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 77,
+                "startChar": 0,
+                "endLine": 78,
+                "endChar": 0
+              },
+              "replacement": "        name +\u003d \"-transitive_dep_neverlink\"\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "            [transitive_dep_name] if dep_exports_transitive_dep else []\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 128,
+                "startChar": 0,
+                "endLine": 159,
+                "endChar": 0
+              },
+              "replacement": "        _test_jarjar(**testcase)\n        for testcase in [\n            {\n                \"dep_neverlink\": False,\n                \"dep_exports_transitive_dep\": False,\n                \"transitive_dep_neverlink\": False,\n                \"expected_runtime_jars\": [\n                    \"dep_private-jarjar.jar\",\n                    \"transitive_dep_private-jarjar.jar\",\n                    \"target_private-jarjar.jar\",\n                ],\n                \"expected_compile_time_jars\": [\n                    \"dep_private-jarjar.jar\",\n                    \"target_private-jarjar.jar\",\n                    \"transitive_dep_private-jarjar.jar\",\n                ],\n            },\n            #{\n            #    \"dep_neverlink\": True,\n            #    \"dep_exports_transitive_dep\": False,\n            #    \"transitive_dep_neverlink\": False,\n            #    \"expected_runtime_jars\": [\n            #         \"target_private-jarjar.jar\",\n            #    ],\n            #    \"expected_compile_time_jars\": [\n            #         \"dep_private.jar\",\n            #         \"dep_private-hjar.jar\",\n            #         \"target_private-jarjar.jar\",\n            #         \"target_private-jarjar-hjar.jar\",\n            #     ],\n            #},\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 235,
+                "startChar": 0,
+                "endLine": 236,
+                "endChar": 0
+              },
+              "replacement": "        ]\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0396a419_a4b41f54",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-06T23:12:24Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/java/jarjar_test.bzl` to format the file, or apply the suggested fix.",
       "revId": "d4109e206c06ba33c14e24ff78ff5c84eeda2c66",
