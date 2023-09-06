@@ -58,6 +58,16 @@ config_setting(
 )
 
 config_setting(
+    name = "unbundled_app",
+    constraint_values = [
+        arch_variant_to_constraints["android"],
+    ],
+    flag_values = {
+        ":api_domain": "unbundled_app",
+    },
+)
+
+config_setting(
     name = "in_apex",
     flag_values = {
         ":within_apex": "True",
