@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd1a0bf_ac65e7b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-09-06T18:06:35Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f1f7d75a_adb5e253",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0079030a_58e0a466",
@@ -97,6 +121,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9f48df1_460be05c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-09-06T18:06:35Z",
+      "side": 1,
+      "message": "As a reviewer, it\u0027s rather unclear that rules/staging_dir_builder_test.sh is accurately verifying any of your changes. Does that test start to fail if you were to submit the other CL on this topic, without the change in this CL?\n\nPerhaps we just need a bit of explanation as to how the existing test is sufficient.\n\nI can\u0027t fully speak for Jin and Usta, but your \"Test\" line containing only a manual verification is what\u0027s troubling for me here.",
+      "parentUuid": "88586f9b_194f04d8",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c18da42b_10b69c29",
         "filename": "rules/staging_dir_builder.py",
         "patchSetId": 16
@@ -113,6 +155,53 @@
         "startChar": 13,
         "endLine": 90,
         "endChar": 56
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b934c77_fbdfec22",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-09-06T18:06:35Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c18da42b_10b69c29",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb89165f_dbd42015",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-09-06T18:06:35Z",
+      "side": 1,
+      "message": "This documentation needs improvement. What is a \"workable solution\" ? What is underlying bug is this trying to fix? \n\nIt\u0027s unclear by skimming this what \"make everything the same relative directory\" means. Perhaps provide an example of a problematic path, and then how this function would fix this.\n\nSee the extensive documentation above starting with \"Because Bazel execution is a symlink forest\"...  Path and symlink solutions are confusing, and can be overwhelming without extensive justification.",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 14
       },
       "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
