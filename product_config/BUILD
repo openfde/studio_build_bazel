@@ -54,6 +54,7 @@ _bool_variables = [
     "always_use_prebuilt_sdks",
     "arc",
     "binder32bit",
+    "build_broken_incorrect_partition_images",
     "build_from_text_stub",
     "compressed_apex",
     "debuggable",
