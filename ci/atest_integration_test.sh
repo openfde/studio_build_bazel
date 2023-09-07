@@ -35,6 +35,9 @@ if [ ! -n "${TARGET_PRODUCT}" ] || [ ! -n "${TARGET_BUILD_VARIANT}" ] ; then
     TARGET_BUILD_VARIANT=userdebug
 fi
 
+remote_cache="grcps://${RBE_service%:*}"
+echo ${remote_cache}
+
 out=$(get_build_var PRODUCT_OUT)
 
 # ANDROID_BUILD_TOP is deprecated, so don't use it throughout the script.
@@ -66,6 +69,7 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   --bazel-arg=--build_metadata=ab_branch="${BRANCH_NAME}" \
   --bazel-arg=--build_metadata=ab_target="${BUILD_TARGET_NAME}" \
   "$@" \
+  --bazel-arg=--remote_cache="${remote_cache}" \
   HelloWorldHostTest \
   sysprop_test \
   merge_annotation_zips_test
