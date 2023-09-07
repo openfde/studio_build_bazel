@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0b9b4cc_dbfe963e",
+        "filename": "common.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-07T10:38:08Z",
+      "side": 1,
+      "message": "These should be in the internal bazelrc.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 38
+      },
+      "revId": "3fec4aae645d65d0c1732a5880ab9011154d86b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d02183_485812be",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-07T10:38:08Z",
+      "side": 1,
+      "message": "Adding a new test target is not correct, because `b test //path/to:my_test` should just work with `--config\u003dremote_avd` or without, letting the top level test suite decide with internal tradefed test to run (e.g. `  //packages/modules/adb:adbd_test__tf_device_test`). This new test target is also not integrated with the tradefed harness.\n\ni.e. I expected this command to work: ```\n$ b test //packages/modules/adb:adbd_test --test_output\u003dstreamed --//build/bazel_common_rules/rules/remote_device:build_id\u003d10773279 --config\u003dremote_avd\n```",
+      "range": {
+        "startLine": 568,
+        "startChar": 8,
+        "endLine": 571,
+        "endChar": 9
+      },
+      "revId": "3fec4aae645d65d0c1732a5880ab9011154d86b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
