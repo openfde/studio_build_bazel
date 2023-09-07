@@ -6,21 +6,25 @@ ATEST_TF_LAUNCHER="{atest_tradefed_launcher}"
 ATEST_HELPER="{atest_helper}"
 TRADEFED_CLASSPATH="{tradefed_classpath}"
 PATH_ADDITIONS="{path_additions}"
+LAUNCH_AVD_EXECUTABLE="{device_script}"
+
 read -a ADDITIONAL_TRADEFED_OPTIONS <<< "{additional_tradefed_options}"
 
 export PATH="${PATH_ADDITIONS}:${PATH}"
 export ATEST_HELPER="${ATEST_HELPER}"
 export TF_PATH="${TRADEFED_CLASSPATH}"
 
-# Prepend the REMOTE_JAVA_HOME environment variable to the path to ensure
-# that all Java invocations throughout the test execution flow use the same
-# version.
-if [ ! -z "${REMOTE_JAVA_HOME}" ]; then
-  export PATH="${REMOTE_JAVA_HOME}/bin:${PATH}"
+# Execute device launch script if set. This is for remote device test.
+if [ ! -z LAUNCH_AVD_EXECUTABLE ];
+then
+    # Set java path for remote environment.
+    JAVA_HOME=/jdk/jdk17/linux-x86
+    export PATH=$JAVA_HOME/bin:$PATH
+    java -version
+    $LAUNCH_AVD_EXECUTABLE
 fi
 
 exit_code_file="$(mktemp /tmp/tf-exec-XXXXXXXXXX)"
-
 "${ATEST_TF_LAUNCHER}" template/atest_local_min \
     --template:map test=atest \
     --template:map reporters="${SCRIPT_DIR}/result-reporters.xml" \

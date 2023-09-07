@@ -302,4 +302,12 @@ def android_product(*, name, soong_variables, extra_constraints = []):
         native.platform(
             name = name + "_" + suffix,
             constraint_values = common_constraints + constraints,
+            exec_properties = {
+                "container-image": "docker://gcr.io/pesto-device-test-experimental/experimental@sha256:da96aaa36d022fde96e8ffd0b709e14ad13bd580a2aa0bef90ddd59fb7e3cbea",
+                "dockerNetwork": "standard",
+                "dockerPrivileged": "true",
+                #"dockerRunAsContainerProvidedUser": "0:0,1100,1200",
+                "dockerRunAsRoot": "true",
+                "OSFamily": "Linux",
+            },
         )
