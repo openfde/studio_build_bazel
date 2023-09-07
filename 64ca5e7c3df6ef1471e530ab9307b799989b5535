@@ -53,6 +53,53 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d11",
       "fixSuggestions": [
         {
+          "fixId": "713df849_973ad15f",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 59,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "        \":hello_java_lib\",\n"
+            },
+            {
+              "path": "examples/java/com/bazel/BUILD.bazel",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 61,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "65df670d_e43d48b1",
+        "filename": "examples/java/com/bazel/BUILD.bazel",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-07T18:14:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/java/com/bazel/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "64ca5e7c3df6ef1471e530ab9307b799989b5535",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053072380",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d11",
+      "fixSuggestions": [
+        {
           "fixId": "fd63ddb6_be80d0fd",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -79,6 +126,43 @@
         "id": 1757831
       },
       "writtenOn": "2023-09-07T18:14:25Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
+      "revId": "64ca5e7c3df6ef1471e530ab9307b799989b5535",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053072380",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d11",
+      "fixSuggestions": [
+        {
+          "fixId": "b0ad3562_fbf9b019",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 65,
+                "startChar": 0,
+                "endLine": 65,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "881b70d9_4a10829d",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-07T18:14:42Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
       "revId": "64ca5e7c3df6ef1471e530ab9307b799989b5535",
