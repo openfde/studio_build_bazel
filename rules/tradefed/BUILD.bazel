@@ -1,5 +1,13 @@
+load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
 load(":tradefed_test.bzl", "tradefed_test_suite")
+
+package(default_visibility = ["//visibility:public"])
 
 exports_files(glob(["*.tpl"]))
 
 tradefed_test_suite(name = "tradefed_tests")
+
+string_flag(
+    name = "class-method-reference",
+    build_setting_default = "",
+)
