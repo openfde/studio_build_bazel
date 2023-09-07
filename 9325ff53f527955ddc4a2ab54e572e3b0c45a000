@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46c6c7e_f8ee23e9",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-09-07T23:28:11Z",
+      "side": 1,
+      "message": "nit: Theoretically it would a little bit faster if the ndk_libs you created from the other cl already have all the \".ndk\" suffix removed. But I don\u0027t have a strong opinion on this.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 110
+      },
+      "revId": "9325ff53f527955ddc4a2ab54e572e3b0c45a000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
