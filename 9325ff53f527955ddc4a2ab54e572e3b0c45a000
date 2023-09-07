@@ -46,6 +46,30 @@
       },
       "revId": "9325ff53f527955ddc4a2ab54e572e3b0c45a000",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "309ae02e_0d5a7654",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-09-07T23:46:42Z",
+      "side": 1,
+      "message": "Interesting indeed:) Ack",
+      "parentUuid": "0ff7bc78_12afa357",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 110
+      },
+      "revId": "9325ff53f527955ddc4a2ab54e572e3b0c45a000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
