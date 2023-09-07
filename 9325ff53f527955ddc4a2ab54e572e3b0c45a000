@@ -22,6 +22,30 @@
       },
       "revId": "9325ff53f527955ddc4a2ab54e572e3b0c45a000",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff7bc78_12afa357",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-07T23:43:44Z",
+      "side": 1,
+      "message": "I think you are right. Interestingly, we will have a different tradeoff there because removeSuffix will run in every bp2build invocation for every module variant. Depending on the CUJ, that might fare slightly worse.\n\n(fwiw, I think it might not be worth optimizing it now)",
+      "parentUuid": "f46c6c7e_f8ee23e9",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 110
+      },
+      "revId": "9325ff53f527955ddc4a2ab54e572e3b0c45a000",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
