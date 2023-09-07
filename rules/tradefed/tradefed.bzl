@@ -121,6 +121,10 @@ _TRADEFED_TEST_ATTRIBUTES = {
         default = "/data/local/tmp",
         doc = "Directory to install tests onto the device for generated config",
     ),
+    "test_filter_generator": attr.label(
+        allow_single_file = True,
+        doc = "",
+    ),
     "test_language": attr.string(
         default = "",
         values = ["", LANGUAGE_CC, LANGUAGE_JAVA],
@@ -259,6 +263,11 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
 
     test_runfiles = []
 
+    test_filter_output = None
+    if ctx.attr.test_filter_generator:
+        test_filter_output = ctx.file.test_filter_generator
+        test_runfiles.append(test_filter_output)
+
     out = ctx.actions.declare_file(test_basename, sibling = test_config)
 
     # Copy the test executable to the test cases directory
@@ -321,13 +330,14 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
         output = script,
         is_executable = True,
         substitutions = {
-            "{MODULE}": test_basename,
+            "{module_name}": test_basename,
             "{atest_tradefed_launcher}": _abspath(ctx.file._atest_tradefed_launcher.short_path),
             "{atest_helper}": _abspath(ctx.file._atest_helper.short_path),
             "{tradefed_classpath}": _classpath(ctx.files._tradefed_dependencies),
             "{path_additions}": ":".join(path_additions),
             "{root_relative_tests_dir}": root_relative_tests_dir,
             "{additional_tradefed_options}": " ".join(tradefed_options),
+            "{test_filter_output}": _abspath(test_filter_output.short_path) if test_filter_output else "",
         },
     )
 
@@ -442,6 +452,7 @@ def tradefed_test_suite(
         deviceless_test_config = None,
         device_driven_test_config = None,
         host_driven_device_test_config = None,
+        test_filter_generator = None,
         runs_on = []):
     """The tradefed_test_suite macro groups all three test types under a single test_suite.o
 
@@ -506,6 +517,7 @@ def tradefed_test_suite(
             ("template_install_base", template_install_base),
             # Test language helps to determine test_executable and fit test into config templates.
             ("test_language", test_language),
+            ("test_filter_generator", test_filter_generator),
             ("suffix", suffix),
             # There shouldn't be package-external dependencies on the internal tests.
             ("visibility", ["//visibility:private"]),
@@ -576,6 +588,37 @@ def tradefed_test_suite(
         tags = tags,
         target_compatible_with = ["//build/bazel/platforms/os:linux"],
     )
+
+def _cc_test_filter_generator_impl(ctx):
+    output = ctx.actions.declare_file("cc_test_filter")
+    args = ["--out", output.path]
+
+    for f in ctx.files.srcs:
+        args.extend(["--class-file", f.path])
+
+    args.extend(["--test-reference", "HelloWorldTest1#SayHelloWorld1"])
+
+    ctx.actions.run(
+        inputs = ctx.files.srcs,
+        outputs = [output],
+        arguments = args,
+        executable = ctx.attr._executable.files_to_run.executable,
+        progress_message = "TODO",
+    )
+
+    return [DefaultInfo(
+        files = depset([output]),
+    )]
+
+cc_test_filter_generator = rule(
+    attrs = {
+        "srcs": attr.label_list(allow_files = True),
+        "_executable": attr.label(default = "//tools/asuite/atest:cc-test-filter-generator"),
+    },
+    implementation = _cc_test_filter_generator_impl,
+    toolchains = ["@bazel_tools//tools/cpp:toolchain_type"],
+    doc = "TODO",
+)
 
 def _abspath(relative):
     return "${TEST_SRCDIR}/${TEST_WORKSPACE}/" + relative
