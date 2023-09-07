@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3147b975_b66e6ae3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-07T21:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd1a0bf_ac65e7b4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0079030a_58e0a466",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 16
@@ -137,6 +161,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d195ff6c_621f9c2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-07T21:37:28Z",
+      "side": 1,
+      "message": "Added build/soong/tests/relative-symlinks-test.sh",
+      "parentUuid": "d9f48df1_460be05c",
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c18da42b_10b69c29",
@@ -184,6 +226,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98584319_c098a95a",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-07T21:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b934c77_fbdfec22",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 56
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb89165f_dbd42015",
@@ -197,6 +263,30 @@
       "writtenOn": "2023-09-06T18:06:35Z",
       "side": 1,
       "message": "This documentation needs improvement. What is a \"workable solution\" ? What is underlying bug is this trying to fix? \n\nIt\u0027s unclear by skimming this what \"make everything the same relative directory\" means. Perhaps provide an example of a problematic path, and then how this function would fix this.\n\nSee the extensive documentation above starting with \"Because Bazel execution is a symlink forest\"...  Path and symlink solutions are confusing, and can be overwhelming without extensive justification.",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 14
+      },
+      "revId": "733e0af27a34f7ea7c66f45875a4d59e6783a4d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a82749_fc8b0744",
+        "filename": "rules/staging_dir_builder.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-09-07T21:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb89165f_dbd42015",
       "range": {
         "startLine": 123,
         "startChar": 13,
