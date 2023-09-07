@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b731b1_95b2e5f1",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-07T13:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e0ff165_564c5f73",
+      "revId": "ebe25282320c83f5932e71fdd9784346bd272604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d05d5fd_5d85c012",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-07T03:50:02Z",
       "side": 1,
       "message": "should we add:\n```\ntarget_compatible_with \u003d select({\n    \"//build/bazel/platforms/os:android\": [\"@platforms//:incompatible\"],        \n    \"//conditions:default\": [],\n}),\n```\nto make sure this java_library is a host?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "ebe25282320c83f5932e71fdd9784346bd272604",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b031e45_f7058326",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-07T13:21:18Z",
+      "side": 1,
+      "message": "As is, this test will run both for host and device.",
+      "parentUuid": "9d05d5fd_5d85c012",
       "range": {
         "startLine": 77,
         "startChar": 0,
