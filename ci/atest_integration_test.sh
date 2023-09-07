@@ -66,6 +66,7 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   --bazel-arg=--build_metadata=ab_branch="${BRANCH_NAME}" \
   --bazel-arg=--build_metadata=ab_target="${BUILD_TARGET_NAME}" \
   "$@" \
+  --bazel-arg=--nogoogle_default_credentials \
   HelloWorldHostTest \
   sysprop_test \
   merge_annotation_zips_test
