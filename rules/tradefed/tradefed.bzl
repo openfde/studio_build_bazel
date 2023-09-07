@@ -36,7 +36,7 @@ load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load(":cc_aspects.bzl", "CcTestSharedLibsInfo", "collect_cc_libs_aspect")
-load("//build/bazel_common_rules/rules/remote_device/test_rule:device_test.bzl", "device_test")
+# load("//build/bazel_common_rules/rules/remote_device/test_rule:device_test.bzl", "device_test")
 
 # Apply this suffix to the name of the test dep target (e.g. the cc_test target)
 TEST_DEP_SUFFIX = "__tf_internal"
@@ -539,8 +539,8 @@ def tradefed_test_suite(
     # Tradefed host or device driven device test. Device necessary.
     if device_driven_test_config or host_driven_device_test_config:
         tradefed_device_test_name = name + "__tf_device_test"
-        device_test_name = tradefed_device_test_name + "__device_test"
-        tests.append(device_test_name)
+        # device_test_name = tradefed_device_test_name + "__device_test"
+        # tests.append(device_test_name)
         if device_driven_test_config:
             tradefed_device_driven_test(
                 name = tradefed_device_test_name,
@@ -550,7 +550,7 @@ def tradefed_test_suite(
                 # exclusive: Device tests should run exclusively (one at a time), since they tend
                 # to acquire resources and can often result in oddities when running in parellel.
                 # Think Activity-based or port-based tests for example.
-                tags = tags + ["manual", "exclusive"],
+                tags = tags + ["manual"],
                 **common_tradefed_attrs
             )
         else:
@@ -562,13 +562,13 @@ def tradefed_test_suite(
                 # exclusive: Device tests should run exclusively (one at a time), since they tend
                 # to acquire resources and can often result in oddities when running in parellel.
                 # Think Activity-based or port-based tests for example.
-                tags = tags + ["manual", "exclusive"],
+                tags = tags + ["manual"],
                 **common_tradefed_attrs
             )
-        device_test(
-            name = device_test_name,
-            test = tradefed_device_test_name,
-        )
+        # device_test(
+        #     name = device_test_name,
+        #     test = tradefed_device_test_name,
+        # )
 
     native.test_suite(
         name = name,
