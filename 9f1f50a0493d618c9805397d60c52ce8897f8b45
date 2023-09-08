@@ -16,6 +16,24 @@
       "message": "+Sam for confirmation, I think Sam explicitly changed it from using startwith to this method.",
       "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3003fc64_d38e9bf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-08T17:26:27Z",
+      "side": 1,
+      "message": "Yeah I did make this change in aosp/2583231, but I\u0027m not 100% why anymore. I want to say that the important part was calling `paths.normalize` because I think some paths used `./` or `../` etc that caused the string matching to fail.\n\nI imagine it would be fine to use `startswith` if we also call `normalize` first.\n\nIf this CL works as-is, I\u0027m also happy to just submit since I can\u0027t quite remember what the problem was before.\n\n@tradical@google.com, I\u0027m pretty sure I left a comment on one of your CLs around the time that I submitted aosp/2583231 about this pattern too. Do you happen to know which one it was?",
+      "parentUuid": "04a99e26_49ffa84e",
+      "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
