@@ -52,6 +52,24 @@
       "parentUuid": "3003fc64_d38e9bf3",
       "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b5f4fd_d54d3917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-09-08T17:33:38Z",
+      "side": 1,
+      "message": "Sounds good, thanks for scrutinizing :) I also had some concerns there was maybe a corner case where we could depend on weird path math (foo/../foo/bar), but I don\u0027t think Bazel will ever had us paths like that in `ctx.files`.",
+      "parentUuid": "cd2355f4_fab8eb93",
+      "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
