@@ -22,6 +22,30 @@
       },
       "revId": "76e20d517a13d6cbecf3d824e48ca854b4461d2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abd5551_571aa3f7",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-09-08T04:36:43Z",
+      "side": 0,
+      "message": "`libprotobuf-java-full` takes both .java and .proto as srcs. If these files interact directly there are some weird java errors such as \"xxx is not abstract and does not override abstract method yyy\". If we use srcjar(as srcs)for proto files in `libprotobuf-java-full` then it will be okay. So only java_proto_sources_gen is needed [from here](https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/bazel/rules/java/proto.bzl;l\u003d105).",
+      "parentUuid": "ff58be5c_8fda8fa4",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "76e20d517a13d6cbecf3d824e48ca854b4461d2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
