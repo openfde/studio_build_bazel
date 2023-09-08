@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff58be5c_8fda8fa4",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-08T02:30:46Z",
+      "side": 0,
+      "message": "I believe we do not export the equivalent rule for [cc](https://cs.android.com/android/_/android/platform/build/bazel/+/main:rules/cc/cc_proto.bzl;l\u003d149;bpv\u003d1;bpt\u003d0;drc\u003daf145cc2e7ce4a0f0fdc38891dd99db0454cfb0b)  and [python](https://cs.android.com/android/_/android/platform/build/bazel/+/main:rules/python/py_proto.bzl;l\u003d49;bpv\u003d1;bpt\u003d0;drc\u003dde0c549f61d38bc959e1bb1366a84df49aa412ee). Could you elaborate why java needs to be special cased?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "76e20d517a13d6cbecf3d824e48ca854b4461d2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
