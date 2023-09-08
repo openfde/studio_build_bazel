@@ -34,6 +34,24 @@
       "parentUuid": "04a99e26_49ffa84e",
       "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2355f4_fab8eb93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-08T17:28:55Z",
+      "side": 1,
+      "message": "Oh found my comment: https://android-review.git.corp.google.com/c/platform/build/bazel/+/2536530/comment/bcc59726_a1fb911f/\n\nOk, @cparsons@google.com I think this change is g2g since you append a `/` to the end of the string. That looks like what my mistake was and why I changed the code before.",
+      "parentUuid": "3003fc64_d38e9bf3",
+      "revId": "9f1f50a0493d618c9805397d60c52ce8897f8b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
