@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9069cd6f_10e92a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-08T00:27:59Z",
+      "side": 1,
+      "message": "This build setting will be propagated by android_apps (aosp/2746143, it has a self -2 now because the NDK stubs and STL are not available in b yet)\n\nI am also open to other name suggestions. \"unbundled\" is overloaded, but so is \"sdk\".",
+      "revId": "212d68b4c0ede706ef2dd6e5fc9c3d114b77b99b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
