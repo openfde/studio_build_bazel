@@ -46,6 +46,30 @@
       },
       "revId": "76e20d517a13d6cbecf3d824e48ca854b4461d2d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddc2eac_78f7771f",
+        "filename": "rules/java/proto.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-08T16:59:51Z",
+      "side": 0,
+      "message": "Can you add a tracking bug for the error you are seeing? I suspect end users will run into this eventually, so it would be good to come up with a build-team recommended pattern.\n\ncc @jobredeaux@google.com",
+      "parentUuid": "5abd5551_571aa3f7",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "76e20d517a13d6cbecf3d824e48ca854b4461d2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
