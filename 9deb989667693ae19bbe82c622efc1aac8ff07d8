@@ -46,6 +46,53 @@
       "message": "File is not formatted. Run `buildifier rules/tradefed/tradefed.bzl` to format the file, or apply the suggested fix.",
       "revId": "9deb989667693ae19bbe82c622efc1aac8ff07d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053136161",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2745098?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "b4a6d713_8fd03260",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/tradefed.bzl",
+              "range": {
+                "startLine": 542,
+                "startChar": 0,
+                "endLine": 542,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/tradefed/tradefed.bzl",
+              "range": {
+                "startLine": 568,
+                "startChar": 0,
+                "endLine": 568,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "eac08773_65ee7bb2",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-08T06:37:10Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/tradefed.bzl` to format the file, or apply the suggested fix.",
+      "revId": "9deb989667693ae19bbe82c622efc1aac8ff07d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
