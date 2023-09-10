@@ -53,6 +53,53 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d14",
       "fixSuggestions": [
         {
+          "fixId": "0c2bc06e_3fd22128",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/android_app/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d [\"Lib.java\"],\n"
+            },
+            {
+              "path": "examples/android_app/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 47,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "965ed61d_6ecf62e5",
+        "filename": "examples/android_app/java/com/jarjar/BUILD.bazel",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-10T19:33:28Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/android_app/java/com/jarjar/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "641db7225c0e5c1b26b5c00cfb139b3274b672b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053266456",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d14",
+      "fixSuggestions": [
+        {
           "fixId": "03f174b9_7a1423e5",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -129,6 +176,93 @@
         "id": 1757831
       },
       "writtenOn": "2023-09-10T19:33:14Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier examples/java/com/jarjar/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "revId": "641db7225c0e5c1b26b5c00cfb139b3274b672b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053266456",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d14",
+      "fixSuggestions": [
+        {
+          "fixId": "0fee2fb2_94e8a0fd",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "        \":jarjar_java_lib\",\n"
+            },
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 42,
+                "endChar": 0
+              },
+              "replacement": "        \":neverlink_java_lib\",\n"
+            },
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "    neverlink \u003d 1,\n    sdk_version \u003d \"current\",\n"
+            },
+            {
+              "path": "examples/java/com/jarjar/BUILD.bazel",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c450d0fb_fd59da3d",
+        "filename": "examples/java/com/jarjar/BUILD.bazel",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-10T19:33:28Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier examples/java/com/jarjar/BUILD.bazel` to format the file, or apply the suggested fix.",
       "revId": "641db7225c0e5c1b26b5c00cfb139b3274b672b8",
