@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ece408b_a1b8b51d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-11T14:17:48Z",
+      "side": 1,
+      "message": "Failures look related\n\n```\nERROR: /buildbot/src/android/main/out/soong/workspace/bionic/tests/libs/BUILD.bazel:287:8: Generating the test filters for cc tests failed: (Exit 1): cc-test-filter-generator failed: error executing Action command (from target //bionic/tests/libs:stack_tagging_helper__filter_generator) \n  (cd /buildbot/src/android/main/out/bazel/test_output_bases/aosp_arm/sandbox/linux-sandbox/71/execroot/__main__ \u0026\u0026 \\\n  exec env - \\\n  bazel-out/aosp_arm-eng-opt/bin/tools/asuite/atest/cc-test-filter-generator --out bazel-out/aosp_arm-eng-opt/bin/bionic/tests/libs/cc_test_filter --class-file bionic/tests/libs/stack_tagging_helper.cpp)\n# Configuration: 71f29b8d4253890c40c7445787f714c6a9ebed23990793b3da675ace1266e881\n# Execution platform: @soong_injection//product_config_platforms/products/aosp_arm-eng:aosp_arm-eng_linux_x86_64\n\nUse --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging\nTraceback (most recent call last):\n  File \"bazel-out/aosp_arm-eng-opt/bin/tools/asuite/atest/cc-test-filter-generator\", line 559, in \u003cmodule\u003e\n    Main()\n  File \"bazel-out/aosp_arm-eng-opt/bin/tools/asuite/atest/cc-test-filter-generator\", line 457, in Main\n    module_space \u003d FindModuleSpace(main_rel_path)\n  File \"bazel-out/aosp_arm-eng-opt/bin/tools/asuite/atest/cc-test-filter-generator\", line 172, in FindModuleSpace\n    raise AssertionError(\u0027Cannot find .runfiles directory for %s\u0027 % sys.argv[0])\nAssertionError: Cannot find .runfiles directory for bazel-out/aosp_arm-eng-opt/bin/tools/asuite/atest/cc-test-filter-generator\n```",
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48b1e91_7cd82b13",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-11T14:17:48Z",
+      "side": 1,
+      "message": "does everything in here need to be public or just the flag?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 53
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a9362e_0ddd9ab7",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-11T14:17:48Z",
+      "side": 1,
+      "message": "add a doc?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3340960_55666207",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-11T14:17:48Z",
+      "side": 1,
+      "message": "you\u0027ll want to add a ctx.attr.name prefix to uniquely identify this file within a package, e.g. if there are multiple cc tests in the same package",
+      "range": {
+        "startLine": 594,
+        "startChar": 38,
+        "endLine": 594,
+        "endChar": 54
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71bbdf9_7586a0ea",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-11T14:17:48Z",
+      "side": 1,
+      "message": "nit: can these be combined into a single conditional?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
