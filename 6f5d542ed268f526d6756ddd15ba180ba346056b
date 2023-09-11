@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2611b092_3c180d15",
+        "filename": "rules/android/android_library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-11T16:38:11Z",
+      "side": 1,
+      "message": "@jobredeaux@google.com, I\u0027m not very familiar with the android rules. Do I need to make more modifications to the `android` or `java` components of the struct that is returned?",
+      "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74fc1d9d_9fb393ae",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-11T16:38:11Z",
+      "side": 1,
+      "message": "@jobredeaux@google.com, I wasn\u0027t sure about what appears in these output groups (for this or the android rules). Do you know if I need to account for this?",
+      "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
