@@ -26,6 +26,11 @@ load(":merged_txts_test.bzl", "merged_txts_test_suite")
 load(":platform_compat_config_test.bzl", "platform_compat_config_test_suite")
 load(":sdk_library_test.bzl", "java_sdk_library_test_suite")
 load(":sdk_transition_test.bzl", "sdk_transition_test_suite")
+load(
+    ":test_transition.bzl",
+    "test_transition_rdep",
+    "test_transition_rule",
+)
 load(":versions.bzl", "java_versions")
 load(":versions_test.bzl", "versions_test_suite")
 
@@ -116,4 +121,21 @@ toolchain(
     target_settings = [],
     toolchain = ":jdk17_host_toolchain_java",
     toolchain_type = "@bazel_tools//tools/jdk:toolchain_type",
+)
+
+test_transition_rdep(
+    name = "test_transition_rdep",
+    export = ":test_transition",
+    sdk_version = "core_current",
+)
+
+test_transition_rule(
+    name = "test_transition",
+    sdk_version = "none",
+    target_compatible_with = select({
+        "//conditions:default": [],
+        "//build/bazel/rules/java/sdk:config_setting_sdk_none": [
+            "@platforms//:incompatible",
+        ],
+    }),
 )
