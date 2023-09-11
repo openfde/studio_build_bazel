@@ -22,6 +22,30 @@
       },
       "revId": "95449897fcd54632da9042903435953bec2e0bda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b3174f_8ac7f8c4",
+        "filename": "rules/aidl/aidl_interface.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-11T23:47:06Z",
+      "side": 1,
+      "message": "Done in aosp/2747204. Don\u0027t want to have to restart presubs again on this CL",
+      "parentUuid": "33c23f4c_81330517",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 161
+      },
+      "revId": "95449897fcd54632da9042903435953bec2e0bda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
