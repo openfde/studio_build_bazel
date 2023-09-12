@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f9faaa_5eb9ccdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-09-12T17:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ece408b_a1b8b51d",
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a48b1e91_7cd82b13",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-11T14:17:48Z",
       "side": 1,
       "message": "does everything in here need to be public or just the flag?",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 53
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e207dc_b90b53c3",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-09-12T17:11:33Z",
+      "side": 1,
+      "message": "just the flag, changed to target visibility",
+      "parentUuid": "a48b1e91_7cd82b13",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cbb199_d0cc57b5",
+        "filename": "rules/tradefed/BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-09-12T17:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a9362e_0ddd9ab7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3340960_55666207",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acdd131_8d032978",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-09-12T17:11:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3340960_55666207",
+      "range": {
+        "startLine": 594,
+        "startChar": 38,
+        "endLine": 594,
+        "endChar": 54
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b71bbdf9_7586a0ea",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-09-11T14:17:48Z",
       "side": 1,
       "message": "nit: can these be combined into a single conditional?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "0513591ae5e65a2c24dde546fe06572da48203ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23a9ccd4_37b5b276",
+        "filename": "rules/tradefed/tradefed.sh.tpl",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-09-12T17:11:33Z",
+      "side": 1,
+      "message": "I think we need two if statement anyway. You mean a nested conditional?",
+      "parentUuid": "b71bbdf9_7586a0ea",
       "range": {
         "startLine": 17,
         "startChar": 0,
