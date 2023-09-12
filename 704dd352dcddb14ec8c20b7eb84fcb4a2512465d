@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a7e928_1cc37d31",
+        "filename": "rules/BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-12T22:17:51Z",
+      "side": 1,
+      "message": "I wonder why we don\u0027t simply hardcode the name in `droiddoc_exported_dir_test_suite()` itself.",
+      "revId": "704dd352dcddb14ec8c20b7eb84fcb4a2512465d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
