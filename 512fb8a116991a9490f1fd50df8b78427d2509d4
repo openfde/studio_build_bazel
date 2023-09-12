@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475fbc9a_1f9b3227",
+        "filename": "rules/cc/stripped_cc_common.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-12T17:20:39Z",
+      "side": 0,
+      "message": "shouldn\u0027t this one also have `allow_single_file \u003d True` now?",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 39
+      },
+      "revId": "512fb8a116991a9490f1fd50df8b78427d2509d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
