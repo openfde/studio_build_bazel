@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053612700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d19",
+      "fixSuggestions": [
+        {
+          "fixId": "7caa5305_72f462f6",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar.bzl",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "        paths.replace_extension(filename, extension),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "671dc7a8_60b3c1ee",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-13T23:54:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar.bzl` to format the file, or apply the suggested fix.",
+      "revId": "7437799b0970418161b9fa76ff82fed8a567a156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000053612700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d19",
+      "fixSuggestions": [
+        {
+          "fixId": "fdbe80f5_5064ef80",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 129,
+                "endChar": 0
+              },
+              "replacement": "                    native.package_name(),\n                    target_name,\n                    native.package_name(),\n                    name,\n                    jar_name,\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 134,
+                "startChar": 0,
+                "endLine": 139,
+                "endChar": 0
+              },
+              "replacement": "                    native.package_name(),\n                    target_name,\n                    native.package_name(),\n                    name,\n                    jar_name,\n"
+            },
+            {
+              "path": "rules/java/jarjar_test.bzl",
+              "range": {
+                "startLine": 362,
+                "startChar": 0,
+                "endLine": 363,
+                "endChar": 0
+              },
+              "replacement": "            \"build/bazel/rules/java/test_jarjar_exports_target/build/bazel/rules/java/libtest_jarjar_exports_dep_private-jarjar-hjar.jar\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "30c5328d_96199ba3",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-13T23:54:35Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/java/jarjar_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "7437799b0970418161b9fa76ff82fed8a567a156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
