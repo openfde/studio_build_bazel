@@ -329,6 +329,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d7c2dd1a_3ee09431",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T21:25:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c380879a_86270e45",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 128
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "298494d8_8f7ee92b",
         "filename": "rules/droiddoc_exported_dir.bzl",
         "patchSetId": 11
@@ -436,6 +460,30 @@
       "side": 1,
       "message": "Wouldn\u0027t that be covered by the path check since the dir would be under `a/b1` and the files would be under `a/b2`?",
       "parentUuid": "8c3aa921_99735c90",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5687899_01ac6f8f",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T21:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d047ec33_90422fd0",
       "range": {
         "startLine": 33,
         "startChar": 0,
