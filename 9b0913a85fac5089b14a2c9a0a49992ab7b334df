@@ -46,6 +46,30 @@
       },
       "revId": "9b0913a85fac5089b14a2c9a0a49992ab7b334df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ef719b_00e4e842",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T21:29:23Z",
+      "side": 1,
+      "message": "I did change the provider to have a list of `File`s but in the test, my assertions are checking only `File.short_path`; not sure if I can easily construct a Src File struct in tests.",
+      "parentUuid": "6f714265_2347f6d9",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "9b0913a85fac5089b14a2c9a0a49992ab7b334df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
