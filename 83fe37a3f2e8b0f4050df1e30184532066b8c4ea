@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00b685e6_57dece83",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T20:46:26Z",
+      "side": 1,
+      "message": "I thought that information would be redundant; but I guess I\u0027ll need to see how it\u0027s eventually used. For now I will keep the full path as you proposed.",
+      "parentUuid": "070a11a9_a9af599c",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "83fe37a3f2e8b0f4050df1e30184532066b8c4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26c06b50_88dc2d4f",
         "filename": "rules/droiddoc_exported_dir_test.bzl",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-13T18:54:38Z",
       "side": 1,
       "message": "nit: _test_name since this is two words",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "83fe37a3f2e8b0f4050df1e30184532066b8c4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd637afc_5dac15ab",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T20:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c06b50_88dc2d4f",
       "range": {
         "startLine": 37,
         "startChar": 4,
