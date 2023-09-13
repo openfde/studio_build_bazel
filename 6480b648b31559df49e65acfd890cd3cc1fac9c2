@@ -52,6 +52,24 @@
       "parentUuid": "d0ef535e_af30886b",
       "revId": "6480b648b31559df49e65acfd890cd3cc1fac9c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "218a1763_a8ffe931",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-09-13T21:43:02Z",
+      "side": 1,
+      "message": "It passed.",
+      "parentUuid": "ae9bb4e3_4a6fb1e0",
+      "revId": "6480b648b31559df49e65acfd890cd3cc1fac9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
