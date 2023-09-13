@@ -752,6 +752,30 @@
       },
       "revId": "34322c7809228b827d04c130b1aa9db5da414039",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5b344b_db4b6538",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T21:51:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f5882c6_b025cae1",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
