@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "884f63ae_9aec9af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "In general looks good, just a few comments on naming and style",
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faf3b65_a72af03e",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "i\u0027d recommend using skylib\u0027s [`paths.join`](https://github.com/bazelbuild/bazel-skylib/blob/main/lib/paths.bzl#L237) instead.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a508cd_53ac16e4",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "Please give this function a meaningful name instead.\n\noptional: Personally, I\u0027d prefer this as a separate function rather than nested as it reduces the indentation and makes the overall implementation function shorter and easier to read.",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298494d8_8f7ee92b",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "nit: do we need both checks? I would expect the latter to capture the former as well",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f698693_ed9b3382",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3e1f34_876bb522",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "please use meaningful names throughout.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eb2c31_1208e254",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "avoid logic in tests: https://testing.googleblog.com/2014/07/testing-on-toilet-dont-put-logic-in.html\n\nI except that dir \u003d None should be valid",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6d917a_81c4cde5",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "this is somewhat against our testing style where the test body would not be in the test_suite -- probably worth discussing with the team this style in chat.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

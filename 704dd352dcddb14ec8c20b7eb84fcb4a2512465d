@@ -16,6 +16,24 @@
       "message": "I wonder why we don\u0027t simply hardcode the name in `droiddoc_exported_dir_test_suite()` itself.",
       "revId": "704dd352dcddb14ec8c20b7eb84fcb4a2512465d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3077ef1a_6b6c6d01",
+        "filename": "rules/BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T16:35:20Z",
+      "side": 1,
+      "message": "The best practices for anything that should be treated as a target in a BUILD file to have a name param.",
+      "parentUuid": "45a7e928_1cc37d31",
+      "revId": "704dd352dcddb14ec8c20b7eb84fcb4a2512465d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
