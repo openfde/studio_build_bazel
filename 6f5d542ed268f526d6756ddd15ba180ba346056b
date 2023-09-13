@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b5f430_dc679295",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-13T22:14:20Z",
+      "side": 1,
+      "message": "also updated the doc at",
+      "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2611b092_3c180d15",
@@ -18,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04f0afe_67b56899",
+        "filename": "rules/android/android_library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-13T22:14:20Z",
+      "side": 1,
+      "message": "Going to explore this more in a follow-up CL.",
+      "parentUuid": "2611b092_3c180d15",
+      "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74fc1d9d_9fb393ae",
@@ -31,6 +66,24 @@
       "writtenOn": "2023-09-11T16:38:11Z",
       "side": 1,
       "message": "@jobredeaux@google.com, I wasn\u0027t sure about what appears in these output groups (for this or the android rules). Do you know if I need to account for this?",
+      "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589aaa67_ddfd1f6b",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-13T22:14:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74fc1d9d_9fb393ae",
       "revId": "6f5d542ed268f526d6756ddd15ba180ba346056b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

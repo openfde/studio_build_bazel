@@ -22,6 +22,30 @@
       },
       "revId": "05d1cdd970d4ddc2d9e39aea55d3be4151ae9449",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31cf470_cbb4cdea",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-13T22:14:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "470648af_fc6a9299",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 52
+      },
+      "revId": "05d1cdd970d4ddc2d9e39aea55d3be4151ae9449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
