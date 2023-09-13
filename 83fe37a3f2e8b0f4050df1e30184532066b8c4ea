@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f3883b5_46407f26",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T20:59:17Z",
+      "side": 1,
+      "message": "Again, we shouldn\u0027t return a _path_, it should be the file object that you\u0027re passing in. That file will make it accessible to downstream targets and actions. The path alone is insufficient.\n\nFor instance, take a look at this rule:\n\n`src` is an input file:\nhttps://cs.android.com/android/platform/superproject/main/+/main:build/bazel/rules/prebuilt_file.bzl;l\u003d27;drc\u003dcc01bdfd39857eddbab04ef69ab6db22dcb1858a\nthat is set in a custom provider: https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/rules/prebuilt_file.bzl;l\u003d50;drc\u003dcc01bdfd39857eddbab04ef69ab6db22dcb1858a\n\nwhich is then accessed and used in apex rules:\nhttps://cs.android.com/android/platform/superproject/main/+/main:build/bazel/rules/apex/apex.bzl;l\u003d141,149;drc\u003d11c1bea2794022fe13308f0bf433cfa92546de31, where we use both the file as an input to actions and use the `path` to craft command lines",
+      "parentUuid": "00b685e6_57dece83",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "83fe37a3f2e8b0f4050df1e30184532066b8c4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26c06b50_88dc2d4f",
         "filename": "rules/droiddoc_exported_dir_test.bzl",
         "patchSetId": 12

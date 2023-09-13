@@ -160,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba6262a3_6c3a13dd",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T20:59:17Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "441e1897_fb45ff02",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e52abc58_02bdd397",
@@ -279,6 +303,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c380879a_86270e45",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T20:59:17Z",
+      "side": 1,
+      "message": "1. actions don\u0027t really care about what package that files are in, simply that they actually have the files as inputs for sandboxing. \n\nThis rule should be propagating the _files_ to downstream targets via its provider, which would enable those files to be used in actions that depend on a `droiddoc_exported_dir`\n\n2. We\u0027ve already added a filegroup that has the same effect as exports file (https://cs.android.com/android/platform/superproject/+/master:build/soong/bp2build/build_conversion.go;l\u003d801;drc\u003d73f411b72c95df6a382b65c20b679dea89bdcbaa) to address the fact that Soong doesn\u0027t support packages but Bazel does.",
+      "parentUuid": "9f7399ec_fcba52ee",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 128
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "298494d8_8f7ee92b",
@@ -364,6 +412,30 @@
       "side": 1,
       "message": "Wrong example above.\nSay the target is `//a/b1:droiddoc_exports_dir1` and it had `srcs \u003d [\"//a/b2:src\"]`",
       "parentUuid": "10f979f6_f6c8af50",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d047ec33_90422fd0",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T20:59:17Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that be covered by the path check since the dir would be under `a/b1` and the files would be under `a/b2`?",
+      "parentUuid": "8c3aa921_99735c90",
       "range": {
         "startLine": 33,
         "startChar": 0,

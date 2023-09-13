@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5ff1cf_8790439f",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T20:59:17Z",
+      "side": 1,
+      "message": "we should be verifying these are files, not paths",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 77
+      },
+      "revId": "9b0913a85fac5089b14a2c9a0a49992ab7b334df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
