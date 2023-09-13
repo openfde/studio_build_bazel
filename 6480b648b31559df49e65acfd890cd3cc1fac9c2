@@ -16,6 +16,24 @@
       "message": "Can you try ABTDing a device test with this change added?",
       "revId": "6480b648b31559df49e65acfd890cd3cc1fac9c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ef535e_af30886b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-09-13T20:46:00Z",
+      "side": 1,
+      "message": "https://android-build.googleplex.com/builds/abtd/run/L74600000963030319",
+      "parentUuid": "519330ea_fea5d1bc",
+      "revId": "6480b648b31559df49e65acfd890cd3cc1fac9c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
