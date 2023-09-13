@@ -231,6 +231,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd33185a_0afe2531",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T18:54:38Z",
+      "side": 1,
+      "message": "What would your concern be for subpackages?",
+      "parentUuid": "c6fba83a_a019de2d",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 128
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "298494d8_8f7ee92b",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "well we could have `@x//a/b/c` and `//a/b/c` nope?",
       "parentUuid": "298494d8_8f7ee92b",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 73
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f979f6_f6c8af50",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T18:54:38Z",
+      "side": 1,
+      "message": "wouldn\u0027t that be covered by the workspace check?",
+      "parentUuid": "ba110e71_6a27da59",
       "range": {
         "startLine": 33,
         "startChar": 0,
@@ -504,6 +552,30 @@
       "side": 1,
       "message": "Not sure I fully understand.  \nWhile instead of parameterizing a single test rule I have two rules (one for positive tests and one for negative tests), the rest of the style looks consistent with the recommendations outlined in https://g3doc.corp.google.com/company/teams/android/teampages/platform-build/roboleaf/internal/testing.md?cl\u003dhead",
       "parentUuid": "4e6d917a_81c4cde5",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5882c6_b025cae1",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T18:54:38Z",
+      "side": 1,
+      "message": "The unusual piece is the parameterization -- I think it\u0027s worth bringing up in team chat to discuss the style of it.",
+      "parentUuid": "23ee8dea_64e8e4f6",
       "range": {
         "startLine": 89,
         "startChar": 0,

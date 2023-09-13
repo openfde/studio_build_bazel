@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070a11a9_a9af599c",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T18:54:38Z",
+      "side": 1,
+      "message": "We shouldn\u0027t make the paths relative here -- just do validation.\n\nThese files will have to be inputs into their rdeps, so we should pass along the files themselves, not paths.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "83fe37a3f2e8b0f4050df1e30184532066b8c4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c06b50_88dc2d4f",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-13T18:54:38Z",
+      "side": 1,
+      "message": "nit: _test_name since this is two words",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "83fe37a3f2e8b0f4050df1e30184532066b8c4ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
