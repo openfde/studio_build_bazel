@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf945606_1dc1eb2d",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T18:48:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0faf3b65_a72af03e",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a508cd_53ac16e4",
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "441e1897_fb45ff02",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T18:48:37Z",
+      "side": 1,
+      "message": "renamed but leaving it as a nested function (I tend to use variables via closure).",
+      "parentUuid": "f6a508cd_53ac16e4",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e52abc58_02bdd397",
         "filename": "rules/droiddoc_exported_dir.bzl",
         "patchSetId": 11
@@ -148,6 +196,30 @@
       "writtenOn": "2023-09-13T18:44:03Z",
       "side": 1,
       "message": "yes it would indeed be a problem.\nPractically speaking I haven\u0027t found an example of sub-packages but also wonder how I would handle it eventually.\nFor consistency sake, I am now checking for sub-path instead of strict equality. WDYT?",
+      "parentUuid": "e52abc58_02bdd397",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 128
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fba83a_a019de2d",
+        "filename": "rules/droiddoc_exported_dir.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T18:48:37Z",
+      "side": 1,
+      "message": "ralaxed the validation to be for subpackages for consistency\nbut I do still wonder how we would actually handle them (as a practical matter, I also don\u0027t see a pre-existing case)",
       "parentUuid": "e52abc58_02bdd397",
       "range": {
         "startLine": 33,
@@ -300,6 +372,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7817473d_180a8829",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T18:48:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3e1f34_876bb522",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 6
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48eb2c31_1208e254",
@@ -383,6 +479,30 @@
       "writtenOn": "2023-09-13T18:44:03Z",
       "side": 1,
       "message": "not sure I understand. I think I am largely following go/roboleaf-testing#test-suite\n\nThe deviation from those recommendations is that instead of \"parameterizing\" a single test rule, I am utilizing two test rules: one for positive cases and one for negative cases.",
+      "parentUuid": "4e6d917a_81c4cde5",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "34322c7809228b827d04c130b1aa9db5da414039",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ee8dea_64e8e4f6",
+        "filename": "rules/droiddoc_exported_dir_test.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-13T18:48:37Z",
+      "side": 1,
+      "message": "Not sure I fully understand.  \nWhile instead of parameterizing a single test rule I have two rules (one for positive tests and one for negative tests), the rest of the style looks consistent with the recommendations outlined in https://g3doc.corp.google.com/company/teams/android/teampages/platform-build/roboleaf/internal/testing.md?cl\u003dhead",
       "parentUuid": "4e6d917a_81c4cde5",
       "range": {
         "startLine": 89,
