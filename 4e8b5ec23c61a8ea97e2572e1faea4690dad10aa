@@ -22,6 +22,30 @@
       },
       "revId": "4e8b5ec23c61a8ea97e2572e1faea4690dad10aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaaef2b3_f276bc48",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-14T17:16:26Z",
+      "side": 1,
+      "message": "I think some possible alternatives are\n1. Create a `is_ndk` attribute (bool) in `cc_stub_suite`\n2. Create a `is_ndk` attribute on the source_library. This will be propagated via a provider to `cc_stub_suite`\n\nI considered these options when implementing b/299501496. At that time, I decided not to make a user-facing attribute.\n\nWould you have a preference on either of these options? Are there other ways to solve this issue that I have not yet considered?\n(In hindsight, making users edit a .bzl file in `@soong_injection//cc_toolchain/ndk_libs.bzl` when a new ndk library is added is not good UX)",
+      "parentUuid": "4b63bfe4_e3477071",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 109
+      },
+      "revId": "4e8b5ec23c61a8ea97e2572e1faea4690dad10aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
