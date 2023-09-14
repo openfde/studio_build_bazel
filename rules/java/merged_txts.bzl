@@ -74,7 +74,7 @@ merged_txts = rule(
             providers = [JavaSdkLibraryInfo],
         ),
         "_metalava": attr.label(
-            default = "//tools/metalava/metalava:metalava",
+            default = "//tools/metalava/metalava-main:metalava",
             executable = True,
             cfg = "exec",
         ),
