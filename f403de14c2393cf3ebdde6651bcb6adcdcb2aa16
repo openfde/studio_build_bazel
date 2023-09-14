@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31fa02d1_47384a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-14T15:17:53Z",
+      "side": 1,
+      "message": "can you move this into either the java subdir or a droiddoc subdir since this is tightly coupled with java rules + the other droiddoc rule?",
+      "revId": "f403de14c2393cf3ebdde6651bcb6adcdcb2aa16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
