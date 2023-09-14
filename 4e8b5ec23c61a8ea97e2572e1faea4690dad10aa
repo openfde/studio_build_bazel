@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b63bfe4_e3477071",
+        "filename": "rules/cc/cc_stub_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-14T12:49:28Z",
+      "side": 1,
+      "message": "are there ways we can identify the ndk libraries outside of a list of library names e.g. via a parameter or similar?",
+      "range": {
+        "startLine": 48,
+        "startChar": 7,
+        "endLine": 48,
+        "endChar": 109
+      },
+      "revId": "4e8b5ec23c61a8ea97e2572e1faea4690dad10aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
