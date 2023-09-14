@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcf7437_8b217d62",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-14T09:06:18Z",
+      "side": 1,
+      "message": "Also if DEVICE_TEST_RBE_DOCKER_IMAGE_LINK is set to prevent an empty container-image value.",
+      "range": {
+        "startLine": 304,
+        "startChar": 11,
+        "endLine": 304,
+        "endChar": 28
+      },
+      "revId": "585b3454e89460ce012ecf003b255ade887b2c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511fcee6_17902693",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-14T09:06:18Z",
+      "side": 1,
+      "message": "This can be:\n\n```\nexec_properties \u003d {}\nif \"linux\" in suffix and env.get(\"DEVICE_TEST_RBE_DOCKER_IMAGE_LINK\"):\n  exec_properties \u003d { ... }\n \nnative.platform(\n    name \u003d name + \"_\" + suffix,\n    constraint_values \u003d common_constraints + constraints,\n    exec_properties \u003d exec_properties,\n)\n```",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 320,
+        "endChar": 13
+      },
+      "revId": "585b3454e89460ce012ecf003b255ade887b2c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad57d87c_2b991f83",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-14T09:06:18Z",
+      "side": 1,
+      "message": "What about this device test rule?",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 32
+      },
+      "revId": "585b3454e89460ce012ecf003b255ade887b2c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
