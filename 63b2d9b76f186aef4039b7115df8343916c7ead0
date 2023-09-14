@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea1f566_8dbc6bab",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-09-14T08:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd203d7_33951edc",
+      "revId": "63b2d9b76f186aef4039b7115df8343916c7ead0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d164f85_e907e1fa",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-09-12T05:38:49Z",
       "side": 1,
       "message": "@jingwen@google.com Is there better way to determine if config\u003dremote_avd is specified in the command?",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 59
+      },
+      "revId": "63b2d9b76f186aef4039b7115df8343916c7ead0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1d6cfd_77b57150",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-09-14T08:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d164f85_e907e1fa",
       "range": {
         "startLine": 237,
         "startChar": 4,
