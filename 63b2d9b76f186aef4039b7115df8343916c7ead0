@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcd203d7_33951edc",
+        "filename": "product_config/android_product.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-09-14T03:23:47Z",
+      "side": 1,
+      "message": "How to hide this image url. Maybe put it in bazelrc and reference it here?",
+      "revId": "63b2d9b76f186aef4039b7115df8343916c7ead0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d164f85_e907e1fa",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 3
