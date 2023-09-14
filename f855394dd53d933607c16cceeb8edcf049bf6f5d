@@ -33,6 +33,23 @@
       "message": "Adding a `CleanSpec.mk` to https://r.android.com/2751647 did not seem to help.",
       "revId": "f855394dd53d933607c16cceeb8edcf049bf6f5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f67926_e90a68fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2023-09-14T19:47:46Z",
+      "side": 1,
+      "message": "Ping.",
+      "revId": "f855394dd53d933607c16cceeb8edcf049bf6f5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
