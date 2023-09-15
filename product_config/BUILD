@@ -65,6 +65,7 @@ _bool_variables = [
     "malloc_pattern_fill_contents",
     "malloc_zero_contents",
     "native_coverage",
+    "platform_sdk_final",
     "pdk",
     "release_aidl_use_unfrozen",
     "safestack",

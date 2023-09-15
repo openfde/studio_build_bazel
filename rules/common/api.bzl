@@ -112,6 +112,17 @@ def _effective_version_string(version):
         _PLATFORM_VERSION_ACTIVE_CODENAMES,
     )
 
+def _compare(a, b):
+    if _is_preview(a) and not _is_preview(b):
+        return 1
+    if not _is_preview(a) and _is_preview(b):
+        return -1
+    if a > b:
+        return 1
+    if a == b:
+        return 0
+    return -1
+
 api = struct(
     NONE_API_LEVEL = api_internal.NONE_API_LEVEL,
     FUTURE_API_LEVEL = api_internal.FUTURE_API_LEVEL,
@@ -121,4 +132,5 @@ api = struct(
     parse_api_level_from_version = _parse_api_level_from_version,
     api_levels = _api_levels_with_previews,
     effective_version_string = _effective_version_string,
+    compare = _compare,
 )
