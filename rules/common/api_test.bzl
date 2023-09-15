@@ -1,5 +1,5 @@
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
-load("//build/bazel/rules/common:api.bzl", "api")
+load("//build/bazel/rules/common:api.bzl", "api", "api_from_product")
 
 def _api_levels_test_impl(ctx):
     env = unittest.begin(ctx)

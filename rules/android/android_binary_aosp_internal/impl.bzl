@@ -15,17 +15,21 @@ limitations under the License.
 """
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
+load("@rules_android//rules:acls.bzl", "acls")
 load("@rules_android//rules:java.bzl", "java")
 load(
     "@rules_android//rules:processing_pipeline.bzl",
     "ProviderInfo",
     "processing_pipeline",
 )
+load("@rules_android//rules:providers.bzl", "StarlarkApkInfo")
 load("@rules_android//rules:resources.bzl", _resources = "resources")
-load("@rules_android//rules:utils.bzl", "get_android_toolchain", "utils")
-load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
+load("@rules_android//rules:utils.bzl", "compilation_mode", "get_android_sdk", "get_android_toolchain", "utils")
+load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", "use_legacy_manifest_merger", _BASE_PROCESSORS = "PROCESSORS")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo")
 load("//build/bazel/rules/common:api.bzl", "api")
+load("//build/bazel/rules/android:manifest_fixer.bzl", "manifest_fixer")
+load("//build/bazel/rules/common:sdk_version.bzl", "sdk_version")
 
 CollectedCcStubsInfo = provider(
     "Tracks cc stub libraries to exclude from APK packaging.",
@@ -138,11 +142,88 @@ def _process_manifest_aosp(ctx, **_unused_ctxs):
         value = manifest_ctx,
     )
 
+# Starlark implementation of AndroidApp.MinSdkVersion from build/soong/java/app.go
+def _maybe_override_min_sdk_version(ctx):
+    min_sdk_version = sdk_version.api_level_string_with_fallback(
+        ctx.attr.manifest_values.get("minSdkVersion"),
+        ctx.attr.sdk_version,
+    )
+    override_apex_manifest_default_version = ctx.attr._override_apex_manifest_default_version[BuildSettingInfo].value
+    if (ctx.attr.updatable and
+        override_apex_manifest_default_version and
+        api.parse_api_level_from_version(override_apex_manifest_default_version) > api.parse_api_level_from_version(min_sdk_version)):
+        return override_apex_manifest_default_version
+    return min_sdk_version
+
+def _maybe_override_manifest_values(ctx):
+    manifest_values = dict(ctx.attr.manifest_values)
+    manifest_values["minSdkVersion"] = api.effective_version_string(_maybe_override_min_sdk_version(ctx))
+
+    has_unbundled_build_apps = (ctx.attr._unbundled_build_apps[BuildSettingInfo].value != None and
+                                len(ctx.attr._unbundled_build_apps[BuildSettingInfo].value) > 0)
+
+    # TODO: b/300916281 - When Api fingerprinting is used, it should be appended to the target SDK version here.
+    manifest_values["targetSdkVersion"] = manifest_fixer.target_sdk_version_for_manifest_fixer(
+        target_sdk_version = sdk_version.api_level_string_with_fallback(
+            manifest_values.get("targetSdkVersion"),
+            ctx.attr.sdk_version,
+        ),
+        platform_sdk_final = ctx.attr._platform_sdk_final[BuildSettingInfo].value,
+        has_unbundled_build_apps = has_unbundled_build_apps,
+    )
+    return manifest_values
+
+# _process_resources only differs from the android rules version in that the manifest_values attribute
+# is pre-processed with possible overrides.
+def _process_resources(ctx, manifest_ctx, java_package, **unused_ctxs):
+    resource_apks = []
+    for apk in utils.collect_providers(StarlarkApkInfo, ctx.attr.resource_apks):
+        resource_apks.append(apk.signed_apk)
+
+    packaged_resources_ctx = _resources.package(
+        ctx,
+        assets = ctx.files.assets,
+        assets_dir = ctx.attr.assets_dir,
+        resource_files = ctx.files.resource_files,
+        manifest = manifest_ctx.processed_manifest,
+        manifest_values = utils.expand_make_vars(ctx, _maybe_override_manifest_values(ctx)),
+        resource_configs = ctx.attr.resource_configuration_filters,
+        densities = ctx.attr.densities,
+        nocompress_extensions = ctx.attr.nocompress_extensions,
+        java_package = java_package,
+        compilation_mode = compilation_mode.get(ctx),
+        shrink_resources = ctx.attr.shrink_resources,
+        use_android_resource_shrinking = ctx.fragments.android.use_android_resource_shrinking,
+        use_android_resource_cycle_shrinking = ctx.fragments.android.use_android_resource_cycle_shrinking,
+        use_legacy_manifest_merger = use_legacy_manifest_merger(ctx),
+        should_throw_on_conflict = not acls.in_allow_resource_conflicts(str(ctx.label)),
+        enable_data_binding = ctx.attr.enable_data_binding,
+        enable_manifest_merging = ctx.attr._enable_manifest_merging,
+        deps = utils.dedupe_split_attr(ctx.split_attr.deps),
+        resource_apks = resource_apks,
+        instruments = ctx.attr.instruments,
+        aapt = get_android_toolchain(ctx).aapt2.files_to_run,
+        android_jar = get_android_sdk(ctx).android_jar,
+        legacy_merger = ctx.attr._android_manifest_merge_tool.files_to_run,
+        xsltproc = ctx.attr._xsltproc_tool.files_to_run,
+        instrument_xslt = ctx.file._add_g3itr_xslt,
+        busybox = get_android_toolchain(ctx).android_resources_busybox.files_to_run,
+        host_javabase = ctx.attr._host_javabase,
+        # The AndroidApplicationResourceInfo will be added to the list of providers in finalize()
+        # if R8-based resource shrinking is not performed.
+        add_application_resource_info_to_providers = False,
+    )
+    return ProviderInfo(
+        name = "packaged_resources_ctx",
+        value = packaged_resources_ctx,
+    )
+
 # (b/274150785)  validation processor does not allow min_sdk that are a string
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
     ManifestProcessor = _process_manifest_aosp,
     NativeLibsProcessor = _process_native_deps_aosp,
+    ResourceProcessor = _process_resources,
 )
 
 _PROCESSING_PIPELINE = processing_pipeline.make_processing_pipeline(
