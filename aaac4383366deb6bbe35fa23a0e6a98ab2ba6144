@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09d9b7f_b514260c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-15T22:59:49Z",
+      "side": 1,
+      "message": "hdrs come in thru the general deps attr, but we only pass versions_with_info.deps to backends. we need to also pass hdrs",
+      "revId": "aaac4383366deb6bbe35fa23a0e6a98ab2ba6144",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
