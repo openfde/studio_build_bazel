@@ -16,7 +16,10 @@
 # the future API level (10000). Can be parsed from a string with
 # parse_api_level_with_version.
 
-visibility("private")
+visibility(
+    "//build/bazel/rules/common:api.bzl",
+    "//build/bazel/rules/android:manifest_fixer.bzl",
+)
 
 _NONE_API_LEVEL_INT = -1
 _PREVIEW_API_LEVEL_BASE = 9000  # Base constant for preview API levels.

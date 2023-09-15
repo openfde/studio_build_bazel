@@ -12,6 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("//build/bazel/rules/common:api.bzl", "api")
+
+# TODO: b/300916781 - In Soong this also returns true when the module is an MTS test.
+def _should_return_final_or_future_int(target_sdk_version, platform_sdk_final, has_unbundled_build_apps):
+    if platform_sdk_final:
+        return False
+    return api.is_preview(target_sdk_version) and has_unbundled_build_apps
+
+# Starlark implementation of TargetSdkVersionForManifestFixer from build/soong/java/android_manifest.go
+def _target_sdk_version_for_manifest_fixer(target_sdk_version, platform_sdk_final, has_unbundled_build_apps):
+    if _should_return_final_or_future_int(target_sdk_version, platform_sdk_final, has_unbundled_build_apps):
+        return str(api.FUTURE_API_LEVEL)
+    return api.effective_version_string(target_sdk_version)
+
 def _fix(
         ctx,
         manifest_fixer,
@@ -42,4 +56,6 @@ def _fix(
 
 manifest_fixer = struct(
     fix = _fix,
+    target_sdk_version_for_manifest_fixer = _target_sdk_version_for_manifest_fixer,
+    maybe_override_min_sdk_version = _maybe_override_min_sdk_version,
 )
