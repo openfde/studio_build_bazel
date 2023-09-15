@@ -46,6 +46,30 @@
       },
       "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "359be847_89315fc5",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-15T08:11:21Z",
+      "side": 1,
+      "message": "unresolving",
+      "parentUuid": "8f500f23_5aefd85c",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 99
+      },
+      "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
