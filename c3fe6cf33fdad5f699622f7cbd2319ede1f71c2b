@@ -70,6 +70,30 @@
       },
       "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b84fee_1bc926b7",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-09-15T08:32:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359be847_89315fc5",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 99
+      },
+      "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
