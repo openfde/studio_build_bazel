@@ -51,10 +51,12 @@ def java_library(
         opts = opts + ["-XepDisableAllChecks"]
 
     if additional_resources != None:
+        res_import_name = name + "__additional_resources"
         java_import(
-            name = name + "__additional_resources",
+            name = res_import_name,
             jars = additional_resources,
         )
+        deps = deps + [":" + res_import_name]
 
     _java_library(
         name = lib_name,
