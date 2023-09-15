@@ -116,6 +116,30 @@
       },
       "revId": "585b3454e89460ce012ecf003b255ade887b2c60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54731823_e8b7981c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 2047468
+      },
+      "writtenOn": "2023-09-15T05:30:21Z",
+      "side": 1,
+      "message": "\u003e What about this device test rule?",
+      "parentUuid": "ad57d87c_2b991f83",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 32
+      },
+      "revId": "585b3454e89460ce012ecf003b255ade887b2c60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

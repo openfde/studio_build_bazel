@@ -22,6 +22,30 @@
       },
       "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f500f23_5aefd85c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 2047468
+      },
+      "writtenOn": "2023-09-15T05:30:21Z",
+      "side": 1,
+      "message": "\u003e nit: extract into a function and share with line 243.\n\n\n```suggestion\n    if hasattr(ctx.attr, \"_exec_mode\") and ctx.attr._exec_mode[BuildSettingInfo].value \u003d\u003d \"remote\":\n```",
+      "parentUuid": "8d64bd01_6daa3543",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 99
+      },
+      "revId": "c3fe6cf33fdad5f699622f7cbd2319ede1f71c2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
