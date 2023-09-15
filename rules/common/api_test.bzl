@@ -1,5 +1,5 @@
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
-load("//build/bazel/rules/common:api.bzl", "api")
+load("//build/bazel/rules/common:api.bzl", "api", "api_from_product")
 
 def _api_levels_test_impl(ctx):
     env = unittest.begin(ctx)
@@ -67,9 +67,40 @@ def _final_or_future_test_impl(ctx):
 
 final_or_future_test = unittest.make(_final_or_future_test_impl)
 
+def _compare_test_impl(ctx):
+    env = unittest.begin(ctx)
+    platform_sdk_variables = struct(
+        platform_sdk_final = False,
+        platform_sdk_version = 33,
+        platform_sdk_codename = "UpsideDownCake",
+        platform_version_active_codenames = ["ChocolateCake", "Danish"],
+    )
+    _LEVELS_UNDER_TEST = {
+        ("current", "30"): 1,
+        ("30", "current"): -1,
+        ("current", "ChocolateCake"): 1,
+        ("Danish", "current"): -1,
+        ("ChocolateCake", "Danish"): -1,
+        ("current", "current"): 0,
+        ("30", "29"): 1,
+        ("29", "30"): -1,
+        ("30", "30"): 0,
+    }
+    for (level_a, level_b), expected_compare_result in _LEVELS_UNDER_TEST.items():
+        asserts.equals(
+            env,
+            expected_compare_result,
+            api_from_product(platform_sdk_variables).compare(level_a, level_b),
+            "unexpected compare results between levels %s and %s" % (level_a, level_b),
+        )
+    return unittest.end(env)
+
+compare_test = unittest.make(_compare_test_impl)
+
 def api_levels_test_suite(name):
     unittest.suite(
         name,
         api_levels_test,
         final_or_future_test,
+        compare_test,
     )
