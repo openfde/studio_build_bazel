@@ -12,6 +12,53 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+load("@soong_injection//api_levels:platform_versions.bzl", "platform_versions")
+load("//build/bazel/rules/common:api.bzl", "api", "api_from_product")
+
+# TODO(b/300428335): access these variables in a transition friendly way.
+_PLATFORM_SDK_VERSION = platform_versions.platform_sdk_version
+_PLATFORM_SDK_CODENAME = platform_versions.platform_sdk_codename
+_PLATFORM_VERSION_ACTIVE_CODENAMES = platform_versions.platform_version_active_codenames
+
+# TODO: b/300916781 - In Soong this also returns true when the module is an MTS test.
+def _should_return_final_or_future_int(
+        target_sdk_version,
+        platform_sdk_variables,
+        has_unbundled_build_apps):
+    if platform_sdk_variables.platform_sdk_final:
+        return False
+    return api_from_product(platform_sdk_variables).is_preview(target_sdk_version) and has_unbundled_build_apps
+
+# Starlark implementation of TargetSdkVersionForManifestFixer from build/soong/java/android_manifest.go
+def _target_sdk_version_for_manifest_fixer_internal(
+        target_sdk_version,
+        platform_sdk_variables,
+        has_unbundled_build_apps):
+    if _should_return_final_or_future_int(
+        target_sdk_version = target_sdk_version,
+        platform_sdk_variables = platform_sdk_variables,
+        has_unbundled_build_apps = has_unbundled_build_apps,
+    ):
+        return str(api.FUTURE_API_LEVEL)
+    return api_from_product(platform_sdk_variables).effective_version_string(target_sdk_version)
+
+# Starlark implementation of TargetSdkVersionForManifestFixer from build/soong/java/android_manifest.go
+def _target_sdk_version_for_manifest_fixer(
+        target_sdk_version,
+        platform_sdk_final,
+        has_unbundled_build_apps):
+    platform_sdk_variables = struct(
+        platform_sdk_final = platform_sdk_final,
+        platform_sdk_version = _PLATFORM_SDK_VERSION,
+        platform_sdk_codename = _PLATFORM_SDK_CODENAME,
+        platform_version_active_codenames = _PLATFORM_VERSION_ACTIVE_CODENAMES,
+    )
+    return _target_sdk_version_for_manifest_fixer_internal(
+        target_sdk_version = target_sdk_version,
+        has_unbundled_build_apps = has_unbundled_build_apps,
+        platform_sdk_variables = platform_sdk_variables,
+    )
+
 def _fix(
         ctx,
         manifest_fixer,
@@ -42,4 +89,9 @@ def _fix(
 
 manifest_fixer = struct(
     fix = _fix,
+    target_sdk_version_for_manifest_fixer = _target_sdk_version_for_manifest_fixer,
+)
+
+manifest_fixer_for_testing = struct(
+    target_sdk_version_for_manifest_fixer_internal = _target_sdk_version_for_manifest_fixer_internal,
 )
