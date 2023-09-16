@@ -22,6 +22,30 @@
       },
       "revId": "94dfd601901b009e1d05f9f7dd2fb1b43dbac9f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0034dc_3a076e39",
+        "filename": "rules/cc/stl.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-16T01:36:38Z",
+      "side": 1,
+      "message": "I think using selects here should be fine because the `unbundled_app` [config_setting](https://cs.android.com/android/_/android/platform/build/bazel/+/main:rules/apex/BUILD;l\u003d61-69;bpv\u003d1;bpt\u003d0;drc\u003d212d68b4c0ede706ef2dd6e5fc9c3d114b77b99b) is a specialization of `android` config setting.\n- It sets os:android\n- It set unbundled_app as the api_domain on top of that\n\nFrom https://bazel.build/reference/be/functions#select\n\"\"\"\nIf multiple conditions match and one is a specialization of the others, the specialization takes precedence. Condition B is considered a specialization of condition A if B has all the same flags and constraint values as A plus some additional flags or constraint values.\n\"\"\"",
+      "parentUuid": "4234e47b_757eee6f",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "94dfd601901b009e1d05f9f7dd2fb1b43dbac9f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
