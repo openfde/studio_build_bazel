@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f43f75_fe028074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-16T00:10:34Z",
+      "side": 1,
+      "message": "Hi Liz, can I please get your feedback on creating this new rule for cc headers?\n\nI looked at reusing `cc_library_headers` for this use case, but found it to lack support for modifying the include paths (via Soong\u0027s ndk_headers.from, ndk_headers.to)",
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
