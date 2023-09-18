@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6586242f_c363b178",
+        "filename": "rules/cc/cc_prebuilt_library_shared_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T19:30:47Z",
+      "side": 1,
+      "message": "nit: Not a blocking comment, but should we consider making this an error instead? Is there a use case for having a prebuilt library target without a `src`?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 49
+      },
+      "revId": "8a4f1afc33a8ad5bddf662296c2ab3ff8df48668",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
