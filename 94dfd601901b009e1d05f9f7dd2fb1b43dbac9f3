@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8773eaaa_87b7be87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T16:48:49Z",
+      "side": 1,
+      "message": "Ryan, this CL will likely cause a merge conflict with some of your in-progress work for transitioning the platform libc++",
+      "revId": "94dfd601901b009e1d05f9f7dd2fb1b43dbac9f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4234e47b_757eee6f",
