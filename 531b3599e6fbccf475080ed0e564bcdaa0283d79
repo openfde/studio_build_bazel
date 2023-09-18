@@ -16,6 +16,115 @@
       "message": "Hi Liz, can I please get your feedback on creating this new rule for cc headers?\n\nI looked at reusing `cc_library_headers` for this use case, but found it to lack support for modifying the include paths (via Soong\u0027s ndk_headers.from, ndk_headers.to)",
       "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fad8c59_92aef535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-18T19:27:11Z",
+      "side": 1,
+      "message": "in general looks good to me",
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ad3c9c_610ad533",
+        "filename": "rules/cc/ndk_headers.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-18T19:27:11Z",
+      "side": 1,
+      "message": "my only thought is that you may want to manually create the `CcInfo` since this is trying to account both for generated/not packages and you\u0027re explicitly making this only generated paths.",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 82
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7662e9c5_56b581d6",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-18T19:27:11Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250d25b2_cc1c5008",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-18T19:27:11Z",
+      "side": 1,
+      "message": "can we also check the `CcInfo` in the test?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc97bf3_7a65bbed",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-18T19:27:11Z",
+      "side": 1,
+      "message": "can you add a test case with non-empty import_prefix and no strip_import_prefix?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
