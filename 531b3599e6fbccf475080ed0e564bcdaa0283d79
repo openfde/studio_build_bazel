@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aea12e6b_984fe3a4",
+        "filename": "rules/cc/ndk_headers.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T20:24:24Z",
+      "side": 1,
+      "message": "Ah thanks you are right. I have updated the CL to return a `CcInfo` that only contains the generated paths.",
+      "parentUuid": "b7ad3c9c_610ad533",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 82
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7662e9c5_56b581d6",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-18T19:27:11Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50080d05_47d42dd1",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T20:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7662e9c5_56b581d6",
       "range": {
         "startLine": 1,
         "startChar": 17,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da0249f_adcf3ecc",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T20:24:24Z",
+      "side": 1,
+      "message": "Good idea, I have updated the test to check for `CcInfo.compilation_context.{includes|system_includes}`\n\n(This also revealed that I was incorrectly returning the headers as includes and not system includes)",
+      "parentUuid": "250d25b2_cc1c5008",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffc97bf3_7a65bbed",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-09-18T19:27:11Z",
       "side": 1,
       "message": "can you add a test case with non-empty import_prefix and no strip_import_prefix?",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 55
+      },
+      "revId": "531b3599e6fbccf475080ed0e564bcdaa0283d79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "060819d8_e1ccfdda",
+        "filename": "rules/cc/ndk_headers_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-18T20:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc97bf3_7a65bbed",
       "range": {
         "startLine": 83,
         "startChar": 4,
