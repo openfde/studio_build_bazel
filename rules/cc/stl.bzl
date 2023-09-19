@@ -70,18 +70,18 @@ def _stl_deps(stl_name, is_shared, is_binary = False):
             shared = select({
                 # non-sdk variant, effective STL is libc++
                 arch_variant_to_constraints["android"]: [
-                    "//external/libcxx:libc++",
+                    "//prebuilts/clang/host/linux-x86:libc++",
                 ],
                 # sdk variant, effective STL is ndk_system
                 "//build/bazel/rules/apex:unbundled_app": [
                     "//bionic/libc:libstdc++",
                     "//prebuilts/ndk:ndk_system",
                 ],
-                "//conditions:default": ["//external/libcxx:libc++"],  # libc++ is used by host variants
+                "//conditions:default": ["//prebuilts/clang/host/linux-x86:libc++"],  # libc++ is used by host variants
             })
             static = select({
                 arch_variant_to_constraints["android"]: [
-                    "//external/libcxxabi:libc++demangle",
+                    "//prebuilts/clang/host/linux-x86:libc++demangle",
                 ],
                 # sdk variant does not have an entry since ndk_system's deps have been added in `shared`
                 "//build/bazel/rules/apex:unbundled_app": [],
@@ -99,27 +99,27 @@ def _stl_deps(stl_name, is_shared, is_binary = False):
             static = select({
                 # non-sdk variant, effective STL is libc++_static
                 arch_variant_to_constraints["android"]: [
-                    "//external/libcxx:libc++_static",
-                    "//external/libcxxabi:libc++demangle",
+                    "//prebuilts/clang/host/linux-x86:libc++_static",
+                    "//prebuilts/clang/host/linux-x86:libc++demangle",
                 ],
                 # sdk variant does not have an entry since ndk_system's deps have been added in `shared`
                 "//build/bazel/rules/apex:unbundled_app": [],
-                "//conditions:default": ["//external/libcxx:libc++_static"],  # libc++_static is used by host variants
+                "//conditions:default": ["//prebuilts/clang/host/linux-x86:libc++_static"],  # libc++_static is used by host variants
             })
     elif stl_name == "libc++":
         shared = select({
             arch_variant_to_constraints["android"]: [
-                "//external/libcxx:libc++",
+                "//prebuilts/clang/host/linux-x86:libc++",
             ],
             # sdk variant, effective STL is ndk_libc++_shared
             "//build/bazel/rules/apex:unbundled_app": [
                 "//prebuilts/ndk:ndk_libc++_shared",
             ],
-            "//conditions:default": ["//external/libcxx:libc++"],  # libc++ is used by host variants
+            "//conditions:default": ["//prebuilts/clang/host/linux-x86:libc++"],  # libc++ is used by host variants
         })
         static = select({
             arch_variant_to_constraints["android"]: [
-                "//external/libcxxabi:libc++demangle",
+                "//prebuilts/clang/host/linux-x86:libc++demangle",
             ],
             "//build/bazel/rules/apex:unbundled_app": [
                 "//prebuilts/ndk:ndk_libunwind",
@@ -130,8 +130,8 @@ def _stl_deps(stl_name, is_shared, is_binary = False):
     elif stl_name == "libc++_static":
         static = select({
             arch_variant_to_constraints["android"]: [
-                "//external/libcxx:libc++_static",
-                "//external/libcxxabi:libc++demangle",
+                "//prebuilts/clang/host/linux-x86:libc++_static",
+                "//prebuilts/clang/host/linux-x86:libc++demangle",
             ],
             # sdk variant, effective STL is ndk_libc++_static
             "//build/bazel/rules/apex:unbundled_app": [
@@ -139,7 +139,7 @@ def _stl_deps(stl_name, is_shared, is_binary = False):
                 "//prebuilts/ndk:ndk_libc++abi",
                 "//prebuilts/ndk:ndk_libunwind",
             ],
-            "//conditions:default": ["//external/libcxx:libc++_static"],  # libc++_static is used by host variants
+            "//conditions:default": ["//prebuilts/clang/host/linux-x86:libc++_static"],  # libc++_static is used by host variants
         })
     if is_binary:
         static += _static_binary_deps
