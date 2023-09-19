@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf63b10_fcf85f5b",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-19T03:14:10Z",
+      "side": 1,
+      "message": "nit: `fail(\"Module name is required in the test reference %s. The format should follow: \u003cmodule name\u003e:\u003cclass name\u003e#\u003cmethod name\u003e\" % f)`",
+      "range": {
+        "startLine": 605,
+        "startChar": 17,
+        "endLine": 606,
+        "endChar": 47
+      },
+      "revId": "41fb1b1b9ed3488ba199c2c1860bb4798c692aed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
