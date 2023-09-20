@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c5802e_245fd302",
+        "filename": "rules/android/android_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-20T12:54:34Z",
+      "side": 1,
+      "message": "it looks like optimization should default to off for android_test targets: https://cs.android.com/android/platform/superproject/main/+/main:build/soong/java/app.go;l\u003d1216;drc\u003d2b1e32b3823387a678c35870176c2fddb33f6c45",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "50be902dfc5afe519bc71cb23edc92295093f8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
