@@ -19,6 +19,7 @@ PartitionToolchainInfo = provider(
         "e2fsdroid",
         "mke2fs",
         "mkuserimg_mke2fs",
+        "simg2img",
         "tune2fs",
     ],
 )
@@ -30,6 +31,7 @@ def _partition_toolchain_impl(ctx):
             e2fsdroid = ctx.attr.e2fsdroid,
             mke2fs = ctx.attr.mke2fs,
             mkuserimg_mke2fs = ctx.attr.mkuserimg_mke2fs,
+            simg2img = ctx.attr.simg2img,
             tune2fs = ctx.attr.tune2fs,
         ),
     )
@@ -42,6 +44,7 @@ partition_toolchain = rule(
         "e2fsdroid": attr.label(cfg = "exec", executable = True, mandatory = True),
         "mke2fs": attr.label(cfg = "exec", executable = True, mandatory = True),
         "mkuserimg_mke2fs": attr.label(cfg = "exec", executable = True, mandatory = True),
+        "simg2img": attr.label(cfg = "exec", executable = True, mandatory = True),
         "tune2fs": attr.label(cfg = "exec", executable = True, mandatory = True),
     },
 )
