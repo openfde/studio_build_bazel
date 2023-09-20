@@ -46,6 +46,30 @@
       },
       "revId": "2d502273d3d6ff8e5dbb62ed7c615283db98906b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df6bb05_dab4c6f4",
+        "filename": "rules/android/manifest_fixer.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-20T15:18:35Z",
+      "side": 1,
+      "message": "that sounds like a great idea, mind updating our style guide, Romain?",
+      "parentUuid": "ca45b66c_4142d03e",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "2d502273d3d6ff8e5dbb62ed7c615283db98906b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
