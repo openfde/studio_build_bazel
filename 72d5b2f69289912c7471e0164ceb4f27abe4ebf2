@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fb9501_98440df2",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-20T17:51:26Z",
+      "side": 1,
+      "message": "Is `soong_zip` used here at all?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab8730f_0288596d",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-20T17:51:26Z",
+      "side": 1,
+      "message": "nit: Can we consider dropping the `Lib` suffix since this is a cpp file and not a .so/.a library?",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7996a794_bdd2f80e",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-20T17:51:26Z",
+      "side": 1,
+      "message": "I think `create_ccinfo_for_includes` creates two includes (one in src and other in out). Since `cc_aconfig_code_gen` always generates the headers in out, can we create a custom `CcInfo` to account for that?\n\n(Liz pointed this out to me in a different CL of mine https://android-review.git.corp.google.com/c/platform/build/bazel/+/2752080/comment/b7ad3c9c_610ad533/)",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9befe7_97a1c6b1",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-20T17:51:26Z",
+      "side": 1,
+      "message": "Is my understanding correct that there is only one of these deps? (In line 28, we do `ctx.atr.deps[0]`)\n\nIf so, can we convert this to `attr.label` instead of `attr.label_list` and rename the attribute to something other than `deps`?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 10
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f4f756_0ec1dafa",
+        "filename": "rules/cc/cc_aconfig_library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-20T17:51:26Z",
+      "side": 1,
+      "message": "Should this be a perfect match instead of a subset?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
