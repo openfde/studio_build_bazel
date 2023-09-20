@@ -54,15 +54,16 @@ export \
   ANDROID_HOST_OUT=$(get_build_var HOST_OUT) \
   ANDROID_TARGET_OUT_TESTCASES=$(get_build_var TARGET_OUT_TESTCASES) \
 
+export DEVICE_TEST_RBE_DOCKER_IMAGE_LINK="docker_colonChar_//gcr.io/pesto-device-test-experimental/experimental_atChar_sha256_colonChar_7579d45ae1aeb45c5f0ebb618d480552255336b956402743f01a8f554f1aa51f"
+
 build/soong/soong_ui.bash --make-mode bp2build --skip-soong-tests
 
 build/soong/soong_ui.bash --make-mode atest --skip-soong-tests
 
 ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   --roboleaf-mode=dev \
+  --bazel-arg=--config=remote_avd \
   --bazel-arg=--config=ci \
-  --bazel-arg=--config=deviceless_tests \
-  --bazel-arg=--remote_instance_name="${FLAG_instance}" \
   --bazel-arg=--bes_keywords="${ROBOLEAF_BES_KEYWORDS}" \
   --bazel-arg=--bes_results_url="${ROBOLEAF_BES_RESULTS_URL}" \
   --bazel-arg=--remote_cache="${remote_cache}" \
@@ -70,7 +71,12 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   --bazel-arg=--build_metadata=ab_branch="${BRANCH_NAME}" \
   --bazel-arg=--build_metadata=ab_target="${BUILD_TARGET_NAME}" \
   --bazel-arg=--build_metadata=ab_build_id="${BUILD_NUMBER}" \
+  --bazel-arg=--//build/bazel_common_rules/rules/remote_device:build_id=10773279 \
+  --bazel-arg=--remote_instance_name=projects/pesto-device-test-experimental/instances/default_instance \
   "$@" \
   HelloWorldHostTest \
   sysprop_test \
-  merge_annotation_zips_test
+  merge_annotation_zips_test \
+  adbd_test \
+  HelloWorldTests \
+  CtsGestureTestCases
