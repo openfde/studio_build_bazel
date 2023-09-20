@@ -54,6 +54,8 @@ export \
   ANDROID_HOST_OUT=$(get_build_var HOST_OUT) \
   ANDROID_TARGET_OUT_TESTCASES=$(get_build_var TARGET_OUT_TESTCASES) \
 
+export DEVICE_TEST_RBE_DOCKER_IMAGE_LINK="docker_colonChar_//gcr.io/pesto-device-test-experimental/experimental_atChar_sha256_colonChar_7579d45ae1aeb45c5f0ebb618d480552255336b956402743f01a8f554f1aa51f"
+
 build/soong/soong_ui.bash --make-mode bp2build --skip-soong-tests
 
 build/soong/soong_ui.bash --make-mode atest --skip-soong-tests
@@ -72,4 +74,5 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   "$@" \
   HelloWorldHostTest \
   sysprop_test \
-  merge_annotation_zips_test
+  merge_annotation_zips_test \
+  adbd_test
