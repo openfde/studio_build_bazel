@@ -43,6 +43,19 @@ _KT_COMPILER_ATTRS = _attrs.add(
     ),
 )
 
+JARJAR_ATTRS = dict(
+    jarjar_rules = attr.label(
+        allow_single_file = True,
+        doc = "File containing jarjar rules to apply to output JARs",
+    ),
+    _jarjar_tool = attr.label(
+        allow_files = True,
+        executable = True,
+        cfg = "exec",
+        default = "//external/jarjar:jarjar-binary",
+    ),
+)
+
 ATTRS = _attrs.add(
     _attrs.replace(
         _BASE_ATTRS,
@@ -125,4 +138,5 @@ ATTRS = _attrs.add(
         ),
     ),
     _KT_COMPILER_ATTRS,
+    JARJAR_ATTRS,
 )

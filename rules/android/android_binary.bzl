@@ -43,6 +43,7 @@ def _android_binary_helper(**attrs):
     )
 
     attrs.pop("$enable_manifest_merging", None)
+    attrs.pop("jarjar_rules", None)
     attrs["proguard_specs"] = []
 
     native.android_binary(
@@ -56,6 +57,7 @@ def android_binary(
         certificate_name = None,
         sdk_version = None,
         errorprone_force_enable = None,
+        jarjar_rules = None,
         javacopts = [],
         java_version = None,
         optimize = True,
@@ -121,6 +123,7 @@ def android_binary(
     _android_binary_helper(
         name = bin_name,
         debug_signing_keys = debug_signing_keys,
+        jarjar_rules = jarjar_rules,
         javacopts = opts,
         target_compatible_with = target_compatible_with,
         tags = tags + ["manual"],

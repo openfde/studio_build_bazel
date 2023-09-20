@@ -18,6 +18,7 @@ load("@rules_android//rules/android_binary_internal:rule.bzl", "make_rule", "san
 load("@rules_android//rules:attrs.bzl", _attrs = "attrs")
 load("@rules_android//rules/android_binary_internal:attrs.bzl", _BASE_ATTRS = "ATTRS", _DEPS_ALLOW_RULES = "DEPS_ALLOW_RULES", _DEPS_ASPECTS = "DEPS_ASPECTS", _DEPS_PROVIDERS = "DEPS_PROVIDERS", _make_deps = "make_deps")
 load(":impl.bzl", "collect_cc_stubs_aspect", _impl = "impl")
+load("//build/bazel/rules/android/android_library_aosp_internal:attrs.bzl", _JARJAR_ATTRS = "JARJAR_ATTRS")
 
 def _make_aspects_for_deps(default_deps_aspects = [], additional_aspects = []):
     """Generates a list of aspects to apply to the android_binary deps attribute.
@@ -41,6 +42,7 @@ _ATTRS = _attrs.add(
         _BASE_ATTRS,
         deps = _make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS),
     ),
+    _JARJAR_ATTRS,
     dict(
         _product_config_device_abi = attr.label(
             default = Label("//build/bazel/product_config:device_abi"),
@@ -57,4 +59,5 @@ def android_binary_aosp_internal_macro(**attrs):
     Args:
       **attrs: Rule attributes
     """
-    android_binary_aosp_internal(**sanitize_attrs(attrs))
+    print(attrs["name"], attrs)
+    android_binary_aosp_internal(**attrs)
