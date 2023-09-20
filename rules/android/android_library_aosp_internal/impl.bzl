@@ -31,6 +31,7 @@ load("@rules_kotlin//kotlin:common.bzl", _kt_common = "common")
 load("@rules_kotlin//kotlin:compiler_opt.bzl", "merge_kotlincopts")
 load("@rules_kotlin//kotlin:jvm_compile.bzl", "kt_jvm_compile")
 load("@rules_kotlin//toolchains/kotlin_jvm:kt_jvm_toolchains.bzl", _kt_jvm_toolchains = "kt_jvm_toolchains")
+load("//build/bazel/rules/java:jarjar.bzl", "run_jarjar")
 
 def _validations_processor(ctx, **_unused_sub_ctxs):
     utils.check_for_failures(ctx.label, ctx.attr.deps, ctx.attr.exports)
@@ -89,6 +90,15 @@ def _process_jvm(
     )
 
     java_info = jvm_ctx.java_info
+
+    if ctx.attr.jarjar_rules:
+        jarjar_info = run_jarjar(
+            ctx,
+            java_info,
+            ctx.file.jarjar_rules,
+            ctx.executable._jarjar_tool,
+        )
+        java_info = jarjar_info.java_info
 
     return ProviderInfo(
         name = "jvm_ctx",

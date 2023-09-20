@@ -20,6 +20,7 @@ load(
     "android_library_aosp_internal_macro",
 )
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
+load("//build/bazel/rules/java:jarjar.bzl", "run_jarjar")
 load("//build/bazel/rules/kotlin:kt_jvm_library.bzl", "make_kt_compiler_opt")
 
 # TODO(b/277801336): document these attributes.
@@ -27,6 +28,7 @@ def android_library(
         name,
         sdk_version = None,
         errorprone_force_enable = None,
+        jarjar_rules = None,
         javacopts = [],
         java_version = None,
         tags = [],
@@ -59,6 +61,7 @@ def android_library(
 
     android_library_aosp_internal_macro(
         name = lib_name,
+        jarjar_rules = jarjar_rules,
         javacopts = opts,
         tags = tags + ["manual"],
         target_compatible_with = target_compatible_with,

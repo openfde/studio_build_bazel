@@ -1,0 +1,2 @@
+# Replace all com.bazel packages with com.jarjar.bazel packages
+rule com.jarjar.** com.modified.jarjar.@1

@@ -32,6 +32,8 @@ def _android_binary_helper(**attrs):
         Args:
           **attrs: Rule attributes
     """
+    debug_signing_keys = attrs.pop("debug_signing_keys", None)
+
     android_binary_aosp_internal_name = ":" + attrs["name"] + common.PACKAGED_RESOURCES_SUFFIX
     android_binary_aosp_internal_macro(
         **dict(
@@ -44,6 +46,7 @@ def _android_binary_helper(**attrs):
     # The following attributes are unknown the native android_binary rule and must be removed
     # prior to instantiating it.
     attrs.pop("$enable_manifest_merging", None)
+    attrs.pop("jarjar_rules", None)
     attrs["proguard_specs"] = []
     attrs.pop("sdk_version")
     if "updatable" in attrs:
@@ -51,6 +54,7 @@ def _android_binary_helper(**attrs):
 
     native.android_binary(
         application_resources = android_binary_aosp_internal_name,
+        debug_signing_keys = debug_signing_keys,
         **add_migration_tag(attrs)
     )
 
@@ -60,6 +64,7 @@ def android_binary(
         certificate_name = None,
         sdk_version = None,
         errorprone_force_enable = None,
+        jarjar_rules = None,
         javacopts = [],
         java_version = None,
         optimize = True,
@@ -107,6 +112,7 @@ def android_binary(
     _android_binary_helper(
         name = bin_name,
         debug_signing_keys = debug_signing_keys,
+        jarjar_rules = jarjar_rules,
         javacopts = opts,
         target_compatible_with = target_compatible_with,
         tags = tags + ["manual"],

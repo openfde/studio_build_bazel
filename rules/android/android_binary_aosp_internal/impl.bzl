@@ -16,6 +16,7 @@ limitations under the License.
 
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load("@rules_android//rules:java.bzl", "java")
+load("@rules_android//rules:common.bzl", "common")
 load(
     "@rules_android//rules:processing_pipeline.bzl",
     "ProviderInfo",
@@ -28,6 +29,7 @@ load("//build/bazel/rules/android:manifest_fixer.bzl", "manifest_fixer")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo")
 load("//build/bazel/rules/common:api.bzl", "api")
 load("//build/bazel/rules/common:sdk_version.bzl", "sdk_version")
+load("//build/bazel/rules/java:jarjar.bzl", "run_jarjar")
 
 CollectedCcStubsInfo = provider(
     "Tracks cc stub libraries to exclude from APK packaging.",
@@ -127,6 +129,52 @@ def _process_native_deps_aosp(ctx, **_unused_ctxs):
         ]),
     )
 
+def _process_jvm(ctx, db_ctx, packaged_resources_ctx, stamp_ctx, **_unused_ctxs):
+    native_name = ctx.label.name.removesuffix(common.PACKAGED_RESOURCES_SUFFIX)
+    java_info = java.compile_android(
+        ctx,
+        # Use the same format as the class jar from native android_binary.
+        # Some macros expect the class jar to be named like this.
+        ctx.actions.declare_file("%s/lib%s.jar" % (ctx.label.name, native_name)),
+        ctx.actions.declare_file(ctx.label.name + "-src.jar"),
+        srcs = ctx.files.srcs + db_ctx.java_srcs,
+        javac_opts = ctx.attr.javacopts + db_ctx.javac_opts,
+        r_java = packaged_resources_ctx.r_java,
+        enable_deps_without_srcs = True,
+        deps = utils.collect_providers(JavaInfo, utils.dedupe_split_attr(ctx.split_attr.deps) + stamp_ctx.deps),
+        plugins =
+            utils.collect_providers(JavaPluginInfo, ctx.attr.plugins) +
+            db_ctx.java_plugins,
+        annotation_processor_additional_outputs =
+            db_ctx.java_annotation_processor_additional_outputs,
+        annotation_processor_additional_inputs =
+            db_ctx.java_annotation_processor_additional_inputs,
+        strict_deps = "DEFAULT",
+        java_toolchain = common.get_java_toolchain(ctx),
+    )
+    java_info = java_common.add_constraints(
+        java_info,
+        constraints = ["android"],
+    )
+
+    if ctx.attr.jarjar_rules:
+        print(ctx.label.name, "HERE")
+        jarjar_info = run_jarjar(
+            ctx,
+            java_info,
+            ctx.file.jarjar_rules,
+            ctx.executable._jarjar_tool,
+        )
+        java_info = jarjar_info.java_info
+
+    return ProviderInfo(
+        name = "jvm_ctx",
+        value = struct(
+            java_info = java_info,
+            providers = [],
+        ),
+    )
+
 # Starlark implementation of AndroidApp.MinSdkVersion from build/soong/java/app.go
 def _maybe_override_min_sdk_version(ctx):
     min_sdk_version = sdk_version.api_level_string_with_fallback(
@@ -190,6 +238,7 @@ def _process_manifest_aosp(ctx, **_unused_ctxs):
 # (b/274150785)  validation processor does not allow min_sdk that are a string
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
+    JvmProcessor = _process_jvm,
     ManifestProcessor = _process_manifest_aosp,
     NativeLibsProcessor = _process_native_deps_aosp,
 )
