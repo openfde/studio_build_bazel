@@ -22,6 +22,30 @@
       },
       "revId": "2d502273d3d6ff8e5dbb62ed7c615283db98906b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca45b66c_4142d03e",
+        "filename": "rules/android/manifest_fixer.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-20T13:20:16Z",
+      "side": 1,
+      "message": "Ouch, thanks. I almost feel like we should have a style guide requirement to use named variables for functions with more than one argument...",
+      "parentUuid": "cdd0bf3f_a89314b7",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "2d502273d3d6ff8e5dbb62ed7c615283db98906b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
