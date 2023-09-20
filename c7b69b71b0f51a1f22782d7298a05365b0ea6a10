@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a1e573_5bcab374",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-20T20:46:32Z",
+      "side": 1,
+      "message": "Nit:Can you create `sdk_version.KIND_CORE_PLATFORM` like `sdk_version.KIND_NONE` above and check `sdk_spec.kind !\u003d sdk_version.KIND_CORE_PLATFORM`?",
+      "range": {
+        "startLine": 49,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 74
+      },
+      "revId": "c7b69b71b0f51a1f22782d7298a05365b0ea6a10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
