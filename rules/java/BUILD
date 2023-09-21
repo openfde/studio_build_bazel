@@ -20,6 +20,7 @@ load("@soong_injection//java_toolchain:constants.bzl", "constants")
 load("//build/bazel/rules/java/errorprone:errorprone.bzl", "errorprone_global_flags")
 load(":bootclasspath_test.bzl", "bootclasspath_test_suite")
 load(":host_for_device_test.bzl", "host_for_device_test_suite")
+load(":java_sysprop_library_test.bzl", "java_sysprop_library_test_suite")
 load(":java_system_modules_test.bzl", "java_system_modules_test_suite")
 load(":java_xsd_config_library_test.bzl", "java_xsd_config_library_test_suite")
 load(":merged_txts_test.bzl", "merged_txts_test_suite")
@@ -50,6 +51,8 @@ host_for_device_test_suite(name = "host_for_device_test_suite")
 java_xsd_config_library_test_suite(name = "java_xsd_config_library_tests")
 
 platform_compat_config_test_suite(name = "platform_compat_config_tests")
+
+java_sysprop_library_test_suite(name = "java_sysprop_library_tests")
 
 string_setting(
     name = "version",
