@@ -1,0 +1,10 @@
+module: "android.sysprop.bar"
+owner: Platform
+
+prop {
+    api_name: "bar_test"
+    type: String
+    scope: Public
+    access: Readonly
+    prop_name: "ro.bar.test"
+}
