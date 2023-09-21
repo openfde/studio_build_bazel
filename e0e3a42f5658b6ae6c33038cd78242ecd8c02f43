@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf662fc_a67dd80c",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "could you add the bug number?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4758bda9_79584baf",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "bumping https://android-review.git.corp.google.com/c/platform/build/bazel/+/2709668/comment/d3906224_a4636cb5/\n\nCan we re-use the cc pattern and name this `rust_toolchain_arm64`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 37
+      },
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3be63b_956634b5",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "nit: could we make this a little more consise? E.g. something like?\n\n```\n# The system sysroot for the prebuilt compiler is prebuilts/rust/linux-x86/\u003crust_version\u003e\n# At runtime, rust rules set `-L \u003cpath-to-sysroot_with_stdlibs\u003e/lib/rustlib/\u003ctarget-triple\u003e/lib`\n# which is the directory of standard library built from source.\n# We set --sysroot to /dev/null so that rustc does not error due\n# to there being multiple candidates for stdlibs.\n```",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ae053e_e1aae988",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "same comment as above",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e059d5e_11f9527d",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "maybe default visibility should be private for this package?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bbee8e7_feff74f3",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "nit: is the leading underscore a common practice? could we instead use visibility to indicate this as a private target?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a5e8f3_7e9fa1cc",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "can we set `visibility \u003d [\"//build/bazel/toolchains/rust\"]`?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7721f3e_4d10fb6e",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "same underscore/visibility comment",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d58d38_8d260cb5",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "nit: maybe remove this comment? the `toolchain` attr is also different?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978ee948_e2ecdfc1",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "should this also have private visibility?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf084c34_6de525c8",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "if we\u0027re not using `final` in the other toolchains, maybe a different name would be more appropriate here? `rust_stdlibs`?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2949cc5b_923a6cb3",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "does this need to be public? maybe `visibility \u003d [\"//build/bazel/toolchains/rust\"]`?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8546f981_1b1e2219",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "can you add a bug number?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5cdcd4_58366cc7",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "does this need to be public? maybe `visibility \u003d [\"//build/bazel/toolchains/rust\"]`?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6144b9_f9a19f19",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-21T22:10:30Z",
+      "side": 1,
+      "message": "this looks to only be used in _EXTRA_FLAGS_FOR_STDLIB_BUILDS, can we put it in the list as well?",
+      "revId": "e0e3a42f5658b6ae6c33038cd78242ecd8c02f43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
