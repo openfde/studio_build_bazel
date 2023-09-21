@@ -1,0 +1,18 @@
+module: "android.sysprop1.foo"
+owner: Platform
+
+prop {
+    api_name: "foo_test"
+    type: String
+    scope: Public
+    access: Readonly
+    prop_name: "ro.foo.test"
+}
+
+prop {
+  api_name: "foo_test2"
+  type: String
+  scope: Public
+  access: Readonly
+  prop_name: "ro.foo.test2"
+}
