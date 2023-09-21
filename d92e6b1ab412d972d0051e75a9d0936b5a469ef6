@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5198900_f05ea353",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-21T20:41:21Z",
+      "side": 1,
+      "message": "I think it would be good to test this at least locally, check the jar output of a bazel-built java_library with some additional_resources, or is that how you discovered the issue?",
+      "revId": "d92e6b1ab412d972d0051e75a9d0936b5a469ef6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
