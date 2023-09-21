@@ -138,6 +138,11 @@ local_repository(
     path = "external/bazelbuild-rules_java",
 )
 
+local_repository(
+    name = "rules_testing",
+    path = "external/bazelbuild-rules_testing",
+)
+
 register_toolchains(
     "//prebuilts/jdk/jdk17:runtime_toolchain_definition",
     "//build/bazel/rules/java:jdk17_host_toolchain_java_definition",
