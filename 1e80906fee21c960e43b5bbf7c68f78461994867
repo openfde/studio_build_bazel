@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8363af_49b8c209",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-21T15:56:19Z",
+      "side": 1,
+      "message": "Also added a comment on the attribute definition",
+      "parentUuid": "90e41da2_cef55832",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "1e80906fee21c960e43b5bbf7c68f78461994867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09a17774_9325952a",
