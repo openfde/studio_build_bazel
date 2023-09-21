@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a062bb66_f6b1098a",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-21T12:44:30Z",
+      "side": 1,
+      "message": "+1 or can there be some guardrails if they\u0027re not the same?",
+      "parentUuid": "09a17774_9325952a",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 54
+      },
+      "revId": "1e80906fee21c960e43b5bbf7c68f78461994867",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "817ae477_97a47c45",
