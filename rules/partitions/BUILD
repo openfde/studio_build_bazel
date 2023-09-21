@@ -10,6 +10,7 @@ partition_toolchain(
     mkuserimg_mke2fs = "//system/extras/ext4_utils:mkuserimg_mke2fs",
     simg2img = "//system/core/libsparse:simg2img",
     tags = ["manual"],
+    toybox = "//external/toybox",
     tune2fs = "//external/e2fsprogs/misc:tune2fs",
 )
 
