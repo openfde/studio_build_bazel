@@ -13,14 +13,13 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
-load("@bazel_skylib//lib:unittest.bzl", "analysistest")
 
 def get_package_dir_based_path(env, path):
     """
     Returns the given path prefixed with the full package directory path
     """
 
-    return paths.join(analysistest.target_under_test(env).label.package, path)
+    return paths.join(env.ctx.label.package, path)
 
 def get_output_and_package_dir_based_path(env, path):
     """
@@ -28,4 +27,4 @@ def get_output_and_package_dir_based_path(env, path):
     paths
     """
 
-    return paths.join(analysistest.target_bin_dir_path(env), analysistest.target_under_test(env).label.package, path)
+    return paths.join(env.ctx.bin_dir.path, env.ctx.label.package, path)
