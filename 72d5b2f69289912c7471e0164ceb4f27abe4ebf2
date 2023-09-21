@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dc2c08_09e37de6",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-21T00:45:16Z",
+      "side": 1,
+      "message": "it is in the cpprule on the soong side, you are right it is not really needed though, removed",
+      "parentUuid": "30fb9501_98440df2",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab8730f_0288596d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-20T17:51:26Z",
       "side": 1,
       "message": "nit: Can we consider dropping the `Lib` suffix since this is a cpp file and not a .so/.a library?",
+      "range": {
+        "startLine": 50,
+        "startChar": 36,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f476b137_b27f7906",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-21T00:45:16Z",
+      "side": 1,
+      "message": "this is to match the aconfig command create-cpp-lib.",
+      "parentUuid": "7ab8730f_0288596d",
       "range": {
         "startLine": 50,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "458d758b_c49d6978",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-21T00:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7996a794_bdd2f80e",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e9befe7_97a1c6b1",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c905d1a3_ba0b37bb",
+        "filename": "rules/cc/cc_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-21T00:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9befe7_97a1c6b1",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 10
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30f4f756_0ec1dafa",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-20T17:51:26Z",
       "side": 1,
       "message": "Should this be a perfect match instead of a subset?",
+      "range": {
+        "startLine": 71,
+        "startChar": 12,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "72d5b2f69289912c7471e0164ceb4f27abe4ebf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cf7d3f_78037f2a",
+        "filename": "rules/cc/cc_aconfig_library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-21T00:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f4f756_0ec1dafa",
       "range": {
         "startLine": 71,
         "startChar": 12,
