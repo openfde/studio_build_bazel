@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f4b49a_f350d957",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-21T21:07:21Z",
+      "side": 1,
+      "message": "Discussed offline, the error message here is not totally clear, and this particular scenario, though it can\u0027t be happen in bp2build, would likely be acceptable, rephrasing our requirement from \"we should jarjar all exported targets\" to \"we should jarjar all non-neverlink exported targets\".\nAlso need one more test for where there is actually a non-neverlink exported target with srcs that is using jarjar_rules but is not a dep",
+      "range": {
+        "startLine": 283,
+        "startChar": 1,
+        "endLine": 289,
+        "endChar": 14
+      },
+      "revId": "21ed2dac65c803328463b4e4f4677228a2808d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

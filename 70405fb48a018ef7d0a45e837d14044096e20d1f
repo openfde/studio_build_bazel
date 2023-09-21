@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826a515d_94ec85a9",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-21T21:07:21Z",
+      "side": 1,
+      "message": "Maybe this should be renamed to something a little more general like java_library_aosp_wrapper or something",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "70405fb48a018ef7d0a45e837d14044096e20d1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
