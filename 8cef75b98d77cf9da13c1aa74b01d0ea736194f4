@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276df3f2_5b5e260d",
+        "filename": "product_config/config_settings/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-21T05:10:07Z",
+      "side": 1,
+      "message": "Might want to add a comment that user is explicitly omitted for $reasons?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "8cef75b98d77cf9da13c1aa74b01d0ea736194f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
