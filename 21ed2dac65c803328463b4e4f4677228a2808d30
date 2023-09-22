@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6755205_8f5f8338",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-22T13:07:55Z",
+      "side": 1,
+      "message": "Soong runs jarjar on the [header jar](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/java/base.go;l\u003d1858;drc\u003d4ffaa532bc3c3000fc96423c6c0c9d4b076a9ccb) rather than running ijar on the jarjar-ed rule.\n\nChanging to ijar has implications for the performance as now compilation and jarjar must complete prior to the compile jar being usable",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "21ed2dac65c803328463b4e4f4677228a2808d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f4b49a_f350d957",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 20
