@@ -14,10 +14,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# A script to test the end-to-end flow of atest --roboleaf-mode on the Android
-# CI.
+# A script to test the end-to-end flow of atest normal mode on the Android CI.
 
+
+# Exit immediately on failures and disallow undefined variables.
 set -euo pipefail
+# List commands as they are executed. This helps debug the error
+# if the script exits mid-way through.
 set -x
 
 function get_build_var()
@@ -35,8 +38,6 @@ if [ ! -n "${TARGET_PRODUCT}" ] || [ ! -n "${TARGET_BUILD_VARIANT}" ] ; then
     TARGET_BUILD_VARIANT=userdebug
 fi
 
-remote_cache="grpcs://${RBE_service%:*}"
-
 out=$(get_build_var PRODUCT_OUT)
 
 # ANDROID_BUILD_TOP is deprecated, so don't use it throughout the script.
@@ -47,30 +48,28 @@ cd ${ANDROID_BUILD_TOP:-.}
 # build with minimal reliance on host tools. Add build/bazel/bin to PATH since
 # atest needs 'b'
 export PATH=${PWD}/prebuilts/build-tools/path/linux-x86:${PWD}/build/bazel/bin:${PATH}
+export PATH=${PWD}/prebuilts/asuite/atest/linux-x86:${PATH}
 
 export \
   ANDROID_PRODUCT_OUT=${out} \
   OUT=${out} \
   ANDROID_HOST_OUT=$(get_build_var HOST_OUT) \
   ANDROID_TARGET_OUT_TESTCASES=$(get_build_var TARGET_OUT_TESTCASES) \
+  ANDROID_HOST_OUT_TESTCASES=$(get_build_var HOST_OUT_TESTCASES)
+  
 
-build/soong/soong_ui.bash --make-mode bp2build --skip-soong-tests
+# Run ATest test
+export PATH=${ANDROID_HOST_OUT}/bin:${PATH}
+# Setup JAVA for TF
+export TF_JAVA_HOME=${PWD}/prebuilts/jdk/jdk17/linux-x86
 
-build/soong/soong_ui.bash --make-mode atest --skip-soong-tests
+# Normal Mode Host Only Test
+prebuilts/asuite/atest/linux-x86/atest-py3 hello_world_test --host -c
 
-${OUT_DIR}/host/linux-x86/bin/atest-dev \
-  --roboleaf-mode=dev \
-  --bazel-arg=--config=ci \
-  --bazel-arg=--config=deviceless_tests \
-  --bazel-arg=--remote_instance_name="${RBE_instance}" \
-  --bazel-arg=--bes_keywords="${ROBOLEAF_BES_KEYWORDS}" \
-  --bazel-arg=--bes_results_url="${ROBOLEAF_BES_RESULTS_URL}" \
-  --bazel-arg=--remote_cache="${remote_cache}" \
-  --bazel-arg=--project_id="${BES_PROJECT_ID}" \
-  --bazel-arg=--build_metadata=ab_branch="${BRANCH_NAME}" \
-  --bazel-arg=--build_metadata=ab_target="${BUILD_TARGET_NAME}" \
-  --bazel-arg=--build_metadata=ab_build_id="${BUILD_NUMBER}" \
-  "$@" \
-  HelloWorldHostTest \
-  sysprop_test \
-  merge_annotation_zips_test
+# Normal Mode Device Test
+prebuilts/asuite/atest/linux-x86/atest-py3 hello_world_test -c
+
+# Bazel Mode Host Unit Test Test
+prebuilts/asuite/atest/linux-x86/atest-py3 merge_annotation_zips_test --host --roboleaf-mode off -c
+
+
