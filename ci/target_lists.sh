@@ -25,6 +25,9 @@ BUILD_TARGETS=(
   //tools/asuite/...
   //tools/platform-compat/...
 
+  # TODO(b/301956497): rust_library with host_supported: true
+  -//build/make/tools/aconfig:all
+
   # These tools only build for host currently
   -//external/e2fsprogs/misc:all
   -//external/e2fsprogs/resize:all
