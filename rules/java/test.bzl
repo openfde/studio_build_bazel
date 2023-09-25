@@ -13,7 +13,14 @@
 # limitations under the License.
 
 load("@rules_java//java:defs.bzl", "java_binary")
-load("//build/bazel/rules/tradefed:tradefed.bzl", "LANGUAGE_JAVA", "TEST_DEP_SUFFIX", "tradefed_test_suite")
+load(
+    "//build/bazel/rules/tradefed:tradefed.bzl",
+    "FILTER_GENERATOR_SUFFIX",
+    "LANGUAGE_JAVA",
+    "TEST_DEP_SUFFIX",
+    "java_test_filter_generator",
+    "tradefed_test_suite",
+)
 
 HOST_TEST_TEMPLATE = "//build/make/core:java_host_unit_test_config_template.xml"
 
@@ -45,6 +52,13 @@ def java_test(
         srcs = [java_binary_name + "_deploy.jar"],
     )
 
+    test_filter_generator_name = name + FILTER_GENERATOR_SUFFIX
+    java_test_filter_generator(
+        name = test_filter_generator_name,
+        srcs = srcs,
+        module_name = name,
+    )
+
     tradefed_test_suite(
         name = name,
         test_dep = test_dep_name,
@@ -52,6 +66,7 @@ def java_test(
         template_test_config = None,
         template_configs = None,
         template_install_base = None,
+        test_filter_generator = test_filter_generator_name,
         tags = tags,
         test_language = LANGUAGE_JAVA,
         visibility = visibility,
