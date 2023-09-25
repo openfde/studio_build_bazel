@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0de42b5_5c94f652",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 31
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "nit: should this be a separate CL?",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 16
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589b018a_b3296730",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "In general, some more comments about why we\u0027re doing things would be nice",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d318c7_6f2fd8ed",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "may make sense to use skylib paths.join instead throughout.",
+      "range": {
+        "startLine": 29,
+        "startChar": 69,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580adc63_9582ea8e",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "Should there be some comments about the output file naming scheme throughout? Is this to match Soong or rules_android? Would it make sense to have some of these paths reused across methods as constants?",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e8025b_ecaf23dc",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "Perhaps some comments about why we\u0027re unzipping?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9518cbe3_e9a29758",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "is `_` a typo or intentional?",
+      "range": {
+        "startLine": 107,
+        "startChar": 56,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931fdc38_d2f24b73",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "are these args from Soong? Can we either reuse them across both or put a pointer to where they\u0027re coming from?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a8f89f_964b3f10",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "nit: can this be multiline the same as the others?",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca1a954_e9edc836",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "given this isn\u0027t dexed afaik, is it worth a comment?",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52cf2e59_f9e13cdb",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "does this need to be exported?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc413580_2d8ce283",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "do we have a bug tracking this cleanup?",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 10
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3efc11_0f83799a",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "Can you add some testing around the actions, e.g. at least that the actions we expect all take place if not their args.\n\nAnd/or any of the args/logic that is unique to framework-res",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f111f0e8_1258f8af",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "why are tests being split between native/starlark providers? the tests in general look very similar ...",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0048514_1a1fbe14",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-25T14:19:21Z",
+      "side": 1,
+      "message": "Are there places in Soong where the actual output file name of these is important?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
