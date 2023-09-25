@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b3ce8ce_f6825051",
+        "filename": "product_config/BUILD",
+        "patchSetId": 31
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-25T15:16:48Z",
+      "side": 1,
+      "message": "(bug number)",
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "589b018a_b3296730",
         "filename": "rules/android/framework_resources.bzl",
         "patchSetId": 31
@@ -118,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c27fe36c_a7435c93",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-25T15:16:48Z",
+      "side": 1,
+      "message": "There was some recent discussion about declare_directory not being supported in Ninja. Did this work in mixed builds?",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9518cbe3_e9a29758",
         "filename": "rules/android/framework_resources.bzl",
         "patchSetId": 31
@@ -134,6 +174,29 @@
         "startChar": 56,
         "endLine": 107,
         "endChar": 59
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28812996_90851a03",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-25T15:16:48Z",
+      "side": 1,
+      "message": "same comment on declare_directory as above",
+      "range": {
+        "startLine": 115,
+        "startChar": 32,
+        "endLine": 115,
+        "endChar": 49
       },
       "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
