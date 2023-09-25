@@ -746,6 +746,69 @@ Each test reference is a string in the test reference format of ATest:
 """,
 )
 
+def _java_test_filter_generator_impl(ctx):
+    output = ctx.actions.declare_file(ctx.attr.name + "_java_test_filter")
+    args = ["--out", output.path]
+
+    for f in ctx.files.srcs:
+        args.extend(["--class-file", f.path])
+
+    for f in ctx.attr._test_reference[BuildSettingInfo].value:
+        if not f:
+            continue
+        if ":" not in f:
+            fail("Module name is required in the test reference %s. The format should follow: <module name>:<class name>#<method name>" % f)
+
+        module_name, class_method_reference = f.split(":", 1)
+        if module_name != ctx.attr.module_name:
+            continue
+
+        args.extend(["--class-method-reference", class_method_reference])
+
+    ctx.actions.run(
+        inputs = ctx.files.srcs,
+        outputs = [output],
+        arguments = args,
+        executable = ctx.attr._executable.files_to_run.executable,
+        tools = [ctx.attr._executable[DefaultInfo].files_to_run],
+        progress_message = "Generating the test filters for java tests",
+    )
+
+    return [DefaultInfo(
+        files = depset([output]),
+    )]
+
+java_test_filter_generator = rule(
+    attrs = {
+        "srcs": attr.label_list(
+            allow_files = True,
+            doc = "Source files containing the class and method that the test filter will match.",
+        ),
+        "module_name": attr.string(
+            mandatory = True,
+            doc = "Module name that the test filters are generated on by this target.",
+        ),
+        "_executable": attr.label(
+            default = "//tools/asuite/atest:java-test-filter-generator",
+            doc = "Executable used to generate the java test filter.",
+        ),
+        "_test_reference": attr.label(
+            default = ":test_reference",
+            doc = "Repeatable string flag used to accept the test reference.",
+        ),
+    },
+    implementation = _cc_test_filter_generator_impl,
+    doc = """A rule used to generate the cc test filter
+
+An executable computes the java test filter for a test module based on the given
+source files and the test reference, and writes the result into an output file
+that is stored in the DefaultInfo provider.
+
+Each test reference is a string in the test reference format of ATest:
+    <module name>:<class name>#<method name>,<method name>
+""",
+)
+
 def _abspath(relative):
     return "${TEST_SRCDIR}/${TEST_WORKSPACE}/" + relative
 
