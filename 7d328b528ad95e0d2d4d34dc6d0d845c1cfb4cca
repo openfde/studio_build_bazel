@@ -459,6 +459,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3b19666_d40a8745",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T13:12:00Z",
+      "side": 1,
+      "message": "1. Constants as exported variables where we can.\n2. Your link to version-name in the comment is one where a link to the Soong code might be helpful since it is so special to framework-res or a comment that this is special logic for framework-res.",
+      "parentUuid": "056bf196_40bfb063",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7a8f89f_964b3f10",
@@ -694,6 +718,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c57ffd2_6c593285",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T13:12:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00bff855_8153fbac",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f111f0e8_1258f8af",
@@ -743,6 +791,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c77fd5f2_e945e770",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T13:12:00Z",
+      "side": 1,
+      "message": "somewhat -- a thought though, given that they\u0027re working together as a single rule -- would it make sense to have multiple `analysis_test` targets in a single function to make it clear that they\u0027re testing the separate pieces of the macro?",
+      "parentUuid": "efb274a4_6dcb1ac6",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0048514_1a1fbe14",
         "filename": "rules/android/framework_resources_test.bzl",
         "patchSetId": 31
@@ -778,6 +850,30 @@
       "side": 1,
       "message": "Do you mean the file name or the output file group name? This test checks that the rule creates the proper output group, and the native test checks that these are properly forwarded to the \"parent\" native android_binary rule",
       "parentUuid": "e0048514_1a1fbe14",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8476337_9d0fccf9",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T13:12:00Z",
+      "side": 1,
+      "message": "The actual filename -- e.g. I assume it\u0027s relevant that it\u0027s framework-res.apk and the output filename doesn\u0027t get mangled?",
+      "parentUuid": "2f2fcdc9_f5641768",
       "range": {
         "startLine": 66,
         "startChar": 3,
