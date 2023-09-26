@@ -234,3 +234,8 @@ register_toolchains(
     "build/bazel/toolchains/rust:toolchain_x86_64_unknown-linux-gnu",
     "build/bazel/toolchains/rust:proto-toolchain",
 )
+
+local_repository(
+    name = "rules_testing",
+    path = "external/bazelbuild-rules_testing",
+)
