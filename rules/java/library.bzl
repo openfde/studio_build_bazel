@@ -58,6 +58,7 @@ def java_library(
         java_import(
             name = res_import_name,
             jars = additional_resources,
+            tags = tags + ["manual"],
         )
         deps = deps + [":" + res_import_name]
 
