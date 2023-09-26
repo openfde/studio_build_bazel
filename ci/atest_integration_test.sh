@@ -39,6 +39,8 @@ remote_cache="grpcs://${RBE_service%:*}"
 
 out=$(get_build_var PRODUCT_OUT)
 
+printenv
+
 # ANDROID_BUILD_TOP is deprecated, so don't use it throughout the script.
 # But if someone sets it, we'll respect it.
 cd ${ANDROID_BUILD_TOP:-.}
