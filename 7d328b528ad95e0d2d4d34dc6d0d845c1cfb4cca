@@ -1050,6 +1050,30 @@
       },
       "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b4c314_0cd1432d",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:31:40Z",
+      "side": 1,
+      "message": "Confirmed correctness of the output apk filename and added a test for it. The filegroups outputs are all intermediate inputs to to other modules that don\u0027t end up on device",
+      "parentUuid": "3768beb7_289eacd6",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
