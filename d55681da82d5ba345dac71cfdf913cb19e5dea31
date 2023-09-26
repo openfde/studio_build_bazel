@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e52bbc32_5fb8e35a",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-26T20:27:29Z",
+      "side": 1,
+      "message": "Pinged you in chat about this.",
+      "parentUuid": "827eb690_f2a52fb2",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c0dbb20_3387aa89",
         "filename": "rules/java/java_aconfig_library.bzl",
         "patchSetId": 4
@@ -89,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea595e6_8443dd88",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-26T20:27:29Z",
+      "side": 1,
+      "message": "ah oops. Somehow I got confused and was under the impression this was a test target. Yes, all targets under test should definitely be manual.",
+      "parentUuid": "045b894d_937431aa",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c6cff3f_66ec1880",
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "If memory serves me correct I think for aidl it was because it uses aspect to generate code so it has to use the java compile action directly. What would be the benefit of doing that in other cases? I\u0027d think reusing the java_library should be prefer as it ensures the consistence across all the java library targets, but I am open to other opinions as well.",
       "parentUuid": "6c6cff3f_66ec1880",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ab2eb2_0ef8d64e",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-26T20:27:29Z",
+      "side": 1,
+      "message": "Yeah, I had a conversation with Liz about this when I started the sysprop java work. The main benefit is that it puts us closer to our goal of using rules across the board. Ultimately, once the work is complete that allows reuse of rule code, we will be able to ensure that consistency with this approach as well.\n\nThe reason you would want to avoid the direct compilation approach is if the custom attrs that affect what goes into the `native.java_library` are relevant to the work that you\u0027re doing. Basically, at this time that should just mean `errorprone_force_enable` and `additional_resources`. If your code doesn\u0027t rely on or allow the specification of either of those, you should be good to just compile directly.",
+      "parentUuid": "e3232aaa_93242458",
       "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
