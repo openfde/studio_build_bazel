@@ -318,6 +318,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2752d57_9c2727e2",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:10:40Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "9c3bea79_c387cc57",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9518cbe3_e9a29758",
@@ -473,6 +497,54 @@
       "side": 1,
       "message": "1. Constants as exported variables where we can.\n2. Your link to version-name in the comment is one where a link to the Soong code might be helpful since it is so special to framework-res or a comment that this is special logic for framework-res.",
       "parentUuid": "056bf196_40bfb063",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6693537_9b473804",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:10:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b19666_d40a8745",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6ab86c2_d14da7f6",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:10:40Z",
+      "side": 1,
+      "message": "The only constant would be \"--no-static-lib-packages\" but it\u0027s not truly a constant Soong-side (not used for libraries building using resource processor busy box). I\u0027ve added a direct reference to the code for version name. The other product-variable-based flags are not unique to framework-res, and this has made me realize we\u0027ll need to be able to customize how they\u0027re set by the bazel-rules, which is sort of an extension of the custom aaptflags request",
+      "parentUuid": "b3b19666_d40a8745",
       "range": {
         "startLine": 117,
         "startChar": 4,
@@ -815,6 +887,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a3dbe50_f510140f",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:10:40Z",
+      "side": 1,
+      "message": "I think the rules_testing framework enforces that there be a single `analysis_test` per test in the `tests` argument of a [`test_suite`](https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/bazelbuild-rules_testing/lib/analysis_test.bzl;l\u003d244-253;drc\u003d4cae26c61e090e099ba942d2159009a7592dd7d1). The `name` argument that each testing function is called with has to match the name of the analysis test because this is the name that is then passed to the native test_suite afterwards",
+      "parentUuid": "c77fd5f2_e945e770",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0048514_1a1fbe14",
         "filename": "rules/android/framework_resources_test.bzl",
         "patchSetId": 31
@@ -874,6 +970,30 @@
       "side": 1,
       "message": "The actual filename -- e.g. I assume it\u0027s relevant that it\u0027s framework-res.apk and the output filename doesn\u0027t get mangled?",
       "parentUuid": "2f2fcdc9_f5641768",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd3c4bf_5b2db827",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T19:10:40Z",
+      "side": 1,
+      "message": "Other than the final install path and name I haven\u0027t seen anything Soong-side that would indicate the file name matters, are you thinking of mixed builds correctness?",
+      "parentUuid": "e8476337_9d0fccf9",
       "range": {
         "startLine": 66,
         "startChar": 3,
