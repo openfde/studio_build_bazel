@@ -909,6 +909,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50278d9_b1548668",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T19:13:54Z",
+      "side": 1,
+      "message": "ah ... kind of unfortunate -- an aspect could let them be tested together, but may not be worthwhile here :-/",
+      "parentUuid": "9a3dbe50_f510140f",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0048514_1a1fbe14",
@@ -994,6 +1018,30 @@
       "side": 1,
       "message": "Other than the final install path and name I haven\u0027t seen anything Soong-side that would indicate the file name matters, are you thinking of mixed builds correctness?",
       "parentUuid": "e8476337_9d0fccf9",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3768beb7_289eacd6",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-09-26T19:13:54Z",
+      "side": 1,
+      "message": "I\u0027m thinking about the implications for installation and mixed builds.",
+      "parentUuid": "dfd3c4bf_5b2db827",
       "range": {
         "startLine": 66,
         "startChar": 3,
