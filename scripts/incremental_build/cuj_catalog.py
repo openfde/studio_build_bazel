@@ -389,7 +389,7 @@ def _unkept_build_cujs() -> tuple[CujGroup, ...]:
 
 
 def _mixed_build_launch_cujs() -> tuple[CujGroup, ...]:
-    core_settings = src("frameworks/base/core/java/android/provider/Settings.java")
+    core_settings = src("frameworks/opt/vcard/java/com/android/vcard/VCardParser_V21.java")
     ams = src(
         "frameworks/base/services/core/java/com/android/server/am/ActivityManagerService.java"
     )
