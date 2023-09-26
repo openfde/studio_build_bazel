@@ -36,6 +36,43 @@
       "message": "File is not formatted. Run `buildifier rules/android/framework_resources.bzl` to format the file, or apply the suggested fix.",
       "revId": "45cc4c4f400fd6f0a7b9c987500b8ea6fbae05ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000054689677",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2720573?revision\u003d36",
+      "fixSuggestions": [
+        {
+          "fixId": "dd4361e2_675bcfc4",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/framework_resources.bzl",
+              "range": {
+                "startLine": 155,
+                "startChar": 0,
+                "endLine": 155,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9f8566e3_3a9dc26f",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-26T19:08:04Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/framework_resources.bzl` to format the file, or apply the suggested fix.",
+      "revId": "45cc4c4f400fd6f0a7b9c987500b8ea6fbae05ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
