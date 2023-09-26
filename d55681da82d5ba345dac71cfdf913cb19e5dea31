@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "827eb690_f2a52fb2",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-26T18:18:38Z",
+      "side": 1,
+      "message": "this will be a problem for mixed build and so are a couple other java code gen rules, Cole is working on a fix.",
+      "parentUuid": "736a8b63_f8e5d9d0",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c0dbb20_3387aa89",
         "filename": "rules/java/java_aconfig_library.bzl",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-25T17:08:33Z",
       "side": 1,
       "message": "Why manual?",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ee1e2ec_dd5327d4",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-26T18:18:38Z",
+      "side": 1,
+      "message": "this has been the pattern for the intermediate rules in out code base.",
+      "parentUuid": "2c0dbb20_3387aa89",
       "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3232aaa_93242458",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-26T18:18:38Z",
+      "side": 1,
+      "message": "If memory serves me correct I think for aidl it was because it uses aspect to generate code so it has to use the java compile action directly. What would be the benefit of doing that in other cases? I\u0027d think reusing the java_library should be prefer as it ensures the consistence across all the java library targets, but I am open to other opinions as well.",
+      "parentUuid": "6c6cff3f_66ec1880",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40810689_39ece735",
         "filename": "rules/java/java_aconfig_library_test.bzl",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2023-09-25T17:08:33Z",
       "side": 1,
       "message": "Nit: Consider making `name + \"_gen\"` a variable",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723458bd_484db533",
+        "filename": "rules/java/java_aconfig_library_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-26T18:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40810689_39ece735",
       "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
