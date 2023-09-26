@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a874a38_1ba847e8",
+        "filename": "bazel.WORKSPACE",
+        "patchSetId": 31
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0de42b5_5c94f652",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 16
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3ce8ce_f6825051",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99f0ea0_36ec9727",
+        "filename": "product_config/BUILD",
+        "patchSetId": 31
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b3ce8ce_f6825051",
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "589b018a_b3296730",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "In general, some more comments about why we\u0027re doing things would be nice",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8817d06_78ccdc80",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589b018a_b3296730",
       "range": {
         "startLine": 13,
         "startChar": 31,
@@ -110,6 +176,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24df6db3_c7196fb9",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "I meant to clean this up thanks for pointing it out. I cribbed some of this from the android rules but I don\u0027t think we need any of these \"_migrated\" etc directories so I\u0027ve removed those.",
+      "parentUuid": "580adc63_9582ea8e",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39acf763_ddaac7fa",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "68d318c7_6f2fd8ed",
+      "range": {
+        "startLine": 29,
+        "startChar": 69,
+        "endLine": 29,
+        "endChar": 71
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e8025b_ecaf23dc",
@@ -158,6 +272,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c3bea79_c387cc57",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Since there is no support for java/android in mixed builds for now I\u0027m just going to flag with a tracking bug for resolving this and other uses of declare_directory",
+      "parentUuid": "c27fe36c_a7435c93",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e18596_6e9609d2",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e8025b_ecaf23dc",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9518cbe3_e9a29758",
         "filename": "rules/android/framework_resources.bzl",
         "patchSetId": 31
@@ -169,6 +331,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "is `_` a typo or intentional?",
+      "range": {
+        "startLine": 107,
+        "startChar": 56,
+        "endLine": 107,
+        "endChar": 59
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ed8321_3eaa91ac",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "part of cribbing the naming scheme from the android rules, they don\u0027t like referring to this \"partial\" apk that only has resources as an \"apk\", but Soong actually does still call it an apk, so I\u0027ve reverted to using the apk extension.",
+      "parentUuid": "9518cbe3_e9a29758",
       "range": {
         "startLine": 107,
         "startChar": 56,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de36573_22cae27c",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "28812996_90851a03",
+      "range": {
+        "startLine": 115,
+        "startChar": 32,
+        "endLine": 115,
+        "endChar": 49
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "931fdc38_d2f24b73",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "are these args from Soong? Can we either reuse them across both or put a pointer to where they\u0027re coming from?",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 13
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056bf196_40bfb063",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments to clarify this but I\u0027m not sure about reusing them across both just because some of these are framework-res specific, e.g. [version-name](https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/soong/java/aar.go;l\u003d269-280;drc\u003dee51bd6588ceb122dbf5f6d12bc398a1ce7f37ed)... Or did you mean to at least put the constant ones in an exported variable?",
+      "parentUuid": "931fdc38_d2f24b73",
       "range": {
         "startLine": 117,
         "startChar": 4,
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db25a9c2_cb586432",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e7a8f89f_964b3f10",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca1a954_e9edc836",
@@ -261,6 +519,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "given this isn\u0027t dexed afaik, is it worth a comment?",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 39
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f83fc6_9711f725",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca1a954_e9edc836",
       "range": {
         "startLine": 236,
         "startChar": 0,
@@ -294,6 +576,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47b6f6d_dac85c73",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52cf2e59_f9e13cdb",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc413580_2d8ce283",
@@ -307,6 +613,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "do we have a bug tracking this cleanup?",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 10
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a41366_d9f0184c",
+        "filename": "rules/android/framework_resources.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc413580_2d8ce283",
       "range": {
         "startLine": 307,
         "startChar": 6,
@@ -342,6 +672,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00bff855_8153fbac",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "I was struggling to write tests that weren\u0027t just \"golden tests\" of checking that a hard coded arg appears in an expected action. Even for arguments that are not hard-coded but read from product config, it seems kind of redundant to me to create an aspect that reads the value of the product variable, then checks that the argument has the value that the aspect read... I think this is because there\u0027s not much conditional action happening in this rule so everything is sort of fixed, I don\u0027t feel like such tests would add a lot of value... wdyt?\n\nI\u0027ve at least added existence checks for expected actions.",
+      "parentUuid": "5e3efc11_0f83799a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f111f0e8_1258f8af",
         "filename": "rules/android/framework_resources_test.bzl",
         "patchSetId": 31
@@ -365,6 +719,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efb274a4_6dcb1ac6",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "It\u0027s not so much native providers vs starlark providers as testing the native android_binary rule\u0027s outputs since it is the top-level rule that things will depend on, separately from testing providers + actions of the starlark rule that is actually implemented in this CL. Since the macro generates two rules the rules_testing framework makes it hard to test them both in the same test. Is this clearer with the added action checks and different naming?",
+      "parentUuid": "f111f0e8_1258f8af",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 28
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0048514_1a1fbe14",
         "filename": "rules/android/framework_resources_test.bzl",
         "patchSetId": 31
@@ -376,6 +754,30 @@
       "writtenOn": "2023-09-25T14:19:21Z",
       "side": 1,
       "message": "Are there places in Soong where the actual output file name of these is important?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 98
+      },
+      "revId": "7d328b528ad95e0d2d4d34dc6d0d845c1cfb4cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2fcdc9_f5641768",
+        "filename": "rules/android/framework_resources_test.bzl",
+        "patchSetId": 31
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-26T00:56:52Z",
+      "side": 1,
+      "message": "Do you mean the file name or the output file group name? This test checks that the rule creates the proper output group, and the native test checks that these are properly forwarded to the \"parent\" native android_binary rule",
+      "parentUuid": "e0048514_1a1fbe14",
       "range": {
         "startLine": 66,
         "startChar": 3,
