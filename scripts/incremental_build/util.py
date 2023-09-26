@@ -80,7 +80,7 @@ class BuildType(enum.Enum):
     SOONG_ONLY = [*_soong_cmd, "BUILD_BROKEN_DISABLE_BAZEL=true"]
     MIXED_PROD = [*_soong_cmd, "--bazel-mode"]
     MIXED_STAGING = [*_soong_cmd, "--bazel-mode-staging"]
-    B_BUILD = ["build/bazel/bin/b", "build"]
+    B_BUILD = ["build/bazel/bin/b", "build", "--strategy=Javac=sandboxed"]
     B_ANDROID = [*B_BUILD, "--config=android"]
 
     @staticmethod

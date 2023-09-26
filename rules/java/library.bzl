@@ -21,6 +21,10 @@ load(
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition_attrs")
 load(":import.bzl", "java_import")
 
+_sharded_java_library = experimental_java_library_export_do_not_use.sharded_java_library(
+    default_shard_size = 0,
+)
+
 # TODO(b/277801336): document these attributes.
 def java_library(
         name = "",
@@ -34,6 +38,7 @@ def java_library(
         target_compatible_with = [],
         visibility = None,
         additional_resources = None,
+        experimental_javac_shard_size = 0,
         **kwargs):
     """ java_library macro wrapper that handles custom attrs needed in AOSP
 
@@ -64,16 +69,22 @@ def java_library(
         )
         deps = deps + [":" + res_import_name]
 
-    _java_library(
-        name = lib_name,
-        srcs = srcs,
-        deps = deps,
-        javacopts = opts,
-        tags = tags + ["manual"],
-        target_compatible_with = target_compatible_with,
-        visibility = ["//visibility:private"],
-        **kwargs
-    )
+    args = {
+        "name": lib_name,
+        "srcs": srcs,
+        "deps": deps,
+        "javacopts": opts,
+        "tags": tags + ["manual"],
+        "target_compatible_with": target_compatible_with,
+        "visibility": ["//visibility:private"],
+    }
+    args.update(kwargs)
+    if experimental_javac_shard_size > 0:
+        args["experimental_javac_shard_size"] = experimental_javac_shard_size
+        f = _sharded_java_library
+    else:
+        f = _java_library
+    f(**args)
 
     java_library_sdk_transition(
         name = name,
