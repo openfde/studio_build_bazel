@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791c6227_6e713934",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-27T03:13:09Z",
+      "side": 1,
+      "message": "This should probably be a test with sh_test + genquery. See https://cs.android.com/android/platform/superproject/main/+/main:prebuilts/sdk/BUILD.bazel;l\u003d144-202;drc\u003df08883ac656ab6d53394a142dea327fd62ee2ddc for example.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "b13e4d45c1bae344194d84429d3cb1d728ea2087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
