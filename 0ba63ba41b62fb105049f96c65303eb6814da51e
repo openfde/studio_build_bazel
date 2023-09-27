@@ -16,6 +16,24 @@
       "message": "Could you explain why we need this?",
       "revId": "0ba63ba41b62fb105049f96c65303eb6814da51e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9b3c9b_7cfcf510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-27T12:34:45Z",
+      "side": 1,
+      "message": "A testonly target can only be depended upon by other testonly targets. This is to make sure that testonly targets don\u0027t accidentally get added as dependencies to non-testonly targets, like release builds.\n\nandroid_test_helper_app is an example of such a dep. bp2build converts it to an android_binary with testonly \u003d True. So if there\u0027s an android_test depending on an android_test_helper_app, android_test also needs to set testonly \u003d True.\n\n(added the same paragraph to the commit message)",
+      "parentUuid": "bd4859d0_b2d4b4ca",
+      "revId": "0ba63ba41b62fb105049f96c65303eb6814da51e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
