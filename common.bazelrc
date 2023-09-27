@@ -173,6 +173,8 @@ test:remote_avd  --//build/bazel_common_rules/rules/remote_device:exec_mode=remo
 test:remote_avd --experimental_credential_helper_timeout=60s
 test:remote_avd --google_default_credentials=true
 
+# --flag_alias does not work with --config, has to be defined for top level build command
+build --flag_alias=build_id=//build/bazel_common_rules/rules/remote_device:build_id
 build:remote_avd --spawn_strategy=sandboxed # force disable remote cache, some actions don't work with it
 build:remote_avd --strategy=AbiDump=local # force disable sandbox
 build:remote_avd --strategy=AbiLink=local # force disable sandbox
