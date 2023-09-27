@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94308719_b3286868",
+        "filename": "scripts/analyze_build",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-27T15:15:51Z",
+      "side": 1,
+      "message": "nit: I\u0027d rather say use `analy_build -h` to see usage.\nWhile maybe retaining the following one-liner for teh various subcommands.",
+      "revId": "ee49dec187d55b8f52e62911c3c3a6b700065d01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
