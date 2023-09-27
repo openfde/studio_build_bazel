@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e04f3ba5_2482920e",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-27T20:47:12Z",
+      "side": 1,
+      "message": "The transition is attached to the proxy rule, not the macro, so you can just attach the transition to the new rule as well.\n\n@eakammer@google.com\nDo you have more details to provide on why we want to take the direct compilation approach?",
+      "parentUuid": "c013d4e8_da90c861",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40810689_39ece735",
         "filename": "rules/java/java_aconfig_library_test.bzl",
         "patchSetId": 4
