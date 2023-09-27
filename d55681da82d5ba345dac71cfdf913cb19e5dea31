@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "057867b7_df36c32f",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-27T20:56:06Z",
+      "side": 1,
+      "message": "I think the problem is not about reusing, if a java_aconfig_library is used and treated as a java_library in soong, we should expose/build it as a java_library just as a normal one. I understand that we want to replace java_library macros with a rule and want to reduce the dependency on it, but reusing it (the future rule) in some manner should still be the preference solution vs. duplicated the logic in all the java code gen rules. We just need to figure out how to reuse it and make the change across the board.",
+      "parentUuid": "c013d4e8_da90c861",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40810689_39ece735",
         "filename": "rules/java/java_aconfig_library_test.bzl",
         "patchSetId": 4
