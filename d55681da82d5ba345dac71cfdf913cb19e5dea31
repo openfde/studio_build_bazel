@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b87c6ff_a37e17c0",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-27T19:16:54Z",
+      "side": 1,
+      "message": "Liz says we can proceed using `declare_directory`.",
+      "parentUuid": "e52bbc32_5fb8e35a",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0dbb20_3387aa89",
