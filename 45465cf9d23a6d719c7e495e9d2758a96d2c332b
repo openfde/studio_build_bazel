@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e3fa7e_c3ece502",
+        "filename": "ci/atest_integration_test.sh",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-09-28T03:21:24Z",
+      "side": 1,
+      "message": "please keep --config\u003dci, which sets a number of defaults to make the logs look better.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:build/bazel/common.bazelrc;l\u003d62-70;drc\u003d35686373f19302aade05a63704ed86cc07feeadf",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 35
+      },
+      "revId": "45465cf9d23a6d719c7e495e9d2758a96d2c332b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
