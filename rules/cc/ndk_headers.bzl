@@ -109,7 +109,7 @@ def _ndk_headers_impl(ctx):
         headers = depset(outs),
         # ndk_headers are provided as -isystem and not -I
         # https://cs.android.com/android/_/android/platform/build/soong/+/main:cc/compiler.go;l=394-403;drc=e0202c4823d1b3cabf63206d3a6611868d1559e1;bpv=1;bpt=0
-        system_includes = depset([out_dir]),
+        system_includes = depset([out_dir, out_dir + "/" + "x86_64-linux-android"]), # TODO: implement NDK triple
     )
     return [
         DefaultInfo(files = depset(outs)),
