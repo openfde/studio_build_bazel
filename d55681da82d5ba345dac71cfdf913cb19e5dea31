@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec1544ed_b7894a71",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-28T18:57:12Z",
+      "side": 1,
+      "message": "I think it\u0027s also worth making this target\u0027s visibility private as users should only interact with the `java_library`",
+      "parentUuid": "045b894d_937431aa",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c6cff3f_66ec1880",
         "filename": "rules/java/java_aconfig_library.bzl",
         "patchSetId": 4
@@ -246,6 +264,24 @@
       "side": 1,
       "message": "I think the problem is not about reusing, if a java_aconfig_library is used and treated as a java_library in soong, we should expose/build it as a java_library just as a normal one. I understand that we want to replace java_library macros with a rule and want to reduce the dependency on it, but reusing it (the future rule) in some manner should still be the preference solution vs. duplicated the logic in all the java code gen rules. We just need to figure out how to reuse it and make the change across the board.",
       "parentUuid": "c013d4e8_da90c861",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc01bc77_9dcb354e",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-28T18:57:12Z",
+      "side": 1,
+      "message": "I agree with your point about coming up with a generic way to handle the common logic between these code-generating java rules, but I don\u0027t think we intend to eventually have one java rule that supports all these different custom languages from which we generate java code. I think we\u0027ll want to keep a `java_aconfig_library` rule separate from `java_library`, same as there is a separate `java_proto_library` rule, even though they all need to provide similar providers. We should still try to minimize duplicate code between these custom rules, but we also want to minimize use of macros where a rule would work. You can apply the sdk_transition as an incoming transition using the `cfg` attribute of [rule](https://docs.bazel.build/versions/2.2.0/skylark/lib/globals.html#rule).",
+      "parentUuid": "057867b7_df36c32f",
       "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
