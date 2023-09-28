@@ -306,6 +306,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e88acfe7_6c448d1c",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-28T21:19:26Z",
+      "side": 1,
+      "message": "I do prefer a rule because of ease of query-ability and non-bloating of the dependency graph but I acknowledge that we\u0027ve been using the macro pattern a lot elsewhere. There will ultimately be subrule mechanisms that will allow us to put things like the compilation step of generated sources in a single place so we don\u0027t have to duplicate the code, but those don\u0027t exist yet, though I think we could definitely already make this a rule today with relatively minimal code duplication (but the incoming transition would still be needed). Trevor is in the middle of writing a converter+starlark for sysprop that will be implemented as a rule, so we\u0027re definitely going to end up with a combination of rules and macros that will eventually need a migration so at the very least we should file a bug to agree on a policy and eventually clean up macro usages.",
+      "parentUuid": "4927371f_471bc341",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40810689_39ece735",
         "filename": "rules/java/java_aconfig_library_test.bzl",
         "patchSetId": 4

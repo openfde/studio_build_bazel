@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f0e8fd_842229a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-28T21:19:26Z",
+      "side": 1,
+      "message": "One thing I think you\u0027re not handling here is tagged outputs: `framework-minus-apex` [depends on](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/Android.bp;l\u003d266;drc\u003dcd77947bd9869a0f1834a9ee1b83c509515006e0) [`framework-minus-apex-config-library`](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/AconfigFlags.bp;l\u003d33;drc\u003d558940ebf00dfe42cc588e6525267486a89257e0) which adds a bunch of [srcjars from tagged outputs](https://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/AconfigFlags.bp;l\u003d15-24;drc\u003d558940ebf00dfe42cc588e6525267486a89257e0) to the sources of `framework-minus-apex`.\n\nThese are special output groups (the logic Soong side is [here](https://cs.android.com/android/platform/superproject/main/+/b14b5b8d12bf7f7a6dbf25cb275e247440450fce:build/soong/java/base.go;l\u003d639-640;drc\u003db14b5b8d12bf7f7a6dbf25cb275e247440450fce))). To handle them in bp2build, I\u0027ve used this pattern: create an output group in the rule that contains the file (e.g. [here](https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/rules/android/framework_resources.bzl;l\u003d270-274;drc\u003d61708aeaf4e86a81ee62adc7bcc3c613ce56121b)), then create a filegroup called name + tag that exposes the file (e.g. [here](https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/rules/android/framework_resources.bzl;l\u003d362-384;drc\u003d61708aeaf4e86a81ee62adc7bcc3c613ce56121b)), and finally allow the use of tagged dependencies for the class of module you\u0027re working with [here](https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/bazel_paths.go;l\u003d445-448;drc\u003d9c06ef353b583b025c118c8108e36e076c133615)",
+      "revId": "27e3df60feddda465a34df482a117b000130158b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
