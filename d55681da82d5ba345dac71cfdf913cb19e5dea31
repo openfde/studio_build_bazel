@@ -288,6 +288,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4927371f_471bc341",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-09-28T19:17:18Z",
+      "side": 1,
+      "message": "I\u0027d argue using java_library macro will only make the future migration to a common mechanism easier as compare to spread the transition and provider stuff around. All these code gen rules should expose themselves(providers) similarly no matter how the code are generated, all the cc code gen and some java code gen such as xsd config take this approach.",
+      "parentUuid": "dc01bc77_9dcb354e",
+      "revId": "d55681da82d5ba345dac71cfdf913cb19e5dea31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40810689_39ece735",
         "filename": "rules/java/java_aconfig_library_test.bzl",
         "patchSetId": 4
