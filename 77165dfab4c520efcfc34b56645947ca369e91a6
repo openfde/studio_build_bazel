@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0e6865_fb8f5c56",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 22
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-29T13:34:01Z",
+      "side": 1,
+      "message": "actually we need to allow a null compile_jar here to support deps on java_imports which don\u0027t have a compile_jar on the classpath at this point\n\nNoticed this when building `b build //external/nullaway:nullaway_lib`",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "77165dfab4c520efcfc34b56645947ca369e91a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
