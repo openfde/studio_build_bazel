@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9347906d_f20a7046",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-09-29T13:18:04Z",
+      "side": 1,
+      "message": "I left it in since it seems less likely to break that way, but open to removing it too. Removing it opens us up to a build breakage but no performance issues, while leaving it opens us up to poor performance in some (hopefully edge) cases.",
+      "parentUuid": "2071ab85_96ac47ae",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "21ed2dac65c803328463b4e4f4677228a2808d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f4b49a_f350d957",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 20
