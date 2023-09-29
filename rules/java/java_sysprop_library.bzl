@@ -17,12 +17,13 @@ Rules for generating java code from sysprop_library modules
 """
 
 load("//build/bazel/rules/sysprop:sysprop_library.bzl", "SyspropGenInfo")
+load(":sdk_transition.bzl", "populate_sdk_settings")
 
 # TODO: b/301122615 - Implement stubs rule and macro for both
 
-# TODO - Add sdk_version and java_version in next CL
 _java_sysprop_library_attrs = {
     "dep": attr.label(mandatory = True),
+    "_sdk_version": attr.string(default = "core_current"),
     # TODO: TBD - Add other possible stub libs
     "_platform_stubs": attr.label(
         default = "//system/tools/sysprop:sysprop-library-stub-platform",
@@ -36,6 +37,9 @@ _java_sysprop_library_attrs = {
         default = "//build/soong/zip/cmd:soong_zip",
         executable = True,
         cfg = "exec",
+    ),
+    "_allowlist_function_transition": attr.label(
+        default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
     ),
 }
 
@@ -128,9 +132,34 @@ def _java_sysprop_library_impl(ctx):
         OutputGroupInfo(default = depset()),
     ]
 
-# TODO - Apply sdk_transition in next CL
+def _java_sysprop_sdk_transition_impl(settings, attr):
+    return populate_sdk_settings(
+        settings["//command_line_option:host_platform"],
+        settings["//command_line_option:platforms"],
+        attr._sdk_version,
+    )
+
+# This custom version of the sdk_transition allows us to make sdk_version
+# private, since the value of sdk_version should never vary for sysprop
+# libraries
+_java_sysprop_sdk_transition = transition(
+    implementation = _java_sysprop_sdk_transition_impl,
+    inputs = [
+        "//command_line_option:host_platform",
+        "//command_line_option:platforms",
+    ],
+    outputs = [
+        "//build/bazel/rules/java:version",
+        "//build/bazel/rules/java:host_version",
+        "//build/bazel/rules/java/sdk:kind",
+        "//build/bazel/rules/java/sdk:api_level",
+        "//build/bazel/rules/apex:api_domain",
+    ],
+)
+
 java_sysprop_library = rule(
     implementation = _java_sysprop_library_impl,
+    cfg = _java_sysprop_sdk_transition,
     doc = """
     Generates java sources from the sources in the supplied sysprop_library
     target and compiles them into a jar.
