@@ -22,6 +22,30 @@
       },
       "revId": "b13e4d45c1bae344194d84429d3cb1d728ea2087",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8389ba52_0da36578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-09-29T17:06:31Z",
+      "side": 1,
+      "message": "I ran into some issues using genquery here because it only supports `query` and not `cquery`. Liz mentioned that analysis tests might be a good alternative here\n- STL: We have some existing unit tests in `build/bazel/rules/cc/stl_test.bzl` to verify that the correct STL gets selected.\n- Stub/Impl selection: I will create a new analysis test (or update an existing one) for this in a followup CL",
+      "parentUuid": "791c6227_6e713934",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "b13e4d45c1bae344194d84429d3cb1d728ea2087",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
