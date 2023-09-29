@@ -80,6 +80,43 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2769099?revision\u003d1",
       "fixSuggestions": [
         {
+          "fixId": "81c4d94a_7feaa2cd",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/cc_library_common.bzl",
+              "range": {
+                "startLine": 38,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "39c99f39_57a4c81b",
+        "filename": "rules/cc/cc_library_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-29T03:47:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/cc_library_common.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c8cfe7312705efe9c11012ce0f98792f5e4103d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000054934312",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2769099?revision\u003d1",
+      "fixSuggestions": [
+        {
           "fixId": "967916a1_0c8f6fa7",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -143,6 +180,43 @@
         "id": 1757831
       },
       "writtenOn": "2023-09-29T01:14:06Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/cc/ndk_headers.bzl` to format the file, or apply the suggested fix.",
+      "revId": "c8cfe7312705efe9c11012ce0f98792f5e4103d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000054934312",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2769099?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "2bb2c0eb_7e290961",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/cc/ndk_headers.bzl",
+              "range": {
+                "startLine": 112,
+                "startChar": 0,
+                "endLine": 113,
+                "endChar": 0
+              },
+              "replacement": "        system_includes \u003d depset([out_dir, out_dir + \"/\" + \"x86_64-linux-android\"]),  # TODO: implement NDK triple\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cbd20533_7f96641d",
+        "filename": "rules/cc/ndk_headers.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-09-29T03:47:53Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier rules/cc/ndk_headers.bzl` to format the file, or apply the suggested fix.",
       "revId": "c8cfe7312705efe9c11012ce0f98792f5e4103d9",
