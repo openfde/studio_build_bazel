@@ -19,26 +19,46 @@ load("//build/bazel/rules/java:versions.bzl", "java_versions")
 _DEFAULT_API_DOMAIN = "system"  # i.e. the platform variant
 
 def _sdk_transition_impl(settings, attr):
-    host_platform = settings["//command_line_option:host_platform"]
+    return populate_sdk_settings(
+        settings["//command_line_option:host_platform"],
+        settings["//command_line_option:platforms"],
+        attr.sdk_version,
+        attr.java_version,
+    )
+
+def populate_sdk_settings(
+        host_platform,
+        platforms,
+        sdk_version_attr,
+        java_version = None):
+    sdk_spec = sdk_version.sdk_spec_from(sdk_version_attr)
+
     default_java_version = str(java_versions.get_version())
 
     # TODO: this condition should really be "platform is not a device".
     # More details on why we're treating java version for non-device platforms differently at the
     # definition of the //build/bazel/rules/java:host_version build setting.
-    if all([host_platform == platform for platform in settings["//command_line_option:platforms"]]):
+    if all([host_platform == platform for platform in platforms]):
         return {
             "//build/bazel/rules/java:version": default_java_version,
-            "//build/bazel/rules/java:host_version": str(java_versions.get_version(attr.java_version)),
+            "//build/bazel/rules/java:host_version": str(
+                java_versions.get_version(java_version),
+            ),
             "//build/bazel/rules/java/sdk:kind": sdk_version.KIND_NONE,
             "//build/bazel/rules/java/sdk:api_level": api.NONE_API_LEVEL,
             "//build/bazel/rules/apex:api_domain": _DEFAULT_API_DOMAIN,
         }
-    sdk_spec = sdk_version.sdk_spec_from(attr.sdk_version)
-    java_version = str(java_versions.get_version(attr.java_version, sdk_spec.api_level))
+    sdk_spec = sdk_version.sdk_spec_from(sdk_version_attr)
+    final_java_version = str(
+        java_versions.get_version(
+            java_version,
+            sdk_spec.api_level,
+        ),
+    )
 
     ret = {
         "//build/bazel/rules/java:host_version": default_java_version,
-        "//build/bazel/rules/java:version": java_version,
+        "//build/bazel/rules/java:version": final_java_version,
         "//build/bazel/rules/java/sdk:kind": sdk_spec.kind,
         "//build/bazel/rules/java/sdk:api_level": sdk_spec.api_level,
         "//build/bazel/rules/apex:api_domain": _DEFAULT_API_DOMAIN,
