@@ -22,6 +22,23 @@
       },
       "revId": "bf43bf6581e3e0c5455be43a7df2f0fdcdd2de09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500eb9a7_4c2f9fdd",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-09-29T21:09:45Z",
+      "side": 1,
+      "message": "in preparation of another CL that makes changes to this file.\nwithout this change, I\u0027d get a linter error regarding unused argument.",
+      "revId": "bf43bf6581e3e0c5455be43a7df2f0fdcdd2de09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
