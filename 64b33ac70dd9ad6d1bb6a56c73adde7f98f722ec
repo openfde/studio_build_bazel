@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a22decc_03dbaf6f",
+        "filename": "rules/java/bar.sysprop",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-29T20:43:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this file needs to exist for the tests to succeed? If it does need to exist it might be nice to move the test and this out into their own subfolders to make it clear that this is for testing only? Or move this to build/bazel/examples?\n\nSame for foo.sysprop",
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10632a26_5d06683b",
+        "filename": "rules/java/java_sysprop_library_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-29T20:43:06Z",
+      "side": 1,
+      "message": "What\u0027s the difference in error message if you set this `expr` as `\"rm command for {}\".format(name)` and use the standard `env.expect`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
