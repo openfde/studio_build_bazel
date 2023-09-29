@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ebab48_3cbd14c6",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-09-29T21:07:19Z",
+      "side": 1,
+      "message": "I think it should just be `visibility`, unless this breaks something?",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 58
+      },
+      "revId": "bf43bf6581e3e0c5455be43a7df2f0fdcdd2de09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
