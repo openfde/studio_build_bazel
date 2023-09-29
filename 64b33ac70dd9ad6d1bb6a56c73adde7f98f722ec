@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733e6d3c_bcf4fa1d",
+        "filename": "rules/java/bar.sysprop",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-29T22:06:02Z",
+      "side": 1,
+      "message": "oops! I meant to remove these!",
+      "parentUuid": "6a22decc_03dbaf6f",
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10632a26_5d06683b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-29T20:43:06Z",
       "side": 1,
       "message": "What\u0027s the difference in error message if you set this `expr` as `\"rm command for {}\".format(name)` and use the standard `env.expect`?",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a9c749_4edd25b7",
+        "filename": "rules/java/java_sysprop_library_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-09-29T22:06:02Z",
+      "side": 1,
+      "message": "if I did that it would be something like \"string.split.collection\". I can get the exact text if you like, but it doesn\u0027t show anything specific to what is being tested.\n\nThe \"collection\" part is the part that is being blanked out here. The idea with `expr` is that it\u0027s a list that represents the \"stack\", and this is only the last element of it. There should be more details in the file that introduces `expect_with_failure_expr`.",
+      "parentUuid": "10632a26_5d06683b",
       "range": {
         "startLine": 110,
         "startChar": 61,
