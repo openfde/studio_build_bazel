@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4593af3_837e3782",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T15:36:52Z",
+      "side": 1,
+      "message": "[Optional] you can use [java_common.pack_sources](https://bazel.build/versions/6.0.0/rules/lib/java_common#pack_sources) to create the source jar",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "ecc134a3474add913481262e6b8264d5f81aa774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97177ea7_c22b06e1",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T15:36:52Z",
+      "side": 1,
+      "message": "Should we just call this `_java_aconfig_library` ?",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 26
+      },
+      "revId": "ecc134a3474add913481262e6b8264d5f81aa774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e41dd8_b538d34b",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T15:36:52Z",
+      "side": 1,
+      "message": "I think these are no longer needed if this is going to be the top level target?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 45
+      },
+      "revId": "ecc134a3474add913481262e6b8264d5f81aa774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
