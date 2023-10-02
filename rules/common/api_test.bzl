@@ -1,3 +1,19 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Tests for api.bzl.
+"""
+
 load("@bazel_skylib//lib:unittest.bzl", "asserts", "unittest")
 load("//build/bazel/rules/common:api.bzl", "api_from_product")
 
@@ -58,6 +74,53 @@ def _default_app_target_sdk_string_test_impl(ctx):
     return unittest.end(env)
 
 default_app_target_sdk_string_test = unittest.make(_default_app_target_sdk_string_test_impl)
+
+def _effective_version_test_impl(ctx):
+    env = unittest.begin(ctx)
+    asserts.equals(
+        env,
+        32,
+        api_from_product(struct(
+            platform_sdk_final = True,
+            platform_sdk_version = 33,
+            platform_sdk_codename = "REL",
+            platform_version_active_codenames = [],
+        )).effective_version("32"),
+        "unexpected effective version string when input version (32) is not preview",
+    )
+    asserts.equals(
+        env,
+        33,
+        api_from_product(struct(
+            platform_sdk_final = True,
+            platform_sdk_version = 33,
+            platform_sdk_codename = "REL",
+            platform_version_active_codenames = [],
+        )).effective_version("current"),
+        "unexpected effective version string when input version (current) is preview and default_app_target_sdk (33) is not.",
+    )
+    api = api_from_product(struct(
+        platform_sdk_final = False,
+        platform_sdk_version = 33,
+        platform_sdk_codename = "UpsideDownCake",
+        platform_version_active_codenames = ["UpsideDownCake", "VanillaIceCream"],
+    ))
+    asserts.equals(
+        env,
+        api.FUTURE_API_LEVEL,
+        api.effective_version("VanillaIceCream"),
+        "unexpected effective version string when both input version (VanillaIceCream) and default_app_target_sdk (UpsideDownCake) are preview.",
+    )
+    asserts.equals(
+        env,
+        api.FUTURE_API_LEVEL,
+        api.effective_version("current"),
+        "unexpected effective version string when both input version (current) and default_app_target_sdk (UpsideDownCake) are preview.",
+    )
+
+    return unittest.end(env)
+
+effective_version_test = unittest.make(_effective_version_test_impl)
 
 def _effective_version_string_test_impl(ctx):
     env = unittest.begin(ctx)

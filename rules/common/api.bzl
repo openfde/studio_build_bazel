@@ -15,6 +15,8 @@
 # An API level, can be a finalized (numbered) API, a preview (codenamed) API, or
 # the future API level (10000). Can be parsed from a string with
 # parse_api_level_with_version.
+"""Utility functions around api levels.
+"""
 
 load("@bazel_skylib//lib:dicts.bzl", "dicts")
 load("@soong_injection//api_levels:platform_versions.bzl", "platform_versions")
@@ -79,6 +81,7 @@ def _parse_api_level_from_version(version, platform_sdk_variables):
         version: must be non-empty. Inputs that are not "current", known
         previews, finalized codenames, or convertible to an integer will return
         an error.
+        platform_sdk_variables: struct, see details at api_from_product definition.
 
     Returns: The api level as an int.
     """
@@ -123,12 +126,25 @@ def _default_app_target_sdk_string(platform_sdk_variables):
 # check what you want returned for codename == "" case before using
 def _default_app_target_sdk(platform_sdk_variables):
     """default_app_target_sdk returns the API level that platform apps are targeting.
-       This converts a codename to the exact ApiLevel it represents.
+
+    Args:
+        platform_sdk_variables: struct, see details at api_from_product definition.
+
+    Returns: The api level as an int.
     """
     return _parse_api_level_from_version(
         version = _default_app_target_sdk_string(platform_sdk_variables),
         platform_sdk_variables = platform_sdk_variables,
     )
+
+# Starlark implementation of EffectiveVersion from from build/soong/android/api_levels.go
+def _effective_version(version, platform_sdk_variables):
+    if not _is_preview(version, platform_sdk_variables):
+        return _parse_api_level_from_version(version, platform_sdk_variables)
+    default_app_target_sdk = _default_app_target_sdk(platform_sdk_variables)
+    if not _is_preview(default_app_target_sdk, platform_sdk_variables):
+        return default_app_target_sdk
+    return _FUTURE_API_LEVEL_INT
 
 # Starlark implementation of EffectiveVersionString from build/soong/android/api_levels.go
 # EffectiveVersionString converts an api level string into the concrete version string that the module
@@ -177,6 +193,10 @@ def api_from_product(platform_sdk_variables):
             platform_sdk_variables = platform_sdk_variables,
         ),
         api_levels = _api_levels_with_previews(platform_sdk_variables),
+        effective_version = lambda version: _effective_version(
+            version = version,
+            platform_sdk_variables = platform_sdk_variables,
+        ),
         effective_version_string = lambda version: _effective_version_string(
             version = version,
             platform_sdk_variables = platform_sdk_variables,
