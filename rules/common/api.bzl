@@ -130,6 +130,15 @@ def _default_app_target_sdk(platform_sdk_variables):
         platform_sdk_variables = platform_sdk_variables,
     )
 
+# Starlark implementation of EffectiveVersion from from build/soong/android/api_levels.go
+def _effective_version(version, platform_sdk_variables):
+    if not _is_preview(version, platform_sdk_variables):
+        return _parse_api_level_from_version(version, platform_sdk_variables)
+    default_app_target_sdk = _default_app_target_sdk(platform_sdk_variables)
+    if not _is_preview(default_app_target_sdk, platform_sdk_variables):
+        return default_app_target_sdk
+    return _FUTURE_API_LEVEL_INT
+
 # Starlark implementation of EffectiveVersionString from build/soong/android/api_levels.go
 # EffectiveVersionString converts an api level string into the concrete version string that the module
 # should use. For modules targeting an unreleased SDK (meaning it does not yet have a number)
@@ -177,6 +186,10 @@ def api_from_product(platform_sdk_variables):
             platform_sdk_variables = platform_sdk_variables,
         ),
         api_levels = _api_levels_with_previews(platform_sdk_variables),
+        effective_version = lambda version: _effective_version(
+            version = version,
+            platform_sdk_variables = platform_sdk_variables,
+        ),
         effective_version_string = lambda version: _effective_version_string(
             version = version,
             platform_sdk_variables = platform_sdk_variables,
