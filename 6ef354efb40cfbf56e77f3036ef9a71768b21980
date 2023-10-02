@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "247d8953_c6aae5b4",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-10-02T20:27:35Z",
+      "side": 1,
+      "message": "I would inline these into their only usage down below now.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 88
+      },
+      "revId": "6ef354efb40cfbf56e77f3036ef9a71768b21980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7abaed_bca440fe",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-10-02T20:27:35Z",
+      "side": 1,
+      "message": "nit: this can just be a regular function, which would allow adding a docstring",
+      "revId": "6ef354efb40cfbf56e77f3036ef9a71768b21980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
