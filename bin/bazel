@@ -129,6 +129,9 @@ mod:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 query:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 sync:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 
+build:metrics_data --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
+test:metrics_data --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
+
 EOF
 }
 
