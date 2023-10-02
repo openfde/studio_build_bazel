@@ -16,6 +16,24 @@
       "message": "These two could probably use an explanation, else they are viewed by someone else as redundant with `bp2build`\u0027s flags and removed.",
       "revId": "055634f5f2d8ad5de0280d825c59bf8ce13c16a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548b1c84_8921088f",
+        "filename": "bin/bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-02T23:17:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c79c89_3dbd1bb9",
+      "revId": "055634f5f2d8ad5de0280d825c59bf8ce13c16a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
