@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e606ad_df90bca8",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T14:45:30Z",
+      "side": 1,
+      "message": "Here\u0027s another idea I had for this: we could check for both _sdk_version and sdk_version in the attrs and just pick whatever\u0027s there, and forbid having both `_sdk_version` and `sdk_version` as attributes, so you\u0027d have no custom code for the transition in sysprop, and here you\u0027d just have a validation function, something like\n```\ndef validate_attrs(attr):\n  if hasattr(attr, \"sdk_version\") and hasattr(attr, \"_sdk_version\"):\n    fail(\"don\u0027t have both _sdk_version and sdk_version in attrs, it\u0027s confusing.\")\n  if not hasattr(attr, \"sdk_version\") and not hasattr(attr, \"_sdk_version\"):\n    fail(\"must have one of _sdk_version or sdk_version attr.\")\n  # same for java_version\n```\nand then just at the top of the impl function something like\n```\nvalidate_attrs(attr)  \nsdk_version \u003d attr.sdk_version if hasattr(attr, \"sdk_version\") else attr._sdk_version\n# same for java_version\n```\n\nwdyt?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "e20654fe1cb5ad5510b3a360d760f43885a6ed25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
