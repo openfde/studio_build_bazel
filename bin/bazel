@@ -129,6 +129,11 @@ mod:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 query:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 sync:bp2build --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
 
+# Duplicative with bp2build: necessary for internal operations
+# This will have no effect for third party developers
+build:metrics_data --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
+test:metrics_data --package_path=${ABSOLUTE_OUT_DIR}/soong/workspace
+
 EOF
 }
 
