@@ -81,6 +81,30 @@
       },
       "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a92f48_dc4ac351",
+        "filename": "rules/java/java_sysprop_library_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T14:35:11Z",
+      "side": 1,
+      "message": "Can you give me an example of how `expr` here and in the `env` affect the error message? I think we should be really careful about importing private parts of rule_testing to create our own methods, at the very least I think we should file a feature request for this with the rules_testing folks and have a tracking bug to remove our version of `expect_with_failure_expr` eventually",
+      "parentUuid": "60a9c749_4edd25b7",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
