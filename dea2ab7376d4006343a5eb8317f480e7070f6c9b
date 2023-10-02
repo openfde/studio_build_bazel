@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9743a329_86eb7593",
+        "filename": "rules/cc/ndk_headers.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-02T15:25:54Z",
+      "side": 1,
+      "message": "typo: assemble",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "dea2ab7376d4006343a5eb8317f480e7070f6c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
