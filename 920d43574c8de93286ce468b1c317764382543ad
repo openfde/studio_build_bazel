@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ea3539_db6f573d",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-03T21:52:24Z",
+      "side": 1,
+      "message": "thanks.",
+      "parentUuid": "88555889_bb90374f",
+      "revId": "920d43574c8de93286ce468b1c317764382543ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e56b315f_12ec7017",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-03T21:32:47Z",
       "side": 1,
       "message": "Since this is defined with `build` and `test` only, does that mean that if, from CI, we do `b cquery //...`, we\u0027ll have a failure, because no --config\u003dmetrics_data is defined for query?\n\nIs there a reason that this isn\u0027t `common:`, and that it\u0027s not `common:` for bp2build et al, either?",
+      "revId": "920d43574c8de93286ce468b1c317764382543ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9927c0e2_e8f0292d",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-03T21:52:24Z",
+      "side": 1,
+      "message": "The lack of `common` is explained here: https://cs.android.com/android/platform/superproject/main/+/main:build/bazel/bin/bazel;l\u003d98-105?q\u003dbuild%2Fbazel%2Fbin%2Fbazel\n\nI modified to match the others, thanks.",
+      "parentUuid": "e56b315f_12ec7017",
       "revId": "920d43574c8de93286ce468b1c317764382543ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
