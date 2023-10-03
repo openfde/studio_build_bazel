@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88555889_bb90374f",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-03T21:32:47Z",
+      "side": 1,
+      "message": "This isn\u0027t quite descriptive enough. Try:\n\n\"These flags are intentionally duplicated with bp2build. This is because --config\u003dmetrics_data must have a valid definition, even invocations for which no metrics are collected. This is thus an intentional no-op.\"",
+      "revId": "920d43574c8de93286ce468b1c317764382543ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56b315f_12ec7017",
+        "filename": "bin/bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-03T21:32:47Z",
+      "side": 1,
+      "message": "Since this is defined with `build` and `test` only, does that mean that if, from CI, we do `b cquery //...`, we\u0027ll have a failure, because no --config\u003dmetrics_data is defined for query?\n\nIs there a reason that this isn\u0027t `common:`, and that it\u0027s not `common:` for bp2build et al, either?",
+      "revId": "920d43574c8de93286ce468b1c317764382543ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
