@@ -9,6 +9,7 @@ load(
     "CPP_COMPILE_ACTIONS",
     "C_COMPILE_ACTIONS",
     "LINK_ACTIONS",
+    "ARCHIVER_ACTIONS",
 )
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
 load("@toolchain_defs//:defs.bzl", "TOOL_VERSIONS")
@@ -134,7 +135,7 @@ cc_tool(
 
 cc_tool(
     name = "macos_all_archiver",
-    applied_actions = [ACTION_NAMES.cpp_link_static_library],
+    applied_actions = ARCHIVER_ACTIONS,
     tool = target_macos_all + "/bin/llvm-ar",
 )
 

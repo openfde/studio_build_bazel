@@ -98,6 +98,8 @@ set_install_name_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.objc_executable,
+                
             ],
             flag_groups = [
                 flag_group(
@@ -238,7 +240,11 @@ force_pic_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = [ACTION_NAMES.cpp_link_executable],
+            actions = [
+                ACTION_NAMES.cpp_link_executable,
+                ACTION_NAMES.objc_executable,
+                
+            ],
             flag_groups = [
                 flag_group(
                     expand_if_available = "force_pic",
