@@ -105,7 +105,10 @@ def get_toolchain_libraries_to_link_feature(import_config):
         enabled = True,
         flag_sets = [
             flag_set(
-                actions = [ACTION_NAMES.cpp_link_executable],
+                actions = [
+                    ACTION_NAMES.cpp_link_executable,
+                    ACTION_NAMES.objc_executable,
+                ],
                 flag_groups = filter_none([
                     check_args(
                         len,
@@ -123,7 +126,10 @@ def get_toolchain_libraries_to_link_feature(import_config):
                 ],
             ),
             flag_set(
-                actions = [ACTION_NAMES.cpp_link_executable],
+                actions = [
+                    ACTION_NAMES.cpp_link_executable,
+                    ACTION_NAMES.objc_executable,
+                ],
                 flag_groups = filter_none([
                     check_args(
                         len,
@@ -144,6 +150,7 @@ def get_toolchain_libraries_to_link_feature(import_config):
                 actions = [
                     ACTION_NAMES.cpp_link_dynamic_library,
                     ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                    ACTION_NAMES.objc_fully_link,
                 ],
                 flag_groups = filter_none([
                     check_args(
@@ -320,6 +327,7 @@ shared_flag_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.objc_fully_link,
             ],
             flag_groups = [
                 flag_group(
@@ -544,7 +552,10 @@ force_pic_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = [ACTION_NAMES.cpp_link_executable],
+            actions = [
+                ACTION_NAMES.cpp_link_executable,
+                ACTION_NAMES.objc_executable,
+            ],
             flag_groups = [
                 flag_group(
                     expand_if_available = "force_pic",
