@@ -16,6 +16,24 @@
       "message": "for posterity (discussed offline): use of noannounce_rc should be sufficient here, no need for package_path.",
       "revId": "9f57537c799db704b3bbed019faa3acfaee1826a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b1b591_739a457d",
+        "filename": "bin/bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-03T22:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1c3c54_88c3ea12",
+      "revId": "9f57537c799db704b3bbed019faa3acfaee1826a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
