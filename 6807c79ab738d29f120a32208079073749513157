@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c012753e_b2688d5f",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-10-03T15:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94abee5a_d43ee5b7",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "6807c79ab738d29f120a32208079073749513157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264227b0_3b5059c2",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c6e74c_e111a67e",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-10-03T15:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264227b0_3b5059c2",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 38
+      },
+      "revId": "6807c79ab738d29f120a32208079073749513157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7563f34_4d643f6b",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-02T14:51:35Z",
       "side": 1,
       "message": "let\u0027s use a variable for this name too since we\u0027re using it twice",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 48
+      },
+      "revId": "6807c79ab738d29f120a32208079073749513157",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b621d4_43396df6",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1946265
+      },
+      "writtenOn": "2023-10-03T15:43:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7563f34_4d643f6b",
       "range": {
         "startLine": 119,
         "startChar": 33,
