@@ -53,6 +53,53 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768392?revision\u003d1",
       "fixSuggestions": [
         {
+          "fixId": "058a9395_3659292b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": "    \"ARCHIVER_ACTIONS\",\n"
+            },
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8138061a_a2322e3e",
+        "filename": "toolchains/cc/clang.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-03T02:00:59Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/clang.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "19e6bbe9c3c43c88d9563ef1a50991688f585f61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055150424",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768392?revision\u003d1",
+      "fixSuggestions": [
+        {
           "fixId": "05bee230_537381d0",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -110,6 +157,63 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768392?revision\u003d1",
       "fixSuggestions": [
         {
+          "fixId": "1992bea1_cf1d9d27",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/linux_clang/features.bzl",
+              "range": {
+                "startLine": 111,
+                "startChar": 0,
+                "endLine": 112,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/linux_clang/features.bzl",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/linux_clang/features.bzl",
+              "range": {
+                "startLine": 560,
+                "startChar": 0,
+                "endLine": 561,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7559f7ba_29287e4a",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-03T02:00:59Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/linux_clang/features.bzl` to format the file, or apply the suggested fix.",
+      "revId": "19e6bbe9c3c43c88d9563ef1a50991688f585f61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055150424",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768392?revision\u003d1",
+      "fixSuggestions": [
+        {
           "fixId": "03f48838_65687a0e",
           "description": "Buildifier Suggestion",
           "replacements": [
@@ -146,6 +250,53 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-03T02:00:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/mac_clang/features.bzl` to format the file, or apply the suggested fix.",
+      "revId": "19e6bbe9c3c43c88d9563ef1a50991688f585f61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055150424",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768392?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c7ca4b0e_cb4279ae",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/mac_clang/features.bzl",
+              "range": {
+                "startLine": 102,
+                "startChar": 0,
+                "endLine": 103,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/mac_clang/features.bzl",
+              "range": {
+                "startLine": 246,
+                "startChar": 0,
+                "endLine": 247,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "16cb25d7_152cd3f3",
+        "filename": "toolchains/cc/mac_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-03T02:00:59Z",
       "side": 1,
       "message": "File is not formatted. Run `buildifier toolchains/cc/mac_clang/features.bzl` to format the file, or apply the suggested fix.",
       "revId": "19e6bbe9c3c43c88d9563ef1a50991688f585f61",
