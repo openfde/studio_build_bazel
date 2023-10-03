@@ -105,6 +105,30 @@
       },
       "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4271b9ad_f077a304",
+        "filename": "rules/java/java_sysprop_library_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-10-03T13:45:31Z",
+      "side": 1,
+      "message": "Discussed offline. Getting rid of the helper.",
+      "parentUuid": "a6a92f48_dc4ac351",
+      "range": {
+        "startLine": 110,
+        "startChar": 61,
+        "endLine": 110,
+        "endChar": 70
+      },
+      "revId": "64b33ac70dd9ad6d1bb6a56c73adde7f98f722ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
