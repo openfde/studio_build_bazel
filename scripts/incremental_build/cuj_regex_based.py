@@ -96,6 +96,7 @@ def add_resource(file: Path) -> CujGroup:
     pattern = r"</resources>"
 
     def replacement():
+        print("new number is: ", random.randint(0, 1000))
         return (
             r'    <integer name="foo">'
             + str(random.randint(0, 1000))
