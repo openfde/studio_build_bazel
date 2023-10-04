@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055339103",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773345?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "931e7dab_e7d38ad5",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-04T20:31:53Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "40e5b9b212687a4a0cc635ea63881db71e39f47f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055339103",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773345?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "adbe9a74_125aedd0",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-04T20:31:53Z",
+      "side": 1,
+      "message": "Argument \"platform_sdk_variables\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "40e5b9b212687a4a0cc635ea63881db71e39f47f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055339103",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773345?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b30568a0_1390b355",
+        "filename": "rules/common/api.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-04T20:31:53Z",
+      "side": 1,
+      "message": "The docstring for the function \"_default_app_target_sdk\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 7
+      },
+      "revId": "40e5b9b212687a4a0cc635ea63881db71e39f47f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
