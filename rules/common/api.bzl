@@ -41,7 +41,7 @@ def _is_preview(version, platform_sdk_variables):
         version = int(version)
 
     # Future / current / none is considered as a preview.
-    if version in ("current", "(no version)", _FUTURE_API_LEVEL_INT, _NONE_API_LEVEL_INT):
+    if version in ("current", "(no version)", "core_platform", _FUTURE_API_LEVEL_INT, _NONE_API_LEVEL_INT):
         return True
 
     # api can be either the codename or the int level (9000+)
