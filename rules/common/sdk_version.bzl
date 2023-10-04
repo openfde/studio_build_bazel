@@ -33,7 +33,7 @@ _ALL_KINDS = [
     _KIND_MODULE,
     _KIND_CORE,
     _KIND_NONE,
-    # _KIND_CORE_PLATFORM, # TODO: Add when core_plaform is supported in b builds
+    _KIND_CORE_PLATFORM,  # TODO: Add when core_plaform is supported in b builds
 ]
 
 # Starlark implementation of SdkSpecFrom at https://cs.android.com/android/platform/build/soong/+/master:android/sdk_version.go;l=248-299;drc=69f4218c4feaeca953237cd9e76a9a8cc423d3e3.
@@ -56,7 +56,7 @@ def _sdk_spec_from(sdk_version):
     if not sdk_version:
         fail("Only prebuilt SDK versions are available, sdk_version must be specified and non-empty.")
     if sdk_version == "core_platform":
-        fail("Only prebuilt SDK versions are available, sdk_version core_platform is not yet supported.")
+        return struct(kind = _KIND_CORE_PLATFORM, api_level = api.FUTURE_API_LEVEL, _api_level_string = "core_platform")
     if sdk_version == "none":
         return struct(kind = _KIND_NONE, api_level = api.NONE_API_LEVEL, _api_level_string = "(no version)")
     if type(sdk_version) != type(""):
