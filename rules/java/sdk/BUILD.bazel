@@ -83,6 +83,17 @@ selects.config_setting_group(
     for kind in prebuilt_sdk_utils.available_kinds_for_api_level(api_level)
 ]
 
+config_setting(
+    name = config_setting_names.kind_api(
+        sdk_version.KIND_CORE_PLATFORM,
+        api.FUTURE_API_LEVEL,
+    ),
+    flag_values = {
+        "//build/bazel/rules/java/sdk:kind": sdk_version.KIND_CORE_PLATFORM,
+        "//build/bazel/rules/java/sdk:api_level": str(api.FUTURE_API_LEVEL),
+    },
+)
+
 # The bootclasspath is a function of sdk kind, api level, and whether building for pre or post java
 # 9 sources.
 [
@@ -110,3 +121,17 @@ selects.config_setting_group(
     for kind in prebuilt_sdk_utils.available_kinds_for_api_level(api_level)
     if java_versions.supports_post_java_9(api_level)
 ]
+
+selects.config_setting_group(
+    name = config_setting_names.kind_api_post_java_9(
+        sdk_version.KIND_CORE_PLATFORM,
+        api.FUTURE_API_LEVEL,
+    ),
+    match_all = [
+        config_setting_names.kind_api(
+            sdk_version.KIND_CORE_PLATFORM,
+            api.FUTURE_API_LEVEL,
+        ),
+        config_setting_names.POST_JAVA_9,
+    ],
+)
