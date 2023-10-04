@@ -22,6 +22,30 @@
       },
       "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222785fd_ebcbe9ce",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T15:52:32Z",
+      "side": 1,
+      "message": "Because `gen_sdk_test.sh` is using `toybox`(data_bin) and we have to copy all data_bins runfiles to the working directory of the script before the test script is run.",
+      "parentUuid": "ec1cc8d8_301a4c57",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
