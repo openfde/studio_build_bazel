@@ -37,6 +37,7 @@ _string_list_variables = [
     "memtag_heap_async_include_paths",
     "memtag_heap_exclude_paths",
     "memtag_heap_sync_include_paths",
+    "platform_version_active_codenames",
     "tidy_checks",
     "unbundled_build_apps",
     # keep-sorted end
@@ -58,6 +59,7 @@ _string_variables = [
     "override_rs_driver",
     "platform_sdk_extension_version",
     "platform_sdk_version",
+    "platform_sdk_codename",
     "platform_sdk_version_or_codename",
     "platform_security_patch",
     "platform_version_last_stable",
