@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79c41015_01294265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "Is this test sufficient? I don\u0027t have a sense that bp2build.sh actually runs the test that verifies the functionality in this CL",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9600a447_8077962f",
+        "filename": "1",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this artifact -- is this something brand new in gerrit, or somehow accidentally included in the CL?",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa0c13f_c5a04eb8",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "This param seems unused.",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c400a6_57598006",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "This param seems unused.",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec1cc8d8_301a4c57",
         "filename": "rules/sh_test.bzl",
         "patchSetId": 12
@@ -44,6 +112,40 @@
         "endLine": 53,
         "endChar": 30
       },
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06e920e_4e1735c3",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "I believe this is the default value of `default`, no need to specify it. (If I\u0027m wrong, change the spacing / line breaks anyway)",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7f6b79_f6b731c0",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-04T15:53:09Z",
+      "side": 1,
+      "message": "This section looks copied from below (see the other call to `ctx.actions.expand_template`). I guess the only difference is that OUTPUT_FILENAME is set here instead of TEST_INSTALL_BASE. Can we change the code here so that `substitutions` is set properly based on test_language, but there\u0027s only one place where `expand_template` can be called from?",
       "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
