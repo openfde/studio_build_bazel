@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1f2146_ff882706",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "It was also tested by `b test  //packages/modules/SdkExtensions/gen_sdk:gen_sdk_test`.\n\nAdded in atest_integreation_test.sh as well.",
+      "parentUuid": "992b3873_f52a7bb4",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9600a447_8077962f",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-10-04T15:53:09Z",
       "side": 1,
       "message": "I\u0027m not familiar with this artifact -- is this something brand new in gerrit, or somehow accidentally included in the CL?",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c61bb7_21113804",
+        "filename": "1",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9600a447_8077962f",
       "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -70,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94d6af8_23b9009f",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa0c13f_c5a04eb8",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0c400a6_57598006",
@@ -83,6 +137,24 @@
       "writtenOn": "2023-10-04T15:53:09Z",
       "side": 1,
       "message": "This param seems unused.",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241943ab_b0469573",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "Thanks. Updated.",
+      "parentUuid": "d0c400a6_57598006",
       "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -175,6 +247,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5121779f_008a1392",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "Updated. Thanks.",
+      "parentUuid": "b06e920e_4e1735c3",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7f6b79_f6b731c0",
@@ -188,6 +278,24 @@
       "writtenOn": "2023-10-04T15:53:09Z",
       "side": 1,
       "message": "This section looks copied from below (see the other call to `ctx.actions.expand_template`). I guess the only difference is that OUTPUT_FILENAME is set here instead of TEST_INSTALL_BASE. Can we change the code here so that `substitutions` is set properly based on test_language, but there\u0027s only one place where `expand_template` can be called from?",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bed8d98_4f41a9c5",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-04T22:14:07Z",
+      "side": 1,
+      "message": "Thanks for the suggestions. Updated.",
+      "parentUuid": "be7f6b79_f6b731c0",
       "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
