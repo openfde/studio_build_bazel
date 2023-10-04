@@ -140,6 +140,7 @@ local_repository(
 
 register_toolchains(
     "//prebuilts/jdk/jdk17:runtime_toolchain_definition",
+    "//prebuilts/jdk/jdk17:bootstrap_runtime_toolchain_definition",
     "//build/bazel/rules/java:jdk17_host_toolchain_java_definition",
 )
 

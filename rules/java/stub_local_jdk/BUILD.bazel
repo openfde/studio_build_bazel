@@ -17,6 +17,14 @@ toolchain(
     toolchain_type = "@bazel_tools//tools/jdk:runtime_toolchain_type",
 )
 
+toolchain(
+    name = "bootstrap_runtime_toolchain_definition",
+    exec_compatible_with = ["@platforms//:incompatible"],
+    target_compatible_with = ["@platforms//:incompatible"],
+    toolchain = "placeholder_runtime",
+    toolchain_type = "@bazel_tools//tools/jdk:bootstrap_runtime_toolchain_type",
+)
+
 #The Kotlin rules directly refer to @local_jdk//jar, this alias is defined to
 # keep this reference valid.
 alias(
