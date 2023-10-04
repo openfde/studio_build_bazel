@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a24655_37a95b08",
+        "filename": "rules/java/java_sysprop_library_test.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-04T13:51:34Z",
+      "side": 1,
+      "message": "I know this was our recommendation but it will be a bit brittle (at the very least when we switch to not using prebuilts for \"current\" SDK this string will change). I don\u0027t have a very good idea of what to do better but can you file a bug to find a more robust approach to testing that the correct bootclasspath is used in a javac action?",
+      "range": {
+        "startLine": 193,
+        "startChar": 12,
+        "endLine": 193,
+        "endChar": 88
+      },
+      "revId": "19e218d0ab56233ad0dc7aa28f1d60c670318341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
