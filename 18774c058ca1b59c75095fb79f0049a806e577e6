@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2729553?revision\u003d13",
       "fixSuggestions": [],
       "key": {
+        "uuid": "01e150ca_53a57352",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-04T22:03:41Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "18774c058ca1b59c75095fb79f0049a806e577e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055350566",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2729553?revision\u003d13",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "065f67c4_7a78bcdd",
         "filename": "rules/tradefed/tradefed.bzl",
         "patchSetId": 13
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-04T22:03:32Z",
+      "side": 1,
+      "message": "Argument \"data_bins\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 588,
+        "startChar": 4,
+        "endLine": 612,
+        "endChar": 7
+      },
+      "revId": "18774c058ca1b59c75095fb79f0049a806e577e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055350566",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2729553?revision\u003d13",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "785f3c36_329c377f",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-04T22:03:41Z",
       "side": 1,
       "message": "Argument \"data_bins\" is not documented. http://go/buildifier-warnings#function-docstring-args",
       "range": {
