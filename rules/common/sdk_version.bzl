@@ -11,6 +11,8 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+""" Utility functions around java sdk version strings, api levels and kinds.
+"""
 
 load("//build/bazel/rules/common:api.bzl", "api")
 
@@ -76,6 +78,26 @@ def _sdk_spec_from(sdk_version):
 def _api_level_string_with_fallback(api_level_string, sdk_version):
     return api_level_string if api_level_string else _sdk_spec_from(sdk_version)._api_level_string
 
+# whether the API surface is managed and versioned, i.e. has .txt file that
+# get frozen on SDK freeze and changes get reviewed by API council.
+# Starlark implementation of Stable at https://cs.android.com/android/platform/superproject/main/+/main:build/soong/android/sdk_version.go;l=128-146;drc=6c0df888094915e32955c2b175b29c020104d07c
+def _is_stable(sdk_spec):
+    """Whether the API surface is managed and versioned.
+
+    Args:
+        sdk_spec: a struct as returned by _sdk_spec_from
+
+    Returns: True if the API surface is managed and versioned, false otherwise.
+"""
+    return sdk_spec.kind in (
+        _KIND_NONE,
+        _KIND_CORE,
+        _KIND_PUBLIC,
+        _KIND_SYSTEM,
+        _KIND_MODULE,
+        _KIND_SYSTEM_SERVER,
+    )
+
 sdk_version = struct(
     KIND_PUBLIC = _KIND_PUBLIC,
     KIND_SYSTEM = _KIND_SYSTEM,
@@ -88,4 +110,5 @@ sdk_version = struct(
     ALL_KINDS = _ALL_KINDS,
     api_level_string_with_fallback = _api_level_string_with_fallback,
     sdk_spec_from = _sdk_spec_from,
+    is_stable = _is_stable,
 )
