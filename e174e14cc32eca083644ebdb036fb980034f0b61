@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942f4539_28c257ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-04T23:07:42Z",
+      "side": 1,
+      "message": "Bypassing presubmit because `aosp-trusty-master` is in a broken state (b/303466866)",
+      "revId": "e174e14cc32eca083644ebdb036fb980034f0b61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
