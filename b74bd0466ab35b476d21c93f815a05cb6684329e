@@ -22,6 +22,52 @@
       },
       "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336f8db7_4b01bf7a",
+        "filename": "rules/android/android_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T10:36:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Buildifier: The function \"android_test\" has no docstring.\n\nAnalyzer Description: Check formats of Bazel definitions.\nOwner: kleaf@google.com\n\nThe function \"android_test\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ddf508_d0166f20",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T10:36:31Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Buildifier: The function \"java_test\" has no docstring.\n\nAnalyzer Description: Check formats of Bazel definitions.\nOwner: kleaf@google.com\n\nThe function \"java_test\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
