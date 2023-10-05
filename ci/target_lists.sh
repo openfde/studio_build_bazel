@@ -32,6 +32,10 @@ BUILD_TARGETS=(
   -//external/e2fsprogs/e2fsck:all
   # TODO(b/277616982): These modules depend on private java APIs, but maybe they don't need to.
   -//external/ow2-asm:all
+  # The targets in this package were generated from soong modules, which
+  # themselves were generated using a code generator. A lot of them have
+  # unconverted deps.
+  -//external/perfetto:all
 
   # TODO(b/266459895): remove these after re-enabling libunwindstack
   -//bionic/libc/malloc_debug:libc_malloc_debug
