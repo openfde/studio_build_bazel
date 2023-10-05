@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db7174c5_8e0af75b",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "nit: TODO style has changed",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666f8784_e547b68f",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "nit: rust_prebuilts_path may be more readable",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f98d22_d9525bc9",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "should this mention android/arm64?",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50750856_6e656346",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "nit: is there a reason to not inline this since it\u0027s not reused?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f871b1f9_049f2068",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "why do we need this as extra toolchains rather than registered in the WORKSPACE file?\n\nCan you please add a comment?",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 114
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2d79b3_1fdd0e31",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "more comments on this would be nice to make sure it\u0027s readable going forward.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bbda44_14b6446d",
+        "filename": "toolchains/rust/flags.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-05T21:09:40Z",
+      "side": 1,
+      "message": "todos should be of sytle:\n\nTODO: b/# - info",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
