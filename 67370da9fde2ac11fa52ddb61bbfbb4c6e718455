@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316e50aa_b2f3aca7",
+        "filename": "scripts/incremental_build/cuj_regex_based.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1160213
+      },
+      "writtenOn": "2023-10-05T15:47:16Z",
+      "side": 1,
+      "message": "FYI if this is indeed the problem, we may want to consider changing this from an int in (0, 1000000) to instead be something like a UUID, or something like EventID in google3 (a serialization of: {current time, process ID, IP address of the machine}), which is much more likely to be unique across runs.",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "67370da9fde2ac11fa52ddb61bbfbb4c6e718455",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
