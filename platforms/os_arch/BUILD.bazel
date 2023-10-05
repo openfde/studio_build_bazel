@@ -14,6 +14,9 @@ config_setting(
         "//build/bazel/platforms/arch:arm64",
         "//build/bazel/platforms/os:android",
     ],
+    flag_values = {
+        "//build/bazel/toolchains/rust/bootstrap:base_rust_toochain_label": "//build/bazel/toolchains/rust/bootstrap:android_arm64_base_rust_toolchain",
+    },
 )
 
 config_setting(
