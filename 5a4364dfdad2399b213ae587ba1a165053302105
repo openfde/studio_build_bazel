@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f70b8c0_64654469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "Have you done an abtd run for atest_integration_test?",
+      "parentUuid": "4e1f2146_ff882706",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9600a447_8077962f",
         "filename": "1",
         "patchSetId": 12
@@ -220,6 +238,30 @@
       "side": 1,
       "message": "What I meant is why can\u0027t you make sh_test.data \u003d data + data_bins on line 44? Then you\u0027ll still find toybox when iterating over the runfiles in the tradefed rule.",
       "parentUuid": "222785fd_ebcbe9ce",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4becbb4_bc52b474",
+        "filename": "rules/sh_test.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "As discussed offline, data_bins is necessary to special case the binaries that need to be installed at the test_dir\u0027s top level, as a sibling to test_entry_point. When the test_entry_point runs, it will look for ./toybox and ./gen_sdk in its cwd.",
+      "parentUuid": "03a34756_7565465d",
       "range": {
         "startLine": 53,
         "startChar": 8,

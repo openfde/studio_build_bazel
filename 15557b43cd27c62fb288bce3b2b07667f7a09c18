@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f520136_b5daba4d",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "Like the docstring below, this is incorrect - it\u0027s not meant for running tradefed, but the test that tradefed is running.",
+      "range": {
+        "startLine": 128,
+        "startChar": 30,
+        "endLine": 128,
+        "endChar": 69
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efe4d4d_e9a118bd",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "Why is this `else` necessary?\n\nCan you do this instead?\n\n```\ndiff --git a/rules/tradefed/tradefed.bzl b/rules/tradefed/tradefed.bzl\nindex cc044883..e24520aa 100644\n--- a/rules/tradefed/tradefed.bzl\n+++ b/rules/tradefed/tradefed.bzl\n@@ -266,11 +266,10 @@ def _get_or_generate_test_config(ctx, module_name, tf_test_dir, test_entry_point\n     expand_template_substitutions \u003d {\n         \"{MODULE}\": module_name,\n         \"{EXTRA_CONFIGS}\": \"\\n    \".join(ctx.attr.template_configs),\n+        \"{TEST_INSTALL_BASE}\": ctx.attr.template_install_base,\n     }\n     if test_language \u003d\u003d LANGUAGE_SHELL:\n         expand_template_substitutions[\"{OUTPUT_FILENAME}\"] \u003d module_name + \".sh\"\n-    else:\n-        expand_template_substitutions[\"{TEST_INSTALL_BASE}\"] \u003d ctx.attr.template_install_base\n     ctx.actions.expand_template(\n         template \u003d ctx.file.template_test_config,\n         output \u003d test_config,\n```",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 93
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e36250_5f7cb7f9",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "Delete, this is duplicating line 324 and unused with the change below.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 57
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a499d0a_3713181c",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "This describes what it\u0027s doing, but not why. How about \"Data_bins are special dependencies added to the working directory of the test entry point (as siblings), which are different from regular runfiles above.\"",
+      "range": {
+        "startLine": 430,
+        "startChar": 5,
+        "endLine": 430,
+        "endChar": 48
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffcbf563_da59fd34",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "this could just be `data_bin_out \u003d ctx.actions.declare_file(\"%s/%s\" % (tf_test_dir, data_bin_file.basename)`",
+      "range": {
+        "startLine": 432,
+        "startChar": 8,
+        "endLine": 433,
+        "endChar": 89
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd857f8b_cc9d37ac",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 15
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-05T07:29:34Z",
+      "side": 1,
+      "message": "This is not correct. This are executables that need to be installed alongside the test entry point to be used for the test itself. Tradefed doesn\u0027t use these.",
+      "range": {
+        "startLine": 612,
+        "startChar": 17,
+        "endLine": 612,
+        "endChar": 54
+      },
+      "revId": "15557b43cd27c62fb288bce3b2b07667f7a09c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
