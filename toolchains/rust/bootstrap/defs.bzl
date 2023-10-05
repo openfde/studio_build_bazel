@@ -27,7 +27,8 @@ _EXTRA_FLAGS_FOR_STDLIB_BUILDS = [
 
 _TRANSITION_OUTPUTS = [
     "//command_line_option:compilation_mode",
-    "//command_line_option:extra_toolchains",
+    # "//command_line_option:extra_toolchains",
+    "//build/bazel/toolchains/rust/bootstrap:enable_base_toolchain",
     "@rules_rust//:extra_rustc_flags",
     "@rules_rust//:extra_exec_rustc_flags",
     "@rules_rust//rust/settings:use_real_import_macro",
@@ -37,9 +38,9 @@ _TRANSITION_OUTPUTS = [
 
 def _base_transition_impl(_, __):
     return {
+        "//build/bazel/toolchains/rust/bootstrap:enable_base_toolchain": True,
         "//command_line_option:compilation_mode": "opt",
         "//command_line_option:cpu": "k8",
-        "//command_line_option:extra_toolchains": ["//build/bazel/toolchains/rust/bootstrap:base_rust_toolchain"],
         "@rules_rust//:extra_rustc_flags": _EXTRA_FLAGS_FOR_STDLIB_BUILDS,
         "@rules_rust//:extra_exec_rustc_flags": _EXTRA_FLAGS_FOR_STDLIB_BUILDS,
         "@rules_rust//rust/settings:use_real_import_macro": False,
@@ -47,7 +48,7 @@ def _base_transition_impl(_, __):
     }
 
 _base_transition = transition(
-    inputs = ["//command_line_option:extra_toolchains"],
+    inputs = [],
     outputs = _TRANSITION_OUTPUTS,
     implementation = _base_transition_impl,
 )
