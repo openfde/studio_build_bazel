@@ -185,10 +185,14 @@ def _process_manifest_aosp(ctx, **_unused_ctxs):
         ),
     )
 
+def _validate_manifest_aosp(ctx, **_unused_ctxs):
+    return
+
 # (b/274150785)  validation processor does not allow min_sdk that are a string
 PROCESSORS = processing_pipeline.replace(
     _BASE_PROCESSORS,
     ManifestProcessor = _process_manifest_aosp,
+    ValidateManifestProcessor = _validate_manifest_aosp,
     NativeLibsProcessor = _process_native_deps_aosp,
 )
 
