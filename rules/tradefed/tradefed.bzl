@@ -677,6 +677,9 @@ def tradefed_test_suite(
                 # exclusive: Device tests should run exclusively (one at a time), since they tend
                 # to acquire resources and can often result in oddities when running in parellel.
                 # Think Activity-based or port-based tests for example.
+                #
+                # TODO(b/302290752), https://github.com/bazelbuild/bazel/issues/17834:
+                # exclusive-if-local does not work with RBE, and behaves exactly like exclusive.
                 tags = tags + ["manual", "exclusive-if-local"],
                 **common_tradefed_attrs
             )
@@ -689,6 +692,9 @@ def tradefed_test_suite(
                 # exclusive: Device tests should run exclusively (one at a time), since they tend
                 # to acquire resources and can often result in oddities when running in parellel.
                 # Think Activity-based or port-based tests for example.
+                #
+                # TODO(b/302290752), https://github.com/bazelbuild/bazel/issues/17834:
+                # exclusive-if-local does not work with RBE, and behaves exactly like exclusive.
                 tags = tags + ["manual", "exclusive-if-local"],
                 **common_tradefed_attrs
             )
