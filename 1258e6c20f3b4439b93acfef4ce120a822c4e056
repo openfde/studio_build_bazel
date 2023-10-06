@@ -16,6 +16,24 @@
       "message": "Maybe create a bug for tracking what kind of validation we would want in aosp and add a comment here? b/274150785 is a related to min sdk version validation for android_binary",
       "revId": "1258e6c20f3b4439b93acfef4ce120a822c4e056",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd540cb_c69be97b",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T18:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad24023_68d7e2ee",
+      "revId": "1258e6c20f3b4439b93acfef4ce120a822c4e056",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
