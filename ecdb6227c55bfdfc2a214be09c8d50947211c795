@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49b6f43_afc310b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "This CL has a merge conflict",
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cad45e_e8c4bdce",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "`expected_absent` or `expected_missing` maybe? Somehow I find unexpected_jars confusing as an attr on the test, I think in my mind it\u0027s a bit different to say you don\u0027t expect the jar vs that you expect it not to be there.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c01a3a5_1c206e4d",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "Here on the other hand unexpected seems fine... ¯\\_(ツ)_/¯ because of the double negative maybe?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 39
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8102c267_7a1e3f5b",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "nit: maybe inline these?",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 332,
+        "endChar": 62
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d4051f_dda6c54a",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "Now that I see this I\u0027m not sure about silently dropping the transitive neverlink dep. In the absence of jarjar the compile jars would contain the transitive neverlink dep, so why would jarjar affect that?  \n\nThis is another case that wouldn\u0027t happen from bp2build as we never export neverlink deps, but if you did export a neverlink dep, I think you\u0027d expect something to appear in the compile jars of your rdeps in some form.\n\nIf possible, can we throw an error for this scenario? A neverlink dep is expected to be provided by a different mechanism at runtime, so it would be weird to run jarjar on it for other targets to compile against, the \"different mechanism\" would have to know to also jarjar the library while maybe also providing the non jarjar-ed version.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 18
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc6a3d2_a9149261",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "inline here too?",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 62
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583a87d4_c520f14a",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "I\u0027m similarly tempted to throw an error here as not exporting anything from the exported deps would kind of \"break the contract\" of an exported dep. here and in the next 2 tests",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 13
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1a9e5e_b9369972",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "can\u0027t we just set \"dep_neverlink\" in the dictionary to `False` then?",
+      "range": {
+        "startLine": 452,
+        "startChar": 12,
+        "endLine": 452,
+        "endChar": 109
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c6f12b_3a07c284",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "this combination is confusing, maybe `target_dep_is_in_deps` for the first one? 😐",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 39
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e088a1_da63163e",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "I think making target_exports_dep: False explicit would be good. In general there\u0027s a lot of cognitive load involved with remembering the defaults you\u0027ve set in the functions that generate the tests",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 14
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8323178_8429e4af",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "What is in this if the target has no sources?",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 44
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12f7853_7a3195cb",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T21:42:38Z",
+      "side": 1,
+      "message": "Technically, toolchain resolution will resolve to the wrong java toolchain here because the transition has not happened yet. In practice since you only need this for ijar it will probably be fine, unless *no* toolchain can be found (I can\u0027t think of a scenario where that would happen but that definitely doesn\u0027t mean that it couldn\u0027t....). Alternatively we could make the transition incoming for the wrapper",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 60
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
