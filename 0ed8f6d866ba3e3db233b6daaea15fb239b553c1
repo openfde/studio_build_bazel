@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339c4522_f3fa7f4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-06T20:24:19Z",
+      "side": 1,
+      "message": "do we need to worry about any multi-word args (i.e. an arg that already contains a space but shouldn\u0027t be split into multiple args)?",
+      "revId": "0ed8f6d866ba3e3db233b6daaea15fb239b553c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc5e104_a869e981",
+        "filename": "lib.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-06T20:24:19Z",
+      "side": 1,
+      "message": "why not use `if` for consistency with the rest of the script?",
+      "revId": "0ed8f6d866ba3e3db233b6daaea15fb239b553c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdfd051_59c955f5",
+        "filename": "lib.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-06T20:24:19Z",
+      "side": 1,
+      "message": "nit: instead of having trailing white spaces in the array elements, something that concatenates the array with space as a delimiter may be better to read:\n```\nconcatenated\u003d$(IFS\u003d\" \" ; echo \"${bazel_args_with_cofig[*]})\necho \"$concatenated\"\n```",
+      "revId": "0ed8f6d866ba3e3db233b6daaea15fb239b553c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
