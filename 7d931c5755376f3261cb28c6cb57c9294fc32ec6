@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055545658",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2776637?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f19240e0_fc5eb0a5",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-06T18:12:28Z",
+      "side": 1,
+      "message": "Variable \"ctx\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "7d931c5755376f3261cb28c6cb57c9294fc32ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
