@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c045f0a_342d4f61",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-06T19:48:37Z",
+      "side": 1,
+      "message": "I would like to keep `//packages/modules/CaptivePortalLogin/...` as well if you don\u0027t mind, for coverage building mainline module apks",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "ee00b55066b0404ba67e0f23471d32041d055a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
