@@ -23,6 +23,13 @@ _EXTRA_FLAGS_FOR_STDLIB_BUILDS = [
     "-Csymbol-mangling-version=v0",
     # Always keep frame pointers, see b/258819642.
     "-Cforce-frame-pointers=yes",
+    # Even though --cap-lints=allow is set at the toolchain level (b/301466790),
+    # setting it again here is needed to disble linting in all upstream deps
+    "--cap-lints=allow",
+    # TODO(b/302716992) This flag isn't set in Soong but is needed in Bazel\
+    # because rust rule emits metadata by default causing a compile error when
+    # compiling metadata if this flag is missed
+    "-Zforce-unstable-if-unmarked",
 ]
 
 _TRANSITION_OUTPUTS = [
