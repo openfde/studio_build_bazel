@@ -38,6 +38,9 @@ CAPTURED_ENV_VARS = [
     "RUST_PREBUILTS_VERSION",
     "DEVICE_TEST_RBE_DOCKER_IMAGE_LINK",
 
+    # REMOTE_AVD is set to true for CI jobs that
+    "REMOTE_AVD",
+
     # Overrides the version in the apex_manifest.json. The version is unique for
     # each branch (internal, aosp, mainline releases, dessert releases).  This
     # enables modules built on an older branch to be installed against a newer
