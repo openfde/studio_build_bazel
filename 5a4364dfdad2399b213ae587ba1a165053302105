@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "474657d7_0d144373",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-06T20:02:32Z",
+      "side": 1,
+      "message": "Yes, please see the one with the latest change.\nhttps://android-build.googleplex.com/builds/abtd/run/L26400000963360768",
+      "parentUuid": "6f70b8c0_64654469",
+      "revId": "5a4364dfdad2399b213ae587ba1a165053302105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9600a447_8077962f",
