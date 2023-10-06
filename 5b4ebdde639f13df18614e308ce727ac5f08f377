@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f14c47_b10b1af2",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7174c5_8e0af75b",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "666f8784_e547b68f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c433a681_7d6c53f1",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "666f8784_e547b68f",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f98d22_d9525bc9",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-05T21:09:40Z",
       "side": 1,
       "message": "should this mention android/arm64?",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835571ea_5e8635c1",
+        "filename": "toolchains/rust/bootstrap/BUILD.bazel",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f98d22_d9525bc9",
       "range": {
         "startLine": 32,
         "startChar": 12,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "826c2b67_0124ee30",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "aosp/2775508 removes the needs to specify `extra_toolchains` and rely on bazel toolchain resolution which requires registering the base toolchain in WORKSPACE.",
+      "parentUuid": "f871b1f9_049f2068",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 114
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2d79b3_1fdd0e31",
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09137e9_a76433fd",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "I\u0027ve added the comments in the follow-up CL https://android-review.git.corp.google.com/c/platform/build/bazel/+/2775508/8/toolchains/rust/bootstrap/defs.bzl#60 with has the final implementation.",
+      "parentUuid": "0a2d79b3_1fdd0e31",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1bbda44_14b6446d",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-10-05T21:09:40Z",
       "side": 1,
       "message": "todos should be of sytle:\n\nTODO: b/# - info",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 4
+      },
+      "revId": "5b4ebdde639f13df18614e308ce727ac5f08f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da30124_13583936",
+        "filename": "toolchains/rust/flags.bzl",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-06T14:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1bbda44_14b6446d",
       "range": {
         "startLine": 27,
         "startChar": 3,
