@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2776637?revision\u003d2",
       "fixSuggestions": [],
       "key": {
+        "uuid": "33e210ef_fdc76ad1",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-06T18:10:59Z",
+      "side": 1,
+      "message": "Loaded symbol \"get_android_toolchain\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _get_android_toolchain \u003d \"get_android_toolchain\", ...)\n    get_android_toolchain \u003d _get_android_toolchain\n http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 25,
+        "startChar": 41,
+        "endLine": 25,
+        "endChar": 62
+      },
+      "revId": "a3dbc59227173804497b845de9f63ba4f87447a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055545498",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2776637?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "9ee92046_cb5accde",
         "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
         "patchSetId": 2
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-06T18:10:54Z",
+      "side": 1,
+      "message": "Variable \"ctx\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 189,
+        "startChar": 28,
+        "endLine": 189,
+        "endChar": 31
+      },
+      "revId": "a3dbc59227173804497b845de9f63ba4f87447a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055545498",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2776637?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6229e370_8334dba3",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-06T18:10:59Z",
       "side": 1,
       "message": "Variable \"ctx\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
       "range": {
