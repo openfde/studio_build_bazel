@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "644b69f6_91f07008",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1972658
+      },
+      "writtenOn": "2023-10-07T03:33:03Z",
+      "side": 1,
+      "message": "can link to the tracking bug b/302290752 that will implement exclusive-if-local for RBE",
+      "revId": "fcaff922800e215c983b70b2ac0c970bd696a0b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
