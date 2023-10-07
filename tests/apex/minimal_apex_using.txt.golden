@@ -43,6 +43,9 @@ freelocale@LIBC
 fwrite@LIBC
 getauxval@LIBC
 getc@LIBC
+isdigit_l@LIBC
+islower_l@LIBC
+isupper_l@LIBC
 iswalpha@LIBC
 iswblank@LIBC
 iswcntrl@LIBC
@@ -53,6 +56,7 @@ iswpunct@LIBC
 iswspace@LIBC
 iswupper@LIBC
 iswxdigit@LIBC
+isxdigit_l@LIBC
 localeconv@LIBC
 malloc@LIBC
 mbrlen@LIBC
@@ -123,6 +127,8 @@ strxfrm@LIBC
 swprintf@LIBC
 sysconf@LIBC
 syslog@LIBC
+tolower_l@LIBC
+toupper_l@LIBC
 towlower@LIBC
 towupper@LIBC
 ungetc@LIBC
