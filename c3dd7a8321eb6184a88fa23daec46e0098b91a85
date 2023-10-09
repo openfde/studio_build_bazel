@@ -34,6 +34,24 @@
       "parentUuid": "71911952_1e002d65",
       "revId": "c3dd7a8321eb6184a88fa23daec46e0098b91a85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8acb16_e8534137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-09T06:36:33Z",
+      "side": 1,
+      "message": "ABTD run passed: P63683432, took ~10 mins overall, with the test phase take 3m22s.",
+      "parentUuid": "c7438cde_18d89338",
+      "revId": "c3dd7a8321eb6184a88fa23daec46e0098b91a85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
