@@ -16,6 +16,40 @@
       "message": "nit: instead of having trailing white spaces in the array elements, maybe at the end concatenate the array with space as a delimiter:\n```\nconcatenated\u003d$(IFS\u003d\" \" ; echo \"${bazel_args_with_cofig[*]})\necho \"$concatenated\"\n```",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f942f22b_ef9ffc0b",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-09T21:26:43Z",
+      "side": 1,
+      "message": "What guarantees this? It\u0027s quite possible there are some number of startup flags before the command, and this is legitimate usage. See https://bazel.build/reference/command-line-reference#startup-options",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1dfe6dd_9f4efd3a",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-09T21:26:43Z",
+      "side": 1,
+      "message": "dependencies on PROFILE_OUT and $UUID shows this function is not quite encapsulated very well; this is especially evident as UUID and PROFILE_OUT need to be set to fake values in the test prior to calling this function.",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
