@@ -101,9 +101,8 @@ def _host_java_library_has_correct_java_version():
 
 def _test_java_library_additional_resources_impl(env, target):
     deps = env.expect.that_target(target).attr("deps", factory = subjects.collection)
-    target_name = target.label.name.removesuffix("_private")
 
-    expected_dep_name = target_name + "__additional_resources"
+    expected_dep_name = "test_java_library_additional_resourcesjava_res_target"
 
     deps.contains_predicate(
         matching.custom(
@@ -119,7 +118,7 @@ def _test_java_library_additional_resources(name):
         java_library,
         name = macro_wrapper_name,
         srcs = ["foo.java"],
-        additional_resources = [java_resource_target_name],
+        deps = [java_resource_target_name],
     )
 
     rt_util.helper_target(
