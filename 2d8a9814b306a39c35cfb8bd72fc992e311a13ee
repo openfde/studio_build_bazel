@@ -39,6 +39,30 @@
       },
       "revId": "2d8a9814b306a39c35cfb8bd72fc992e311a13ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142e7b66_eebe214e",
+        "filename": "toolchains/rust/bootstrap/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-09T22:53:55Z",
+      "side": 1,
+      "message": "We indeeds don\u0027t need it anymore. I removed it.",
+      "parentUuid": "874f3224_581c134d",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "2d8a9814b306a39c35cfb8bd72fc992e311a13ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
