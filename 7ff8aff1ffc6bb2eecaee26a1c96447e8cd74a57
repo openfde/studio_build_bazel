@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "0ed4712e_717ef022",
+        "filename": "examples/java/com/jarjar/BUILD.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Loaded symbol \"java_import\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment. http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "5b95d864_f2ca014a",
         "filename": "examples/java/com/jarjar/BUILD.bazel",
         "patchSetId": 25
@@ -58,6 +84,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "95b2fc2f_3594f756",
+        "filename": "examples/java/com/jarjar/BUILD.bazel",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Loaded symbol \"kt_jvm_library\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment. http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 18,
+        "startChar": 55,
+        "endLine": 18,
+        "endChar": 69
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "25de676a_1d119190",
         "filename": "rules/java/BUILD",
         "patchSetId": 25
@@ -67,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "72e9bd96_7032096f",
+        "filename": "rules/java/BUILD",
+        "patchSetId": 25
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
       "range": {
@@ -136,6 +214,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "2df75522_cd22f293",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Return value of \"run_jarjar\" is not documented. http://go/buildifier-warnings#function-docstring-return",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e13e9e91_6da77528",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Arguments \"ctx\", \"jarjar_rules\", \"jarjar_tool\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "15341a38_4b93d60e",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 25
@@ -145,6 +275,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 43
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "43eb3306_fb70fe05",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
       "range": {
@@ -188,6 +344,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "10b4e2d8_5ec20e88",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 72
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "4a309f85_2fb94222",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 25
@@ -197,6 +379,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "The docstring for the function \"_test_jarjar_exporting_neverlink\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "80eeca59_e0df4938",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "The docstring for the function \"_test_jarjar_exporting_neverlink\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
       "range": {
@@ -240,6 +448,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "09f5386e_de41a8f4",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "The docstring for the function \"_test_jarjar_with_linked_dep\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "8c3f14f9_9b74fb99",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 25
@@ -249,6 +483,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "The docstring for the function \"_test_jarjar_with_no_transitive_dep\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 277,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bc5ffaee_a44095b8",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "The docstring for the function \"_test_jarjar_with_no_transitive_dep\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
       "range": {
@@ -292,6 +552,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "48fa9598_47db6bdb",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "The docstring for the function \"_test_jarjar_with_unexported_linked_dep\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 368,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "3fc1a4d5_8d1d54cc",
         "filename": "rules/java/java_plugin.bzl",
         "patchSetId": 25
@@ -301,6 +587,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "The function \"java_plugin\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 17
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8229f70d_f6b23114",
+        "filename": "rules/java/java_plugin.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "The function \"java_plugin\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
@@ -344,6 +656,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
       "fixSuggestions": [],
       "key": {
+        "uuid": "5eda42fc_3267e890",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "41f83acb_37cc8e30",
         "filename": "rules/java/library.bzl",
         "patchSetId": 25
@@ -353,6 +691,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-09T23:04:12Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"jarjar_rules\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "7ff8aff1ffc6bb2eecaee26a1c96447e8cd74a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055715970",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2736657?revision\u003d25",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "595d36af_a873d8f9",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 25
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-09T23:04:19Z",
       "side": 1,
       "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"jarjar_rules\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
       "range": {
