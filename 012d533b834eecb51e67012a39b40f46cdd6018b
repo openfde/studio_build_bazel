@@ -63,6 +63,23 @@
       "message": "https://android-review.git.corp.google.com/c/platform/build/bazel/+/2751885/comment/4b63bfe4_e3477071/ has some additional context",
       "revId": "012d533b834eecb51e67012a39b40f46cdd6018b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ab99de_1ea412b6",
+        "filename": "rules/cc/cc_stub_library_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-10-09T21:34:56Z",
+      "side": 1,
+      "message": "Can we add a test case where `api_surface \u003d \"publicapi\"` and `included_in_ndk \u003d True`? What would be the expected outcome in this scenario? Should an error be thrown or `included_in_ndk` be silently ignored?",
+      "revId": "012d533b834eecb51e67012a39b40f46cdd6018b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
