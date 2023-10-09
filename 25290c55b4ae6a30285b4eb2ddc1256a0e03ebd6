@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c174fb61_0d6424f4",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-09T21:25:58Z",
+      "side": 1,
+      "message": "nit: instead of having trailing white spaces in the array elements, maybe at the end concatenate the array with space as a delimiter:\n```\nconcatenated\u003d$(IFS\u003d\" \" ; echo \"${bazel_args_with_cofig[*]})\necho \"$concatenated\"\n```",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
