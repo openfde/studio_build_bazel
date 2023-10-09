@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edddeef1_50745343",
+        "filename": "lib.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-09T13:49:13Z",
+      "side": 1,
+      "message": "nit: no need for bes_flag variable at all just to the string concatenation to bazel_args_with_config[1] here?\n\nAlso write a comment that we don\u0027t expect/support spaces in any args. For instance `--package_path \"/my checkout\"` will not be supported.",
+      "revId": "32bf6edde52ab9255c76f9c1afb79c7e2943cef9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
