@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cef96fa_da5c7b7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-09T05:13:56Z",
+      "side": 1,
+      "message": "This commit message could be more contextual and elaborated. Try rephrasing it for someone who is minimally familiar with the problem, and wants to know what this change is doing. Err on the side of over-explaining than not.\n\nSomething like: \"Install data_bins executable dependencies of a sh_test correctly.\n\nsh_test.data_bins are used to mark special executable dependencies which should be installed alongside the test entry point\u0027s cwd as siblings. This change makes it such that the Tradefed rule places them at the expected location.\n\nFor example, gen_sdk_test uses toybox in this manner: \u003clink to codesearch\u003e. This change makes gen_sdk_test pass.\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "a0c0ade487233ff96d2326142cf9cd7f461f21eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67fb80c_a12d381a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 17
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-09T05:13:56Z",
+      "side": 1,
+      "message": "nit: leave a space between # and the first word of the comment.",
+      "range": {
+        "startLine": 428,
+        "startChar": 4,
+        "endLine": 428,
+        "endChar": 14
+      },
+      "revId": "a0c0ade487233ff96d2326142cf9cd7f461f21eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
