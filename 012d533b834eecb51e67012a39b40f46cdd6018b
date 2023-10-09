@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a4e98f9_0d8ff9d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-09T21:25:01Z",
+      "side": 1,
+      "message": "If the api-surface is publicapi, we always pass an empty list of args to the stub generator (`ndkstubgen`)\n\nIn line 38-40 of `rules/cc/cc_stub_library.bzl`\n```\ndef _stub_gen_additional_args(ctx):\n    if ctx.attr.api_surface \u003d\u003d PUBLIC_API:\n        return []\n```",
+      "parentUuid": "ed180f18_77e35bdb",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "012d533b834eecb51e67012a39b40f46cdd6018b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77e0a88f_7c0f64c0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
