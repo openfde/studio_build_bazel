@@ -80,6 +80,24 @@
       "message": "Can we add a test case where `api_surface \u003d \"publicapi\"` and `included_in_ndk \u003d True`? What would be the expected outcome in this scenario? Should an error be thrown or `included_in_ndk` be silently ignored?",
       "revId": "012d533b834eecb51e67012a39b40f46cdd6018b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e1a8c4_7f733cfc",
+        "filename": "rules/cc/cc_stub_library_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1962375
+      },
+      "writtenOn": "2023-10-09T22:00:45Z",
+      "side": 1,
+      "message": "Apologies for the confusion, I meant for a scenario where `api_surface \u003d \"publicapi\"` and `included_in_ndk \u003d False` -- the scenario where `included_in_ndk \u003d True` is handled by `_test_cc_stub_gen_publicapi()`.",
+      "parentUuid": "09ab99de_1ea412b6",
+      "revId": "012d533b834eecb51e67012a39b40f46cdd6018b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
