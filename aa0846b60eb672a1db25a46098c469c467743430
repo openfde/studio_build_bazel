@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc9316d_89376927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "I made some larger changes to the test cases. I enumerated all of the 64 test cases from the various relationships of deps/exports/neverlink, and then grouped them into some common situations since a good number of the cases have some redundancy.\n\nHopefully that is a little easier to read, and it is a little more exhaustive in testing since all of the major cases are accounted for.",
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c03d822_0a8d1444",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Ended up removing these tests because I am checking that two sets are equal, so I don\u0027t really need to check that anything is absent as well.",
+      "parentUuid": "f2cad45e_e8c4bdce",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3c01a3a5_1c206e4d",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 23
@@ -112,6 +136,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aef20b5f_0a47bf58",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d4051f_dda6c54a",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 396,
+        "endChar": 18
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6bc6a3d2_a9149261",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 23
@@ -156,6 +204,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990ddd8c_a1a5e4c0",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Yeah that seems reasonable, there is now an error for the case that a target exports a neverlink dep.",
+      "parentUuid": "583a87d4_c520f14a",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 13
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1a9e5e_b9369972",
@@ -169,6 +241,30 @@
       "writtenOn": "2023-10-06T21:42:38Z",
       "side": 1,
       "message": "can\u0027t we just set \"dep_neverlink\" in the dictionary to `False` then?",
+      "range": {
+        "startLine": 452,
+        "startChar": 12,
+        "endLine": 452,
+        "endChar": 109
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a68640_50f027f4",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ae1a9e5e_b9369972",
       "range": {
         "startLine": 452,
         "startChar": 12,
@@ -202,6 +298,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "282335e0_d50788c0",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c6f12b_3a07c284",
+      "range": {
+        "startLine": 486,
+        "startChar": 0,
+        "endLine": 487,
+        "endChar": 39
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e088a1_da63163e",
@@ -215,6 +335,30 @@
       "writtenOn": "2023-10-06T21:42:38Z",
       "side": 1,
       "message": "I think making target_exports_dep: False explicit would be good. In general there\u0027s a lot of cognitive load involved with remembering the defaults you\u0027ve set in the functions that generate the tests",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 14
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a2cdf7c_88bfc572",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Updated the tests to not use default params for all of the boolean conditions now",
+      "parentUuid": "14e088a1_da63163e",
       "range": {
         "startLine": 499,
         "startChar": 0,
@@ -248,6 +392,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03930a82_1ca6d81d",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "I removed this testcase since the latest logic doesn\u0027t care about sources anymore; Now we are just keying on if a target is in deps/exports. (Before the sources check was kind of a negative proxy for checking if there were deps: if no srcs, then there cannot be deps).",
+      "parentUuid": "f8323178_8429e4af",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 44
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f12f7853_7a3195cb",
@@ -261,6 +429,30 @@
       "writtenOn": "2023-10-06T21:42:38Z",
       "side": 1,
       "message": "Technically, toolchain resolution will resolve to the wrong java toolchain here because the transition has not happened yet. In practice since you only need this for ijar it will probably be fine, unless *no* toolchain can be found (I can\u0027t think of a scenario where that would happen but that definitely doesn\u0027t mean that it couldn\u0027t....). Alternatively we could make the transition incoming for the wrapper",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 60
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2def2925_4f7d4015",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-09T23:16:22Z",
+      "side": 1,
+      "message": "Is there a downside to making it an incoming transition? That seems like the best option here in that case?",
+      "parentUuid": "f12f7853_7a3195cb",
       "range": {
         "startLine": 115,
         "startChar": 4,
