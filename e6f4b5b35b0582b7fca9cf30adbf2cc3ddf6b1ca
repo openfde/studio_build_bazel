@@ -58,6 +58,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2763369?revision\u003d5",
       "fixSuggestions": [],
       "key": {
+        "uuid": "efa63ee5_8d636b47",
+        "filename": "rules/android/android_test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-10T05:57:16Z",
+      "side": 1,
+      "message": "Argument \"optimize\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "e6f4b5b35b0582b7fca9cf30adbf2cc3ddf6b1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055732592",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2763369?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "faee4d25_b8a5d691",
         "filename": "rules/java/test.bzl",
         "patchSetId": 5
@@ -93,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-10T02:52:23Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "e6f4b5b35b0582b7fca9cf30adbf2cc3ddf6b1ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055732592",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2763369?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9168ee4b_ebbd042c",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-10T05:57:16Z",
       "side": 1,
       "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
       "range": {
