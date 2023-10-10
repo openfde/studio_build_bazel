@@ -140,6 +140,24 @@
       "parentUuid": "4b86c01a_ec247150",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620f12f5_6585412b",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-10T17:59:35Z",
+      "side": 1,
+      "message": "I\u0027m proposing that the first param to `formulate_b_args` come directly after the command (which the function would detect), so I think that this is still a useful function. i.e. `--profile` and `--invocation_out` still end up just after the command.\n\nI don\u0027t see that the important part of this function is the expansion of `\"--profile\u003d$PROFILE_OUT/bazel_metrics-profile --config\u003dbp2build  --invocation_id\u003d$UUID \"`. The important part is ensuring a specifiable string ends up as the first param after the command, and that we add --config\u003dmetrics_data to it.",
+      "parentUuid": "611ac088_8dab40cd",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
