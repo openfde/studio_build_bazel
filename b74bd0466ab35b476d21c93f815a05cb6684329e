@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d091fa3b_d836b53c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-10-10T15:43:13Z",
+      "side": 1,
+      "message": "Created b/304434488",
+      "parentUuid": "f21e00c2_a0ed0f1d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 96
+      },
+      "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "336f8db7_4b01bf7a",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0017c029_2d6b481d",
+        "filename": "rules/android/android_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-10-10T15:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "336f8db7_4b01bf7a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ddf508_d0166f20",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-05T10:36:31Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Buildifier: The function \"java_test\" has no docstring.\n\nAnalyzer Description: Check formats of Bazel definitions.\nOwner: kleaf@google.com\n\nThe function \"java_test\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "b74bd0466ab35b476d21c93f815a05cb6684329e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cbc5ed3_c47dbfa0",
+        "filename": "rules/java/test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1890551
+      },
+      "writtenOn": "2023-10-10T15:43:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ddf508_d0166f20",
       "range": {
         "startLine": 27,
         "startChar": 0,
