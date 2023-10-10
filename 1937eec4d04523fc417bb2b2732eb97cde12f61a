@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055745183",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2777348?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4c52518_c2953169",
+        "filename": "rules/env_variables.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-10T07:18:47Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "1937eec4d04523fc417bb2b2732eb97cde12f61a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055745183",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2777348?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ed0a397_ff39630a",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-10T07:18:47Z",
+      "side": 1,
+      "message": "Prefer using \".append()\" to adding a single element list. http://go/buildifier-warnings#list-append",
+      "range": {
+        "startLine": 685,
+        "startChar": 12,
+        "endLine": 685,
+        "endChar": 45
+      },
+      "revId": "1937eec4d04523fc417bb2b2732eb97cde12f61a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
