@@ -1,16 +1,18 @@
-# Copyright (C) 2021 The Android Open Source Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+"""
+Copyright (C) 2021 The Android Open Source Project
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+"""
 
 PrebuiltFileInfo = provider(
     "Info needed for prebuilt_file modules",
@@ -21,7 +23,7 @@ PrebuiltFileInfo = provider(
         "installable": "Whether this is directly installable into one of the partitions",
     },
 )
-_handled_dirs = ["etc", "usr/share"]
+_handled_dirs = ["etc", "usr/share", "."]
 
 def _prebuilt_file_rule_impl(ctx):
     src = ctx.file.src
@@ -44,6 +46,9 @@ def _prebuilt_file_rule_impl(ctx):
         filename = src.basename
     else:
         filename = ctx.attr.name
+
+    if "/" in filename:
+        fail("filename cannot contain separator '/'")
 
     return [
         PrebuiltFileInfo(
@@ -77,9 +82,9 @@ def prebuilt_file(
         dir,
         filename = None,
         installable = True,
+        filename_from_src = False,
         # TODO(b/207489266): Fully support;
         # data is currently dropped to prevent breakages from e.g. prebuilt_etc
-        filename_from_src = False,
         data = [],  # @unused
         **kwargs):
     "Bazel macro to correspond with the e.g. prebuilt_etc and prebuilt_usr_share Soong modules."
