@@ -104,6 +104,24 @@
       "parentUuid": "c1dfe6dd_9f4efd3a",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b86c01a_ec247150",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-10T17:50:03Z",
+      "side": 1,
+      "message": "Detecting and setting PROFILE_OUT and UUID still doesn\u0027t make this an encapsulated and easily testable pure function. (To actually unit test the function well, you\u0027d now have to test what happens if you invoke the function without UUID / PROFILE_OUT set, which isn\u0027t great.\n\nHere\u0027s a suggestion:\n\nHave the first arg to `formulate_b_args` be your defaults string `\"--profile\u003d$PROFILE_OUT/bazel_metrics-profile --config\u003dbp2build  --invocation_id\u003d$UUID \"`. Thus, this comes from the caller and is entirely determined at the caller level. The test need not even worry about these variables, then, because it can pass a full placeholder.\n\nThe following args to `formulate_b_args` are the actual fully specified bazel args.",
+      "parentUuid": "e5060c96_e20ad4f5",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
