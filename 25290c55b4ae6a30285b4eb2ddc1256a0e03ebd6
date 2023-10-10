@@ -122,6 +122,24 @@
       "parentUuid": "e5060c96_e20ad4f5",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611ac088_8dab40cd",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-10T17:56:12Z",
+      "side": 1,
+      "message": "Revision proposal: passed arguments include `--profile` and `--invocation_out` but `--config\u003dbp2build` stays as a default arg coming just after the command.\n\nOtherwise, I don\u0027t see the point in separating this out as a function at all. It\u0027d just be appending a lot of things that we already have.",
+      "parentUuid": "4b86c01a_ec247150",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
