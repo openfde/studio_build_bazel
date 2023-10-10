@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d63a18_0e4f1e5d",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-10T17:37:15Z",
+      "side": 1,
+      "message": "I don\u0027t see this as more readable or understand what this solves.",
+      "parentUuid": "c174fb61_0d6424f4",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f942f22b_ef9ffc0b",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce46b378_172aee39",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-10T17:37:15Z",
+      "side": 1,
+      "message": "I was unaware of these, thanks. PTAL",
+      "parentUuid": "f942f22b_ef9ffc0b",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1dfe6dd_9f4efd3a",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-09T21:26:43Z",
       "side": 1,
       "message": "dependencies on PROFILE_OUT and $UUID shows this function is not quite encapsulated very well; this is especially evident as UUID and PROFILE_OUT need to be set to fake values in the test prior to calling this function.",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5060c96_e20ad4f5",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-10T17:37:15Z",
+      "side": 1,
+      "message": "Modified.\n\nI still set them for the sake of easier verification. If desired, we can have a case where we regex UUID but I don\u0027t see this as critical.",
+      "parentUuid": "c1dfe6dd_9f4efd3a",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
