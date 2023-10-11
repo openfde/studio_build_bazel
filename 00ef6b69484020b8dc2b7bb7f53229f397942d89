@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "b713cbd6_84d7f849",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "00ef6b69484020b8dc2b7bb7f53229f397942d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912032",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "91134ec3_221167d3",
         "filename": "rules/java/library_test.bzl",
         "patchSetId": 4
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-11T19:21:26Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "00ef6b69484020b8dc2b7bb7f53229f397942d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912032",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6bd042b6_87dcd683",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
       "side": 1,
       "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
       "range": {
@@ -84,6 +136,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "50026277_5e5b7c2f",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "00ef6b69484020b8dc2b7bb7f53229f397942d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912032",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "b3bf286e_475e91a6",
         "filename": "rules/kotlin/kt_jvm_library.bzl",
         "patchSetId": 4
@@ -110,6 +188,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "ceff5a48_2b0cb0c6",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
+      "side": 1,
+      "message": "The function \"make_kt_compiler_opt\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "00ef6b69484020b8dc2b7bb7f53229f397942d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912032",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "180e7e73_3ddffb22",
         "filename": "rules/kotlin/kt_jvm_library.bzl",
         "patchSetId": 4
@@ -119,6 +223,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-11T19:21:26Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"deps\", \"resources\", \"resource_strip_prefix\", \"kotlincflags\", \"java_version\", \"sdk_version\", \"javacopts\", \"errorprone_force_enable\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def kt_jvm_library(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "00ef6b69484020b8dc2b7bb7f53229f397942d89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912032",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5e54720_98929203",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
       "side": 1,
       "message": "Arguments \"name\", \"deps\", \"resources\", \"resource_strip_prefix\", \"kotlincflags\", \"java_version\", \"sdk_version\", \"javacopts\", \"errorprone_force_enable\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def kt_jvm_library(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
       "range": {
