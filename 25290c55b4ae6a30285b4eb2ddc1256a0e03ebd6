@@ -176,6 +176,24 @@
       "parentUuid": "620f12f5_6585412b",
       "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b8cb22_35bf1826",
+        "filename": "lib.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1948227
+      },
+      "writtenOn": "2023-10-11T16:07:45Z",
+      "side": 1,
+      "message": "Spoke offline. This approach remains for now.",
+      "parentUuid": "77d6e17e_7e9a7ee4",
+      "revId": "25290c55b4ae6a30285b4eb2ddc1256a0e03ebd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
