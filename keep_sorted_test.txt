@@ -1,0 +1,61 @@
+
+
+// go/keep-sorted start
+bar
+baz
+// comment test
+foo
+// go/keep-sorted end
+
+# go/keep-sorted start
+bar
+baz
+# comment test
+foo
+# go/keep-sorted end
+
+
+// keep-sorted start
+bar
+baz
+// comment test
+foo
+// keep-sorted end
+
+# keep-sorted start
+bar
+baz
+# comment test
+foo
+# keep-sorted end
+
+
+// go//keep-sorted start
+bar
+baz
+// comment test
+foo
+// go//keep-sorted end
+
+/ go/keep-sorted start
+bar
+baz
+/ comment test
+foo
+/ go/keep-sorted end
+
+go/ go/keep-sorted start
+bar
+baz
+go/ comment test
+foo
+go/ go/keep-sorted end
+
+go/keep-sorted start
+bar
+baz
+go/ comment test
+foo
+go/keep-sorted end
+
+touch file so ayeaye reruns x2
