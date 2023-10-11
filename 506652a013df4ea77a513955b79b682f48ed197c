@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18f7f9f_fc03610f",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-11T02:15:33Z",
+      "side": 1,
+      "message": "nit: I think module_names might be a more appropriate name.",
+      "revId": "506652a013df4ea77a513955b79b682f48ed197c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
