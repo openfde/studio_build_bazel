@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f4a7374_2cb6bda7",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "Argument \"additional_resources\" is documented but doesn\u0027t exist in the function signature. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef8fe24c_6cddcc58",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "68ca8102_54a881aa",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df2fbd0f_2b455d3f",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1bf03eb_957ff62f",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "The function \"make_kt_compiler_opt\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055882515",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2779667?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0b6abcd_80094f6a",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T13:45:56Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"deps\", \"resources\", \"resource_strip_prefix\", \"kotlincflags\", \"java_version\", \"sdk_version\", \"javacopts\", \"errorprone_force_enable\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def kt_jvm_library(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "51ece443c32988dd7cae86982ab744ea47cf68ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
