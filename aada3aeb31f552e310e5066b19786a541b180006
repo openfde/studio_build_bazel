@@ -34,6 +34,24 @@
       "parentUuid": "bbb04424_30880a76",
       "revId": "aada3aeb31f552e310e5066b19786a541b180006",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71862763_50ce2e79",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-11T19:22:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f715379b_920c1186",
+      "revId": "aada3aeb31f552e310e5066b19786a541b180006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
