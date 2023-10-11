@@ -11,7 +11,9 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
 load("@bazel_skylib//lib:paths.bzl", "paths")
+load(":sdk_transition.bzl", "sdk_transition")
 
 SystemInfo = provider(fields = ["system", "java_info"])
 
@@ -168,7 +170,13 @@ java_system_modules = rule(
             providers = [JavaInfo],
             doc = "Libraries to be converted into a system module directory structure.",
         ),
+        "_sdk_version": attr.string(default = "none"),
+        "_sdk_version_none": attr.bool(default = True),
+        "_allowlist_function_transition": attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
     },
+    cfg = sdk_transition,
     doc = """Generates a system module directory from Java libraries.
 
 Starting from version 1.9, Java requires a subset of java.* classes to be
