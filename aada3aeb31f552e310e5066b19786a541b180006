@@ -16,6 +16,24 @@
       "message": "Since the macro is no longer adding a dep, I don\u0027t think it makes sense to have a test checking the deps (this test is now cheking that the dep specified in the java_library target is in the deps). Maybe it would make sense to check the JavaInfo provider instead ? https://rules-testing.readthedocs.io/en/latest/api/expect_meta.html#expectmeta-has-provider\nhttps://rules-testing.readthedocs.io/en/latest/api/expect_meta.html#expectmeta-get-provider",
       "revId": "aada3aeb31f552e310e5066b19786a541b180006",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f715379b_920c1186",
+        "filename": "rules/java/library_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-11T18:29:06Z",
+      "side": 1,
+      "message": "Agreed that this test is no longer useful as is, but I don\u0027t think checking for JavaInfo has much value either, might just want to delete this test",
+      "parentUuid": "bbb04424_30880a76",
+      "revId": "aada3aeb31f552e310e5066b19786a541b180006",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
