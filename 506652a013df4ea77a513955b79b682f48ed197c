@@ -16,6 +16,24 @@
       "message": "nit: I think module_names might be a more appropriate name.",
       "revId": "506652a013df4ea77a513955b79b682f48ed197c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b89448_0dc40739",
+        "filename": "scripts/print_analysis_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-11T14:28:19Z",
+      "side": 1,
+      "message": "Alright. I changed this because I think the `-h` text is clearer in the singular (and I think this is best practice). `[module_name ...]` looks better than `[module_names ...]`. I\u0027ve now used the `metavar` param for this instead.",
+      "parentUuid": "f18f7f9f_fc03610f",
+      "revId": "506652a013df4ea77a513955b79b682f48ed197c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
