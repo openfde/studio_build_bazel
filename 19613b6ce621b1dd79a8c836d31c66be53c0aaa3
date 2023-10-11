@@ -16,6 +16,52 @@
       "message": "Hi @delmerico@google.com. I\u0027m requesting your review because this CL is similar to aosp/2721473 and you already reviewed it.",
       "revId": "19613b6ce621b1dd79a8c836d31c66be53c0aaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162bdc79_6a8907f4",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 14
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-10-11T21:58:34Z",
+      "side": 1,
+      "message": "Nit: This could be `_` and `rustc_flags` could be `__`",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "19613b6ce621b1dd79a8c836d31c66be53c0aaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b7e2f1_a7e8d488",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 14
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1076723
+      },
+      "writtenOn": "2023-10-11T21:58:34Z",
+      "side": 1,
+      "message": "This can be `_` and `rustc_flags` can be `__`",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "19613b6ce621b1dd79a8c836d31c66be53c0aaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
