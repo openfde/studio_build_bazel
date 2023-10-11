@@ -22,6 +22,30 @@
       },
       "revId": "6ab6f9efbe08f2481d51d838c4d403a43d461007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d279d9_da7fcc1f",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1960090
+      },
+      "writtenOn": "2023-10-11T18:58:42Z",
+      "side": 1,
+      "message": "Yes this is for [prebuilt_root_host](https://cs.android.com/android/platform/superproject/+/master:build/soong/etc/prebuilt_etc.go;l\u003d462;drc\u003de9ecddc9725c2b770cf136b131451183815481a0). For example: https://source.corp.google.com/h/android/platform/superproject/main/+/main:tools/netsim/ui/Android.bp",
+      "parentUuid": "2bc56f66_6a2e3b6c",
+      "range": {
+        "startLine": 28,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "6ab6f9efbe08f2481d51d838c4d403a43d461007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
