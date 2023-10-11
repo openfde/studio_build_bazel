@@ -58,6 +58,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2783970?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "aba8cfd0_e54f9d87",
+        "filename": "rules/java/java_system_modules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T22:25:04Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "1566e52fa3430ee599b6ab12e11651f83e536466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912062",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2783970?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "abf405a6_4a8a42a9",
         "filename": "rules/java/java_system_modules.bzl",
         "patchSetId": 1
@@ -93,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-11T19:21:37Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 55
+      },
+      "revId": "1566e52fa3430ee599b6ab12e11651f83e536466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912062",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2783970?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "37eb5fd5_7aaead68",
+        "filename": "rules/java/java_system_modules.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T22:25:04Z",
       "side": 1,
       "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
       "range": {
