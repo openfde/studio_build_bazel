@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2778988?revision\u003d8",
       "fixSuggestions": [],
       "key": {
+        "uuid": "7b6d599b_ca83952c",
+        "filename": "rules/java/core_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "fa645b7b3db158aa7bb486b41614857bf24605df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912047",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2778988?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "1e86cd6c_588663c4",
         "filename": "rules/java/core_library.bzl",
         "patchSetId": 8
@@ -58,6 +84,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2778988?revision\u003d8",
       "fixSuggestions": [],
       "key": {
+        "uuid": "9d5dd38c_d55e2e7d",
+        "filename": "rules/java/core_library.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
+      "side": 1,
+      "message": "\"print()\" is a debug function and shouldn\u0027t be submitted. http://go/buildifier-warnings#print",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "fa645b7b3db158aa7bb486b41614857bf24605df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912047",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2778988?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "5bd5d2b2_1d8ac9dc",
         "filename": "rules/java/core_library_test.bzl",
         "patchSetId": 8
@@ -67,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-11T19:21:27Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "fa645b7b3db158aa7bb486b41614857bf24605df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000055912047",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2778988?revision\u003d8",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5ad9d3d9_f4eec4bc",
+        "filename": "rules/java/core_library_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-11T19:21:35Z",
       "side": 1,
       "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
       "range": {
