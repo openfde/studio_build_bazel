@@ -73,7 +73,7 @@ def add_private_field(file: Path) -> CujGroup:
 
 
 def add_public_api(file: Path) -> CujGroup:
-    pattern = r"\}$"
+    pattern = r"^\}$"
 
     def replacement():
         return r"public static final int BAZ = " + str(random.randint(0, 10000000)) + ";\n}"
