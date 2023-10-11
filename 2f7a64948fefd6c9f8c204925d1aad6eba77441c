@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a483b831_6a2552fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514900
+      },
+      "writtenOn": "2023-10-11T13:42:55Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/platform/build/bazel/+/2778210 disabled running all tradefed tests in bp2build.sh, so maybe that\u0027s why this has no effect on CI?",
+      "revId": "2f7a64948fefd6c9f8c204925d1aad6eba77441c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
