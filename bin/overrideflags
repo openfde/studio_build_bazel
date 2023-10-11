@@ -1,0 +1,84 @@
+#!/bin/bash -e
+
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+source $(cd $(dirname $BASH_SOURCE) &> /dev/null && pwd)/../../make/shell_utils.sh
+require_top
+
+function print_help() {
+    echo -e "overrideflags is used to override aconfig flag values locally"
+    echo -e "\nOptions:"
+    echo -e "\t--release-config  \tPath to release configuration directory. Required"
+    echo -e "\t--no-edit         \tIf present, skip editing flag value file."
+    echo -e "\t-h/--hlep         \tShow help"
+}
+
+function main() {
+    while (($# > 0)); do
+        case $1 in
+        --release-config)
+            release_config_dir="$2"
+            shift 2
+            ;;
+        --no-edit)
+            no_edit="true"
+            shift 1
+            ;;
+        -h|--help)
+            print_help
+            exit
+            ;;
+        *)
+            shift 1
+            ;;
+        esac
+    done
+
+    if [[ -z ${release_config_dir} ]]; then
+        echo "Please provide release configuration path by --release-config"
+        exit 1
+    elif [ ! -d ${release_config_dir} ]; then
+        echo "${release_config_dir} is an invalid directory"
+        exit 1
+    fi
+
+    aconfig_dir="$(gettop)"/build/make/tools/aconfig/
+    overrideflag_py="${aconfig_dir}"/overrideflags/overrideflags.py
+    overridefile="${release_config_dir}/aconfig/override_values.txtpb"
+
+    # Edit override file
+    if [[ -z ${no_edit} ]]; then
+        if [[ -z ${EDITOR} ]]; then
+            editor="/usr/bin/vim"
+        else
+            editor=${EDITOR}
+        fi
+
+        eval "${editor} ${overridefile}"
+        last_result=$?
+
+        if [ ${last_result} -ne 0 ]; then
+            echo "Fail to set override values"
+            exit ${last_result}
+        fi
+    fi
+
+    prebuilts/build-tools/linux-x86/bin/py3-cmd -u "${overrideflag_py}" \
+        --overrides "${overridefile}" \
+        --out "${release_config_dir}/aconfig"
+}
+
+
+main "$@"
