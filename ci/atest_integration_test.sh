@@ -73,4 +73,10 @@ ${OUT_DIR}/host/linux-x86/bin/atest-dev \
   --bazel-arg=--build_metadata=ab_target="${BUILD_TARGET_NAME}" \
   --bazel-arg=--build_metadata=ab_build_id="${BUILD_NUMBER}" \
   "$@" \
+  HelloWorldHostTest:HelloWorldTest \
+  HelloWorldHostTest:HelloWorldTest#testHalloWelt,testHelloWorld \
+  ParameterizedHelloWorldTests:HelloWorldTest#testHelloWorld \
+  HelloWorldTests:HelloWorldTest#testHelloWorld \
+  adb_test:ConnectionStateTest \
+  aapt2_tests:XmlReferenceLinkerTest#PrivateSymbolsAreNotLinked,LinkViewWithShadowedPackageAlias \
   ${launched_targets[@]}
