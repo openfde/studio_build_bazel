@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5897a77_3667847d",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a34e7fca_b1ff2050",
+      "range": {
+        "startLine": 21,
+        "startChar": 67,
+        "endLine": 21,
+        "endChar": 74
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35391b2b_bf255414",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-12T07:09:03Z",
       "side": 1,
       "message": "\"show this help\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e8ff9f_bc3d47fb",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35391b2b_bf255414",
       "range": {
         "startLine": 25,
         "startChar": 35,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2736f427_a0f2ab7f",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Thank you! Yes I concerned about whether we should include the vendor/google path in the script. Good to know it is used in other files.\n\nIs build/release/aconfig the release config directory for aosp?\n\nThe script doesn\u0027t need to know the real target_release, because it is just provide the override value, regardless of the target_release.",
+      "parentUuid": "9f5a8f90_549fe5fc",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07fd8615_41ba0a96",
         "filename": "bin/overrideflags",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-12T07:09:03Z",
       "side": 1,
       "message": "This will silently ignore any unrecognized args. I would rather that the script bailed out with an error.",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23d6503_95e1ff32",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07fd8615_41ba0a96",
       "range": {
         "startLine": 44,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e952784_be32dd7b",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b4c39c_04cc3fdf",
+      "range": {
+        "startLine": 49,
+        "startChar": 13,
+        "endLine": 49,
+        "endChar": 34
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc700994_c19c72c6",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-10-12T07:09:03Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214e4936_74b48ff1",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc700994_c19c72c6",
       "range": {
         "startLine": 52,
         "startChar": 16,
@@ -187,6 +331,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20305cc_c9fb89c5",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Yes will added in the vendor directory. But if build/release/aconfig is the release configuration for aosp, then I will also add a template here.",
+      "parentUuid": "2c443fdc_1521b513",
+      "range": {
+        "startLine": 59,
+        "startChar": 63,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838086ba_f99554e2",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09595db2_a5f980e3",
+      "range": {
+        "startLine": 59,
+        "startChar": 64,
+        "endLine": 59,
+        "endChar": 69
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3714b91c_caca607f",
         "filename": "bin/overrideflags",
         "patchSetId": 2
@@ -198,6 +390,30 @@
       "writtenOn": "2023-10-12T07:09:03Z",
       "side": 1,
       "message": "Replace with `editor\u003d\"${EDITOR:-$(which vim)}\"`\n\n(`foo\u003d\"${VARIABLE:-default value}\"` means assign foo the value of VARIABLE, or if VARIABLE is not set, use \"default value\" instead)",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46dba43_e6303211",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3714b91c_caca607f",
       "range": {
         "startLine": 63,
         "startChar": 8,
@@ -221,6 +437,30 @@
       "writtenOn": "2023-10-12T07:09:03Z",
       "side": 1,
       "message": "I would have written this as\n\n```\neval ...\nif [ $? -ne 0 ]; then\n   ...\n   return 1\nfi\n```\n\nbecause it\u0027s simpler and I don\u0027t see the reason to propagate a specific error code from the editor call, but the current impl works too",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343fc602_a79fe545",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-12T17:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31cd18a_a429fb84",
       "range": {
         "startLine": 68,
         "startChar": 0,
