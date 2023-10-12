@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73d3b98a_38f0cc3a",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-12T20:21:50Z",
+      "side": 1,
+      "message": "nit: could we make this toolchain name [match the `cc` toolchains](https://cs.android.com/android/platform/superproject/main/+/main:prebuilts/clang/host/linux-x86/BUILD.bazel;l\u003d56;drc\u003d5186d132c99aa75dc25207c392e3ea5b93d0107e) and be `\"rust_toolchain_\" + os + \"_\" + arch` as it was before?",
+      "revId": "01934926152f62ad7c8f5e4c7e670c3b3a45ea4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
