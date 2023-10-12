@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c443fdc_1521b513",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-10-12T07:17:05Z",
+      "side": 1,
+      "message": "I assume this file exists and contains `# comments` to explain what the user is expected to input, like the `git commit` template does.",
+      "range": {
+        "startLine": 59,
+        "startChar": 63,
+        "endLine": 59,
+        "endChar": 64
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3714b91c_caca607f",
         "filename": "bin/overrideflags",
         "patchSetId": 2
