@@ -16,6 +16,305 @@
       "message": "I made some larger changes to the test cases. I enumerated all of the 64 test cases from the various relationships of deps/exports/neverlink, and then grouped them into some common situations since a good number of the cases have some redundancy.\n\nHopefully that is a little easier to read, and it is a little more exhaustive in testing since all of the major cases are accounted for.",
       "revId": "aa0846b60eb672a1db25a46098c469c467743430",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e2f353_7336eebf",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why the complex logic here, could we just `replace_extension(filename, \"jarjar.jar\")` below? does it matter to something somewhere else that the filenames end in `-hjar.jar` or `-ijar.jar`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8171771a_3f6ba979",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "I think it might be worth surfacing this at a higher level, i.e. test in the wrapper that neverlink + jarjar are not set together, and keep this failure here but more like a \"this should never happen\" type check.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 78
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5ab9a5_694fa76b",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "Looks like this doesn\u0027t need to be an argument to this function or _setup_jarjar_test anymore?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89adbdf0_1273a128",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "nit: exported by",
+      "range": {
+        "startLine": 181,
+        "startChar": 18,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea91833e_d24dc3e3",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "I feel like this fits better in the previous test?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 49
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e700e54f_cbfb939f",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "```suggestion\n            ] + [\n            {\n                \"target_dep_is_in_deps\": True,\n                \"target_exports_dep\": True,\n                \"dep_neverlink\": False,\n                \"dep_has_transitive_dep\": dep_has_transitive_dep,\n                \"dep_exports_transitive_dep\": True,\n                \"transitive_dep_neverlink\": False,\n                \"expected_runtime_jars\": [\n                    \"target_private-jarjar.jar\",\n                    \"dep_private-jarjar.jar\",\n                    \"transitive_dep_private-jarjar.jar\",\n                ],\n                \"expected_compile_jars\": [\n                    \"target_private-jarjar-hjar.jar\",\n                    \"dep_private-jarjar-hjar.jar\",\n                    \"transitive_dep_private-jarjar-hjar.jar\",\n                ],\n            } for dep_has_transitive_dep in [True, False]\n            ] + [\n```\n\nsee my below comment in the next test",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdf37e9_299dbd37",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "this is also kind of confusing, I don\u0027t love my earlier suggestion of `dep_is_in_deps`, but maybe `dep_has_transitive_dep_in_deps` instead of `dep_has_transitive_dep`?",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 51
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5314a6_41ddf2d9",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "might also move this to the neverlink tests, but another option would be to not test these cases of an exported transitive neverlink dep: the fact that it is a transitive dep isn\u0027t really relevant, it feels like we\u0027re just testing the case where a module has an exported neverlink dep twice, once on the target -\u003e dep edge, and once on the dep -\u003e transitive dep edge.\n\nI think in general it would be good to think about what we specifically need to tests on a transitive graph A -\u003e B -\u003e C vs what fits on a simpler A -\u003e B graph",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 103
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208f9b9d_3ad8c7e0",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "This one has the same outcome as the one with `dep_has_transitive_dep`: True in the previous set of test cases, I think it\u0027s a bit strange for it to be part of the \"no transitive deps\" test cases since there\u0027s definitely some kind of dependency relationship between dep and transitive deps here, maybe merge with the test case case above (i\u0027ve made a code edit suggestion)",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdaf50a_3b73217e",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "I don\u0027t think we need both of these, the value of transitive_dep_neverlink is irrelevant to the test",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 14
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afecc36_995729d7",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "There are only two possible outcomes in all these tests: the transitive dep either ends up in runtime jars or not. It does when it\u0027s non-neverlink as long as it\u0027s either in deps or exports of dep. Otherwide it doesn\u0027t.\nIf both dep_has_transitive_dep and dep_exports_transitive_dep are false, it doesn\u0027t of course but this can be tested with a simpler non-transitive dependency structure.\n\nTaking this a step further, I don\u0027t know if there\u0027s value in testing all combinations here: the outcome of these tests seems like they\u0027re more due to how java_library forms the JavaInfo returned by the direct dependency rather than logic from your jarjar code itself, and there are really only 2 kinds of such JavaInfo. In the end when it comes to running jarjar you either see a JavaInfo with the transitive dep somewhere in it, or you don\u0027t, I think it\u0027s enough to make sure we exercise both of these cases but not necessarily create the cartesian product of everything.\n\nThis might be a good way to trim down on the number of test cases here, I think you want to thoroughly test A -\u003e B where B is all combinations of neverlink, dep, export. Then only add a transitive dep if it helps you form a JavaInfo for B that can\u0027t be formed without a transitive dep. You don\u0027t need to do that, e.g. when B is exported and neverlink, since that causes a failure in all cases",
+      "range": {
+        "startLine": 372,
+        "startChar": 1,
+        "endLine": 495,
+        "endChar": 9
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5f75e7_13921519",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this makes sense if it leads to an error? but I also think this test case is redundant with the first one",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 588,
+        "endChar": 18
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06557087_476c45ee",
+        "filename": "rules/java/jarjar_test.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "I just don\u0027t think it makes sense to create all these combinations of targets, only to have no dependencies on them. This is the same test 16 times",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 53
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

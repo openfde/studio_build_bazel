@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93089bd2_7136ade8",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "Discussed with Liz, unless we have a specific idea of a case where this would happen (that we can test for), let\u0027s fail explicitly here (as a side benefit we lose the dependency on ijar and solve the toolchain dependency issue for now)",
+      "parentUuid": "9347906d_f20a7046",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "21ed2dac65c803328463b4e4f4677228a2808d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1f4b49a_f350d957",
         "filename": "rules/java/jarjar_test.bzl",
         "patchSetId": 20

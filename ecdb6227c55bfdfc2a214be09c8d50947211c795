@@ -461,6 +461,30 @@
       },
       "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0592a11d_e50043fe",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 23
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T16:33:56Z",
+      "side": 1,
+      "message": "Just more work for you :) you can try this but it may or may not be a rabbit hole, so maybe this is a bridge we cross later and file a bug for",
+      "parentUuid": "2def2925_4f7d4015",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 60
+      },
+      "revId": "ecdb6227c55bfdfc2a214be09c8d50947211c795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
