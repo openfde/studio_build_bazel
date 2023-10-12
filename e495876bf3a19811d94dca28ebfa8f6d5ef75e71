@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc466ad5_52ed9a9a",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-12T18:52:20Z",
+      "side": 1,
+      "message": "```suggestion\n    if experimental_javac_shard_size \u003e 0:\n        args[\"experimental_javac_shard_size\"] \u003d experimental_javac_shard_size\n        _sharded_java_library(**args)\n    else:\n        _java_library(**args)\n```\n(nit) I find this slightly more readable?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "e495876bf3a19811d94dca28ebfa8f6d5ef75e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
