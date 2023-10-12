@@ -43,6 +43,8 @@ BUILD_TARGETS=(
   -//frameworks/native/opengl/libs:libGLESv2
   -//system/core/libutils:all
   -//system/unwinding/libunwindstack:all
+  # TODO: b/305044271 - Fix linking error caused by fdo transition
+  -//art/libartbase:libartbase
 )
 
 TEST_TARGETS=(
