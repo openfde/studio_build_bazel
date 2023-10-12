@@ -25,6 +25,32 @@
       },
       "revId": "412d21afa46b92a56232f27c91726530b647c886",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056034554",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786982?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c98fd3b_c768aa20",
+        "filename": "rules/prebuilt_file.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-12T19:40:20Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "412d21afa46b92a56232f27c91726530b647c886",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
