@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056118992",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768765?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "540a6620_9a9583cd",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-13T15:45:50Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"experimental_javac_shard_size\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "9d4b45a37447c53a09717fc3ce1d19655cf230b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
