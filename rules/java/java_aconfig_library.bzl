@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+"""Macro wrapping the java_aconfig_library for bp2build. """
+
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("//build/bazel/rules/aconfig:aconfig_declarations.bzl", "AconfigDeclarationsInfo")
 load("//build/bazel/rules/java:sdk_transition.bzl", "sdk_transition")
@@ -138,6 +140,7 @@ def java_aconfig_library(
     libs = [
         "//frameworks/libs/modules-utils/java:aconfig-annotations-lib",
         "//tools/platform-compat/java/android/compat/annotation:unsupportedappusage",
+        "//build/make/tools/aconfig/fake_device_config:fake_device_config",
     ]
     _java_aconfig_library(
         name = name,
