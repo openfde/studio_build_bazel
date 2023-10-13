@@ -87,6 +87,30 @@
       },
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38118dbb_5e9adb38",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-13T20:50:57Z",
+      "side": 1,
+      "message": "I expect we\u0027re going to have to be much more specific about device/host if we\u0027re using precise targets. I think this is part of why we\u0027ve used :all in a number of places to avoid this type of maintenance.\n\nIt\u0027d be nice to have a lower frequency post-submit target that has somewhat better coverage. And remind folks to add targets here. Particularly as we\u0027re actively working to convert specific targets, we should make sure we have a pre or post submit way of identifying whether we\u0027ve had a regression.",
+      "parentUuid": "2a6b3329_7678df74",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
