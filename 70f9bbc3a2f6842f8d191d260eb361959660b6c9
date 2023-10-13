@@ -25,6 +25,32 @@
       },
       "revId": "70f9bbc3a2f6842f8d191d260eb361959660b6c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056148446",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786904?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "322f6f0a_0898729a",
+        "filename": "rules/rust/rust_ffi_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-13T21:03:30Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "70f9bbc3a2f6842f8d191d260eb361959660b6c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
