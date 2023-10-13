@@ -258,29 +258,85 @@ def next_path(path: Path) -> Generator[Path, None, None]:
 
 def has_uncommitted_changes() -> bool:
     """
-    effectively a quick 'repo status' that fails fast
+    Effectively a quick 'repo status' that fails fast
     if any project has uncommitted changes
     """
-    for cmd in ["diff", "diff --staged"]:
-        diff = subprocess.run(
-            f"repo forall -c git {cmd} --quiet --exit-code",
-            cwd=get_top_dir(),
-            shell=True,
-            text=True,
-            capture_output=True,
-        )
-        if diff.returncode != 0:
-            logging.error(diff.stderr)
+    logging.info("checking for local changes")
+
+    search: dict[subprocess.Popen, Path] = {}
+    MAX: Final[int] = 20
+
+    def prune(n: int = None) -> bool:
+        """
+        Ensures that at least `n` search subprocesses have completed
+        unless a search has already found an uncommitted change, in 
+        which case it returns True.
+        In n is None, all subprocesses are potientially awaited.
+        """
+        done: list[subprocess.Popen] = []
+        for p, d in search.items():
+            if p.poll() is None:
+                if n is None or len(done) < n:
+                    p.wait()
+                else:
+                    continue
+            if p.returncode != 0:
+                stdout, stderr = p.communicate()
+                logging.error(f"local changes found in {d}:\n{stdout}{stderr}")
+                return True
+            done.append(p)
+        for d in done:
+            del search[d]
+        return False
+
+    def check_diff_async(d: Path) -> bool:
+        """
+        Starts a subprocess to search for uncommitted changes in `d`.
+        Ensures that at most MAX subprocesses are concurrent, otherwise waits.
+        If any previous subprocess have found an uncommitted change, returns True.
+        """
+        if len(search) >= MAX and prune(2):
             return True
-    return False
+        for cmd in ["diff", "diff --staged"]:
+            diff = subprocess.Popen(
+                f"git {cmd} --name-only --exit-code",
+                cwd=d,
+                shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            search[diff] = d
+        return False
+
+    for root, dirs, _ in os.walk(get_top_dir(), topdown=True):
+        if len(dirs) == 0:
+            logging.warning(f"Non-project dir {root}. You may want to delete it.")
+        non_projects = []
+        dirs.sort()
+        for d in dirs:
+            if d.startswith("."):
+                continue
+            d_path = Path(root, d)
+            if d_path.samefile(get_out_dir()):
+                continue
+            if not d_path.joinpath(".git").exists():
+                non_projects.append(d)
+                continue
+            if check_diff_async(d_path):
+                return True
+        dirs[:] = non_projects
+    return prune()
 
 
 def hhmmss(t: datetime.timedelta, decimal_precision: bool = False) -> str:
-    """pretty prints time periods, prefers mm:ss.sss and resorts to hh:mm:ss.sss
+    """
+    Pretty prints time periods, prefers mm:ss.sss and resorts to hh:mm:ss.sss
     only if t >= 1 hour.
     Examples(non_decimal_precision): 02:12, 1:12:13
     Examples(decimal_precision): 02:12.231, 00:00.512, 00:01:11.321, 1:12:13.121
-    See unit test for more examples."""
+    See unit test for more examples.
+    """
     h, f = divmod(t.seconds, 60 * 60)
     m, f = divmod(f, 60)
     s = f + t.microseconds / 1000_000
@@ -291,10 +347,12 @@ def hhmmss(t: datetime.timedelta, decimal_precision: bool = False) -> str:
 
 
 def period_to_seconds(s: str) -> float:
-    """converts a time period into seconds. The input is expected to be in the
+    """
+    Converts a time period into seconds. The input is expected to be in the
     format used by hhmmss().
     Example: 02:04 -> 125
-    See unit test for more examples."""
+    See unit test for more examples.
+    """
     if s == "":
         return 0.0
     acc = 0.0
