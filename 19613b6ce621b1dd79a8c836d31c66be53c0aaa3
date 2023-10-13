@@ -104,6 +104,30 @@
       },
       "revId": "19613b6ce621b1dd79a8c836d31c66be53c0aaa3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8255673b_28ad332b",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 14
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-13T17:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12b7e2f1_a7e8d488",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "19613b6ce621b1dd79a8c836d31c66be53c0aaa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
