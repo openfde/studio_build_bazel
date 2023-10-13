@@ -135,6 +135,30 @@
       },
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b89080_dcedf9c6",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-13T21:00:30Z",
+      "side": 1,
+      "message": "Yes, I was trying to have very specific targets at some point and ended up with a bunch of :all so I didn\u0027t have to deal with target_compatible_with 😄",
+      "parentUuid": "5c709a5a_a2a51e30",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
