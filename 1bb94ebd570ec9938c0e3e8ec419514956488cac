@@ -22,6 +22,30 @@
       },
       "revId": "1bb94ebd570ec9938c0e3e8ec419514956488cac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8888f14_a1e42542",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-10-13T19:34:47Z",
+      "side": 1,
+      "message": "I thought I am going to do it later to properly convert libs in bp2build",
+      "parentUuid": "ebd0017e_83f05321",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 75
+      },
+      "revId": "1bb94ebd570ec9938c0e3e8ec419514956488cac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
