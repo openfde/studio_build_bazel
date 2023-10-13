@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4775fcd2_47b42e0a",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-13T22:33:05Z",
+      "side": 1,
+      "message": "I believe if these are not considered \"static libs\" Soong-side, we should be using their -neverlink versions as well",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 85
+      },
+      "revId": "f69004395ee266272aa8625e5c8bf509dc2feb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
