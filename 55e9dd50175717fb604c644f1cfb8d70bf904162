@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e56377bb_c738b8a9",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-10-13T06:56:07Z",
+      "side": 1,
+      "message": "That\u0027s a question for joeo. I\u0027m not sure we have implemented any generic AOSP support yet, so maybe leave this for now?",
+      "parentUuid": "2736f427_a0f2ab7f",
+      "range": {
+        "startLine": 32,
+        "startChar": 12,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07fd8615_41ba0a96",
         "filename": "bin/overrideflags",
         "patchSetId": 2
@@ -372,6 +396,30 @@
         "startChar": 64,
         "endLine": 59,
         "endChar": 69
+      },
+      "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e3c956_85442343",
+        "filename": "bin/overrideflags",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-10-13T06:56:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e20305cc_c9fb89c5",
+      "range": {
+        "startLine": 59,
+        "startChar": 63,
+        "endLine": 59,
+        "endChar": 64
       },
       "revId": "55e9dd50175717fb604c644f1cfb8d70bf904162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
