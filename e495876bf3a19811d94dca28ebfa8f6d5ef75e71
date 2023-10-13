@@ -22,6 +22,30 @@
       },
       "revId": "e495876bf3a19811d94dca28ebfa8f6d5ef75e71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c646a38_0a3799cd",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-13T15:45:34Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bc466ad5_52ed9a9a",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "e495876bf3a19811d94dca28ebfa8f6d5ef75e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
