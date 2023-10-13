@@ -46,6 +46,30 @@
       },
       "revId": "ee00b55066b0404ba67e0f23471d32041d055a34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf86826_d5488886",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2054360
+      },
+      "writtenOn": "2023-10-13T06:13:04Z",
+      "side": 1,
+      "message": "\u003e Done.\n\n\n```suggestion\n  //packages/modules/adb/...\n  //packages/modules/common/...\n  //packages/modules/NeuralNetworks/...\n  //packages/modules/Wifi/...\n```",
+      "parentUuid": "e7e03746_4b89b36f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "ee00b55066b0404ba67e0f23471d32041d055a34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
