@@ -111,6 +111,30 @@
       },
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c709a5a_a2a51e30",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-13T20:59:11Z",
+      "side": 1,
+      "message": "Ah, so does :all generally work better because we do two build runs -- one with host config, and one with device, and thus we\u0027ll run whatever\u0027s compatible each run?\n\nI\"ll add these missing targets to host_only and we can go from there.",
+      "parentUuid": "38118dbb_5e9adb38",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
