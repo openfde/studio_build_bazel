@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1247e64c_43a9c340",
+        "filename": "rules/aconfig/aconfig_value_sets.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-10-13T17:50:31Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Buildifier: The file has no module docstring.\n\nAnalyzer Description: Check formats of Bazel definitions.\nOwner: kleaf@google.com\n\nThe file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "cb08bae2421473aac036dfdd55bb5f9bc9cd3a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c979c4c8_a7c850e7",
+        "filename": "rules/aconfig/aconfig_value_sets.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-10-13T17:50:31Z",
+      "side": 1,
+      "message": "Please fix this ERROR reported by Buildifier: Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params\n\nAnalyzer Description: Check formats of Bazel definitions.\nOwner: kleaf@google.com\n\nCalls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "cb08bae2421473aac036dfdd55bb5f9bc9cd3a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
