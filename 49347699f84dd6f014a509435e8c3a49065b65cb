@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bb0d73_e070c279",
+        "filename": "rules/aconfig/aconfig_value_sets.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-10-13T23:52:59Z",
+      "side": 1,
+      "message": "The documentation needs to go inside the provider, like:\n\n```\nAconfigValueSetsInfo \u003d provider(\n    \"Provider to provide a list of underlying aconfig_value_set.\",\n    fields \u003d {\n        \"value_sets\": \"A list of aconfig_value_set targets\",\n    },\n)\n```",
+      "revId": "49347699f84dd6f014a509435e8c3a49065b65cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
