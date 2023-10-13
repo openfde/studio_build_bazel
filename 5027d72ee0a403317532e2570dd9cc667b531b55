@@ -63,6 +63,30 @@
       },
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a6b3329_7678df74",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-13T19:29:09Z",
+      "side": 1,
+      "message": "Ah, scratch that. Three of the targets you requested don\u0027t analyze due to being incompatible with --config\u003dandroid (apparently)\n\nI\u0027m going to remove these for now and proceed. Please feel free to follow up.\n\n```\nWARNING: Target //frameworks/base/tools/lint/common:AndroidCommonLint is incompatible and cannot be built, but was explicitly requested.\nWARNING: Target //frameworks/base/tools/processors/immutability:ImmutabilityAnnotationProcessorHost\nWARNING: Target //frameworks/base/tools/processors/view_inspector:libview-inspector-annotation-processor is incompatible and cannot be built, but was explicitly requested.\n```",
+      "parentUuid": "8e4dd11c_a215f88b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
