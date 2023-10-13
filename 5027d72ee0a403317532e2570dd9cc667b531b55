@@ -39,6 +39,30 @@
       },
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4dd11c_a215f88b",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-13T18:10:20Z",
+      "side": 1,
+      "message": "Sure. I assume you meant ImmutabilityAnnotationProcessorHostLibrary instead of ImmutabilityAnnotationProcessorHost?\nAdded and verified. 😊",
+      "parentUuid": "b542b96a_d841eff5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
