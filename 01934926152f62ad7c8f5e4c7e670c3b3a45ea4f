@@ -34,6 +34,24 @@
       "parentUuid": "73d3b98a_38f0cc3a",
       "revId": "01934926152f62ad7c8f5e4c7e670c3b3a45ea4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19d2760_2d46074b",
+        "filename": "toolchains/rust/BUILD.bazel",
+        "patchSetId": 16
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-13T17:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2071bf9_0c328e1f",
+      "revId": "01934926152f62ad7c8f5e4c7e670c3b3a45ea4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
