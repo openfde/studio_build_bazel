@@ -16,6 +16,29 @@
       "message": "I don\u0027t quite follow how we chose to be specific for these packages. But otherwise 🎉",
       "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b542b96a_d841eff5",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-13T15:57:25Z",
+      "side": 1,
+      "message": "Can we leave \n```\n//frameworks/native/opengl/tests/testViewport:TestViewport\n//frameworks/ex/common:android-common\n//frameworks/base/core/res:framework-res\n```\nfor android/java coverage and\n```\n//frameworks/base:framework-javastream-protos\n//frameworks/base/tools/processors/view_inspector:libview-inspector-annotation-processor\n//frameworks/base/services/core:statslog-art-java-gen\n//frameworks/base/tools/lint/common:AndroidCommonLint\n//frameworks/base/tools/processors/immutability:ImmutabilityAnnotation\n//frameworks/base/tools/processors/immutability:ImmutabilityAnnotationProcessorHost//frameworks/base/cmds/idmap2:libidmap2_policies\n//frameworks/native/services/surfaceflinger:libSurfaceFlingerProp\n```\nfor transitive deps of `framework-minus-apex` and `services`? The second list might be redundant to some extent (some of these modules might be deps of other modules in the list), I haven\u0027t checked :/",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "5027d72ee0a403317532e2570dd9cc667b531b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
