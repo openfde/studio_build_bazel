@@ -138,6 +138,7 @@ def java_aconfig_library(
     libs = [
         "//frameworks/libs/modules-utils/java:aconfig-annotations-lib",
         "//tools/platform-compat/java/android/compat/annotation:unsupportedappusage",
+        "//build/make/tools/aconfig/fake_device_config:fake_device_config",
     ]
     _java_aconfig_library(
         name = name,
