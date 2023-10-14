@@ -46,6 +46,30 @@
       },
       "revId": "f69004395ee266272aa8625e5c8bf509dc2feb87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02011f7_654e4ae3",
+        "filename": "rules/java/java_aconfig_library.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1124746
+      },
+      "writtenOn": "2023-10-14T00:05:20Z",
+      "side": 1,
+      "message": "resolved for now",
+      "parentUuid": "b20bfeaa_4927b972",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 85
+      },
+      "revId": "f69004395ee266272aa8625e5c8bf509dc2feb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
