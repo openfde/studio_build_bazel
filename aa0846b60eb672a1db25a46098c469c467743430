@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bcfa279_7dd2de34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-16T16:46:33Z",
+      "side": 1,
+      "message": "Discussed offline, to clean up some of the heuristics we\u0027re using, we can use an aspect to find pairs of compile/runtime jars for neverlink transitive deps, and extend the java rules (using the pattern [here](https://cs.opensource.google/bazel/bazel/+/master:src/test/shell/bazel/bazel_rules_java_test.sh;l\u003d105-133;drc\u003d175a18dc9f58ba40e287336e06a26617a0becd0a)) to determine the exact list of exports vs deps.",
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6e2f353_7336eebf",
         "filename": "rules/java/jarjar.bzl",
         "patchSetId": 26
