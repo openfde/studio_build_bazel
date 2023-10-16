@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff721ab_1518fcf5",
+        "filename": "rules/cc/cc_library_headers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-16T19:43:17Z",
+      "side": 1,
+      "message": "Do we have a use case for having these two attributes in `cc_library_headers`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "48445de438034fa5f7c3b19f7d492b054d53dc8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
