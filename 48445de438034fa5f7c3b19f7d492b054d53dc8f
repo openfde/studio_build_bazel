@@ -22,6 +22,30 @@
       },
       "revId": "48445de438034fa5f7c3b19f7d492b054d53dc8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a771443a_770b8a9b",
+        "filename": "rules/cc/cc_library_headers.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1687194
+      },
+      "writtenOn": "2023-10-16T19:47:19Z",
+      "side": 1,
+      "message": "`min_sdk_version` is checked in apex validation. there are definitely some instances of `sdk_version` that i expect were also done for unbundling valiations.",
+      "parentUuid": "8ff721ab_1518fcf5",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "48445de438034fa5f7c3b19f7d492b054d53dc8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
