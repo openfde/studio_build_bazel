@@ -25,6 +25,32 @@
       },
       "revId": "6fae4beb96e0ab24ae568fe0934e358252a5ea0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056252861",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2768765?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a758e12_cf166a5a",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-16T15:53:56Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"javac_shard_size\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "6fae4beb96e0ab24ae568fe0934e358252a5ea0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
