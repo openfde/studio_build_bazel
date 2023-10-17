@@ -25,6 +25,32 @@
       },
       "revId": "7e58208b846a53435979ab26fe884a1710948a35",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056312908",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2792151?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d7b57cb_e5457078",
+        "filename": "rules/partitions/partition.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T01:30:52Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "7e58208b846a53435979ab26fe884a1710948a35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
