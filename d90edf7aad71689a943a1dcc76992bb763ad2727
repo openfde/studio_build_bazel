@@ -110,6 +110,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2791423?revision\u003d2",
       "fixSuggestions": [],
       "key": {
+        "uuid": "9b8474d3_576cf97a",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T21:21:19Z",
+      "side": 1,
+      "message": "The function \"make_kt_compiler_opt\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "d90edf7aad71689a943a1dcc76992bb763ad2727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056288463",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2791423?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "95df8348_af26525c",
         "filename": "rules/kotlin/kt_jvm_library.bzl",
         "patchSetId": 2
@@ -197,6 +223,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-17T19:30:53Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"deps\", \"resources\", \"resource_strip_prefix\", \"kotlincflags\", \"java_version\", \"sdk_version\", \"javacopts\", \"errorprone_force_enable\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def kt_jvm_library(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "d90edf7aad71689a943a1dcc76992bb763ad2727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056288463",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2791423?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a7d8f2c_c7024777",
+        "filename": "rules/kotlin/kt_jvm_library.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T21:21:19Z",
       "side": 1,
       "message": "Arguments \"name\", \"deps\", \"resources\", \"resource_strip_prefix\", \"kotlincflags\", \"java_version\", \"sdk_version\", \"javacopts\", \"errorprone_force_enable\", \"tags\", \"target_compatible_with\", \"visibility\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def kt_jvm_library(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
       "range": {
