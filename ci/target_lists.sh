@@ -10,6 +10,7 @@ BUILD_TARGETS=(
   //build/...
   //cts/...
   //development/...
+  //external/rust/crates/rustc-demangle:librustc_demangle
   //frameworks/av/media/liberror:libexpectedutils_test
   //frameworks/av/media/module/foundation:libstagefright_foundation
   //frameworks/base:framework-javastream-protos
@@ -30,6 +31,7 @@ BUILD_TARGETS=(
   //prebuilts/clang/host/linux-x86:all
   //prebuilts/build-tools/tests/...
   //prebuilts/runtime/...
+  //prebuilts/rust/linux-x86/...
   //prebuilts/tools/...
   //platform_testing/...
   //system/libbase:libbase
@@ -72,9 +74,13 @@ TEST_TARGETS=(
 )
 
 HOST_ONLY_TEST_TARGETS=(
+<<<<<<< HEAD
   //frameworks/base/tools/lint/common:AndroidCommonLint
   //frameworks/base/tools/processors/immutability:ImmutabilityAnnotationProcessorHostLibrary
   //frameworks/base/tools/processors/view_inspector:libview-inspector-annotation-processor
+=======
+  //build/make/tools/aconfig:aconfig
+>>>>>>> b283a738 (Add rust targets to bp2build CI)
   //tools/trebuchet:AnalyzerKt
   //tools/metalava/metalava:metalava
   # This is explicitly listed to prevent b/294514745
