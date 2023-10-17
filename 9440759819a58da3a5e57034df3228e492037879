@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d708357b_1c71e967",
+        "filename": "rules/rust/rust_ffi_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T16:29:44Z",
+      "side": 1,
+      "message": "Would you a hardcoded name cause name collisions if there are multiple `rust_ffi_static` in the same package?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "9440759819a58da3a5e57034df3228e492037879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
