@@ -136,6 +136,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "59bf47a3_5abfd376",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "e1756acc_080e139a",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 4
@@ -249,6 +275,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-17T22:24:04Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"stem\", \"suffix\", \"features\", \"dynamic_deps\", \"implementation_dynamic_deps\", \"linkopts\", \"target_compatible_with\", \"srcs\", \"srcs_c\", \"srcs_as\", \"copts\", \"cppflags\", \"conlyflags\", \"asflags\", \"hdrs\", \"implementation_deps\", \"deps\", \"whole_archive_deps\", \"implementation_whole_archive_deps\", \"system_dynamic_deps\", \"runtime_deps\", \"export_includes\", \"export_absolute_includes\", \"export_system_includes\", \"local_includes\", \"absolute_includes\", \"rtti\", \"stl\", \"cpp_std\", \"c_std\", \"additional_linker_inputs\", \"additional_compiler_inputs\", \"strip\", \"data\", \"use_version_lib\", \"stubs_symbol_file\", \"inject_bssl_hash\", \"sdk_version\", \"min_sdk_version\", \"abi_checker_enabled\", \"abi_checker_symbol_file\", \"abi_checker_exclude_symbol_versions\", \"abi_checker_exclude_symbol_tags\", \"abi_checker_check_all_apis\", \"abi_checker_diff_flags\", \"native_coverage\", \"tags\", \"fdo_profile\", \"tidy\", \"tidy_checks\", \"tidy_checks_as_errors\", \"tidy_flags\", \"tidy_disabled_srcs\", \"tidy_timeout_srcs\", \"tidy_gen_header_filter\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def cc_library_shared(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 72
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc2f1b24_75eef3c5",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
       "side": 1,
       "message": "Arguments \"name\", \"stem\", \"suffix\", \"features\", \"dynamic_deps\", \"implementation_dynamic_deps\", \"linkopts\", \"target_compatible_with\", \"srcs\", \"srcs_c\", \"srcs_as\", \"copts\", \"cppflags\", \"conlyflags\", \"asflags\", \"hdrs\", \"implementation_deps\", \"deps\", \"whole_archive_deps\", \"implementation_whole_archive_deps\", \"system_dynamic_deps\", \"runtime_deps\", \"export_includes\", \"export_absolute_includes\", \"export_system_includes\", \"local_includes\", \"absolute_includes\", \"rtti\", \"stl\", \"cpp_std\", \"c_std\", \"additional_linker_inputs\", \"additional_compiler_inputs\", \"strip\", \"data\", \"use_version_lib\", \"stubs_symbol_file\", \"inject_bssl_hash\", \"sdk_version\", \"min_sdk_version\", \"abi_checker_enabled\", \"abi_checker_symbol_file\", \"abi_checker_exclude_symbol_versions\", \"abi_checker_exclude_symbol_tags\", \"abi_checker_check_all_apis\", \"abi_checker_diff_flags\", \"native_coverage\", \"tags\", \"fdo_profile\", \"tidy\", \"tidy_checks\", \"tidy_checks_as_errors\", \"tidy_flags\", \"tidy_disabled_srcs\", \"tidy_timeout_srcs\", \"tidy_gen_header_filter\", \"**kwargs\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def cc_library_shared(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
       "range": {
@@ -396,6 +448,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "7e62efbd_b718f38b",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 352,
+        "startChar": 22,
+        "endLine": 356,
+        "endChar": 1
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "43ce5bb6_6d7230e5",
         "filename": "rules/cc/cc_library_shared.bzl",
         "patchSetId": 4
@@ -509,6 +587,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-17T22:24:04Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 365,
+        "startChar": 28,
+        "endLine": 369,
+        "endChar": 1
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ecd81a68_6313583e",
+        "filename": "rules/cc/cc_library_shared.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
       "side": 1,
       "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
       "range": {
@@ -656,6 +760,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "ed54bda5_a83c7c0e",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "0eb9d831_9a484038",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 4
@@ -786,6 +916,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
       "fixSuggestions": [],
       "key": {
+        "uuid": "afaccb18_5c8f3563",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "59e468f2_0dedac15",
         "filename": "rules/cc/cc_library_static.bzl",
         "patchSetId": 4
@@ -899,6 +1055,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-17T22:24:04Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"shared_linking\", \"deps\", \"implementation_deps\", \"dynamic_deps\", \"implementation_dynamic_deps\", \"whole_archive_deps\", \"implementation_whole_archive_deps\", \"system_dynamic_deps\", \"runtime_deps\", \"export_absolute_includes\", \"export_includes\", \"export_system_includes\", \"local_includes\", \"absolute_includes\", \"hdrs\", \"native_bridge_supported\", \"rtti\", \"stl\", \"cpp_std\", \"c_std\", \"copts\", \"srcs\", \"cppflags\", \"srcs_c\", \"conlyflags\", \"srcs_as\", \"asflags\", \"features\", \"linkopts\", \"alwayslink\", \"target_compatible_with\", \"data\", \"sdk_version\", \"min_sdk_version\", \"tags\", \"tidy\", \"tidy_checks\", \"tidy_checks_as_errors\", \"tidy_flags\", \"tidy_disabled_srcs\", \"tidy_timeout_srcs\", \"tidy_gen_header_filter\", \"native_coverage\", \"additional_compiler_inputs\", \"applicable_licenses\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def cc_library_static(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 72
+      },
+      "revId": "d6adb0467de98c45f654963fe49e275af4f70adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056243134",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2786903?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0609cedd_8c5822d2",
+        "filename": "rules/cc/cc_library_static.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-17T22:24:20Z",
       "side": 1,
       "message": "Arguments \"name\", \"shared_linking\", \"deps\", \"implementation_deps\", \"dynamic_deps\", \"implementation_dynamic_deps\", \"whole_archive_deps\", \"implementation_whole_archive_deps\", \"system_dynamic_deps\", \"runtime_deps\", \"export_absolute_includes\", \"export_includes\", \"export_system_includes\", \"local_includes\", \"absolute_includes\", \"hdrs\", \"native_bridge_supported\", \"rtti\", \"stl\", \"cpp_std\", \"c_std\", \"copts\", \"srcs\", \"cppflags\", \"srcs_c\", \"conlyflags\", \"srcs_as\", \"asflags\", \"features\", \"linkopts\", \"alwayslink\", \"target_compatible_with\", \"data\", \"sdk_version\", \"min_sdk_version\", \"tags\", \"tidy\", \"tidy_checks\", \"tidy_checks_as_errors\", \"tidy_flags\", \"tidy_disabled_srcs\", \"tidy_timeout_srcs\", \"tidy_gen_header_filter\", \"native_coverage\", \"additional_compiler_inputs\", \"applicable_licenses\" are not documented.\n\nIf the documentation for the arguments exists but is not recognized by Buildifier\nmake sure it follows the line \"Args:\" which has the same indentation as the opening \"\"\",\nand the argument description starts with \"\u003cargument_name\u003e:\" and indented with at least\none (preferably two) space more than \"Args:\", for example:\n\n    def cc_library_static(name):\n        \"\"\"Function description.\n\n        Args:\n          name: argument description, can be\n            multiline with additional indentation.\n        \"\"\" http://go/buildifier-warnings#function-docstring-args",
       "range": {
