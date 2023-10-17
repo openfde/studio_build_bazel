@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b888a8_ab32b396",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-17T20:50:59Z",
+      "side": 1,
+      "message": "nit: shell linter probably recommends quotes?\n```suggestion\n   \"$TOP/build/soong/soong_ui.bash\" --finalize-bazel-metrics \"$bazel_exit_code_string\" --bes-id\u003d\"$BES_UUID\"\n```",
+      "revId": "6203b29e69cbcfb627e142339301efb823422be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f27429_693015e2",
+        "filename": "bin/b",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-17T20:50:59Z",
+      "side": 1,
+      "message": "go/shell-style#command-substitution\n\n```suggestion\nBES_UUID\u003d\"$(uuidgen)\"\n```",
+      "revId": "6203b29e69cbcfb627e142339301efb823422be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
