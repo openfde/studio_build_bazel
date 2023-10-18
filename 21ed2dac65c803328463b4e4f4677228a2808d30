@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb9c775_fa3d39a6",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-18T01:57:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93089bd2_7136ade8",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 9
+      },
+      "revId": "21ed2dac65c803328463b4e4f4677228a2808d30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1f4b49a_f350d957",
