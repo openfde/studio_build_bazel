@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c3ea4a_e8707d10",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-18T13:39:13Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "c8c9dacf_9aeb4757",
+      "revId": "921672915302e08a5771ca246e2045cd50bf67bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc73e74e_e1cc646a",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-18T00:30:09Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "921672915302e08a5771ca246e2045cd50bf67bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f82ff6_3956430d",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-18T13:39:13Z",
+      "side": 1,
+      "message": "I changed this to `//prebuilts/rust/linux-x86/...` which is the best that we can do because the subpackages are the versions which get changed in each rust toolchain release.\n\nThere are only two versions in `prebuilts/rust/linux-x86` at the moment.",
+      "parentUuid": "bc73e74e_e1cc646a",
       "revId": "921672915302e08a5771ca246e2045cd50bf67bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
