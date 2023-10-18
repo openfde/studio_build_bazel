@@ -152,6 +152,10 @@ _TRADEFED_TEST_ATTRIBUTES = {
         default = "/data/local/tmp",
         doc = "Directory to install tests onto the device for generated config",
     ),
+    "require_root": attr.bool(
+        default = False,
+        doc = "Add RootTargetPreparer to auto generated test config. This guarantees the test to run with root permission.",
+    ),
     "test_filter_generator": attr.label(
         allow_single_file = True,
         doc = "test filter to specify test class and method to run",
@@ -264,10 +268,18 @@ def _get_or_generate_test_config(ctx, module_name, tf_test_dir, test_entry_point
 
         return test_config, dynamic_config
 
+    extra_configs = []
+    extra_configs.extend(ctx.attr.template_configs)
+    extra_configs.extend([
+        '<target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer">',
+        '    <option name="force-root" value="%s"/>' % str(ctx.attr.require_root).lower(),
+        "</target_preparer>",
+    ])
+
     # Non-android tests.
     expand_template_substitutions = {
         "{MODULE}": module_name,
-        "{EXTRA_CONFIGS}": "\n    ".join(ctx.attr.template_configs),
+        "{EXTRA_CONFIGS}": "\n    ".join(extra_configs),
         "{TEST_INSTALL_BASE}": ctx.attr.template_install_base,
     }
     if test_language == LANGUAGE_SHELL:
@@ -582,6 +594,7 @@ def tradefed_test_suite(
         device_driven_test_config = None,
         host_driven_device_test_config = None,
         test_filter_generator = None,
+        require_root = False,
         runs_on = [],
         data_bins = []):
     """The tradefed_test_suite macro groups all three test types under a single test_suite.o
@@ -707,6 +720,7 @@ def tradefed_test_suite(
             tradefed_device_driven_test(
                 name = tradefed_device_test_name,
                 template_test_config = None if test_config else template_test_config or device_driven_test_config,
+                require_root = require_root,
                 tags = device_test_tags,
                 **common_tradefed_attrs
             )
@@ -714,6 +728,7 @@ def tradefed_test_suite(
             tradefed_host_driven_device_test(
                 name = tradefed_device_test_name,
                 template_test_config = None if test_config else template_test_config or host_driven_device_test_config,
+                require_root = require_root,
                 tags = device_test_tags,
                 **common_tradefed_attrs
             )
