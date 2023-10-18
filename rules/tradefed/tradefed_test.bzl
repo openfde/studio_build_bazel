@@ -17,6 +17,7 @@ load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
 load("//build/bazel/rules/cc:cc_binary.bzl", "cc_binary")
 load("//build/bazel/rules/cc:cc_library_shared.bzl", "cc_library_shared")
 load("//build/bazel/rules/cc:cc_library_static.bzl", "cc_library_static")
+load("//build/bazel/rules/cc:cc_test.bzl", "cc_test")
 load(
     "//build/bazel/rules/test_common:paths.bzl",
     "get_output_and_package_dir_based_path",
@@ -374,6 +375,91 @@ def tradefed_cc_test_suffix_has_suffixless_compat_symlink():
 
     return test_name
 
+def _tradefed_test_config_content_test(ctx):
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+    print(dir(actions[0]), actions[0].substitutions, actions[0].outputs)
+    target = analysistest.target_under_test(env)
+    test_module_name = target.label.name.split("__")[0]
+    test_config_action = [
+        a for a in actions if test_module_name + ".config" in
+        [f.basename for f in a.outputs.to_list()]
+    ]
+    asserts.true(
+        env,
+        len(test_config_action) == 1,
+        "Expected only 1 action that generates the tradefed test config, but got %d" % len(test_config_action)
+    )
+
+    actual = test_config_action[0].substitutions
+    for k, v in ctx.attr.expected_substitutions.items():
+        print(v in actual[k])
+
+    return analysistest.end(env)
+
+tradefed_test_config_content_test = analysistest.make(
+    _tradefed_test_config_content_test,
+    attrs = {
+        "expected_substitutions": attr.string_dict(),
+    },
+)
+
+def tradefed_cc_test_require_root():
+    name = "tradefed_cc_test_require_root"
+    test_name = name + "_test"
+
+    cc_test(
+        name = name,
+        tags = ["manual"],
+        srcs = ["test.cc"],
+        require_root = True,
+        runs_on = ["device"],
+    )
+
+    tradefed_test_config_content_test(
+        name = test_name,
+        target_under_test = name + "__tf_device_test",
+        expected_substitutions = {
+            "{EXTRA_CONFIGS}": "\n".join(
+                [
+                    '<target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer">',
+                    '    <option name="force-root" value="true"/>',
+                    "</target_preparer>"
+                ]
+            )
+        },
+    )
+
+    return test_name
+
+def tradefed_cc_test_require_root_disabled():
+    name = "tradefed_cc_test_require_root_disabled"
+    test_name = name + "_test"
+
+    cc_test(
+        name = name,
+        tags = ["manual"],
+        srcs = ["test.cc"],
+        require_root = False,
+        runs_on = ["device"],
+    )
+
+    tradefed_test_config_content_test(
+        name = test_name,
+        target_under_test = name + "__tf_device_test",
+        expected_substitutions = {
+            "{EXTRA_CONFIGS}": "\n".join(
+                [
+                    '<target_preparer class="com.android.tradefed.targetprep.RootTargetPreparer">',
+                    '    <option name="force-root" value="false"/>',
+                    "</target_preparer>"
+                ]
+            )
+        },
+    )
+
+    return test_name
+
 def tradefed_test_suite(name):
     native.test_suite(
         name = name,
@@ -384,5 +470,7 @@ def tradefed_test_suite(name):
             tradefed_cc_copy_runfiles(),
             tradefed_cc_copy_runfiles_with_suffix(),
             tradefed_cc_test_suffix_has_suffixless_compat_symlink(),
+            tradefed_cc_test_require_root(),
+            tradefed_cc_test_require_root_disabled(),
         ],
     )

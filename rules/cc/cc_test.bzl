@@ -32,7 +32,10 @@ _gtest_copts = select({
     "//conditions:default": ["-DGTEST_OS_LINUX_ANDROID"],
 }) + select({
     "//build/bazel_common_rules/platforms/os:android": [],
-    "//conditions:default": ["-O0", "-g"],  # here, default == host platform
+    "//conditions:default": [
+        "-O0",
+        "-g",
+    ],  # here, default == host platform
 }) + [
     "-DGTEST_HAS_STD_STRING",
     "-Wno-unused-result",  # TODO(b/244433518): Figure out why this is necessary in the bazel compile action.
@@ -57,11 +60,39 @@ def cc_test(
         template_test_config = None,
         template_configs = [],
         template_install_base = None,
+        require_root = False,
         runs_on = [],
         suffix = "",
         visibility = None,
         target_compatible_with = None,
         **kwargs):
+    """cc_test macro for building and running native device or deviceless tests with Bazel.
+
+    Args:
+      name: the name of this target.
+      srcs: the list of source files that are processed to create the target.
+      copts: copts
+      deps: dependencies
+      dynamic_deps: dynamic library dependencies
+      gtest: whether this is a GTest test
+      tags: Tags for the test binary target and test suite target.
+      tidy: clang_tidy
+      tidy_checks: clang_tidy checks
+      tidy_checks_as_errors: clang_tidy checks as errors
+      tidy_flags: clang_tidy flags
+      tidy_disabled_srcs: clang_tidy excluded srcs
+      tidy_timeout_srcs: clang_tidy timeout
+      test_config: explicitly use this tradefed config xml (no templating will be done).
+      dynamic_config: tradefed dynamic configuration file. deprecated, only available for old tests.
+      template_test_config: explicitly use this tradefed config template xml instead of the rule's defaults.
+      template_configs: extra lines to add to the tradefed config xml.
+      template_install_base: sets where the test will be installed on device.
+      require_root: sets RootTargetPreparer in the tradefed test config.
+      runs_on: the execution mode of this test, whether it runs on the host, or if it requires a device.
+      suffix: suffix to append to the test executable, e.g. "32" or "64"
+      visibility: bazel visibility declarations for this target.
+    """
+
     # NOTE: Keep this in sync with cc/test.go#linkerDeps
     if gtest:
         # TODO(b/244433197): handle ctx.useSdk() && ctx.Device() case to link against the ndk variants of the gtest libs.
@@ -72,6 +103,8 @@ def cc_test(
         name = test_filter_generator_name,
         srcs = srcs,
         module_name = name,
+        tags = ["manual"],
+        visibility = ["//visibility:private"],
     )
 
     # A cc_test is essentially the same as a cc_binary. Let's reuse the
@@ -99,19 +132,20 @@ def cc_test(
 
     tradefed_test_suite(
         name = name,
-        test_dep = test_dep_name,
-        test_config = test_config,
-        template_test_config = template_test_config,
+        device_driven_test_config = "//build/make/core:native_test_config_template.xml",
+        deviceless_test_config = "//build/make/core:native_host_test_config_template.xml",
         dynamic_config = dynamic_config,
+        host_driven_device_test_config = "//build/make/core:native_host_test_config_template.xml",
+        require_root = require_root,
+        runs_on = runs_on,
+        suffix = suffix,
+        tags = tags,
         template_configs = template_configs,
         template_install_base = template_install_base,
-        deviceless_test_config = "//build/make/core:native_host_test_config_template.xml",
-        device_driven_test_config = "//build/make/core:native_test_config_template.xml",
-        host_driven_device_test_config = "//build/make/core:native_host_test_config_template.xml",
-        runs_on = runs_on,
+        template_test_config = template_test_config,
+        test_config = test_config,
+        test_dep = test_dep_name,
         test_filter_generator = test_filter_generator_name,
-        tags = tags,
-        suffix = suffix,
-        visibility = visibility,
         test_language = LANGUAGE_CC,
+        visibility = visibility,
     )
