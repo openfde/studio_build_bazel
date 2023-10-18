@@ -1,0 +1,41 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056470594",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795213?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "fe2f9454_55bc57b5",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/tradefed.bzl",
+              "range": {
+                "startLine": 857,
+                "startChar": 0,
+                "endLine": 859,
+                "endChar": 0
+              },
+              "replacement": "           ctx.attr._exec_mode[BuildSettingInfo].value \u003d\u003d \"remote\" and \\\n           \"no-remote\" not in ctx.attr.tags\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d833a24f_80ccfaca",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T10:56:13Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/tradefed.bzl` to format the file, or apply the suggested fix.",
+      "revId": "eaa6006ceedb61f3d764c32268d6b2c464af3cf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
