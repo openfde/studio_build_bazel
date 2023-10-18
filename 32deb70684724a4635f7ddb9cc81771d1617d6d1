@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056479719",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "41a4a0e3_f3bf7a45",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:31:05Z",
+      "side": 1,
+      "message": "The function \"cc_test\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "32deb70684724a4635f7ddb9cc81771d1617d6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056479719",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fbfebfe8_fd274f65",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:31:05Z",
+      "side": 1,
+      "message": "Argument \"require_root\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 7
+      },
+      "revId": "32deb70684724a4635f7ddb9cc81771d1617d6d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
