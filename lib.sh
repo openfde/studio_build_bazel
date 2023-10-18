@@ -78,7 +78,7 @@ function formulate_b_args {
    # Make sure metrics are set if not explicitly disabled
    # The first array element is the command, the second is the set of default flags
    if [[ $bes_disabled == 0 ]]; then
-       bazel_args_with_config[$metrics_index]+=" --config=metrics_data"
+       bazel_args_with_config[$metrics_index]+=" --config=metrics_data --bes_keywords=android-b-builds"
    fi
    echo ${bazel_args_with_config[@]}
 }
