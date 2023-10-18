@@ -22,6 +22,30 @@
       },
       "revId": "9440759819a58da3a5e57034df3228e492037879",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130a93d8_7dffb8fa",
+        "filename": "rules/rust/rust_ffi_static.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1938760
+      },
+      "writtenOn": "2023-10-18T00:09:15Z",
+      "side": 1,
+      "message": "Ah that was a typo. I fixed it.",
+      "parentUuid": "d708357b_1c71e967",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "9440759819a58da3a5e57034df3228e492037879",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
