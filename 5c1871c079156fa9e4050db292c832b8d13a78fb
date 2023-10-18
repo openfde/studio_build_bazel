@@ -58,6 +58,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "847b334e_0e68aa1d",
+        "filename": "rules/java/java_single_dexed_jar.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
+      "side": 1,
+      "message": "Variable \"unused_input_count\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 41,
+        "startChar": 51,
+        "endLine": 41,
+        "endChar": 69
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8cfae3ae_b5eb3cb1",
+        "filename": "rules/java/java_single_dexed_jar.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
+      "side": 1,
+      "message": "Variable \"unused_os\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "f76fd2ce_bbbb5dba",
         "filename": "rules/java/java_single_dexed_jar_test.bzl",
         "patchSetId": 3
@@ -67,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-18T14:23:38Z",
+      "side": 1,
+      "message": "Loaded symbol \"test_suite\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _test_suite \u003d \"test_suite\", ...)\n    test_suite \u003d _test_suite\n http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 18,
+        "startChar": 64,
+        "endLine": 18,
+        "endChar": 74
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7aa911ee_98a553d5",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
       "side": 1,
       "message": "Loaded symbol \"test_suite\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _test_suite \u003d \"test_suite\", ...)\n    test_suite \u003d _test_suite\n http://go/buildifier-warnings#load",
       "range": {
@@ -110,6 +188,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "b860b9c6_9af91928",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "b6f1edf9_c454212e",
         "filename": "rules/java/java_single_dexed_jar_test.bzl",
         "patchSetId": 3
@@ -136,6 +240,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "44d5fddb_a16b0334",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "58024af9_bf1c5e84",
         "filename": "rules/java/java_single_dexed_jar_test.bzl",
         "patchSetId": 3
@@ -145,6 +275,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-18T14:23:38Z",
+      "side": 1,
+      "message": "Variable \"expected_deploy_jar_file\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 32
+      },
+      "revId": "5c1871c079156fa9e4050db292c832b8d13a78fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056482655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2773346?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cb1baa6c_4e164833",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T14:23:46Z",
       "side": 1,
       "message": "Variable \"expected_deploy_jar_file\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
       "range": {
