@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056478666",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dce9849a_a28264e0",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:05:53Z",
+      "side": 1,
+      "message": "Variable \"require_root\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 20
+      },
+      "revId": "8d066bde8cb4d331c86e3e5e821b4167d222d25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056478666",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "59a655ca_176c137c",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:05:53Z",
+      "side": 1,
+      "message": "The function \"cc_test\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 17
+      },
+      "revId": "8d066bde8cb4d331c86e3e5e821b4167d222d25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056478666",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "784f2cbd_849ea7f1",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/tradefed.bzl",
+              "range": {
+                "startLine": 276,
+                "startChar": 0,
+                "endLine": 277,
+                "endChar": 0
+              },
+              "replacement": "        \"\u003c/target_preparer\u003e\",\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7f1a518d_d27345c2",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:05:53Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/tradefed.bzl` to format the file, or apply the suggested fix.",
+      "revId": "8d066bde8cb4d331c86e3e5e821b4167d222d25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056478666",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7172ed5b_5cdb781e",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T13:05:53Z",
+      "side": 1,
+      "message": "Argument \"require_root\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 7
+      },
+      "revId": "8d066bde8cb4d331c86e3e5e821b4167d222d25a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
