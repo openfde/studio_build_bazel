@@ -312,7 +312,7 @@ def _get_test_target(ctx):
 # Generate and run tradefed bash script entry point and associated runfiles.
 def _tradefed_test_impl(ctx, tradefed_options = []):
     device_script = ""
-    if _isRemoteDeviceTest(ctx):
+    if _is_remote_device_test(ctx):
         device_script = _abspath(ctx.attr._run_with[DeviceEnvironment].runner.to_list()[0].short_path)
 
     tf_test_dir = paths.join(ctx.label.name, "testcases")
@@ -446,7 +446,7 @@ def _tradefed_test_impl(ctx, tradefed_options = []):
     runfiles = runfiles.merge(test_target.default_runfiles)
 
     # Append remote device runfiles if using remote execution.
-    if _isRemoteDeviceTest(ctx):
+    if _is_remote_device_test(ctx):
         runfiles = runfiles.merge(ctx.runfiles().merge(ctx.attr._run_with[DeviceEnvironment].data))
 
     # Generate script to run tradefed.
@@ -842,5 +842,7 @@ def _abspath(relative):
 def _classpath(jars):
     return ":".join([_abspath(f.short_path) for f in depset(jars).to_list()])
 
-def _isRemoteDeviceTest(ctx):
-    return hasattr(ctx.attr, "_exec_mode") and ctx.attr._exec_mode[BuildSettingInfo].value == "remote"
+def _is_remote_device_test(ctx):
+    return hasattr(ctx.attr, "_exec_mode") and \
+        ctx.attr._exec_mode[BuildSettingInfo].value == "remote" and \
+        "no-remote" not in ctx.attr.tags
