@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795380?revision\u003d3",
       "fixSuggestions": [],
       "key": {
+        "uuid": "093a0830_dd57728e",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T20:22:43Z",
+      "side": 1,
+      "message": "Variable \"ctx\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "ede4d82c1710600f5dae5a6a1aeb04498768e73c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056519891",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795380?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "5717a09e_0bc1d400",
         "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
         "patchSetId": 3
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-18T20:22:17Z",
+      "side": 1,
+      "message": "Argument \"ctx\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "ede4d82c1710600f5dae5a6a1aeb04498768e73c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056519891",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795380?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0d6caba_673ae626",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-18T20:22:43Z",
       "side": 1,
       "message": "Argument \"ctx\" is not documented. http://go/buildifier-warnings#function-docstring-args",
       "range": {
