@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c9dacf_9aeb4757",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-18T00:30:09Z",
+      "side": 1,
+      "message": "Could you please add a small number of specific targets we care to test instead of wildcards?",
+      "revId": "921672915302e08a5771ca246e2045cd50bf67bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc73e74e_e1cc646a",
+        "filename": "ci/target_lists.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1605027
+      },
+      "writtenOn": "2023-10-18T00:30:09Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "921672915302e08a5771ca246e2045cd50bf67bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
