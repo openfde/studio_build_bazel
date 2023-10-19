@@ -58,6 +58,7 @@ def android_binary(
         name,
         certificate = None,
         certificate_name = None,
+        compile_multilib = None,
         sdk_version = None,
         errorprone_force_enable = None,
         javacopts = [],
@@ -118,6 +119,7 @@ def android_binary(
 
     android_binary_sdk_transition(
         name = name,
+        compile_multilib = compile_multilib,
         sdk_version = sdk_version,
         java_version = java_version,
         exports = bin_name,

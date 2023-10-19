@@ -33,6 +33,7 @@ _string_list_variables = [
     "cfi_exclude_paths",
     "cfi_include_paths",
     "device_abi",
+    "device_secondary_abi",
     "manifest_package_name_overrides",
     "memtag_heap_async_include_paths",
     "memtag_heap_exclude_paths",
