@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "21e36d0d_7d5b50c3",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "de28fb5b_3405681b",
         "filename": "rules/android/android_binary.bzl",
         "patchSetId": 1
@@ -58,6 +84,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "24779f75_5a209e4a",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "The docstring for the function \"_android_binary_helper\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "11c4d923_c660b978",
         "filename": "rules/android/android_binary.bzl",
         "patchSetId": 1
@@ -67,6 +119,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "Prefer \"Args:\" to \"Arguments:\" when documenting function arguments. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8c9a3d3a_e989faca",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "Prefer \"Args:\" to \"Arguments:\" when documenting function arguments. http://go/buildifier-warnings#function-docstring-args",
       "range": {
@@ -136,6 +214,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "0bffd345_1b8d167f",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"compile_multilib\", \"sdk_version\", \"javacopts\", \"java_version\", \"optimize\", \"tags\", \"target_compatible_with\", \"testonly\", \"visibility\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e1caebd_9101183c",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "The docstring for the function \"android_binary\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "d9f69471_2ad0c55a",
         "filename": "rules/android/android_binary.bzl",
         "patchSetId": 1
@@ -145,6 +275,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "Avoid using the legacy provider syntax. http://go/buildifier-warnings#rule-impl-return",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a9a67b6_00f2e94c",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "Avoid using the legacy provider syntax. http://go/buildifier-warnings#rule-impl-return",
       "range": {
@@ -214,6 +370,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "5f1ccdc9_259b9b1b",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Loaded symbol \"platforms\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _platforms \u003d \"platforms\", ...)\n    platforms \u003d _platforms\n http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 32,
+        "startChar": 52,
+        "endLine": 32,
+        "endChar": 61
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3adb897_7a40def3",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 63
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "72793a39_21861c5c",
         "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
         "patchSetId": 1
@@ -223,6 +431,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "Variable \"lib_dir_name\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1361a0f_04097fa8",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "Variable \"lib_dir_name\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
       "range": {
@@ -285,6 +519,53 @@
       "robotId": "ayeaye",
       "robotRunId": "AR00000000000056607428",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "da169574_65604904",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\n"
+            },
+            {
+              "path": "rules/android/android_binary_aosp_internal/rule.bzl",
+              "range": {
+                "startLine": 115,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 0
+              },
+              "replacement": "        compile_multilib \u003d attr.string(values \u003d [\"both\", \"64\", \"32\", \"\"], default \u003d \"\"),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e4ccea08_9881daa1",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/android/android_binary_aosp_internal/rule.bzl` to format the file, or apply the suggested fix.",
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
         "uuid": "04f0ba81_61526ffe",
@@ -296,6 +577,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "Loaded symbol \"sets\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _sets \u003d \"sets\", ...)\n    sets \u003d _sets\n http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a7ec13d_b4ffa638",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "Loaded symbol \"sets\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., _sets \u003d \"sets\", ...)\n    sets \u003d _sets\n http://go/buildifier-warnings#load",
       "range": {
@@ -339,6 +646,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "fc55be9d_c754b309",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "4b47766b_10d73e9b",
         "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
         "patchSetId": 1
@@ -348,6 +681,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "Loaded symbol \"_make_deps\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., __make_deps \u003d \"make_deps\", ...)\n    _make_deps \u003d __make_deps\n http://go/buildifier-warnings#load",
+      "range": {
+        "startLine": 20,
+        "startChar": 195,
+        "endLine": 20,
+        "endChar": 205
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1d11b9f5_73703b38",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "Loaded symbol \"_make_deps\" is unused. Please remove it.\nTo disable the warning, add \u0027@unused\u0027 in a comment.\nIf you want to re-export a symbol, use the following pattern:\n\n    load(..., __make_deps \u003d \"make_deps\", ...)\n    _make_deps \u003d __make_deps\n http://go/buildifier-warnings#load",
       "range": {
@@ -391,6 +750,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "fd3f2609_50d72cca",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Variable \"settings\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 40,
+        "startChar": 38,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "8ada03dc_e3903041",
         "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
         "patchSetId": 1
@@ -417,6 +802,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "0d7ddee0_d3fc9812",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
+      "side": 1,
+      "message": "Variable \"k\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "64410912_71a173d3",
         "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
         "patchSetId": 1
@@ -426,6 +837,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T16:19:06Z",
+      "side": 1,
+      "message": "\"print()\" is a debug function and shouldn\u0027t be submitted. http://go/buildifier-warnings#print",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "fa5760de153172012fccf74fb091cc81b3849dd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056607428",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797136?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "628f807f_249e1a98",
+        "filename": "rules/android/android_binary_aosp_internal/rule.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T16:19:14Z",
       "side": 1,
       "message": "\"print()\" is a debug function and shouldn\u0027t be submitted. http://go/buildifier-warnings#print",
       "range": {
