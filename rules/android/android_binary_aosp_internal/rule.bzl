@@ -14,9 +14,9 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("@rules_android//rules/android_binary_internal:rule.bzl", "make_rule", "sanitize_attrs")
 load("@rules_android//rules:attrs.bzl", _attrs = "attrs")
 load("@rules_android//rules/android_binary_internal:attrs.bzl", _BASE_ATTRS = "ATTRS", _DEPS_ALLOW_RULES = "DEPS_ALLOW_RULES", _DEPS_ASPECTS = "DEPS_ASPECTS", _DEPS_PROVIDERS = "DEPS_PROVIDERS", _make_deps = "make_deps")
+load("@rules_android//rules/android_binary_internal:rule.bzl", "make_rule", "sanitize_attrs")
 load(":impl.bzl", "collect_cc_stubs_aspect", _impl = "impl")
 
 def _make_aspects_for_deps(default_deps_aspects = [], additional_aspects = []):
@@ -45,6 +45,10 @@ _ATTRS = _attrs.add(
         _product_config_device_abi = attr.label(
             default = Label("//build/bazel/product_config:device_abi"),
             doc = "Implicit attr used to extract target device ABI information (for apk lib naming).",
+        ),
+        _product_config_device_secondary_abi = attr.label(
+            default = Label("//build/bazel/product_config:device_secondary_abi"),
+            doc = "Implicit attr used to extract target device secondary ABI information (for apk lib naming).",
         ),
         _platform_sdk_final = attr.label(
             default = "//build/bazel/product_config:platform_sdk_final",

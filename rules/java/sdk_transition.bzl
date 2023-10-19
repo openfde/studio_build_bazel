@@ -30,8 +30,47 @@ def _validate_attrs(attr):
     if not hasattr(attr, "sdk_version") and not hasattr(attr, "_sdk_version"):
         fail("must have one of _sdk_version or sdk_version attr.")
 
+_known_64_abis = [
+    "arm64-v8a",
+    "x86_64",
+]
+
+# Returns android_platforms unchanged if compile_multilib is not set
+# If compile_multilib is set, it returns a comma separated list of platforms that jni deps should be built in
+def _get_android_platforms(settings, attr):
+    compile_multilib = attr.compile_multilib if hasattr(attr, "compile_multilib") else ""
+    if not compile_multilib:
+        # Return the old value unchanged
+        return settings["//command_line_option:android_platforms"]
+
+    primary_abi = str(settings["//build/bazel/product_config:device_abi"][0])
+    primary_platform = str(settings["//command_line_option:platforms"][0])
+    secondary_platform = primary_platform + "_secondary"
+
+    if compile_multilib == "both":
+        return primary_platform + "," + secondary_platform
+    elif compile_multilib == "64":
+        if primary_abi in _known_64_abis:
+            # Requested 64 on 64-bit devices. Return the primary.
+            return primary_platform
+        else:
+            # Requested 64 on 32-bit devices.
+            # Soong silently ignores this (The requested 64-bit variant will be missing in the .apk)
+            # Make this an error in Bazel
+            fail("Requested compile_multilib: 64 on 32-bit device")
+    elif compile_multilib == "32":
+        # Requested 64 on 64-bit device
+        if primary_abi in _known_64_abis:
+            return secondary_platform
+
+            # Requested 32 on 32-bit device
+            return primary_platform
+
+    return primary_platform
+
 def _sdk_transition_impl(settings, attr):
     _validate_attrs(attr)
+    android_platforms = _get_android_platforms(settings, attr)
     sdk_version_attr = (
         attr.sdk_version if hasattr(attr, "sdk_version") else attr._sdk_version
     )
@@ -44,6 +83,7 @@ def _sdk_transition_impl(settings, attr):
     # definition of the //build/bazel/rules/java:host_version build setting.
     if all([host_platform == platform for platform in settings["//command_line_option:platforms"]]):
         return {
+            "//command_line_option:android_platforms": android_platforms,
             "//build/bazel/rules/java:version": default_java_version,
             "//build/bazel/rules/java:host_version": str(
                 java_versions.get_version(java_version),
@@ -59,6 +99,7 @@ def _sdk_transition_impl(settings, attr):
     ))
 
     ret = {
+        "//command_line_option:android_platforms": android_platforms,
         "//build/bazel/rules/java:host_version": default_java_version,
         "//build/bazel/rules/java:version": final_java_version,
         "//build/bazel/rules/java/sdk:kind": sdk_spec.kind,
@@ -81,10 +122,13 @@ def _sdk_transition_impl(settings, attr):
 sdk_transition = transition(
     implementation = _sdk_transition_impl,
     inputs = [
+        "//command_line_option:android_platforms",
         "//command_line_option:host_platform",
         "//command_line_option:platforms",
+        "//build/bazel/product_config:device_abi",
     ],
     outputs = [
+        "//command_line_option:android_platforms",
         "//build/bazel/rules/java:version",
         "//build/bazel/rules/java:host_version",
         "//build/bazel/rules/java/sdk:kind",
@@ -98,6 +142,10 @@ sdk_transition_attrs = {
     # through it.
     "exports": attr.label(
         cfg = sdk_transition,
+    ),
+    "compile_multilib": attr.string(
+        default = "",
+        values = ["", "both", "32", "64"],  # TODO - b/295362498: Support other values like `first`
     ),
     "java_version": attr.string(),
     "sdk_version": attr.string(),
