@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056589609",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "67f36d0b_ee7f4854",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T11:44:22Z",
+      "side": 1,
+      "message": "syntax error near \"\"\"cc_test macro for building and running native device or deviceless tests with Bazel.",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "17d45db2f88ce934ba9b527567c2e44ca54c3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056589609",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ef3b3959_7cc4d9db",
+        "filename": "rules/tradefed/tradefed.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T11:44:22Z",
+      "side": 1,
+      "message": "Argument \"require_root\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 600,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 7
+      },
+      "revId": "17d45db2f88ce934ba9b527567c2e44ca54c3260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
