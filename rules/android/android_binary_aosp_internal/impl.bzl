@@ -29,6 +29,7 @@ load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo")
 load("//build/bazel/rules/common:api.bzl", "api")
 load("//build/bazel/rules/common:config.bzl", "has_unbundled_build_apps")
 load("//build/bazel/rules/common:sdk_version.bzl", "sdk_version")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 
 CollectedCcStubsInfo = provider(
     "Tracks cc stub libraries to exclude from APK packaging.",
@@ -100,22 +101,26 @@ def _process_native_deps_aosp(ctx, **_unused_ctxs):
     stubs_to_ignore = []
     for dep in ctx.attr.deps:
         if CollectedCcStubsInfo in dep:
-            stubs_to_ignore = dep[CollectedCcStubsInfo].stubs.to_list()
+            stubs_to_ignore.extend(dep[CollectedCcStubsInfo].stubs.to_list())
 
     # get all CcSharedLibraryInfo linker_inputs
-    shared_libs = []
-    for dep in ctx.attr.deps:
-        if CcSharedLibraryInfo in dep:
-            shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
+    arch_to_shared_libs = dict()
+    for arch in ctx.split_attr.deps:
+        shared_libs = arch_to_shared_libs.get(arch) or []
+        for dep in ctx.split_attr.deps[arch]:
+            if CcSharedLibraryInfo in dep:
+                shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
 
-            for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
-                if dyndep.linker_input not in stubs_to_ignore:
-                    shared_libs.append(dyndep.linker_input)
+                for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
+                    if dyndep.linker_input not in stubs_to_ignore:
+                        shared_libs.append(dyndep.linker_input)
 
-    shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
+        arch_to_shared_libs[arch] = shared_libs
 
     libs = dict()
-    libs[lib_dir_name] = depset(shared_lib_files)
+    for arch, shared_libs in arch_to_shared_libs.items():
+        shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
+        libs[arch] = depset(shared_lib_files)
 
     return struct(
         name = "native_libs_ctx",

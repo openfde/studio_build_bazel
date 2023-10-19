@@ -14,6 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
+load("@bazel_skylib//lib:sets.bzl", "sets")
 load("@rules_android//rules/android_binary_internal:rule.bzl", "make_rule", "sanitize_attrs")
 load("@rules_android//rules:attrs.bzl", _attrs = "attrs")
 load("@rules_android//rules/android_binary_internal:attrs.bzl", _BASE_ATTRS = "ATTRS", _DEPS_ALLOW_RULES = "DEPS_ALLOW_RULES", _DEPS_ASPECTS = "DEPS_ASPECTS", _DEPS_PROVIDERS = "DEPS_PROVIDERS", _make_deps = "make_deps")
@@ -36,10 +37,47 @@ def _make_aspects_for_deps(default_deps_aspects = [], additional_aspects = []):
 
 DEPS_ASPECTS = _make_aspects_for_deps(default_deps_aspects = _DEPS_ASPECTS, additional_aspects = [collect_cc_stubs_aspect])
 
+def _get_arches_from_compile_multilib(settings, attr):
+    if attr.compile_multilib == "both":
+        return ["", "_secondary"]
+    # TODO: Support 32, 64
+    return [""]
+
+def _arch_transition_impl(settings, attr):
+    ret = dict()
+    old_platform = str(settings["//command_line_option:platforms"][0])
+    for k, v in settings.items():
+        print(v)
+
+    for arch in _get_arches_from_compile_multilib(settings, attr):
+        # TODO: Get the directory name
+        ret["dir" + arch] = {"//command_line_option:platforms": old_platform + arch}
+
+    return ret
+
+_arch_transition = transition(
+    implementation = _arch_transition_impl,
+    inputs = [
+        "//command_line_option:platforms",
+    ],
+    outputs = [
+        "//command_line_option:platforms",
+    ],
+)
+
+def _aosp_make_deps(allow_rules, providers, aspects):
+    return attr.label_list(
+        allow_files = True,
+        allow_rules = allow_rules,
+        providers = providers,
+        aspects = aspects,
+        cfg = _arch_transition,
+    )
+
 _ATTRS = _attrs.add(
     _attrs.replace(
         _BASE_ATTRS,
-        deps = _make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS),
+        deps = _aosp_make_deps(_DEPS_ALLOW_RULES, _DEPS_PROVIDERS, DEPS_ASPECTS),
     ),
     dict(
         _product_config_device_abi = attr.label(
@@ -71,6 +109,10 @@ _ATTRS = _attrs.add(
             default = False,
             doc = "Whether this app is updatable.",
         ),
+        _allowlist_function_transition = attr.label(
+            default = "@bazel_tools//tools/allowlists/function_transition_allowlist",
+        ),
+        compile_multilib = attr.string(values=["both", "64", "32", "",], default=""),
     ),
 )
 

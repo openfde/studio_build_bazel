@@ -48,6 +48,8 @@ def _android_binary_helper(**attrs):
     attrs.pop("sdk_version")
     if "updatable" in attrs:
         attrs.pop("updatable")
+    if "compile_multilib" in attrs:
+        attrs.pop("compile_multilib")
 
     native.android_binary(
         application_resources = android_binary_aosp_internal_name,
@@ -58,6 +60,7 @@ def android_binary(
         name,
         certificate = None,
         certificate_name = None,
+        compile_multilib = None,
         sdk_version = None,
         errorprone_force_enable = None,
         javacopts = [],
@@ -106,6 +109,7 @@ def android_binary(
     bin_name = name + "_private"
     _android_binary_helper(
         name = bin_name,
+        compile_multilib = compile_multilib,
         debug_signing_keys = debug_signing_keys,
         javacopts = opts,
         target_compatible_with = target_compatible_with,
