@@ -22,6 +22,30 @@
       },
       "revId": "593d7509872963f9c6737fc577ce5191d8084195",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56f1818_fdbf08cc",
+        "filename": "rules/common/api_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-19T01:03:26Z",
+      "side": 1,
+      "message": "[EffectiveVersion](https://cs.android.com/android/_/android/platform/build/soong/+/main:android/api_levels.go;l\u003d138-150;drc\u003d2ec7e1c55c327f72f963df88c5a36e85885b1f67) behaves slightly differently from EffectiveVersionString: it is just an integer representing the integer value of the API level, and as far as I can tell it does not distinguish between different \"future\" levels in Soong, unlike EffectiveVersionString",
+      "parentUuid": "9b0c6684_23f22550",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "593d7509872963f9c6737fc577ce5191d8084195",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
