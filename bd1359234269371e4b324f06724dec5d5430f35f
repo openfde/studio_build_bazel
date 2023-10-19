@@ -25,6 +25,32 @@
       },
       "revId": "bd1359234269371e4b324f06724dec5d5430f35f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056589652",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ff8d94d_bf1ff2db",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T11:45:05Z",
+      "side": 1,
+      "message": "syntax error near \"\"\"cc_test macro for building and running native device or deviceless tests with Bazel.",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "bd1359234269371e4b324f06724dec5d5430f35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
