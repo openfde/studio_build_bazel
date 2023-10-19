@@ -30,6 +30,32 @@
       "robotId": "ayeaye",
       "robotRunId": "AR00000000000056593211",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "abef3712_7a17aa06",
+        "filename": "rules/cc/cc_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "Arguments \"target_compatible_with\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 7
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [
         {
           "fixId": "56e5f40a_3d2325f1",
@@ -97,6 +123,73 @@
       "robotId": "ayeaye",
       "robotRunId": "AR00000000000056593211",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [
+        {
+          "fixId": "d489fde0_b0f49cf2",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "rules/tradefed/tradefed_test.bzl",
+              "range": {
+                "startLine": 384,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "        a\n        for a in actions\n        if test_module_name + \".config\" in\n           [f.basename for f in a.outputs.to_list()]\n"
+            },
+            {
+              "path": "rules/tradefed/tradefed_test.bzl",
+              "range": {
+                "startLine": 390,
+                "startChar": 0,
+                "endLine": 391,
+                "endChar": 0
+              },
+              "replacement": "        \"Expected only 1 action that generates the tradefed test config, but got %d\" % len(test_config_action),\n"
+            },
+            {
+              "path": "rules/tradefed/tradefed_test.bzl",
+              "range": {
+                "startLine": 430,
+                "startChar": 0,
+                "endLine": 432,
+                "endChar": 0
+              },
+              "replacement": "                \"\u003c/target_preparer\u003e\",\n            ],\n"
+            },
+            {
+              "path": "rules/tradefed/tradefed_test.bzl",
+              "range": {
+                "startLine": 456,
+                "startChar": 0,
+                "endLine": 458,
+                "endChar": 0
+              },
+              "replacement": "                \"\u003c/target_preparer\u003e\",\n            ],\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "94e65237_61c3ee94",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier rules/tradefed/tradefed_test.bzl` to format the file, or apply the suggested fix.",
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [],
       "key": {
         "uuid": "45b383e7_773e395c",
@@ -108,6 +201,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T12:59:25Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2a2ddaf0_b3140d09",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
       "side": 1,
       "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
       "range": {
@@ -177,6 +296,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [],
       "key": {
+        "uuid": "24eb9d7f_4510087e",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The macro \"tradefed_cc_outputs\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.cc_test\" on line 62.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_tradefed_cc_outputs\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c1a7c122_29e253c1",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_outputs\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 25
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "84310ce9_e9af0540",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 6
@@ -214,6 +385,58 @@
       "writtenOn": "2023-10-19T12:59:25Z",
       "side": 1,
       "message": "The macro \"tradefed_cc_host_outputs\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.cc_test\" on line 99.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_tradefed_cc_host_outputs\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9ca8cf4a_c7433110",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The macro \"tradefed_cc_host_outputs\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.cc_test\" on line 99.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_tradefed_cc_host_outputs\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9817c94d_2651a81d",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_host_outputs\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
         "startLine": 90,
         "startChar": 0,
@@ -281,6 +504,58 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [],
       "key": {
+        "uuid": "7627994b_5b03cd7c",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_host_outputs_generate_test_config\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "76619448_8eaf44c2",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The macro \"tradefed_cc_host_outputs_generate_test_config\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.cc_test\" on line 136.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_tradefed_cc_host_outputs_generate_test_config\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "1e4c4280_0453f54e",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 6
@@ -290,6 +565,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T12:59:25Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_copy_runfiles\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 31
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f71009c_51c227e4",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
       "side": 1,
       "message": "The function \"tradefed_cc_copy_runfiles\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
@@ -333,6 +634,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [],
       "key": {
+        "uuid": "9d57822d_d6625b77",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_copy_runfiles_with_suffix\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 43
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "1391de16_27a3499e",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 6
@@ -342,6 +669,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T12:59:25Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_test_suffix_has_suffixless_compat_symlink\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 59
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2c8b4d99_20df3a3e",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
       "side": 1,
       "message": "The function \"tradefed_cc_test_suffix_has_suffixless_compat_symlink\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
@@ -385,6 +738,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
       "fixSuggestions": [],
       "key": {
+        "uuid": "3438e594_9a4a90da",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_test_require_root\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 411,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 35
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "268630ce_0bb63ee5",
         "filename": "rules/tradefed/tradefed_test.bzl",
         "patchSetId": 6
@@ -394,6 +773,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-19T12:59:25Z",
+      "side": 1,
+      "message": "The function \"tradefed_cc_test_require_root_disabled\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 44
+      },
+      "revId": "e0ccb34aae091a5b935037dddf1c5e8b88e0e6fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056593211",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2796015?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f40acc0_f2ba74bf",
+        "filename": "rules/tradefed/tradefed_test.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-19T12:59:38Z",
       "side": 1,
       "message": "The function \"tradefed_cc_test_require_root_disabled\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
