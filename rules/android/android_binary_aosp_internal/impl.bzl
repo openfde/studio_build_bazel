@@ -24,6 +24,7 @@ load(
 load("@rules_android//rules:resources.bzl", _resources = "resources")
 load("@rules_android//rules:utils.bzl", "utils")
 load("@rules_android//rules/android_binary_internal:impl.bzl", "finalize", _BASE_PROCESSORS = "PROCESSORS")
+load("//build/bazel/platforms:platform_utils.bzl", "platforms")
 load("//build/bazel/rules/android:manifest_fixer.bzl", "manifest_fixer")
 load("//build/bazel/rules/cc:cc_stub_library.bzl", "CcStubInfo")
 load("//build/bazel/rules/common:api.bzl", "api")
@@ -73,12 +74,6 @@ collect_cc_stubs_aspect = aspect(
     attr_aspects = _ATTR_ASPECTS,
 )
 
-def _get_lib_name_from_ctx(ctx):
-    # Use the device ABI for the arch name when naming subdirectories within the APK's lib/ dir
-    # Note that the value from _product_config_abi[BuildSettingInfo].value is a list of strings
-    # where only the first element matters.
-    return ctx.attr._product_config_device_abi[BuildSettingInfo].value[0]
-
 def _process_native_deps_aosp(ctx, **_unused_ctxs):
     """AOSP-specific native dep processof for android_binary.
 
@@ -93,29 +88,33 @@ def _process_native_deps_aosp(ctx, **_unused_ctxs):
         An AndroidBinaryNativeLibsInfo provider that informs downstream native.android_binary of the native libs.
     """
 
-    # determine where in the APK to put the .so files
-    lib_dir_name = _get_lib_name_from_ctx(ctx)
-
     # determine list of stub cc libraries
     stubs_to_ignore = []
     for dep in ctx.attr.deps:
         if CollectedCcStubsInfo in dep:
-            stubs_to_ignore = dep[CollectedCcStubsInfo].stubs.to_list()
+            stubs_to_ignore.extend(dep[CollectedCcStubsInfo].stubs.to_list())
 
     # get all CcSharedLibraryInfo linker_inputs
-    shared_libs = []
-    for dep in ctx.attr.deps:
-        if CcSharedLibraryInfo in dep:
-            shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
-
-            for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
-                if dyndep.linker_input not in stubs_to_ignore:
-                    shared_libs.append(dyndep.linker_input)
-
-    shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
-
     libs = dict()
-    libs[lib_dir_name] = depset(shared_lib_files)
+    for android_platform_key in ctx.split_attr.deps:
+        abi = _android_platform_key_to_abi(ctx, android_platform_key)
+        if not abi:
+            # Requested 'compile_multlib: both` on 32-bit devices
+            # These devices do not have a secondary abi
+            continue
+        deps = ctx.split_attr.deps[android_platform_key]
+        shared_libs = []
+
+        for dep in deps:
+            if CcSharedLibraryInfo in dep:
+                shared_libs.append(dep[CcSharedLibraryInfo].linker_input)
+
+                for dyndep in dep[CcSharedLibraryInfo].dynamic_deps.to_list():
+                    if dyndep.linker_input not in stubs_to_ignore:
+                        shared_libs.append(dyndep.linker_input)
+
+        shared_lib_files = [lib.libraries[0].dynamic_library for lib in shared_libs]
+        libs[abi] = depset(shared_lib_files)
 
     return struct(
         name = "native_libs_ctx",
@@ -127,6 +126,20 @@ def _process_native_deps_aosp(ctx, **_unused_ctxs):
             ),
         ]),
     )
+
+# Map android_platfom to an abi using naming convention
+def _android_platform_key_to_abi(ctx, android_platform_key):
+    # This would be reached if either
+    # 1. compile_multilib: 32 on 64-bit device
+    # 2. compile_multilib: 64 on 32-bit device
+    if "__internal_" in android_platform_key:
+        return android_platform_key.partition("__internal_")[2]
+
+    # This is the secondary platform reached via compile_multilib: both
+    if "_secondary" in android_platform_key:
+        return platforms.get_target_secondary_arch(ctx.attr._platform_utils)
+
+    return platforms.get_target_arch(ctx.attr._platform_utils)
 
 # Starlark implementation of AndroidApp.MinSdkVersion from build/soong/java/app.go
 def _maybe_override_min_sdk_version(ctx):
