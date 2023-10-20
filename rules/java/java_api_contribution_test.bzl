@@ -13,86 +13,86 @@
 # limitations under the License.
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
-load(":sdk_library.bzl", "JavaSdkLibraryInfo", "java_sdk_library")
+load(":java_api_contribution.bzl", "JavaApiContributionInfo", "java_api_contribution")
 
-def _basic_java_sdk_library_test_impl(ctx):
+def _basic_java_api_contribution_test_impl(ctx):
     env = analysistest.begin(ctx)
-    java_sdk_library_target = analysistest.target_under_test(env)
+    java_api_contribution_target = analysistest.target_under_test(env)
 
     asserts.true(
         env,
-        java_sdk_library_target[JavaSdkLibraryInfo].public.is_source,
+        java_api_contribution_target[JavaApiContributionInfo].public.is_source,
         "Public api surface file should be source, not generated",
     )
 
     asserts.equals(
         env,
         expected = "public.txt",
-        actual = java_sdk_library_target[JavaSdkLibraryInfo].public.basename,
+        actual = java_api_contribution_target[JavaApiContributionInfo].public.basename,
         msg = "Public api surface file not correct",
     )
 
     asserts.true(
         env,
-        java_sdk_library_target[JavaSdkLibraryInfo].system.is_source,
+        java_api_contribution_target[JavaApiContributionInfo].system.is_source,
         "System api surface file should be source, not generated",
     )
 
     asserts.equals(
         env,
         expected = "system.txt",
-        actual = java_sdk_library_target[JavaSdkLibraryInfo].system.basename,
+        actual = java_api_contribution_target[JavaApiContributionInfo].system.basename,
         msg = "System api surface file not correct",
     )
 
     asserts.true(
         env,
-        java_sdk_library_target[JavaSdkLibraryInfo].test.is_source,
+        java_api_contribution_target[JavaApiContributionInfo].test.is_source,
         "Test api surface file should be source, not generated",
     )
 
     asserts.equals(
         env,
         expected = "test.txt",
-        actual = java_sdk_library_target[JavaSdkLibraryInfo].test.basename,
+        actual = java_api_contribution_target[JavaApiContributionInfo].test.basename,
         msg = "Test api surface file not correct",
     )
 
     asserts.true(
         env,
-        java_sdk_library_target[JavaSdkLibraryInfo].module_lib.is_source,
+        java_api_contribution_target[JavaApiContributionInfo].module_lib.is_source,
         "Module_lib api surface file should be source, not generated",
     )
 
     asserts.equals(
         env,
         expected = "module_lib.txt",
-        actual = java_sdk_library_target[JavaSdkLibraryInfo].module_lib.basename,
+        actual = java_api_contribution_target[JavaApiContributionInfo].module_lib.basename,
         msg = "Module_lib api surface file not correct",
     )
 
     asserts.true(
         env,
-        java_sdk_library_target[JavaSdkLibraryInfo].system_server.is_source,
+        java_api_contribution_target[JavaApiContributionInfo].system_server.is_source,
         "System_server api surface file should be source, not generated",
     )
 
     asserts.equals(
         env,
         expected = "system_server.txt",
-        actual = java_sdk_library_target[JavaSdkLibraryInfo].system_server.basename,
+        actual = java_api_contribution_target[JavaApiContributionInfo].system_server.basename,
         msg = "System_server api surface file not correct",
     )
 
     return analysistest.end(env)
 
-basic_java_sdk_library_test = analysistest.make(
-    _basic_java_sdk_library_test_impl,
+basic_java_api_contribution_test = analysistest.make(
+    _basic_java_api_contribution_test_impl,
 )
 
 def test_checked_in_api_surface_files():
     name = "checked_in_api_surface_files_test"
-    java_sdk_library(
+    java_api_contribution(
         name = name + "_target",
         public = "public.txt",
         system = "system.txt",
@@ -100,13 +100,13 @@ def test_checked_in_api_surface_files():
         module_lib = "module_lib.txt",
         system_server = "system_server.txt",
     )
-    basic_java_sdk_library_test(
+    basic_java_api_contribution_test(
         name = name,
         target_under_test = name + "_target",
     )
     return name
 
-def java_sdk_library_test_suite(name):
+def java_api_contribution_test_suite(name):
     native.test_suite(
         name = name,
         tests = [

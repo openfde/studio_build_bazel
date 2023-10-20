@@ -16,10 +16,10 @@ limitations under the License.
 
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "asserts")
+load(":java_api_contribution.bzl", "java_api_contribution")
 load(":merged_txts.bzl", "merged_txts")
-load(":sdk_library.bzl", "java_sdk_library")
 
-SCOPE_TO_JAVA_SDK_LIBRARY_FILE = {
+SCOPE_TO_JAVA_API_CONTRIBUTION_FILE = {
     "public": "sdk_public.txt",
     "system": "sdk_system.txt",
     "module-lib": "sdk_module_lib.txt",
@@ -37,14 +37,14 @@ def _basic_merged_txts_test_impl(ctx):
         "Base file {} of scope {} is not in args list".format(base_file, ctx.attr.scope),
     )
 
-    java_sdk_library_file = paths.join(
+    java_api_contribution_file = paths.join(
         paths.dirname(ctx.build_file_path),
-        SCOPE_TO_JAVA_SDK_LIBRARY_FILE[ctx.attr.scope],
+        SCOPE_TO_JAVA_API_CONTRIBUTION_FILE[ctx.attr.scope],
     )
     asserts.true(
         env,
-        java_sdk_library_file in actions[0].argv,
-        "java_sdk_library file {} of scope {} is not in args list".format(java_sdk_library_file, ctx.attr.scope),
+        java_api_contribution_file in actions[0].argv,
+        "java_api_contribution file {} of scope {} is not in args list".format(java_api_contribution_file, ctx.attr.scope),
     )
 
     return analysistest.end(env)
@@ -69,12 +69,12 @@ def test_generated_current_txt():
         deps = ["dep"],
         tags = ["manual"],
     )
-    java_sdk_library(
+    java_api_contribution(
         name = "dep",
-        public = SCOPE_TO_JAVA_SDK_LIBRARY_FILE["public"],
-        system = SCOPE_TO_JAVA_SDK_LIBRARY_FILE["system"],
-        module_lib = SCOPE_TO_JAVA_SDK_LIBRARY_FILE["module-lib"],
-        system_server = SCOPE_TO_JAVA_SDK_LIBRARY_FILE["system-server"],
+        public = SCOPE_TO_JAVA_API_CONTRIBUTION_FILE["public"],
+        system = SCOPE_TO_JAVA_API_CONTRIBUTION_FILE["system"],
+        module_lib = SCOPE_TO_JAVA_API_CONTRIBUTION_FILE["module-lib"],
+        system_server = SCOPE_TO_JAVA_API_CONTRIBUTION_FILE["system-server"],
     )
     basic_merged_txts_test(
         name = name,
