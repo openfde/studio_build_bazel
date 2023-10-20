@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12fc5b4_f9994d47",
+        "filename": "bin/overrideflags",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-20T19:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18a26f1d_89bdc869",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48dfdcd8_f48b09d8",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-10-20T17:44:04Z",
       "side": 1,
       "message": "Needs to use \"$(gettop)\", and should not be hard coding the machine architecture. See the showcommands function in build/make/envsetup.sh.",
+      "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a030637_4950588e",
+        "filename": "bin/overrideflags",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1944425
+      },
+      "writtenOn": "2023-10-20T19:34:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48dfdcd8_f48b09d8",
       "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
