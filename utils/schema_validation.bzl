@@ -124,7 +124,7 @@ def _validate_impl(obj, schema):
 
     # Because bazel doesn't allow infinite loops/recursion, just make a loop
     # with an arbitrarily large number of iterations.
-    for _ in range(1000):
+    for _ in range(100000):
         if not stack:
             break
         frame = stack[-1]
