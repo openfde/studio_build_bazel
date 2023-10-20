@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44434b81_a79d412b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-10-20T17:44:04Z",
+      "side": 1,
+      "message": "Is there a reason for putting this in build/bazel instead of adding it as a function in envsetup.sh?",
+      "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a26f1d_89bdc869",
+        "filename": "bin/overrideflags",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-10-20T17:44:04Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48dfdcd8_f48b09d8",
+        "filename": "bin/overrideflags",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2023-10-20T17:44:04Z",
+      "side": 1,
+      "message": "Needs to use \"$(gettop)\", and should not be hard coding the machine architecture. See the showcommands function in build/make/envsetup.sh.",
+      "revId": "4263b13bffd7eb120fd14083a88ed21f3b96e851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
