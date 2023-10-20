@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d50dcb_4594c5ea",
+        "filename": "rules/common/sdk_version.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "nit: maybe worth making this a full URL (or at least adding commit hash) in case that file changes",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 73
+      },
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b468292c_76025e7d",
+        "filename": "rules/java/java_single_dexed_jar.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "where do these values come from? should we leave an explanation in case someone is thinking about changing it in the future?",
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b246f5bd_22cae2eb",
+        "filename": "rules/java/java_single_dexed_jar.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "curious, is this (and runtime_classpath below) not guaranteed to be on the struct? I might need to change this assumption in some rules I wrote if so",
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cac849_865ad321",
+        "filename": "rules/java/java_single_dexed_jar.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "curious, why do we need this?",
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063af53d_be87da40",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "will this value change on each dessert release? if so, is that something that we\u0027re okay with dealing with? Seems fine to me. Not sure if we can mitigate this in some way",
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926c1c2a_340365d9",
+        "filename": "rules/java/java_single_dexed_jar_test.bzl",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-20T15:27:07Z",
+      "side": 1,
+      "message": "could we consider using `len(env.ctx.attr._global_aosp_proguard_specs)` here (and adding it as a private attr to the analysis test rule)? Though not sure if it\u0027s DAMP-er to use `2` here or the list",
+      "range": {
+        "startLine": 249,
+        "startChar": 78,
+        "endLine": 249,
+        "endChar": 79
+      },
+      "revId": "61c5ea7113482e29db0df304ac092668bf47a5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
