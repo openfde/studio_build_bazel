@@ -1,0 +1,160 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ee40a14_9e32be8a",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f214cdc_f06015a8",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "The docstring for the function \"_android_binary_helper\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4803d2f_178eaf81",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "Prefer \"Args:\" to \"Arguments:\" when documenting function arguments. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1aa54793_d0ade7a8",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "The docstring for the function \"android_binary\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c892fa59_b75d87b7",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"compile_multilib\", \"sdk_version\", \"javacopts\", \"java_version\", \"optimize\", \"tags\", \"target_compatible_with\", \"testonly\", \"visibility\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056664074",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f664369d_d7e3170e",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T01:11:58Z",
+      "side": 1,
+      "message": "Avoid using the legacy provider syntax. http://go/buildifier-warnings#rule-impl-return",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 5
+      },
+      "revId": "fc289629821b18c921b48c44374660d5015779da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
