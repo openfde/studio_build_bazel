@@ -22,6 +22,7 @@ load(":bootclasspath.bzl", "bootclasspath")
 load(":bootclasspath_test.bzl", "bootclasspath_test_suite")
 load(":host_for_device_test.bzl", "host_for_device_test_suite")
 load(":java_aconfig_library_test.bzl", "java_aconfig_library_rt_test_suite", "java_aconfig_library_test_suite")
+load(":java_api_contribution_test.bzl", "java_api_contribution_test_suite")
 load(":java_resources_test.bzl", "java_resources_test_suite")
 load(":java_sysprop_library_test.bzl", "java_sysprop_library_test_suite")
 load(":java_system_modules_test.bzl", "java_system_modules_test_suite")
@@ -29,7 +30,6 @@ load(":java_xsd_config_library_test.bzl", "java_xsd_config_library_test_suite")
 load(":library_test.bzl", "java_library_test_suite")
 load(":merged_txts_test.bzl", "merged_txts_test_suite")
 load(":platform_compat_config_test.bzl", "platform_compat_config_test_suite")
-load(":sdk_library_test.bzl", "java_sdk_library_test_suite")
 load(":sdk_transition_test.bzl", "sdk_transition_test_suite")
 load(":versions.bzl", "java_versions")
 load(":versions_test.bzl", "versions_test_suite")
@@ -38,7 +38,7 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
-java_sdk_library_test_suite(name = "java_sdk_library_tests")
+java_api_contribution_test_suite(name = "java_api_contribution_tests")
 
 merged_txts_test_suite(name = "merged_txts_tests")
 

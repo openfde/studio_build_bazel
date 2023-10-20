@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-load("//build/bazel/rules/java:sdk_library.bzl", "JavaSdkLibraryInfo")
+load("//build/bazel/rules/java:java_api_contribution.bzl", "JavaApiContributionInfo")
 
 METALAVA_ARGS = [
     "--quiet",
@@ -26,13 +26,13 @@ def _get_inputs(ctx):
     inputs.extend(ctx.files.base)
     from_deps = []
     if ctx.attr.scope == "public":
-        from_deps = [d[JavaSdkLibraryInfo].public for d in ctx.attr.deps]
+        from_deps = [d[JavaApiContributionInfo].public for d in ctx.attr.deps]
     elif ctx.attr.scope == "system":
-        from_deps = [d[JavaSdkLibraryInfo].system for d in ctx.attr.deps]
+        from_deps = [d[JavaApiContributionInfo].system for d in ctx.attr.deps]
     elif ctx.attr.scope == "module-lib":
-        from_deps = [d[JavaSdkLibraryInfo].module_lib for d in ctx.attr.deps]
+        from_deps = [d[JavaApiContributionInfo].module_lib for d in ctx.attr.deps]
     elif ctx.attr.scope == "system-server":
-        from_deps = [d[JavaSdkLibraryInfo].system_server for d in ctx.attr.deps]
+        from_deps = [d[JavaApiContributionInfo].system_server for d in ctx.attr.deps]
     inputs.extend(from_deps)
     return depset(inputs)
 
@@ -71,7 +71,7 @@ merged_txts = rule(
         "deps": attr.label_list(
             mandatory = True,
             allow_empty = False,
-            providers = [JavaSdkLibraryInfo],
+            providers = [JavaApiContributionInfo],
         ),
         "_metalava": attr.label(
             default = "//tools/metalava/metalava:metalava",
