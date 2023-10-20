@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056674909",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797142?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b885a316_e16416da",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T04:28:44Z",
+      "side": 1,
+      "message": "Never use \u0027l\u0027, \u0027I\u0027, or \u0027O\u0027 as names (they\u0027re too easily confused with \u0027I\u0027, \u0027l\u0027, or \u00270\u0027). http://go/buildifier-warnings#confusing-name",
+      "range": {
+        "startLine": 184,
+        "startChar": 16,
+        "endLine": 184,
+        "endChar": 17
+      },
+      "revId": "a95b301fd6b94e35010808b2fcf4e6f23ef002eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
