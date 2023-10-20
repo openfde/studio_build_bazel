@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc4b599f_adbbf7ef",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f385569a_37d2f806",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 65
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a7c171d_51991ace",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "97f64ab3_564f110a",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 49
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c230e7b_1f276d99",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "607a9c10_ac441308",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d985bed9_18b56c83",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eafbd073_6ca56e9f",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056754917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2775010?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c617853c_ca43389d",
+        "filename": "rules/java/sdk/BUILD.bazel",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T21:15:44Z",
+      "side": 1,
+      "message": "Load statements should be at the top of the file. http://go/buildifier-warnings#load-on-top",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "26dc52662a88063c43d6b5cc72ea75eb9ff57c56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
