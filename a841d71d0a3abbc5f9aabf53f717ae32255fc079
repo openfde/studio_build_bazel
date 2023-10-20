@@ -25,6 +25,32 @@
       },
       "revId": "a841d71d0a3abbc5f9aabf53f717ae32255fc079",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056674981",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2797142?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "367e8ff5_76bd9b90",
+        "filename": "utils/schema_validation.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-20T04:32:16Z",
+      "side": 1,
+      "message": "Variable name \"sortedList\" should be lower_snake_case (for variables), UPPER_SNAKE_CASE (for constants), or UpperCamelCase ending with \u0027Info\u0027 (for providers). http://go/buildifier-warnings#name-conventions",
+      "range": {
+        "startLine": 184,
+        "startChar": 16,
+        "endLine": 184,
+        "endChar": 26
+      },
+      "revId": "a841d71d0a3abbc5f9aabf53f717ae32255fc079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
