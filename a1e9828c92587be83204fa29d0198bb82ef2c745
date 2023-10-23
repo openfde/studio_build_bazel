@@ -33,6 +33,24 @@
       "message": "do we not have a target java version? (or maybe that concept doesn\u0027t really apply for android)",
       "revId": "a1e9828c92587be83204fa29d0198bb82ef2c745",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f71714_167bb8c6",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 32
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-23T20:33:25Z",
+      "side": 1,
+      "message": "Yeah I think some modules can request to target a specific `javac` version... but I thinkkk they still have to use the target runtime",
+      "parentUuid": "eee16249_5e11b413",
+      "revId": "a1e9828c92587be83204fa29d0198bb82ef2c745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
