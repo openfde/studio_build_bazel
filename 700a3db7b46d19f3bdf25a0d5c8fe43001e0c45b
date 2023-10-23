@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639032?revision\u003d13",
       "fixSuggestions": [],
       "key": {
+        "uuid": "4fb145c3_ba298fb2",
+        "filename": "rules/java/errorprone/errorprone.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-23T19:58:45Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "700a3db7b46d19f3bdf25a0d5c8fe43001e0c45b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056981655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639032?revision\u003d13",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "39044598_56e00f54",
         "filename": "rules/java/library.bzl",
         "patchSetId": 13
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-23T19:58:40Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"javac_shard_size\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "700a3db7b46d19f3bdf25a0d5c8fe43001e0c45b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056981655",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2639032?revision\u003d13",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "18388778_99a78641",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-23T19:58:45Z",
       "side": 1,
       "message": "Arguments \"name\", \"srcs\", \"deps\", \"javacopts\", \"sdk_version\", \"java_version\", \"tags\", \"target_compatible_with\", \"visibility\", \"javac_shard_size\", \"**kwargs\" are not documented. http://go/buildifier-warnings#function-docstring-args",
       "range": {
