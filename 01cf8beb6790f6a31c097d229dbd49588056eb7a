@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d62d03d_02cb7f33",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-23T23:54:45Z",
+      "side": 1,
+      "message": "I think you are right, we do not need the internal platforms at all. I have removed this abi-arch map",
+      "parentUuid": "0bc771c7_d0ded173",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 83
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0075bf_2437b5f2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-23T19:15:52Z",
       "side": 1,
       "message": "I think making it clear in this top level function that functionally nothing happens if `compile_multilib` isn\u0027t set (or is the empty string) would be nice, i.e.\n - only call `_get_android_platforms` if `compile_multilib` is set (and then it can be an input to the function),\n - if `compile_multilib` isn\u0027t set, pass the `android_platforms` flag through (read it from inputs and output it unmodified).\n \nPrimarily because this transition also happens from non-android_binary rules",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a48bdd_0d016dab",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-23T23:54:45Z",
+      "side": 1,
+      "message": "imo it is cleaner to hide this behind `_get_android_platforms`. Otherwise we will have two places where we are calculating the output `android_platforms`\n- once at the top-level if `compile_mulitib` is empty\n- once inside `_get_android_platforms`\n\n\u003e Primarily because this transition also happens from non-android_binary rules\n\nInteresting. Do those non-android_binary rules use `android_platforms` build setting? In line 43, I am returning \"\" instead of the unmodified input `android_platforms` because it was simpler to implement.",
+      "parentUuid": "3e0075bf_2437b5f2",
       "range": {
         "startLine": 66,
         "startChar": 4,
