@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc771c7_d0ded173",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-23T19:15:52Z",
+      "side": 1,
+      "message": "I think it would be nicer to have a mapping of arch,bitness -\u003e internal platform suffix if we must use the internal platforms. That being said, as discussed offline, if we can get away with just using the primary and secondary platforms then we wouldn\u0027t need the internal platforms or any of the mappings (other than maybe the arch to bitness mapping [here](https://source.corp.google.com/h/android/platform/superproject/main/+/main:build/soong/android/arch.go;l\u003d151-155;drc\u003d7369db2599643b98b60b3b6237178919f9b7726d)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 83
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e0075bf_2437b5f2",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-23T19:15:52Z",
+      "side": 1,
+      "message": "I think making it clear in this top level function that functionally nothing happens if `compile_multilib` isn\u0027t set (or is the empty string) would be nice, i.e.\n - only call `_get_android_platforms` if `compile_multilib` is set (and then it can be an input to the function),\n - if `compile_multilib` isn\u0027t set, pass the `android_platforms` flag through (read it from inputs and output it unmodified).\n \nPrimarily because this transition also happens from non-android_binary rules",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
