@@ -164,6 +164,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a41b25_42677bd9",
+        "filename": "rules/java/jarjar.bzl",
+        "patchSetId": 26
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1932329
+      },
+      "writtenOn": "2023-10-23T16:58:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c14e6352_81a56b60",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 78
+      },
+      "revId": "aa0846b60eb672a1db25a46098c469c467743430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e5ab9a5_694fa76b",
