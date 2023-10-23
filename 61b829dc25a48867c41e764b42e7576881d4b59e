@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056962301",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795380?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1e6e902_74b8065c",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-23T16:55:48Z",
+      "side": 1,
+      "message": "Variable \"ctx\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 65,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 36
+      },
+      "revId": "61b829dc25a48867c41e764b42e7576881d4b59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000056962301",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2795380?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40bae150_429ee9ae",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-23T16:55:48Z",
+      "side": 1,
+      "message": "Argument \"ctx\" is not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 7
+      },
+      "revId": "61b829dc25a48867c41e764b42e7576881d4b59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
