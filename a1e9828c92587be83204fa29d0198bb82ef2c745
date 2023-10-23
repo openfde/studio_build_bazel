@@ -16,6 +16,23 @@
       "message": "if aosp/2773346 gets submitted first, I\u0027ll remove this",
       "revId": "a1e9828c92587be83204fa29d0198bb82ef2c745",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee16249_5e11b413",
+        "filename": "rules/java/library.bzl",
+        "patchSetId": 32
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1903985
+      },
+      "writtenOn": "2023-10-23T17:59:03Z",
+      "side": 1,
+      "message": "do we not have a target java version? (or maybe that concept doesn\u0027t really apply for android)",
+      "revId": "a1e9828c92587be83204fa29d0198bb82ef2c745",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
