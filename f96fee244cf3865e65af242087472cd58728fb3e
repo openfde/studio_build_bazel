@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb2bafc_7d687697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1964705
+      },
+      "writtenOn": "2023-10-23T21:10:38Z",
+      "side": 1,
+      "message": "weird abtd error:https://android-build.corp.google.com/abtd/run/L81800000963659481/\nSeems not related to the changes. Local tests look good.",
+      "revId": "f96fee244cf3865e65af242087472cd58728fb3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
