@@ -15,7 +15,6 @@
 load("@bazel_skylib//lib:paths.bzl", "paths")
 load("@bazel_skylib//rules:common_settings.bzl", "BuildSettingInfo")
 load(":aconfig_value_set.bzl", "AconfigValueSetInfo")
-load(":aconfig_value_sets.bzl", "AconfigValueSetsInfo")
 
 AconfigDeclarationsInfo = provider(fields = [
     "package",
@@ -23,29 +22,23 @@ AconfigDeclarationsInfo = provider(fields = [
 ])
 
 def _aconfig_declarations_rule_impl(ctx):
-    value_files = []
-    transitive = []
-    for value_set in ctx.attr._value_sets[AconfigValueSetsInfo].value_sets:
-        value_set_info = value_set[AconfigValueSetInfo].available_packages.get(ctx.attr.package)
-        if value_set_info != None:
-            value_files.extend(value_set_info.to_list())
-            transitive.append(value_set_info)
+    value_files = ctx.attr._value_sets[AconfigValueSetInfo].available_packages.get(ctx.attr.package)
 
     output = ctx.actions.declare_file(paths.join(ctx.label.name, "intermediate.pb"))
 
     args = ctx.actions.args()
     args.add("create-cache")
-    args.add_all(["--package", ctx.attr.package])
+    args.add("--package", ctx.attr.package)
     for src in ctx.files.srcs:
-        args.add_all(["--declarations", src.path])
-    for value in value_files:
-        args.add_all(["--values", value])
-    args.add_all(["--default-permission", ctx.attr._default_permission[BuildSettingInfo].value])
-    args.add_all(["--cache", output.path])
+        args.add("--declarations", src.path)
+    if value_files:
+        args.add_all(value_files, before_each = "--values")
+    args.add("--default-permission", ctx.attr._default_permission[BuildSettingInfo].value)
+    args.add("--cache", output.path)
 
     inputs = depset(
         direct = ctx.files.srcs,
-        transitive = transitive,
+        transitive = [value_files] if value_files else [],
     )
 
     ctx.actions.run(
@@ -80,7 +73,7 @@ aconfig_declarations = rule(
         ),
         "_value_sets": attr.label(
             default = "//build/bazel/product_config:release_aconfig_value_sets",
-            providers = [AconfigValueSetsInfo],
+            providers = [AconfigValueSetInfo],
         ),
         "_release_version": attr.label(
             default = "//build/bazel/product_config:release_version",

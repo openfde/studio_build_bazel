@@ -25,6 +25,10 @@ action_flags_present_only_for_aconfig_declarations_test = action_flags_present_o
     "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_aconfig_release",
 })
 
+action_flags_present_only_for_one_aconfig_declarations_test = action_flags_present_only_for_mnemonic_test_with_config_settings({
+    "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_arm64_for_testing_one_aconfig_release",
+})
+
 def test_aconfig_declarations_action():
     name = "aconfig_declarations_action"
     test_name = name + "_test"
@@ -92,10 +96,44 @@ def test_aconfig_declarations_action():
 
     return test_name
 
+def test_one_aconfig_value_set():
+    name = "one_aconfig_value_set"
+    test_name = name + "_test"
+
+    aconfig_declarations(
+        name = name,
+        package = "com.android.aconfig.test",
+        srcs = ["test.aconfig"],
+        tags = ["manual"],
+    )
+
+    action_flags_present_only_for_one_aconfig_declarations_test(
+        name = test_name,
+        target_under_test = name,
+        mnemonics = [
+            "AconfigCreateCache",
+        ],
+        expected_flags = [
+            "create-cache",
+            "--package",
+            "com.android.aconfig.test",
+            "--declarations",
+            "build/bazel/rules/aconfig/test.aconfig",
+            "--values",
+            "build/bazel/rules/aconfig/test1.textproto",
+            "--default-permission",
+            "READ_WRITE",
+            "--cache",
+        ],
+    )
+
+    return test_name
+
 def aconfig_declarations_test_suite(name):
     native.test_suite(
         name = name,
         tests = [
             test_aconfig_declarations_action(),
+            test_one_aconfig_value_set(),
         ],
     )

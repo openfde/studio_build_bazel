@@ -12,10 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-AconfigValuesInfo = provider(fields = [
-    "package",
-    "values",
-])
+AconfigValuesInfo = provider(fields = {
+    "package": "The aconfig package name",
+    "values": "A depset of source files",
+})
 
 def _aconfig_values_rule_impl(ctx):
     return [
