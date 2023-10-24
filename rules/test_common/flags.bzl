@@ -63,7 +63,7 @@ action_flags_present_for_mnemonic_nonexclusive_test = analysistest.make(
             specified in expected_flags
             """,
         ),
-        "expected_flags": attr.string_list(doc = "The flags to be checked for"),
+        "expected_flags": attr.string_list(doc = "The flags to be checked for. The action is asserted to contain each individual flag, but not that they're in the same order or that they have a certain number of occurances."),
     },
 )
 
@@ -114,7 +114,7 @@ def action_flags_present_only_for_mnemonic_test_with_config_settings(config_sett
                 specified in expected_flags
                 """,
             ),
-            "expected_flags": attr.string_list(doc = "The flags to be checked for"),
+            "expected_flags": attr.string_list(doc = "The flags to be checked for. The action is asserted to contain each individual flag, but not that they're in the same order or that they have a certain number of occurances."),
         },
         config_settings = config_settings,
     )

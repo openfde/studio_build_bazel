@@ -16,15 +16,23 @@
 
 load(":aconfig_value_set.bzl", "AconfigValueSetInfo")
 
-"""Provider to provide a list of underlying aconfig_value_set. """
-AconfigValueSetsInfo = provider(fields = [
-    "value_sets",
-])
-
 def _aconfig_value_sets_rule_impl(ctx):
+    result = {}
+    for value_set in ctx.attr.value_sets:
+        available_packages = value_set[AconfigValueSetInfo].available_packages
+        for k, v in available_packages.items():
+            if k in result:
+                result[k].append(v)
+            else:
+                result[k] = [v]
+    for k, v in result.items():
+        if len(v) == 1:
+            result[k] = v[0]
+        else:
+            result[k] = depset(transitive = result[k])
     return [
-        AconfigValueSetsInfo(
-            value_sets = ctx.attr.value_sets,
+        AconfigValueSetInfo(
+            available_packages = result,
         ),
     ]
 
@@ -33,5 +41,5 @@ aconfig_value_sets = rule(
     attrs = {
         "value_sets": attr.label_list(mandatory = True, providers = [AconfigValueSetInfo]),
     },
-    provides = [AconfigValueSetsInfo],
+    provides = [AconfigValueSetInfo],
 )

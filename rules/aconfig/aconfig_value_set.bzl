@@ -14,12 +14,12 @@
 
 load(":aconfig_values.bzl", "AconfigValuesInfo")
 
-AconfigValueSetInfo = provider(fields = [
-    "available_packages",
-])
+AconfigValueSetInfo = provider(fields = {
+    "available_packages": "A dict from package names to a depset of src files",
+})
 
 def _aconfig_value_set_rule_impl(ctx):
-    value_set_info = dict()
+    value_set_info = {}
     for value in ctx.attr.values:
         value_set_info[value[AconfigValuesInfo].package] = value[AconfigValuesInfo].values
     return [
