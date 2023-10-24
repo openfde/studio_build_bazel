@@ -32,6 +32,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "304f45b1_d09c6573",
+        "filename": "rules/aconfig/aconfig_declarations.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "ffe1b9df_01f1bf82",
         "filename": "rules/aconfig/aconfig_declarations.bzl",
         "patchSetId": 1
@@ -41,6 +67,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-24T01:10:47Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df76e2fe_c49d43c5",
+        "filename": "rules/aconfig/aconfig_declarations.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
       "side": 1,
       "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
       "range": {
@@ -84,6 +136,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "1d38dded_66318f61",
+        "filename": "rules/aconfig/aconfig_declarations_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
+      "side": 1,
+      "message": "The function \"test_aconfig_declarations_action\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "82088924_dbb36c6f",
         "filename": "rules/aconfig/aconfig_declarations_test.bzl",
         "patchSetId": 1
@@ -93,6 +171,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-24T01:10:47Z",
+      "side": 1,
+      "message": "The function \"test_one_aconfig_value_set\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "85970e0d_678e837a",
+        "filename": "rules/aconfig/aconfig_declarations_test.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
       "side": 1,
       "message": "The function \"test_one_aconfig_value_set\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
       "range": {
@@ -136,6 +240,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "da60dca9_72e33116",
+        "filename": "rules/aconfig/aconfig_value_set.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "9c4dba90_88139a64",
         "filename": "rules/aconfig/aconfig_value_set.bzl",
         "patchSetId": 1
@@ -145,6 +275,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-24T01:10:47Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a532145_34689c59",
+        "filename": "rules/aconfig/aconfig_value_set.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
       "side": 1,
       "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
       "range": {
@@ -188,6 +344,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "54bf5afe_6ea92606",
+        "filename": "rules/aconfig/aconfig_values.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "cc314e90_f1e89a99",
         "filename": "rules/aconfig/aconfig_values.bzl",
         "patchSetId": 1
@@ -197,6 +379,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-24T01:10:47Z",
+      "side": 1,
+      "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 18,
+        "endChar": 2
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26da21d3_f0334d0d",
+        "filename": "rules/aconfig/aconfig_values.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
       "side": 1,
       "message": "Calls to \u0027provider\u0027 should provide a documentation:\\n  provider(\"description\", fields \u003d [...]) http://go/buildifier-warnings#provider-params",
       "range": {
@@ -240,6 +448,32 @@
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
       "fixSuggestions": [],
       "key": {
+        "uuid": "869d3eff_9fea7e75",
+        "filename": "rules/test_common/flags.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
         "uuid": "8b9ecb59_54b15301",
         "filename": "tests/products/product_labels.bzl",
         "patchSetId": 1
@@ -249,6 +483,32 @@
         "id": 1757831
       },
       "writtenOn": "2023-10-24T01:10:47Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "34c8c0fd35b44134a08276f2b835373b39289e4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057011773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2799365?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c946a7ad_4a8b5594",
+        "filename": "tests/products/product_labels.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T01:10:52Z",
       "side": 1,
       "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
       "range": {
