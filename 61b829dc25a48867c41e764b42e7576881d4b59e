@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdad52d8_4cbad33d",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-24T17:57:39Z",
+      "side": 1,
+      "message": "nit: This variable seems unused?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 13
+      },
+      "revId": "61b829dc25a48867c41e764b42e7576881d4b59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8193aff_25cce19b",
+        "filename": "rules/java/runtime_compile_time_jar_mapping_aspect.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-24T17:57:39Z",
+      "side": 1,
+      "message": "Why is this check necessary?",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "61b829dc25a48867c41e764b42e7576881d4b59e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
