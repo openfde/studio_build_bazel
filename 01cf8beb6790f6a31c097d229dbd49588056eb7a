@@ -93,6 +93,30 @@
       },
       "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931450fc_335be4a7",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-24T13:49:38Z",
+      "side": 1,
+      "message": "I don\u0027t feel too strongly about keeping the logic fully in `_get_android_platforms`, but I definitely think we should read and pass through the value from the input config rather than set it to the empty string when there is no work to do. This is because otherwise you risk creating 2 configs, one in which `android_platforms` is None, and one in which it is the empty string, which could lead to duplicate actions",
+      "parentUuid": "e2a48bdd_0d016dab",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

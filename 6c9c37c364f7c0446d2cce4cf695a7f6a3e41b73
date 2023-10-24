@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2016a392_7fd59429",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-24T13:49:38Z",
+      "side": 1,
+      "message": "I think it will be more maintainable to just `return s[0]`. If `s` is `None` then failing here is better than silently passing the empty string, which will lead to undefined behavior and potentially less clear error messages downstream",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "6c9c37c364f7c0446d2cce4cf695a7f6a3e41b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b821567_3bedfe12",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888650
+      },
+      "writtenOn": "2023-10-24T13:49:38Z",
+      "side": 1,
+      "message": "Can we replace this with exporting Soong\u0027s [mapping of arch to bitness](https://cs.android.com/android/platform/superproject/main/+/7369db2599643b98b60b3b6237178919f9b7726d:build/soong/android/arch.go), reading it from soong injection, and looking up if either the primary arch or the secondary arch (read from product config) matches the requested bitness in `compile_multilib`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "6c9c37c364f7c0446d2cce4cf695a7f6a3e41b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
