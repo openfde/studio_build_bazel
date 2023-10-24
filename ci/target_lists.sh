@@ -10,7 +10,6 @@ BUILD_TARGETS=(
   //build/...
   //cts/...
   //development/...
-  //external/rust/crates/rustc-demangle-capi:librustc_demangle_static
   //frameworks/av/media/liberror:libexpectedutils_test
   //frameworks/av/media/module/foundation:libstagefright_foundation
   //frameworks/base:framework-javastream-protos
@@ -41,23 +40,6 @@ BUILD_TARGETS=(
   //tools/apksig/...
   //tools/asuite/...
   //tools/platform-compat/...
-
-  # TODO: b/305044271 - Fix linking error caused by fdo transition
-  -//art/libartbase:all
-  -//art/libdexfile:all
-  # TODO(b/266459895): remove these after re-enabling libunwindstack
-  -//bionic/libc/malloc_debug:libc_malloc_debug
-  -//bionic/libfdtrack:libfdtrack
-  -//frameworks/av/media/codec2/hal/hidl/1.0/utils:libcodec2_hidl@1.0
-  -//frameworks/av/media/codec2/hal/hidl/1.1/utils:libcodec2_hidl@1.1
-  -//frameworks/av/media/codec2/hal/hidl/1.2/utils:libcodec2_hidl@1.2
-  -//frameworks/av/media/module/bqhelper:libstagefright_bufferqueue_helper_novndk
-  -//frameworks/av/media/module/codecserviceregistrant:libmedia_codecserviceregistrant
-  -//frameworks/av/services/mediacodec:mediaswcodec
-  -//frameworks/native/libs/gui:libgui
-  -//frameworks/native/libs/gui:libgui_bufferqueue_static
-  -//frameworks/native/opengl/libs:libEGL
-  -//frameworks/native/opengl/libs:libGLESv2
 )
 
 DEVICE_ONLY_TARGETS=(
