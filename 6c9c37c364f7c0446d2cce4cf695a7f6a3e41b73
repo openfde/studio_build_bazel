@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d16f138_81be09ce",
+        "filename": "rules/android/android_binary_aosp_internal/impl.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-24T17:21:29Z",
+      "side": 1,
+      "message": "One genuine workflow where secondary abi is expected to be `None` is 32-bit devices. We will likely need to support `both` on those devices. We could special-case this information here, but I feel like returning \"\" is the simpler alternative.",
+      "parentUuid": "2016a392_7fd59429",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 32
+      },
+      "revId": "6c9c37c364f7c0446d2cce4cf695a7f6a3e41b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b821567_3bedfe12",
         "filename": "rules/java/sdk_transition.bzl",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-24T13:49:38Z",
       "side": 1,
       "message": "Can we replace this with exporting Soong\u0027s [mapping of arch to bitness](https://cs.android.com/android/platform/superproject/main/+/7369db2599643b98b60b3b6237178919f9b7726d:build/soong/android/arch.go), reading it from soong injection, and looking up if either the primary arch or the secondary arch (read from product config) matches the requested bitness in `compile_multilib`?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "6c9c37c364f7c0446d2cce4cf695a7f6a3e41b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f67e6aa_db5239d3",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-24T17:21:29Z",
+      "side": 1,
+      "message": "I think some hardcoding is fine here. The set of known 64 abis is fairly consistent and unlikely to get out of sync with soong anytime soong. One tradeoff we get out of this hardcoding is having fewer layers of indirection.",
+      "parentUuid": "2b821567_3bedfe12",
       "range": {
         "startLine": 33,
         "startChar": 0,

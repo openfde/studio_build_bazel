@@ -117,6 +117,30 @@
       },
       "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422f6c7a_60cfb32f",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-24T17:21:29Z",
+      "side": 1,
+      "message": "The duplicate action risk makes sense. I have updated it to return the existing value of `android_platforms` unchanged.",
+      "parentUuid": "931450fc_335be4a7",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "01cf8beb6790f6a31c097d229dbd49588056eb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
