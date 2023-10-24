@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ede65dfc_5b4c1a15",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebc4e6c1_cf678b37",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "The docstring for the function \"_android_binary_helper\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dcaf5a3d_209b7993",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "Prefer \"Args:\" to \"Arguments:\" when documenting function arguments. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 13
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60c6b378_78d0aafa",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "Arguments \"name\", \"compile_multilib\", \"sdk_version\", \"javacopts\", \"java_version\", \"optimize\", \"tags\", \"target_compatible_with\", \"testonly\", \"visibility\" are not documented. http://go/buildifier-warnings#function-docstring-args",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3fec6d00_e59f0d3f",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "The docstring for the function \"android_binary\" should start with a one-line summary. http://go/buildifier-warnings#function-docstring-header",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 7
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e57e74b4_f2c06487",
+        "filename": "rules/android/android_binary.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "Avoid using the legacy provider syntax. http://go/buildifier-warnings#rule-impl-return",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 5
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000057083926",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2798313?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a430fc5_c78f8413",
+        "filename": "rules/java/sdk_transition.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-10-24T17:19:48Z",
+      "side": 1,
+      "message": "The statement is unreachable. http://go/buildifier-warnings#unreachable",
+      "range": {
+        "startLine": 67,
+        "startChar": 12,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "9186d81d291a8db817e2c2244fa45f07764f5191",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
