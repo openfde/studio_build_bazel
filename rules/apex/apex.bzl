@@ -44,6 +44,8 @@ load(":apex_info.bzl", "ApexInfo", "ApexMkInfo")
 load(":apex_key.bzl", "ApexKeyInfo")
 load(":bundle.bzl", "apex_zip_files")
 
+_x = "foo"
+
 def _create_file_mapping(ctx):
     """Create a file mapping for the APEX filesystem image.
 
