@@ -20,17 +20,16 @@ may pass in a different directory instead using the metrics_files_dir flag.
 """
 
 import argparse
-import json
 import os
-import shutil
-import subprocess
 import sys
 import tarfile
 
 from bazel_metrics_proto.bazel_metrics_pb2 import BazelMetrics
-from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics, UnconvertedReasonType
+from bp2build_metrics_proto.bp2build_metrics_pb2 import Bp2BuildMetrics
+from bp2build_metrics_proto.bp2build_metrics_pb2 import UnconvertedReasonType
 from google.protobuf import json_format
-from metrics_proto.metrics_pb2 import MetricsBase, SoongBuildMetrics
+from metrics_proto.metrics_pb2 import MetricsBase
+from metrics_proto.metrics_pb2 import SoongBuildMetrics
 
 
 class Event(object):
@@ -113,7 +112,7 @@ def _print_metrics_event_times(description, metrics):
 
 
 def _format_ns(duration_ns):
-  "Pretty print duration in nanoseconds"
+  """Pretty print duration in nanoseconds"""
   return "%.02fs" % (duration_ns / 1_000_000_000)
 
 
@@ -341,7 +340,7 @@ def main():
   if not os.path.exists(args.metrics_files_dir):
     raise Exception(
         "Directory "
-        + arg.metrics_files_dir
+        + args.metrics_files_dir
         + " not found. Did you run a build?"
     )
 
