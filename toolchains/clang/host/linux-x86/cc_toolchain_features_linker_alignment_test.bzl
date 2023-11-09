@@ -94,6 +94,14 @@ custom_linker_alignment_flag_arm64_test = analysistest.make(
     },
 )
 
+custom_linker_alignment_flag_x86_64_test = analysistest.make(
+    impl = _test_linker_alignment_flag_impl,
+    attrs = test_attrs,
+    config_settings = {
+        "//command_line_option:platforms": "@//build/bazel/tests/products:aosp_x86_64_for_testing_custom_linker_alignment",
+    },
+)
+
 linker_alignment_flag_x86_test = analysistest.make(
     impl = _test_linker_alignment_flag_impl,
     attrs = test_attrs,
@@ -211,13 +219,34 @@ def test_linker_alignment_flag_x86_64():
     linker_alignment_flag_x86_64_test(
         name = test_name,
         target_under_test = name,
-        expected_action_mnemonics = ["CppCompile", "CppLink"],
-        expected_flags = [],
-        no_expected_flags = [
+        expected_action_mnemonics = ["CppLink"],
+        expected_flags = [
             "-Wl,-z,max-page-size=4096",
-            "-Wl,-z,max-page-size=16384",
+        ],
+        no_expected_flags = [],
+    )
+    return test_name
+
+"""Check x86-64 binaries are linked with max-page-size=65536."""
+
+def test_custom_linker_alignment_flag_x86_64():
+    name = "custom_linker_alignment_flag_x86_64"
+    test_name = name + "_test"
+
+    native.cc_binary(
+        name = name,
+        srcs = ["foo.cpp"],
+        tags = ["manual"],
+    )
+
+    custom_linker_alignment_flag_x86_64_test(
+        name = test_name,
+        target_under_test = name,
+        expected_action_mnemonics = ["CppLink"],
+        expected_flags = [
             "-Wl,-z,max-page-size=65536",
         ],
+        no_expected_flags = [],
     )
     return test_name
 
@@ -230,5 +259,6 @@ def cc_toolchain_features_linker_alignment_test_suite(name):
             test_custom_linker_alignment_flag_arm64(),
             test_linker_alignment_flag_x86(),
             test_linker_alignment_flag_x86_64(),
+            test_custom_linker_alignment_flag_x86_64(),
         ],
     )
