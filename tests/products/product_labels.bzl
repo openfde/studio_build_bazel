@@ -55,6 +55,10 @@ products = {
         {"CFIExcludePaths": ["build/bazel/rules/cc"]},
     ),
     "aosp_x86_64_for_testing": _soong_variables_x86_64,
+    "aosp_x86_64_for_testing_custom_linker_alignment": dicts.add(
+        _soong_variables_x86_64,
+        {"DeviceMaxPageSizeSupported": "65536"},
+    ),
     "aosp_arm64_for_testing_min_sdk_version_override_tiramisu": dicts.add(
         _soong_variables_arm64,
         {"ApexGlobalMinSdkVersionOverride": "Tiramisu"},
