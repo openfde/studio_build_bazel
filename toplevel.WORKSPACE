@@ -83,6 +83,10 @@ local_repository(
 )
 
 local_repository(
+    name = "pcre2",
+    path = "external/pcre2",
+)
+local_repository(
     name = "zlib",
     path = "external/zlib",
 )
