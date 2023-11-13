@@ -82,6 +82,11 @@ local_repository(
     path = "external/qemu/android/third_party/re2",
 )
 
+
+local_repository(
+    name = "meson",
+    path = "external/meson",
+)
 local_repository(
     name = "zlib",
     path = "external/zlib",
