@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000059585333",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2839196?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c064ed4e_18acf5d7",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-11-20T22:53:22Z",
+      "side": 1,
+      "message": "The function \"normalize_execroot_path\" has no docstring.\nA docstring is a string literal (not a comment) which should be the first statement of a function body (it may follow comment lines). http://go/buildifier-warnings#function-docstring",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "7aeb2208c62f4ac562420a1629b1c9340d9abdf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
