@@ -25,13 +25,14 @@ def format(target):
 
     quote_includes = compilation_context.quote_includes.to_list()
     system_includes = compilation_context.system_includes.to_list()
+    external_includes = compilation_context.external_includes.to_list()
 
     # includes seems to be always empty, but we don't care and treat it the
     # same as others.
     includes = compilation_context.includes.to_list()
     combined_includes = _uniq([
         normalize_execroot_path(i)
-        for i in quote_includes + system_includes + includes
+        for i in quote_includes + system_includes + external_includes + includes
         if not i.startswith("bazel-out/")
     ])
 
