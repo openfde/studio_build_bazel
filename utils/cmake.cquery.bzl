@@ -36,7 +36,11 @@ def format(target):
         if not i.startswith("bazel-out/")
     ])
 
-    archive = providers(target).get("OutputGroupInfo").archive.to_list()[0]
+    output_group_info = providers(target).get("OutputGroupInfo")
+    if  hasattr(output_group_info, "archive"):
+        archive = output_group_info.archive.to_list()[0]
+    else:
+        archive = output_group_info.interface_library.to_list()[0]
 
     defines = compilation_context.defines.to_list()
 
