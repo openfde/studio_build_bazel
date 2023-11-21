@@ -21,27 +21,38 @@ def format(target):
         }
         paths are relative to either output base directory or workspace root.
     """
-    compilation_context = providers(target).get("CcInfo").compilation_context
+    cc_info = providers(target).get("CcInfo")
 
-    quote_includes = compilation_context.quote_includes.to_list()
-    system_includes = compilation_context.system_includes.to_list()
-    external_includes = compilation_context.external_includes.to_list()
+    combined_includes = []
+    defines = []
+    if hasattr(cc_info, "compilation_context"):
+        compilation_context = cc_info.compilation_context
+        quote_includes = compilation_context.quote_includes.to_list()
+        system_includes = compilation_context.system_includes.to_list()
+        external_includes = compilation_context.external_includes.to_list()
 
-    # includes seems to be always empty, but we don't care and treat it the
-    # same as others.
-    includes = compilation_context.includes.to_list()
-    combined_includes = _uniq([
-        _normalize_execroot_path(i)
-        for i in quote_includes + system_includes + external_includes + includes
-        if not i.startswith("bazel-out/")
-    ])
+        # includes seems to be always empty, but we don't care and treat it the
+        # same as others.
+        includes = compilation_context.includes.to_list()
+        combined_includes = _uniq([
+            _normalize_execroot_path(i)
+            for i in quote_includes + system_includes + external_includes + includes
+            if not i.startswith("bazel-out/")
+        ])
 
-    archive = providers(target).get("OutputGroupInfo").archive.to_list()[0]
+        defines = compilation_context.defines.to_list()
 
-    defines = compilation_context.defines.to_list()
+
+    output_group_info = providers(target).get("OutputGroupInfo")
+    if  hasattr(output_group_info, "archive"):
+        archive = output_group_info.archive.to_list()[0].path
+    elif hasattr(output_group_info, "interface_library"):
+        archive = output_group_info.interface_library.to_list()[0].path
+    else:
+        archive = "<<unknown>>"
 
     json_struct = {
-        "archive": _normalize_execroot_path(archive.path),
+        "archive": _normalize_execroot_path(archive),
         "includes": ";".join(combined_includes),
         "defines": ";".join(defines),
     }
@@ -57,8 +68,8 @@ def _normalize_execroot_path(path):
         # For paths to external repositories, use "<output-base>/external" instead.
         return "${output_base}/external/" + path.removeprefix("../")
     if path.startswith("bazel-out"):
-        # Prepend execroot to bazel-out
-        return "${output_base}/execroot/__main__/" + path
+        # Use bazel info bazel_out to see what you should replace this with.
+        return "${bazel_out}/" + path.removeprefix("bazel-out")
 
     # Otherwise it's a workspace path
     return "${workspace}/" + path
