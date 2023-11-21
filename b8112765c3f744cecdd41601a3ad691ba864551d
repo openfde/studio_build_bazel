@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000059714247",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2839197?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "8d068b32_d5ad5df0",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "utils/cmake.cquery.bzl",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "utils/cmake.cquery.bzl",
+              "range": {
+                "startLine": 47,
+                "startChar": 0,
+                "endLine": 48,
+                "endChar": 0
+              },
+              "replacement": "    if hasattr(output_group_info, \"archive\"):\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ea8233ea_104be418",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-11-21T22:17:44Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier utils/cmake.cquery.bzl` to format the file, or apply the suggested fix.",
+      "revId": "b8112765c3f744cecdd41601a3ad691ba864551d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
