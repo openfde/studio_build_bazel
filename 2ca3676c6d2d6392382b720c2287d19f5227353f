@@ -45,6 +45,30 @@
       },
       "revId": "2ca3676c6d2d6392382b720c2287d19f5227353f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3022b454_6171f400",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2023-11-22T02:15:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3749777a_a3a2a2f7",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "2ca3676c6d2d6392382b720c2287d19f5227353f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
