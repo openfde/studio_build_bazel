@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61adcdb0_1e690c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-11-22T01:06:52Z",
+      "side": 1,
+      "message": "Actually I think it\u0027s not due to on Windows, but updating to bazel 7 (cl/480917215). But agreed that running a query is always preferred.",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "2ca3676c6d2d6392382b720c2287d19f5227353f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3749777a_a3a2a2f7",
+        "filename": "utils/cmake.cquery.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-11-22T01:06:52Z",
+      "side": 1,
+      "message": "What about just setting it to None and suppress the `archive` entry in json?",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 31
+      },
+      "revId": "2ca3676c6d2d6392382b720c2287d19f5227353f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
