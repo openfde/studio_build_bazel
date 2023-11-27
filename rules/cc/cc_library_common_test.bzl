@@ -14,6 +14,7 @@
 
 load("@bazel_skylib//lib:unittest.bzl", "analysistest", "unittest", skylib_asserts = "asserts")
 load("//build/bazel/rules/test_common:asserts.bzl", roboleaf_asserts = "asserts")
+load("//build/bazel/rules/test_common:paths.bzl", "get_package_dir_based_path")
 load("//build/bazel/rules/test_common:rules.bzl", "target_under_test_exist_test")
 load(":cc_binary.bzl", "cc_binary")
 load(":cc_library_common.bzl", "CcAndroidMkInfo", "is_external_directory")
@@ -110,6 +111,75 @@ def _is_external_directory_tests():
             expected_value = test_case.expected_value,
         )
     return test_cases.keys()
+
+def _create_ccinfo_for_includes_test_impl(ctx):
+    env = analysistest.begin(ctx)
+    actions = analysistest.target_actions(env)
+    for a in actions:
+        if a.mnemonic == "CppCompile":
+            argv = a.argv
+            expected_front_include = get_package_dir_based_path(env, ctx.attr.expected_front_include)
+            expected_back_include = get_package_dir_based_path(env, ctx.attr.expected_back_include)
+            actual_front_index = argv.index(expected_front_include)
+            actual_back_index = argv.index(expected_back_include)
+            order = actual_front_index < actual_back_index
+            skylib_asserts.true(
+                env,
+                order,
+                "%s is expected to be prior to %s among compilation command (%s)" % (expected_front_include, expected_back_include, argv),
+            )
+    return analysistest.end(env)
+
+_create_ccinfo_for_includes_test = analysistest.make(
+    _create_ccinfo_for_includes_test_impl,
+    attrs = {
+        "expected_front_include": attr.string(),
+        "expected_back_include": attr.string(),
+    },
+)
+
+def _create_ccinfo_for_includes():
+    name = "create_ccinfo_for_includes"
+    dep_name = name + "_dep"
+    static_test_name = name + "_static_test"
+    shared_test_name = name + "_shared_test"
+    cc_library_shared(
+        name = dep_name,
+        export_includes = ["a/b/c"],
+        tags = ["manual"],
+    )
+    cc_library_static(
+        name = name + "_static",
+        implementation_dynamic_deps = [dep_name],
+        local_includes = ["d/e/f"],
+        tags = ["manual"],
+        srcs = [name + ".cpp"],
+        stl = "none",
+    )
+    cc_library_shared(
+        name = name + "_shared",
+        implementation_dynamic_deps = [dep_name],
+        local_includes = ["d/e/f"],
+        tags = ["manual"],
+        srcs = [name + ".cpp"],
+        stl = "none",
+    )
+    _create_ccinfo_for_includes_test(
+        name = static_test_name,
+        target_under_test = name + "_static_cpp",
+        expected_front_include = "d/e/f",
+        expected_back_include = "a/b/c",
+    )
+    _create_ccinfo_for_includes_test(
+        name = shared_test_name,
+        target_under_test = name + "_shared__internal_root_cpp",
+        expected_front_include = "d/e/f",
+        expected_back_include = "a/b/c",
+    )
+    return [
+        static_test_name,
+        shared_test_name,
+    ]
 
 def _target_provides_androidmk_info_test_impl(ctx):
     env = analysistest.begin(ctx)
@@ -226,6 +296,7 @@ def cc_library_common_test_suites(name):
         name = name,
         tests = (
             _is_external_directory_tests() +
-            _test_cc_prebuilt_library_shared_is_valid_dynamic_dep()
+            _test_cc_prebuilt_library_shared_is_valid_dynamic_dep() +
+            _create_ccinfo_for_includes()
         ),
     )
