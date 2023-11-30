@@ -16,6 +16,24 @@
       "message": "Build failure is unrelated to your change. Looks like something else needs to be fixed in our meson build thing.",
       "revId": "edddc14c4bc2c7820e0b66581fede592448a52e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419f3b5c_95e72abe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-11-30T23:59:01Z",
+      "side": 1,
+      "message": "yeah it\u0027s complaining not finding python (because we only have python3).",
+      "parentUuid": "191a8994_751d4dc6",
+      "revId": "edddc14c4bc2c7820e0b66581fede592448a52e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
