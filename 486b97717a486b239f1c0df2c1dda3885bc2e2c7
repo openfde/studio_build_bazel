@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b929b743_781216b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2023-12-05T21:13:56Z",
+      "side": 1,
+      "message": "This change can be verified by running\n\n```\n $ source build/envsetup.sh\n $ lunch aosp_cf_arm64_phone_pgagnostic-trunk-userdebug\n $ m\n  # There has to be at least one output\n $ ./prebuilts/build-tools/linux-x86/bin/ninja  -f out/combined-aosp_cf_arm64_phone_pgagnostic.ninja -t commands com.android.adbd | grep __BIONIC_NO_PAGE_SIZE_MACRO\n```",
+      "revId": "486b97717a486b239f1c0df2c1dda3885bc2e2c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
