@@ -33,4 +33,5 @@ api_levels_released_versions = {
     "S-V2": 32,
     "Tiramisu": 33,
     "UpsideDownCake": 34,
+    "VanillaIceCream": 35,
 }
