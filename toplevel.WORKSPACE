@@ -170,6 +170,13 @@ windows_sdk_repository(
     sdk_path = "C:\\Program Files (x86)\\Windows Kits\\10",
 )
 
+# Repository that provides Python 3
+new_local_repository(
+    name = "python",
+    path = "prebuilts/python",
+    build_file = "//build/bazel/toolchains/python:prebuilts.BUILD",
+)
+
 register_toolchains(
     "//build/bazel/toolchains/cc/linux_clang:x64_toolchain",
     "//build/bazel/toolchains/cc/mac_clang:x64_toolchain",
