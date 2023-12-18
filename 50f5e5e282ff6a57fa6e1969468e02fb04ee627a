@@ -73,6 +73,43 @@
       "message": "File is not formatted. Run `buildifier toolchains/python/prebuilts.BUILD` to format the file, or apply the suggested fix.",
       "revId": "50f5e5e282ff6a57fa6e1969468e02fb04ee627a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000063043549",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/2880493?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "286d7e16_ca0cbb59",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/python/prebuilts.BUILD",
+              "range": {
+                "startLine": 3,
+                "startChar": 0,
+                "endLine": 4,
+                "endChar": 0
+              },
+              "replacement": "    srcs \u003d glob(\n        [\"linux-x86/**\"],\n        exclude \u003d [\"**/* *\"],\n    ),\n"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9f280937_16ca81c0",
+        "filename": "toolchains/python/prebuilts.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2023-12-18T23:31:42Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/python/prebuilts.BUILD` to format the file, or apply the suggested fix.",
+      "revId": "50f5e5e282ff6a57fa6e1969468e02fb04ee627a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
