@@ -170,6 +170,19 @@ windows_sdk_repository(
     sdk_path = "C:\\Program Files (x86)\\Windows Kits\\10",
 )
 
+# Repository that provides Python 3
+selective_local_repository(
+    name = "python",
+    build_file = "//build/bazel/toolchains/python:prebuilts.BUILD",
+    # Ignore pre-existing BUILD files so we can use our own BUILD file without
+    # touching the ones added by go/roboleaf.
+    ignore_filenames = [
+        "BUILD",
+        "BUILD.bazel",
+    ],
+    path = "prebuilts/python",
+)
+
 register_toolchains(
     "//build/bazel/toolchains/cc/linux_clang:x64_toolchain",
     "//build/bazel/toolchains/cc/mac_clang:x64_toolchain",
