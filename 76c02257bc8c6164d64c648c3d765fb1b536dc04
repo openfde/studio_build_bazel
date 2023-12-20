@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7096eac6_2fc96ef9",
+        "filename": "tool.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-12-20T22:59:18Z",
+      "side": 1,
+      "message": "I tried that and it doesn\u0027t work. For some reason, Bazel still picks up the host Python. Here is the output of `--toolchain_resolution_debug` if it helps:\n```\nToolchainResolution: Performing resolution of @bazel_tools//tools/python:toolchain_type for target platform //build/bazel/platforms:host_clang\nToolchainResolution:   Toolchain @bazel_tools//tools/python:_autodetecting_py_runtime_pair is compatible with target plaform, searching for execution platforms:\nToolchainResolution:     Compatible execution platform //build/bazel/platforms:host_clang\nToolchainResolution:   All execution platforms have been assigned a @bazel_tools//tools/python:toolchain_type toolchain, stopping\nToolchainResolution: Recap of selected @bazel_tools//tools/python:toolchain_type toolchains for target platform //build/bazel/platforms:host_clang:\nToolchainResolution:   Selected @bazel_tools//tools/python:_autodetecting_py_runtime_pair to run on execution platform //build/bazel/platforms:host_clang\n```",
+      "parentUuid": "38a922b1_5965b167",
+      "range": {
+        "startLine": 6,
+        "startChar": 32,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e2807e1f_52946eea",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cd2201_36a67026",
+        "filename": "toolchains/python/prebuilts.BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-12-20T22:59:18Z",
+      "side": 1,
+      "message": "`prebuilts/python/linux-x86/lib/python3.10/site-packages/setuptools/command/launcher manifest.xml`. Maybe others too, this was just the first one I hit.",
+      "parentUuid": "e2807e1f_52946eea",
+      "range": {
+        "startLine": 5,
+        "startChar": 19,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f918bf68_d5205606",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-20T20:57:28Z",
       "side": 1,
       "message": "This rule is more like a workaround when there are pre-existing BUILD files under the directory you are mapping. `prebuilts/python` doesn\u0027t have those so just `new_local_repository` should work:\n\n```\nnew_local_repository(\n    name \u003d \"python\",\n    path \u003d \"prebuilts/python\",\n    build_file \u003d \"//build/bazel/toolchains/python:prebuilts.BUILD\",\n)\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b7136f_0d44640c",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-12-20T22:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f918bf68_d5205606",
       "range": {
         "startLine": 174,
         "startChar": 0,
