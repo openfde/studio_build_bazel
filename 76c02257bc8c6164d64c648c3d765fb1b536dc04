@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a922b1_5965b167",
+        "filename": "tool.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-12-20T20:57:28Z",
+      "side": 1,
+      "message": "Does `register_toolchains()` in the WORKSPACE work, instead of adding the extra flag here?",
+      "range": {
+        "startLine": 6,
+        "startChar": 32,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2807e1f_52946eea",
+        "filename": "toolchains/python/prebuilts.BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-12-20T20:57:28Z",
+      "side": 1,
+      "message": "Just curious - what exactly did this exclude?",
+      "range": {
+        "startLine": 5,
+        "startChar": 19,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f918bf68_d5205606",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-12-20T20:57:28Z",
+      "side": 1,
+      "message": "This rule is more like a workaround when there are pre-existing BUILD files under the directory you are mapping. `prebuilts/python` doesn\u0027t have those so just `new_local_repository` should work:\n\n```\nnew_local_repository(\n    name \u003d \"python\",\n    path \u003d \"prebuilts/python\",\n    build_file \u003d \"//build/bazel/toolchains/python:prebuilts.BUILD\",\n)\n```",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
