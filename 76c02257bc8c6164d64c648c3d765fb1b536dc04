@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9e84796_fd108d65",
+        "filename": "tool.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1809582
+      },
+      "writtenOn": "2023-12-21T22:23:22Z",
+      "side": 1,
+      "message": "Sounds good, thanks! Looks like the patch needs another +2, otherwise LGTM.",
+      "parentUuid": "7c707010_3c5c59ef",
+      "range": {
+        "startLine": 6,
+        "startChar": 32,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2807e1f_52946eea",
         "filename": "toolchains/python/prebuilts.BUILD",
         "patchSetId": 2
