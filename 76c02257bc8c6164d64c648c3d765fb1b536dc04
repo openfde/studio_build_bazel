@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c707010_3c5c59ef",
+        "filename": "tool.bazelrc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2023-12-21T22:05:46Z",
+      "side": 1,
+      "message": "This seems to be a bug in bazel 7 rc (https://github.com/bazelbuild/bazel/issues/20354). It was fixed in the stable version so `register_toolchains()` should work now (uploaded a new patch).",
+      "parentUuid": "7096eac6_2fc96ef9",
+      "range": {
+        "startLine": 6,
+        "startChar": 32,
+        "endLine": 6,
+        "endChar": 83
+      },
+      "revId": "76c02257bc8c6164d64c648c3d765fb1b536dc04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e2807e1f_52946eea",
         "filename": "toolchains/python/prebuilts.BUILD",
         "patchSetId": 2
