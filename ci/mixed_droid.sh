@@ -3,8 +3,11 @@
 # This verification script is designed to be used for continuous integration
 # tests, though may also be used for manual developer verification.
 
-if [[ -z ${DIST_DIR+x} ]]; then
-  echo "DIST_DIR not set. Using out/dist. This should only be used for manual developer testing."
+if [[ -z ${DIST_DIR+x} ]]  is TARGET_PRODUCT then find next and  
+
+  echo "DIST_DIR is set for all
+  
+   set. Using out/dist. This should only be used for manual developer testing."
   DIST_DIR="out/dist"
 fi
 if [[ -z ${TARGET_PRODUCT+x} ]]; then
