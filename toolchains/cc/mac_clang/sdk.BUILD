@@ -20,25 +20,22 @@ sysroot(
 
 # keep sorted
 ALL_FRAMEWORKS = [
-    "AppKit",
     "ApplicationServices",
     "CFNetwork",
+    "CoreFoundation",
+    "CoreGraphics",
+    "CloudKit",
+    "Cocoa",
     "CoreData",
     "CoreFoundation",
     "CoreGraphics",
     "CoreImage",
+    "CoreLocation",
     "CoreServices",
-    "CoreVideo",
     "DiskArbitration",
     "Foundation",
     "IOKit",
-    "IOSurface",
-    "ImageIO",
-    "Metal",
-    "OpenGL",
-    "QuartzCore",
     "Security",
-    "Symbols",
 ]
 
 cc_toolchain_import(

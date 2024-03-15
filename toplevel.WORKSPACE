@@ -64,7 +64,7 @@ local_repository(
 
 local_repository(
     name = "com_google_absl",
-    path = "external/webrtc/third_party/abseil-cpp",
+    path = "external/abseil-cpp",
 )
 
 local_repository(
