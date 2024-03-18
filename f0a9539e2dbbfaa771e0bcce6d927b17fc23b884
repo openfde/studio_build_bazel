@@ -31,6 +31,32 @@
       "robotRunId": "AR00000000000071662672",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d2",
       "key": {
+        "uuid": "e14adc5d_c485a931",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T05:28:12Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "tag": "",
+      "revId": "f0a9539e2dbbfaa771e0bcce6d927b17fc23b884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071662672",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d2",
+      "key": {
         "uuid": "5f61122f_01ca4ec5",
         "filename": "toolchains/cc/windows_clang/features.bzl",
         "patchSetId": 2
@@ -57,6 +83,32 @@
       "robotRunId": "AR00000000000071662672",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d2",
       "key": {
+        "uuid": "625a54ce_6008d68c",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T05:28:12Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "f0a9539e2dbbfaa771e0bcce6d927b17fc23b884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071662672",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d2",
+      "key": {
         "uuid": "0f46afd7_06bccbf2",
         "filename": "toolchains/cc/windows_clang/features.bzl",
         "patchSetId": 2
@@ -66,6 +118,32 @@
         "id": 1757831
       },
       "writtenOn": "2024-03-18T05:28:06Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "f0a9539e2dbbfaa771e0bcce6d927b17fc23b884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071662672",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d2",
+      "key": {
+        "uuid": "58b08eba_ca385f96",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T05:28:12Z",
       "side": 1,
       "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
       "range": {
