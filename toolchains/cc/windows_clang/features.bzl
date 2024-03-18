@@ -669,7 +669,9 @@ cc_features = rule(
         ),
         "cxx_flags": attr.string_list(
             doc = "Flags always added to c++ compile actions.",
-            default = [],
+            default = [
+                "-std:c++latest",
+            ],
         ),
         "link_flags": attr.string_list(
             doc = "Flags always added to link actions.",
