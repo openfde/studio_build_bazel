@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071657013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d1",
+      "key": {
+        "uuid": "5ce5aa9f_3a7508ab",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T03:28:57Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "tag": "",
+      "revId": "7a6769f10ea6ddd54d08d8adced3e3ea6c3c0b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071657013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d1",
+      "key": {
+        "uuid": "1517b122_22cc7ef8",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T03:28:57Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "7a6769f10ea6ddd54d08d8adced3e3ea6c3c0b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000071657013",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3004421?revision\u003d1",
+      "key": {
+        "uuid": "508b93b7_957ea9aa",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-18T03:28:57Z",
+      "side": 1,
+      "message": "Load statement is out of its lexicographical order. http://go/buildifier-warnings#out-of-order-load",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "7a6769f10ea6ddd54d08d8adced3e3ea6c3c0b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
