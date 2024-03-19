@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7b3f87_c1a7c0aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-03-19T00:11:19Z",
+      "side": 1,
+      "message": "How amazing you are touching a toolchain rule!",
+      "revId": "39246eaf5d49e2b9c67a471032e0c78a7f3ce55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf85d7d4_18c4b670",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-03-19T00:11:19Z",
+      "side": 1,
+      "message": "Instead of adding a default to the rule, maybe it\u0027s cleaner to add `cxx_flags` to the [target](https://android.googlesource.com/platform/build/bazel/+/aa0704c1937ae51a364de5e553892f6c42849252/toolchains/cc/windows_clang/BUILD.bazel#16)?",
+      "range": {
+        "startLine": 672,
+        "startChar": 12,
+        "endLine": 674,
+        "endChar": 13
+      },
+      "revId": "39246eaf5d49e2b9c67a471032e0c78a7f3ce55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
