@@ -63,7 +63,6 @@ function get_soong_names_from_queryview() {
 # Generate bp2build progress reports and graphs for these modules into the dist
 # dir so that they can be downloaded from the CI artifact list.
 BP2BUILD_PROGRESS_MODULES=(
-  NetworkStackNext  # not updatable but will be
   android_module_lib_stubs_current
   android_stubs_current
   android_system_server_stubs_current
