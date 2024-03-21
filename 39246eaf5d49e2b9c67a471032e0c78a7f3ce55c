@@ -39,6 +39,30 @@
       },
       "revId": "39246eaf5d49e2b9c67a471032e0c78a7f3ce55c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13a640d_4e6994af",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-03-21T01:22:22Z",
+      "side": 1,
+      "message": "It might be better to pin the C++ version for all compilers.Since we\u0027re compiling everything from source, we have full control. This will prevent subtle behavioral differences between C++ standards that can lead to unexpected issues. For example, Abseil\u0027s differing std::string_view usage based on the C++ version could cause inconsistencies between C++11 and C++17 archives. While the ABI should theoretically be stable between C++ versions, pinning the version eliminates unnecessary risks.",
+      "parentUuid": "cf85d7d4_18c4b670",
+      "range": {
+        "startLine": 672,
+        "startChar": 12,
+        "endLine": 674,
+        "endChar": 13
+      },
+      "revId": "39246eaf5d49e2b9c67a471032e0c78a7f3ce55c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
