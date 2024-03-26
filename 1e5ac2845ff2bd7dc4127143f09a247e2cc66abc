@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000072748246",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3012534?revision\u003d3",
+      "key": {
+        "uuid": "31363104_d8e41f7a",
+        "filename": "toolchains/cc/mac_clang/sdk.BUILD",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-26T22:07:11Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/mac_clang/sdk.BUILD` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "266efe3b_f45ea0aa",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "    \"AVFAudio\",\n    \"AVFoundation\",\n"
+            },
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    \"CoreLocation\",\n"
+            },
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/mac_clang/sdk.BUILD",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 45,
+                "endChar": 0
+              },
+              "replacement": "    \"ImageIO\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1e5ac2845ff2bd7dc4127143f09a247e2cc66abc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
