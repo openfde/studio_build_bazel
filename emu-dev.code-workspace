@@ -1,0 +1,25 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"files.exclude": {
+            "**/.git": true,         // this is a default value
+            "**/.DS_Store": true,    // this is a default value
+			"external/qemu/build": true,
+            "**/bazel-*": true,
+			".repo": true,
+			"**/.cache": true,
+			".cache": true,
+            "prebuilts": true,
+			"tools": true,
+		},
+		"workbench.colorTheme": "Eva Dark Italic",
+		"mesonbuild.selectRootDir": false
+	}
+}
