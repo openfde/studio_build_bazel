@@ -47,6 +47,54 @@
       ],
       "revId": "39c786c5d9d7f2c8a8e7504546aee2a3f7d4bfbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000073152648",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3019948?revision\u003d1",
+      "key": {
+        "uuid": "51835cd5_3ddc4141",
+        "filename": "toolchains/cc/clang.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-03-29T15:29:19Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/clang.BUILD` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "998455d6_1b0b5d60",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 88,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": "        \"@gcc_lib//:libdl\",\n"
+            },
+            {
+              "path": "toolchains/cc/clang.BUILD",
+              "range": {
+                "startLine": 93,
+                "startChar": 0,
+                "endLine": 94,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "39c786c5d9d7f2c8a8e7504546aee2a3f7d4bfbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
