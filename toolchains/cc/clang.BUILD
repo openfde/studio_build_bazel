@@ -90,6 +90,7 @@ cc_toolchain_import(
         "@gcc_lib//:libm",
         "@gcc_lib//:libpthread",
         "@gcc_lib//:librt",
+        "@gcc_lib//:libdl"
     ],
 )
 
