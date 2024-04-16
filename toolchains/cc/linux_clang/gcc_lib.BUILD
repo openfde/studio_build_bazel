@@ -80,6 +80,21 @@ cc_toolchain_import(
 )
 
 cc_toolchain_import(
+    name = "libpulse",
+    dynamic_mode_libs = [
+        ":sysroot/usr/lib/libpulse.so",
+    ],
+    static_mode_libs = [
+        ":sysroot/usr/lib/libpulse.so",
+    ],
+    support_files = [
+        ":sysroot/usr/lib/libpulse.so.0.15.3",
+        ":sysroot/usr/lib/libpulse.so.0",
+    ],
+    deps = [":libc"],
+)
+
+cc_toolchain_import(
     name = "libdl",
     dynamic_mode_libs = [
         ":sysroot/usr/lib/libdl.so",
