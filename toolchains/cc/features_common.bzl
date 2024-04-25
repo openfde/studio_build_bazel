@@ -117,7 +117,7 @@ def get_toolchain_cxx_flags_feature(flags):
         enabled = True,
         flag_sets = [
             flag_set(
-                actions = CPP_COMPILE_ACTIONS + LINK_ACTIONS,
+                actions = CPP_COMPILE_ACTIONS,
                 flag_groups = filter_none([
                     check_args(len, flag_group, flags = flags),
                 ]),
