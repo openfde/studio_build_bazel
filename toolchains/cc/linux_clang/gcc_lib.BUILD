@@ -128,8 +128,23 @@ cc_toolchain_import(
     ],
 )
 
+cc_import(
+    name = "libpulse",
+    shared_library = ":sysroot/usr/lib/libpulse.so.0.15.3",
+    interface_library = ":sysroot/usr/lib/libpulse.so",
+    visibility = ["//visibility:public"],
+)
+
+
+cc_import(
+    name = "libutil",
+    static_library = ":sysroot/usr/lib/libutil.a",
+    visibility = ["//visibility:public"],
+)
+
 cc_toolchain_import(
     name = "libgcc_s",
+
     dynamic_mode_libs = [
         ":x86_64-linux/lib64/libgcc_s.so",
     ],
