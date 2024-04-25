@@ -53,6 +53,54 @@
       "robotRunId": "AR00000000000075867180",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
       "key": {
+        "uuid": "61a35da5_e2fb967c",
+        "filename": "toolchains/cc/features_common.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-04-25T18:39:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/features_common.bzl` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "2d7d4d5d_db3d740b",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/features_common.bzl",
+              "range": {
+                "startLine": 4,
+                "startChar": 0,
+                "endLine": 5,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "toolchains/cc/features_common.bzl",
+              "range": {
+                "startLine": 19,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "load(\":utils.bzl\", \"check_args\", \"filter_none\", \"tee_filter\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d126e4d983d1bf4be2da74f019e1626746e7e821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000075867180",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
+      "key": {
         "uuid": "59022fec_9fca5fa1",
         "filename": "toolchains/cc/linux_clang/BUILD.bazel",
         "patchSetId": 1
@@ -68,6 +116,44 @@
       "fixSuggestions": [
         {
           "fixId": "5ee0cca4_def41e0c",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/linux_clang/BUILD.bazel",
+              "range": {
+                "startLine": 45,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "    cxx_flags \u003d [\"-std:c++20\"],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d126e4d983d1bf4be2da74f019e1626746e7e821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000075867180",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
+      "key": {
+        "uuid": "d62c2cda_45bfb86f",
+        "filename": "toolchains/cc/linux_clang/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-04-25T18:39:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/linux_clang/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "772ecb76_1a765f8b",
           "description": "Buildifier Suggestion",
           "replacements": [
             {
@@ -139,6 +225,54 @@
       "robotRunId": "AR00000000000075867180",
       "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
       "key": {
+        "uuid": "d71fe6e5_6ab144a9",
+        "filename": "toolchains/cc/mac_clang/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-04-25T18:39:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/mac_clang/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "7bde1432_407b9b24",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/mac_clang/BUILD.bazel",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "    cxx_flags \u003d [\"-std:c++20\"],\n"
+            },
+            {
+              "path": "toolchains/cc/mac_clang/BUILD.bazel",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 111,
+                "endChar": 0
+              },
+              "replacement": "    cxx_flags \u003d [\"-std:c++20\"],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d126e4d983d1bf4be2da74f019e1626746e7e821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000075867180",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
+      "key": {
         "uuid": "28c2b52e_b3a42ece",
         "filename": "toolchains/cc/windows_clang/BUILD.bazel",
         "patchSetId": 1
@@ -154,6 +288,44 @@
       "fixSuggestions": [
         {
           "fixId": "be1ca8b6_073cf604",
+          "description": "Buildifier Suggestion",
+          "replacements": [
+            {
+              "path": "toolchains/cc/windows_clang/BUILD.bazel",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    cxx_flags \u003d [\"-std:c++20\"],\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d126e4d983d1bf4be2da74f019e1626746e7e821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000075867180",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3062762?revision\u003d1",
+      "key": {
+        "uuid": "45aa6e02_4a746fa3",
+        "filename": "toolchains/cc/windows_clang/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-04-25T18:39:03Z",
+      "side": 1,
+      "message": "File is not formatted. Run `buildifier toolchains/cc/windows_clang/BUILD.bazel` to format the file, or apply the suggested fix.",
+      "tag": "",
+      "fixSuggestions": [
+        {
+          "fixId": "864556ce_26d0716d",
           "description": "Buildifier Suggestion",
           "replacements": [
             {
