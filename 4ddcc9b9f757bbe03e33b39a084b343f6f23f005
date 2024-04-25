@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34eafd5d_7b576620",
+        "filename": "toolchains/cc/clang.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-04-25T01:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e805c8de_c9a38edb",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "4ddcc9b9f757bbe03e33b39a084b343f6f23f005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9804024e_ce83e005",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-16T19:35:04Z",
       "side": 1,
       "message": "One side effect of using `cc_toolchain_import` like this is that the lib will always be linked no matter what you\u0027re building. Possibly not harmful except for a clang warning and slightly slower linking performance.\n\nAlternative 1: using the `cc_import` rule instead, and having the targets directly depend on it. This avoids over-linking but you need to know which targets are requiring the lib and inject a dependency.\n\nAlternative 2: Do not specify the `[dynamic|static]_mode_libs` attributes, but put `:sysroot/usr/lib/libpulse.so` in `support_files` attr instead. You could then use `-l` linker flags on the targets to link (likely already the case?). To be safe, add `\":sysroot/usr/lib\"` to the `lib_search_paths` attr.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "4ddcc9b9f757bbe03e33b39a084b343f6f23f005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a483d13d_598f066c",
+        "filename": "toolchains/cc/linux_clang/gcc_lib.BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-04-25T01:14:21Z",
+      "side": 1,
+      "message": "Opted for cc_import",
+      "parentUuid": "9804024e_ce83e005",
       "range": {
         "startLine": 82,
         "startChar": 0,
