@@ -1,6 +1,7 @@
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load(
     "//build/bazel/rules:repository.bzl",
+    "import_aosp_crates",
     "json2bzl_repository",
     "selective_local_repository",
 )
@@ -212,4 +213,27 @@ register_toolchains(
 
 register_toolchains(
     "//build/bazel/toolchains/python:linux_x86_toolchain",
+)
+
+# Rust crates
+import_aosp_crates(
+    name = "aosp",
+    build_rule_location = "hardware/generic/goldfish/third_party/rust/crates",
+    crates = [
+        "byteorder",
+        "cfg-if",
+        "libc",
+        "log",
+        "once_cell",
+        "proc-macro2",
+        "quote",
+        "remain",
+        "syn",
+        "thiserror",
+        "thiserror-impl",
+        "unicode-ident",
+        "zerocopy-derive",
+        "zerocopy",
+    ],
+    location = "external/rust/crates",
 )

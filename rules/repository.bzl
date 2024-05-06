@@ -157,3 +157,57 @@ json2bzl_repository = repository_rule(
         ),
     },
 )
+
+def import_aosp_crate(name, location, build_rule_location):
+    """Imports a single AOSP crate as a new local repository.
+
+    Args:
+        name: The name of the crate (e.g., "libc").
+        location: The path to the directory containing the crate's source code.
+        build_rule_location: The relative path to the directory where the BUILD file
+            defining the crate's build rules is located.
+    """
+    native.new_local_repository(
+        name = name,
+        build_file = "//%s:BUILD.%s" % (build_rule_location, name),
+        path = "%s/%s" % (location, name),
+    )
+
+def import_aosp_crates(name, crates, location, build_rule_location):
+    """Imports multiple AOSP crates as local Bazel repositories.
+
+    This function iterates over a list of crate names, importing each one
+    as a new local repository. The imported crates can then be used as
+    dependencies in your Bazel build.
+
+    Prerequisites:
+
+    *   For each crate, a BUILD file named `BUILD.<crate>` must exist in
+        the directory specified by `build_rule_location`. This BUILD file
+        should contain the necessary rules to build the crate.
+    *   The source code for each crate must be located in a subdirectory
+        named `<crate>` under the directory specified by `location`.
+
+    Args:
+        name: The name of this rule (e.g., "aosp_crates"). This is required
+            for Bazel tooling and dependency management.
+        crates: A list of crate names to import.
+        location: The path to the directory containing the crates' source code.
+            Each crate's source should be in a subdirectory named after the crate.
+        build_rule_location: The path to the directory containing the BUILD files
+            for the crates. Each BUILD file should be named `BUILD.<crate>`.
+
+    Example:
+
+        import_aosp_crates(
+            name = "aosp",
+            crates = [
+                "byteorder",
+                "zerocopy",
+            ],
+            location = "external/rust/crates",
+            build_rule_location = "hardware/generic/goldfish/third_party/rust/crates"
+        )
+    """
+    for crate in crates:
+        import_aosp_crate(crate, location, build_rule_location)
