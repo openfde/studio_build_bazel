@@ -157,3 +157,42 @@ json2bzl_repository = repository_rule(
         ),
     },
 )
+
+def import_aosp_crate(name, prefix):
+    """Imports an AOSP (Android Open Source Project) crate into the current workspace.
+
+    Crates are expected to be under external/rust/crates/<name> and have a BUILD file in them.
+
+    Args:
+        name (str): The name of the crate to import.
+        prefix (str): Path where we can find this
+
+    Raises:
+        None
+
+    Returns:
+        None
+    """
+    native.new_local_repository(
+        name = name,
+        build_file = "//%s/%s:BUILD" % (prefix, name),
+        path = "%s/%s" % (prefix, name),
+    )
+
+def import_aosp_crates(name, crates, base):
+    """
+    Imports multiple AOSP (Android Open Source Project) crates into the current workspace.
+
+    Args:
+        name: Unused, needed for tooling.
+        crates (list): A list of crate names to import.
+        base: Base directory where to import crates from
+
+    Raises:
+        None
+
+    Returns:
+        None
+    """
+    for crate in crates:
+        import_aosp_crate(crate, base)
