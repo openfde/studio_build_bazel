@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000076938220",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3076054?revision\u003d2",
+      "key": {
+        "uuid": "dac206d5_fb9e71b7",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-05-07T00:50:02Z",
+      "side": 1,
+      "message": "The macro \"import_aosp_crates\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"import_aosp_crate\" on line 197.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_import_aosp_crates\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 36
+      },
+      "tag": "",
+      "revId": "c815238256349c71d75ee50459a6685b056776e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
