@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354649a8_d005c2d0",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-07T16:20:53Z",
+      "side": 1,
+      "message": "Nit: This option specifies where to find the executables, libraries, include files, and data files of the compiler itself (-B flag).",
+      "revId": "57088cc3ad2c1d19551d98e0378391ae79443e9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
