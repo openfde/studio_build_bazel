@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80085ac1_9ac388fb",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-08T21:50:45Z",
+      "side": 1,
+      "message": "nit: you may want to add a prefix or suffix to the repo name, to avoid any possible conflict with other repos in the future.",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6342010_e18cb1a0",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-08T21:50:45Z",
+      "side": 1,
+      "message": "nit: this is fine, but you can also opt for the more modern `\"{}, {}\".format(one, two)` syntax.",
+      "range": {
+        "startLine": 172,
+        "startChar": 21,
+        "endLine": 172,
+        "endChar": 66
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce4fab0_67c4c7a0",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-08T21:50:45Z",
+      "side": 1,
+      "message": "I think you don\u0027t need a name parameter for macros? You won\u0027t have a target with this name anyways since macros are expanded in analysis phase (like C macros).",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5666f3ed_cab5ed1d",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-08T21:50:45Z",
+      "side": 1,
+      "message": "nit: For simple declarations like these, maybe you can just use list comprehension:\n\n```python\n[\n  new_local_repository(\n    name \u003d create,\n    build_file \u003d \"//hardware/...:BUILD.{}\".format(create),\n    path \u003d \"external/../{}\".format(create),\n  ) for create in [\n    \"byteorder\",\n    ...\n  ]\n]\n```\n\nIt gives you a bit more flexibility in how you compose those paths, but it\u0027s your call.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 18
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
