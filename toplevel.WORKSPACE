@@ -241,3 +241,15 @@ register_toolchains(
         "zerocopy",
     ]
 ]
+
+new_local_repository(
+    name = "winapi",
+    build_file = "//hardware/generic/goldfish/third_party/windows/crates/winapi:BUILD",
+    path = "hardware/generic/goldfish/third_party/windows/crates/winapi",
+)
+
+new_local_repository(
+    name = "winapi-x86_64-pc-windows-gnu",
+    build_file = "//hardware/generic/goldfish/third_party/windows/crates/winapi-x86_64-pc-windows-gnu:BUILD",
+    path = "hardware/generic/goldfish/third_party/windows/crates/winapi-x86_64-pc-windows-gnu",
+)
