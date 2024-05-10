@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb13333_97209bd3",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-10T17:13:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80085ac1_9ac388fb",
+      "range": {
+        "startLine": 171,
+        "startChar": 15,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6342010_e18cb1a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-08T21:50:45Z",
       "side": 1,
       "message": "nit: this is fine, but you can also opt for the more modern `\"{}, {}\".format(one, two)` syntax.",
+      "range": {
+        "startLine": 172,
+        "startChar": 21,
+        "endLine": 172,
+        "endChar": 66
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7583e08_25fe1991",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-10T17:13:18Z",
+      "side": 1,
+      "message": "Removed in favor of the shorter solution",
+      "parentUuid": "f6342010_e18cb1a0",
       "range": {
         "startLine": 172,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62eb274d_d156b33b",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-10T17:13:18Z",
+      "side": 1,
+      "message": "I was getting buildifier warnings, with the message that this is required for tooling.",
+      "parentUuid": "0ce4fab0_67c4c7a0",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5666f3ed_cab5ed1d",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-05-08T21:50:45Z",
       "side": 1,
       "message": "nit: For simple declarations like these, maybe you can just use list comprehension:\n\n```python\n[\n  new_local_repository(\n    name \u003d create,\n    build_file \u003d \"//hardware/...:BUILD.{}\".format(create),\n    path \u003d \"external/../{}\".format(create),\n  ) for create in [\n    \"byteorder\",\n    ...\n  ]\n]\n```\n\nIt gives you a bit more flexibility in how you compose those paths, but it\u0027s your call.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 18
+      },
+      "revId": "866d4b94d8e5c0e9e717afd0b41088104822bade",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecdf711_fb7bc6f6",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-05-10T17:13:18Z",
+      "side": 1,
+      "message": "Let\u0027s do that.",
+      "parentUuid": "5666f3ed_cab5ed1d",
       "range": {
         "startLine": 219,
         "startChar": 0,
