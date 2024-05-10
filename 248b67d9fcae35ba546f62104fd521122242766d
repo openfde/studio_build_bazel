@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788ae004_18887222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-10T21:15:59Z",
+      "side": 1,
+      "message": "I hope we can somehow use [crate universe](https://bazelbuild.github.io/rules_rust/crate_universe.html) for this - or translate from Android.bp",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 90
+      },
+      "revId": "248b67d9fcae35ba546f62104fd521122242766d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b041479_d0be062d",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-05-10T21:15:59Z",
+      "side": 1,
+      "message": "the same nit as patch 1 - create names are quite generic so consider adding a prefix?",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 21
+      },
+      "revId": "248b67d9fcae35ba546f62104fd521122242766d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
