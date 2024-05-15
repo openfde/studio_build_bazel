@@ -13,4 +13,7 @@ build --nolegacy_external_runfiles
 # Enable windows symlink and runfiles
 startup --windows_enable_symlinks
 build:windows --enable_runfiles
+# build --incompatible_disable_legacy_proto_provider=true
 build --proto_compiler=@com_google_protobuf//:protoc
+build --proto_toolchain_for_cc=@com_google_protobuf//:cc_toolchain
+build --define grpc_no_xds=true
