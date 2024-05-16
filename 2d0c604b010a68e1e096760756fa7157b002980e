@@ -103,6 +103,32 @@
       "tag": "",
       "revId": "2d0c604b010a68e1e096760756fa7157b002980e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000078082519",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3089751?revision\u003d3",
+      "key": {
+        "uuid": "5b9c52df_06b04e61",
+        "filename": "rules/repository.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-05-16T19:00:09Z",
+      "side": 1,
+      "message": "The macro \"setup_aliases\" should have a keyword argument called \"name\".\n\nIt is considered a macro because it calls a rule or another macro \"native.bind\" on line 162.\n\nBy convention, every public macro needs a \"name\" argument (even if it doesn\u0027t use it).\nThis is important for tooling and automation.\n\n  * If this function is a helper function that\u0027s not supposed to be used outside of this file,\n    please make it private (e.g. rename it to \"_setup_aliases\").\n  * Otherwise, add a \"name\" argument. If possible, use that name when calling other macros/rules. http://go/buildifier-warnings#unnamed-macro",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "tag": "",
+      "revId": "2d0c604b010a68e1e096760756fa7157b002980e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
