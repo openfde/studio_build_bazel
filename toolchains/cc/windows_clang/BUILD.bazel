@@ -96,6 +96,7 @@ cc_toolchain_config(
     ],
     identifier = "win_clangcl_x64",
     target_cpu = "k8",
+    compiler_name = "clang-cl",
     toolchain_imports = _x64_imports,
 )
 

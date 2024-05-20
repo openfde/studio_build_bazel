@@ -60,6 +60,7 @@ cc_toolchain_config(
     identifier = "macos_clang_x64",
     sysroot = "@macos_sdk//:sdk",
     target_cpu = "k8",
+    compiler_name = "clang",
     toolchain_imports = _imports,
 )
 
@@ -142,6 +143,7 @@ cc_toolchain_config(
     identifier = "macos_clang_arm64",
     sysroot = "@macos_sdk//:sdk",
     target_cpu = "arm64",
+    compiler_name = "clang",
     toolchain_imports = _imports,
 )
 

@@ -73,6 +73,7 @@ cc_toolchain_config(
         "//conditions:default": "@gcc_lib//:sysroot",
     }),
     target_cpu = "k8",
+    compiler_name = "clang",
     toolchain_imports = _x64_imports,
 )
 
