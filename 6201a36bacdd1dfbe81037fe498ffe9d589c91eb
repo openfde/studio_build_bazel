@@ -51,6 +51,58 @@
       "tag": "",
       "revId": "6201a36bacdd1dfbe81037fe498ffe9d589c91eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000079208596",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3101863?revision\u003d2",
+      "key": {
+        "uuid": "58548e98_e48a8b19",
+        "filename": "perfetto_overrides/perfetto_cfg.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-05-25T01:46:04Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "6201a36bacdd1dfbe81037fe498ffe9d589c91eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000079208596",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3101863?revision\u003d2",
+      "key": {
+        "uuid": "c3a708e7_6a31aa60",
+        "filename": "perfetto_overrides/perfetto_cfg.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-05-25T01:46:04Z",
+      "side": 1,
+      "message": "Variable \"kwargs\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "tag": "",
+      "revId": "6201a36bacdd1dfbe81037fe498ffe9d589c91eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
