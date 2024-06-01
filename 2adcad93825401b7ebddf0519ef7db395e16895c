@@ -70,6 +70,30 @@
       },
       "revId": "2adcad93825401b7ebddf0519ef7db395e16895c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733ff966_339acc3f",
+        "filename": "rules/apis/api_surface.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3345113
+      },
+      "writtenOn": "2024-06-01T21:33:43Z",
+      "side": 1,
+      "message": "\u003e Acknowledged\nhttps://stackblitz.com/~/github.com/abirhasan132/README.md",
+      "parentUuid": "87bfb43b_d713b261",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "2adcad93825401b7ebddf0519ef7db395e16895c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

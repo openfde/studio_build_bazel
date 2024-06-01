@@ -16,6 +16,23 @@
       "message": "https://github.com/abirhasan132",
       "revId": "3d65c69b4ef884360209bf44f207efb418805078",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd356d09_756fe217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3345113
+      },
+      "writtenOn": "2024-06-01T21:33:43Z",
+      "side": 1,
+      "message": "async function startDevServer() {\n  const installProcess \u003d await webcontainerInstance.spawn(\u0027npm\u0027, [\u0027install\u0027]);\n\n  const installExitCode \u003d await installProcess.exit;\n\n  if (installExitCode !\u003d\u003d 0) {\n    throw new Error(\u0027Unable to run npm install\u0027);\n  }\n\n  // `npm run dev`\n  await webcontainerInstance.spawn(\u0027npm\u0027, [\u0027run\u0027, \u0027dev\u0027]);\n}",
+      "revId": "3d65c69b4ef884360209bf44f207efb418805078",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
