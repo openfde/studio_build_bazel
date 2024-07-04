@@ -16,10 +16,15 @@
 source $(cd $(dirname $BASH_SOURCE) &> /dev/null && pwd)/../../make/shell_utils.sh
 require_top
 
+if [[ "$1" == "--refresh" ]]; then
+    $(gettop)/build/soong/soong_ui.bash --make-mode all_aconfig_declarations
+    exit $?
+fi
+
 aconfig="$ANDROID_SOONG_HOST_OUT"/bin/aconfig
 flags_file="$(getoutdir)"/soong/.intermediates/all_aconfig_declarations.pb
 if [[ ! -f "$aconfig" || ! -f "$flags_file" ]]; then
-   echo "Missing dependencies: please run 'm all_aconfig_declarations' and try again."
+   echo "Missing dependencies: please run 'printflags --refresh' and try again."
    exit 1
 fi
 $aconfig dump-cache --cache "$flags_file" "$@"
