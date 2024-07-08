@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2c9fcf_98fde6b0",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2024-07-08T17:07:06Z",
+      "side": 1,
+      "message": "Consider updating this error message, or maybe even automatically doing the refresh.",
+      "revId": "4b47d4fc8052ad2fdc3604f5411e7457668bca8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
