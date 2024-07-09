@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4482deca_427ce4f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-07-09T18:07:02Z",
+      "side": 1,
+      "message": "That commit won\u0027t work without the rest changes. Instead of reverting, let me see if I can fix the rest commits quickly.",
+      "revId": "54e752d6979f96730457e9624325ed061348cd91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
