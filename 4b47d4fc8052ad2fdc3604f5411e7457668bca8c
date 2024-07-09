@@ -34,6 +34,24 @@
       "parentUuid": "6b2c9fcf_98fde6b0",
       "revId": "4b47d4fc8052ad2fdc3604f5411e7457668bca8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4513e5e3_fa245103",
+        "filename": "bin/printflags",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2024-07-09T15:09:40Z",
+      "side": 1,
+      "message": "Short of always running `m all_aconfig_declarations`, I don\u0027t believe so.  If it\u0027s current, then it \"only\" adds 10-15 seconds to the command. :/\n\nIf `all_aconfig_declarations` also dropped an artifact that had the value of `RELEASE_ACONFIG_VALUE_SETS`, then you could compare that artifact to the value from `get_build_var RELEASE_ACONFIG_VALUE_SETS`.  If they\u0027re different, then it\u0027s stale.  If they\u0027re the same, then the only staleness comes from updated values in the aconfig value sets (could still be quite stale, if I updated `aconfig/{TARGET_RELEASE}/....` since I last generated all_aconfig_declarations.",
+      "parentUuid": "9824de39_74c81d15",
+      "revId": "4b47d4fc8052ad2fdc3604f5411e7457668bca8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
