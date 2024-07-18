@@ -143,7 +143,7 @@ default_java_toolchain(
         "//conditions:default": ["@rules_java_builtin//toolchains:platformclasspath"],
     }),
     # TODO(b/218720643): Support switching between multiple JDKs.
-    java_runtime = "//prebuilts/jdk/jdk17:jdk17_runtime",
+    java_runtime = "//prebuilts/jdk/jdk21:jdk17_runtime",
     misc = errorprone_global_flags + DEFAULT_JAVACOPTS + constants.CommonJdkFlags,
     source_version = select(java_version_select_dict),
     target_version = select(java_version_select_dict),
