@@ -16,6 +16,23 @@
       "message": "Infra failures due to b/172056243 and b/172063886. Unrelated to markdown changes.",
       "revId": "fdffb3bc883ffe829c7b2bb95249390a6f310366",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32579006_e5318c96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3543974
+      },
+      "writtenOn": "2024-07-19T14:00:02Z",
+      "side": 1,
+      "message": "1479552: Add concepts.md with a basic table mapping concepts between build systems. | https://android-review.googlesource.com/c/platform/build/bazel/+/1479552",
+      "revId": "fdffb3bc883ffe829c7b2bb95249390a6f310366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
