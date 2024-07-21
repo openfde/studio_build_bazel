@@ -17,17 +17,14 @@ load("//build/bazel/rules:api_surfaces_injection.bzl", "api_surfaces_repository"
 # TODO: Once BUILD files for stubs are checked-in, this should be converted to a local_repository.
 api_surfaces_repository(name = "api_surfaces")
 
-local_repository(
-    name = "bazel_skylib",
-    path = "external/bazel-skylib",
+load("//build/bazel_common_rules/workspace:external.bzl", "import_external_repositories")
+
+import_external_repositories(
+    bazel_skylib = True,
+    io_abseil_py = True,
 )
 
 load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
-
-local_repository(
-    name = "io_abseil_py",
-    path = "external/python/absl-py",
-)
 
 bazel_skylib_workspace()
 
