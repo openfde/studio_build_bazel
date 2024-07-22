@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e1b677_23fb51a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-07-22T21:48:08Z",
+      "side": 1,
+      "message": "Does linux has the same issue? It would be a bummer because `-lc++` only makes clang to link libc++, but bazel won\u0027t emit the corresponding rpath or do its bin-place for tests. On mac it\u0027s probably okay since macOS come with libc++ installed. But for linux this would cause tests to fail.\n\nIf we really need to make everything work, a bazel patch is maybe the only option here (see also https://github.com/bazelbuild/bazel/issues/16520)",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "5ded6a5276ded9eb1403a54e6000401a4edab13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
