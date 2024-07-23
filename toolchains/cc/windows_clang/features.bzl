@@ -448,6 +448,9 @@ opt_feature = feature(
                     # time.
                     "/Gy",
                     "/Gw",
+                    # Disable security checks, "we know what we are doing"
+                    "/GS-",
+                    "/GR",
                 ]),
             ],
         ),

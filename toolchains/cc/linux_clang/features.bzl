@@ -598,11 +598,14 @@ opt_feature = feature(
             actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
-                    "-O2",
+                    # Let's go very aggressive
+                    "-O3",
+                    # No debug symbols.
+                    "-g0",
+                    # Enables Link-Time Optimization
+                    "-flto",
                     # Buffer overrun detection.
                     "-D_FORTIFY_SOURCE=1",
-                    # Disable assertions
-                    "-DNDEBUG",
                     # Allow removal of unused sections and code folding at link
                     # time.
                     "-ffunction-sections",
