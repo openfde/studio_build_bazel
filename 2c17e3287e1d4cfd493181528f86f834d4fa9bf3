@@ -46,6 +46,30 @@
       },
       "revId": "2c17e3287e1d4cfd493181528f86f834d4fa9bf3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f16553c_e7b444f4",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-07-25T19:49:26Z",
+      "side": 0,
+      "message": "Could you please confirm that assert are indeed disabled by adding `assert(some_nonsense);`. This should be ignored if asserts are disabled.",
+      "parentUuid": "2fd14637_4ff28749",
+      "range": {
+        "startLine": 605,
+        "startChar": 22,
+        "endLine": 605,
+        "endChar": 29
+      },
+      "revId": "2c17e3287e1d4cfd493181528f86f834d4fa9bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
