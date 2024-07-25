@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000085797451",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3191450?revision\u003d3",
+      "key": {
+        "uuid": "f42fbc77_3c9b0e5a",
+        "filename": "toolchains/cc/features_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-07-25T11:09:31Z",
+      "side": 1,
+      "message": "\"print()\" is a debug function and shouldn\u0027t be submitted. http://go/buildifier-warnings#print",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 221,
+        "endChar": 16
+      },
+      "tag": "",
+      "revId": "f7090e38371f4ca10923528a98efbe399dd1573a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000085797451",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3191450?revision\u003d3",
+      "key": {
+        "uuid": "442bcf1b_a528797c",
+        "filename": "toolchains/cc/features_common.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-07-25T11:09:31Z",
+      "side": 1,
+      "message": "Function \"_filter_ndebug_flags\" is unused. Please remove it. http://go/buildifier-warnings#unused-variable",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 16
+      },
+      "tag": "",
+      "revId": "f7090e38371f4ca10923528a98efbe399dd1573a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
