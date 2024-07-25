@@ -22,6 +22,30 @@
       },
       "revId": "2c17e3287e1d4cfd493181528f86f834d4fa9bf3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd14637_4ff28749",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-07-25T19:46:13Z",
+      "side": 0,
+      "message": "Likely, this explicitly disables assertions for the release configuration.",
+      "parentUuid": "1e4fb375_2cc61322",
+      "range": {
+        "startLine": 605,
+        "startChar": 22,
+        "endLine": 605,
+        "endChar": 29
+      },
+      "revId": "2c17e3287e1d4cfd493181528f86f834d4fa9bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
