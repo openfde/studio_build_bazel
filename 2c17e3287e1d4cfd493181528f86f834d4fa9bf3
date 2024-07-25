@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4fb375_2cc61322",
+        "filename": "toolchains/cc/linux_clang/features.bzl",
+        "patchSetId": 5
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2024-07-25T14:26:19Z",
+      "side": 0,
+      "message": "Somehow they worked for me. May I also have an optimized build with assertions?",
+      "range": {
+        "startLine": 605,
+        "startChar": 22,
+        "endLine": 605,
+        "endChar": 29
+      },
+      "revId": "2c17e3287e1d4cfd493181528f86f834d4fa9bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
