@@ -22,6 +22,30 @@
       },
       "revId": "5ded6a5276ded9eb1403a54e6000401a4edab13c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b3cfb6_71d8a1ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-07-29T11:59:30Z",
+      "side": 1,
+      "message": "No, that\u0027s the weird part. It seems to be isolated to MacOS only.",
+      "parentUuid": "43e1b677_23fb51a5",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "5ded6a5276ded9eb1403a54e6000401a4edab13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
