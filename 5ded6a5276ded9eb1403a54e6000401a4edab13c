@@ -46,6 +46,30 @@
       },
       "revId": "5ded6a5276ded9eb1403a54e6000401a4edab13c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0573d1_b08d1520",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-07-31T22:54:33Z",
+      "side": 1,
+      "message": "SG. Then the only drawback of the workaround here is making tests less hermetic. I should still think about changing bazel, since bazel currently can\u0027t support linking a hermetic libc++ dynamically thru the toolchain with rpath and runtime setup etc all in place.",
+      "parentUuid": "a7b3cfb6_71d8a1ef",
+      "range": {
+        "startLine": 12,
+        "startChar": 14,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "5ded6a5276ded9eb1403a54e6000401a4edab13c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
