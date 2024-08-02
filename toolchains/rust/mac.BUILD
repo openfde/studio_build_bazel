@@ -39,22 +39,12 @@ native_binary(
     out = "rustfmt",
 )
 
-filegroup(
-    name = "llvm_cov_bin",
-    srcs = ["lib/rustlib/aarch64-apple-darwin/bin/llvm-cov"],
-)
-
-filegroup(
-    name = "llvm_profdata_bin",
-    srcs = ["lib/rustlib/aarch64-apple-darwin/bin/llvm-profdata"],
-)
-
 rust_stdlib_filegroup(
     name = "rust_std_arm64",
-    srcs = glob(["lib/rustlib/aarch64-apple-darwin/lib/*.rlib"]),
+    srcs = glob(["lib/rustlib/aarch64-apple-darwin/lib/**"]),
 )
 
 rust_stdlib_filegroup(
     name = "rust_std_x64",
-    srcs = glob(["lib/rustlib/x86_64-apple-darwin/lib/*.rlib"]),
+    srcs = glob(["lib/rustlib/x86_64-apple-darwin/lib/**"]),
 )
