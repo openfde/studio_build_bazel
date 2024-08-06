@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000087158128",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/3101863?revision\u003d3",
+      "key": {
+        "uuid": "fb1ceb89_c9c1db02",
+        "filename": "perfetto_overrides/perfetto_cfg.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2024-08-06T15:59:51Z",
+      "side": 1,
+      "message": "The file has no module docstring.\nA module docstring is a string literal (not a comment) which should be the first statement of a file (it may follow comment lines). http://go/buildifier-warnings#module-docstring",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "tag": "",
+      "revId": "6d6f2b7b3b9c81505814cb4aca9742ba61c45d5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
