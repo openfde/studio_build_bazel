@@ -45,6 +45,30 @@
       },
       "revId": "248b67d9fcae35ba546f62104fd521122242766d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee246350_775769d4",
+        "filename": "toplevel.WORKSPACE",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-08-13T16:43:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b041479_d0be062d",
+      "range": {
+        "startLine": 223,
+        "startChar": 15,
+        "endLine": 223,
+        "endChar": 21
+      },
+      "revId": "248b67d9fcae35ba546f62104fd521122242766d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
