@@ -1,0 +1,29 @@
+From 189a90f76f60b41f03d8d137cac874dc05d171d2 Mon Sep 17 00:00:00 2001
+From: Zach Yu <zachyu@google.com>
+Date: Wed, 21 Aug 2024 11:41:29 -0700
+Subject: [PATCH 1/1] Use `short_path` when generating sysroot.
+
+`short_path` is equivalent to `path` for source files, but returns the "mapped" path for generated files instead of their execroot path. This allows patching the toolchain sysroot with rules like `copy_file()`, etc.
+---
+ rust/toolchain.bzl | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/rust/toolchain.bzl b/rust/toolchain.bzl
+index 1ff73e6c..86bc08f0 100644
+--- a/rust/toolchain.bzl
++++ b/rust/toolchain.bzl
+@@ -329,9 +329,9 @@ def _symlink_sysroot_tree(ctx, name, target):
+         # The code blow attempts to parse any workspace names out of the
+         # path. For local targets, this code is a noop.
+         if target.label.workspace_root:
+-            file_path = file.path.split(target.label.workspace_root, 1)[-1]
++            file_path = file.short_path.split(target.label.workspace_root, 1)[-1]
+         else:
+-            file_path = file.path
++            file_path = file.short_path
+ 
+         symlink = ctx.actions.declare_file("{}/{}".format(name, file_path.lstrip("/")))
+ 
+-- 
+2.46.0.windows.1
+
