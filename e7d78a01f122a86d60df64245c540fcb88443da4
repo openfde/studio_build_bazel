@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd26ceb0_baceaf15",
+        "filename": "base.bazelrc",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356264
+      },
+      "writtenOn": "2024-09-11T17:36:06Z",
+      "side": 1,
+      "message": "nit: I would maybe move this into the CI config, and make setting up credentials a user configured manual step. The reason is ideally for linux, users can use bazel\u0027s credential helper and use gcert/loas cxf. If this option is set, they need to do both, which is something we should eventually fix for the studio configs",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 45
+      },
+      "revId": "e7d78a01f122a86d60df64245c540fcb88443da4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
