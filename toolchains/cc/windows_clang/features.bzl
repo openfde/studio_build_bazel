@@ -8,6 +8,8 @@ load(
     "CPP_SOURCE_ACTIONS",
     "C_COMPILE_ACTIONS",
     "LINK_ACTIONS",
+    "LTO_BACKEND_ACTIONS",
+    "LTO_INDEX_ACTIONS",
     "OBJC_COMPILE_ACTIONS",
 )
 load(
@@ -149,7 +151,7 @@ def_file_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     flags = ["/DEF:%{def_file_path}"],
@@ -165,7 +167,7 @@ dynamic_link_cpp_runtimes_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile],
+            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile] + LTO_BACKEND_ACTIONS,
             flag_groups = [flag_group(flags = ["/MD"])],
             with_features = [with_feature_set(not_features = ["dbg"])],
         ),
@@ -175,7 +177,7 @@ dynamic_link_cpp_runtimes_feature = feature(
             with_features = [with_feature_set(features = ["dbg"])],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [flag_group(flags = ["/DEFAULTLIB:msvcrt.lib"])],
             with_features = [with_feature_set(not_features = ["dbg"])],
         ),
@@ -197,7 +199,7 @@ external_include_paths_feature = feature(
             actions = CPP_SOURCE_ACTIONS + C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + [
                 ACTION_NAMES.preprocess_assemble,
                 ACTION_NAMES.linkstamp_compile,
-            ],
+            ] + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(
                     flags = ["/external:I%{external_include_paths}"],
@@ -213,11 +215,11 @@ generate_pdb_file_feature = feature(
     name = "generate_pdb_file",
     flag_sets = [
         flag_set(
-            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile],
+            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile] + LTO_BACKEND_ACTIONS,
             flag_groups = [flag_group(flags = ["/Zi"])],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [flag_group(flags = ["/DEBUG"])],
         ),
     ],
@@ -285,7 +287,7 @@ def get_toolchain_include_paths_feature(import_config):
                 actions = CPP_SOURCE_ACTIONS + C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + [
                     ACTION_NAMES.preprocess_assemble,
                     ACTION_NAMES.linkstamp_compile,
-                ],
+                ] + LTO_BACKEND_ACTIONS,
                 env_entries = [
                     env_entry(
                         key = "INCLUDE",
@@ -302,7 +304,7 @@ def get_toolchain_lib_search_paths_feature(import_config_msvc, import_config_gnu
         enabled = True,
         env_sets = [
             env_set(
-                actions = LINK_ACTIONS,
+                actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
                 env_entries = [
                     env_entry(
                         key = "LIB",
@@ -314,7 +316,7 @@ def get_toolchain_lib_search_paths_feature(import_config_msvc, import_config_gnu
         ],
         flag_sets = [
             flag_set(
-                actions = LINK_ACTIONS,
+                actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
                 flag_groups = filter_none([
                     check_args(
                         len,
@@ -333,14 +335,14 @@ def get_toolchain_link_flags_feature(flags_msvc, flags_gnu):
         enabled = True,
         flag_sets = [
             flag_set(
-                actions = LINK_ACTIONS,
+                actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
                 flag_groups = filter_none([
                     check_args(len, flag_group, flags = flags_msvc),
                 ]),
                 with_features = [WITH_MODE_MSVC],
             ),
             flag_set(
-                actions = LINK_ACTIONS,
+                actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
                 flag_groups = filter_none([
                     check_args(len, flag_group, flags = flags_gnu),
                 ]),
@@ -362,7 +364,7 @@ include_paths_feature = feature(
             actions = CPP_SOURCE_ACTIONS + C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + [
                 ACTION_NAMES.preprocess_assemble,
                 ACTION_NAMES.linkstamp_compile,
-            ],
+            ] + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(
                     flags = ["/I%{quote_include_paths}"],
@@ -389,6 +391,8 @@ interface_library_output_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.lto_index_for_dynamic_library,
+                ACTION_NAMES.lto_index_for_nodeps_dynamic_library,
             ],
             flag_groups = [
                 flag_group(
@@ -405,8 +409,12 @@ libraries_to_link_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
+                flag_group(
+                    expand_if_true = "thinlto_param_file",
+                    flags = ["@%{thinlto_param_file}"],
+                ),
                 flag_group(
                     expand_if_available = "libraries_to_link",
                     iterate_over = "libraries_to_link",
@@ -484,7 +492,7 @@ opt_feature = feature(
     name = "opt",
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     "/O2",
@@ -499,7 +507,7 @@ opt_feature = feature(
             ],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     # Control flow guards
@@ -517,7 +525,7 @@ output_execpath_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     flags = ["/OUT:%{output_execpath}"],
@@ -533,7 +541,7 @@ parse_showincludes_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS + LTO_BACKEND_ACTIONS,
             flag_groups = [flag_group(flags = ["/showIncludes"])],
         ),
     ],
@@ -544,7 +552,7 @@ preprocessor_defines_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(
                     iterate_over = "preprocessor_defines",
@@ -568,6 +576,8 @@ shared_flag_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.lto_index_for_dynamic_library,
+                ACTION_NAMES.lto_index_for_nodeps_dynamic_library,
             ],
             flag_groups = [flag_group(flags = ["/DLL"])],
         ),
@@ -575,6 +585,8 @@ shared_flag_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.lto_index_for_dynamic_library,
+                ACTION_NAMES.lto_index_for_nodeps_dynamic_library,
             ],
             flag_groups = [flag_group(flags = ["-entry=DllMainCRTStartup"])],
             with_features = [WITH_MODE_GNU],
@@ -586,7 +598,7 @@ static_link_cpp_runtimes_feature = feature(
     name = "static_link_cpp_runtimes",
     flag_sets = [
         flag_set(
-            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile],
+            actions = [ACTION_NAMES.c_compile, ACTION_NAMES.cpp_compile] + LTO_BACKEND_ACTIONS,
             flag_groups = [flag_group(flags = ["/MT"])],
             with_features = [with_feature_set(not_features = ["dbg"])],
         ),
@@ -596,7 +608,7 @@ static_link_cpp_runtimes_feature = feature(
             with_features = [with_feature_set(features = ["dbg"])],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [flag_group(flags = ["/DEFAULTLIB:libcmt.lib"])],
             with_features = [with_feature_set(not_features = ["dbg"])],
         ),
@@ -618,6 +630,83 @@ supports_interface_shared_libraries_feature = feature(
 targets_windows_feature = feature(
     name = "targets_windows",
     enabled = True,
+)
+
+thinlto_feature = feature(
+    name = "thin_lto",
+    enabled = True,
+    flag_sets = [
+        flag_set(
+            actions = [
+                ACTION_NAMES.c_compile,
+                ACTION_NAMES.cpp_compile,
+            ] + LINK_ACTIONS + LTO_INDEX_ACTIONS,
+            flag_groups = [
+                flag_group(flags = ["-flto=thin", "-fwhole-program-vtables"]),
+                flag_group(
+                    expand_if_available = "lto_indexing_bitcode_file",
+                    flags = [
+                        "-fthin-link-bitcode=%{lto_indexing_bitcode_file}",
+                    ],
+                ),
+            ],
+        ),
+        flag_set(
+            actions = [ACTION_NAMES.linkstamp_compile],
+            flag_groups = [flag_group(flags = ["/D BUILD_LTO_TYPE=thin"])],
+        ),
+        flag_set(
+            actions = LTO_INDEX_ACTIONS,
+            flag_groups = [
+                flag_group(
+                    expand_if_available = "thinlto_indexing_param_file",
+                    flags = [
+                        "/thinlto-index-only:%{thinlto_indexing_param_file}",
+                    ],
+                ),
+                flag_group(
+                    expand_if_not_available = "thinlto_indexing_param_file",
+                    flags = [
+                        "/thinlto-index-only",
+                    ],
+                ),
+                flag_group(flags = [
+                    "/thinlto-emit-imports-files",
+                    "/thinlto-prefix-replace:%{thinlto_prefix_replace}",
+                ]),
+                flag_group(
+                    expand_if_available = "thinlto_object_suffix_replace",
+                    flags = [
+                        "/thinlto-object-suffix-replace:%{thinlto_object_suffix_replace}",
+                    ],
+                ),
+                flag_group(
+                    expand_if_available = "thinlto_merged_object_file",
+                    flags = [
+                        "/lto-obj-path:%{thinlto_merged_object_file}",
+                    ],
+                ),
+            ],
+        ),
+        flag_set(
+            actions = LTO_BACKEND_ACTIONS,
+            flag_groups = [
+                flag_group(flags = [
+                    "/c",
+                    "-fthinlto-index=%{thinlto_index}",
+                    "/Fo",
+                    "%{thinlto_output_object_file}",
+                    "-Xclang",
+                    "-x",
+                    "-Xclang",
+                    "ir",
+                    "-Xclang",
+                    "%{thinlto_input_bitcode_file}",
+                ]),
+            ],
+        ),
+    ],
+    requires = [feature_set(features = ["opt"])],
 )
 
 windows_export_all_symbols_feature = feature(

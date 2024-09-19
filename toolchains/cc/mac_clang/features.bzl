@@ -6,6 +6,8 @@ load(
     "C_COMPILE_ACTIONS",
     "LINK_ACTIONS",
     "OBJC_COMPILE_ACTIONS",
+    "LTO_BACKEND_ACTIONS",
+    "LTO_INDEX_ACTIONS",
 )
 load(
     "@//build/bazel/toolchains/cc:features_common.bzl",
@@ -24,7 +26,6 @@ load(
     "toolchain_import_configs",
     "user_compile_flags_feature",
     "user_link_flags_feature",
-    "user_objc_compile_flags_feature",
 )
 load(
     "@//build/bazel/toolchains/cc:rules.bzl",
@@ -58,6 +59,7 @@ load(
     "shared_flag_feature",
     "strip_debug_symbols_feature",
     "sysroot_feature",
+    "thinlto_feature",
     "tsan_feature",
 )
 load("@bazel_tools//tools/build_defs/cc:action_names.bzl", "ACTION_NAMES")
@@ -75,7 +77,7 @@ rpath_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     iterate_over = "runtime_library_search_directories",
@@ -103,6 +105,8 @@ set_install_name_feature = feature(
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
                 ACTION_NAMES.objc_executable,
+                ACTION_NAMES.lto_index_for_dynamic_library,
+                ACTION_NAMES.lto_index_for_nodeps_dynamic_library,
             ],
             flag_groups = [
                 flag_group(
@@ -123,7 +127,7 @@ libraries_to_link_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     expand_if_true = "thinlto_param_file",
@@ -246,6 +250,7 @@ force_pic_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_executable,
                 ACTION_NAMES.objc_executable,
+                ACTION_NAMES.lto_index_for_executable,
             ],
             flag_groups = [
                 flag_group(
@@ -261,15 +266,13 @@ opt_feature = feature(
     name = "opt",
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     # Let's go very aggressive
                     "-O3",
                     # No debug symbols.
                     "-g0",
-                    # Enables Link-Time Optimization
-                    "-flto",
                     # Buffer overrun detection.
                     "-D_FORTIFY_SOURCE=1",
                     # Allow removal of unused sections at link time.
@@ -281,7 +284,7 @@ opt_feature = feature(
             ],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     "-Wl,-dead_strip",
@@ -311,6 +314,7 @@ def _cc_features_impl(ctx):
         includes_feature,
         include_paths_feature,
         get_toolchain_include_paths_feature(import_config),
+        thinlto_feature,
         shared_flag_feature,
         linkstamps_feature,
         output_execpath_feature,
@@ -336,7 +340,6 @@ def _cc_features_impl(ctx):
         get_toolchain_compile_flags_feature(ctx.attr.compile_flags),
         get_toolchain_cxx_flags_feature(ctx.attr.cxx_flags),
         user_compile_flags_feature,
-        user_objc_compile_flags_feature,
         ### End flag ordering ##
         sysroot_feature,
         linker_param_file_feature,
