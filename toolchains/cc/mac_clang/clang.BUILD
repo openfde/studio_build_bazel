@@ -30,7 +30,7 @@ filegroup(
 
 cc_tool(
     name = "clang",
-    applied_actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + ASSEMBLE_ACTIONS + LINK_ACTIONS,
+    applied_actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + ASSEMBLE_ACTIONS + LINK_ACTIONS + LTO_BACKEND_ACTIONS + LTO_INDEX_ACTIONS,
     env = select({
         "@//build/bazel/toolchains/cc:is_bootstrap": {},
         "//conditions:default": {
@@ -38,18 +38,17 @@ cc_tool(
         },
     }),
     runfiles = glob(
-        ["bin/*"],
+        [
+            "bin/clang*",
+            "bin/*lld",
+        ],
         exclude = [
             "bin/clang-check",
             "bin/clangd",
             "bin/*clang-format",
             "bin/clang-tidy*",
-            "bin/lldb*",
-            "bin/llvm-bolt",
-            "bin/llvm-config",
-            "bin/llvm-cfi-verify",
         ],
-    ),
+    ) + ["bin/lld-link"],
     tool = select({
         "@//build/bazel/toolchains/cc:is_bootstrap": ":bin/clang",
         "//conditions:default": "@//build/bazel/toolchains/cc:wrapper",
@@ -66,18 +65,17 @@ cc_tool(
         },
     }),
     runfiles = glob(
-        ["bin/*"],
+        [
+            "bin/clang*",
+            "bin/*lld",
+        ],
         exclude = [
             "bin/clang-check",
             "bin/clangd",
             "bin/*clang-format",
             "bin/clang-tidy*",
-            "bin/lldb*",
-            "bin/llvm-bolt",
-            "bin/llvm-config",
-            "bin/llvm-cfi-verify",
         ],
-    ),
+    ) + ["bin/lld-link"],
     tool = select({
         "@//build/bazel/toolchains/cc:is_bootstrap": ":bin/clang++",
         "//conditions:default": "@//build/bazel/toolchains/cc:wrapper",
