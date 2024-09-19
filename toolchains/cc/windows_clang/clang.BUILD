@@ -29,17 +29,16 @@ filegroup(
 
 cc_tool(
     name = "clang-cl",
-    applied_actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS,
+    applied_actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS + LTO_BACKEND_ACTIONS,
     runfiles = glob(
-        ["bin/*"],
+        [
+            "bin/clang*",
+        ],
         exclude = [
             "bin/clang-check.exe",
             "bin/clang-format.exe",
-            "bin/git-clang-format",
+            "bin/clang-scan-deps.exe",
             "bin/clang-tidy.exe",
-            "bin/lldb*",
-            "bin/llvm-config.exe",
-            "bin/llvm-cfi-verify.exe",
         ],
     ),
     tool = ":bin/clang-cl.exe",
@@ -47,17 +46,14 @@ cc_tool(
 
 cc_tool(
     name = "link",
-    applied_actions = LINK_ACTIONS,
+    applied_actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
     runfiles = glob(
-        ["bin/*"],
+        [
+            "bin/*lld.exe",
+            "bin/*.dll",
+        ],
         exclude = [
-            "bin/clang-check.exe",
-            "bin/clang-format.exe",
-            "bin/git-clang-format",
-            "bin/clang-tidy.exe",
-            "bin/lldb*",
-            "bin/llvm-config.exe",
-            "bin/llvm-cfi-verify.exe",
+            "bin/liblldb.dll",
         ],
     ),
     tool = ":bin/lld-link.exe",
