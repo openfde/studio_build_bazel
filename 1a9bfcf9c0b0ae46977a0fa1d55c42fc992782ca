@@ -16,6 +16,24 @@
       "message": "What will the default be now?",
       "revId": "1a9bfcf9c0b0ae46977a0fa1d55c42fc992782ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7611b6_152e1814",
+        "filename": "toolchains/cc/mac_clang/features.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-09-23T21:17:48Z",
+      "side": 1,
+      "message": "The [BUILD file](http://cs/h/android/platform/superproject/+/emu-dev:build/bazel/toolchains/cc/mac_clang/BUILD.bazel;drc\u003d34ebfcfddac78aeb3de0f779b61f8437aec48150;l\u003d129) already specified `c++17` so this default is unused.\n\nIf you add a target without setting `-std` in cxx_flags, you\u0027ll be using the clang-default.",
+      "parentUuid": "160cdfd0_1d6c0e45",
+      "revId": "1a9bfcf9c0b0ae46977a0fa1d55c42fc992782ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
