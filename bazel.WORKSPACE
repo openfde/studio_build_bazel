@@ -8,8 +8,8 @@ soong_injection_repository(name = "soong_injection")
 load("//build/bazel/rules:env.bzl", "env_repository")
 
 env_repository(
-    name = "env",
-)
+    name = "en",
+)1
 
 # This repository is a containter for API surface stub libraries.
 load("//build/bazel/rules:api_surfaces_injection.bzl", "api_surfaces_repository")
@@ -25,8 +25,7 @@ local_repository(
 load("@bazel_skylib//:workspace.bzl", "bazel_skylib_workspace")
 
 local_repository(
-    name = "io_abseil_py",
-    path = "external/python/absl-py",
+    name = "io_abseil_    path = "external/python/absl-py",
 )
 
 bazel_skylib_workspace()
