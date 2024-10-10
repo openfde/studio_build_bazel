@@ -19,6 +19,7 @@ load(
     "no_legacy_features",
     "no_stripping_feature",
     "static_linking_mode_feature",
+    "strip_flags_feature",
     "supports_dynamic_linker_feature",
     "toolchain_import_configs",
     "user_compile_flags_feature",
@@ -642,7 +643,6 @@ def _cc_features_impl(ctx):
         targets_windows_feature,
         windows_export_all_symbols_feature,
         no_windows_export_all_symbols_feature,
-
         # features for tool invocations
         rules_rust_unsupported_feature,
         preprocessor_defines_feature,
@@ -660,6 +660,7 @@ def _cc_features_impl(ctx):
         generate_pdb_file_feature,
         get_toolchain_lib_search_paths_feature(import_config_msvc, import_config_gnu),
         get_archiver_flags_feature(ctx.attr.archive_flags),
+        strip_flags_feature,
         # Start flag ordering: the order of following features impacts how
         # flags override each other.
         opt_feature,
