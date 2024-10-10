@@ -70,6 +70,13 @@ cc_tool(
     tool = ":bin/llvm-lib.exe",
 )
 
+cc_tool(
+    name = "strip",
+    applied_actions = [ACTION_NAMES.strip],
+    runfiles = [":bin/llvm-objcopy.exe"],
+    tool = ":bin/llvm-strip.exe",
+)
+
 cc_toolchain_import(
     name = "compiler_runtime",
     include_paths = [
