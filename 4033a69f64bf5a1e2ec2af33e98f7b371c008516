@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83db3b7c_eeeb705d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-10-16T16:31:52Z",
+      "side": 1,
+      "message": "Is studio still staying on 10.14 for the near future?",
+      "revId": "4033a69f64bf5a1e2ec2af33e98f7b371c008516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ba9bfa_d39a01f9",
+        "filename": "toolchains/cc/mac_clang/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2024-10-16T16:31:52Z",
+      "side": 1,
+      "message": "We should target \u003e\u003d10.15, we are using std::filesystem which is not available in 10.14.",
+      "revId": "4033a69f64bf5a1e2ec2af33e98f7b371c008516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
