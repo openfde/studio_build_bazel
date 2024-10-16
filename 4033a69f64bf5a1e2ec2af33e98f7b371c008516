@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee11e57_85ff117e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-10-16T22:47:19Z",
+      "side": 1,
+      "message": "At least DAC states 10.14 (https://d.android.com/studio/install?#mac). Studio is on Java 17 which was certified against 10.14 and studio has only a few c++ deps. So I think 10.14 will continue to be the case until we switch to Java 21.",
+      "parentUuid": "83db3b7c_eeeb705d",
+      "revId": "4033a69f64bf5a1e2ec2af33e98f7b371c008516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ba9bfa_d39a01f9",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-16T16:31:52Z",
       "side": 1,
       "message": "We should target \u003e\u003d10.15, we are using std::filesystem which is not available in 10.14.",
+      "revId": "4033a69f64bf5a1e2ec2af33e98f7b371c008516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa78b77_42168db7",
+        "filename": "toolchains/cc/mac_clang/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2024-10-16T22:47:19Z",
+      "side": 1,
+      "message": "Done. Although it might not be relevant unless you build for mac_x64.",
+      "parentUuid": "62ba9bfa_d39a01f9",
       "revId": "4033a69f64bf5a1e2ec2af33e98f7b371c008516",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
