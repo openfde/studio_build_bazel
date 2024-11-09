@@ -26,4 +26,5 @@ function main() {
   ${BAZEL} build //build/bazel/vendor/google:mainline_modules --config=bp2build
 }
 
+ 
 main
