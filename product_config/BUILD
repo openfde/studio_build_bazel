@@ -71,6 +71,7 @@ _string_variables = [
 
 _bool_variables = [
     # keep-sorted start
+    "release_aconfig_allow_read_write",
     "always_use_prebuilt_sdks",
     "arc",
     "binder32bit",
