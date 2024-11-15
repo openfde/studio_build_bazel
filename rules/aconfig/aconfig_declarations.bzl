@@ -88,6 +88,9 @@ aconfig_declarations = rule(
         "_default_permission": attr.label(
             default = "//build/bazel/product_config:release_aconfig_flag_default_permission",
         ),
+        "_allow_read_write": attr.label(
+            default = "//build/bazel/product_config:release_aconfig_allow_read_write",
+        ),
     },
     provides = [AconfigDeclarationsInfo],
 )

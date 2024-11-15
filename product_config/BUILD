@@ -85,6 +85,7 @@ _bool_variables = [
     "native_coverage",
     "pdk",
     "platform_sdk_final",
+    "release_aconfig_allow_read_write",
     "release_aidl_use_unfrozen",
     "safestack",
     "treble_linker_namespaces",
