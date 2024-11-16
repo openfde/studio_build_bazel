@@ -54,7 +54,7 @@ def _impl(rctx):
     # $(SRC_TARGET_DIR)/products/AndroidProducts.mk, and ones like aosp_barbet
     # aren't discoverable.
     #
-    # https://cs.android.com/android/platform/superproject/+/master:build/make/target/product/AndroidProducts.mk?q=product%2FAndroidProducts.mk
+    # https://cs.android.com/android/platform/superproject/+/master:build/make/target/product/AndroidProducts.mk?q=product%2FAndroiProducts.mk
     #
     # We can optimize this by adding a soong_ui mode that just runs finder.
     res = rctx.execute(["mkdir", "tmp"])  # needed by soong_ui.bash step
