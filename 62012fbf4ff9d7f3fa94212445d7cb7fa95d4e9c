@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acddbc2_6b775273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2060520
+      },
+      "writtenOn": "2024-12-03T16:02:15Z",
+      "side": 1,
+      "message": "# GitHub CLI api\n# https://cli.github.com/manual/gh_api\n\ngh api \\\n  -H \"Accept: application/vnd.github+json\" \\\n  -H \"X-GitHub-Api-Version: 2022-11-28\" \\\n  /",
+      "revId": "62012fbf4ff9d7f3fa94212445d7cb7fa95d4e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
