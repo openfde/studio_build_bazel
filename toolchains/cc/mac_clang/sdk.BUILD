@@ -6,6 +6,7 @@ load(
     "sysroot",
 )
 
+# package(default_visibility = ["//visibility:public"])
 package(default_visibility = ["@//build/bazel/toolchains/cc:__subpackages__"])
 
 sysroot(
@@ -67,6 +68,7 @@ ALL_FRAMEWORKS = [
     "IOSurface",
     "ImageIO",
     "Metal",
+    "OpenCL",
     "OpenGL",
     "QuartzCore",
     "Security",
