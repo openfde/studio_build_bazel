@@ -1,0 +1,70 @@
+# Xcode Version Management
+#
+# This file defines the Xcode versions used for building the project. It specifies:
+#   - The **required** Xcode version for build bots to ensure remote cache hits.
+#   - **Allowed** Xcode versions for local developer builds.
+#
+# The `xcode_config` target selects the default Xcode version.
+
+# ---------------------------------
+# Required Xcode Version for Build Bots
+# ---------------------------------
+# Using this version locally ensures compatibility with the remote cache.
+xcode_version(
+    name = "version14_3_0_14E222bb",
+    aliases = ["14E222b"],
+    default_macos_sdk_version = "13.3",
+    version = "14.3.0.14E222b",
+)
+
+# -------------------------------------
+# Allowed Xcode Versions for Developers
+# -------------------------------------
+# Developers can use these Xcode versions for local development.
+#
+# **Adding a New Xcode Version:**
+# 1. **Install** the new Xcode version.
+# 2. **Add** a new `xcode_version` target below, using the following steps to find values:
+#    - **`name`:** Use the format `version<major>_<minor>_<build>` (e.g., `version16_2_16C5032a`).
+#    - **`aliases`:** Usually the build number (e.g., `16C5032a`). Find this with:
+#       ```bash
+#       xcodebuild -version | tail -1 | cut -d " " -f3
+#       ```
+#    - **`default_macos_sdk_version`:** Find the default SDK with:
+#       ```bash
+#       xcodebuild -showsdks | grep macosx | egrep  -o '(\d+.\d+)+' | head -n 1
+#       ```
+#    - **`version`:** Find the Xcode version and build number with:
+#       ```bash
+#       xcodebuild -version
+#       ```
+#       (e.g. the output will look like:
+#       ```
+#       Xcode 15.2
+#       Build version 15C500b
+#       ```
+#       and the value to use would be: `15.2.15C500b`)
+# 3. **Update** the `xcode_config` target's `default` attribute if necessary.
+# 4. **Verify** builds work on both your local machine and the build bots.
+#
+# **Information Sources:**
+# - Xcode Releases: https://xcodereleases.com/
+
+xcode_version(
+    name = "version16_2_0_16C5032a",
+    aliases = ["16C5032a"],
+    default_macos_sdk_version = "15.2",
+    version = "16.2.0.16C5032a",
+)
+
+# --------------------------
+# Xcode Configuration Selection
+# --------------------------
+xcode_config(
+    name = "host_xcodes",
+    default = ":version16_2_0_16C5032a",
+    versions = [
+        ":version14_3_0_14E222bb",
+        ":version16_2_0_16C5032a",
+    ],
+)

@@ -23,6 +23,14 @@ new_local_repository(
     repo_mapping = {"@googletest": "@com_google_googletest"},
 )
 
+
+new_local_repository(
+    name = "xcode_version",
+    path = "build/bazel/toolchains/cc/xcode",
+    build_file ="//build/bazel/toolchains/cc/xcode:BUILD.bazel"
+)
+
+
 local_repository(
     name = "com_github_cares_cares",
     path = "external/cares",
