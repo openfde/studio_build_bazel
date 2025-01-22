@@ -231,6 +231,7 @@ register_toolchains(
     "//build/bazel/toolchains/cc/mac_clang:arm64_toolchain",
     "//build/bazel/toolchains/cc/windows_clang:x64_toolchain",
     "//build/bazel/toolchains/cc/windows_clang:resource_compiler_x64",
+    "@xcode_tools//:mig_toolchain",
 )
 
 # Repository that provides Python 3
