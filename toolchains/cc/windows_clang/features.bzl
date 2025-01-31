@@ -79,6 +79,87 @@ compiler_input_feature = feature(
     ],
 )
 
+compiler_default_warnings_feature = feature(
+    name = "compiler_default_warnings_flags",
+    enabled = True,
+    flag_sets = [
+        flag_set(
+            actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            flag_groups = [
+                flag_group(
+                    flags =
+                        [
+                            "/wd4117",  # #pragma pragma should be at global scope
+                            "/wd4351",  # nonstandard extension used: zero size arrays are deprecated
+                            "/wd4291",  # C++ exception specification used to terminate unexpected()
+                            "/wd4250",  # base class '...' has virtual functions but is not virtual
+                            "/wd4996",  # '...' is deprecated
+                            "-Wno-builtin-macro-redefined",  # Ignore clang-cl defined warnings
+                            "-Wno-macro-redefined",  # We force define a large set
+                        ],
+                ),
+            ],
+        ),
+    ],
+)
+
+compiler_default_defines_feature = feature(
+    name = "compiler_default_defines_flags",
+    enabled = True,
+    flag_sets = [
+        flag_set(
+            actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            flag_groups = [
+                flag_group(
+                    flags =
+                        [
+                            # Improves compatibility with older or embedded systems where atomics might not be supported or efficient.
+                            "/D__STDC_NO_ATOMICS__",
+                            # This is often done for reproducible builds, as the date would otherwise change with each build.
+                            "/D__DATE__=\"redacted\"",
+                            "/D__TIMESTAMP__=\"redacted\"",
+                            "/D__TIME__=\"redacted\"",
+                            "/DCOMPILER_MSVC",  # Identify as MSVC cl
+                            "/DNOMINMAX",  # Disables the min/max macros defined in <windows.h>.
+                            "/DWIN32_LEAN_AND_MEAN",  # Excludes less frequently used headers from <windows.h>.
+                            "/D_WIN32_WINNT=0x0A00",  # Sets the target Windows version to Windows 10.
+                            "/D_CRT_SECURE_NO_DEPRECATE",  # Suppresses warnings about using deprecated CRT functions.
+                            "/D_CRT_SECURE_NO_WARNINGS",  # Suppresses warnings related to potentially insecure CRT functions (e.g., strcpy).
+                            "/DUNICODE",  # Enable WIN32 Unicode API
+                            "/D_UNICODE",  # Enable Unicode CRT
+                            # https://stackoverflow.com/questions/79195142/recent-msvc-versions-dont-treat-nan-as-constant-workaround
+                            "/D_UCRT_NOISY_NAN",
+                        ],
+                ),
+            ],
+        ),
+    ],
+)
+
+compiler_default_clang_cl_feature = feature(
+    name = "compiler_default_clang_cl_flags",
+    enabled = True,
+    flag_sets = [
+        flag_set(
+            actions = C_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            flag_groups = [
+                flag_group(
+                    flags =
+                        [
+                            "--target=x86_64-pc-windows-msvc",
+                            # Do not expand any symbolic links, resolve references to ‘/../’ or ‘/./’, or make
+                            # the path absolute when generating a relative prefix.
+                            "-no-canonical-prefixes",
+                            # Use standard c++ exception handling
+                            # https://learn.microsoft.com/en-us/cpp/build/reference/eh-exception-handling-model?view=msvc-170#standard-c-exception-handling
+                            "/EHsc",
+                        ],
+                ),
+            ],
+        ),
+    ],
+)
+
 compiler_output_feature = feature(
     name = "compiler_output_flags",
     enabled = True,
@@ -566,7 +647,7 @@ parse_showincludes_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
             flag_groups = [flag_group(flags = ["/showIncludes"])],
         ),
     ],
@@ -577,7 +658,7 @@ preprocessor_defines_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + ASSEMBLE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
             flag_groups = [
                 flag_group(
                     iterate_over = "preprocessor_defines",
@@ -677,10 +758,13 @@ def _cc_features_impl(ctx):
         get_toolchain_compile_flags_feature(ctx.attr.compile_flags),
         get_toolchain_cxx_flags_feature(ctx.attr.cxx_flags),
         user_compile_flags_feature,
+        compiler_default_clang_cl_feature,
+        compiler_default_warnings_feature,
+        compiler_default_defines_feature,
         ### End flag ordering ##
         linker_param_file_feature,
-        compiler_input_feature,
         compiler_output_feature,
+        compiler_input_feature,
     ])
     return CcFeatureConfigInfo(features = all_features)
 
