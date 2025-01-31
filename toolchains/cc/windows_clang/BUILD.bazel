@@ -19,37 +19,9 @@ _x64_imports_gnu = [
 
 cc_features(
     name = "x64_features",
-    archive_flags = [
-        "/ignore:4221",
-    ],
-    compile_flags = [
-        "--target=x86_64-pc-windows-msvc",
-        "/wd4117",
-        "-Wno-builtin-macro-redefined",
-        "/D__STDC_NO_ATOMICS__",
-        "-D__DATE__=\"redacted\"",
-        "-D__TIMESTAMP__=\"redacted\"",
-        "-D__TIME__=\"redacted\"",
-        "/DCOMPILER_MSVC",
-        "/DNOMINMAX",
-        "/D_WIN32_WINNT=0x0601",
-        "/D_CRT_SECURE_NO_DEPRECATE",
-        "/D_CRT_SECURE_NO_WARNINGS",
-        "/wd4351",
-        "/wd4291",
-        "/wd4250",
-        "/wd4996",
-        # Do not expand any symbolic links, resolve references to ‘/../’ or ‘/./’, or make
-        # the path absolute when generating a relative prefix.
-        "-no-canonical-prefixes",
-        # Use standard c++ exception handling
-        # https://learn.microsoft.com/en-us/cpp/build/reference/eh-exception-handling-model?view=msvc-170#standard-c-exception-handling
-        "/EHsc",
-    ],
-    cxx_flags = ["-std:c++17"],
-    link_flags_msvc = [
-        "/ignore:4070",
-    ],
+    archive_flags = ["/ignore:4221"],
+    cxx_flags = ["/std:c++17"],
+    link_flags_msvc = ["/ignore:4070"],
     toolchain_imports_gnu = _x64_imports_gnu,
     toolchain_imports_msvc = _x64_imports_msvc,
 )
@@ -105,6 +77,7 @@ cc_toolchain_config(
         "@clang_win_x64//:clang-cl",
         "@clang_win_x64//:link",
         "@clang_win_x64//:archiver",
+        "@vctools//:ml64",
     ],
     compiler_name = "clang-cl",
     identifier = "win_clangcl_x64",
@@ -116,7 +89,7 @@ cc_toolchain(
     name = "x64",
     all_files = ":x64_config",
     ar_files = "@clang_win_x64//:archiver",
-    as_files = "@clang_win_x64//:clang-cl",
+    as_files = "@vctools//:ml64",
     compiler_files = ":x64_config",
     dwp_files = "@//build/bazel/toolchains/cc:empty",
     linker_files = ":x64_config",
