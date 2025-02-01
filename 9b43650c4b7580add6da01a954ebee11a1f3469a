@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bbc2e5_67bf13ca",
+        "filename": "toolchains/cc/windows_clang/BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1278660
+      },
+      "writtenOn": "2025-02-01T21:10:49Z",
+      "side": 1,
+      "message": "Can we have 20 here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
