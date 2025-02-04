@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffc2a38_cf41267f",
+        "filename": "development/tools/preupload/buildifier.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T22:34:21Z",
+      "side": 1,
+      "message": "nit: could we also do `-lint\u003dwarn` to run linter? Then maybe `-lint\u003dfix` in the handler?",
+      "range": {
+        "startLine": 37,
+        "startChar": 72,
+        "endLine": 37,
+        "endChar": 85
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8fd11da1_d85e788e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "development/tools/preupload/buildifier.py",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "            [\"bazel\", \"run\", \"--\", \"@buildifier_prebuilt//:buildifier\", \"-mode\u003dcheck\", \"-lint\u003dwarn\"]\n"
+            },
+            {
+              "path": "development/tools/preupload/buildifier.py",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "            [\"bazel\", \"run\", \"--\", \"@buildifier_prebuilt//:buildifier\", \"-mode\u003dfix\", \"-lint\u003dfix\"]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "31d3e1dc2267ec714ccffc99ab6ab65f8789bb7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

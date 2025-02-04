@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2015781b_d3d6b917",
+        "filename": "PREUPLOAD.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T22:34:21Z",
+      "side": 1,
+      "message": "One reference is https://android.googlesource.com/platform/tools/repohooks/+/refs/heads/main/README.md#global_preupload_cfg",
+      "parentUuid": "3b322440_89e194aa",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 81
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4df3e5_c98f54bb",
