@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b322440_89e194aa",
+        "filename": "PREUPLOAD.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:55:25Z",
+      "side": 1,
+      "message": "Good idea, let\u0027s figure out how to do this.",
+      "parentUuid": "0ef2e139_60889b1c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 81
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4df3e5_c98f54bb",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999e662d_29d94e57",
+        "filename": "development/tools/preupload/buildifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:55:25Z",
+      "side": 1,
+      "message": "Good idea, we should use the same one as gerrit, as it is super annoying to get linter errors all the time.",
+      "parentUuid": "5b4df3e5_c98f54bb",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59203c22_8f3eff47",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-04T20:50:08Z",
       "side": 1,
       "message": "nit: see [here](https://github.com/keith/buildifier-prebuilt/blob/a37e3ebfd88ec2f9b380943e7b9876d009e11596/runner.bash.template#L36-L45) for a complete list of bazel files.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bbce6d_fb819344",
+        "filename": "development/tools/preupload/buildifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:55:25Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "59203c22_8f3eff47",
       "range": {
         "startLine": 49,
         "startChar": 4,
