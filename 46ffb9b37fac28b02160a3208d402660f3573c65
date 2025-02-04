@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef2e139_60889b1c",
+        "filename": "PREUPLOAD.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T20:50:08Z",
+      "side": 1,
+      "message": "nit: could we make this hook global?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 81
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4df3e5_c98f54bb",
+        "filename": "development/tools/preupload/buildifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T20:50:08Z",
+      "side": 1,
+      "message": "It\u0027s possibly worthwhile to use a hermetic version of buidifier (e.g. https://github.com/keith/buildifier-prebuilt) - different versions will sometimes format differently.",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59203c22_8f3eff47",
+        "filename": "development/tools/preupload/buildifier.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T20:50:08Z",
+      "side": 1,
+      "message": "nit: see [here](https://github.com/keith/buildifier-prebuilt/blob/a37e3ebfd88ec2f9b380943e7b9876d009e11596/runner.bash.template#L36-L45) for a complete list of bazel files.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "46ffb9b37fac28b02160a3208d402660f3573c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
