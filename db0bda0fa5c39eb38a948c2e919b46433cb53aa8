@@ -22,6 +22,30 @@
       },
       "revId": "db0bda0fa5c39eb38a948c2e919b46433cb53aa8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c973bedc_23186cf0",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:22:38Z",
+      "side": 0,
+      "message": "You are correct! I was overzealous in removing flags!",
+      "parentUuid": "085d3e81_fb7f98c7",
+      "range": {
+        "startLine": 580,
+        "startChar": 84,
+        "endLine": 580,
+        "endChar": 103
+      },
+      "revId": "db0bda0fa5c39eb38a948c2e919b46433cb53aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

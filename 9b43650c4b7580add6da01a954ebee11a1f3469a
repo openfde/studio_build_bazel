@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f9fd489_b4112d33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77681699_9124b1cf",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0581776a_24c7463b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec2eb5b_1247239d",
+        "filename": "toolchains/cc/windows_clang/BUILD.bazel",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:22:38Z",
+      "side": 1,
+      "message": "Unfortunately not yet. It will break the AEMU branch.",
+      "parentUuid": "a3bbc2e5_67bf13ca",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d4dffc2_2ebf4abe",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-02-04T00:02:53Z",
       "side": 1,
       "message": "Instead of hardcoding the flags here, does it make more sense to just fork the `get_toolchain_compile_flags_feature` and remove `ASSEMBLE_ACTIONS` from it? (in that way you can reuse the `cc_features` rule if you want to target e.g. arm64 instead of x64).\n\nAfter that, maybe add another `get_toolchain_assembler_flags_feature` to handle ml64-specific flags?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d61301c_3ca6fb77",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-04T21:22:38Z",
+      "side": 1,
+      "message": "Introduced new flags and moved them over as suggested.",
+      "parentUuid": "0d4dffc2_2ebf4abe",
       "range": {
         "startLine": 82,
         "startChar": 0,
