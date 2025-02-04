@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77681699_9124b1cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T00:02:53Z",
+      "side": 1,
+      "message": "Looks like those flags are actually moved into distinct \"feature\"s?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0581776a_24c7463b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T00:02:53Z",
+      "side": 1,
+      "message": "Some more context:\n\n1. MASM support from LLVM is still WIP: https://github.com/llvm/llvm-project/issues/99\n2. Bazel\u0027s local toolchain is also switching to ml64 on windows: https://github.com/bazelbuild/bazel/issues/23128",
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3bbc2e5_67bf13ca",
         "filename": "toolchains/cc/windows_clang/BUILD.bazel",
         "patchSetId": 7
@@ -19,6 +59,52 @@
         "startChar": 26,
         "endLine": 24,
         "endChar": 28
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4dffc2_2ebf4abe",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T00:02:53Z",
+      "side": 1,
+      "message": "Instead of hardcoding the flags here, does it make more sense to just fork the `get_toolchain_compile_flags_feature` and remove `ASSEMBLE_ACTIONS` from it? (in that way you can reuse the `cc_features` rule if you want to target e.g. arm64 instead of x64).\n\nAfter that, maybe add another `get_toolchain_assembler_flags_feature` to handle ml64-specific flags?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e00904e_434240e3",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T00:02:53Z",
+      "side": 1,
+      "message": "This is the feature (factory) setting the compile flags. It\u0027s imported from `features_common.bzl`.",
+      "range": {
+        "startLine": 758,
+        "startChar": 8,
+        "endLine": 758,
+        "endChar": 68
       },
       "revId": "9b43650c4b7580add6da01a954ebee11a1f3469a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"

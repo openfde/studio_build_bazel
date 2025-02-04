@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085d3e81_fb7f98c7",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 7
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T00:02:53Z",
+      "side": 0,
+      "message": "IIRC ml64 supports `/D` flags just fine - do these defines cause any issue?",
+      "range": {
+        "startLine": 580,
+        "startChar": 84,
+        "endLine": 580,
+        "endChar": 103
+      },
+      "revId": "db0bda0fa5c39eb38a948c2e919b46433cb53aa8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
