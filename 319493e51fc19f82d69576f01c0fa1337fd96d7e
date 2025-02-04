@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d03af5_7970830c",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-04T22:56:29Z",
+      "side": 1,
+      "message": "no longer needed",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 1
+      },
+      "revId": "319493e51fc19f82d69576f01c0fa1337fd96d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
