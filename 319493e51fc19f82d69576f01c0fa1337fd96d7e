@@ -22,6 +22,30 @@
       },
       "revId": "319493e51fc19f82d69576f01c0fa1337fd96d7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd65e47_160f171f",
+        "filename": "toolchains/cc/windows_clang/features.bzl",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2025-02-05T21:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d03af5_7970830c",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 1
+      },
+      "revId": "319493e51fc19f82d69576f01c0fa1337fd96d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
