@@ -5,6 +5,8 @@ load(
     "CPP_COMPILE_ACTIONS",
     "C_COMPILE_ACTIONS",
     "LINK_ACTIONS",
+    "LTO_BACKEND_ACTIONS",
+    "LTO_INDEX_ACTIONS",
     "OBJC_COMPILE_ACTIONS",
 )
 load(
@@ -45,6 +47,7 @@ load(
     "dbg_feature",
     "dependency_file_feature",
     "fastbuild_feature",
+    "force_pic_feature",
     "generate_debug_symbols_feature",
     "get_toolchain_include_paths_feature",
     "get_toolchain_lib_search_paths_feature",
@@ -77,7 +80,7 @@ rpath_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     iterate_over = "runtime_library_search_directories",
@@ -104,6 +107,8 @@ set_install_name_feature = feature(
             actions = [
                 ACTION_NAMES.cpp_link_dynamic_library,
                 ACTION_NAMES.cpp_link_nodeps_dynamic_library,
+                ACTION_NAMES.lto_index_for_dynamic_library,
+                ACTION_NAMES.lto_index_for_nodeps_dynamic_library,
                 ACTION_NAMES.objc_executable,
             ],
             flag_groups = [
@@ -125,7 +130,7 @@ libraries_to_link_feature = feature(
     enabled = True,
     flag_sets = [
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(
                     expand_if_true = "thinlto_param_file",
@@ -239,40 +244,91 @@ libraries_to_link_feature = feature(
     ],
 )
 
-# https://cs.opensource.google/bazel/bazel/+/master:src/main/java/com/google/devtools/build/lib/rules/cpp/CppActionConfigs.java;drc=feea781b30788997c0b97ad9103a13fdc3f627c8;l=831
-force_pic_feature = feature(
-    name = "force_pic_flags",
+thinlto_feature = feature(
+    name = "thin_lto",
     enabled = True,
     flag_sets = [
         flag_set(
             actions = [
-                ACTION_NAMES.cpp_link_executable,
-                ACTION_NAMES.objc_executable,
-            ],
+                ACTION_NAMES.c_compile,
+                ACTION_NAMES.objc_compile,
+                ACTION_NAMES.cpp_compile,
+                ACTION_NAMES.objcpp_compile,
+            ] + LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
+                flag_group(flags = ["-flto=thin", "-fwhole-program-vtables"]),
                 flag_group(
-                    expand_if_available = "force_pic",
-                    flags = ["-Wl,-pie"],
+                    expand_if_available = "lto_indexing_bitcode_file",
+                    flags = [
+                        "-fthin-link-bitcode=%{lto_indexing_bitcode_file}",
+                    ],
                 ),
             ],
         ),
+        flag_set(
+            actions = [ACTION_NAMES.linkstamp_compile],
+            flag_groups = [flag_group(flags = ["-DBUILD_LTO_TYPE=thin"])],
+        ),
+        flag_set(
+            actions = LTO_INDEX_ACTIONS,
+            flag_groups = [
+                flag_group(
+                    expand_if_available = "thinlto_indexing_param_file",
+                    flags = [
+                        "-Wl,--thinlto-index-only=%{thinlto_indexing_param_file}",
+                    ],
+                ),
+                flag_group(
+                    expand_if_not_available = "thinlto_indexing_param_file",
+                    flags = [
+                        "-Wl,--thinlto-index-only",
+                    ],
+                ),
+                flag_group(flags = [
+                    "-Wl,--thinlto-emit-imports-files",
+                    "-Wl,--thinlto-prefix-replace=%{thinlto_prefix_replace}",
+                ]),
+                flag_group(
+                    expand_if_available = "thinlto_object_suffix_replace",
+                    flags = [
+                        "-Wl,--thinlto-object-suffix-replace=%{thinlto_object_suffix_replace}",
+                    ],
+                ),
+                flag_group(
+                    expand_if_available = "thinlto_merged_object_file",
+                    flags = [
+                        "-Wl,-object_path_lto,%{thinlto_merged_object_file}",
+                    ],
+                ),
+            ],
+        ),
+        flag_set(
+            actions = LTO_BACKEND_ACTIONS,
+            flag_groups = [
+                flag_group(flags = [
+                    "-c",
+                    "-fthinlto-index=%{thinlto_index}",
+                    "-o",
+                    "%{thinlto_output_object_file}",
+                    "-x",
+                    "ir",
+                    "%{thinlto_input_bitcode_file}",
+                ]),
+            ],
+        ),
     ],
+    requires = [feature_set(features = ["opt"])],
 )
 
 opt_feature = feature(
     name = "opt",
     flag_sets = [
         flag_set(
-            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS,
+            actions = C_COMPILE_ACTIONS + OBJC_COMPILE_ACTIONS + CPP_COMPILE_ACTIONS + LTO_BACKEND_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     # Let's go very aggressive
                     "-O3",
-                    # No debug symbols.
-                    "-g0",
-                    # Enables Link-Time Optimization
-                    "-flto=thin",
-                    "-fwhole-program-vtables",
                     # Buffer overrun detection.
                     "-D_FORTIFY_SOURCE=1",
                     # Allow removal of unused sections at link time.
@@ -284,14 +340,11 @@ opt_feature = feature(
             ],
         ),
         flag_set(
-            actions = LINK_ACTIONS,
+            actions = LINK_ACTIONS + LTO_INDEX_ACTIONS,
             flag_groups = [
                 flag_group(flags = [
                     "-Wl,-dead_strip",
                     "-Wl,--icf=safe",
-                    # Enables Link-Time Optimization
-                    "-flto=thin",
-                    "-fwhole-program-vtables",
                 ]),
             ],
         ),
@@ -323,6 +376,7 @@ def _cc_features_impl(ctx):
         includes_feature,
         include_paths_feature,
         get_toolchain_include_paths_feature(import_config),
+        thinlto_feature,
         shared_flag_feature,
         linkstamps_feature,
         output_execpath_feature,

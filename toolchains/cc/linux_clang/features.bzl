@@ -486,8 +486,7 @@ force_pic_feature = feature(
             flag_groups = [
                 flag_group(
                     expand_if_available = "force_pic",
-                    iterate_over = "user_link_flags",
-                    flags = ["-pie"],
+                    flags = ["-Wl,-pie"],
                 ),
             ],
         ),

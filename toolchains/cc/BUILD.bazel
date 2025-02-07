@@ -26,5 +26,6 @@ config_setting(
 cc_bootstrap_binary(
     name = "wrapper",
     srcs = ["wrapper.cc"],
+    features = ["-thin_lto"],
     visibility = ["@clang_mac_all//:__subpackages__"],
 )
