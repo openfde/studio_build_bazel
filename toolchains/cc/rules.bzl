@@ -10,6 +10,7 @@ load(
     "flag_group",
     "flag_set",
 )
+load("@rules_cc//cc/common:cc_common.bzl", "cc_common")
 load(":actions.bzl", "create_action_configs")
 load(":utils.bzl", "filter_none")
 
@@ -363,7 +364,7 @@ def _cc_tools_env_args_feature(tool_configs):
     flag_sets = [
         flag_set(
             actions = t.applied_actions,
-            flag_groups = flag_group(flags = t.args),
+            flag_groups = [flag_group(flags = t.args)],
         )
         for t in tool_configs
         if t.args
