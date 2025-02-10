@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80141911_75ca395d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-10T07:58:19Z",
+      "side": 1,
+      "message": "This commit will only work after updating bazel to include commit https://github.com/bazelbuild/bazel/commit/0937e3543ec3fe904361244377baff315adf2091",
+      "revId": "9e0de1ea8a1459fc6b7681fc3e3f95fefe59fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
