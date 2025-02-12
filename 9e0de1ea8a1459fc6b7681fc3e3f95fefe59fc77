@@ -16,6 +16,24 @@
       "message": "This commit will only work after updating bazel to include commit https://github.com/bazelbuild/bazel/commit/0937e3543ec3fe904361244377baff315adf2091",
       "revId": "9e0de1ea8a1459fc6b7681fc3e3f95fefe59fc77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4bb103e_34884caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-02-12T22:02:42Z",
+      "side": 1,
+      "message": "The commit has been included in bazel 8.1. Since a single commit isn\u0027t suffcient for a new release of bazel 7, we\u0027d either wait until there is a new bazel 7 release, or we make bazel 8 work.",
+      "parentUuid": "80141911_75ca395d",
+      "revId": "9e0de1ea8a1459fc6b7681fc3e3f95fefe59fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
