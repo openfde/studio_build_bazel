@@ -14,7 +14,7 @@
 """The android emulator."""
 
 module(
-    name = "aemu",
+    name = "emu",
     version = "0.0.1",
 )
 
@@ -27,3 +27,9 @@ bazel_dep(name = "with_cfg.bzl", version = "0.7.0")
 bazel_dep(name = "apple_support", version = "1.17.1", repo_name = "build_bazel_apple_support")
 
 bazel_dep(name = "buildifier_prebuilt", version = "8.0.1", dev_dependency = True)
+
+bazel_dep(name = "aemu", version = "1.0.0")
+local_path_override(module_name = "aemu", path = "hardware/google/aemu")
+
+bazel_dep(name = "gfxstream", version = "1.0.0")
+local_path_override(module_name = "gfxstream", path = "hardware/google/gfxstream")
