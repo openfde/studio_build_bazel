@@ -20,10 +20,40 @@ module(
 
 bazel_dep(name = "apple_support", version = "1.17.1", repo_name = "build_bazel_apple_support")
 bazel_dep(name = "bazel_skylib", version = "1.7.1")
-bazel_dep(name = "rules_cc", version = "0.0.17")
+bazel_dep(name = "rules_cc", version = "0.0.14")
 bazel_dep(name = "rules_license", version = "1.0.0")
 bazel_dep(name = "rules_pkg", version = "1.0.1")
 bazel_dep(name = "rules_python", version = "1.0.0")
 bazel_dep(name = "with_cfg.bzl", version = "0.7.0")
 
 bazel_dep(name = "buildifier_prebuilt", version = "8.0.1", dev_dependency = True)
+
+bazel_dep(name = "abseil-cpp", version = "20250127.0", repo_name = "com_google_absl")
+local_path_override(
+    module_name = "abseil-cpp",
+    path = "external/abseil-cpp",
+)
+
+bazel_dep(name = "aemu", version = "0.0.1")
+local_path_override(
+    module_name = "aemu",
+    path = "hardware/google/aemu",
+)
+
+bazel_dep(name = "gfxstream", version = "0.0.1")
+local_path_override(
+    module_name = "gfxstream",
+    path = "hardware/google/gfxstream",
+)
+
+bazel_dep(name = "lz4", version = "0.0.1")
+local_path_override(
+    module_name = "lz4",
+    path = "external/lz4",
+)
+
+bazel_dep(name = "googletest", version = "head", repo_name = "com_google_googletest")
+local_path_override(
+    module_name = "googletest",
+    path = "external/googletest",
+)
