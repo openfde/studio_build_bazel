@@ -14,7 +14,7 @@
 """The android emulator."""
 
 module(
-    name = "aemu",
+    name = "emu",
     version = "0.0.1",
 )
 
