@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac541c31_efb81193",
+        "filename": "rules/windows_resources.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1872231
+      },
+      "writtenOn": "2025-03-20T21:32:16Z",
+      "side": 1,
+      "message": "Note that these args are the same between msvc rc and llvm-rc so we hardcode them. The toolchain can inject other args based on which tool binary is being used.",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c171a081_5ec11c77",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rules/windows_resources.bzl",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": "        # These arguments are the same between msvc rc and llvm-rc so we hardcode them.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "923079a8c85930824306d6d4d7bff4804527eb42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
