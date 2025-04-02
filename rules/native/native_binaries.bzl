@@ -14,6 +14,7 @@
 
 """Rules for post-processing native binaries."""
 
+load("@//build/bazel/toolchains/cc:strip.bzl", "strip_aspect")
 load("@//build/bazel/toolchains/cc/linux_clang:debug.bzl", "GnuDebugInfo", "gen_gnu_debug_aspect")
 load("@//build/bazel/toolchains/cc/mac_clang:dsym.bzl", "AppleDsymInfo", "gen_dsym_aspect")
 load("@rules_cc//cc/common:debug_package_info.bzl", "DebugPackageInfo")
@@ -23,7 +24,9 @@ TransformedFilesInfo = provider(
 
     This is useful in consumers of the target to remap files.
     """,
-    fields = ["mapping"],
+    fields = {
+        "mapping": "A dict mapping origin files to a list of transformed files. Type: dict[File, list[File]]",
+    },
 )
 
 def _native_symbols_impl(ctx):
@@ -57,6 +60,35 @@ native_symbols = rule(
             mandatory = True,
             allow_empty = False,
             aspects = [gen_dsym_aspect, gen_gnu_debug_aspect],
+        ),
+    },
+    provides = [TransformedFilesInfo],
+)
+
+def _stripped_binaries_impl(ctx):
+    stripped_files = []
+    mapping = {}
+    for binary_target in ctx.attr.srcs:
+        executable_file = binary_target.files_to_run.executable or binary_target.files.to_list()[0]
+        if OutputGroupInfo in binary_target and hasattr(binary_target[OutputGroupInfo], "stripped_file"):
+            stripped_file = binary_target[OutputGroupInfo].stripped_file.to_list()
+            stripped_files.extend(stripped_file)
+            mapping[executable_file] = stripped_file
+    return [DefaultInfo(files = depset(stripped_files)), TransformedFilesInfo(mapping = mapping)]
+
+stripped_binaries = rule(
+    implementation = _stripped_binaries_impl,
+    doc = """Strip binaries.
+    
+    It invokes an aspect to strip each binary, and exposes the result.
+    """,
+    attrs = {
+        "srcs": attr.label_list(
+            doc = "The binaries to strip.",
+            mandatory = True,
+            allow_files = True,
+            allow_empty = False,
+            aspects = [strip_aspect],
         ),
     },
     provides = [TransformedFilesInfo],
