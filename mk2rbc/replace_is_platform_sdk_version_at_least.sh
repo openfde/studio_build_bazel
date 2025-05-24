@@ -1,6 +1,6 @@
 #! /bin/bash
 ##CL Replace is-platform-sdk-version-at-least calls with checking IS_AT_LEAST_xxx.
-##CL
+##CLbuild/bazel/bazel.BUILD
 ##CL Bug: 201477826
 ##CL Test: treehugger
 declare -r files="$(grep -rlP '^[^#]*call +is-platform-sdk-version-at-least' --include '*.mk')"
