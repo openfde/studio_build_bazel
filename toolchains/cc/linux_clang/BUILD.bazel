@@ -29,10 +29,10 @@ cc_features(
     name = "x64_features",
     b_prefix = select({
         ":host_stdlibs": None,
-        "//conditions:default": "@gcc_lib//:lib/gcc/x86_64-linux/4.8.3",
+        "//conditions:default": "@gcc_lib//:lib/gcc/aarch64-linux-gnu/9",
     }),
     compile_flags = [
-        "--target=x86_64-unknown-linux-gnu",
+        "--target=aarch64-unknown-linux-gnu",
         "-no-canonical-prefixes",
         "-Wno-builtin-macro-redefined",
         "-D__DATE__=\"redacted\"",
@@ -48,7 +48,7 @@ cc_features(
         "-nostdinc++",
     ],
     link_flags = [
-        "--target=x86_64-unknown-linux-gnu",
+        "--target=aarch64-unknown-linux-gnu",
         "-fuse-ld=lld",
         "-rtlib=compiler-rt",
         "-Wno-unused-command-line-argument",
@@ -74,7 +74,7 @@ cc_toolchain_config(
     legacy_builtin_include_directories = select({
         ":host_stdlibs": [
             "/usr/include",
-            "/usr/include/x86_64-linux-gnu",
+            "/usr/include/aarch64-linux-gnu",
         ],
         "//conditions:default": [],
     }),
@@ -115,12 +115,12 @@ cc_toolchain(
 toolchain(
     name = "x64_toolchain",
     exec_compatible_with = [
-        "@platforms//cpu:x86_64",
+        "@platforms//cpu:aarch64",
         "@platforms//os:linux",
         "@bazel_tools//tools/cpp:clang",
     ],
     target_compatible_with = [
-        "@platforms//cpu:x86_64",
+        "@platforms//cpu:aarch64",
         "@platforms//os:linux",
     ],
     toolchain = ":x64",

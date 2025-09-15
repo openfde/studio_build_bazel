@@ -63,15 +63,15 @@ cc_tool(
 cc_toolchain_import(
     name = "libcxx",
     dynamic_mode_libs = [
-        ":lib/x86_64-unknown-linux-gnu/libc++.so",
-        ":lib/x86_64-unknown-linux-gnu/libc++abi.so",
+        ":lib/aarch64-unknown-linux-gnu/libc++.so",
+        ":lib/aarch64-unknown-linux-gnu/libc++abi.so",
     ],
     include_paths = [
         ":include/c++/v1",
     ],
     static_mode_libs = [
-        ":lib/x86_64-unknown-linux-gnu/libc++.a",
-        ":lib/x86_64-unknown-linux-gnu/libc++abi.a",
+        ":lib/aarch64-unknown-linux-gnu/libc++.a",
+        ":lib/aarch64-unknown-linux-gnu/libc++abi.a",
     ],
     support_files = glob(
         [
@@ -90,14 +90,14 @@ cc_toolchain_import(
     ),
     lib_search_paths = glob(
         [
-            "lib/clang/*/lib/x86_64-unknown-linux-gnu",
+            "lib/clang/*/lib/aarch64-unknown-linux-gnu",
         ],
         exclude_directories = 0,
     ),
     support_files = glob(
         [
             "lib/clang/*/include/**",
-            "lib/clang/*/lib/x86_64-unknown-linux-gnu/*",
+            "lib/clang/*/lib/aarch64-unknown-linux-gnu/*",
         ],
     ),
 )
@@ -105,9 +105,9 @@ cc_toolchain_import(
 cc_toolchain_import(
     name = "libunwind",
     lib_search_paths = [
-        ":lib/x86_64-unknown-linux-gnu",
+        ":lib/aarch64-unknown-linux-gnu",
     ],
     support_files = [
-        ":lib/x86_64-unknown-linux-gnu/libunwind.a",
+        ":lib/aarch64-unknown-linux-gnu/libunwind.a",
     ],
 )
